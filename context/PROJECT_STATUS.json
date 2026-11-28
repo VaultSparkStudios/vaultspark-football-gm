@@ -4,7 +4,7 @@
   "name": "Franchise Architect: Football",
   "status": "active",
   "health": "yellow",
-  "currentFocus": "S133 release at aa2eaffc: Frame Matters (bodies change games, injuries and aging, golden master s133-v9), RAS and body programmes, combine fixes, the default-on anonymous Gridiron Census (schema 4) with a per-scenario board, club game kit with helmets and 3D colour, a downloadable player card, a drive chart, franchise scenarios with archetype codes, steal-or-bust draft stories, a GM legacy across saves, About & Press, a measurables glossary, and a lighter football-first landing page. Launch hold remains founder-run.",
+  "currentFocus": "S133 release at f58cb3af (API at aa2eaffc): Frame Matters (bodies change games, injuries and aging, golden master s133-v9), RAS and body programmes, combine fixes, the default-on anonymous Gridiron Census (schema 4) with a per-scenario board, club game kit with helmets and 3D colour, a downloadable player card, a drive chart, franchise scenarios with archetype codes, steal-or-bust draft stories, a GM legacy across saves, About & Press (press and contact folded in, old URLs 301), a measurables glossary, and a lighter football-first landing page. Detailed sharing is offered before setup as an unticked box. Launch hold remains founder-run: the on-domain email round trip is the one evidence blocker.",
   "nextMilestone": "Read the first Census totals and the landing-to-game ratio; aging curve, helmets and game kit, landing hero, page merges and the Draft Day room are carried.",
   "blockers": [
     "Launch HOLD — email-delivery-unverified, founder-approval-unverified, lifecycle-authority-unverified."
@@ -137,7 +137,7 @@
   "runtimeUrl": "https://playfranchisearchitect.com/",
   "entropyScore": 0.233,
   "entropyLastComputed": "2026-11-13",
-  "lastSessionSummary": "S133 audited (16 items) and shipped all 16 across five verified releases: c7c7c44c, the independent-review fixes at 2cc74c1f, the second wave at a8b46bb3 (aging by frame, game kit and helmets, draft stories, GM legacy, scenario archetypes, landing field strip and screenshot cards) and the third at 14b50e4d (player-card image, About & Press, Census scenario board, saves hidden for new visitors, public stylesheet subset 45 of 178 KB) and the final release at aa2eaffc (measurables glossary and the third-wave review fixes). CI green, staging 14/14 and 10/10, production 10/10, API pulse live, performance verified, owner-approved visual review, authority reconciled, doctor 0 failing.",
+  "lastSessionSummary": "S133 audited (16 items) and shipped all 16 across five verified releases: c7c7c44c, the independent-review fixes at 2cc74c1f, the second wave at a8b46bb3 (aging by frame, game kit and helmets, draft stories, GM legacy, scenario archetypes, landing field strip and screenshot cards) and the third at 14b50e4d (player-card image, About & Press, Census scenario board, saves hidden for new visitors, public stylesheet subset 45 of 178 KB) and the final release at aa2eaffc (measurables glossary and the third-wave review fixes). A follow-up release at f58cb3af folded press and contact into About & Press, offered detailed sharing before setup, and measured injuries by frame over ten seasons. CI green, staging 14/14 and 10/10, production 10/10, API pulse live, performance verified, owner-approved visual review, authority reconciled, doctor 0 failing.",
   "testingSurfaces": [
     {
       "type": "local",
@@ -267,17 +267,17 @@
   },
   "stagingAuthority": {
     "schemaVersion": "1.0",
-    "receiptSha256": "438ed08738502cf70ee2367f3decf7774960760d892f44a00f448f3036811d06",
-    "sourceRevision": "aa2eaffc2778d00caabf595c2ec0439feb3b766c",
+    "receiptSha256": "60de9775956fb0595451c671d7153d29c7d5d10928449b045bd5a4aaded7c687",
+    "sourceRevision": "f58cb3aff8dde6a49b07ba4ffdd1c6a4a13f38f3",
     "artifactFingerprint": {
       "algorithm": "sha256",
-      "digest": "25411d8f66e684f369725e9637111e59fb7eb6a9c8879e54c25fb94c96aacc3a",
-      "files": 465,
+      "digest": "8ffeaa21339e1250f41886a6cdec3de7115b0a1ae3162f4899526f48682060f2",
+      "files": 461,
       "entries": [
         {
           "path": ".well-known/llms.txt",
-          "bytes": 4449,
-          "sha256": "cb01f1ad6b48d7e7692534cdbffd7ca5cc87efdd77c281aadff0d40f4bd0653a"
+          "bytes": 4461,
+          "sha256": "af8b686a6f70afa13205d92f3169e0a446bb5f207edefea04ca0eb9b0f4fd0d3"
         },
         {
           "path": ".well-known/security.txt",
@@ -287,27 +287,27 @@
         {
           "path": "404.html",
           "bytes": 5760,
-          "sha256": "76ad40950a59c0487c6a13e456ca3843338e24667d53f854ae954e258c53c155"
+          "sha256": "4a98da8e3856a44759034e4de6ee189e731c267ad57ad945d7aaac44ceab0c24"
         },
         {
           "path": "_headers",
-          "bytes": 2355,
-          "sha256": "a3406a58ed011c1b3d161b5773b9650280209829ec44e2dd4b99c1f0393a077b"
+          "bytes": 2247,
+          "sha256": "8a0658f3bf360e01b941037bf5f442c95571d07b885c481ed91b1ef5cfe80bf2"
         },
         {
           "path": "_redirects",
-          "bytes": 1124,
-          "sha256": "5324862faa8ec2c814d23ce5a799d96765cd3180676ad258c1c030060e0c4e23"
+          "bytes": 1314,
+          "sha256": "2b8d6ba0c13b3a5064690d5b05e9f386d6068ac643f58601814622b3d08e0e94"
         },
         {
           "path": "about.html",
-          "bytes": 9466,
-          "sha256": "2a8864e7e6cb89dc6501996bb580bf1087695a3bc30cd706560ac032ac38eb0f"
+          "bytes": 13869,
+          "sha256": "ec606ce45e59d8a951456c49c21ce0f34cdf6b16fb2577e5feb7aab4fa01620e"
         },
         {
           "path": "agents.json",
-          "bytes": 5101,
-          "sha256": "092a7c960e15f58b41dd806b5a51e87584904549905ea2e37faf80ebea34a5a2"
+          "bytes": 5113,
+          "sha256": "36312a23d4536ed66bdf9a6e606b2cbbc4f3f1b3e5f31944f726c6e4fca2e358"
         },
         {
           "path": "app.js",
@@ -321,8 +321,8 @@
         },
         {
           "path": "changelog.xml",
-          "bytes": 42813,
-          "sha256": "5611e8a34d0d94c7fb5dd45b0cded1a827f60639262c3e32f93f1be2db5550e6"
+          "bytes": 43574,
+          "sha256": "589e73550966f661fbc0713963db8196b30432ea270c279f6ad56a22442b5fab"
         },
         {
           "path": "community-stats.bb8e6dd346.js",
@@ -335,19 +335,14 @@
           "sha256": "bb8e6dd34619487adc2a2d8bd5b79988b323479c6d2ca95b067391a00ef898b9"
         },
         {
-          "path": "contact.html",
-          "bytes": 7442,
-          "sha256": "4ca8103ab65526526f6d80f3d3639df3b45c599a452b6030e7c7cb033c5b3012"
-        },
-        {
           "path": "content/claims.json",
           "bytes": 17939,
           "sha256": "369bbe0baecbd9e5b205660325f27d9f841743b15b073c0fa3f8cd88472ba022"
         },
         {
           "path": "faq.html",
-          "bytes": 19610,
-          "sha256": "1fe3e6537aca1f1fd105e3403e8c52bece2114bd6c516403d22d2913340c1d26"
+          "bytes": 19622,
+          "sha256": "00eb57e24d9e7fa025f34714becbd74613d8f0bad1d3fa77b5c0e643da4cb207"
         },
         {
           "path": "favicon.ico",
@@ -362,7 +357,7 @@
         {
           "path": "features.html",
           "bytes": 22552,
-          "sha256": "5b37dd6047428e81edf8255be5d27b02fc58d296769412a5bc5a218c231fafe0"
+          "sha256": "2a3fc400641fb84858dd0656176590d9bd4a2551951d963ac3e60e7de20d3e30"
         },
         {
           "path": "fonts/LICENSE",
@@ -391,18 +386,18 @@
         },
         {
           "path": "footer-manifest.json",
-          "bytes": 1906,
-          "sha256": "ed4400edde065520b743740d025e3d60a2c2545cb2982dc87c49f32161817891"
+          "bytes": 1798,
+          "sha256": "0f274f411be74eeee2c84179491005cefe22e2594be0a727240c70856d81d907"
         },
         {
           "path": "game.html",
-          "bytes": 122107,
-          "sha256": "d6db2104caf2247389cf152c9aca5033a4eeb72e5b46160a5cd806bcbcce016b"
+          "bytes": 122119,
+          "sha256": "aea94d5b3484e3b97f304a1fadf2ff56d2b2b27551ccc99b4d06481bff354504"
         },
         {
           "path": "guides.html",
-          "bytes": 25644,
-          "sha256": "c252acbe73df345f0b8f95c27bfe145b9e090b073b19c6b2ce86ab6c2687bb7d"
+          "bytes": 25650,
+          "sha256": "bc258dbe98172647d0e5001cfe44b88a42c55402eeca3da5d5ae79f8e359bf54"
         },
         {
           "path": "images/apple-touch-icon.png",
@@ -666,8 +661,8 @@
         },
         {
           "path": "index.html",
-          "bytes": 280374,
-          "sha256": "15407512ff24f28fe90add82c56ee97fd50381094bf8ad4395c3f82d33402aab"
+          "bytes": 281161,
+          "sha256": "6f86078f7004e2f39fed37b9d0c464bca2f9641cf7b8bf85cce70ae5c5f0002f"
         },
         {
           "path": "lib/achievements.js",
@@ -1541,8 +1536,8 @@
         },
         {
           "path": "llms.txt",
-          "bytes": 4449,
-          "sha256": "cb01f1ad6b48d7e7692534cdbffd7ca5cc87efdd77c281aadff0d40f4bd0653a"
+          "bytes": 4461,
+          "sha256": "af8b686a6f70afa13205d92f3169e0a446bb5f207edefea04ca0eb9b0f4fd0d3"
         },
         {
           "path": "manifest.webmanifest",
@@ -1551,18 +1546,13 @@
         },
         {
           "path": "media.html",
-          "bytes": 27210,
-          "sha256": "24a1db7f1e0606c0f7cb984d9ea7341987e25b4f937af48d5d573118a19477bf"
+          "bytes": 27216,
+          "sha256": "340d1ca2181ecae28c5fec0553c96d7d6f3ee5d7f00117554f843f6c5ca6985d"
         },
         {
           "path": "og/about.png",
           "bytes": 53906,
           "sha256": "27bea889dfcd8cada9e846d0442ec1ae011769b3b081e64610e65761c9a60305"
-        },
-        {
-          "path": "og/contact.png",
-          "bytes": 45724,
-          "sha256": "ade83f5ad90cc7f4d549171e2560f51a3d47e451bd60aac0529e3ac3ac3db67f"
         },
         {
           "path": "og/faq.png",
@@ -1588,11 +1578,6 @@
           "path": "og/media.png",
           "bytes": 45759,
           "sha256": "2c7fd27410f65f6f34b3b8a8525a71e71f261b8f2c88393d23ea80404c17c8a0"
-        },
-        {
-          "path": "og/press.png",
-          "bytes": 43164,
-          "sha256": "1d0e2801cab4c5702ef19f4c90d18fa8f2b0bc05ca10bf59d6071666c777bda8"
         },
         {
           "path": "og/privacy.png",
@@ -1627,17 +1612,12 @@
         {
           "path": "precache-manifest.json",
           "bytes": 29588,
-          "sha256": "1d1843762fc5e5b01289e792108d66e02769368b731cb05802d1dacd9d3a3615"
-        },
-        {
-          "path": "press.html",
-          "bytes": 10323,
-          "sha256": "b46f3a1cb251bb008f5cca6da97d3b7e0b96b03363d0c8f437bbe4ee10f24bbd"
+          "sha256": "43482e68d05c7b6c5abc8add3dc4e40c3fa28e336665c7ce0d30c9b438153fdc"
         },
         {
           "path": "privacy.html",
           "bytes": 14705,
-          "sha256": "e61e21e949f0c8aa314575c3aad2a2dc4e12b993ab025432350ea0d51ea00977"
+          "sha256": "b38ab312cf89f3e729f6259f1fb8f3cef18c3e13f52943339c91653979cc8855"
         },
         {
           "path": "public-identity.json",
@@ -1701,8 +1681,8 @@
         },
         {
           "path": "setup.js",
-          "bytes": 21925,
-          "sha256": "dfcbb155cd9075dc2b524ae70105364dc349f0ba85ebd83f2df4928ba89d0915"
+          "bytes": 22829,
+          "sha256": "3e79d4c8314702ea05b6d62e50aa537d53a15e9fc5f6903d3efafd5239da88da"
         },
         {
           "path": "showcase-league.json",
@@ -1712,7 +1692,7 @@
         {
           "path": "simulation.html",
           "bytes": 13132,
-          "sha256": "b8f608f8864ade4d7b245d26cd8640b78ac7b6a4f1c716d9ca1afa0b842ba351"
+          "sha256": "7c3738cb5bde1789e8ba33ef8e3490003941cb8b906d609ad0a9d80ff6e29528"
         },
         {
           "path": "site.2685f97830.css",
@@ -1726,8 +1706,8 @@
         },
         {
           "path": "sitemap.xml",
-          "bytes": 1837,
-          "sha256": "7771206d2906933fa6d3ee906d9cfff75ff8b8502fa4d0c339f4bf67b60c9e85"
+          "bytes": 1637,
+          "sha256": "f397b4e975741c43f27c21f58e0f0552aceef34f7ce348df63ab86ec5e8ed6d5"
         },
         {
           "path": "src/adapters/persistence/browserSaveStore.js",
@@ -2562,42 +2542,42 @@
         {
           "path": "stats.html",
           "bytes": 12444,
-          "sha256": "0df6509452d0cef365825d741800d468812ea87ecbaa98de46f723ba6c12e3df"
+          "sha256": "e9c73eec38eca5bd92f51a4ba202d26a85d59681ec454c51e7c223a1e2ceae98"
         },
         {
           "path": "status-archive.html",
-          "bytes": 41595,
-          "sha256": "6ee2a695ef1f7feb664b3d98e8f076f5b9928fb864ce34dbe6edfc2d5f6fdcf3"
+          "bytes": 42113,
+          "sha256": "ad37881678730d7f7a5bae3a46d152e1e3889d4472372a543a35aac906916159"
         },
         {
           "path": "status.html",
-          "bytes": 15801,
-          "sha256": "1b458c0d99e4256495bef4e4261bf9d8c15466683f4d0855226852fb6cdc2de5"
+          "bytes": 15098,
+          "sha256": "50350fcb281f4b343ac4a074d885fffb0224bba8f2fc5cdadaa55a4181a311cd"
+        },
+        {
+          "path": "styles.6e3229dfc1.css",
+          "bytes": 182920,
+          "sha256": "6e3229dfc130339c2574abbee6914bf49b69ab1cd3f5f1771be344c8e2a03ef6"
+        },
+        {
+          "path": "styles.710a50cd37.css",
+          "bytes": 46318,
+          "sha256": "710a50cd3733b7ae60a340b8d2f39373eb49634d773936a69ce066dc4723a7db"
         },
         {
           "path": "styles.css",
-          "bytes": 182563,
-          "sha256": "d62bcbd03c6017519c88f7bf41d699f390aa0ea12895c0e3fb81042e36946a8d"
-        },
-        {
-          "path": "styles.d62bcbd03c.css",
-          "bytes": 182563,
-          "sha256": "d62bcbd03c6017519c88f7bf41d699f390aa0ea12895c0e3fb81042e36946a8d"
-        },
-        {
-          "path": "styles.d7ba651b30.css",
-          "bytes": 45958,
-          "sha256": "d7ba651b301889b41bc4956e5782a2c280383c81b5fed468f4e1584f398c8027"
+          "bytes": 182920,
+          "sha256": "6e3229dfc130339c2574abbee6914bf49b69ab1cd3f5f1771be344c8e2a03ef6"
         },
         {
           "path": "sw.js",
           "bytes": 14417,
-          "sha256": "4bf2b959cf40d40e9631b791278378b987aa50e29cc311b39df770db0a96702a"
+          "sha256": "f3878d779f714f4a5071110da3ba695d74bcf0cc0072d26ddc4ab84bf2dab5bc"
         },
         {
           "path": "terms.html",
           "bytes": 7959,
-          "sha256": "88a3291cb40a2b60cc06c67489022725c32129ed19528160edaf049b601cd2d5"
+          "sha256": "584a382ab7c84d313406702c8a796c3fe979ca90b238f999878abd2ca3e7dcf3"
         }
       ],
       "exclusions": [
@@ -2606,21 +2586,21 @@
         "edge-policy-receipt.json"
       ]
     },
-    "deploymentId": "f7836dd7-4ecc-42fc-91d6-459fba0943c2",
+    "deploymentId": "3d64ce3a-9795-4574-bce8-83df2bd201aa",
     "stableUrl": "https://staging.playfranchisearchitect.com",
     "domainStatus": "active",
     "provenance": {
       "status": "verified",
       "checksPassed": 14,
       "checksTotal": 14,
-      "checkedAt": "2026-11-28T00:29:42.551Z"
+      "checkedAt": "2026-11-28T13:10:31.302Z"
     },
     "rollback": {
-      "previousDeploymentId": "3f70e370-99ab-4ef6-9f62-8670a59cc920",
+      "previousDeploymentId": "3e21a5a8-4cc7-4835-bc42-89e7fc6bfef6",
       "available": true
     },
     "verified": true,
-    "observedAt": "2026-11-28T00:29:42.551Z"
+    "observedAt": "2026-11-28T13:10:31.302Z"
   },
   "lastCloseoutAt": "2026-10-27T01:27:00.881Z",
   "performanceAuthority": {
@@ -2656,31 +2636,31 @@
   "releaseAuthority": {
     "schemaVersion": "1.0",
     "kind": "unified-release-authority",
-    "observedAt": "2026-11-28T07:59:02.769Z",
+    "observedAt": "2026-11-28T21:40:41.585Z",
     "status": "verified",
-    "sourceRevision": "aa2eaffc2778d00caabf595c2ec0439feb3b766c",
-    "publicationRevision": "aa2eaffc2778d00caabf595c2ec0439feb3b766c",
+    "sourceRevision": "f58cb3aff8dde6a49b07ba4ffdd1c6a4a13f38f3",
+    "publicationRevision": "f58cb3aff8dde6a49b07ba4ffdd1c6a4a13f38f3",
     "publicationDelta": null,
     "artifactFingerprint": {
       "algorithm": "sha256",
-      "digest": "25411d8f66e684f369725e9637111e59fb7eb6a9c8879e54c25fb94c96aacc3a"
+      "digest": "8ffeaa21339e1250f41886a6cdec3de7115b0a1ae3162f4899526f48682060f2"
     },
     "identities": {
       "staging": {
-        "sourceRevision": "aa2eaffc2778d00caabf595c2ec0439feb3b766c",
-        "artifactDigest": "25411d8f66e684f369725e9637111e59fb7eb6a9c8879e54c25fb94c96aacc3a"
+        "sourceRevision": "f58cb3aff8dde6a49b07ba4ffdd1c6a4a13f38f3",
+        "artifactDigest": "8ffeaa21339e1250f41886a6cdec3de7115b0a1ae3162f4899526f48682060f2"
       },
       "production": {
-        "sourceRevision": "aa2eaffc2778d00caabf595c2ec0439feb3b766c",
-        "artifactDigest": "25411d8f66e684f369725e9637111e59fb7eb6a9c8879e54c25fb94c96aacc3a"
+        "sourceRevision": "f58cb3aff8dde6a49b07ba4ffdd1c6a4a13f38f3",
+        "artifactDigest": "8ffeaa21339e1250f41886a6cdec3de7115b0a1ae3162f4899526f48682060f2"
       },
       "visual": {
-        "sourceRevision": "aa2eaffc2778d00caabf595c2ec0439feb3b766c",
-        "artifactDigest": "25411d8f66e684f369725e9637111e59fb7eb6a9c8879e54c25fb94c96aacc3a"
+        "sourceRevision": "f58cb3aff8dde6a49b07ba4ffdd1c6a4a13f38f3",
+        "artifactDigest": "8ffeaa21339e1250f41886a6cdec3de7115b0a1ae3162f4899526f48682060f2"
       },
       "performance": {
-        "sourceRevision": "aa2eaffc2778d00caabf595c2ec0439feb3b766c",
-        "artifactDigest": "25411d8f66e684f369725e9637111e59fb7eb6a9c8879e54c25fb94c96aacc3a"
+        "sourceRevision": "f58cb3aff8dde6a49b07ba4ffdd1c6a4a13f38f3",
+        "artifactDigest": "8ffeaa21339e1250f41886a6cdec3de7115b0a1ae3162f4899526f48682060f2"
       }
     },
     "checks": [
@@ -2726,12 +2706,12 @@
       "note": "Backend runtime is independently attested and is not collapsed into the static artifact identity."
     },
     "receipts": {
-      "stagingSha256": "b1b5bc32d8c4d192cb5c3a3ccbb6e2126ac586358b9ff02396d29350c2daed1b",
-      "productionSha256": "eda875c8aa4bea98eafa45d9dd4e2396b2727ea0e198be8f70f8a5b5bc82253b",
-      "visualSha256": "c72d67ced39fb678b62fe4295a51f530fc9767737f94dec5b7683a7e640bf629",
-      "performanceSha256": "09563cd2ff3f61032f11bd1cfd560bb12bf3dcb6dc2100fa35e2376291eea87e"
+      "stagingSha256": "30fa23975540869519c8594acfb7dfbf0062509604ee6c7365f1f790d9b18e18",
+      "productionSha256": "5f718c2b0f09114f50a47d144f0f15c1f6d62a35728af5d63202f59a7efe55a5",
+      "visualSha256": "ded5b8c3c9b75552219a4e9cf70c96310dd4eeb1d2ad4f24f5e12cc5ffcb9c7f",
+      "performanceSha256": "8894b48e7218f9698505050176bb05d0acf7620cfe2bac3ded1ecc7aad3299f2"
     },
-    "receiptSha256": "8ddb4a9f6cb01ee51d764f47754b59ebc8780fda071bfe1db793eb8b36616d05"
+    "receiptSha256": "a9135fdf34e3fb90d6fac1bcf9ff9bba0c3a443f9d475a06f22495361014c5b3"
   },
   "launchReady": false,
   "sil": {
@@ -2763,9 +2743,9 @@
   "sessionState": {
     "version": 1,
     "durableSession": 133,
-    "currentFocus": "S133 release at aa2eaffc: Frame Matters (bodies change games, injuries and aging, golden master s133-v9), RAS and body programmes, combine fixes, the default-on anonymous Gridiron Census (schema 4) with a per-scenario board, club game kit with helmets and 3D colour, a downloadable player card, a drive chart, franchise scenarios with archetype codes, steal-or-bust draft stories, a GM legacy across saves, About & Press, a measurables glossary, and a lighter football-first landing page. Launch hold remains founder-run.",
+    "currentFocus": "S133 release at f58cb3af (API at aa2eaffc): Frame Matters (bodies change games, injuries and aging, golden master s133-v9), RAS and body programmes, combine fixes, the default-on anonymous Gridiron Census (schema 4) with a per-scenario board, club game kit with helmets and 3D colour, a downloadable player card, a drive chart, franchise scenarios with archetype codes, steal-or-bust draft stories, a GM legacy across saves, About & Press (press and contact folded in, old URLs 301), a measurables glossary, and a lighter football-first landing page. Detailed sharing is offered before setup as an unticked box. Launch hold remains founder-run: the on-domain email round trip is the one evidence blocker.",
     "nextMilestone": "Read the first Census totals and the landing-to-game ratio; aging curve, helmets and game kit, landing hero, page merges and the Draft Day room are carried.",
-    "lastSessionSummary": "S133 audited (16 items) and shipped all 16 across five verified releases: c7c7c44c, the independent-review fixes at 2cc74c1f, the second wave at a8b46bb3 (aging by frame, game kit and helmets, draft stories, GM legacy, scenario archetypes, landing field strip and screenshot cards) and the third at 14b50e4d (player-card image, About & Press, Census scenario board, saves hidden for new visitors, public stylesheet subset 45 of 178 KB) and the final release at aa2eaffc (measurables glossary and the third-wave review fixes). CI green, staging 14/14 and 10/10, production 10/10, API pulse live, performance verified, owner-approved visual review, authority reconciled, doctor 0 failing."
+    "lastSessionSummary": "S133 audited (16 items) and shipped all 16 across five verified releases: c7c7c44c, the independent-review fixes at 2cc74c1f, the second wave at a8b46bb3 (aging by frame, game kit and helmets, draft stories, GM legacy, scenario archetypes, landing field strip and screenshot cards) and the third at 14b50e4d (player-card image, About & Press, Census scenario board, saves hidden for new visitors, public stylesheet subset 45 of 178 KB) and the final release at aa2eaffc (measurables glossary and the third-wave review fixes). A follow-up release at f58cb3af folded press and contact into About & Press, offered detailed sharing before setup, and measured injuries by frame over ten seasons. CI green, staging 14/14 and 10/10, production 10/10, API pulse live, performance verified, owner-approved visual review, authority reconciled, doctor 0 failing."
   },
   "partialCloseout": {
     "session": 117,

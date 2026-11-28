@@ -51,6 +51,12 @@
       "projectImpact": "Players and agents can look up every body measurement and score the game uses, and the player card reads clearly for every club.",
       "ecosystemImpact": "A glossary held to the engine by a test is a reusable pattern: public copy that cannot drift from the code it explains.",
       "evidence": "aa2eaffc; CI 46088087941; API 46110633548; Pages 46116105991; production and staging 10/10; live CSP admits Turnstile; review 7 fixed, round 2 pass; doctor 0 failing."
+    },
+    {
+      "title": "Press and contact on About & Press; the sharing choice before setup; injuries by frame measured",
+      "projectImpact": "One page answers who made the game and how to reach them, and a new player chooses detailed sharing before the first league instead of after a season. Injuries now have a measured link to body frame.",
+      "ecosystemImpact": "An offer counts as seen only when the visitor acted on it, and an engine claim is measured over ten seasons before it is published.",
+      "evidence": "f58cb3af; CI 46148300817; Pages 46184909518; production and staging 10/10; /press.html and /contact.html 301 live; reports/s133-frame-injury-probe.json; review 7 fixed, round 2 pass; visual 206 captures owner-approved; doctor 0 failing."
     }
   ]
 }
