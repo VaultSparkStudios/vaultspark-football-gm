@@ -764,6 +764,11 @@
           "at": "2026-11-26T03:00:00Z",
           "status": "shipped",
           "note": "Shipped by page type rather than by screen: the build emits the part of styles.css that public pages can use (45 KB of 178 KB minified, source order kept, so the cascade is unchanged) and the landing page inlines it; the game keeps the full sheet byte for byte. No large screen-specific block exists (largest prefix group 2.4 KB), so a per-screen split would save little and reorder the game's cascade. Pixel parity: every public page in both themes at 1366 and 390 matched the full sheet except screenshots still decoding. Boot JS unchanged at 649,989."
+        },
+        {
+          "at": "2026-11-29T00:00:00Z",
+          "status": "shipped",
+          "note": "The studio owner chose to keep the stylesheet as shipped (public pages load a 45 KB subset of the 178 KB sheet) and declined a per-screen split of the game sheet: the largest screen-only block is 2.4 KB and a lazy split can reorder the cascade."
         }
       ]
     },
