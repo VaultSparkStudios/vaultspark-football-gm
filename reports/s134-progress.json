@@ -3,7 +3,7 @@
   "nativeGoal": "01a234cd-c3e2-7261-9966-05008813e1ee",
   "goalCreatedAt": 1796182242,
   "sessionStartHead": "a3f46670610397848bb3f8145537c799df78f255",
-  "phase": "candidate verification before staging and push",
+  "phase": "local acceptance passed; immutable candidate commit then staging",
   "scope": "Fresh full arc, all six selected audit outcomes at L2, direct main push, staging and production deployment. No public launch or lifecycle transition.",
   "audit": "docs/AUDIT_2026-12-02_SESSION134.json",
   "implementationAccepted": false,
@@ -17,7 +17,7 @@
     "realismCheckpoints": "7/7 including actual season and restored next-week/RNG parity; final hash-scope controls4/4",
     "smoke": "reports/s134-smoke-verification.json",
     "visuals": "41 before/after/local iteration PNGs, every relevant theme/viewport reviewed; final immutable hosted matrix pending",
-    "localStudio": "Latest running direct native71-file shard; earlier473/474 failed only uncatalogued new captures, ledger now refreshed",
+    "localStudio": "481/481 current native71-file shard passed directly; full hosted CI separate.",
     "review": "Independent code and actual pixel review passed; no unresolved findings"
   },
   "next": [

@@ -1,0 +1,28 @@
+{
+  "session": 134,
+  "scope": "Current working-tree implementation before immutable candidate commit; Studio-only plus focused acceptance, not full hosted candidate CI.",
+  "studio": {
+    "passed": 481,
+    "total": 481,
+    "failed": 0,
+    "testSurfaceDigest": "2dd165cb5488eb46af0a515087a69f4760a7447a52f809ab4da46031c14a0f6f",
+    "generatedAt": "2026-12-02T04:24:25.152Z"
+  },
+  "browser": {
+    "passed": 20,
+    "total": 20,
+    "scope": "Current native theme and weekly suite; actual first season, server/client, stale async and mobile tests."
+  },
+  "realism": {
+    "passed": 7,
+    "total": 7,
+    "scope": "Actual short parity and checkpoint controls; hosted continuous24 sample still pending."
+  },
+  "remaining": [
+    "Exact candidate hosted CI11 required jobs",
+    "Hosted continuous24 terminal report",
+    "Staging/production frontend and backend deployment",
+    "Canonical immutable full visual and performance receipts",
+    "Final closeout and record push"
+  ]
+}

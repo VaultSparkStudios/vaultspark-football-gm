@@ -553,6 +553,11 @@
           "at": "2026-12-02T04:03:27.246Z",
           "status": "implementation-verified",
           "note": "Native authority checker passes after removing two forbidden ignored startup helpers. Strict empty/unknown admission and one-time recorder controls added. Recipient selector reads native test tree; independent real Git controls3/3 pass. Full Studio and smoke termination remain pending; typed implementation evidence does not complete final acceptance."
+        },
+        {
+          "at": "2026-12-02T04:24:25.153Z",
+          "status": "implementation-verified",
+          "note": "Current full native Studio481/481 passed; staged security174 files clean, supply baseline43 pinned references clean. Native hook v12 installed and checked complete; explicit install-age gate also applies in runtime Docker build. Immutable hosted and release acceptance still pending."
         }
       ]
     },
@@ -603,6 +608,11 @@
           "at": "2026-12-02T04:03:27.253Z",
           "status": "implementation-verified",
           "note": "Existing action tags pinned through official GitHub refs (no version upgrades), npm script suppression and cooldowns added; explicit registry publish-age gate covers locked versions because npm11.9 ignores declaration. Isolated npm-ci installs21/audits22 with0vulnerabilities and isolated esbuild builds actual app. Independent hook controls pass; committed baseline/hook installation and release pending."
+        },
+        {
+          "at": "2026-12-02T04:24:25.159Z",
+          "status": "implementation-verified",
+          "note": "Current full native Studio481/481 passed; staged security174 files clean, supply baseline43 pinned references clean. Native hook v12 installed and checked complete; explicit install-age gate also applies in runtime Docker build. Immutable hosted and release acceptance still pending."
         }
       ]
     }
@@ -636,5 +646,5 @@
     "cloudflareReference": "https://developers.cloudflare.com/pages/configuration/rollbacks/"
   },
   "generatedAt": "2026-12-02T03:41:59.904Z",
-  "executionUpdatedAt": "2026-12-02T04:17:37.868Z"
+  "executionUpdatedAt": "2026-12-02T04:24:25.159Z"
 }
