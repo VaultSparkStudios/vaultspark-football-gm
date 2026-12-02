@@ -2,7 +2,7 @@
   "session": "S133",
   "date": "2026-11-25",
   "repo": "franchise-architect",
-  "headline": "The studio asked for bodies that matter, wingspan, a football-first site and anonymous counts by default; all sixteen audit items shipped across four verified releases, ending at 14b50e4d, with hosted CI catching the defects local runs missed before each went live.",
+  "headline": "Recovered the final S133 release record through f58cb3af; live staging and production identities agree. No new product change.",
   "items": [
     {
       "title": "Frame Matters: a player's body changes games and injuries",
@@ -57,6 +57,18 @@
       "projectImpact": "One page answers who made the game and how to reach them, and a new player chooses detailed sharing before the first league instead of after a season. Injuries now have a measured link to body frame.",
       "ecosystemImpact": "An offer counts as seen only when the visitor acted on it, and an engine claim is measured over ten seasons before it is published.",
       "evidence": "f58cb3af; CI 46148300817; Pages 46184909518; production and staging 10/10; /press.html and /contact.html 301 live; reports/s133-frame-injury-probe.json; review 7 fixed, round 2 pass; visual 206 captures owner-approved; doctor 0 failing."
+    }
+  ],
+  "honestyLedger": [
+    {
+      "title": "Recovery scope",
+      "evidence": "Historical CI and image approvals are retained as historical; Dec 2 doctor and live health readback are fresh. Launch remains on hold."
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Public launch hold",
+      "evidence": "Email round trip and founder lifecycle approval remain separate from technical deployment."
     }
   ]
 }

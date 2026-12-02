@@ -1,6 +1,6 @@
 # Closeout Brief — franchise-architect — S133
 
-> The studio asked for bodies that matter, wingspan, a football-first site and anonymous counts by default; all sixteen audit items shipped across four verified releases, ending at 14b50e4d, with hosted CI catching the defects local runs missed before each went live.
+> Recovered the final S133 release record through f58cb3af; live staging and production identities agree. No new product change.
 
 ## Shipped
 
@@ -20,11 +20,11 @@
 
 ## Blockers
 
-- No blockers recorded.
+- **Public launch hold**: Email round trip and founder lifecycle approval remain separate from technical deployment.
 
 ## Honesty Ledger
 
-- No declined or rejected items recorded.
+- **Recovery scope**: Historical CI and image approvals are retained as historical; Dec 2 doctor and live health readback are fresh. Launch remains on hold.
 
 ## Proof
 

@@ -114,3 +114,7 @@ S133: audit (16 items) and implementation: Frame Matters in the sim, injuries an
 ---
 
 Older entries are retained verbatim in `logs/archive/WORK_LOG.archive.md`. Nothing is summarised or removed on the way; the live file holds the working set only (newest 10 entries), so a reader does not pay for the whole project's history to learn what is true this week.
+
+## 2026-12-02 — S133 recovery
+
+Recovered the final S133 closeout anchor; live staging and production f58cb3af, artifact 8ffeaa21, doctor 0 blocking failures. Prior detailed release evidence stays in LATEST_HANDOFF; no fresh product outcome claimed.

@@ -181,3 +181,7 @@ Studio decision: anonymous league totals (the Gridiron Census) are on by default
 A player's frame changes games through bounded edges against centres measured from the live league each game, never constants, and draws no random numbers. The separate aging curve for physical ratings is deferred, because shifting which ratings absorb development moves overall and needs its own parity window.
 
 Pages that repeated other pages were folded into them with 301s rather than kept as thin destinations. Portraits remain byte-identical to saved looks unless club colours are passed.
+
+## 2026-12-02 — S133 recovery — Preserve the stylesheet decision
+
+The owner's 2026-11-29 decision keeps the shipped public stylesheet subset and the full game stylesheet. The per-screen split is closed, not carried. This recovery changes records only; no launch or lifecycle approval is inferred.

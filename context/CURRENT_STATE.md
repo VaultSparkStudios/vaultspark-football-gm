@@ -164,3 +164,7 @@ Four selected S121 outcomes are implemented and live at5410b8b5: persistent sess
 ---
 
 Older entries are retained verbatim in `context/archive/CURRENT_STATE.archive.md`. Nothing is summarised or removed on the way; the live file holds the working set only (newest 10 entries), so a reader does not pay for the whole project's history to learn what is true this week.
+
+## 2026-12-02 — S133 recovery
+
+Final S133 follow-up is live at f58cb3af, artifact 8ffeaa21: About & Press fold, the pre-setup sharing choice and the frame-injury measurement. See LATEST_HANDOFF for the release narrative. The per-screen stylesheet split was declined by the owner. Live authority and doctor rechecked during recovery; no product change made.

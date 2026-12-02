@@ -5,11 +5,11 @@
   "status": "active",
   "health": "yellow",
   "currentFocus": "S133 release at f58cb3af (API at aa2eaffc): Frame Matters (bodies change games, injuries and aging, golden master s133-v9), RAS and body programmes, combine fixes, the default-on anonymous Gridiron Census (schema 4) with a per-scenario board, club game kit with helmets and 3D colour, a downloadable player card, a drive chart, franchise scenarios with archetype codes, steal-or-bust draft stories, a GM legacy across saves, About & Press (press and contact folded in, old URLs 301), a measurables glossary, and a lighter football-first landing page. Detailed sharing is offered before setup as an unticked box. Launch hold remains founder-run: the on-domain email round trip is the one evidence blocker.",
-  "nextMilestone": "Read the first Census totals and the landing-to-game ratio; aging curve, helmets and game kit, landing hero, page merges and the Draft Day room are carried.",
+  "nextMilestone": "Fresh beta-readiness audit and selected implementation, staging and production verification. Public launch remains separate.",
   "blockers": [
     "Launch HOLD — email-delivery-unverified, founder-approval-unverified, lifecycle-authority-unverified."
   ],
-  "lastUpdated": "2026-11-28",
+  "lastUpdated": "2026-12-02",
   "lifecycle": "deployed",
   "audience": "public-unlaunched",
   "type": "game",
@@ -22,12 +22,12 @@
     "protocol": "oidc-authorization-code-s256-pkce",
     "migrationPosture": "passport-v1-artifacts-removed; relying-party registration and end-to-end verification still required"
   },
-  "truthAuditStatus": "S132 nineteen of twenty audit outcomes and the matching frontend/API release are verified at 75829192. Broader readiness, player, financial and adoption outcomes remain unmeasured.",
-  "truthAuditLastRun": "2026-11-19",
+  "truthAuditStatus": "S133 released at f58cb3af (artifact 8ffeaa21). Recovery on 2026-12-02 independently read live staging and production health; doctor 0 blocking failures. Historical CI and visual evidence remain scoped to S133; launch and player outcomes unmeasured.",
+  "truthAuditLastRun": "2026-12-02",
   "ignisScore": 41418,
   "ignisGrade": "FORGE",
   "ignisLastComputed": "2026-11-13",
-  "testSuiteStatus": "S132 exact-source hosted CI 7/7 at 7f389bdd (run 44300045275: core, runtime, sim:contract, sim:realism, long, studio, browser). The first run on 648e1be4 failed two browser tests, fixed before the candidate.",
+  "testSuiteStatus": "S133 historical exact-source CI run 46148300817 passed; recovery studio shard running, not yet passing.",
   "testsPassing": null,
   "testsTotal": null,
   "session8Summary": {
@@ -85,11 +85,10 @@
   "lastAgent": "codex",
   "sessionMode": "builder",
   "lastVerification": {
-    "session": 132,
-    "sourceRevision": "7f389bdd8e5dfd5d3462c08e4d71f4a93afe1d80",
-    "artifactDigest": "bc7e1e3f45b7c7dd8f3c761ad070cde42cbe0b050298c8f098ec1715e94da081",
-    "acceptance": "reports/s132-release-acceptance.json",
-    "scope": "S132 technical release verified on staging, production and the API."
+    "session": 133,
+    "sourceRevision": "f58cb3aff8dde6a49b07ba4ffdd1c6a4a13f38f3",
+    "artifactDigest": "8ffeaa21339e1250f41886a6cdec3de7115b0a1ae3162f4899526f48682060f2",
+    "scope": "2026-12-02 recovery live health readback on staging and production plus doctor; historical release receipts are not a fresh full-suite run."
   },
   "silScoreV3MigratedAt": "2026-04-21",
   "modelTier": "codex-1m",
@@ -116,14 +115,14 @@
   },
   "silImpact": 0,
   "silImpactMax": 1000,
-  "silHealth": 511,
+  "silHealth": 504,
   "silHealthMax": 1000,
   "doctorScore": {
     "blockingFailing": 0,
     "total": 12,
     "failing": 0,
     "score": 100,
-    "date": "2026-11-28",
+    "date": "2026-12-02",
     "passing": 12,
     "warning": 0,
     "checks": []
@@ -2744,7 +2743,7 @@
     "version": 1,
     "durableSession": 133,
     "currentFocus": "S133 release at f58cb3af (API at aa2eaffc): Frame Matters (bodies change games, injuries and aging, golden master s133-v9), RAS and body programmes, combine fixes, the default-on anonymous Gridiron Census (schema 4) with a per-scenario board, club game kit with helmets and 3D colour, a downloadable player card, a drive chart, franchise scenarios with archetype codes, steal-or-bust draft stories, a GM legacy across saves, About & Press (press and contact folded in, old URLs 301), a measurables glossary, and a lighter football-first landing page. Detailed sharing is offered before setup as an unticked box. Launch hold remains founder-run: the on-domain email round trip is the one evidence blocker.",
-    "nextMilestone": "Read the first Census totals and the landing-to-game ratio; aging curve, helmets and game kit, landing hero, page merges and the Draft Day room are carried.",
+    "nextMilestone": "Fresh beta-readiness audit and selected implementation, staging and production verification. Public launch remains separate.",
     "lastSessionSummary": "S133 audited (16 items) and shipped all 16 across five verified releases: c7c7c44c, the independent-review fixes at 2cc74c1f, the second wave at a8b46bb3 (aging by frame, game kit and helmets, draft stories, GM legacy, scenario archetypes, landing field strip and screenshot cards) and the third at 14b50e4d (player-card image, About & Press, Census scenario board, saves hidden for new visitors, public stylesheet subset 45 of 178 KB) and the final release at aa2eaffc (measurables glossary and the third-wave review fixes). A follow-up release at f58cb3af folded press and contact into About & Press, offered detailed sharing before setup, and measured injuries by frame over ten seasons. CI green, staging 14/14 and 10/10, production 10/10, API pulse live, performance verified, owner-approved visual review, authority reconciled, doctor 0 failing."
   },
   "partialCloseout": {
