@@ -3,7 +3,7 @@
 <!-- fast-boot-valid-until: next session if within 24h -->
 <!-- brief-coherent: true -->
 <!-- lifecycle-authority-fingerprint: 06c3f662e849c4b7 -->
-<!-- genius-authority-fingerprint: 88e396d088c22ec3 -->
+<!-- genius-authority-fingerprint: b626d3ffffb36dab -->
 <!-- session-authority: committed=S134 · SIL=S134 · status=S134 · handoff=S134; divergent=false -->
 
 # Startup Brief — Franchise Architect: Football
@@ -67,10 +67,10 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ CONTEXT METER ═══════════════════════════════════════════════╗
-║  ✓  █████████████████░░░░░░░   72% used                          ║
-║     196,537 / 272,000 tok  ·  codex/codex-272k  ·  measured+heu  ║
-║     ~98,269 tok/turn  ·  cache 50%  ·  0 turns to compact        ║
-║     Verdict: WARN_COMPACT_SOON  ← act now                        ║
+║  ✓  █░░░░░░░░░░░░░░░░░░░░░░░    5% used                          ║
+║     13,912 / 272,000 tok  ·  codex/codex-272k  ·  measured+heur  ║
+║     ~6,956 tok/turn  ·  cache 50%  ·  33 turns to compact        ║
+║     Verdict: CONTINUE                                            ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ SIGNALS ═════════════════════════════════════════════════════╗
@@ -89,7 +89,7 @@
 ║  ✓  Templates     v3.3 aligned                                   ║
 ║  —  Revenue sig.  prelaunch · not applicable                     ║
 ║  ✓  Deploy gaps   no gaps (run: ops deploy-gaps)                 ║
-║  ✓  Doctor        12/12 (100%)  ·  2026-12-02  ✓                 ║
+║  ⛔  Doctor        9/12 (75%)  ·  3 failing                       ║
 ║  ✓  Cost          Max flat-rate · $0.00/7d notional · no alarm   ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -109,13 +109,18 @@
 ╔══ MOMENTUM METER ══════════════════════════════════════════════╗
 ║  Velocity:   ▁▁▁▁▁  4→  (last 5 sessions)                        ║
 ║  Intent:     80% achieved last 5                                 ║
-║  Streak:     ✓ 1 consecutive achieved-intent session             ║
+║  Streak:     — (last intent not achieved)                        ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ GENIUS HIT LIST ═════════════════════════════════════════════╗
-║  ✓ queue exhausted · source: AUDIT_2026-12-02_SESSION134.json    ║
-║  Closed: 6 · Open: 0                                             ║
-║  All 6 live-premise-verified audit items are done.               ║
+║  ✓ cache source: AUDIT_2026-12-02_SESSION135.json                ║
+║                                                                  ║
+║  #1 · 🔥 · bounded-raw-integrity                                 ║
+║  Complete raw numeric scans in bounded, cycle-safe passes        ║
+║                                                                  ║
+║  #2 · 🔥 · checkpoint-raw-coverage                               ║
+║  Carry raw integrity coverage through every realism checkpoint   ║
+║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ```
