@@ -1,47 +1,48 @@
-<!-- generated-by: scripts/render-closeout-board.mjs v1.0 -->
-<!-- generated-at: 2026-12-02 (Session 133 closeout) -->
+<!-- generated-by: scripts/render-closeout-board.mjs v1.1 -->
+<!-- generated-at: 2026-12-02 (Session 134 closeout) -->
 
 # Closeout Status Board — Franchise Architect: Football
 
 ```
-╔══ SESSION CLOSEOUT · Franchise Architect: Football · S133 ═════╗
-║  Date: 2026-12-02  ·  SIL: 604/1000  ·  Velocity: 12 →           ║
+╔══ SESSION CLOSEOUT · Franchise Architect: Football · S134 ═════╗
+║  Date: 2026-12-02  ·  SIL: 612/1000  ·  Velocity: 4 →            ║
 ║  Mode: BUILDER  ·  Agent: codex                                  ║
+║  Autopilot: proven (S134)                                        ║
 ║  Live:  preview  →  https://playfranchisearchitect.com/          ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ WHAT SHIPPED · last 5 commits ═══════════════════════════════╗
+║  ✓ [SIL] S134 closeout: six outcomes and verified technical rel  ║
+║  ✓ [S134] Record current local acceptance and pending release w  ║
+║  ✓ [S134] Comparable weekly challenges, compressed cloud saves   ║
+║  ✓ [S133] Recover final release closeout record and verificatio  ║
 ║  ✓ [SIL] Record the owner's decision to keep the stylesheet as   ║
-║  ✓ [SIL] Record the f58cb3af release: About & Press fold and pr  ║
-║  ✓ [S133] The pre-setup sharing box reads as a sentence, not a   ║
-║  ✓ [SIL] Refresh the S133 startup brief                          ║
-║  ✓ [SIL] Measure injuries by frame; record the launch-hold evid  ║
 ╚════════════════════════════════════════════════════════════════╝
-╔══ SCORES · SIL 604/1000 ═══════════════════════════════════════╗
-║    Dev Health         86   █████████░                            ║
+╔══ SCORES · SIL 612/1000 ═══════════════════════════════════════╗
+║    Dev Health         88   █████████░                            ║
 ║    Alignment          88   █████████░                            ║
 ║    Momentum           82   ████████░░                            ║
 ║    Engagement         66   ███████░░░                            ║
-║    Process Qual       62   ██████░░░░                            ║
+║    Process Qual       66   ███████░░░                            ║
 ║    Coherence          58   ██████░░░░                            ║
 ║    Security           74   ███████░░░                            ║
 ║    Ecosystem          20   ██░░░░░░░░                            ║
 ║    Capital            0    ░░░░░░░░░░                            ║
-║    Automation         68   ███████░░░                            ║
+║    Automation         70   ███████░░░                            ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ WRITE-BACK STATUS ═══════════════════════════════════════════╗
-║  ✓ context/CURRENT_STATE.md                                      ║
-║  · context/TASK_BOARD.md                                         ║
+║  · context/CURRENT_STATE.md                                      ║
+║  ✓ context/TASK_BOARD.md                                         ║
 ║  · context/LATEST_HANDOFF.md                                     ║
-║  ✓ logs/WORK_LOG.md                                              ║
-║  ✓ context/DECISIONS.md                                          ║
-║  ✓ context/SELF_IMPROVEMENT_LOOP.md                              ║
+║  · logs/WORK_LOG.md                                              ║
+║  · context/DECISIONS.md                                          ║
+║  · context/SELF_IMPROVEMENT_LOOP.md                              ║
 ║  · docs/CREATIVE_DIRECTION_RECORD.md                             ║
 ║  · context/TRUTH_AUDIT.md                                        ║
 ║  ✓ context/PROJECT_STATUS.json                                   ║
-║  ✓ agent memory (~/.codex or ~/.claude project memory)           ║
+║  · agent memory (~/.claude/projects/<slug>/memory/)              ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ GIT STATUS ══════════════════════════════════════════════════╗
-║  Changes: 41 files  ·  M:21 A:0 D:0 ?:20                         ║
+║  Changes: 7 files  ·  M:6 A:0 D:0 ?:1                            ║
 ║  Ahead: 0  ·  Behind: 0                                          ║
 ║  Branch: main                                                    ║
 ╚════════════════════════════════════════════════════════════════╝
@@ -50,18 +51,18 @@
 ║  Live:     https://playfranchisearchitect.com/  ·  preview/FORG  ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ POST-SESSION SIGNALS ════════════════════════════════════════╗
-║  Doctor:        12/12                                            ║
+║  Doctor:        11/12                                            ║
 ║  Compliance:    37/37                                            ║
-║  Tests:         441/441 · STALE                                  ║
-║  IGNIS:         19d ago                                          ║
-║  Truth:         S133 released at f58cb3af (artifact 8ffeaa21).   ║
-║  Sanitization:  34d ago                                          ║
+║  Tests:         ⛔ suite RED — 2990/2995 assertions (2026-12-02T  ║
+║  Validation:    changed-fresh                                    ║
+║  IGNIS:         0d ago                                           ║
+║  Truth:         S134 exact technical release verified; actual24  ║
+║  Sanitization:  0d ago                                           ║
+║  shells:        5 started · 5 closed · 0 running                 ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ NEXT SESSION ════════════════════════════════════════════════╗
-║  #1: Latest audit exhausted; run /audit for a fresh live-code p  ║
-║      Latest audit has no open ranked items; run /audit for a ne  ║
-║      ↳ node scripts/ops.mjs genius-list                          ║
+║  (no genius cache — run `node scripts/cache-genius-list.mjs`)    ║
 ╚════════════════════════════════════════════════════════════════╝
 ```
 
-*Generated by `scripts/render-closeout-board.mjs v1.0`*
+*Generated by `scripts/render-closeout-board.mjs v1.1`*

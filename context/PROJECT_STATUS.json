@@ -119,18 +119,25 @@
   "silHealth": 612,
   "silHealthMax": 1000,
   "doctorScore": {
-    "blockingFailing": 0,
+    "blockingFailing": 1,
     "total": 12,
-    "failing": 0,
-    "score": 100,
+    "failing": 1,
+    "score": 92,
     "date": "2026-12-02",
-    "passing": 12,
+    "passing": 11,
     "warning": 0,
-    "checks": []
+    "checks": [
+      {
+        "id": "release-authority-git-head-covered-by-publication",
+        "status": "failing",
+        "blocking": true,
+        "detail": "HEAD dd56756db2d64b8d176fd8a49fe2885b1dbee227 is not covered by live production f8f11726da8b1b4f589c5f352f8d0b0efdf3da15"
+      }
+    ]
   },
   "complianceScore": 37,
   "complianceTotal": 37,
-  "sanitizationLastCleared": "2026-10-29",
+  "sanitizationLastCleared": "2026-12-02",
   "lastVerificationAt": "2026-12-02",
   "stagingType": "cloudflare-pages",
   "stagingUrl": "https://staging.playfranchisearchitect.com",
@@ -3126,7 +3133,7 @@
       "One week is advanced in each isolated local browser franchise; no analytics consent is granted, account created or share transmitted."
     ]
   },
-  "velocity": 5,
+  "velocity": 4,
   "technicalDebtTrend": "decreasing",
   "closeoutExecution": {
     "session": 128,
@@ -3154,7 +3161,7 @@
     "finalContainingReceiptPublicationVerified": false,
     "nativeCompletionGuard": "Before native goal completion verify the final containing receipt commit on remote main, exact ancestor receipt bytes and current canonical derived surfaces in a clean project worktree with a fresh zero-owned-jobs observation; then release ONLY the original goal-bound S128 lock (start 2026-10-29T05:57:59.205Z, startHead a8220ea9736da857b0d1d558f70e52d769fef090). This receipt cannot attest to its own containing publication or lock release."
   },
-  "silVelocity": 12,
+  "silVelocity": 4,
   "historicalTestShardReceipt": {
     "canonicalCommand": "npm test",
     "shards": [
@@ -3520,9 +3527,9 @@
     }
   ],
   "sanitizationEvidence": {
-    "session": 128,
-    "receipt": "reports/s128-final-staged-security.json",
-    "scope": "Actual initial containing closing-metadata staged blobs/settings checked. Final formal-receipt descendants require their own fresh staged scan before publication."
+    "session": 134,
+    "receipt": "reports/s134-staged-security.json",
+    "scope": "335 actual staged blobs clean, settings check clean, native outgoing-commit security3/3 passed. Final receipt descendants scanned again before push."
   },
   "s129Closeout": {
     "session": 129,
@@ -3608,10 +3615,11 @@
   "silRollingAveragesSource": "Native rendered unique-session SIL live/archive, calibration1-3excluded",
   "sessionShellHygiene": {
     "session": 134,
-    "started": 4,
-    "closed": 4,
+    "started": 5,
+    "closed": 5,
     "running": 0,
-    "enumeratedAt": "2026-12-02T07:21:17.440Z",
-    "scope": "Final tracked closeout exec cells60376,67710,47354 and independent reviewer57test run all terminal. Earlier session-owned workers also confirmed closed; complete historical start count unmeasured."
-  }
+    "enumeratedAt": "2026-12-02T07:29:18.544Z",
+    "scope": "Completed tracked closeout cells60376,67710,47354,20972 and independent reviewer test run. Complete earlier historical launch count unmeasured; earlier owned workers confirmed terminal."
+  },
+  "testsLastRunMode": "changed-current-studio"
 }

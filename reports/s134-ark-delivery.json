@@ -1,0 +1,24 @@
+{
+  "session": 134,
+  "observedAt": "2026-12-02T07:22:43.282Z",
+  "status": "shipped",
+  "transport": "signed Studio Ark",
+  "recipient": "vaultspark-studio-ops",
+  "result": "✓ shipped session-impact-summary → vaultspark-studio-ops  id=01K8QQ4NM92AA1E342AFA2DF52  sig=ef848bc33d5d…\n  msg: inform P2 thread=t-f3e7d808060d760a due=2026-12-09T07:22:43.240Z",
+  "adoption": "not claimed",
+  "payload": {
+    "sessionId": "134",
+    "slug": "franchise-architect-football",
+    "headline": "Fairer weekly challenges, recoverable cloud saves and a verified football game release",
+    "bullets": [
+      "Six selected outcomes accepted; exact application f8f11726 deployed to staging and production with matching API.",
+      "CI11/11 passed. Continuous24-season sample completed; two QB career misses and incomplete capped numeric coverage remain recorded.",
+      "Cloud recovery bounds, lazy boot headroom and pinned supply-chain controls verified."
+    ],
+    "synopsis": "This fresh arc completed six selected technical outcomes and verified staging and production. The full career diagnostic retains its calibration and numeric-coverage findings. Public launch approval and measured player outcomes remain separate.",
+    "owner": "franchise-architect-football",
+    "artifact": "reports/s134-release-acceptance.json",
+    "dependency": "No recipient implementation requested",
+    "acceptance": "CI11/11, each origin14/14, source-bound continuous24 sample; delivery does not prove adoption."
+  }
+}

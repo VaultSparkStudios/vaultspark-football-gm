@@ -93,9 +93,8 @@
   "visualReceipt": "docs/visual-qa/LATEST.json",
   "performanceReceipt": "docs/performance/LATEST.json",
   "rollback": "reports/s134-release-rollback.json",
-  "remainingArcAcceptance": [
-    "Guarded closing-record publication and final remote readback; see reports/s134-closeout-completion.json"
-  ],
+  "remainingArcAcceptance": [],
   "scope": "Verified technical deployment of this invocation exact application candidate. Broader player outcomes, public launch and lifecycle approval remain unverified; those are not relabeled as selected arc outcomes.",
-  "continuousSampleAcceptance": "reports/s134-realism-acceptance.json"
+  "continuousSampleAcceptance": "reports/s134-realism-acceptance.json",
+  "closeoutCompletion": "reports/s134-closeout-completion.json"
 }

@@ -1,6 +1,6 @@
 {
   "session": 134,
-  "status": "checks-verified-publication-pending",
+  "status": "verified-complete",
   "preparedAt": "2026-12-02T07:21:17.459Z",
   "selectedOutcomes": 6,
   "shipped": 6,
@@ -32,5 +32,11 @@
   "nativeEquivalent": "Recipient native phases; owner generic autopilot refuses foreign mutation. Missing recipient supply scan path failed; corrected to owner read-only scanner with exact registered --repo.",
   "archiveGuard": "reports/s134-ledger-preservation.json",
   "publicLaunch": "Not claimed",
-  "publication": "Containing push and remote readback recorded after actual execution"
+  "publication": "Actual containing main push verified by fetch and HEAD...origin/main0/0. This receipt-only descendant is guarded by native pre-push and remote readback before native goal completion.",
+  "observedAt": "2026-12-02T07:29:18.558Z",
+  "containingCommit": "dd56756db2d64b8d176fd8a49fe2885b1dbee227",
+  "signedImpact": "reports/s134-ark-delivery.json",
+  "lockRelease": "Original S134 lock identity verified and removed by this finalization invocation",
+  "releaseCurrency": "Native doctor on containing closeout commit confirms allowed receipt-only descendant covers unchanged deployed application.",
+  "remainingSelectedOutcomes": 0
 }

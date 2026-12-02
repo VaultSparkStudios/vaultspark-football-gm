@@ -5,7 +5,7 @@ Session Intent: fresh full arc; audit beta reliability, implement the six select
 - [x] Wave 1: recover S133 record at a3f46670; start and bind S134; fresh six-outcome audit and candidate admission, premises 6/6 before edits.
 - [x] Wave 2: code/browser acceptance for the six selected implementations, current Studio484/484, focused browser20/20 and required candidate CI11/11. Five final audit outcomes are shipped; the continuous24 outcome remains pending its terminal sample.
 - [x] Wave 3: exact candidate CI11/11, continuous24/24 sample, independent staging14/14, frontend/API production deployment and14/14 readback,272 inspected images and hosted performance verified. Calibration/numeric findings remain separate future work.
-- [ ] Wave 4: canonical ordered write-back, final audit dispositions, memory, closeout visuals, security scan, main push and native completion audit.
+- [x] Wave 4: ordered write-back, six shipped dispositions, memory/intelligence, reviewed visuals, doctor0, current Studio487/487, staged security, independent review, containing main push/readback and signed Ark delivery verified. Final receipt publication is separately read back before native completion.
 
 
 ## S134 future follow-ups — unselected
