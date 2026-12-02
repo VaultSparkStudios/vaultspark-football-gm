@@ -1,0 +1,65 @@
+{
+  "session": 134,
+  "observedAt": "2026-12-02T07:21:37.095Z",
+  "verified": true,
+  "head": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+  "rows": [
+    {
+      "file": "context/DECISIONS.md",
+      "archiveFile": "context/archive/DECISIONS.archive.md",
+      "entriesVerified": 19,
+      "beforeSha256": "3f8b582149b383d398b576b6192c2c6ccc3bc0a32dc19d95dc5c331bce2f01e4",
+      "liveSha256": "7e8e5c0a81326b5d2eae76637d1a8db7c9e0bc1b0b2019f319cee3f9b99e732e",
+      "archiveSha256": "07ef890a0aee749a75b1f88eb734a8985b2c92873794154dcdf11ff451a8ef0d"
+    },
+    {
+      "file": "context/TRUTH_AUDIT.md",
+      "archiveFile": "context/archive/TRUTH_AUDIT.archive.md",
+      "entriesVerified": 16,
+      "beforeSha256": "b75ab8d60bc8f02790e43c5fd02630057b3aecc569dd03775dc4fcf569cdd5fc",
+      "liveSha256": "f61c48e8e42b361193243a69cc74883b066c201d79f0b95730d6e9bb2ccc8fde",
+      "archiveSha256": "45d37adab5dbdc7178885fb0b3ffd739ae835544a8ed0fbd33d5b9919f7e53e3"
+    },
+    {
+      "file": "context/SELF_IMPROVEMENT_LOOP.md",
+      "archiveFile": "context/archive/SELF_IMPROVEMENT_LOOP.archive.md",
+      "entriesVerified": 18,
+      "beforeSha256": "552835f902c5bad0198617d913b22d7aa643a22ec3d08c4eec9668671b291595",
+      "liveSha256": "2c84f09de34da225ad93d7bd541a6aa4b324c6d1510c20a890304acda2b2289c",
+      "archiveSha256": "1b098c846b8689d610bb244ed8714b1c6819231440f03e68ee446d4d070222c3"
+    },
+    {
+      "file": "logs/WORK_LOG.md",
+      "archiveFile": "logs/archive/WORK_LOG.archive.md",
+      "entriesVerified": 17,
+      "beforeSha256": "11bdd497b93a80bff800966de07bebaf0b071969df146bb08e8b183d069dbc5c",
+      "liveSha256": "224f1d233383ab4758b36585d859fa63fbdcae20b8818d4b78cdd8477a0b0e68",
+      "archiveSha256": "4e28f114b8dcf85034515f06455b45482767f8734a8bfaa92f50f169834ea17d"
+    }
+  ],
+  "nativeGuard": {
+    "ok": false,
+    "findings": [
+      {
+        "file": "context/DECISIONS.md",
+        "issue": "append-only-violated",
+        "ratio": 1.0042158189905241
+      },
+      {
+        "file": "context/SELF_IMPROVEMENT_LOOP.md",
+        "issue": "append-only-violated",
+        "ratio": 1.001582711321271
+      },
+      {
+        "file": "logs/WORK_LOG.md",
+        "issue": "append-only-violated",
+        "ratio": 0.9416581824620424
+      }
+    ]
+  },
+  "scope": "Native rollover entry patterns and generated-block exclusions; every original authoritative entry, preamble and duplicate multiplicity preserved. No guard code, threshold, retention bound or historical entry changed. The old guard does not recognize this canonical .archive.md layout.",
+  "negativeControls": [
+    "missing archived entry rejected",
+    "edited archived entry rejected"
+  ]
+}

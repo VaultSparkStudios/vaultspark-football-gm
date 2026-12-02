@@ -1,8 +1,3 @@
-## 2026-10-27 — Session 124 — Optional storage recovery
-
-S124: Optional player panels survive denied storage access, tutorials complete and dismiss despite storage failures, and failed feedback saves retain the draft with an honest retry message. Exact candidate CI7/7; historical focused45/45 with retained raw log; fresh exact-source local browser9/9; clean source Studio389/389; native staging/production14/14; hosted12controls per phase plus committed production browser5/5; desktop/mobile five-run performance verified. Aggregate application case count and real-user outcomes remain unmeasured. Final metadata acceptance is separate. Sourcef39b801c505dfd32f180decc186e5fa5b1e72e3f; reports/s124-release-acceptance.json. Ordered closeout artifacts recorded; final publication/cleanup pending. Initial hosted focused run4/5 timed out waiting for initial Ready before storage injection; unchanged bounded rerun5/5 passed. First result/raw/log retained; first automatic trace/image was not retained across runner cleanup. Initial root Studio386/389 reflected ignored generic scripts/privateCDR; isolated tracked source passed389/389. Initial browser7/9 fixture failure, theme/completion harness defects and boot650878/650648/650128 failures remain recorded. Final boot649992under unchanged650000. Initial audit breadth/weighting was incomplete; late18candidate/3novel-unselected review corrects the record without backdating. Canonical premise timing remains UNKNOWN; pre-edit strict3/3 and admission were observed, but recipient flags did not record canonical timing. Initial prepared court weaknesses were corrected and independently rechecked, not used as release proof.
-
-
 ## 2026-10-27 — Session 125 — Optional player state
 
 S125: Optional journey notes no longer interrupt play, Inbox storage denial is guarded, and First Season Contract progress stays in this tab when persistence fails. Exact accepted candidate CI7/7 and image producer2/2; staging/production14/14 each; scope-bound client, contract, visual and hosted performance checks bound by 168 frozen court receipts. Aggregate real-player/capacity outcomes remain unmeasured. Source1ad07d9919f75d0a8ccfb024c7f42b7f58f62937; reports/s125-release-acceptance.json. Final closeout publication/cleanup remain pending.
@@ -109,6 +104,11 @@ S133: audit (16 items) and implementation: Frame Matters in the sim, injuries an
 ## 2026-12-02 — S133 recovery
 
 Recovered the final S133 closeout anchor; live staging and production f58cb3af, artifact 8ffeaa21, doctor 0 blocking failures. Prior detailed release evidence stays in LATEST_HANDOFF; no fresh product outcome claimed.
+
+
+## 2026-12-02 — Session 134
+
+Six selected L2 outcomes accepted in a fresh arc; exact f8/d144 staging/production/API technical release verified, CI11/11, hosted2990pass/5historicalskip/0fail, current Studio487/487 and actual continuous24-season report retained. Calibration/numeric gaps remain explicit; canonical closing publication is verified separately.
 
 <!-- ledger-roll:pointer -->
 ---

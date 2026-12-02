@@ -1,0 +1,24 @@
+{
+  "session": 134,
+  "kind": "backend-deployment-readback",
+  "checkedAt": "2026-12-02T05:47:01.7423470Z",
+  "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+  "healthUrl": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/health",
+  "health": {
+    "ok": true,
+    "database": "ready",
+    "latencyMs": 1,
+    "schemaVersion": 4,
+    "service": "franchise-architect-community-stats",
+    "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15"
+  },
+  "workflowRunId": 46809888381,
+  "workflowAttempt": 1,
+  "workflowConclusion": "success",
+  "deployServerJobId": 143246497585,
+  "deployServerConclusion": "success",
+  "requiredCiRunId": 46809854449,
+  "requiredCiAttempt": 1,
+  "databaseSchemaUnchanged": true,
+  "verified": true
+}

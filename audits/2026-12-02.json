@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.3",
+  "session": 134,
+  "date": "2026-12-02",
+  "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+  "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+  "selectedItems": 6,
+  "shipped": 6,
+  "silCategoriesV3": {
+    "devHealth": 88,
+    "creativeAlignment": 88,
+    "momentum": 82,
+    "engagement": 66,
+    "processQuality": 66,
+    "crossRepoCoherence": 58,
+    "securityPosture": 74,
+    "ecosystemIntegration": 20,
+    "capitalEfficiency": 0,
+    "automationCoverage": 70
+  },
+  "silScore": 612,
+  "acceptance": "reports/s134-release-acceptance.json",
+  "continuousSampleAcceptance": "reports/s134-realism-acceptance.json",
+  "technicalReleaseVerified": true,
+  "scope": "Six selected technical outcomes verified; numeric/calibration/player/launch gaps remain explicit and unselected.",
+  "publicationGuard": "Closing-record delivery is verified after its containing commit passes native gates and remote readback."
+}

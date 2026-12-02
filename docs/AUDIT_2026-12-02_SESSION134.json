@@ -304,7 +304,7 @@
       "innovation": 5,
       "effortHours": 8,
       "priority": 67.7,
-      "status": "pending",
+      "status": "shipped",
       "readinessArea": "core journeys and product correctness",
       "stageRationale": "FORGE/FB beta hardening prioritizes demonstrated reliability and comparability failures before new breadth.",
       "premise": "Live public/lib/weeklyChallenge.js contains the problem boundary inspected in the fresh audit.",
@@ -344,6 +344,11 @@
           "at": "2026-12-02T04:17:37.858Z",
           "status": "implementation-verified",
           "note": "Final current-source native browser suite20/20 (3.4min): first season scored identically in two browsers with only sharing browser submitting; settings/change-back/race; all theme/accents, keyboard and mobile390/320/768 panel bounds. Built cloud snapshot round trips4/4. Final hosted acceptance remains pending."
+        },
+        {
+          "at": "2026-12-02T06:22:36.188Z",
+          "status": "shipped",
+          "note": "Accepted L2: focused34/34 units and20/20 browser controls include actual matching first seasons, server/client, persistent change-back refusal and stale async controls. Exact application f8f11726 required CI11/11 passed. Live staging and production each verified4 configurations of canonical/legacy/changed-back behavior; source-bound manifests reports/s134-staging-behavior.json and reports/s134-production-behavior.json. Shared board remains self-reported."
         }
       ]
     },
@@ -359,7 +364,7 @@
       "innovation": 4,
       "effortHours": 6,
       "priority": 18,
-      "status": "pending",
+      "status": "shipped",
       "readinessArea": "backup, recovery and rollback",
       "stageRationale": "FORGE/FB beta hardening prioritizes demonstrated reliability and comparability failures before new breadth.",
       "premise": "Live public/lib/gistSync.js contains the problem boundary inspected in the fresh audit.",
@@ -399,6 +404,11 @@
           "at": "2026-12-02T04:17:37.868Z",
           "status": "implementation-verified",
           "note": "Final current-source native browser suite20/20 (3.4min): first season scored identically in two browsers with only sharing browser submitting; settings/change-back/race; all theme/accents, keyboard and mobile390/320/768 panel bounds. Built cloud snapshot round trips4/4. Final hosted acceptance remains pending."
+        },
+        {
+          "at": "2026-12-02T06:22:36.197Z",
+          "status": "shipped",
+          "note": "Accepted L2:16/16 cloud/storage controls include legacy raw, truncated/raw fetch, >10MB raw compressed round trip, authentication/corruption, streaming and decoded-layout bounds. Actual built/staging/production browser snapshot equality4/4 per hosted origin with only GitHub transport mocked; no external provider-write claim. New limit copy reviewed both themes/widths. Exact application f8f11726 CI11/11, hosted release and reports/s134-release-acceptance.json verified."
         }
       ]
     },
@@ -414,7 +424,7 @@
       "innovation": 5,
       "effortHours": 12,
       "priority": 21,
-      "status": "pending",
+      "status": "shipped",
       "readinessArea": "observability and actionable analytics",
       "stageRationale": "FORGE/FB beta hardening prioritizes demonstrated reliability and comparability failures before new breadth.",
       "premise": "Live src/runtime/GameSession.js contains the problem boundary inspected in the fresh audit.",
@@ -449,6 +459,11 @@
           "at": "2026-12-02T04:03:27.227Z",
           "status": "implementation-verified",
           "note": "Focused7/7 includes actual full season and exact restored next-week/RNG parity; workflow1/1; final code/profile/public-contract fingerprint controls4/4 pass. Six chained4-season segments preserve one24-season career. Hosted full24 dispatch/result and final release pending; no completed24 claim."
+        },
+        {
+          "at": "2026-12-02T06:54:00.757Z",
+          "status": "shipped",
+          "note": "Accepted L2 continuous-sample execution/result retention: exact f8 run46809885948 attempt1 long smoke and six dependent segments succeeded; actual24 continuous years2026-2049,768 team-seasons and6528 regular games, progression24, preserved original baseline/config/source and every earlier archive prefix. Native report SHA001e9100 retained unchanged; independently reproduced serialized calibration metrics/statuses without further seasons. This is not an all-calibration or numeric-integrity pass: career44 on-target/17watch/2QB out-of-range; progressionwatch/globalon-target; native12M-node scan incomplete and original raw coverage unverified, with no supplementary lossy scan or raised ceiling. Actual findings and boundaries remain in reports/s134-realism-acceptance.json and reports/s134-realism-verification.json; numeric coverage and QB career fit remain separate unselected readiness follow-ups."
         }
       ]
     },
@@ -464,7 +479,7 @@
       "innovation": 3,
       "effortHours": 3,
       "priority": 18.1,
-      "status": "pending",
+      "status": "shipped",
       "readinessArea": "performance and capacity",
       "stageRationale": "FORGE/FB beta hardening prioritizes demonstrated reliability and comparability failures before new breadth.",
       "premise": "Live public/app.js contains the problem boundary inspected in the fresh audit.",
@@ -504,6 +519,11 @@
           "at": "2026-12-02T04:17:37.864Z",
           "status": "implementation-verified",
           "note": "Final current-source native browser suite20/20 (3.4min): first season scored identically in two browsers with only sharing browser submitting; settings/change-back/race; all theme/accents, keyboard and mobile390/320/768 panel bounds. Built cloud snapshot round trips4/4. Final hosted acceptance remains pending."
+        },
+        {
+          "at": "2026-12-02T06:22:36.202Z",
+          "status": "shipped",
+          "note": "Accepted L2: native before649989 to after634618 static bytes,15371 reclaimed, unchanged650000 target/730000 hard ceiling and module budgets, no lazy leaks. Focused return/theme controls and20/20 browser tests passed; hosted theme states4/4 per origin and current performance bars verified on exact f8/d144. Reports/s134-boot-before.json, reports/s134-boot-after.json and docs/performance/LATEST.json preserve scopes."
         }
       ]
     },
@@ -519,7 +539,7 @@
       "innovation": 3,
       "effortHours": 5,
       "priority": 8.5,
-      "status": "pending",
+      "status": "shipped",
       "readinessArea": "staging, release evidence and truthful beta/release communication",
       "stageRationale": "FORGE/FB beta hardening prioritizes demonstrated reliability and comparability failures before new breadth.",
       "premise": "Startup delivered a helper explicitly forbidden by the project authority contract.",
@@ -558,6 +578,11 @@
           "at": "2026-12-02T04:24:25.153Z",
           "status": "implementation-verified",
           "note": "Current full native Studio481/481 passed; staged security174 files clean, supply baseline43 pinned references clean. Native hook v12 installed and checked complete; explicit install-age gate also applies in runtime Docker build. Immutable hosted and release acceptance still pending."
+        },
+        {
+          "at": "2026-12-02T06:22:36.208Z",
+          "status": "shipped",
+          "note": "Accepted L2: forbidden generic helpers removed and ownership declared; strict premise negative/once-only recorder controls, typed implementation-only resolution, local-authority/test-selector and actual pre-push Git controls passed. Pre-edit6/6 source-bound evidence is reports/s134-premise-gate.json; native canonical timing recorder/checker was absent at admission and is not retroactively claimed. Current native71-file Studio484/484 passed. Receipt-only nested visual-writer repair passed67/67 focused and independent44/44; current252 then272 image receipts physically reviewed with retained limitations/supplements. Reports/s134-visual-writer-compatibility.json and reports/s134-hosted-unit-receipt.json preserve native receipt refusal for5 unrelated historical skipped tests."
         }
       ]
     },
@@ -573,7 +598,7 @@
       "innovation": 3,
       "effortHours": 4,
       "priority": 18.6,
-      "status": "pending",
+      "status": "shipped",
       "readinessArea": "security, privacy, data integrity and abuse controls",
       "stageRationale": "FORGE/FB beta hardening prioritizes demonstrated reliability and comparability failures before new breadth.",
       "premise": "Live .github/dependabot.yml contains the problem boundary inspected in the fresh audit.",
@@ -613,6 +638,11 @@
           "at": "2026-12-02T04:24:25.159Z",
           "status": "implementation-verified",
           "note": "Current full native Studio481/481 passed; staged security174 files clean, supply baseline43 pinned references clean. Native hook v12 installed and checked complete; explicit install-age gate also applies in runtime Docker build. Immutable hosted and release acceptance still pending."
+        },
+        {
+          "at": "2026-12-02T06:22:36.213Z",
+          "status": "shipped",
+          "note": "Accepted L2:43 existing-version action uses pinned through official refs;2 ecosystem cooldowns and explicit3-day registry/integrity install gate with script suppression. No dependency version upgrades. Isolated21-package npm-ci and actual esbuild bundle passed, hosted Linux build465-file digest exactly matches staged Windows build. Native pre-push checked every introduced commit and rejected intermediate-secret negative control. Application f8 required CI11/11, all deploy prerequisites and backend/frontend workflows passed. Reports/s134-action-pins.json, s134-clean-install-build.json, s134-supply-baseline.json and s134-staged-security.json retain evidence; final closing push repeats native security checks."
         }
       ]
     }
@@ -646,5 +676,5 @@
     "cloudflareReference": "https://developers.cloudflare.com/pages/configuration/rollbacks/"
   },
   "generatedAt": "2026-12-02T03:41:59.904Z",
-  "executionUpdatedAt": "2026-12-02T04:24:25.159Z"
+  "executionUpdatedAt": "2026-12-02T06:54:00.757Z"
 }

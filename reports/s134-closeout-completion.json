@@ -1,0 +1,36 @@
+{
+  "session": 134,
+  "status": "checks-verified-publication-pending",
+  "preparedAt": "2026-12-02T07:21:17.459Z",
+  "selectedOutcomes": 6,
+  "shipped": 6,
+  "technicalRelease": "reports/s134-release-acceptance.json",
+  "studio": {
+    "tests": 487,
+    "pass": 487,
+    "fail": 0,
+    "skip": 0,
+    "durationMs": 87428.3389
+  },
+  "initialClosingStudio": {
+    "tests": 487,
+    "pass": 485,
+    "fail": 2,
+    "issues": [
+      "Missing canonical handoff heading",
+      "Missing archive pointer"
+    ],
+    "resolution": "Formatting corrected; focused12/12 and full487/487 passed"
+  },
+  "independentReview": {
+    "reviewer": "final_closeout_review",
+    "findings": 1,
+    "fixed": 1,
+    "testsPassed": 57,
+    "scope": "Structured lastVerification updated to actual S134 source/artifact"
+  },
+  "nativeEquivalent": "Recipient native phases; owner generic autopilot refuses foreign mutation. Missing recipient supply scan path failed; corrected to owner read-only scanner with exact registered --repo.",
+  "archiveGuard": "reports/s134-ledger-preservation.json",
+  "publicLaunch": "Not claimed",
+  "publication": "Containing push and remote readback recorded after actual execution"
+}

@@ -3,9 +3,16 @@
 Session Intent: fresh full arc; audit beta reliability, implement the six selected outcomes, verify staging and production, then close out and push main. Native goal association is retained in the ignored arc binding.
 
 - [x] Wave 1: recover S133 record at a3f46670; start and bind S134; fresh six-outcome audit and candidate admission, premises 6/6 before edits.
-- [ ] Wave 2: finish code/browser acceptance for weekly comparability, compressed cloud-save integrity, continuous realism checkpoints, boot headroom, recipient tooling and supply-chain adoption. Implementation-only evidence is recorded in the audit; all final outcomes remain pending.
-- [ ] Wave 3: exact-candidate CI, complete 24-season hosted sweep, staging first, frontend/API production deployment, rendered review and release readback.
+- [x] Wave 2: code/browser acceptance for the six selected implementations, current Studio484/484, focused browser20/20 and required candidate CI11/11. Five final audit outcomes are shipped; the continuous24 outcome remains pending its terminal sample.
+- [x] Wave 3: exact candidate CI11/11, continuous24/24 sample, independent staging14/14, frontend/API production deployment and14/14 readback,272 inspected images and hosted performance verified. Calibration/numeric findings remain separate future work.
 - [ ] Wave 4: canonical ordered write-back, final audit dispositions, memory, closeout visuals, security scan, main push and native completion audit.
+
+
+## S134 future follow-ups — unselected
+
+- [ ] [SIL:134] Capture harness reliability: establish paint readiness for long media galleries and use ordinary modal viewport/scroll frames for oversized mobile epilogues. Current evidence was corrected with reviewed retakes/supplements.
+- [ ] [SIL:134] Complete raw numeric-integrity coverage in a future lossless live run within bounded scan passes. Current12M-node scan truncated; serialized snapshots cannot recover unseen non-finite values or the omitted warehouse.
+- [ ] [SIL:134] Evaluate quarterback career calibration from the24-season report: interceptions54.53 versus90 target and rushing yards2420.26 versus1750; preserve measured watch/out-of-range results before choosing changes.
 
 ## S133 Wave status
 
@@ -26,7 +33,7 @@ Session Intent: /start, audit, implement the plan in efficiency order, close out
 - [ ] Founder: on-domain email round trip (Zoho project-email-round-trip receipt), then the F3 and S1 lifecycle steps (S1 needs --founder-go).
 - [x] Public pages load a stylesheet subset; the game keeps the full sheet (boot JS unchanged at 649,989 of 650,000 bytes).
 - [x] The acceleration spec accepts either the reset state or the first speed-building frame.
-- [ ] [S133 carried] Realism Sweep job budget raised to 150 minutes (long smoke step 45); confirm on the next scheduled run.
+- [x] [S134 superseded] Budget-only long-run strategy replaced by source-bound continuous checkpoints. Current manual execution of the scheduled workflow contract completed24/24; a cron trigger itself is not claimed observed.
 - [ ] [S133 carried] Read the first Census totals and npm run report:visits before deciding on landing changes; check the EU consent position for default-on counters before launch.
 
 ## S132 Wave status
@@ -52,7 +59,7 @@ Session Intent: audit toward public beta, implement the plan in efficiency order
 - [x] [S132 second release] Browser gates as four shards in CI and promotion.
 - [x] Second release at 75829192 — hosted CI 11/11 (run 44681573534), staging 14/14 and 10/10, production promotion run 44682173048 10/10, API run 44682169583 ready on schema 3, performance and release authority verified.
 - [ ] [S132 follow-up] Apply the least-privilege database role once migrations run as the owner role instead of at service start.
-- [ ] [S132 follow-up] Gist import refuses files over 10 MB, which is smaller than a one-season save; the server save route accepts 64 MiB. Align the three limits.
+- [x] [S134 resolved] Cloud saves use64MiB source and10MB stored limits with compression, bounded truncated/raw recovery and local-export fallback; focused and hosted round trips verified.
 - [ ] [S132 follow-up] Canvas share cards still name Bahnschrift; the dev server serves no font files (the built site does).
 - [ ] [S132 follow-up] Move the screenshot and share-image capture scripts into the repo; they were run from a scratch folder.
 - [ ] [S132 follow-up] Trade screenshots show a one-for-one swap scored 0 / 100 beside the old "B, even trade" card. The card now follows the score; retake the four trade images with a fair deal, and check whether a 47-point value gap should score 0.

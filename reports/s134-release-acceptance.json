@@ -1,0 +1,101 @@
+{
+  "session": 134,
+  "kind": "technical-release-acceptance",
+  "observedAt": "2026-12-02T06:21:17.720Z",
+  "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+  "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+  "technicalReleaseVerified": true,
+  "authority": {
+    "schemaVersion": "1.0",
+    "kind": "unified-release-authority",
+    "observedAt": "2026-12-02T06:21:17.718Z",
+    "status": "verified",
+    "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+    "publicationRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+    "publicationDelta": null,
+    "artifactFingerprint": {
+      "algorithm": "sha256",
+      "digest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149"
+    },
+    "identities": {
+      "staging": {
+        "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+        "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149"
+      },
+      "production": {
+        "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+        "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149"
+      },
+      "visual": {
+        "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+        "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149"
+      },
+      "performance": {
+        "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+        "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149"
+      }
+    },
+    "checks": [
+      {
+        "name": "staging verifier green",
+        "ok": true
+      },
+      {
+        "name": "production verifier green",
+        "ok": true
+      },
+      {
+        "name": "visual pixels reviewed",
+        "ok": true
+      },
+      {
+        "name": "hosted performance green",
+        "ok": true
+      },
+      {
+        "name": "one exact deployable source revision",
+        "ok": true
+      },
+      {
+        "name": "production source is candidate or verified receipt-only descendant",
+        "ok": true
+      },
+      {
+        "name": "one exact artifact fingerprint",
+        "ok": true
+      }
+    ],
+    "evidenceVerified": true,
+    "launchReady": false,
+    "blockerCodes": [
+      "email-delivery-unverified",
+      "founder-approval-unverified",
+      "lifecycle-authority-unverified"
+    ],
+    "backendAuthority": {
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "verifiedAt": "2026-12-02T05:47:01.7423470Z",
+      "note": "Backend runtime is independently attested and is not collapsed into the static artifact identity."
+    },
+    "receipts": {
+      "stagingSha256": "8e9399a68987d5c2ddc7232257abc04e45cc24845b09cff509b027756fc865e0",
+      "productionSha256": "765d8c5185c212b0cf6b02182cf948f796e2a50372679c6213a2e40f24fc273d",
+      "visualSha256": "30edb9aba63481dd9ebc320179f0ea40772a708c98235971150b1de621660a04",
+      "performanceSha256": "73a9a25ee2cd36f93485ba49f7b024e50d4007ac14364f7f9079ef3a0eb0127d"
+    },
+    "receiptSha256": "0b841cf2ef6176e8c8fc0f807abe1279de29a893f80dc8063285519626269f56"
+  },
+  "ci": "reports/s134-ci-accepted.json",
+  "unitEvidence": "reports/s134-hosted-unit-receipt.json",
+  "stagingBehavior": "reports/s134-staging-behavior.json",
+  "productionBehavior": "reports/s134-production-behavior.json",
+  "backend": "reports/s134-backend-deployment.json",
+  "visualReceipt": "docs/visual-qa/LATEST.json",
+  "performanceReceipt": "docs/performance/LATEST.json",
+  "rollback": "reports/s134-release-rollback.json",
+  "remainingArcAcceptance": [
+    "Guarded closing-record publication and final remote readback; see reports/s134-closeout-completion.json"
+  ],
+  "scope": "Verified technical deployment of this invocation exact application candidate. Broader player outcomes, public launch and lifecycle approval remain unverified; those are not relabeled as selected arc outcomes.",
+  "continuousSampleAcceptance": "reports/s134-realism-acceptance.json"
+}

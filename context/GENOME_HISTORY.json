@@ -648,6 +648,23 @@
       ],
       "dimensionsMeasured": false,
       "measurementScope": "Dimension measurements are absent from the source truth audit; unknown values remain null. Native numeric defaults are preserved privately as raw derivation evidence."
+    },
+    {
+      "date": "2026-12-02",
+      "session": 134,
+      "total": 0,
+      "maxTotal": 25,
+      "overallStatus": "S134 exact technical release verified; actual24-season report retained with calibration/numeric gaps. See reports/s134-release-acceptance.json and reports/s134-realism-acceptance.json.",
+      "lastReviewed": "2026-12-02",
+      "dimensions": {
+        "schema_alignment": 0,
+        "prompt_template_alignment": 0,
+        "derived_view_freshness": 0,
+        "handoff_continuity": 0,
+        "contradiction_density": 0
+      },
+      "delta": 0,
+      "cause": "S134 six selected L2 outcomes and exact technical release verified at f8f11726/d144939b: comparable weekly starts, cloud"
     }
   ]
 }

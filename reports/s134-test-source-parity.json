@@ -1,0 +1,14 @@
+{
+  "session": 134,
+  "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+  "checkedAt": "2026-12-02T04:47:18.980Z",
+  "currentTestSurfaceDigest": "2dd165cb5488eb46af0a515087a69f4760a7447a52f809ab4da46031c14a0f6f",
+  "committedArchiveTestSurfaceDigest": "884b25652ec5d571ae4f9e19c4e400ac55db749ae8dd270748b7525d5c108d40",
+  "byteIdentical": false,
+  "committedFiles": 1259,
+  "currentFiles": 1268,
+  "lineEndingOnlyDifferences": 97,
+  "substantiveTrackedDifferences": 0,
+  "ignoredLocalToolingFiles": 9,
+  "disposition": "Do not relabel hosted results as a byte-identical full local test-surface receipt. Retain exact-candidate hosted acceptance separately; historical local full-suite receipt remains scoped/stale."
+}

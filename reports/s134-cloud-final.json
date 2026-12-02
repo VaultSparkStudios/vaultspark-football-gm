@@ -1,0 +1,180 @@
+{
+  "capturedAt": "2026-12-02T04:35:07.202Z",
+  "scope": "Exact immutable candidate built client artifact on isolated local origin; not hosted release proof. Community requests blocked and GPC enabled.",
+  "captures": [
+    {
+      "file": "docs/visual-qa/s134-final-1440-dark-cloud.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "dark",
+      "state": "cloud",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "3b51c3212c66d0d280a22a4761bed73f88a71c610fa5eb213c4967688c2dab02"
+    },
+    {
+      "file": "docs/visual-qa/s134-final-1440-dark-theme.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "dark",
+      "state": "theme",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "eaf1393edca3a908e57c11a9c0ce0afa83d2a11e1b8eb5830081f380127b5492"
+    },
+    {
+      "file": "docs/visual-qa/s134-final-1440-light-cloud.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "state": "cloud",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "49a9be91e51577e391f528230c646f7a7822a27d63a7db4d4de79bcbb9329222"
+    },
+    {
+      "file": "docs/visual-qa/s134-final-1440-light-theme.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "state": "theme",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "a65f14b1bf326919bab4f8e1117ae69709ad85c2c45ac5cafe4e1401cc75b8a9"
+    },
+    {
+      "file": "docs/visual-qa/s134-final-390-dark-cloud.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "state": "cloud",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "d69eaaddff746bfee05847927d973a39ab1192374c7c4478a33aac5649695904"
+    },
+    {
+      "file": "docs/visual-qa/s134-final-390-dark-theme.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "state": "theme",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "6bb9349d3b66bde85bc2eae27019cad51a9ba4e39dc511e91a5428c58df001ca"
+    },
+    {
+      "file": "docs/visual-qa/s134-final-390-light-cloud.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "state": "cloud",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "2d4d52686d0a16c1f089b141dff21b6dd4749a00159b44ec3bb57a225d9c0908"
+    },
+    {
+      "file": "docs/visual-qa/s134-final-390-light-theme.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "state": "theme",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "762cc2b8d32606dc4ba5a405158c7a4675f94e4fae6c30c81c59c993a896e1e7"
+    }
+  ],
+  "checks": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "dark",
+      "roundTrip": {
+        "equal": true,
+        "integrity": "corruption-checked",
+        "storedBytes": 717748
+      },
+      "pageErrors": []
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "roundTrip": {
+        "equal": true,
+        "integrity": "corruption-checked",
+        "storedBytes": 717804
+      },
+      "pageErrors": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "roundTrip": {
+        "equal": true,
+        "integrity": "corruption-checked",
+        "storedBytes": 719432
+      },
+      "pageErrors": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "roundTrip": {
+        "equal": true,
+        "integrity": "corruption-checked",
+        "storedBytes": 717256
+      },
+      "pageErrors": []
+    }
+  ],
+  "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+  "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+  "manifest": "reports/s134-candidate-manifest.json",
+  "artifactVerification": {
+    "verifiedAt": "2026-12-02T04:36:25.413Z",
+    "algorithm": "sha256",
+    "files": 465,
+    "digest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+    "matchesImmutableCandidate": true
+  },
+  "review": {
+    "status": "pass",
+    "reviewer": "codex-physical-rendered-image-inspection",
+    "method": "Opened and inspected every listed image with view_image.",
+    "reviewedAt": "2026-12-02T04:36:25.413Z",
+    "capturesReviewed": 8,
+    "blockingFindings": 0,
+    "scope": "Only the listed touched states at1440x1000 and390x844 in dark/light. This does not replace the full canonical release matrix or hosted verification."
+  },
+  "observations": [
+    "Cloud save instructions, token/passphrase controls and the open theme chooser remain readable in both themes and viewport sizes.",
+    "Mobile cloud panel continues below the captured viewport and is not represented as fully visible in one frame.",
+    "Round-trip uses the candidate browser modules with a local mocked GitHub API; no real provider write or token validation is claimed."
+  ]
+}

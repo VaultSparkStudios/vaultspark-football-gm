@@ -1,0 +1,21 @@
+{
+  "scope": "Native exact-candidate required CI contract",
+  "sha": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+  "ok": true,
+  "runId": 46809854449,
+  "attempt": 1,
+  "requiredJobs": [
+    "unit-shards (core)",
+    "unit-shards (runtime)",
+    "unit-shards (sim:contract)",
+    "unit-shards (sim:realism)",
+    "unit-shards (long)",
+    "unit-shards (studio)",
+    "browser-shards (1)",
+    "browser-shards (2)",
+    "browser-shards (3)",
+    "browser-shards (4)",
+    "browser-gates"
+  ],
+  "lane": "hosted-exact-sha"
+}

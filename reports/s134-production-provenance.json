@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.1",
+  "generatedBy": "scripts/verify-release-provenance.mjs",
+  "checkedAt": "2026-12-02T06:17:54.377Z",
+  "baseUrl": "https://playfranchisearchitect.com",
+  "expectedRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+  "summary": {
+    "status": "verified",
+    "checksPassed": 14,
+    "checksTotal": 14
+  },
+  "checks": [
+    {
+      "name": "health stayed on staging origin",
+      "ok": true
+    },
+    {
+      "name": "manifest stayed on staging origin",
+      "ok": true
+    },
+    {
+      "name": "style asset stayed on staging origin",
+      "ok": true
+    },
+    {
+      "name": "Community Stats asset stayed on staging origin",
+      "ok": true
+    },
+    {
+      "name": "health reachable",
+      "ok": true
+    },
+    {
+      "name": "manifest reachable",
+      "ok": true
+    },
+    {
+      "name": "style asset reachable",
+      "ok": true
+    },
+    {
+      "name": "Community Stats asset reachable",
+      "ok": true
+    },
+    {
+      "name": "Community Stats asset identity",
+      "ok": true,
+      "expected": "community-stats.bb8e6dd346.js",
+      "observed": "community-stats.bb8e6dd346.js"
+    },
+    {
+      "name": "source revision",
+      "ok": true,
+      "expected": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "observed": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15"
+    },
+    {
+      "name": "artifact fingerprint",
+      "ok": true,
+      "expected": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "observed": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149"
+    },
+    {
+      "name": "style asset identity",
+      "ok": true,
+      "expected": "styles.475d8bfb26.css",
+      "observed": "styles.475d8bfb26.css"
+    },
+    {
+      "name": "repository identity",
+      "ok": true,
+      "expected": "VaultSparkStudios/vaultspark-football-gm",
+      "observed": "VaultSparkStudios/vaultspark-football-gm"
+    },
+    {
+      "name": "launch truth separation",
+      "ok": true,
+      "expected": false,
+      "observed": false
+    }
+  ]
+}

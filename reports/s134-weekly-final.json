@@ -1,0 +1,321 @@
+{
+  "session": 134,
+  "capturedAt": "2026-12-02T04:35:14.549Z",
+  "scope": "Exact immutable candidate built Pages artifact on isolated local static HTTP origin, client runtime. Community requests blocked and GPC enabled; not hosted release proof.",
+  "health": {
+    "status": "ok",
+    "service": "franchise-architect-football",
+    "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+    "artifactFingerprint": {
+      "algorithm": "sha256",
+      "digest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "files": 465,
+      "exclusions": [
+        "_health",
+        "deploy-manifest.json",
+        "edge-policy-receipt.json"
+      ]
+    },
+    "styleAsset": "styles.475d8bfb26.css",
+    "communityStatsAsset": "community-stats.bb8e6dd346.js",
+    "edgePolicyFingerprint": "sha256:8a0658f3bf360e01b941037bf5f442c95571d07b885c481ed91b1ef5cfe80bf2",
+    "edgePolicyAppliedToHostedOrigin": false,
+    "generatedAt": "2026-12-02T04:24:52.631Z",
+    "launchReady": false,
+    "launchNote": "Runtime health is green; launch readiness still requires separate contact-channel, edge-header, deploy-currency, and release-approval evidence."
+  },
+  "sourceFiles": [
+    {
+      "file": "public/setup.js",
+      "sha256": "709993576759f14bc276a76b0052b4e0f4e533189c76955037234bd30c019540"
+    },
+    {
+      "file": "public/styles.css",
+      "sha256": "ef0f13e70a784f500a7d7a5cdda7a4f7733011f41c738b342384691dcef34e9c"
+    },
+    {
+      "file": "public/lib/weeklyChallenge.js",
+      "sha256": "f6aeaab3c2d47ae33258123891fd8b1f0462dc55f464e72f120f1e530d75a9f9"
+    },
+    {
+      "file": "public/lib/weeklyChallengePanel.js",
+      "sha256": "96d445f59c103a0bdc8a2d0b9284e33fc6f1e9406b5e26cc95c393d22f75214d"
+    },
+    {
+      "file": "public/lib/weeklyChallengeScoreContract.js",
+      "sha256": "7aa48c9d728f9145fe653c232cbd4b4b74414802a4819c14c58ef4087718782b"
+    },
+    {
+      "file": "public/lib/weeklyChallengeBoard.js",
+      "sha256": "8706574ceb1981de1a0af32094fd671f263eaee8c278deee45fcd0039ea3a92c"
+    },
+    {
+      "file": "public/lib/challengeCodes.js",
+      "sha256": "70fe9418ed06a77e69628531ec6ed03d7851dd6461add36d8d99aa9be07c5915"
+    },
+    {
+      "file": "src/runtime/challengeSetupProvenance.js",
+      "sha256": "a05b0ef6f6de341ace3a36de34e15a05c1183b7592f2185dff0b6cb80467cf18"
+    },
+    {
+      "file": "src/runtime/applyLeagueSetup.js",
+      "sha256": "410854945d44669069b7687f73f630337643c6284005c99aa6d077cfebf614d9"
+    },
+    {
+      "file": "src/runtime/GameSession.js",
+      "sha256": "a6e18220fbcb68db84490f10e1bb83aa76b02a5e3cefbd23d73609d362284e85"
+    },
+    {
+      "file": "src/app/api/localApiRuntime.js",
+      "sha256": "1d36d086e636c52b3bc737dbaa9260307638b1bc719580c80def7d44e019dc3b"
+    },
+    {
+      "file": "src/server/routes/commissioner.js",
+      "sha256": "21e0e43f83599a0bfc32cc6f32e13a8091e3f8ddbdcda15274bd4365e090d259"
+    },
+    {
+      "file": "src/runtime/bootstrap.js",
+      "sha256": "6c2c086fe550618c226888998b6c112d481621541aa2fdbe1e56ca94e6aff07b"
+    }
+  ],
+  "checks": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "dark",
+      "canonicalEligible": true,
+      "legacyUnranked": true,
+      "changedBackUnranked": true,
+      "contrast": {
+        "color": "rgb(245, 241, 231)",
+        "background": "rgba(9, 15, 17, 0.62)",
+        "backgroundImage": "none",
+        "minContrastAcrossAllOpaqueUnderlays": 4.830189751413073
+      },
+      "pageErrors": []
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "canonicalEligible": true,
+      "legacyUnranked": true,
+      "changedBackUnranked": true,
+      "contrast": {
+        "color": "rgb(20, 35, 43)",
+        "background": "rgb(231, 240, 234)",
+        "backgroundImage": "none",
+        "minContrastAcrossAllOpaqueUnderlays": 13.830925923392462
+      },
+      "pageErrors": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "canonicalEligible": true,
+      "legacyUnranked": true,
+      "changedBackUnranked": true,
+      "contrast": {
+        "color": "rgb(245, 241, 231)",
+        "background": "rgba(9, 15, 17, 0.62)",
+        "backgroundImage": "none",
+        "minContrastAcrossAllOpaqueUnderlays": 4.830189751413073
+      },
+      "pageErrors": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "canonicalEligible": true,
+      "legacyUnranked": true,
+      "changedBackUnranked": true,
+      "contrast": {
+        "color": "rgb(20, 35, 43)",
+        "background": "rgb(231, 240, 234)",
+        "backgroundImage": "none",
+        "minContrastAcrossAllOpaqueUnderlays": 13.830925923392462
+      },
+      "pageErrors": []
+    }
+  ],
+  "captures": [
+    {
+      "file": "docs/visual-qa/s134-final-1440-dark-weekly.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "dark",
+      "state": "weekly",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "578ed3f80fa1a61cebd6848d9bbef65dc61b20e40acedd6c0137536161242b35"
+    },
+    {
+      "file": "docs/visual-qa/s134-final-1440-dark-weekly-legacy.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "dark",
+      "state": "weekly-legacy",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "f6ad7a5c2a7cd5c9c7f35f718f347987f02f20a97442045ebd2a74f5572b15e9"
+    },
+    {
+      "file": "docs/visual-qa/s134-final-1440-dark-weekly-changed.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "dark",
+      "state": "weekly-changed",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "01808226641df9a5da401dc821d26144446ba694aefe7f220285c3cb0f5cfbb1"
+    },
+    {
+      "file": "docs/visual-qa/s134-final-1440-light-weekly.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "state": "weekly",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "3b73e33dc673d9190ad2f9b5c0ba18505f744c5022b1d687336c9a38f99bfb42"
+    },
+    {
+      "file": "docs/visual-qa/s134-final-1440-light-weekly-legacy.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "state": "weekly-legacy",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "d414d0af84c643251ca7d6cbbc60baaf13864273aba4a9dcb3d3756886520c2d"
+    },
+    {
+      "file": "docs/visual-qa/s134-final-1440-light-weekly-changed.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "state": "weekly-changed",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "2a44956357889f7380afcc3a211a530e778d434d5057e132e513113c8b3cfa45"
+    },
+    {
+      "file": "docs/visual-qa/s134-final-390-dark-weekly.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "state": "weekly",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "2de283795d4fbf1bad63a0da9db47c533508cf3e9404180aa0759f7d891869cf"
+    },
+    {
+      "file": "docs/visual-qa/s134-final-390-dark-weekly-legacy.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "state": "weekly-legacy",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "60a455ee6bd32191a070a3d6f0ebf647936065ef9a564a719a1115158d6db702"
+    },
+    {
+      "file": "docs/visual-qa/s134-final-390-dark-weekly-changed.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "state": "weekly-changed",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "0db1204429ca2dc5968890f84e5a24b1fd2ce1d20edc39f1f5318bc55575eaad"
+    },
+    {
+      "file": "docs/visual-qa/s134-final-390-light-weekly.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "state": "weekly",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "d7c8f4270302a6602eacc404726db0c280db0575548032a907477414dfed6434"
+    },
+    {
+      "file": "docs/visual-qa/s134-final-390-light-weekly-legacy.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "state": "weekly-legacy",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "a9fce9e8f9d9b8cef6ff0788f2086cc1a32158a70155ace8d48f3c151703801f"
+    },
+    {
+      "file": "docs/visual-qa/s134-final-390-light-weekly-changed.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "state": "weekly-changed",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "8dead02df5f94e6b0f95855bff68a58fe57971ddc6bd31df5ce90c5650c879cb"
+    }
+  ],
+  "review": {
+    "status": "pass",
+    "reviewer": "codex-physical-rendered-image-inspection",
+    "method": "Opened and inspected every listed image with view_image.",
+    "reviewedAt": "2026-12-02T04:36:25.407Z",
+    "capturesReviewed": 12,
+    "blockingFindings": 0,
+    "scope": "Only the listed touched states at1440x1000 and390x844 in dark/light. This does not replace the full canonical release matrix or hosted verification."
+  },
+  "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+  "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+  "manifest": "reports/s134-candidate-manifest.json",
+  "artifactVerification": {
+    "verifiedAt": "2026-12-02T04:36:25.406Z",
+    "algorithm": "sha256",
+    "files": 465,
+    "digest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+    "matchesImmutableCandidate": true
+  },
+  "observations": [
+    "Weekly setup and both unranked explanations are visible and readable in all four configurations.",
+    "Challenge control hover remains readable; conservative computed contrast4.83:1 dark and13.83:1 light.",
+    "No mobile-loop or tutorial overlay obscures the touched Settings state."
+  ]
+}

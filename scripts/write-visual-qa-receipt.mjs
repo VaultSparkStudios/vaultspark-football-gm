@@ -81,6 +81,24 @@ if (report.kind === "provisional-rendered-evidence" || report.coverage?.scope !=
 }
 if (!/^[a-f0-9]{40}$/i.test(report.sourceRevision || "")) throw new Error("Responsive evidence is not bound to an immutable source revision");
 if (!/^[a-f0-9]{64}$/i.test(report.artifactFingerprint?.digest || "")) throw new Error("Responsive evidence is not bound to an immutable artifact fingerprint");
+const realEvidenceDir = await fs.realpath(evidenceDir);
+async function readResponsiveCapture(sourceName) {
+  const records = (report.captures || []).filter((item) => item.name === sourceName.replace(/\.png$/, ""));
+  if (records.length !== 1) throw new Error(`Expected one responsive capture record: ${sourceName}`);
+  const record = records[0];
+  const relative = String(record.file || "").replace(/\\/g, "/");
+  if (!relative || path.isAbsolute(relative) || /^[a-z]:/i.test(relative)
+    || relative.split("/").includes("..") || path.basename(relative) !== sourceName) {
+    throw new Error(`Unsafe responsive capture path: ${sourceName}`);
+  }
+  const source = await fs.realpath(path.resolve(evidenceDir, relative));
+  if (!source.startsWith(`${realEvidenceDir}${path.sep}`)) throw new Error(`Responsive capture escaped evidence directory: ${sourceName}`);
+  const buffer = await fs.readFile(source);
+  if (record.bytes !== buffer.length || !/^[a-f0-9]{64}$/i.test(record.sha256 || "") || sha256(buffer) !== record.sha256) {
+    throw new Error(`Responsive capture hash or size mismatch: ${sourceName}`);
+  }
+  return buffer;
+}
 const projectStatus = JSON.parse(await fs.readFile(path.join(root, "context", "PROJECT_STATUS.json"), "utf8"));
 const explicitReceiptSession = Number(process.env.RECEIPT_SESSION || 0);
 const receiptSession = Number.isInteger(explicitReceiptSession) && explicitReceiptSession > 0
@@ -94,7 +112,7 @@ for (const viewport of ["desktop", "mobile"]) {
     for (const theme of ["dark", "light"]) {
       const sourceName = `${viewport}-${surface}-${theme}.png`;
       const targetName = `s${receiptSession}-${sourceName}`;
-      const buffer = await fs.readFile(path.join(evidenceDir, sourceName));
+      const buffer = await readResponsiveCapture(sourceName);
       await fs.writeFile(path.join(receiptDir, targetName), buffer);
       captures.push({
         file: targetName,
@@ -110,7 +128,7 @@ for (const viewport of ["tablet", "mobile"]) {
   for (const theme of ["dark", "light"]) {
     const sourceName = `${viewport}-nav-drawer-${theme}.png`;
     const targetName = `s${receiptSession}-${sourceName}`;
-    const buffer = await fs.readFile(path.join(evidenceDir, sourceName));
+    const buffer = await readResponsiveCapture(sourceName);
     await fs.writeFile(path.join(receiptDir, targetName), buffer);
     captures.push({
       file: targetName,
@@ -124,7 +142,7 @@ for (const viewport of ["tablet", "mobile"]) {
 for (const theme of ["dark", "light"]) {
   const sourceName = `mobile-game-loop-${theme}.png`;
   const targetName = `s${receiptSession}-${sourceName}`;
-  const buffer = await fs.readFile(path.join(evidenceDir, sourceName));
+  const buffer = await readResponsiveCapture(sourceName);
   await fs.writeFile(path.join(receiptDir, targetName), buffer);
   captures.push({
     file: targetName,
@@ -165,7 +183,7 @@ const receipt = {
   capturedAt: new Date(Math.max(Date.parse(report.generatedAt), Date.parse(publicReport.capturedAt))).toISOString(),
   sourceRevision: report.sourceRevision,
   artifactFingerprint: report.artifactFingerprint,
-  artifact: `${report.artifact} responsive-evidence:${sha256(reportBuffer)}`,
+  artifact: `${report.artifact || path.relative(root, evidenceDir).replace(/\\/g, "/")} responsive-evidence:${sha256(reportBuffer)}`,
   themes: ["dark", "light"],
   captures,
   inspection: {

@@ -1,0 +1,15 @@
+{
+  "session": 134,
+  "observedAt": "2026-12-02T07:10:29.577Z",
+  "ignis": {
+    "session": 134,
+    "score": 42375,
+    "grade": "FORGE",
+    "sourceHash": "8245650f272322e2b70425b270fe49ff15b381d74208998fb26e20554c6e932e",
+    "scope": "Exactly one registered recipient rescored by native owner helper; no fleet rescore.",
+    "receipt": "reports/s134-intelligence.json"
+  },
+  "founderDirection": "No new creative direction; CDR unchanged.",
+  "pattern": "Bind continuous diagnostic checkpoints to source/configuration and retain incomplete raw measurement as incomplete.",
+  "genome": "Native dimension parser found no scored dimension evidence; zero is an unmeasured parser projection, not a newly adjudicated product score."
+}

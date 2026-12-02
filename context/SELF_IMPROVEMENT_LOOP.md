@@ -3,29 +3,14 @@
 
 
 <!-- rolling-status-start -->
-Last session: 133 (2026-12-02) | Total: 604/1000 | Velocity: 2 | Debt: →
-Avgs — 3: 573.7 | 5: 559.6 | 10: 541.3 | 25: 700.3 | all: 905
+Last session: 134 (2026-12-02) | Total: 612/1000 | Velocity: 4 product outcomes (6 selected) | Debt: ↑ net+1 scoped (2 closed,3 new)
+Avgs — 3: 598.7 | 5: 575.6 | 10: 551.5 | 25: 686.5 | all: 901.7
 Sparkline: ▁▁▁▁▁
-Intent rate: 60% (3/5 last 5)
-SIL delta: 580 → 604 (+24). Engineering assessments, not user-outcome measurements. Derived by scripts/render-sil-rolling-status.mjs from 87 unique sessions scored /1000 in the live file and its archive (calibration sessions 1–3 excluded); Velocity and Debt are carried, not derived.
+Intent rate: 80% (4/5 last 5)
+SIL delta: 604 → 612 (+8). Engineering assessments, not user-outcome measurements. Derived by scripts/render-sil-rolling-status.mjs from 88 unique sessions scored /1000 in the live file and its archive (calibration sessions 1–3 excluded); Velocity and Debt are carried, not derived.
 <!-- rolling-status-end -->
 
 > Older entries S112 live verbatim in `context/archive/SELF_IMPROVEMENT_LOOP_S112-S112.md`.
-
-## 2026-10-27 — Session 124 — Storage faults stay optional
-
-SIL v3.0: **510 / 1000** (Dev Health 90, Creative Alignment 65, Momentum 75, Engagement 45, Process Quality 65, Cross-Repo Coherence 50, Security Posture 55, Ecosystem Integration 20, Capital Efficiency 0, Automation Coverage 45). Intent outcome: **Partial** at this scoring checkpoint: product implementation and actual technical release are verified; ordered write-back is in progress, and full arc publication, final metadata and cleanup remain required. This is engineering judgment, not measured engagement, retention or financial impact.
-
-Exact candidate CI7/7; historical focused45/45 with retained raw log; fresh exact-source local browser9/9; clean source Studio389/389; native staging/production14/14; hosted12controls per phase plus committed production browser5/5; desktop/mobile five-run performance verified. Aggregate application case count and real-user outcomes remain unmeasured. Final metadata acceptance is separate. Security/automation credit reflects real denied-access/method coverage and source-bound recovery evidence. Process quality is reduced for the initial audit/timing/evidence gaps; corrections never erase those facts.
-
-Brainstorm: verify native CLI recording before edits; capture correct product themes and all callback boundaries; retain structured browser evidence at measurement time; bind frozen checked receipts to their final hashes. Commit two future [SIL:124] items on TASK_BOARD; they are unselected future discipline, not additional current implementation.
-
-
-S124 closeout recovery addendum: preparation review missed the retired lastSessionDate field; canonical atomic status writing rejected it. Exact journal/backups enabled reviewed recovery of only unfinished surfaces. Two read-only acceptance attempts also failed through GitHub socket closure; the reviewed connection-only change passed without weakening checks. These failures and the initial hosted4/5→unchanged5/5 retry remain evidence, not erased successes. The510score remains an engineering judgment and the full intent is still Partial until publication/cleanup.
-
-
-S124 terminal artifact checkpoint: exact staged metadata389/389, first receipt publication63d9e39a, HMAC impact and two owned checkout removals are verified. Eight ignored generated files, both generated patches and raw logs are preserved. Initial Partial intent scoring remains a historical checkpoint; the native goal stays active until final containing-commit/job/original-lock guard. No additional measured player outcome or merit score is inferred.
-
 
 ## 2026-10-27 — Session 125 — Optional state keeps its boundary
 
@@ -361,6 +346,28 @@ Future improvement, unselected: bind each final release follow-up to its SIL anc
 Recovery verification: the studio shard completed 464/467 on 2026-12-02. Three failures remain nonpassing; a focused protocol-smoke run is isolating them. No product regression or green full-suite claim is inferred. These tooling failures are carried into the fresh arc for diagnosis.
 
 Intent outcome: Partial for recovery verification: the final release record and live identity readback were recovered; the 464/467 studio observation remains nonpassing and its tooling findings are selected in the fresh arc. The historical S133 implementation/deployment receipts are unchanged.
+
+
+## 2026-12-02 — Session 134 — Comparable challenges, cloud recovery and continuous evidence
+
+SIL v3.0: **612 / 1000** (Dev Health88, Creative Alignment88, Momentum82, Engagement66, Process Quality66, Cross-Repo Coherence58, Security Posture74, Ecosystem Integration20, Capital Efficiency0, Automation Coverage70). Intent outcome: Achieved for the six selected technical outcomes and authorized deployment. Closing-record publication remains guarded by its actual checks/remote readback. Prior604; delta+8. These are engineering assessments, not measured player or financial outcomes.
+
+Velocity:4 product outcomes,6 selected audit outcomes including tooling/security maintenance. Debt: ↑ net+1 in the scoped followups:2 prior cloud/sweep tasks resolved or superseded and3 newly evidenced future tasks recorded; unrelated backlog was not recensused.
+
+- Dev Health:88. Required exact CI11/11, current Studio487/487 and actual hosted flows verified. Five historical conditional skips, incomplete raw numeric coverage and career calibration misses remain visible.
+- Creative Alignment:88. Preserved the football-management identity and prior stylesheet decision; no new human creative direction.
+- Momentum:82. Six bounded outcomes and an exact technical release completed; broader launch remains separate.
+- Engagement:66. Fairer starts and recovery improve existing loops; player retention is unmeasured.
+- Process Quality:66. Positive/negative controls, actual pixel review and independent reviews caught lifecycle/capture/receipt issues. Missing canonical admission timing proof is an explicit deviation.
+- Cross-Repo Coherence:58. Local adoption verified; transport does not prove recipient adoption.
+- Security Posture:74. Pins, bounded decoding and image path/hash checks verified; no claim that every broader security debt is resolved.
+- Ecosystem Integration:20. Project reporting only; no new fleet integration measured.
+- Capital Efficiency:0 proof credit. Token/runway efficiency is unmeasured, not a finding of poor finances.
+- Automation Coverage:70. Source-bound continuous24 completion and native proof/hook controls verified; capture and numeric-measurement followups remain.
+
+- [SIL:134] Future improvement — unselected: make native capture paint readiness and long mobile dialog framing reliable; current evidence is corrected/supplemented.
+- [SIL:134] Future improvement — unselected: complete original raw numeric coverage in a future lossless bounded live scan.
+- [SIL:134] Future improvement — unselected: evaluate the measured QB career calibration misses before changing simulation rules.
 
 <!-- ledger-roll:pointer -->
 ---

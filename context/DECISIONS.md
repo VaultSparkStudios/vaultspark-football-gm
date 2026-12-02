@@ -6,13 +6,6 @@ Public-safe decisions only. Detailed internal decision history is maintained pri
 
 > Older entries S112 live verbatim in `context/archive/DECISIONS_S112-S112.md`.
 
-## 2026-10-27 — Session 124 — Best-effort optional state and truthful saving
-
-Resolve browser storage access inside a guard before default arguments use it. Preserve existing injected stores and franchise keys. Tutorial persistence is best effort; authoritative applied-contract receipts remain required. Feedback saving requires an actual writer: failed receipt writes retain the draft/error and never call success or mark completed. Return-boundary writes without a writer return false.
-
-Routine exact-source frontend/API promotion uses existing founder authorization, source checks, staged artifact parity and pinned rollback; no lifecycle/identity, rights, spending or public-policy change is inferred. CANON-055 is fulfilled through actual player surfaces and hosted controls. Initial hosted focused run4/5 timed out waiting for initial Ready before storage injection; unchanged bounded rerun5/5 passed. First result/raw/log retained; first automatic trace/image was not retained across runner cleanup. Initial root Studio386/389 reflected ignored generic scripts/privateCDR; isolated tracked source passed389/389. Initial browser7/9 fixture failure, theme/completion harness defects and boot650878/650648/650128 failures remain recorded. Final boot649992under unchanged650000. Initial audit breadth/weighting was incomplete; late18candidate/3novel-unselected review corrects the record without backdating. Canonical premise timing remains UNKNOWN; pre-edit strict3/3 and admission were observed, but recipient flags did not record canonical timing. Initial prepared court weaknesses were corrected and independently rechecked, not used as release proof.
-
-
 ## 2026-10-27 — Session 125 — Optional evidence and authoritative recovery
 
 Guard optional player evidence without weakening authoritative checkpoint recovery. A denied whole sessionStorage getter must still fail closed when saved client authority cannot be read. Keep default contract storage identity stable across denial/recovery, preserve injected-store/franchise isolation, and describe undurable progress as this-tab-only.
@@ -173,7 +166,21 @@ Pages that repeated other pages were folded into them with 301s rather than kept
 
 The owner's 2026-11-29 decision keeps the shipped public stylesheet subset and the full game stylesheet. The per-screen split is closed, not carried. This recovery changes records only; no launch or lifecycle approval is inferred.
 
+
+## 2026-12-02 — Session 134 — Comparable starts and honest recovery evidence
+
+Weekly starts apply a common Balanced baseline and retain versioned setup provenance. Relevant settings/club changes permanently invalidate ranking eligibility; older unstamped saves remain playable with an explanation. The shared score board remains self-reported.
+
+Cloud storage reuses the existing snapshot codec. Integrity/authentication covers stored bytes;64MiB source and10MB stored limits are separate physical boundaries, with bounded raw fetch for truncated files and a local-export fallback. No new dependency or account system was added.
+
+Long diagnostics preserve one career across source/profile/config-bound checkpoints and retain incomplete progress separately from final reports. The actual24-season result is retained with its calibration misses and incomplete numeric scan. Serialized/rebuilt state is not evidence about unseen original raw numeric values.
+
+Existing action tags were pinned to their observed official commits; explicit registry release-age/integrity checks enforce policy where the installed npm ignores its age setting. Native tooling ownership and a hash-checked nested visual-record adapter preserve this repository's authority. Admission timing limitations and failed capture/smoke observations remain documented rather than re-dated.
+
 <!-- ledger-roll:pointer -->
 ---
 
 Older entries are retained verbatim in `context/archive/DECISIONS.archive.md`. Nothing is summarised or removed on the way; the live file holds the working set only (newest 10 entries), so a reader does not pay for the whole project's history to learn what is true this week.
+
+S134 conformance closeout: offline scan reports 0 ABSOLUTE gaps and 1 STRONG gap, CANON-045. Existing identity integration remains outside this selection: no new account/auth flow or launch transition was introduced. Keep the gap open for identity/launch readiness; deployment authorization remains bounded to the verified technical candidate. Manual, doctor-owned and portfolio checks are not claimed conformed.
+

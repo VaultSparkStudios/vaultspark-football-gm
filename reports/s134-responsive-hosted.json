@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-02T05:39:46.262Z",
+  "runId": 46809891165,
+  "attempt": 1,
+  "runUrl": "https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/46809891165",
+  "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+  "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+  "outcome": "passed",
+  "scope": "Own-run immutable candidate verification and native full responsive aggregate; pixel review is separate and pending parent review.",
+  "candidateVerification": {
+    "checkedAt": "2026-12-02T05:36:16.781Z",
+    "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+    "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+    "files": 465,
+    "exactMatch": true
+  },
+  "jobs": [
+    {
+      "id": 143245012122,
+      "name": "responsive-capture (desktop)",
+      "url": "https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/46809891165/job/143245012122",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-02T05:35:19Z",
+      "completedAt": "2026-12-02T05:39:06Z",
+      "captureStep": {
+        "completedAt": "2026-12-02T05:39:02Z",
+        "conclusion": "success",
+        "name": "Capture responsive artifact evidence",
+        "number": 7,
+        "startedAt": "2026-12-02T05:36:03Z",
+        "status": "completed"
+      },
+      "uploadStep": {
+        "completedAt": "2026-12-02T05:39:05Z",
+        "conclusion": "success",
+        "name": "Preserve responsive shard evidence and partial diagnostics",
+        "number": 8,
+        "startedAt": "2026-12-02T05:39:02Z",
+        "status": "completed"
+      }
+    },
+    {
+      "id": 143245012161,
+      "name": "responsive-capture (mobile)",
+      "url": "https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/46809891165/job/143245012161",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-02T05:35:19Z",
+      "completedAt": "2026-12-02T05:38:56Z",
+      "captureStep": {
+        "completedAt": "2026-12-02T05:38:52Z",
+        "conclusion": "success",
+        "name": "Capture responsive artifact evidence",
+        "number": 7,
+        "startedAt": "2026-12-02T05:36:00Z",
+        "status": "completed"
+      },
+      "uploadStep": {
+        "completedAt": "2026-12-02T05:38:54Z",
+        "conclusion": "success",
+        "name": "Preserve responsive shard evidence and partial diagnostics",
+        "number": 8,
+        "startedAt": "2026-12-02T05:38:52Z",
+        "status": "completed"
+      }
+    },
+    {
+      "id": 143245012205,
+      "name": "responsive-capture (tablet)",
+      "url": "https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/46809891165/job/143245012205",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-02T05:35:19Z",
+      "completedAt": "2026-12-02T05:38:36Z",
+      "captureStep": {
+        "completedAt": "2026-12-02T05:38:32Z",
+        "conclusion": "success",
+        "name": "Capture responsive artifact evidence",
+        "number": 7,
+        "startedAt": "2026-12-02T05:35:56Z",
+        "status": "completed"
+      },
+      "uploadStep": {
+        "completedAt": "2026-12-02T05:38:34Z",
+        "conclusion": "success",
+        "name": "Preserve responsive shard evidence and partial diagnostics",
+        "number": 8,
+        "startedAt": "2026-12-02T05:38:32Z",
+        "status": "completed"
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15575005304,
+      "name": "responsive-evidence-46809891165-1-tablet",
+      "digest": "sha256:2c3631d7cf30e1416c737dbd90668fceee695a20e4b22255c6e3b327c3cbcf4b",
+      "sizeInBytes": 31190937,
+      "expired": false,
+      "createdAt": "2026-12-02T05:38:34Z",
+      "updatedAt": "2026-12-02T05:38:34Z"
+    },
+    {
+      "id": 15574715800,
+      "name": "responsive-evidence-46809891165-1-mobile",
+      "digest": "sha256:d337b17793ce14ba4da4db3c3168232eef0676c1adf4f81e22a7352869e56d40",
+      "sizeInBytes": 23789765,
+      "expired": false,
+      "createdAt": "2026-12-02T05:38:54Z",
+      "updatedAt": "2026-12-02T05:38:54Z"
+    },
+    {
+      "id": 15574317363,
+      "name": "pages-candidate-46809891165-1",
+      "digest": "sha256:41bfc5a0306c9ac6de58a0af6c7231e5e399de77dd6405f8a780f6a9a10667a8",
+      "sizeInBytes": 4869139,
+      "expired": false,
+      "createdAt": "2026-12-02T05:35:15Z",
+      "updatedAt": "2026-12-02T05:35:15Z"
+    },
+    {
+      "id": 15574268391,
+      "name": "responsive-evidence-46809891165-1-desktop",
+      "digest": "sha256:9cfa5820af12fde649ee73e84ca7197d9302613eb0dd3bbb8c5741da1e21465d",
+      "sizeInBytes": 45053381,
+      "expired": false,
+      "createdAt": "2026-12-02T05:39:04Z",
+      "updatedAt": "2026-12-02T05:39:04Z"
+    }
+  ],
+  "aggregate": {
+    "path": "output/playwright/responsive-s134-hosted-46809891165/responsive-evidence.json",
+    "sha256": "404e794bbae573b68a56333b7888ba8d2666ccadda7aaa021cf3d67501e809a0",
+    "status": "passed",
+    "complete": true,
+    "coverage": {
+      "scope": "full",
+      "themes": [
+        "dark",
+        "light"
+      ],
+      "tabs": [
+        {
+          "id": "overviewTab",
+          "label": "overview"
+        },
+        {
+          "id": "calendarTab",
+          "label": "league"
+        },
+        {
+          "id": "rosterTab",
+          "label": "roster"
+        },
+        {
+          "id": "depthTab",
+          "label": "depth"
+        },
+        {
+          "id": "transactionsTab",
+          "label": "trades"
+        },
+        {
+          "id": "faTab",
+          "label": "free-agency"
+        },
+        {
+          "id": "contractsTab",
+          "label": "contracts"
+        },
+        {
+          "id": "scoutingTab",
+          "label": "scouting"
+        },
+        {
+          "id": "draftTab",
+          "label": "draft"
+        },
+        {
+          "id": "historyTab",
+          "label": "history"
+        },
+        {
+          "id": "statsTab",
+          "label": "stats"
+        },
+        {
+          "id": "boardroomTab",
+          "label": "boardroom"
+        },
+        {
+          "id": "settingsTab",
+          "label": "settings"
+        }
+      ],
+      "requiredCaptures": 327,
+      "completedRequiredCaptures": 327
+    },
+    "shards": 3,
+    "captures": 327
+  },
+  "sourceEdits": 0,
+  "staticReplaced": false,
+  "downloadedCodeExecuted": false
+}

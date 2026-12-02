@@ -1,0 +1,302 @@
+{
+  "capturedAt": "2026-12-02T06:16:22.985Z",
+  "scope": "Actual HTTPS production immutable candidate, isolated browser contexts. Community requests blocked and GPC enabled. GitHub transport mocked in page; no external writes.",
+  "captures": [
+    {
+      "file": "docs/visual-qa/s134-production-final-1440-dark-cloud.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "dark",
+      "state": "cloud",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "3b51c3212c66d0d280a22a4761bed73f88a71c610fa5eb213c4967688c2dab02"
+    },
+    {
+      "file": "docs/visual-qa/s134-production-final-1440-dark-theme.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "dark",
+      "state": "theme",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "93a704eaeaf88956fa01697dfa6b9311ea494c9cc605700c69d5a834479bec93"
+    },
+    {
+      "file": "docs/visual-qa/s134-production-final-1440-light-cloud.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "state": "cloud",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "7cac655e8c6de0656083f6d5d7c6ee8724624bc146948a03280f22db412c4fd0"
+    },
+    {
+      "file": "docs/visual-qa/s134-production-final-1440-light-theme.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "state": "theme",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "ce7dbffeda385fffe0e328126d86f89fc7c9ae8e1437f73d82b6bcbbbb599751"
+    },
+    {
+      "file": "docs/visual-qa/s134-production-final-390-dark-cloud.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "state": "cloud",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "d69eaaddff746bfee05847927d973a39ab1192374c7c4478a33aac5649695904"
+    },
+    {
+      "file": "docs/visual-qa/s134-production-final-390-dark-theme.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "state": "theme",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "85f460670f29a6be3add3976dac724b58cbb5140f2e988ab9c8f77459cc4c485"
+    },
+    {
+      "file": "docs/visual-qa/s134-production-final-390-light-cloud.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "state": "cloud",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "2d4d52686d0a16c1f089b141dff21b6dd4749a00159b44ec3bb57a225d9c0908"
+    },
+    {
+      "file": "docs/visual-qa/s134-production-final-390-light-theme.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "state": "theme",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "7d67b91093beba20bfa01d258a96c48cd752758aec96725a6a9c11173d4de8d5"
+    }
+  ],
+  "checks": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "dark",
+      "roundTrip": {
+        "equal": true,
+        "integrity": "corruption-checked",
+        "storedBytes": 718208
+      },
+      "pageErrors": [],
+      "consoleErrors": [
+        {
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/snapshot",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/pulse",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        }
+      ],
+      "failedRequests": [
+        {
+          "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/snapshot",
+          "error": "net::ERR_FAILED",
+          "intentionalCommunityAbort": true
+        },
+        {
+          "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/pulse",
+          "error": "net::ERR_FAILED",
+          "intentionalCommunityAbort": true
+        }
+      ],
+      "cspViolations": []
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "roundTrip": {
+        "equal": true,
+        "integrity": "corruption-checked",
+        "storedBytes": 715992
+      },
+      "pageErrors": [],
+      "consoleErrors": [
+        {
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/snapshot",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/pulse",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        }
+      ],
+      "failedRequests": [
+        {
+          "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/snapshot",
+          "error": "net::ERR_FAILED",
+          "intentionalCommunityAbort": true
+        },
+        {
+          "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/pulse",
+          "error": "net::ERR_FAILED",
+          "intentionalCommunityAbort": true
+        }
+      ],
+      "cspViolations": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "roundTrip": {
+        "equal": true,
+        "integrity": "corruption-checked",
+        "storedBytes": 718412
+      },
+      "pageErrors": [],
+      "consoleErrors": [
+        {
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/snapshot",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/pulse",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        }
+      ],
+      "failedRequests": [
+        {
+          "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/snapshot",
+          "error": "net::ERR_FAILED",
+          "intentionalCommunityAbort": true
+        },
+        {
+          "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/pulse",
+          "error": "net::ERR_FAILED",
+          "intentionalCommunityAbort": true
+        }
+      ],
+      "cspViolations": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "roundTrip": {
+        "equal": true,
+        "integrity": "corruption-checked",
+        "storedBytes": 716616
+      },
+      "pageErrors": [],
+      "consoleErrors": [
+        {
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/snapshot",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/pulse",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        }
+      ],
+      "failedRequests": [
+        {
+          "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/snapshot",
+          "error": "net::ERR_FAILED",
+          "intentionalCommunityAbort": true
+        },
+        {
+          "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/pulse",
+          "error": "net::ERR_FAILED",
+          "intentionalCommunityAbort": true
+        }
+      ],
+      "cspViolations": []
+    }
+  ],
+  "review": {
+    "status": "passed",
+    "blockingFindings": 0,
+    "physicallyInspectedCaptureCount": 8,
+    "observations": "All8 inspected directly: Cloud Sync instructions and inputs readable, mobile layout scrolls naturally; appearance popover within viewport in both themes. Mocked Gist round-trip preserves snapshots in all4 configurations."
+  }
+}

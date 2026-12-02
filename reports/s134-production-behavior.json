@@ -1,0 +1,406 @@
+{
+  "schemaVersion": 1,
+  "session": 134,
+  "checkedAt": "2026-12-02T06:16:55.583Z",
+  "origin": "https://playfranchisearchitect.com/",
+  "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+  "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+  "healthHttpStatus": 200,
+  "scope": "Actual production hosted browser client behavior smoke for selected S134 weekly-comparability/cloud-roundtrip/theme states;20 captures across1440x1000 and390x844, dark/light. This supplements artifact parity and does not claim external GitHub provider-write verification.",
+  "isolation": {
+    "freshContextPerScenario": true,
+    "serviceWorkersBlocked": true,
+    "gpcEnabled": true,
+    "communityRequestsAborted": true,
+    "githubTransport": "Mocked in page for export/import round-trip; no external provider write",
+    "existingPlayerSaveAccess": false
+  },
+  "checks": {
+    "configurations": 4,
+    "weeklyCanonicalEligible": 4,
+    "weeklyLegacyUnranked": 4,
+    "weeklySettingsChangedBackPermanentlyUnranked": 4,
+    "cloudSnapshotRoundTripEqual": 4,
+    "themePopoverOpened": 4,
+    "unexpectedConsoleErrors": 0,
+    "unexpectedFailedRequests": 0,
+    "pageErrors": 0,
+    "cspViolations": 0,
+    "intentionalCommunityAbortedRequests": 16
+  },
+  "healthAssertion": "Live source/artifact asserted before each initial configuration and each weekly screenshot state; before each cloud initial scenario and theme scenario. Final health reasserted during report creation.",
+  "captureCount": 20,
+  "physicallyInspectedCaptureCount": 20,
+  "blockingFindings": 0,
+  "outcome": "passed",
+  "harnessHistory": [
+    {
+      "adaptation": "Production harness inherited verified Pages extensionless game URL support from staging; no application changes."
+    }
+  ],
+  "observations": [
+    "Weekly setup selects TR Tucson Ravens for Week49; canonical Balanced scenario is eligible.",
+    "Removing prior challenge setup provenance produces the readable older-league/unranked explanation.",
+    "Turning injuries off then back on remains permanently unranked with reason settings-changed.",
+    "Challenge Copy Code hover contrast measured minimum4.830:1 dark and13.831:1 light across opaque underlays.",
+    "All4 cloud snapshots round-trip exactly through actual hosted codec with mocked GitHub response, integrity corruption-checked.",
+    "Theme popovers and cloud instructions fit/read correctly in desktop/mobile dark/light.",
+    "Only errors were intentional blocked community snapshot/pulse requests; no live module/header/CSP issue observed."
+  ],
+  "processHygiene": {
+    "scope": "Current production readback task only",
+    "watcherHandle": 83766,
+    "watcherStatus": "completed after both child scripts returned0",
+    "ownedCaptureChildScripts": [
+      {
+        "name": "weekly",
+        "status": "closed",
+        "exitCode": 0
+      },
+      {
+        "name": "cloud",
+        "status": "closed",
+        "exitCode": 0
+      }
+    ],
+    "runningOwnedBackgroundProcesses": 0,
+    "notes": "Capture scripts close their browser in finally; contexts close per scenario. No historical process counts inferred."
+  },
+  "manifests": [
+    {
+      "path": "reports/s134-production-weekly-final.json",
+      "sha256": "43ef1adfa36e41c3155f43465c68e0299cbaf34217693493e1a7d68fb8e58843",
+      "captureCount": 12
+    },
+    {
+      "path": "reports/s134-production-cloud-final.json",
+      "sha256": "2e860b84e029d62be98d0be8be3997835d256400fb7f7bdee863044888515b4a",
+      "captureCount": 8
+    }
+  ],
+  "captures": [
+    {
+      "file": "docs/visual-qa/s134-production-final-1440-dark-weekly.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "dark",
+      "state": "weekly",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "578ed3f80fa1a61cebd6848d9bbef65dc61b20e40acedd6c0137536161242b35",
+      "physicallyInspected": true,
+      "blockingFindings": 0
+    },
+    {
+      "file": "docs/visual-qa/s134-production-final-1440-dark-weekly-legacy.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "dark",
+      "state": "weekly-legacy",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "3f39cfd7d0c4c5d72bc0f5b19f8463ee8dd9e34fc2a0ab74ee091b863e7bb0fb",
+      "physicallyInspected": true,
+      "blockingFindings": 0
+    },
+    {
+      "file": "docs/visual-qa/s134-production-final-1440-dark-weekly-changed.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "dark",
+      "state": "weekly-changed",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "6b970c3de2a00b05f0608d83a7d31cbe2d92cc5c8840662ac26312584c685c79",
+      "physicallyInspected": true,
+      "blockingFindings": 0
+    },
+    {
+      "file": "docs/visual-qa/s134-production-final-1440-light-weekly.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "state": "weekly",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "3b73e33dc673d9190ad2f9b5c0ba18505f744c5022b1d687336c9a38f99bfb42",
+      "physicallyInspected": true,
+      "blockingFindings": 0
+    },
+    {
+      "file": "docs/visual-qa/s134-production-final-1440-light-weekly-legacy.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "state": "weekly-legacy",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "d31ad4e9f4ea1e8b51eb1abc2249b8a5447dc0110ecc0eb1a563a3db32e3ccdc",
+      "physicallyInspected": true,
+      "blockingFindings": 0
+    },
+    {
+      "file": "docs/visual-qa/s134-production-final-1440-light-weekly-changed.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "state": "weekly-changed",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "d32f67b6f384b87a1778504d2622cd5fc468e80b1a323ea3bfc4f8b75859e8dc",
+      "physicallyInspected": true,
+      "blockingFindings": 0
+    },
+    {
+      "file": "docs/visual-qa/s134-production-final-390-dark-weekly.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "state": "weekly",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "c5708213d50dd4997db261de5aa461e1c1eae4d72b6497ff97fb568b8bd51be6",
+      "physicallyInspected": true,
+      "blockingFindings": 0
+    },
+    {
+      "file": "docs/visual-qa/s134-production-final-390-dark-weekly-legacy.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "state": "weekly-legacy",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "efa1600e64e00bae4616ccc90bc067f32deec3c79f66e88d4abd9e00cfa9772f",
+      "physicallyInspected": true,
+      "blockingFindings": 0
+    },
+    {
+      "file": "docs/visual-qa/s134-production-final-390-dark-weekly-changed.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "state": "weekly-changed",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "949f65c072d7a5cc2c130286d0511b5b249404b9e92edd7707f47cbc999bb050",
+      "physicallyInspected": true,
+      "blockingFindings": 0
+    },
+    {
+      "file": "docs/visual-qa/s134-production-final-390-light-weekly.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "state": "weekly",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "d7c8f4270302a6602eacc404726db0c280db0575548032a907477414dfed6434",
+      "physicallyInspected": true,
+      "blockingFindings": 0
+    },
+    {
+      "file": "docs/visual-qa/s134-production-final-390-light-weekly-legacy.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "state": "weekly-legacy",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "f025eda381f3d3dc06cd5a8554cadc45bae31c67e20c765e6c40ddf99a62dd97",
+      "physicallyInspected": true,
+      "blockingFindings": 0
+    },
+    {
+      "file": "docs/visual-qa/s134-production-final-390-light-weekly-changed.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "state": "weekly-changed",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "bae61ffee9e689284365eebf4df461a4465bb5e02700635c039cb13278add6b3",
+      "physicallyInspected": true,
+      "blockingFindings": 0
+    },
+    {
+      "file": "docs/visual-qa/s134-production-final-1440-dark-cloud.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "dark",
+      "state": "cloud",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "3b51c3212c66d0d280a22a4761bed73f88a71c610fa5eb213c4967688c2dab02",
+      "physicallyInspected": true,
+      "blockingFindings": 0
+    },
+    {
+      "file": "docs/visual-qa/s134-production-final-1440-dark-theme.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "dark",
+      "state": "theme",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "93a704eaeaf88956fa01697dfa6b9311ea494c9cc605700c69d5a834479bec93",
+      "physicallyInspected": true,
+      "blockingFindings": 0
+    },
+    {
+      "file": "docs/visual-qa/s134-production-final-1440-light-cloud.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "state": "cloud",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "7cac655e8c6de0656083f6d5d7c6ee8724624bc146948a03280f22db412c4fd0",
+      "physicallyInspected": true,
+      "blockingFindings": 0
+    },
+    {
+      "file": "docs/visual-qa/s134-production-final-1440-light-theme.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "state": "theme",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "ce7dbffeda385fffe0e328126d86f89fc7c9ae8e1437f73d82b6bcbbbb599751",
+      "physicallyInspected": true,
+      "blockingFindings": 0
+    },
+    {
+      "file": "docs/visual-qa/s134-production-final-390-dark-cloud.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "state": "cloud",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "d69eaaddff746bfee05847927d973a39ab1192374c7c4478a33aac5649695904",
+      "physicallyInspected": true,
+      "blockingFindings": 0
+    },
+    {
+      "file": "docs/visual-qa/s134-production-final-390-dark-theme.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "state": "theme",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "85f460670f29a6be3add3976dac724b58cbb5140f2e988ab9c8f77459cc4c485",
+      "physicallyInspected": true,
+      "blockingFindings": 0
+    },
+    {
+      "file": "docs/visual-qa/s134-production-final-390-light-cloud.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "state": "cloud",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "2d4d52686d0a16c1f089b141dff21b6dd4749a00159b44ec3bb57a225d9c0908",
+      "physicallyInspected": true,
+      "blockingFindings": 0
+    },
+    {
+      "file": "docs/visual-qa/s134-production-final-390-light-theme.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "state": "theme",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "7d67b91093beba20bfa01d258a96c48cd752758aec96725a6a9c11173d4de8d5",
+      "physicallyInspected": true,
+      "blockingFindings": 0
+    }
+  ],
+  "promotionReadback": {
+    "method": "Bounded GETs with15s request timeout;45s interval; no scenarios before BOTH health and manifest matched.",
+    "pollCount": 15,
+    "firstPoll": {
+      "checkedAt": "2026-12-02T06:04:32.152Z",
+      "results": [
+        {
+          "endpoint": "_health",
+          "status": 200,
+          "sourceRevision": "f58cb3aff8dde6a49b07ba4ffdd1c6a4a13f38f3",
+          "artifactDigest": "8ffeaa21339e1250f41886a6cdec3de7115b0a1ae3162f4899526f48682060f2",
+          "match": false
+        },
+        {
+          "endpoint": "deploy-manifest.json",
+          "status": 200,
+          "sourceRevision": "f58cb3aff8dde6a49b07ba4ffdd1c6a4a13f38f3",
+          "artifactDigest": "8ffeaa21339e1250f41886a6cdec3de7115b0a1ae3162f4899526f48682060f2",
+          "match": false
+        }
+      ]
+    },
+    "matched": {
+      "checkedAt": "2026-12-02T06:15:04.451Z",
+      "results": [
+        {
+          "endpoint": "_health",
+          "status": 200,
+          "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+          "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+          "match": true
+        },
+        {
+          "endpoint": "deploy-manifest.json",
+          "status": 200,
+          "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+          "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+          "match": true
+        }
+      ]
+    },
+    "priorReleaseClassification": "Expected pre-promotion observation, not a failure."
+  }
+}

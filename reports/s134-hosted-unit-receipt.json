@@ -1,0 +1,288 @@
+{
+  "kind": "hosted-unit-test-evidence",
+  "generatedAt": "2026-12-02T05:25:00.002Z",
+  "scope": "Hosted exact-candidate six native unit shards; browser acceptance separate; no current Windows local freshness claim",
+  "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+  "command": "all",
+  "origin": {
+    "type": "hosted-ci",
+    "workflow": "CI",
+    "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+    "runId": 46809854449,
+    "attempt": 1,
+    "retrieval": {
+      "method": "gh run view <runId> --job <jobId> --log",
+      "framing": "job TAB step TAB timestamp space content",
+      "initialParallelAttempt": "Failed with gh cache zip: not a valid zip file; sequential per-job retrieval succeeded without clearing shared cache"
+    },
+    "jobs": [
+      {
+        "name": "unit-shards (core)",
+        "jobId": 143217025932,
+        "url": "https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/46809854449/job/143217025932",
+        "conclusion": "success",
+        "rawLog": {
+          "path": ".cache/s134-ci-logs/143217025932.log",
+          "sha256": "bb8deac55eb9d60cc9c31e7e04e1a82f36edea30a542f2ae1e2d68a5a4215265",
+          "bytes": 166942
+        }
+      },
+      {
+        "name": "unit-shards (sim:contract)",
+        "jobId": 143217026073,
+        "url": "https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/46809854449/job/143217026073",
+        "conclusion": "success",
+        "rawLog": {
+          "path": ".cache/s134-ci-logs/143217026073.log",
+          "sha256": "c605aef308afcb780195e3795b31fb5ccf6255521d221b91c115ec65f57d9002",
+          "bytes": 87428
+        }
+      },
+      {
+        "name": "unit-shards (sim:realism)",
+        "jobId": 143217026087,
+        "url": "https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/46809854449/job/143217026087",
+        "conclusion": "success",
+        "rawLog": {
+          "path": ".cache/s134-ci-logs/143217026087.log",
+          "sha256": "7377c528969de569017f396bb3c35ed6c486b1116c3b6e8369ca57c54ba80c20",
+          "bytes": 36583
+        }
+      },
+      {
+        "name": "unit-shards (runtime)",
+        "jobId": 143217026102,
+        "url": "https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/46809854449/job/143217026102",
+        "conclusion": "success",
+        "rawLog": {
+          "path": ".cache/s134-ci-logs/143217026102.log",
+          "sha256": "022b71942a20a34613297ef726f8a69f6e0f9e640c1fca21e98f24bf45745687",
+          "bytes": 256151
+        }
+      },
+      {
+        "name": "unit-shards (long)",
+        "jobId": 143217026121,
+        "url": "https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/46809854449/job/143217026121",
+        "conclusion": "success",
+        "rawLog": {
+          "path": ".cache/s134-ci-logs/143217026121.log",
+          "sha256": "2bca10d3cfaf25505a73a31596c1cc0e41d08bb03431dc6f5296fd91b9be4385",
+          "bytes": 33447
+        }
+      },
+      {
+        "name": "unit-shards (studio)",
+        "jobId": 143217026232,
+        "url": "https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/46809854449/job/143217026232",
+        "conclusion": "success",
+        "rawLog": {
+          "path": ".cache/s134-ci-logs/143217026232.log",
+          "sha256": "4e56ff73187b4b286d78bd990ea85def73def78d1803dfba8691759bcc4a59a5",
+          "bytes": 108516
+        }
+      }
+    ],
+    "strictCiAcceptance": {
+      "path": "reports/s134-ci-accepted.json",
+      "sha256": "f102749bd1e930a46ee7d52c88e1af408e7de885ca225bafa59f271eb2a4eaa0",
+      "requiredJobs": [
+        "unit-shards (core)",
+        "unit-shards (runtime)",
+        "unit-shards (sim:contract)",
+        "unit-shards (sim:realism)",
+        "unit-shards (long)",
+        "unit-shards (studio)",
+        "browser-shards (1)",
+        "browser-shards (2)",
+        "browser-shards (3)",
+        "browser-shards (4)",
+        "browser-gates"
+      ]
+    }
+  },
+  "directTapTotals": {
+    "tests": 2995,
+    "pass": 2990,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 5,
+    "todo": 0
+  },
+  "shards": [
+    {
+      "name": "unit-shards (core)",
+      "jobId": 143217025932,
+      "conclusion": "success",
+      "directTapSummary": {
+        "valid": false,
+        "reason": "TAP totals do not reconcile.",
+        "tests": 812,
+        "pass": 807,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 5,
+        "todo": 0
+      }
+    },
+    {
+      "name": "unit-shards (sim:contract)",
+      "jobId": 143217026073,
+      "conclusion": "success",
+      "directTapSummary": {
+        "valid": true,
+        "reason": null,
+        "tests": 300,
+        "pass": 300,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "name": "unit-shards (sim:realism)",
+      "jobId": 143217026087,
+      "conclusion": "success",
+      "directTapSummary": {
+        "valid": true,
+        "reason": null,
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "name": "unit-shards (runtime)",
+      "jobId": 143217026102,
+      "conclusion": "success",
+      "directTapSummary": {
+        "valid": true,
+        "reason": null,
+        "tests": 1389,
+        "pass": 1389,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "name": "unit-shards (long)",
+      "jobId": 143217026121,
+      "conclusion": "success",
+      "directTapSummary": {
+        "valid": true,
+        "reason": null,
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "name": "unit-shards (studio)",
+      "jobId": 143217026232,
+      "conclusion": "success",
+      "directTapSummary": {
+        "valid": true,
+        "reason": null,
+        "tests": 481,
+        "pass": 481,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    }
+  ],
+  "nativeReceipt": {
+    "written": false,
+    "reason": "Hosted core shard totals are unusable: TAP totals do not reconcile.",
+    "policy": "Native parser excludes skipped from reconciliation; shardsFromCiJobs additionally requires pass === tests. No counts rewritten and buildTestReceipt not called after refused shard admission."
+  },
+  "sourceArchiveVerification": {
+    "root": ".cache/s134-test-source",
+    "eligibleTrackedFiles": 1259,
+    "digest": "884b25652ec5d571ae4f9e19c4e400ac55db749ae8dd270748b7525d5c108d40",
+    "listMatchesCandidateTree": true,
+    "comparisonPolicy": "native test-surface extension and directory filters applied to exact candidate git ls-tree"
+  },
+  "localSurface": {
+    "freshnessClaim": false,
+    "parityReport": "reports/s134-test-source-parity.json",
+    "receiptUntouched": ".cache/test-count.json"
+  },
+  "skippedTestProvenance": [
+    {
+      "name": "legacy static and moving silhouettes remain exact without the new saved recipe",
+      "reason": "Preserved pre-change source available only in the implementation evidence workspace.",
+      "sourcePath": "test/player-individual-anatomy.test.js",
+      "line": 76,
+      "condition": "Skip when fs.existsSync(\".cache/individual-anatomy-before\") is false; preserved local implementation baseline not distributed in hosted checkout",
+      "priorRevision": "a3f46670610397848bb3f8145537c799df78f255",
+      "candidateRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "wholeTestFileByteIdenticalToPrior": true,
+      "sourceBlobSha256": "af8c6d05c7786c5c2243d4e1edf9fbdd15d8319ff7d6733231c461e64e930b31",
+      "selectedS134Outcome": false,
+      "scope": "Historical player anatomy/limb/torso renderer baseline comparison; unrelated to six selected S134 outcomes"
+    },
+    {
+      "name": "actual static/moving surfaces change without changing the saved frame, appearance or solved poses",
+      "reason": "Immediate pre-change renderer is local evidence only.",
+      "sourcePath": "test/player-limb-contours.test.js",
+      "line": 70,
+      "condition": "Skip when fs.existsSync(\".cache/limb-contour-before/playerPortrait.js\") is false; preserved local implementation baseline not distributed in hosted checkout",
+      "priorRevision": "a3f46670610397848bb3f8145537c799df78f255",
+      "candidateRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "wholeTestFileByteIdenticalToPrior": true,
+      "sourceBlobSha256": "65529573e8c20140711cf2c48ec2cbf2c4d302a4fc2a03ecc31fa82ef2e0453b",
+      "selectedS134Outcome": false,
+      "scope": "Historical player anatomy/limb/torso renderer baseline comparison; unrelated to six selected S134 outcomes"
+    },
+    {
+      "name": "legacy renderings and unspecified contour calls remain byte-identical to immediate baseline",
+      "reason": "Immediate pre-change renderer is local evidence only.",
+      "sourcePath": "test/player-limb-contours.test.js",
+      "line": 87,
+      "condition": "Skip when fs.existsSync(\".cache/limb-contour-before/playerPortrait.js\") is false; preserved local implementation baseline not distributed in hosted checkout",
+      "priorRevision": "a3f46670610397848bb3f8145537c799df78f255",
+      "candidateRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "wholeTestFileByteIdenticalToPrior": true,
+      "sourceBlobSha256": "65529573e8c20140711cf2c48ec2cbf2c4d302a4fc2a03ecc31fa82ef2e0453b",
+      "selectedS134Outcome": false,
+      "scope": "Historical player anatomy/limb/torso renderer baseline comparison; unrelated to six selected S134 outcomes"
+    },
+    {
+      "name": "absent regional recipe retains exact prior frame for legacy and anatomy-only saves",
+      "reason": "Preserved previous source exists only in local implementation evidence.",
+      "sourcePath": "test/player-regional-body-shape.test.js",
+      "line": 58,
+      "condition": "Skip when fs.existsSync(\".cache/regional-body-shape-before\") is false; preserved local implementation baseline not distributed in hosted checkout",
+      "priorRevision": "a3f46670610397848bb3f8145537c799df78f255",
+      "candidateRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "wholeTestFileByteIdenticalToPrior": true,
+      "sourceBlobSha256": "f3cd9e4c0360c5db93d7fc4351285a91ce3830394e92571cdb77a47fd917eced",
+      "selectedS134Outcome": false,
+      "scope": "Historical player anatomy/limb/torso renderer baseline comparison; unrelated to six selected S134 outcomes"
+    },
+    {
+      "name": "legacy static and moving renderers retain their exact saved appearance",
+      "reason": "Local preserved renderer evidence absent",
+      "sourcePath": "test/player-torso-envelope.test.js",
+      "line": 114,
+      "condition": "Skip when fs.existsSync(\".cache/torso-envelope-before\") is false; preserved local implementation baseline not distributed in hosted checkout",
+      "priorRevision": "a3f46670610397848bb3f8145537c799df78f255",
+      "candidateRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "wholeTestFileByteIdenticalToPrior": true,
+      "sourceBlobSha256": "19fcb7583c678e92ad10b82a93c7b58a6672b437b83b8f34c7ea1c359ae50a74",
+      "selectedS134Outcome": false,
+      "scope": "Historical player anatomy/limb/torso renderer baseline comparison; unrelated to six selected S134 outcomes"
+    }
+  ]
+}

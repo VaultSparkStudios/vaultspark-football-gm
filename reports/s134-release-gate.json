@@ -1,0 +1,150 @@
+{
+  "session": 134,
+  "action": "Routine staging-to-production technical promotion",
+  "evaluatedAt": "2026-12-02T06:23:33.215Z",
+  "candidateRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+  "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+  "verdict": "GO_TECHNICAL_RELEASE_VERIFIED",
+  "remaining": [],
+  "checks": {
+    "candidateCi": {
+      "verified": true,
+      "requiredJobs": 11,
+      "runId": 46809854449,
+      "attempt": 1,
+      "evidence": "reports/s134-ci-accepted.json"
+    },
+    "independentStaging": {
+      "verified": true,
+      "provenanceChecks": 14,
+      "evidence": "reports/s134-staging-authority.json"
+    },
+    "stagingBehavior": {
+      "verified": true,
+      "captures": 20,
+      "evidence": "reports/s134-staging-behavior.json"
+    },
+    "configurationParity": {
+      "verified": true,
+      "files": 465,
+      "evidence": "reports/s134-responsive-hosted.json"
+    },
+    "pixels": {
+      "verified": true,
+      "captures": 252,
+      "receipt": "reports/s134-prepromotion-visual.json",
+      "sha256": "d1e23964588107faa3ce20f375b71dc0e55658552fc530c867252411cc7afa68",
+      "scope": "Actual declared physical review scopes, including preserved framing limitation and normal-dialog supplemental proof"
+    },
+    "rollback": {
+      "verified": true,
+      "evidence": "reports/s134-release-rollback.json"
+    },
+    "backend": {
+      "verified": true,
+      "evidence": "reports/s134-backend-deployment.json"
+    },
+    "authorization": {
+      "verified": true,
+      "source": "Current founder request explicitly authorizes direct main push and staging/production deployment",
+      "scope": "Existing bounded six-outcome arc and routine technical deployment"
+    },
+    "frontendBrowserRelease": {
+      "verified": true,
+      "jobs": [
+        {
+          "id": 143245012026,
+          "name": "browser-release-gate (4)",
+          "conclusion": "success",
+          "completedAt": "2026-12-02T05:43:22Z"
+        },
+        {
+          "id": 143245012040,
+          "name": "browser-release-gate (1)",
+          "conclusion": "success",
+          "completedAt": "2026-12-02T05:57:47Z"
+        },
+        {
+          "id": 143245012146,
+          "name": "browser-release-gate (2)",
+          "conclusion": "success",
+          "completedAt": "2026-12-02T05:58:55Z"
+        },
+        {
+          "id": 143245012154,
+          "name": "browser-release-gate (3)",
+          "conclusion": "success",
+          "completedAt": "2026-12-02T06:12:51Z"
+        }
+      ]
+    },
+    "workflowPromotionBinding": {
+      "verified": true,
+      "jobId": 143260706436,
+      "steps": [
+        {
+          "name": "Bind production promotion to the exact staged candidate",
+          "conclusion": "success",
+          "completedAt": "2026-12-02T06:14:03Z"
+        },
+        {
+          "name": "Verify stable staging serves the exact promotion candidate",
+          "conclusion": "success",
+          "completedAt": "2026-12-02T06:14:03Z"
+        },
+        {
+          "name": "Require complete exact-candidate CI before production publication",
+          "conclusion": "success",
+          "completedAt": "2026-12-02T06:14:05Z"
+        }
+      ]
+    },
+    "productionReadback": {
+      "verified": true,
+      "checks": 14,
+      "evidence": "reports/s134-production-provenance.json"
+    },
+    "productionBehavior": {
+      "verified": true,
+      "captures": 20,
+      "evidence": "reports/s134-production-behavior.json"
+    },
+    "hostedPerformance": {
+      "verified": true,
+      "runsPerProfile": 5,
+      "evidence": "docs/performance/LATEST.json"
+    }
+  },
+  "frontendWorkflowRunId": 46809891165,
+  "scope": "Routine technical release verified. Full24-season arc outcome/closeout remain separate until actually complete. Public launch and lifecycle transition are unapproved.",
+  "history": [
+    {
+      "evaluatedAt": "2026-12-02T06:11:52.619Z",
+      "verdict": "WAIT",
+      "remaining": [
+        "Last frontend browser release shard is running",
+        "Frontend publication credentials and production readback will be exercised by the existing gated workflow"
+      ]
+    },
+    {
+      "evaluatedAt": "2026-12-02T06:16:04.297Z",
+      "verdict": "GO_FOR_AUTHORIZED_TECHNICAL_PROMOTION",
+      "remaining": [
+        "Observe normal publication completion and exact production readback, behavior and hosted performance"
+      ]
+    }
+  ],
+  "publication": {
+    "status": "completed",
+    "conclusion": "success",
+    "cloudflareStep": {
+      "name": "Publish to Cloudflare Pages (live origin)",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 13,
+      "started_at": "2026-12-02T06:14:05Z",
+      "completed_at": "2026-12-02T06:14:20Z"
+    },
+    "scope": "Required checks were enforced by the workflow before its normal publication step; GO does not claim completed post-deployment acceptance."
+  }
+}

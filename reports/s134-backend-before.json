@@ -1,0 +1,15 @@
+{
+  "session": 134,
+  "kind": "pre-promotion-backend-readback",
+  "observedAt": "2026-12-02T04:37:46.0252101Z",
+  "healthUrl": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/health",
+  "health": {
+    "ok": true,
+    "database": "ready",
+    "latencyMs": 1,
+    "schemaVersion": 4,
+    "service": "franchise-architect-community-stats",
+    "sourceRevision": "aa2eaffc2778d00caabf595c2ec0439feb3b766c"
+  },
+  "scope": "Actual existing backend before S134 workflow promotion; independent from stale checked-in backendDeployment."
+}

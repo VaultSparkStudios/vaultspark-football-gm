@@ -99,6 +99,71 @@ test('three complete source-bound shards verify actual image hashes and copy the
   assert.deepEqual(await fs.readFile(path.join(outputDir, copied.file)), image);
 });
 
+async function receiptFixture(t, { flat = false } = {}) {
+  const f = await fixture(t);
+  const outputDir = path.join(f.directory, 'output/playwright/responsive-complete');
+  const report = await f.aggregate({ outputDir });
+  if (flat) {
+    for (const row of report.captures.filter((item) => item.file)) {
+      const name = path.basename(row.file);
+      await fs.copyFile(path.join(outputDir, row.file), path.join(outputDir, name));
+      row.file = name;
+    }
+  }
+  await publishResponsiveAggregateReport(outputDir, report);
+  await fs.mkdir(path.join(f.directory, 'context'), { recursive: true });
+  await fs.writeFile(path.join(f.directory, 'context/PROJECT_STATUS.json'), JSON.stringify({ currentSession: 133 }));
+  const publicDir = path.join(f.directory, 'output/playwright/public-qa');
+  await fs.mkdir(publicDir, { recursive: true });
+  await fs.writeFile(path.join(publicDir, 'report.json'), JSON.stringify({
+    status: 'passed', failures: [], captures: [], capturedAt: new Date().toISOString(),
+    sourceRevision: expected.sourceRevision, artifactFingerprint: expected.artifactFingerprint
+  }));
+  return {
+    ...f, outputDir, report,
+    run: () => spawnSync(process.execPath, [path.resolve('scripts/write-visual-qa-receipt.mjs')], {
+      cwd: f.directory, encoding: 'utf8', timeout: 15000, env: { ...process.env, RECEIPT_SESSION: '134' }
+    })
+  };
+}
+
+test('the real visual receipt CLI consumes nested aggregate and legacy flat captures without asserting pixel review', async (t) => {
+  for (const flat of [false, true]) {
+    const f = await receiptFixture(t, { flat });
+    const result = f.run();
+    assert.equal(result.status, 0, result.stderr);
+    const receipt = JSON.parse(await fs.readFile(path.join(f.directory, 'docs/visual-qa/LATEST.json'), 'utf8'));
+    assert.equal(receipt.sourceRevision, expected.sourceRevision);
+    assert.doesNotMatch(receipt.artifact, /undefined/);
+    assert.equal(receipt.captures.length, 158);
+    assert.equal(receipt.inspection.renderedPixelsReviewed, false);
+    assert.equal(receipt.inspection.blockingDefectsOpen, null);
+    const copy = receipt.captures.find((row) => row.file === 's134-desktop-game-overview-dark.png');
+    assert.equal(copy.sha256, imageHash);
+    assert.deepEqual(await fs.readFile(path.join(f.directory, 'docs/visual-qa', copy.file)), image);
+  }
+});
+
+test('the visual receipt CLI rejects changed capture bytes before issuing a receipt', async (t) => {
+  const f = await receiptFixture(t);
+  const row = f.report.captures.find((item) => item.name === 'desktop-game-overview-dark');
+  await fs.writeFile(path.join(f.outputDir, row.file), Buffer.from('changed after aggregation'));
+  const result = f.run();
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /capture hash or size mismatch/);
+  await assert.rejects(fs.access(path.join(f.directory, 'docs/visual-qa/LATEST.json')));
+});
+
+test('the visual receipt CLI refuses an image path outside its verified evidence directory', async (t) => {
+  const f = await receiptFixture(t);
+  f.report.captures.find((item) => item.name === 'desktop-game-overview-dark').file = '../desktop-game-overview-dark.png';
+  await publishResponsiveAggregateReport(f.outputDir, f.report);
+  const result = f.run();
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /Unsafe responsive capture path/);
+  await assert.rejects(fs.access(path.join(f.directory, 'docs/visual-qa/LATEST.json')));
+});
+
 for (const [label, mutate] of [
   ['missing viewport', async (f) => { const target = path.resolve(path.dirname(f.reports.get('tablet').file)); assert.equal(path.dirname(target), path.resolve(f.inputDir)); await fs.rm(target, { recursive: true }); }],
   ['duplicate profile', async (f) => { const { report } = f.reports.get('tablet'); report.shard.viewport = 'mobile'; await f.save(); }],

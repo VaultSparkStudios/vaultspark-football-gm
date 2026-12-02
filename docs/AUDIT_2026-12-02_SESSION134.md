@@ -36,9 +36,9 @@ Combined priority: **151.9**.
 
 | Item | Status | Evidence |
 |---|---|---|
-| weekly-challenge-comparability | pending | — |
-| cloud-save-round-trip | pending | — |
-| continuous-realism-checkpoints | pending | — |
-| browser-boot-headroom | pending | — |
-| recipient-tooling-compatibility | pending | — |
-| supply-chain-baseline | pending | — |
+| weekly-challenge-comparability | shipped | — |
+| cloud-save-round-trip | shipped | — |
+| continuous-realism-checkpoints | shipped | — |
+| browser-boot-headroom | shipped | — |
+| recipient-tooling-compatibility | shipped | — |
+| supply-chain-baseline | shipped | — |

@@ -1,0 +1,870 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-02T04:48:15.029Z",
+  "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+  "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+  "artifactFiles": 465,
+  "captureCount": 48,
+  "physicallyInspectedCaptureCount": 48,
+  "blockingFindings": 0,
+  "reviewOutcome": "pass-after-scoped-media-recapture",
+  "scope": "48 exact-candidate public QA captures. All overview tiles inspected; all four status pages and all four final media pages inspected full/segmented with detail crops. Other routes received macro-layout overview review, not a full-text accessibility audit.",
+  "report": {
+    "path": "output/playwright/public-qa/report.json",
+    "sha256": "d8a2c9fef1b89aa035ee0dced28f6cfd75f68e3ae6e98c1f0d78ac07d8815114"
+  },
+  "observations": [
+    "All four status update pages preserve readable weekly fairness, cloud recovery and lighter boot release notes with honest early-access qualification.",
+    "Dark/light and desktop/mobile overview review found consistent branding, navigation, spacing and footer with no visible macro-layout blocker.",
+    "Original desktop media gallery screenshots had multiple blank frames. This blocked visual acceptance even though the automated report passed dimensions and edge policy.",
+    "Static assets and actual browser requests were healthy: all 49 media images complete with natural dimensions, no failed image responses and no page errors in each configuration. Explicitly viewed images painted correctly.",
+    "Native scroll/decode readiness alone did not reliably establish screenshot paint readiness in this run. Additional per-image visibility/decode and selected element screenshots produced complete final media captures, inspected in full-page/segmented views and detailed gallery crops.",
+    "No source, build, immutable static artifact, external service or community data mutation occurred. Existing GPC and community request abort behavior preserved."
+  ],
+  "failureHistory": {
+    "initialOutcome": "nonpassing visual evidence",
+    "affectedObservedOriginals": [
+      "desktop-dark-media.png",
+      "desktop-light-media.png"
+    ],
+    "reason": "Blank gallery image frames despite valid HTTP/dimensions/policy checks.",
+    "originalReportSha256": "2a259a50ee29870d09b4d5c513e9eb904408aa54c6abca6bfe6f2d48e1cc3d8b",
+    "originalCaptures": [
+      {
+        "file": "desktop-dark-media.png",
+        "sha256": "1a394f7222d66bad50eab97231cf3812b038546c1806d8528c8422fb9a48e037",
+        "capturedAt": "2026-12-02T04:33:12.195Z"
+      },
+      {
+        "file": "desktop-light-media.png",
+        "sha256": "590b1148cc670d1655e47c8fe5e85a58e7966d06ecef16831677702515f18b53",
+        "capturedAt": "2026-12-02T04:33:12.195Z"
+      },
+      {
+        "file": "mobile-dark-media.png",
+        "sha256": "6d622fd91c752b6b582b93cc5e9f4116abb63a86b6b82d5ddfadcd7977378a94",
+        "capturedAt": "2026-12-02T04:33:12.195Z"
+      },
+      {
+        "file": "mobile-light-media.png",
+        "sha256": "a726453d0a6125be922aabcbffc1d6b2f856303ddedc91e3013b63d01842b1ea",
+        "capturedAt": "2026-12-02T04:33:12.195Z"
+      }
+    ],
+    "preservationDirectory": ".cache/s134-public-original",
+    "recapturedScope": [
+      "desktop-dark-media.png",
+      "desktop-light-media.png",
+      "mobile-dark-media.png",
+      "mobile-light-media.png"
+    ],
+    "recaptureMethod": "Native prepareFullPageCapture, then each image scrollIntoViewIfNeeded + decode + two animation frames; selected image element screenshots; scroll top and full-page PNG. No application/source/static edits.",
+    "sourceChanges": 0,
+    "artifactChanges": 0,
+    "diagnosis": "Capture-only paint readiness is the supported inference; images decode and paint when brought into view. Underlying browser raster timing cause was not conclusively isolated."
+  },
+  "diagnostics": [
+    {
+      "viewport": "desktop",
+      "theme": "dark",
+      "images": 49,
+      "decodedImages": 49,
+      "failedImageResponses": [],
+      "pageErrors": []
+    },
+    {
+      "viewport": "desktop",
+      "theme": "light",
+      "images": 49,
+      "decodedImages": 49,
+      "failedImageResponses": [],
+      "pageErrors": []
+    },
+    {
+      "viewport": "mobile",
+      "theme": "dark",
+      "images": 49,
+      "decodedImages": 49,
+      "failedImageResponses": [],
+      "pageErrors": []
+    },
+    {
+      "viewport": "mobile",
+      "theme": "light",
+      "images": 49,
+      "decodedImages": 49,
+      "failedImageResponses": [],
+      "pageErrors": []
+    }
+  ],
+  "captures": [
+    {
+      "file": "output/playwright/public-qa/desktop-dark-index.png",
+      "route": "index.html",
+      "theme": "dark",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "sha256": "d9b572b31fa18e111275559b5a31915ab58373392a6790fc6de832afc1c57d28",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Physically inspected complete-page contact-sheet tile for layout, hierarchy, clipping and theme consistency.",
+      "observations": "No visible macro layout, clipping, overlap or theme blocker in reviewed overview.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/desktop-dark-features.png",
+      "route": "features.html",
+      "theme": "dark",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "sha256": "102f2465480210fa1238e747887ef23de3c377485aa97229c35293fbc6c6f5cb",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Physically inspected complete-page contact-sheet tile for layout, hierarchy, clipping and theme consistency.",
+      "observations": "No visible macro layout, clipping, overlap or theme blocker in reviewed overview.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/desktop-dark-guides.png",
+      "route": "guides.html",
+      "theme": "dark",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "sha256": "1e8560950c4c71c9a0ab1fdacd76c05046e77d8fb8ea0cc8fd674d602fd32a07",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Physically inspected complete-page contact-sheet tile for layout, hierarchy, clipping and theme consistency.",
+      "observations": "No visible macro layout, clipping, overlap or theme blocker in reviewed overview.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/desktop-dark-faq.png",
+      "route": "faq.html",
+      "theme": "dark",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "sha256": "873cb7516493db161d698ba98530194bca96cec977168672ea4db4d8f87b5e56",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Physically inspected complete-page contact-sheet tile for layout, hierarchy, clipping and theme consistency.",
+      "observations": "No visible macro layout, clipping, overlap or theme blocker in reviewed overview.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/desktop-dark-about.png",
+      "route": "about.html",
+      "theme": "dark",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "sha256": "d9ad00466a0841ba783d0e0dfa3bcdaf8ce51e5144f3c2417c2497746101d2bc",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Physically inspected complete-page contact-sheet tile for layout, hierarchy, clipping and theme consistency.",
+      "observations": "No visible macro layout, clipping, overlap or theme blocker in reviewed overview.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/desktop-dark-media.png",
+      "route": "media.html",
+      "theme": "dark",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "sha256": "4762f0e217889c6e3d657ee259ccdaf489f0e9daed861f64eedfbb665ab731af",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Full page segmented crops/full-page overview and formerly missing gallery detail crops after authorized recapture.",
+      "observations": "All gallery frames contain images, including challenge codes, career, saves, Census, job market and phone views; captions wrap, footer and theme remain readable.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/desktop-dark-status.png",
+      "route": "status.html",
+      "theme": "dark",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "sha256": "cc9c73f9fafe71395a7f05f3eab09b444ae1e88807228702ce6448e54a4b947f",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Full original PNG and detail crops; changed Dec 2 update read in desktop/mobile dark/light.",
+      "observations": "Dec 2 challenge fairness/cloud recovery/boot update readable; early-access qualification, branding and footer intact.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/desktop-dark-status-archive.png",
+      "route": "status-archive.html",
+      "theme": "dark",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "sha256": "2da7d4b7410a9612f0ae33983e1ed98508f987b1661aeebfaa034ef40219a659",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Physically inspected complete-page contact-sheet tile for layout, hierarchy, clipping and theme consistency.",
+      "observations": "No visible macro layout, clipping, overlap or theme blocker in reviewed overview.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/desktop-dark-stats.png",
+      "route": "stats.html",
+      "theme": "dark",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "sha256": "357ee74614abd04202b41f3e3bbf958fc6fd7246f0a2b2c0e3dc8e1e035f267e",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Physically inspected complete-page contact-sheet tile for layout, hierarchy, clipping and theme consistency.",
+      "observations": "No visible macro layout, clipping, overlap or theme blocker in reviewed overview.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/desktop-dark-simulation.png",
+      "route": "simulation.html",
+      "theme": "dark",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "sha256": "2ad4abc50714f042a3650e85a4fc39ec9501e98a2ff3152815c0020c51cf7c0b",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Physically inspected complete-page contact-sheet tile for layout, hierarchy, clipping and theme consistency.",
+      "observations": "No visible macro layout, clipping, overlap or theme blocker in reviewed overview.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/desktop-dark-privacy.png",
+      "route": "privacy.html",
+      "theme": "dark",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "sha256": "67f3ed4dea0a54aa0bf876cf8ef849d811d18d04a07fa6d41a221683f9fceda9",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Physically inspected complete-page contact-sheet tile for layout, hierarchy, clipping and theme consistency.",
+      "observations": "No visible macro layout, clipping, overlap or theme blocker in reviewed overview.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/desktop-dark-terms.png",
+      "route": "terms.html",
+      "theme": "dark",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "sha256": "72bd700535cf53c7e52c36722d4a09a6579e06cd03fe986bd33112e640e9338b",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Physically inspected complete-page contact-sheet tile for layout, hierarchy, clipping and theme consistency.",
+      "observations": "No visible macro layout, clipping, overlap or theme blocker in reviewed overview.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/desktop-light-index.png",
+      "route": "index.html",
+      "theme": "light",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "sha256": "57e35e03186848de8f5743d6e7e110d424fe80f98164e004e6140437735c6501",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Physically inspected complete-page contact-sheet tile for layout, hierarchy, clipping and theme consistency.",
+      "observations": "No visible macro layout, clipping, overlap or theme blocker in reviewed overview.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/desktop-light-features.png",
+      "route": "features.html",
+      "theme": "light",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "sha256": "a1509981304394d8c021bb7d9b185fcc231c1e282e9ce74ca9aa95c38fdd2760",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Physically inspected complete-page contact-sheet tile for layout, hierarchy, clipping and theme consistency.",
+      "observations": "No visible macro layout, clipping, overlap or theme blocker in reviewed overview.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/desktop-light-guides.png",
+      "route": "guides.html",
+      "theme": "light",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "sha256": "ebd9c265e2f0d122379e079ce6a689116f838dccdc030e295df89db51a868d4f",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Physically inspected complete-page contact-sheet tile for layout, hierarchy, clipping and theme consistency.",
+      "observations": "No visible macro layout, clipping, overlap or theme blocker in reviewed overview.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/desktop-light-faq.png",
+      "route": "faq.html",
+      "theme": "light",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "sha256": "01584cf962fb24b56736b073584f0a696653a3d7ae341e2980e137cb4322c7cf",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Physically inspected complete-page contact-sheet tile for layout, hierarchy, clipping and theme consistency.",
+      "observations": "No visible macro layout, clipping, overlap or theme blocker in reviewed overview.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/desktop-light-about.png",
+      "route": "about.html",
+      "theme": "light",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "sha256": "c5ef60c379f440642d23dc690e84ed640e2fb2e07f2dbe5adcf24a12faf485b0",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Physically inspected complete-page contact-sheet tile for layout, hierarchy, clipping and theme consistency.",
+      "observations": "No visible macro layout, clipping, overlap or theme blocker in reviewed overview.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/desktop-light-media.png",
+      "route": "media.html",
+      "theme": "light",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "sha256": "d09e081d8c9527ee7ab3a08a9bf4e91e8b9aa8531f9a2bf78b6f45999ea6f7ea",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Full page segmented crops/full-page overview and formerly missing gallery detail crops after authorized recapture.",
+      "observations": "All gallery frames contain images, including challenge codes, career, saves, Census, job market and phone views; captions wrap, footer and theme remain readable.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/desktop-light-status.png",
+      "route": "status.html",
+      "theme": "light",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "sha256": "bde770176d5b1eae82b4e1cead209f65a1dcf0e4edc1e75248ebb3320063a675",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Full original PNG and detail crops; changed Dec 2 update read in desktop/mobile dark/light.",
+      "observations": "Dec 2 challenge fairness/cloud recovery/boot update readable; early-access qualification, branding and footer intact.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/desktop-light-status-archive.png",
+      "route": "status-archive.html",
+      "theme": "light",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "sha256": "7052970d29d084a94f709cb7b3becef1e47dc7b73af687c47f3a0d466b6bea85",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Physically inspected complete-page contact-sheet tile for layout, hierarchy, clipping and theme consistency.",
+      "observations": "No visible macro layout, clipping, overlap or theme blocker in reviewed overview.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/desktop-light-stats.png",
+      "route": "stats.html",
+      "theme": "light",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "sha256": "4649dc639d88ebcac2902b4aa8cb29064d7c1caf35ccc3a42c01ce5cb1ca30f4",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Physically inspected complete-page contact-sheet tile for layout, hierarchy, clipping and theme consistency.",
+      "observations": "No visible macro layout, clipping, overlap or theme blocker in reviewed overview.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/desktop-light-simulation.png",
+      "route": "simulation.html",
+      "theme": "light",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "sha256": "f42c530b47b3ee08116a494776ca00e7043cb9ea044b479327f391e2e899cd16",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Physically inspected complete-page contact-sheet tile for layout, hierarchy, clipping and theme consistency.",
+      "observations": "No visible macro layout, clipping, overlap or theme blocker in reviewed overview.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/desktop-light-privacy.png",
+      "route": "privacy.html",
+      "theme": "light",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "sha256": "ef83bb56026cb6e9843c235bc8d49e3ef3f15b0990ec6fb42d7a8c1da2e084c3",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Physically inspected complete-page contact-sheet tile for layout, hierarchy, clipping and theme consistency.",
+      "observations": "No visible macro layout, clipping, overlap or theme blocker in reviewed overview.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/desktop-light-terms.png",
+      "route": "terms.html",
+      "theme": "light",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      "sha256": "eb1052d3dd5395c49e4ace0afee9665f826b2309b302a0db0baa00204dbb778d",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Physically inspected complete-page contact-sheet tile for layout, hierarchy, clipping and theme consistency.",
+      "observations": "No visible macro layout, clipping, overlap or theme blocker in reviewed overview.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/mobile-dark-index.png",
+      "route": "index.html",
+      "theme": "dark",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "sha256": "5d8e64f4de816c46ed34cee0cf2e1c03caa58a0a2e83859613a21bb8b1ad5218",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Physically inspected complete-page contact-sheet tile for layout, hierarchy, clipping and theme consistency.",
+      "observations": "No visible macro layout, clipping, overlap or theme blocker in reviewed overview.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/mobile-dark-features.png",
+      "route": "features.html",
+      "theme": "dark",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "sha256": "a87ae1a37c047b5cb89f76f64e5fad0eeec4c422611c29f2b177908b44bce68c",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Physically inspected complete-page contact-sheet tile for layout, hierarchy, clipping and theme consistency.",
+      "observations": "No visible macro layout, clipping, overlap or theme blocker in reviewed overview.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/mobile-dark-guides.png",
+      "route": "guides.html",
+      "theme": "dark",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "sha256": "ee568d449a8b6cb214daf37bfc4e4d494260ad43e6b52b758f836ae37bbfadbc",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Physically inspected complete-page contact-sheet tile for layout, hierarchy, clipping and theme consistency.",
+      "observations": "No visible macro layout, clipping, overlap or theme blocker in reviewed overview.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/mobile-dark-faq.png",
+      "route": "faq.html",
+      "theme": "dark",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "sha256": "ac58d8dee4e29f291969e2b1be4e1944f0d97c0818637968c9071e6601986860",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Physically inspected complete-page contact-sheet tile for layout, hierarchy, clipping and theme consistency.",
+      "observations": "No visible macro layout, clipping, overlap or theme blocker in reviewed overview.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/mobile-dark-about.png",
+      "route": "about.html",
+      "theme": "dark",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "sha256": "c38ec08d6519858e6bf982b7eac35ea00c344e6c601cda0e0b44db7fbb890beb",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Physically inspected complete-page contact-sheet tile for layout, hierarchy, clipping and theme consistency.",
+      "observations": "No visible macro layout, clipping, overlap or theme blocker in reviewed overview.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/mobile-dark-media.png",
+      "route": "media.html",
+      "theme": "dark",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "sha256": "c6ff72eec9294999b89ff36ae2864d2ddad0ae6b3e63947f88db5ef8b1613010",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Full page segmented crops/full-page overview and formerly missing gallery detail crops after authorized recapture.",
+      "observations": "All gallery frames contain images, including challenge codes, career, saves, Census, job market and phone views; captions wrap, footer and theme remain readable.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/mobile-dark-status.png",
+      "route": "status.html",
+      "theme": "dark",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "sha256": "744ed914ceef9fec67e888ca0236573e476dbea79798536d9639c62c5d7277cd",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Full original PNG and detail crops; changed Dec 2 update read in desktop/mobile dark/light.",
+      "observations": "Dec 2 challenge fairness/cloud recovery/boot update readable; early-access qualification, branding and footer intact.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/mobile-dark-status-archive.png",
+      "route": "status-archive.html",
+      "theme": "dark",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "sha256": "d40bd01ac9d76e8c53844dc09dc7d2356e04dc3aaca4d597c8ccd52963457ae3",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Physically inspected complete-page contact-sheet tile for layout, hierarchy, clipping and theme consistency.",
+      "observations": "No visible macro layout, clipping, overlap or theme blocker in reviewed overview.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/mobile-dark-stats.png",
+      "route": "stats.html",
+      "theme": "dark",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "sha256": "eeb2d97199a2130d14277ffd5a7b502d6eb53ef36b7dd288d29300affe289e13",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Physically inspected complete-page contact-sheet tile for layout, hierarchy, clipping and theme consistency.",
+      "observations": "No visible macro layout, clipping, overlap or theme blocker in reviewed overview.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/mobile-dark-simulation.png",
+      "route": "simulation.html",
+      "theme": "dark",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "sha256": "e1f80414c50d9274c40caa492968c107236609a056705eec10bb6620e2f99db5",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Physically inspected complete-page contact-sheet tile for layout, hierarchy, clipping and theme consistency.",
+      "observations": "No visible macro layout, clipping, overlap or theme blocker in reviewed overview.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/mobile-dark-privacy.png",
+      "route": "privacy.html",
+      "theme": "dark",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "sha256": "e6bc0a1e56a2b8d683fb63c314b79799daf62c2c5b4e6c181b3afaf169479bc8",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Physically inspected complete-page contact-sheet tile for layout, hierarchy, clipping and theme consistency.",
+      "observations": "No visible macro layout, clipping, overlap or theme blocker in reviewed overview.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/mobile-dark-terms.png",
+      "route": "terms.html",
+      "theme": "dark",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "sha256": "562df2e9be08570d39d15904cd0c1d84f38fb4996a8d7f5bc6c116f8b97a36ef",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Physically inspected complete-page contact-sheet tile for layout, hierarchy, clipping and theme consistency.",
+      "observations": "No visible macro layout, clipping, overlap or theme blocker in reviewed overview.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/mobile-light-index.png",
+      "route": "index.html",
+      "theme": "light",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "sha256": "f8c4d76f656eb4b95ec1e61eccd22ff4e9388adc56099a1f51bba7cec4f46f37",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Physically inspected complete-page contact-sheet tile for layout, hierarchy, clipping and theme consistency.",
+      "observations": "No visible macro layout, clipping, overlap or theme blocker in reviewed overview.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/mobile-light-features.png",
+      "route": "features.html",
+      "theme": "light",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "sha256": "507d1040d0ed4f461f532786f054c50c67995577f8868f37bc8b516653dea0e0",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Physically inspected complete-page contact-sheet tile for layout, hierarchy, clipping and theme consistency.",
+      "observations": "No visible macro layout, clipping, overlap or theme blocker in reviewed overview.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/mobile-light-guides.png",
+      "route": "guides.html",
+      "theme": "light",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "sha256": "d3ae2301b06ebc79515ccbd2dc9cbe720a5072847a61ef62e8160c5d57178c40",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Physically inspected complete-page contact-sheet tile for layout, hierarchy, clipping and theme consistency.",
+      "observations": "No visible macro layout, clipping, overlap or theme blocker in reviewed overview.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/mobile-light-faq.png",
+      "route": "faq.html",
+      "theme": "light",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "sha256": "6e9d28f87de3cb0f257d0102d84acf5f7229bcbf2f378f87e46da5d385f5c09a",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Physically inspected complete-page contact-sheet tile for layout, hierarchy, clipping and theme consistency.",
+      "observations": "No visible macro layout, clipping, overlap or theme blocker in reviewed overview.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/mobile-light-about.png",
+      "route": "about.html",
+      "theme": "light",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "sha256": "833cb0beb743e685babbd8ac71b9d40e72bc821366c7f335169151afd7e15ab4",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Physically inspected complete-page contact-sheet tile for layout, hierarchy, clipping and theme consistency.",
+      "observations": "No visible macro layout, clipping, overlap or theme blocker in reviewed overview.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/mobile-light-media.png",
+      "route": "media.html",
+      "theme": "light",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "sha256": "810d46866dae4dff13b1f39efe271b7564087064acdb10d4dd8cbcd52fe56981",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Full page segmented crops/full-page overview and formerly missing gallery detail crops after authorized recapture.",
+      "observations": "All gallery frames contain images, including challenge codes, career, saves, Census, job market and phone views; captions wrap, footer and theme remain readable.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/mobile-light-status.png",
+      "route": "status.html",
+      "theme": "light",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "sha256": "78c604e6e5144773928f60c3c0f9dc37b378720ace6519d1d9319254b977e186",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Full original PNG and detail crops; changed Dec 2 update read in desktop/mobile dark/light.",
+      "observations": "Dec 2 challenge fairness/cloud recovery/boot update readable; early-access qualification, branding and footer intact.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/mobile-light-status-archive.png",
+      "route": "status-archive.html",
+      "theme": "light",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "sha256": "355f128751566f14c595d5f9e377df276546d650adda71702282b9b716e3a875",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Physically inspected complete-page contact-sheet tile for layout, hierarchy, clipping and theme consistency.",
+      "observations": "No visible macro layout, clipping, overlap or theme blocker in reviewed overview.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/mobile-light-stats.png",
+      "route": "stats.html",
+      "theme": "light",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "sha256": "d64858787f1bddb00a8b7ec7b63b6c0313d932fc7916f92e673439872e8d99c7",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Physically inspected complete-page contact-sheet tile for layout, hierarchy, clipping and theme consistency.",
+      "observations": "No visible macro layout, clipping, overlap or theme blocker in reviewed overview.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/mobile-light-simulation.png",
+      "route": "simulation.html",
+      "theme": "light",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "sha256": "151d11debb4b56c08d10e821e5ab1aa5a07fc3102edf08261eee5dd790a84439",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Physically inspected complete-page contact-sheet tile for layout, hierarchy, clipping and theme consistency.",
+      "observations": "No visible macro layout, clipping, overlap or theme blocker in reviewed overview.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/mobile-light-privacy.png",
+      "route": "privacy.html",
+      "theme": "light",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "sha256": "36eb01deed9d217de030ccb8638700f6ee88a9c840b408fdfcb40834bebc1809",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Physically inspected complete-page contact-sheet tile for layout, hierarchy, clipping and theme consistency.",
+      "observations": "No visible macro layout, clipping, overlap or theme blocker in reviewed overview.",
+      "blockers": 0
+    },
+    {
+      "file": "output/playwright/public-qa/mobile-light-terms.png",
+      "route": "terms.html",
+      "theme": "light",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "sha256": "d5a4001bc621b931538aa071cd06ec617e76f4cd5b2e11e232fde0d2731eeeb9",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "reviewMethod": "Physically inspected complete-page contact-sheet tile for layout, hierarchy, clipping and theme consistency.",
+      "observations": "No visible macro layout, clipping, overlap or theme blocker in reviewed overview.",
+      "blockers": 0
+    }
+  ]
+}

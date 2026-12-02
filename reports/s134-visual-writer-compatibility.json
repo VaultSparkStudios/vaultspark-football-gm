@@ -1,0 +1,46 @@
+{
+  "session": 134,
+  "kind": "receipt-only-compatibility-verification",
+  "recordedAt": "2026-12-02T05:55:25.698Z",
+  "applicationRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+  "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+  "originalFailure": "Native receipt writer assumed flat image files; verified full aggregate namespaces captures by viewport. Actual CLI refused before publishing a new receipt.",
+  "repair": "Resolve exact unique capture record identity, constrain real file paths, and verify byte count plus SHA256. Preserve nested and legacy flat layouts and explicit pixel-review state. Use actual relative evidence directory when producer has no artifact descriptor.",
+  "files": [
+    {
+      "file": "scripts/write-visual-qa-receipt.mjs",
+      "sha256": "3ad331b3000994bee32eebcd56e42bdff3be4ba1eb10c8985f1fd6184904cf55"
+    },
+    {
+      "file": "test/responsive-evidence-shards.test.js",
+      "sha256": "90a8ef5df659833545cd9af8cb0dc51bd6552bd1c5f2eae587f6f6791c4a0acf"
+    }
+  ],
+  "focused": {
+    "passed": 67,
+    "total": 67,
+    "failed": 0,
+    "skipped": 0,
+    "durationMs": 27180.6885,
+    "scope": "Current source direct native responsive, tutorial and release-authority files"
+  },
+  "independent": {
+    "verdict": "pass",
+    "passed": 44,
+    "total": 44,
+    "failed": 0,
+    "skipped": 0,
+    "scope": "Separate reviewer ran the registered responsive test file and inspected this patch"
+  },
+  "actualWriter": {
+    "exitCode": 0,
+    "copiedCaptures": 206,
+    "pixelReviewAutomaticallyAsserted": false
+  },
+  "pathPolicy": {
+    "owner": "scripts/lib/release-authority.mjs",
+    "unsafeFiles": [],
+    "eligibleAsReceiptOnly": true,
+    "finalPublicationCurrency": "Verified separately after the containing commit; no fabricated SHA"
+  }
+}

@@ -4,6 +4,9 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { createHash } from "node:crypto";
+import { execFileSync } from "../scripts/lib/safe-spawn.mjs";
+import { stripRegenerable, checkContextFiles } from "../scripts/lib/context-wipe-guard.mjs";
 import {
   NEWEST_FIRST,
   NEWEST_LAST,
@@ -17,6 +20,71 @@ import {
 } from "../scripts/ledger-roll.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+function ledgerEntries(text, spec) {
+  const source = stripRegenerable(stripPointerBlocks(text)).replace(/\r\n/g, "\n");
+  const starts = [...source.matchAll(/^.*$/gm)].filter((m) => spec.entry.test(m[0])).map((m) => m.index);
+  return {
+    preamble: source.slice(0, starts[0] ?? source.length).trim(),
+    entries: starts.map((start, i) => source.slice(start, starts[i + 1] ?? source.length).trim())
+  };
+}
+
+function preservedLedger(before, live, archive, spec) {
+  const old = ledgerEntries(before, spec);
+  const current = ledgerEntries(live, spec);
+  const available = [...current.entries, ...ledgerEntries(archive, spec).entries];
+  if (!current.preamble.includes(old.preamble)) return false;
+  for (const entry of old.entries) {
+    const at = available.indexOf(entry);
+    if (at < 0) return false;
+    available.splice(at, 1);
+  }
+  return true;
+}
+
+test("committed ledger entries survive native session rollover exactly across live and archive files", () => {
+  const rows = [];
+  for (const spec of ROLLABLE_LEDGERS.filter((s) => ["DECISIONS.md", "SELF_IMPROVEMENT_LOOP.md", "TRUTH_AUDIT.md", "WORK_LOG.md"].includes(s.file))) {
+    const file = `${spec.dir}/${spec.file}`;
+    const before = execFileSync("git", ["show", `HEAD:${file}`], { cwd: ROOT, encoding: "utf8", windowsHide: true });
+    const live = fs.readFileSync(path.join(ROOT, file), "utf8");
+    const archiveFile = `${spec.dir}/archive/${spec.file.replace(/\.md$/, ".archive.md")}`;
+    const archive = fs.readFileSync(path.join(ROOT, archiveFile), "utf8");
+    assert.equal(preservedLedger(before, live, archive, spec), true, `every prior authoritative entry and its multiplicity survives: ${file}`);
+    rows.push({ file, archiveFile, entriesVerified: ledgerEntries(before, spec).entries.length,
+      beforeSha256: createHash("sha256").update(before).digest("hex"),
+      liveSha256: createHash("sha256").update(live).digest("hex"),
+      archiveSha256: createHash("sha256").update(archive).digest("hex") });
+  }
+  if (process.env.S134_LEDGER_PROOF === "1") {
+    const nativeGuard = checkContextFiles(ROOT);
+    const allowed = new Set(rows.map((r) => r.file));
+    assert.ok(nativeGuard.findings.every((f) => f.issue === "append-only-violated" && allowed.has(f.file)), "only the known archive-format mismatch may be classified by this stronger exact-entry proof");
+    fs.writeFileSync(path.join(ROOT, ".cache/s134-ledger-preservation.json"), JSON.stringify({
+      session: 134, observedAt: new Date().toISOString(), verified: true,
+      head: execFileSync("git", ["rev-parse", "HEAD"], { cwd: ROOT, encoding: "utf8", windowsHide: true }).trim(),
+      rows, nativeGuard,
+      scope: "Native rollover entry patterns and generated-block exclusions; every original authoritative entry, preamble and duplicate multiplicity preserved. No guard code, threshold, retention bound or historical entry changed. The old guard does not recognize this canonical .archive.md layout.",
+      negativeControls: ["missing archived entry rejected", "edited archived entry rejected"]
+    }, null, 2) + "\n");
+  }
+});
+
+test("ledger rollover proof rejects a missing original entry", () => {
+  const spec = ROLLABLE_LEDGERS.find((s) => s.file === "DECISIONS.md");
+  const before = "# Decisions\n\n## 2026-01-01 — Session 1\noriginal one\n\n## 2026-01-02 — Session 2\noriginal two\n";
+  const live = "# Decisions\n\n## 2026-01-02 — Session 2\noriginal two\n";
+  assert.equal(preservedLedger(before, live, "## 2026-01-01 — Session 1\noriginal one\n", spec), true);
+  assert.equal(preservedLedger(before, live, "", spec), false);
+});
+
+test("ledger rollover proof rejects edited content even when headings are retained", () => {
+  const spec = ROLLABLE_LEDGERS.find((s) => s.file === "DECISIONS.md");
+  const before = "# Decisions\n\n## 2026-01-01 — Session 1\noriginal one\n\n## 2026-01-02 — Session 2\noriginal two\n";
+  const live = "# Decisions\n\n## 2026-01-02 — Session 2\noriginal two\n";
+  assert.equal(preservedLedger(before, live, "## 2026-01-01 — Session 1\nchanged one\n", spec), false);
+});
 
 /**
  * S108 — retention by session number, and a pointer found wherever it sits.

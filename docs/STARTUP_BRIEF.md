@@ -1,14 +1,14 @@
 <!-- generated-by: scripts/render-startup-brief.mjs v3.1 -->
-<!-- generated-at: 2026-12-02 (Session 133 closeout) -->
+<!-- generated-at: 2026-12-02 (Session 134 closeout) -->
 <!-- fast-boot-valid-until: next session if within 24h -->
 <!-- brief-coherent: true -->
 <!-- lifecycle-authority-fingerprint: 06c3f662e849c4b7 -->
-<!-- genius-authority-fingerprint: e4bbf59407fe8656 -->
-<!-- session-authority: committed=S133 · SIL=S133 · status=S133 · handoff=S133; divergent=false -->
+<!-- genius-authority-fingerprint: 88e396d088c22ec3 -->
+<!-- session-authority: committed=S134 · SIL=S134 · status=S134 · handoff=S134; divergent=false -->
 
 # Startup Brief — Franchise Architect: Football
 
-> **Fast-boot brief** — generated at Session 133 closeout · 2026-12-02.
+> **Fast-boot brief** — generated at Session 134 closeout · 2026-12-02.
 > Valid for next session if started within 24h. For sessions >24h later, load context files fresh (start.md §3).
 
 ---
@@ -17,12 +17,12 @@
 ╔════════════════════════════════════════════════════════════════╗
 ║  🎮 FRANCHISE ARCHITECT: FOOTBALL                                ║
 ║  game · deployed/public-unlaunched · FORGE                       ║
-║  Session 134 · 2026-12-02 · BUILDER MODE                         ║
+║  Session 135 · 2026-12-02 · BUILDER MODE                         ║
 ║  Owner: VaultSpark Studios                                       ║
 ╚════════════════════════════════════════════════════════════════╝
 
-╔══ LAST SESSION (S133) - WHAT SHIPPED ══════════════════════════╗
-║  S133 audited (16 items) and shipped all 16 across five verifie  ║
+╔══ LAST SESSION (S134) - WHAT SHIPPED ══════════════════════════╗
+║  Fresh S134 arc:6/6 selected outcomes, required CI11/11, actual  ║
 ║  Tests Unverified for this session                               ║
 ║  Deploy —                                                        ║
 ╚════════════════════════════════════════════════════════════════╝
@@ -40,50 +40,50 @@
 
 ╔══ SCORE ═══════════════════════════════════════════════════════╗
 ║                                                                  ║
-║    604/1000   ██████████████░░░░░░░░░░   60%                     ║
-║    SIL v3.0  ·  Avg3: 573.7  ·  Velocity 2→                      ║
+║    612/1000   ██████████████░░░░░░░░░░   61%                     ║
+║    SIL v3.0  ·  Avg3: 598.7  ·  Velocity 4→                      ║
 ║    Active 0d · closeout 0d · source: newest SIL/status/handoff   ║
 ║    Trend  ▁▁▁▁▁  →  (last 5 sessions)                            ║
 ║                                                                  ║
 ║    Category         Score  Bar        Spark   Δ                  ║
 ║    ─────────────── ────── ────────── ──────── ─                  ║
-║    Dev Health        86    █████████░  —        →                ║
+║    Dev Health        88    █████████░  —        →                ║
 ║    Alignment         88    █████████░  —        →                ║
 ║    Momentum          82    ████████░░  —        →                ║
 ║    Engagement        66    ███████░░░  —        →                ║
-║    Process Qual      62    ██████░░░░  —        →                ║
+║    Process Qual      66    ███████░░░  —        →                ║
 ║    Coherence         58    ██████░░░░  ········ →                ║
 ║    Security          74    ███████░░░  ········ →                ║
 ║    Ecosystem         20    ██░░░░░░░░  ········ →                ║
 ║    Capital            0    ░░░░░░░░░░  ········ →                ║
-║    Automation        68    ███████░░░  ········ →                ║
+║    Automation        70    ███████░░░  ········ →                ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
-╔══ WHERE WE LEFT OFF  ·  Session 133 ═══════════════════════════╗
-║  Shipped:  S133 release at f58cb3af (API at aa2eaffc): Frame Ma  ║
+╔══ WHERE WE LEFT OFF  ·  Session 134 ═══════════════════════════╗
+║  Shipped:  S134 six selected L2 outcomes and exact technical re  ║
 ║  Tests: Unverified for this session                              ║
-║  Deploy: Frontend/API 67ab750b matched; staging/production14/14  ║
+║  Deploy: Exact f8/d144 frontend staging/production and f8 API v  ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ CONTEXT METER ═══════════════════════════════════════════════╗
-║  ✓  ██░░░░░░░░░░░░░░░░░░░░░░    7% used                          ║
-║     19,305 / 272,000 tok  ·  codex/codex-272k  ·  measured+heur  ║
-║     ~9,653 tok/turn  ·  cache 50%  ·  23 turns to compact        ║
-║     Verdict: CONTINUE                                            ║
+║  ✓  █████████████████░░░░░░░   72% used                          ║
+║     196,537 / 272,000 tok  ·  codex/codex-272k  ·  measured+heu  ║
+║     ~98,269 tok/turn  ·  cache 50%  ·  0 turns to compact        ║
+║     Verdict: WARN_COMPACT_SOON  ← act now                        ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ SIGNALS ═════════════════════════════════════════════════════╗
 ║  ⚠ Tests STALE · current unverified; historical 441/441          ║
 ║  (2026-11-13)                                                    ║
-║  ✓  Velocity      2   ·  Debt: →                                 ║
+║  ✓  Velocity      4   ·  Debt: ↑                                 ║
 ║  ⚠  Runway        not tracked                                    ║
 ║  ✓  Context age   0d                                             ║
-║  ⛔  IGNIS         41418 FORGE  ·  19d old                        ║
-║  ⛔  Truth         S133 audit outcomes (16 of 16 shipped), the i  ║
+║  ✓  IGNIS         42375 FORGE  ·  0d old                         ║
+║  ⛔  Truth         S134 exact technical release verified; actual  ║
 ║  ✓  Compliance   37/37 (100%) · status source                    ║
-║  ⚠  Genome dims   unmeasured (5 dimensions; —/25)                ║
-║  ✓  Entropy       0.233  (healthy)                               ║
+║  ✓  Genome dims   all stable  (0/25)                             ║
+║  ✓  Entropy       0.172  (healthy)                               ║
 ║  ✓  CDR           no gap detected                                ║
 ║  ✓  Patterns      no recurring pressure detected                 ║
 ║  ✓  Templates     v3.3 aligned                                   ║
@@ -107,34 +107,20 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ MOMENTUM METER ══════════════════════════════════════════════╗
-║  Velocity:   ▁▁▁▁▁  2→  (last 5 sessions)                        ║
-║  Intent:     60% achieved last 5                                 ║
-║  Streak:     — (last intent not achieved)                        ║
+║  Velocity:   ▁▁▁▁▁  4→  (last 5 sessions)                        ║
+║  Intent:     80% achieved last 5                                 ║
+║  Streak:     ✓ 1 consecutive achieved-intent session             ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ GENIUS HIT LIST ═════════════════════════════════════════════╗
-║  ✓ cache source: AUDIT_2026-12-02_SESSION134.json                ║
-║                                                                  ║
-║  #1 · 🔥 · weekly-challenge-comparability                        ║
-║  Keep weekly challenges comparable and rival targets in their o  ║
-║                                                                  ║
-║  #2 · 🔥 · cloud-save-round-trip                                 ║
-║  Make cloud saves round-trip beyond the truncated inline respon  ║
-║                                                                  ║
-║  #3 · ⚡ · continuous-realism-checkpoints                         ║
-║  Finish the same 24-season realism sample across bounded checkp  ║
-║                                                                  ║
-║  #4 · ⚡ · browser-boot-headroom                                  ║
-║  Move optional customization behind a lazy boundary before addi  ║
-║                                                                  ║
-║  #5 · ⚡ · recipient-tooling-compatibility                        ║
-║  Adopt incoming tooling without violating this project’s author  ║
-║                                                                  ║
+║  ✓ queue exhausted · source: AUDIT_2026-12-02_SESSION134.json    ║
+║  Closed: 6 · Open: 0                                             ║
+║  All 6 live-premise-verified audit items are done.               ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ```
 
 ---
 
-*Generated by `scripts/render-startup-brief.mjs v3.1` · Session 133 closeout · 2026-12-02*
+*Generated by `scripts/render-startup-brief.mjs v3.1` · Session 134 closeout · 2026-12-02*
 *Run `node scripts/ops.mjs doctor` for live health check · `node scripts/ops.mjs genius-list` to refresh hit list*

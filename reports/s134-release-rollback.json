@@ -1,0 +1,23 @@
+{
+  "session": 134,
+  "observedAt": "2026-12-02T04:58:09.292Z",
+  "project": "franchise-architect-football",
+  "rollbackAvailable": true,
+  "previousProductionDeployment": {
+    "id": "aa25d565-7bd1-40b0-b2d7-cd55d8f36882",
+    "url": "https://aa25d565.franchise-architect-football.pages.dev",
+    "sourceRevision": "f58cb3aff8dde6a49b07ba4ffdd1c6a4a13f38f3",
+    "environment": "production",
+    "status": "success"
+  },
+  "backendRollback": {
+    "sourceRevision": "aa2eaffc2778d00caabf595c2ec0439feb3b766c",
+    "imageReferenceFromCompose": "ghcr.io/vaultsparkstudios/franchise-architect-football-api:aa2eaffc2778d00caabf595c2ec0439feb3b766c",
+    "registryTagAvailabilityChecked": true,
+    "readback": "reports/s134-backend-before.json",
+    "registryObservedAt": "2026-12-02T04:59:16.910Z",
+    "manifestDigest": "sha256:157ce075976d13cae75a602c76ea917ff8e708f16b0f99c5f826e8bd3f0f37ab",
+    "scope": "Anonymous public registry HEAD metadata only; no image layer download, install, privilege expansion or token persistence."
+  },
+  "scope": "Prior successful production Pages deployment retained for rollback; existing API source retained, database schema/routing unchanged by planned promotion."
+}

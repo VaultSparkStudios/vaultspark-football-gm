@@ -1,0 +1,443 @@
+{
+  "session": 134,
+  "capturedAt": "2026-12-02T05:20:12.708Z",
+  "scope": "Actual HTTPS staging immutable candidate, isolated browser contexts, client runtime. Community requests blocked and GPC enabled; no external writes.",
+  "health": {
+    "status": "ok",
+    "service": "franchise-architect-football",
+    "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+    "artifactFingerprint": {
+      "algorithm": "sha256",
+      "digest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "files": 465,
+      "exclusions": [
+        "_health",
+        "deploy-manifest.json",
+        "edge-policy-receipt.json"
+      ]
+    },
+    "styleAsset": "styles.475d8bfb26.css",
+    "communityStatsAsset": "community-stats.bb8e6dd346.js",
+    "edgePolicyFingerprint": "sha256:8a0658f3bf360e01b941037bf5f442c95571d07b885c481ed91b1ef5cfe80bf2",
+    "edgePolicyAppliedToHostedOrigin": false,
+    "generatedAt": "2026-12-02T04:24:52.631Z",
+    "launchReady": false,
+    "launchNote": "Runtime health is green; launch readiness still requires separate contact-channel, edge-header, deploy-currency, and release-approval evidence."
+  },
+  "sourceFiles": [
+    {
+      "file": "public/setup.js",
+      "sha256": "709993576759f14bc276a76b0052b4e0f4e533189c76955037234bd30c019540"
+    },
+    {
+      "file": "public/styles.css",
+      "sha256": "ef0f13e70a784f500a7d7a5cdda7a4f7733011f41c738b342384691dcef34e9c"
+    },
+    {
+      "file": "public/lib/weeklyChallenge.js",
+      "sha256": "f6aeaab3c2d47ae33258123891fd8b1f0462dc55f464e72f120f1e530d75a9f9"
+    },
+    {
+      "file": "public/lib/weeklyChallengePanel.js",
+      "sha256": "96d445f59c103a0bdc8a2d0b9284e33fc6f1e9406b5e26cc95c393d22f75214d"
+    },
+    {
+      "file": "public/lib/weeklyChallengeScoreContract.js",
+      "sha256": "7aa48c9d728f9145fe653c232cbd4b4b74414802a4819c14c58ef4087718782b"
+    },
+    {
+      "file": "public/lib/weeklyChallengeBoard.js",
+      "sha256": "8706574ceb1981de1a0af32094fd671f263eaee8c278deee45fcd0039ea3a92c"
+    },
+    {
+      "file": "public/lib/challengeCodes.js",
+      "sha256": "70fe9418ed06a77e69628531ec6ed03d7851dd6461add36d8d99aa9be07c5915"
+    },
+    {
+      "file": "src/runtime/challengeSetupProvenance.js",
+      "sha256": "a05b0ef6f6de341ace3a36de34e15a05c1183b7592f2185dff0b6cb80467cf18"
+    },
+    {
+      "file": "src/runtime/applyLeagueSetup.js",
+      "sha256": "410854945d44669069b7687f73f630337643c6284005c99aa6d077cfebf614d9"
+    },
+    {
+      "file": "src/runtime/GameSession.js",
+      "sha256": "a6e18220fbcb68db84490f10e1bb83aa76b02a5e3cefbd23d73609d362284e85"
+    },
+    {
+      "file": "src/app/api/localApiRuntime.js",
+      "sha256": "1d36d086e636c52b3bc737dbaa9260307638b1bc719580c80def7d44e019dc3b"
+    },
+    {
+      "file": "src/server/routes/commissioner.js",
+      "sha256": "21e0e43f83599a0bfc32cc6f32e13a8091e3f8ddbdcda15274bd4365e090d259"
+    },
+    {
+      "file": "src/runtime/bootstrap.js",
+      "sha256": "6c2c086fe550618c226888998b6c112d481621541aa2fdbe1e56ca94e6aff07b"
+    }
+  ],
+  "checks": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "dark",
+      "canonicalEligible": true,
+      "legacyUnranked": true,
+      "changedBackUnranked": true,
+      "contrast": {
+        "color": "rgb(245, 241, 231)",
+        "background": "rgba(9, 15, 17, 0.62)",
+        "backgroundImage": "none",
+        "minContrastAcrossAllOpaqueUnderlays": 4.830189751413073
+      },
+      "pageErrors": [],
+      "consoleErrors": [
+        {
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/snapshot",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/pulse",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        }
+      ],
+      "failedRequests": [
+        {
+          "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/snapshot",
+          "error": "net::ERR_FAILED",
+          "intentionalCommunityAbort": true
+        },
+        {
+          "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/pulse",
+          "error": "net::ERR_FAILED",
+          "intentionalCommunityAbort": true
+        }
+      ],
+      "cspViolations": []
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "canonicalEligible": true,
+      "legacyUnranked": true,
+      "changedBackUnranked": true,
+      "contrast": {
+        "color": "rgb(20, 35, 43)",
+        "background": "rgb(231, 240, 234)",
+        "backgroundImage": "none",
+        "minContrastAcrossAllOpaqueUnderlays": 13.830925923392462
+      },
+      "pageErrors": [],
+      "consoleErrors": [
+        {
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/snapshot",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/pulse",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        }
+      ],
+      "failedRequests": [
+        {
+          "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/snapshot",
+          "error": "net::ERR_FAILED",
+          "intentionalCommunityAbort": true
+        },
+        {
+          "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/pulse",
+          "error": "net::ERR_FAILED",
+          "intentionalCommunityAbort": true
+        }
+      ],
+      "cspViolations": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "canonicalEligible": true,
+      "legacyUnranked": true,
+      "changedBackUnranked": true,
+      "contrast": {
+        "color": "rgb(245, 241, 231)",
+        "background": "rgba(9, 15, 17, 0.62)",
+        "backgroundImage": "none",
+        "minContrastAcrossAllOpaqueUnderlays": 4.830189751413073
+      },
+      "pageErrors": [],
+      "consoleErrors": [
+        {
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/snapshot",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/pulse",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        }
+      ],
+      "failedRequests": [
+        {
+          "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/snapshot",
+          "error": "net::ERR_FAILED",
+          "intentionalCommunityAbort": true
+        },
+        {
+          "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/pulse",
+          "error": "net::ERR_FAILED",
+          "intentionalCommunityAbort": true
+        }
+      ],
+      "cspViolations": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "canonicalEligible": true,
+      "legacyUnranked": true,
+      "changedBackUnranked": true,
+      "contrast": {
+        "color": "rgb(20, 35, 43)",
+        "background": "rgb(231, 240, 234)",
+        "backgroundImage": "none",
+        "minContrastAcrossAllOpaqueUnderlays": 13.830925923392462
+      },
+      "pageErrors": [],
+      "consoleErrors": [
+        {
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/snapshot",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/pulse",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        }
+      ],
+      "failedRequests": [
+        {
+          "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/snapshot",
+          "error": "net::ERR_FAILED",
+          "intentionalCommunityAbort": true
+        },
+        {
+          "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/pulse",
+          "error": "net::ERR_FAILED",
+          "intentionalCommunityAbort": true
+        }
+      ],
+      "cspViolations": []
+    }
+  ],
+  "captures": [
+    {
+      "file": "docs/visual-qa/s134-staging-final-1440-dark-weekly.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "dark",
+      "state": "weekly",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "d14cf855b965b8f51c7a34b80a9cac4a02eb51ff47716f2e0bf231c130165d7c"
+    },
+    {
+      "file": "docs/visual-qa/s134-staging-final-1440-dark-weekly-legacy.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "dark",
+      "state": "weekly-legacy",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "1dcd0b58cd29b6c86170a40175a5af5afa442cba7ae4ba9cf32d389984cdac87"
+    },
+    {
+      "file": "docs/visual-qa/s134-staging-final-1440-dark-weekly-changed.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "dark",
+      "state": "weekly-changed",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "dc33dd3f086c4c3ab6167937e90a07fe42309fcc3ef760e17ea5bb6345efb9fc"
+    },
+    {
+      "file": "docs/visual-qa/s134-staging-final-1440-light-weekly.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "state": "weekly",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "3b73e33dc673d9190ad2f9b5c0ba18505f744c5022b1d687336c9a38f99bfb42"
+    },
+    {
+      "file": "docs/visual-qa/s134-staging-final-1440-light-weekly-legacy.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "state": "weekly-legacy",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "ad4d1485d8bdac5251b5647a74b90e2299786daaef7afb73f75673da05f3b225"
+    },
+    {
+      "file": "docs/visual-qa/s134-staging-final-1440-light-weekly-changed.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "state": "weekly-changed",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "d32f67b6f384b87a1778504d2622cd5fc468e80b1a323ea3bfc4f8b75859e8dc"
+    },
+    {
+      "file": "docs/visual-qa/s134-staging-final-390-dark-weekly.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "state": "weekly",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "d8aa78d6601bf17fe58e2e36f42f7ce2d30efe7ab847c9776a36f7cfc72482d1"
+    },
+    {
+      "file": "docs/visual-qa/s134-staging-final-390-dark-weekly-legacy.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "state": "weekly-legacy",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "efa1600e64e00bae4616ccc90bc067f32deec3c79f66e88d4abd9e00cfa9772f"
+    },
+    {
+      "file": "docs/visual-qa/s134-staging-final-390-dark-weekly-changed.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "state": "weekly-changed",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "949f65c072d7a5cc2c130286d0511b5b249404b9e92edd7707f47cbc999bb050"
+    },
+    {
+      "file": "docs/visual-qa/s134-staging-final-390-light-weekly.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "state": "weekly",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "737ac42545b96c3e4380a163d64d083763c6839cf4f78e3019c7c4e099b4ff8e"
+    },
+    {
+      "file": "docs/visual-qa/s134-staging-final-390-light-weekly-legacy.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "state": "weekly-legacy",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "f025eda381f3d3dc06cd5a8554cadc45bae31c67e20c765e6c40ddf99a62dd97"
+    },
+    {
+      "file": "docs/visual-qa/s134-staging-final-390-light-weekly-changed.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "state": "weekly-changed",
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+      "sha256": "a392be50bf70ab4646faf82688a1b43eaf3cdffb8da3f7c8ae2b942742a5e072"
+    }
+  ],
+  "review": {
+    "status": "passed",
+    "blockingFindings": 0,
+    "physicallyInspectedCaptureCount": 12,
+    "observations": "All12 inspected directly: setup/team/goal controls readable, legacy explanation and permanent settings-change explanation fit both widths/themes; hovered Copy Challenge Code remains readable."
+  }
+}

@@ -1,0 +1,977 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "rendered-pixel-review",
+  "session": 134,
+  "reviewer": "independent-review_s134",
+  "reviewedAt": "2026-12-02T05:46:05.473397+00:00",
+  "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+  "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
+  "aggregate": {
+    "path": "output/playwright/responsive-s134-hosted-46809891165/responsive-evidence.json",
+    "sha256": "404e794bbae573b68a56333b7888ba8d2666ccadda7aaa021cf3d67501e809a0"
+  },
+  "scope": {
+    "viewport": "desktop",
+    "canonicalSurfaces": 38,
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "captureCount": 76,
+    "otherViewportsReviewedByThisReport": false
+  },
+  "method": {
+    "physicalImageInspection": true,
+    "tools": [
+      "view_image",
+      "Pillow contact/crop preparation only"
+    ],
+    "steps": [
+      "Verified each original PNG hash against immutable aggregate capture entry.",
+      "Opened all 10 full-frame contact sheets, covering all 76 original frames.",
+      "Opened all 10 first-1000px contact sheets at larger text scale, covering all 76 frames.",
+      "Opened middle/bottom crops for long overview, league, roster and trades in both themes.",
+      "Opened original Architect Cut, Cloud Save authentication and Return Digest images separately in both themes."
+    ],
+    "limits": "Review concerns visible captured desktop pixels. Functional behavior, other responsive viewports, public pages, and additional weekly/theme states have separate acceptance evidence."
+  },
+  "inspection": {
+    "renderedPixelsReviewed": true,
+    "blockingDefectsOpen": 0,
+    "observations": [
+      "Both themes preserve visible headings, card boundaries, input labels and action placement across all 38 canonical desktop surfaces.",
+      "Opening Contract, feedback, agent negotiation, Hall of Fame and Return Digest dialogs retain visible actions within the captured viewport.",
+      "Cloud save copy, limits and token/passphrase/import/export controls are readable and contained in both themes.",
+      "Long standings/roster/trade pages retain regular table rows, sections and footers; no new overlapping or detached content observed."
+    ],
+    "findings": []
+  },
+  "reviewImages": [
+    {
+      "path": ".cache/s134-desktop-review/sheet-01.jpg",
+      "sha256": "27c903ff97ea75a9ae28c95ada40241184d27137b996a011e1a59a0fda3441cd"
+    },
+    {
+      "path": ".cache/s134-desktop-review/sheet-02.jpg",
+      "sha256": "a224a63c9b77757b267b4176853f88f37069fdd72a17fdc15d1914b0608060a3"
+    },
+    {
+      "path": ".cache/s134-desktop-review/sheet-03.jpg",
+      "sha256": "a50186d973d7e746880ed14c2e2b51c69c00dff7ec55c8ba8faca3e1af8e782f"
+    },
+    {
+      "path": ".cache/s134-desktop-review/sheet-04.jpg",
+      "sha256": "b42f66fc4cf0de8d66bde319f9d42d68437b4e3ebe5b28af03e7f9bdf4c5f5b5"
+    },
+    {
+      "path": ".cache/s134-desktop-review/sheet-05.jpg",
+      "sha256": "f1aff7a0549a7c8945a11a7566ade4e6215b1ef83532993503adc860e01224cf"
+    },
+    {
+      "path": ".cache/s134-desktop-review/sheet-06.jpg",
+      "sha256": "7d42fc736925edf259ac9bc88c31951f828cc717d9ded7a19b349747971185ed"
+    },
+    {
+      "path": ".cache/s134-desktop-review/sheet-07.jpg",
+      "sha256": "1bef4858ad0de8aa4a63d82c165b427469b474e62d207521cbaa5f408d096ab3"
+    },
+    {
+      "path": ".cache/s134-desktop-review/sheet-08.jpg",
+      "sha256": "8121568cd55c87bc06ab89f58b260075653402917dd598258783170694f44faa"
+    },
+    {
+      "path": ".cache/s134-desktop-review/sheet-09.jpg",
+      "sha256": "b6d270fe7acc63495d52b3a00b413b899155916d6c7974f9edc3e4dafab4cc22"
+    },
+    {
+      "path": ".cache/s134-desktop-review/sheet-10.jpg",
+      "sha256": "222f751e2b34744289c581435f457c110d738dd0801a11a6859f264ca5e7a968"
+    },
+    {
+      "path": ".cache/s134-desktop-review/top-01.jpg",
+      "sha256": "d08e6dd5f88d2aeb550f4c28a9d80aef50b54bac69434cf80cbf5c5178434687"
+    },
+    {
+      "path": ".cache/s134-desktop-review/top-02.jpg",
+      "sha256": "399a83ea89b8839e9e6a0606a6abbc568a08d7a307499b1c0cc761a88c3ba637"
+    },
+    {
+      "path": ".cache/s134-desktop-review/top-03.jpg",
+      "sha256": "83becf235e9780795065f6397b862373a24e2f1dafe5e62380b1bbd7ec451472"
+    },
+    {
+      "path": ".cache/s134-desktop-review/top-04.jpg",
+      "sha256": "2147f24c49d40c295cedf43223de3b53eb35d9c6774f084f5059123ca670f3ef"
+    },
+    {
+      "path": ".cache/s134-desktop-review/top-05.jpg",
+      "sha256": "16ba634b3b5168ea07685e01ce7dc217d336e6fb2edef9c743b86e0b60b949a8"
+    },
+    {
+      "path": ".cache/s134-desktop-review/top-06.jpg",
+      "sha256": "33a532193bc11eae0eb4eaed4608cd5b0833714f757e726aeb6eb2bfffc97d2d"
+    },
+    {
+      "path": ".cache/s134-desktop-review/top-07.jpg",
+      "sha256": "7533c462698b4570ebc4153c15df54f2b6dcc9ebd03a63e56b33983eb43f0744"
+    },
+    {
+      "path": ".cache/s134-desktop-review/top-08.jpg",
+      "sha256": "ecdc35a7c4bb208a03f9c6ae657a0dc834bdbbfca4f8dfa4f4596ecfbd349f9b"
+    },
+    {
+      "path": ".cache/s134-desktop-review/top-09.jpg",
+      "sha256": "cdba23c23c16635f76bff93b11d9e8eef23759accae578bb461baa414503e100"
+    },
+    {
+      "path": ".cache/s134-desktop-review/top-10.jpg",
+      "sha256": "e5aab7e9f6d9c243c2e2809db3f5c362eeb0f337f2c8b425a2031c2c28c59a7a"
+    },
+    {
+      "path": ".cache/s134-desktop-review/detail-long-dark.jpg",
+      "sha256": "2e5d6f3c7d5b865b2a7031e678f8cd2b94ff50b0c0cc66ae063f7165ab83263b"
+    },
+    {
+      "path": ".cache/s134-desktop-review/detail-long-light.jpg",
+      "sha256": "cb639a3729ae20937dcbc6be6155e6f1bbd5d2022262d6b950de8816a0ff6fdc"
+    }
+  ],
+  "captures": [
+    {
+      "name": "desktop-game-overview-dark",
+      "surface": "game-overview",
+      "label": "Franchise Desk, first-season contract, and Front Office Advisor",
+      "theme": "dark",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-game-overview-dark.png",
+      "sha256": "0846bc272a7bc7b9aa1af947af0b7b4521dfc1ee87af8d1e44bffcd5469f6b3a",
+      "bytes": 1617796,
+      "reviewMethod": "full-frame contact and enlarged top contact; middle/bottom crops",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-game-overview-light",
+      "surface": "game-overview",
+      "label": "Franchise Desk, first-season contract, and Front Office Advisor",
+      "theme": "light",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-game-overview-light.png",
+      "sha256": "4c2af55116e559ddea01a4cd9bc95ace44e46910bac33545f4006c933b84212d",
+      "bytes": 1350403,
+      "reviewMethod": "full-frame contact and enlarged top contact; middle/bottom crops",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-game-league-dark",
+      "surface": "game-league",
+      "label": "League standings and season navigation",
+      "theme": "dark",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-game-league-dark.png",
+      "sha256": "7c54bbc3c9de0bd374e793b0c50aabe6446b7a9a28a8f85f5cf73276650cadc3",
+      "bytes": 836643,
+      "reviewMethod": "full-frame contact and enlarged top contact; middle/bottom crops",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-game-league-light",
+      "surface": "game-league",
+      "label": "League standings and season navigation",
+      "theme": "light",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-game-league-light.png",
+      "sha256": "f33d953716342c4422a4aa7c8c8afc6386141fb6f02d2daa331ffc293dd0d5b7",
+      "bytes": 771363,
+      "reviewMethod": "full-frame contact and enlarged top contact; middle/bottom crops",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-game-roster-dark",
+      "surface": "game-roster",
+      "label": "Team workspace roster mode",
+      "theme": "dark",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-game-roster-dark.png",
+      "sha256": "d84b9a4a248eae7c654b0363a33f901857b3e89156c8b5677ee76c18f7dca883",
+      "bytes": 1541869,
+      "reviewMethod": "full-frame contact and enlarged top contact; middle/bottom crops",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-game-roster-light",
+      "surface": "game-roster",
+      "label": "Team workspace roster mode",
+      "theme": "light",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-game-roster-light.png",
+      "sha256": "d7279af482465d794bed1b021f6d5f6ab1532a275353510ea54d32a0f753acb2",
+      "bytes": 1361654,
+      "reviewMethod": "full-frame contact and enlarged top contact; middle/bottom crops",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-game-depth-dark",
+      "surface": "game-depth",
+      "label": "Team workspace depth mode",
+      "theme": "dark",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-game-depth-dark.png",
+      "sha256": "06796e571e4d7c8ed27ce57b85f57c4d002a6af839b4da5e347cb696a85ac486",
+      "bytes": 746113,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-game-depth-light",
+      "surface": "game-depth",
+      "label": "Team workspace depth mode",
+      "theme": "light",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-game-depth-light.png",
+      "sha256": "e7c8a0dd2d5907a139ab8ab4b974bc26a37baa8e3899869ed03c52a49d80fad7",
+      "bytes": 648695,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-game-trades-dark",
+      "surface": "game-trades",
+      "label": "Trade market and club identity",
+      "theme": "dark",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-game-trades-dark.png",
+      "sha256": "9697702e550cd6f61ad7e138ff0c3fda33d789d13f5b649fb3a9ab8dfc930b55",
+      "bytes": 1563259,
+      "reviewMethod": "full-frame contact and enlarged top contact; middle/bottom crops",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-game-trades-light",
+      "surface": "game-trades",
+      "label": "Trade market and club identity",
+      "theme": "light",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-game-trades-light.png",
+      "sha256": "1ea85cbfeacd619c86d7c1878d80626a768a77dc96d5ed27504a5e4516ea6c5f",
+      "bytes": 1320866,
+      "reviewMethod": "full-frame contact and enlarged top contact; middle/bottom crops",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-game-dialog-dark",
+      "surface": "game-dialog",
+      "label": "First-run Opening Contract tutorial",
+      "theme": "dark",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-game-dialog-dark.png",
+      "sha256": "0f06c2431d1efabbf26ad42e54dbc0ea188fea22acfa1f469185819df5c4b8a8",
+      "bytes": 653884,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-game-dialog-light",
+      "surface": "game-dialog",
+      "label": "First-run Opening Contract tutorial",
+      "theme": "light",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-game-dialog-light.png",
+      "sha256": "e66298a0ce1ba6054e468428145bdaa7dcd9ff0603acb4e26b3971077aef1203",
+      "bytes": 722659,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-tutorial-skip-dark",
+      "surface": "tutorial-skip",
+      "label": "Opening Contract above the mobile deck; ordinary Skip action",
+      "theme": "dark",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-tutorial-skip-dark.png",
+      "sha256": "4e319da380e82213aef3fb418c3d28dcc4697775408741a8d2bfb404463020a2",
+      "bytes": 338809,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-tutorial-skip-light",
+      "surface": "tutorial-skip",
+      "label": "Opening Contract above the mobile deck; ordinary Skip action",
+      "theme": "light",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-tutorial-skip-light.png",
+      "sha256": "34e07ab4ec6a3aa37a2d783a63edb11a74ed931960eda1bbc7bffd0fc6cfe767",
+      "bytes": 417761,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-tutorial-identity-dark",
+      "surface": "tutorial-identity",
+      "label": "Opening Contract identity choice under production policy",
+      "theme": "dark",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-tutorial-identity-dark.png",
+      "sha256": "19722f403419fbc902b90d4ab988f4bcb886f38b6dd0e766ad1497353a14b450",
+      "bytes": 340831,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-tutorial-identity-light",
+      "surface": "tutorial-identity",
+      "label": "Opening Contract identity choice under production policy",
+      "theme": "light",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-tutorial-identity-light.png",
+      "sha256": "76e014c34d49c051ac573a2ccffa3a0346414fc511c471e119ed98f896756160",
+      "bytes": 420686,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-tutorial-pressure-dark",
+      "surface": "tutorial-pressure",
+      "label": "Opening Contract pressure choice under production policy",
+      "theme": "dark",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-tutorial-pressure-dark.png",
+      "sha256": "8e5116cc521c8fdf1e25bf4c5985514f15dcd40f6ce7eea313e8e12ce331e7b4",
+      "bytes": 340797,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-tutorial-pressure-light",
+      "surface": "tutorial-pressure",
+      "label": "Opening Contract pressure choice under production policy",
+      "theme": "light",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-tutorial-pressure-light.png",
+      "sha256": "b9d5a719dacd55b8a9d7327e7cb17ded898eb3c9e4f1ff7ed679c08b596a6202",
+      "bytes": 421611,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-tutorial-first-call-dark",
+      "surface": "tutorial-first-call",
+      "label": "Opening Contract first call under production policy",
+      "theme": "dark",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-tutorial-first-call-dark.png",
+      "sha256": "5807b69b60de1d6ee673c9798815dfc30ee7c8b6acb2b76c0a56c2c5da710ac8",
+      "bytes": 341009,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-tutorial-first-call-light",
+      "surface": "tutorial-first-call",
+      "label": "Opening Contract first call under production policy",
+      "theme": "light",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-tutorial-first-call-light.png",
+      "sha256": "d74b9f5952dd5aad842d7fba005261ca346a1733528144fb702501ee3583f87c",
+      "bytes": 421717,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-tutorial-receipt-dark",
+      "surface": "tutorial-receipt",
+      "label": "Committed Opening Contract receipt under production policy",
+      "theme": "dark",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-tutorial-receipt-dark.png",
+      "sha256": "ed2b529a91e07b1ec2bb3c7ffa3343a797b03bcc48dfc4bf927038bd482bbd25",
+      "bytes": 413277,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-tutorial-receipt-light",
+      "surface": "tutorial-receipt",
+      "label": "Committed Opening Contract receipt under production policy",
+      "theme": "light",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-tutorial-receipt-light.png",
+      "sha256": "52f429d4d6652d86a6aed12df13a4986c0565e72d93dac9e74b34db8a371a55b",
+      "bytes": 355268,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-advisor-dark",
+      "surface": "advisor",
+      "label": "Styled Front Office Advisor under production policy",
+      "theme": "dark",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-advisor-dark.png",
+      "sha256": "624d758a2e95e503c85bd10138355af653ff49d342529914cd7015a2cadff8e0",
+      "bytes": 694400,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-advisor-light",
+      "surface": "advisor",
+      "label": "Styled Front Office Advisor under production policy",
+      "theme": "light",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-advisor-light.png",
+      "sha256": "06f72247d3ce8f89168fa79f6916819fe76994c0066ee50c31dad0529a7e0a75",
+      "bytes": 601929,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-dynasty-timeline-dark",
+      "surface": "dynasty-timeline",
+      "label": "Theme-aware dynasty history fixture under production policy",
+      "theme": "dark",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-dynasty-timeline-dark.png",
+      "sha256": "a9e2f4887ac70b87b87d5d4ffb1579d75fe83e134ee49e21c23ec12fe2c677ec",
+      "bytes": 337893,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-dynasty-timeline-light",
+      "surface": "dynasty-timeline",
+      "label": "Theme-aware dynasty history fixture under production policy",
+      "theme": "light",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-dynasty-timeline-light.png",
+      "sha256": "a22d864dfc444a48d12e6e38bbd046a1a6762716816dd70211d50b948aee2b86",
+      "bytes": 284139,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-first-debrief-dark",
+      "surface": "first-debrief",
+      "label": "Optional first-debrief feedback under production policy",
+      "theme": "dark",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-first-debrief-dark.png",
+      "sha256": "391e48ed27392af205700460bbc3ddb10d7f4340d074cab5aec33a027c1faa8d",
+      "bytes": 245451,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-first-debrief-light",
+      "surface": "first-debrief",
+      "label": "Optional first-debrief feedback under production policy",
+      "theme": "light",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-first-debrief-light.png",
+      "sha256": "194d3f2c20fc214daac79f34631ae05dfccb58377afb41a2d67e947adc20ef0c",
+      "bytes": 310473,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-moment-card-dark",
+      "surface": "moment-card",
+      "label": "Moment share control under production policy",
+      "theme": "dark",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-moment-card-dark.png",
+      "sha256": "a9e2f4887ac70b87b87d5d4ffb1579d75fe83e134ee49e21c23ec12fe2c677ec",
+      "bytes": 337893,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-moment-card-light",
+      "surface": "moment-card",
+      "label": "Moment share control under production policy",
+      "theme": "light",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-moment-card-light.png",
+      "sha256": "a22d864dfc444a48d12e6e38bbd046a1a6762716816dd70211d50b948aee2b86",
+      "bytes": 284139,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-return-digest-dark",
+      "surface": "return-digest",
+      "label": "Return-session digest under production policy",
+      "theme": "dark",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-return-digest-dark.png",
+      "sha256": "549759ce83909ad1080236872b8e9c897cce6bb1ecd4ae04931cc3eff3a37d00",
+      "bytes": 417062,
+      "reviewMethod": "full-frame contact and enlarged top contact; original opened separately",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-return-digest-light",
+      "surface": "return-digest",
+      "label": "Return-session digest under production policy",
+      "theme": "light",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-return-digest-light.png",
+      "sha256": "26d6f8038ddbf6223627f8fcfcf913aed96e78d5211d127d9a922dc7af8aa80e",
+      "bytes": 543642,
+      "reviewMethod": "full-frame contact and enlarged top contact; original opened separately",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-cap-pressure-dark",
+      "surface": "cap-pressure",
+      "label": "Opening salary-cap pressure and General Manager legacy",
+      "theme": "dark",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-cap-pressure-dark.png",
+      "sha256": "5867de49e0c1ecfd238dd9885fe61ab61369f403e7ee4fd84cfad82d3addc974",
+      "bytes": 32456,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-cap-pressure-light",
+      "surface": "cap-pressure",
+      "label": "Opening salary-cap pressure and General Manager legacy",
+      "theme": "light",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-cap-pressure-light.png",
+      "sha256": "73fafacb98b80cd2e62e580ec9eada5618d047f3a7faa839913cdcf4d51a1e89",
+      "bytes": 25878,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-waiver-identity-dark",
+      "surface": "waiver-identity",
+      "label": "Named and rated waiver-wire player identity",
+      "theme": "dark",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-waiver-identity-dark.png",
+      "sha256": "e50b86a171ce7eec9788e21ede284ae2e7d6b2d8b9ed569124fb4d369767ec50",
+      "bytes": 7815,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-waiver-identity-light",
+      "surface": "waiver-identity",
+      "label": "Named and rated waiver-wire player identity",
+      "theme": "light",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-waiver-identity-light.png",
+      "sha256": "41b9a070be372e9ad70bddb805d7100a7b6782e607ca09bade24514f7538bcb9",
+      "bytes": 7200,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-franchise-legends-dark",
+      "surface": "franchise-legends",
+      "label": "Franchise Legends dynasty memory",
+      "theme": "dark",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-franchise-legends-dark.png",
+      "sha256": "25db77501a4929d86426bd9bcbd415d04705c11c66ee8a71c1023662c033f7ce",
+      "bytes": 46731,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-franchise-legends-light",
+      "surface": "franchise-legends",
+      "label": "Franchise Legends dynasty memory",
+      "theme": "light",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-franchise-legends-light.png",
+      "sha256": "30548b6ba610ac82e051690baabfe33ca583913cd660c414ce8c74b261bc924b",
+      "bytes": 37324,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-gm-persona-dark",
+      "surface": "gm-persona",
+      "label": "General Manager market reputation",
+      "theme": "dark",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-gm-persona-dark.png",
+      "sha256": "7ff15e1bd72b58d99b35288b068ea20de935f55dab99aa5448243b4209a77460",
+      "bytes": 41591,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-gm-persona-light",
+      "surface": "gm-persona",
+      "label": "General Manager market reputation",
+      "theme": "light",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-gm-persona-light.png",
+      "sha256": "025fa39b38efb591ece5315ce5b43a7ac83d0df97de906840089f760dcd7254f",
+      "bytes": 41623,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-trophy-road-dark",
+      "surface": "trophy-road",
+      "label": "Trophy Road progress and next unlock",
+      "theme": "dark",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-trophy-road-dark.png",
+      "sha256": "9c8feb07ec7826603584ab53cbd7e804971491ffe349042d7e18cc79cc38dcbe",
+      "bytes": 30456,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-trophy-road-light",
+      "surface": "trophy-road",
+      "label": "Trophy Road progress and next unlock",
+      "theme": "light",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-trophy-road-light.png",
+      "sha256": "db90e007bc981163b921ec9eccafb6c53d1e8f761aa4ca0af378df0db668a87e",
+      "bytes": 28911,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-sim-watch-reel-dark",
+      "surface": "sim-watch-reel",
+      "label": "Broadcast Director Final Reel",
+      "theme": "dark",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-sim-watch-reel-dark.png",
+      "sha256": "d23ba45b7cd7ca327ad055ab48f7543e0d20cfdbc60837069f80e295f6679b51",
+      "bytes": 54741,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-sim-watch-reel-light",
+      "surface": "sim-watch-reel",
+      "label": "Broadcast Director Final Reel",
+      "theme": "light",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-sim-watch-reel-light.png",
+      "sha256": "d9b05dcdf1c677ae50ad2ae83e875843f9b5846ab6023cb915d7ee42ce5bbf8d",
+      "bytes": 58283,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-room-watch-dark",
+      "surface": "room-watch",
+      "label": "Position Room Watch parity alerts",
+      "theme": "dark",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-room-watch-dark.png",
+      "sha256": "cb2f36453577359604016d08ba954d3fd8186d0b73f3cdad32a9df07a5c1906e",
+      "bytes": 48336,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-room-watch-light",
+      "surface": "room-watch",
+      "label": "Position Room Watch parity alerts",
+      "theme": "light",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-room-watch-light.png",
+      "sha256": "bc9d28b12bc9b21055df9fa1bec5df156cc5ccf54a3e29c49ddc731a7d52b1c7",
+      "bytes": 47704,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-architect-cut-dark",
+      "surface": "architect-cut",
+      "label": "Architect's Cut and Decision Anthology",
+      "theme": "dark",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-architect-cut-dark.png",
+      "sha256": "d4805771183c35b64e0120a5c7b14e6c6866904777c269cfac9cfbb7f820aea5",
+      "bytes": 208439,
+      "reviewMethod": "full-frame contact and enlarged top contact; original opened separately",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-architect-cut-light",
+      "surface": "architect-cut",
+      "label": "Architect's Cut and Decision Anthology",
+      "theme": "light",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-architect-cut-light.png",
+      "sha256": "0d3c53fa7aec94a8b6b37be3e899907fe3ce8dea25c7029a77791d9367cc5856",
+      "bytes": 262428,
+      "reviewMethod": "full-frame contact and enlarged top contact; original opened separately",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-guide-modal-dark",
+      "surface": "guide-modal",
+      "label": "Game Guide populated modal",
+      "theme": "dark",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-guide-modal-dark.png",
+      "sha256": "fd6154c2c731803ded3beff6f468418436562c6332c65785ab7bc8cafb94c732",
+      "bytes": 151493,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-guide-modal-light",
+      "surface": "guide-modal",
+      "label": "Game Guide populated modal",
+      "theme": "light",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-guide-modal-light.png",
+      "sha256": "f77b72b0e3e875555e95f9cf44b9e11596bfd51f1e7dc51591173395710543e9",
+      "bytes": 105638,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-rival-coaching-dark",
+      "surface": "rival-coaching",
+      "label": "Rival coaching ownership boundary",
+      "theme": "dark",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-rival-coaching-dark.png",
+      "sha256": "67731cb43fa41d61e3c9087b3e17d962c25af6be4eba5da09bd106e1917d7601",
+      "bytes": 6792,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-rival-coaching-light",
+      "surface": "rival-coaching",
+      "label": "Rival coaching ownership boundary",
+      "theme": "light",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-rival-coaching-light.png",
+      "sha256": "1d45c739d8992d1d038a7d7238510e7bcdc7da4ef1fe7faba2235f6f457a59ee",
+      "bytes": 5801,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-decision-archive-dark",
+      "surface": "decision-archive",
+      "label": "Permanent Decision Archive sparse state",
+      "theme": "dark",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-decision-archive-dark.png",
+      "sha256": "ea7bf7475f5355c0e3567a11b42c452935eeea71573ae17643b0a5a7db4c1dea",
+      "bytes": 40177,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-decision-archive-light",
+      "surface": "decision-archive",
+      "label": "Permanent Decision Archive sparse state",
+      "theme": "light",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-decision-archive-light.png",
+      "sha256": "f5c1d44f8415798108cea962dcd93d72a1d497a40c8f9edd59fcf91010fe7951",
+      "bytes": 38048,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-co-gm-brief-dark",
+      "surface": "co-gm-brief",
+      "label": "Privacy-bounded Co-GM Brief",
+      "theme": "dark",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-co-gm-brief-dark.png",
+      "sha256": "d557c7f1671bf31bcd13e6baeb286bb767b145a3c17ee7a8cb926ebeab37a0a6",
+      "bytes": 42715,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-co-gm-brief-light",
+      "surface": "co-gm-brief",
+      "label": "Privacy-bounded Co-GM Brief",
+      "theme": "light",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-co-gm-brief-light.png",
+      "sha256": "fb8570399d6bac4a0462c7b6b30241394320067dade3d420ca9a451905906583",
+      "bytes": 39123,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-prediction-receipt-dark",
+      "surface": "prediction-receipt",
+      "label": "Prediction winner and margin receipt",
+      "theme": "dark",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-prediction-receipt-dark.png",
+      "sha256": "7a665c325e1f6566048557da8f0527949bcadde15f431b23cc8da4be378556ab",
+      "bytes": 19041,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-prediction-receipt-light",
+      "surface": "prediction-receipt",
+      "label": "Prediction winner and margin receipt",
+      "theme": "light",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-prediction-receipt-light.png",
+      "sha256": "e5b7428b4f23f52dfd8964a1f7085690ad99f0aa1c1069724f481c89ac85226a",
+      "bytes": 19659,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-agent-negotiation-dark",
+      "surface": "agent-negotiation",
+      "label": "Canonical contract-year agent negotiation",
+      "theme": "dark",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-agent-negotiation-dark.png",
+      "sha256": "7c6a80bc452dc6dcca8110f0227356b906933277c5a56325f494193d274e893e",
+      "bytes": 294127,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-agent-negotiation-light",
+      "surface": "agent-negotiation",
+      "label": "Canonical contract-year agent negotiation",
+      "theme": "light",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-agent-negotiation-light.png",
+      "sha256": "d8eaa7d8a9a06e0c04bca671466fc61720eb9594444f5f6b3a8e1b0908fb0b62",
+      "bytes": 313773,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-draft-trade-review-dark",
+      "surface": "draft-trade-review",
+      "label": "Irreversible live-pick trade confirmation",
+      "theme": "dark",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-draft-trade-review-dark.png",
+      "sha256": "a158ba8063b3e247ac56d64880024c19a172a3bbbb400e641af28f62eca8f38f",
+      "bytes": 69038,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-draft-trade-review-light",
+      "surface": "draft-trade-review",
+      "label": "Irreversible live-pick trade confirmation",
+      "theme": "light",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-draft-trade-review-light.png",
+      "sha256": "0510b2d1706a2d7da70c6debf37a20865f52cf464042e2f13bb9baa919711965",
+      "bytes": 58458,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-hof-ceremony-dark",
+      "surface": "hof-ceremony",
+      "label": "Hall of Fame induction ceremony",
+      "theme": "dark",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-hof-ceremony-dark.png",
+      "sha256": "f98a6bea7d598043f3700bfb2f010bc935e17174c2afafc050d95db338c0d68c",
+      "bytes": 345481,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-hof-ceremony-light",
+      "surface": "hof-ceremony",
+      "label": "Hall of Fame induction ceremony",
+      "theme": "light",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-hof-ceremony-light.png",
+      "sha256": "02c57060a5eee2e93a909ede2b09ec7e976f7cce08116ae86b80bcb7fe331fa1",
+      "bytes": 438954,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-architect-signature-dark",
+      "surface": "architect-signature",
+      "label": "Architecture Review strongest mastery signature",
+      "theme": "dark",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-architect-signature-dark.png",
+      "sha256": "48c9157b0e38834fbeac098f622892ea9ea2b931abd7919c5fdad09aef1bc008",
+      "bytes": 207648,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-architect-signature-light",
+      "surface": "architect-signature",
+      "label": "Architecture Review strongest mastery signature",
+      "theme": "light",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-architect-signature-light.png",
+      "sha256": "454ee07edb398b6440413d07340509f2ea68eeb021bbc14b8e031b3db8577f0d",
+      "bytes": 185535,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-architect-objective-dark",
+      "surface": "architect-objective",
+      "label": "Player-authored Architect Objective hierarchy",
+      "theme": "dark",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-architect-objective-dark.png",
+      "sha256": "f7639449741796792345836f30eb39cbe567d385219d91a534c2918ee88c2f26",
+      "bytes": 15832,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-architect-objective-light",
+      "surface": "architect-objective",
+      "label": "Player-authored Architect Objective hierarchy",
+      "theme": "light",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-architect-objective-light.png",
+      "sha256": "9d8ed9208fb88d410d77f49e8a32685c50dea3cb1ae148cc6460b46cbf561239",
+      "bytes": 15350,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-exact-command-center-dark",
+      "surface": "exact-command-center",
+      "label": "Ranked General Manager command strip",
+      "theme": "dark",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-exact-command-center-dark.png",
+      "sha256": "16709d216f63fea8903733558b57464f3802bb98af84afb4ad21c9efe3ebcfe6",
+      "bytes": 71337,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-exact-command-center-light",
+      "surface": "exact-command-center",
+      "label": "Ranked General Manager command strip",
+      "theme": "light",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-exact-command-center-light.png",
+      "sha256": "d4c6b43bccebdf0d086cf27f186e8b3a81ff77c8f8931fdccf69ee928af7b6c7",
+      "bytes": 77095,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-exact-command-target-dark",
+      "surface": "exact-command-target",
+      "label": "Exact command destination and keyboard focus target",
+      "theme": "dark",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-exact-command-target-dark.png",
+      "sha256": "8308778aa6abb10438a2f1984005b49e756721a5f2aca41769a125bdc4388f6c",
+      "bytes": 69342,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-exact-command-target-light",
+      "surface": "exact-command-target",
+      "label": "Exact command destination and keyboard focus target",
+      "theme": "light",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-exact-command-target-light.png",
+      "sha256": "6917be8b1758c1541de07aeb61ef1704106ff8405331100be6bd264505956480",
+      "bytes": 50893,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-facility-capital-dark",
+      "surface": "facility-capital",
+      "label": "Owner facility-capital liquidity, runway, and obligation receipt",
+      "theme": "dark",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-facility-capital-dark.png",
+      "sha256": "0672c4e0a6fd3e790e8df1039e01587329aafb91c6446a25aa92982326ca88e3",
+      "bytes": 64964,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-facility-capital-light",
+      "surface": "facility-capital",
+      "label": "Owner facility-capital liquidity, runway, and obligation receipt",
+      "theme": "light",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-facility-capital-light.png",
+      "sha256": "26906329a204e28a0eeb803fbd77152fd96dbbb38849558055fcc5020d934636",
+      "bytes": 55984,
+      "reviewMethod": "full-frame contact and enlarged top contact",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-gist-authentication-dark",
+      "surface": "gist-authentication",
+      "label": "Cloud-save corruption and optional authentication boundary",
+      "theme": "dark",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-gist-authentication-dark.png",
+      "sha256": "50157fe2d653391a10ed4d5672a13d063c3d4edd66a5df9b39bb1382b49d66e3",
+      "bytes": 72022,
+      "reviewMethod": "full-frame contact and enlarged top contact; original opened separately",
+      "blockingDefectsOpen": 0
+    },
+    {
+      "name": "desktop-gist-authentication-light",
+      "surface": "gist-authentication",
+      "label": "Cloud-save corruption and optional authentication boundary",
+      "theme": "light",
+      "path": "output/playwright/responsive-s134-hosted-46809891165/captures/desktop/desktop-gist-authentication-light.png",
+      "sha256": "e79c4544fc222b4e9685db5c0e4cbced4e00b1b11103d0a3272f9f66ea0815c9",
+      "bytes": 63097,
+      "reviewMethod": "full-frame contact and enlarged top contact; original opened separately",
+      "blockingDefectsOpen": 0
+    }
+  ]
+}
