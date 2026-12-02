@@ -9,6 +9,7 @@ import {
   buildProgressionParityReceipt,
   POSITION_ROOMS,
   scanFiniteSimulationState,
+  createFiniteSimulationScan,
   summarizeLeagueProgression
 } from "../src/stats/progressionParity.js";
 
@@ -125,6 +126,48 @@ test("a bounded scan that cannot finish is explicitly incomplete", () => {
   const receipt = scanFiniteSimulationState({ league: session.league, statBook: session.statBook }, { maxNodes: 10 });
   assert.equal(receipt.status, "incomplete");
   assert.equal(receipt.truncated, true);
+});
+
+test("raw scan resumes past early bounds without losing late corruption or cycles", () => {
+  const players = Array.from({ length: 80 }, (_, i) => ({ rating: i }));
+  const state = { league: { players }, statBook: { warehouse: { late: Number.NaN } } };
+  players[0].cycle = players;
+  const scan = createFiniteSimulationScan(state);
+  let result = scan.step(10);
+  assert.equal(result.status, "incomplete");
+  assert.equal(result.inspectedNodes, 10);
+  for (let i = 0; i < 100 && result.truncated; i++) result = scan.step(10);
+  assert.equal(result.status, "fail");
+  assert.equal(result.truncated, false);
+  assert.equal(result.issueCount, 1);
+  assert.equal(result.issues[0].path, "statBook.warehouse.late");
+  assert.deepEqual(scan.step(10), result);
+  const bounded = scanFiniteSimulationState(state, { maxNodes: 10, maxPasses: 2 });
+  assert.equal(bounded.status, "incomplete");
+  assert.equal(bounded.inspectedNodes, 20);
+  const full = scanFiniteSimulationState(state, { maxNodes: 10, maxPasses: 100 });
+  assert.deepEqual(full, result);
+});
+
+test("raw scan rejects invalid limits and handles deep sparse state within exact bounds", () => {
+  for (const key of ["maxNodes", "maxIssues", "maxPasses"]) {
+    for (const value of [0, -1, NaN, Infinity, 1.5, "10", Number.MAX_SAFE_INTEGER + 1]) {
+      assert.throws(() => scanFiniteSimulationState({}, { [key]: value }), /positive safe integer/);
+    }
+  }
+  assert.throws(() => scanFiniteSimulationState({}, { maxNodes: Number.MAX_SAFE_INTEGER, maxPasses: 2 }), /Total scan budget/);
+  const players = [];
+  players.length = 100_000_000;
+  let deep = { value: Infinity };
+  for (let i = 0; i < 20_000; i++) deep = { child: deep };
+  players[99_999_999] = deep;
+  const state = { league: { players } };
+  const full = scanFiniteSimulationState(state, { maxNodes: 30_000 });
+  assert.equal(full.status, "fail");
+  assert.equal(full.truncated, false);
+  assert.ok(full.issues[0].path.startsWith("league.players[99999999]"));
+  assert.equal(scanFiniteSimulationState(state, { maxNodes: full.inspectedNodes }).truncated, false);
+  assert.equal(scanFiniteSimulationState(state, { maxNodes: full.inspectedNodes - 1 }).truncated, true);
 });
 
 test("the roster window map turns the declared curve into room-level decisions", () => {

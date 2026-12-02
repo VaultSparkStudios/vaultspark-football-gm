@@ -194,3 +194,61 @@ test("one real season can be read back and continue the next week without changi
   assert.equal(restoredClone.rng.seed, liveClone.rng.seed);
   assert.deepEqual(restoredClone.rngStreams.toSnapshot(), liveClone.rngStreams.toSnapshot());
 });
+
+test("raw corruption survives serialization, omitted warehouse and completed-checkpoint replay", t => {
+  const source = createSession({ seed: 13501, startYear: 2026 });
+  t.mock.method(GameSession.prototype, "simulateOneSeason", function () {
+    this.statBook.warehouse.rawProbe = NaN;
+    this.league.teams[0].rawProbe = Infinity;
+    this.seasonsSimulated += 1;
+  });
+  let checkpoint;
+  const report = source.runRealismVerification({ seasons: 1, seedOffset: 9973, onCheckpoint: value => { checkpoint = json(value); } });
+  assert.equal(checkpoint.schemaVersion, "2.0");
+  assert.equal(checkpoint.snapshot.statBook?.warehouse, undefined);
+  assert.equal(report.numericIntegrity.simulated.issueCount, 2);
+  assert.equal(checkpoint.rawNumericCoverage.seasons[0].scan.status, "fail");
+  const replay = source.runRealismVerification({ seasons: 1, seedOffset: 9973, checkpoint });
+  assert.equal(replay.numericIntegrity.status, "fail");
+  assert.deepEqual(replay.numericIntegrity.simulated, report.numericIntegrity.simulated);
+  assert.equal(replay.numericIntegrity.simulated.coveredSeasons, 1);
+  for (const change of [coverage => coverage.seasons.pop(), coverage => { coverage.seasons[0].season = 2; },
+    coverage => { coverage.seasons[0].scan.status = "pass"; }, coverage => { coverage.seasons[0].scan.inspectedNodes = null; },
+    coverage => { delete coverage.seasons[0]; }, coverage => { delete coverage.seasons[0].scan.issues[0]; }]) {
+    const invalid = json(checkpoint); change(invalid.rawNumericCoverage);
+    assert.throws(() => source.runRealismVerification({ seasons: 1, seedOffset: 9973, checkpoint: invalid }), /raw numeric coverage/);
+  }
+});
+
+test("missing legacy raw coverage cannot become a clean scan after resume", t => {
+  const source = createSession({ seed: 13502, startYear: 2026 });
+  t.mock.method(GameSession.prototype, "simulateOneSeason", function () { this.seasonsSimulated += 1; });
+  let checkpoint;
+  source.runRealismVerification({ seasons: 2, maxSeasons: 1, onCheckpoint: value => { checkpoint = json(value); } });
+  checkpoint.schemaVersion = "1.0";
+  delete checkpoint.rawNumericCoverage;
+  const legacySignature = JSON.parse(checkpoint.sourceSignature);
+  delete legacySignature.sourceIntegrity.passes;
+  checkpoint.sourceSignature = JSON.stringify(legacySignature);
+  const report = source.runRealismVerification({ seasons: 2, checkpoint });
+  assert.equal(report.numericIntegrity.status, "fail");
+  assert.equal(report.numericIntegrity.simulated.status, "incomplete");
+  assert.deepEqual(report.numericIntegrity.simulated.missingSeasons, [1]);
+  assert.equal(report.numericIntegrity.simulated.coveredSeasons, 1);
+});
+
+test("a later clean raw season cannot erase an earlier failed checkpoint receipt", t => {
+  const source = createSession({ seed: 13503, startYear: 2026 });
+  t.mock.method(GameSession.prototype, "simulateOneSeason", function () {
+    if (this.seasonsSimulated === 0) this.statBook.warehouse.rawProbe = -Infinity;
+    else delete this.statBook.warehouse.rawProbe;
+    this.seasonsSimulated += 1;
+  });
+  let checkpoint;
+  source.runRealismVerification({ seasons: 2, maxSeasons: 1, onCheckpoint: value => { checkpoint = json(value); } });
+  const report = source.runRealismVerification({ seasons: 2, checkpoint });
+  assert.equal(report.numericIntegrity.simulated.status, "fail");
+  assert.equal(report.numericIntegrity.simulated.coveredSeasons, 2);
+  assert.deepEqual(report.numericIntegrity.simulated.missingSeasons, []);
+  assert.ok(report.numericIntegrity.simulated.issues.some(issue => issue.season === 1 && issue.path === "statBook.warehouse.rawProbe"));
+});

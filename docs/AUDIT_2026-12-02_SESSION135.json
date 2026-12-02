@@ -1,0 +1,429 @@
+{
+  "schemaVersion": "2.1",
+  "date": "2026-12-02",
+  "session": 135,
+  "source": "7b0a490aa60e7980aa36d38766c190dfd0a8d8e3",
+  "project": {
+    "slug": "franchise-architect-football",
+    "name": "Franchise Architect: Football",
+    "type": "game"
+  },
+  "scope": "Fresh S135 full arc; two selected L2 raw numeric-integrity outcomes, authorized technical staging/production release, no launch/lifecycle transition.",
+  "lifecycleFocus": {
+    "stage": "FB",
+    "recordedStage": "FB",
+    "display": "FORGE · BETA",
+    "audience": "public-unlaunched",
+    "health": "yellow",
+    "releaseTarget": null,
+    "mode": "public-beta-hardening",
+    "readiness": true,
+    "areas": [
+      "core journeys and product correctness",
+      "onboarding and identity/access",
+      "accessibility, mobile parity and every supported theme",
+      "performance and capacity",
+      "security, privacy, data integrity and abuse controls",
+      "backup, recovery and rollback",
+      "email and notifications where used",
+      "observability and actionable analytics",
+      "feedback, support and issue triage",
+      "branding, legal, contact and rights/provenance",
+      "human and agent access where applicable",
+      "staging, release evidence and truthful beta/release communication"
+    ],
+    "stageConflict": null,
+    "statusSource": "project-status",
+    "stageSource": "project-status"
+  },
+  "readinessAssessment": [
+    {
+      "area": "core journeys and product correctness",
+      "status": "partial",
+      "evidence": "Core browser franchise loop and deterministic rules exist; long-run diagnostic raw coverage is incomplete.",
+      "sourceRevision": "7b0a490aa60e7980aa36d38766c190dfd0a8d8e3",
+      "observedAt": "2026-12-02T18:37:41.117Z",
+      "owner": "project-agent",
+      "nextAcceptanceCheck": "Verify selected integrity outcomes and exact-candidate release; preserve other readiness gaps."
+    },
+    {
+      "area": "onboarding and identity/access",
+      "status": "partial",
+      "evidence": "No accounts; browser-local play and optional Gist token flow already present. Obelisk gap remains.",
+      "sourceRevision": "7b0a490aa60e7980aa36d38766c190dfd0a8d8e3",
+      "observedAt": "2026-12-02T18:37:41.117Z",
+      "owner": "project-agent",
+      "nextAcceptanceCheck": "Verify selected integrity outcomes and exact-candidate release; preserve other readiness gaps."
+    },
+    {
+      "area": "accessibility, mobile parity and every supported theme",
+      "status": "stale",
+      "evidence": "S134 visual receipt is historical; no layout/wording change selected. Current diagnostic output needs hosted behavior verification.",
+      "sourceRevision": "7b0a490aa60e7980aa36d38766c190dfd0a8d8e3",
+      "observedAt": "2026-12-02T18:37:41.117Z",
+      "owner": "project-agent",
+      "nextAcceptanceCheck": "Verify selected integrity outcomes and exact-candidate release; preserve other readiness gaps."
+    },
+    {
+      "area": "performance and capacity",
+      "status": "partial",
+      "evidence": "Static graph634618/650000 historical measurement; fresh build and bounded scan timing remain required.",
+      "sourceRevision": "7b0a490aa60e7980aa36d38766c190dfd0a8d8e3",
+      "observedAt": "2026-12-02T18:37:41.117Z",
+      "owner": "project-agent",
+      "nextAcceptanceCheck": "Verify selected integrity outcomes and exact-candidate release; preserve other readiness gaps."
+    },
+    {
+      "area": "security, privacy, data integrity and abuse controls",
+      "status": "fail",
+      "evidence": "Recursive scanner stops at12M nodes; raw checkpoint coverage is missing.",
+      "sourceRevision": "7b0a490aa60e7980aa36d38766c190dfd0a8d8e3",
+      "observedAt": "2026-12-02T18:37:41.117Z",
+      "owner": "project-agent",
+      "nextAcceptanceCheck": "Verify selected integrity outcomes and exact-candidate release; preserve other readiness gaps."
+    },
+    {
+      "area": "backup, recovery and rollback",
+      "status": "partial",
+      "evidence": "Source/config-bound checkpoint persistence exists; JSON normalization loses raw non-finite values. Rollback needs current release IDs.",
+      "sourceRevision": "7b0a490aa60e7980aa36d38766c190dfd0a8d8e3",
+      "observedAt": "2026-12-02T18:37:41.117Z",
+      "owner": "project-agent",
+      "nextAcceptanceCheck": "Verify selected integrity outcomes and exact-candidate release; preserve other readiness gaps."
+    },
+    {
+      "area": "email and notifications where used",
+      "status": "unknown",
+      "evidence": "On-domain delivery/reply remains unverified; not needed for browser simulation or routine technical promotion.",
+      "sourceRevision": "7b0a490aa60e7980aa36d38766c190dfd0a8d8e3",
+      "observedAt": "2026-12-02T18:37:41.117Z",
+      "owner": "project-agent",
+      "nextAcceptanceCheck": "Verify selected integrity outcomes and exact-candidate release; preserve other readiness gaps."
+    },
+    {
+      "area": "observability and actionable analytics",
+      "status": "fail",
+      "evidence": "S13424-year sample completed but numeric scan was incomplete; checkpoint receipts do not preserve raw segment coverage.",
+      "sourceRevision": "7b0a490aa60e7980aa36d38766c190dfd0a8d8e3",
+      "observedAt": "2026-12-02T18:37:41.117Z",
+      "owner": "project-agent",
+      "nextAcceptanceCheck": "Verify selected integrity outcomes and exact-candidate release; preserve other readiness gaps."
+    },
+    {
+      "area": "feedback, support and issue triage",
+      "status": "partial",
+      "evidence": "Feedback/error routes present; real support response time unmeasured.",
+      "sourceRevision": "7b0a490aa60e7980aa36d38766c190dfd0a8d8e3",
+      "observedAt": "2026-12-02T18:37:41.117Z",
+      "owner": "project-agent",
+      "nextAcceptanceCheck": "Verify selected integrity outcomes and exact-candidate release; preserve other readiness gaps."
+    },
+    {
+      "area": "branding, legal, contact and rights/provenance",
+      "status": "partial",
+      "evidence": "Existing proprietary/contact/public claims remain; no rights or policy change selected.",
+      "sourceRevision": "7b0a490aa60e7980aa36d38766c190dfd0a8d8e3",
+      "observedAt": "2026-12-02T18:37:41.117Z",
+      "owner": "project-agent",
+      "nextAcceptanceCheck": "Verify selected integrity outcomes and exact-candidate release; preserve other readiness gaps."
+    },
+    {
+      "area": "human and agent access where applicable",
+      "status": "partial",
+      "evidence": "agents.json, schemas and local briefing surfaces exist; no new auth integration selected.",
+      "sourceRevision": "7b0a490aa60e7980aa36d38766c190dfd0a8d8e3",
+      "observedAt": "2026-12-02T18:37:41.117Z",
+      "owner": "project-agent",
+      "nextAcceptanceCheck": "Verify selected integrity outcomes and exact-candidate release; preserve other readiness gaps."
+    },
+    {
+      "area": "staging, release evidence and truthful beta/release communication",
+      "status": "partial",
+      "evidence": "Prior technical release exists; new candidate needs exact CI, staging, rollback and production proof.",
+      "sourceRevision": "7b0a490aa60e7980aa36d38766c190dfd0a8d8e3",
+      "observedAt": "2026-12-02T18:37:41.117Z",
+      "owner": "project-agent",
+      "nextAcceptanceCheck": "Verify selected integrity outcomes and exact-candidate release; preserve other readiness gaps."
+    }
+  ],
+  "axes": {
+    "features-depth": 1.5,
+    "ui-ux-feedback": 3,
+    "gamification-immersion": 5,
+    "ai-intelligence": 1.5,
+    "security": 1,
+    "speed-organization-efficiency": 1,
+    "token-cost": 1,
+    "observability-honesty": 1,
+    "sil-debt": 1
+  },
+  "axisCoverage": {
+    "features-depth": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "cloud-save-rewrite",
+          "premise": "Cloud recovery needs another rewrite.",
+          "evidence": "Live gistRead.js caps streamed reads and gistSync.js verifies stored bytes before decode; no new demonstrated loss here."
+        },
+        {
+          "slug": "market-kit",
+          "premise": "Competitive research could guide new depth.",
+          "evidence": "No current market kit verified; /studio-market is a future unselected research task, not a prerequisite for these proven reliability repairs."
+        }
+      ]
+    },
+    "ui-ux-feedback": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "motion-redesign",
+          "premise": "All movement views require redesign.",
+          "evidence": "playerMotion.js already has reduced-motion and lifecycle handling; historical flaky observation alone does not justify a redesign."
+        },
+        {
+          "slug": "new-save-screen",
+          "premise": "Cloud transfer needs a new screen.",
+          "evidence": "GM Profile already exposes cloud save with explicit recovery errors."
+        }
+      ]
+    },
+    "gamification-immersion": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "weekly-ranking-rebuild",
+          "premise": "Weekly starts remain incomparable.",
+          "evidence": "S134 common baseline and durable eligibility are present in weeklyChallenge.js."
+        },
+        {
+          "slug": "qb-rebalance",
+          "premise": "Two QB career misses justify immediate balance changes.",
+          "evidence": "Actual S134 report warrants future isolated calibration; changing balance while repairing measurement would confound the sample."
+        },
+        {
+          "slug": "rival-memory",
+          "premise": "Persistent rival memory may deepen replay.",
+          "evidence": "Novel candidate, but no demonstrated beta reliability failure; separate future design selection."
+        }
+      ]
+    },
+    "ai-intelligence": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "external-co-gm",
+          "premise": "External inference is required for beta.",
+          "evidence": "Existing browser-local exports and shared AI/SI surfaces meet current bounded scope; no paid dependency justified."
+        },
+        {
+          "slug": "season-counterfactual",
+          "premise": "A counterfactual season adviser could explain choices.",
+          "evidence": "Novel idea without measured player need; do not widen integrity repair."
+        },
+        {
+          "slug": "scout-disagreement-map",
+          "premise": "A scout disagreement map could deepen uncertainty.",
+          "evidence": "Novel idea, existing scouting fog is intentional; no verified beta defect."
+        }
+      ]
+    },
+    "security": {
+      "surviving": [
+        "bounded-raw-integrity"
+      ],
+      "rejectedOnVerify": []
+    },
+    "speed-organization-efficiency": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "boot-split",
+          "premise": "Boot still has no headroom.",
+          "evidence": "S134 static graph634618 versus650000 target; existing lazy boundaries verified in source."
+        },
+        {
+          "slug": "new-worker",
+          "premise": "A second worker pipeline is necessary.",
+          "evidence": "Existing realism worker/CLI paths can consume shared scanner; duplicate executor would add lifecycle risk."
+        }
+      ]
+    },
+    "token-cost": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "model-downgrade",
+          "premise": "Cheaper inference will reduce product cost.",
+          "evidence": "No paid inference introduced; local simulation remains cost-neutral."
+        },
+        {
+          "slug": "duplicate-cache",
+          "premise": "Another cache is necessary.",
+          "evidence": "Existing source-bound shard/receipt reuse present; no measured savings premise."
+        }
+      ]
+    },
+    "observability-honesty": {
+      "surviving": [
+        "checkpoint-raw-coverage"
+      ],
+      "rejectedOnVerify": []
+    },
+    "sil-debt": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "capture-harness",
+          "premise": "Capture reliability can be repaired blindly.",
+          "evidence": "S134 retains failed images and corrected evidence; broad harness changes require a dedicated touched-state selection."
+        },
+        {
+          "slug": "generic-startup",
+          "premise": "Generic owner-rooted scripts should replace project scripts.",
+          "evidence": "Native authority contract forbids foreign summary/suite ownership; local startup sync and premise recorder are present."
+        }
+      ]
+    }
+  },
+  "items": [
+    {
+      "id": 1,
+      "rank": 1,
+      "slug": "bounded-raw-integrity",
+      "axis": "security",
+      "category": "security",
+      "tier": "🔥",
+      "title": "Complete raw numeric scans in bounded, cycle-safe passes",
+      "impact": 8,
+      "innovation": 4,
+      "effortHours": 6,
+      "priority": 10.7,
+      "status": "pending",
+      "readinessArea": "security, privacy, data integrity and abuse controls",
+      "stageRationale": "Current FORGE/FB beta hardening prioritizes verified raw-data and diagnostic reliability gaps.",
+      "premise": "Live src/stats/progressionParity.js contains the inspected boundary.",
+      "premises": [
+        {
+          "claim": "The pre-repair boundary exists in src/stats/progressionParity.js.",
+          "adapter": "file-content",
+          "target": "src/stats/progressionParity.js",
+          "pattern": "const visit = (value, path) => {",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "recipe": "Replace recursive traversal with a resumable explicit stack over the same raw object graph. Preserve root scope, finite-number detection, issue paths, cycles and hard per-pass/total ceilings. Invalid budgets must refuse. Tests cover corruption after an early pass, deep nesting, cycles, exact limits and exhausted total budget. The default one-shot API remains bounded; realism consumes bounded passes with a finite total ceiling.",
+      "acceptance": "Replace recursive traversal with a resumable explicit stack over the same raw object graph. Preserve root scope, finite-number detection, issue paths, cycles and hard per-pass/total ceilings. Invalid budgets must refuse. Tests cover corruption after an early pass, deep nesting, cycles, exact limits and exhausted total budget. The default one-shot API remains bounded; realism consumes bounded passes with a finite total ceiling.",
+      "ladder": {
+        "L1": {
+          "effortHours": 3,
+          "recipe": "Reproduce the specific boundary and preserve nonpassing evidence."
+        },
+        "L2": {
+          "effortHours": 6,
+          "recipe": "Replace recursive traversal with a resumable explicit stack over the same raw object graph. Preserve root scope, finite-number detection, issue paths, cycles and hard per-pass/total ceilings. Invalid budgets must refuse. Tests cover corruption after an early pass, deep nesting, cycles, exact limits and exhausted total budget. The default one-shot API remains bounded; realism consumes bounded passes with a finite total ceiling."
+        },
+        "L3": {
+          "effortHours": 12,
+          "recipe": "Extend unchanged contract to larger stress samples; no additional gameplay features."
+        }
+      },
+      "executionLog": [
+        {
+          "at": "2026-12-02T18:46:42.254Z",
+          "status": "implementation-verified",
+          "note": "Implemented L2 raw scanning and before-serialization coverage; independent review round2 approved after3 resolved findings. Focused first run16/17 with fixture seed-offset failure retained, corrected three regression controls3/3 passed. Full focused rerun and native Studio shard currently live; exact-candidate hosted CI, continuous24 and staging/production remain pending. No shipped claim."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "rank": 2,
+      "slug": "checkpoint-raw-coverage",
+      "axis": "observability-honesty",
+      "category": "observability-honesty",
+      "tier": "🔥",
+      "title": "Carry raw integrity coverage through every realism checkpoint",
+      "impact": 9,
+      "innovation": 5,
+      "effortHours": 9,
+      "priority": 13,
+      "status": "pending",
+      "readinessArea": "observability and actionable analytics",
+      "stageRationale": "Current FORGE/FB beta hardening prioritizes verified raw-data and diagnostic reliability gaps.",
+      "premise": "Live src/runtime/GameSession.js contains the inspected boundary.",
+      "premises": [
+        {
+          "claim": "The pre-repair boundary exists in src/runtime/GameSession.js.",
+          "adapter": "file-content",
+          "target": "src/runtime/GameSession.js",
+          "pattern": "snapshot: JSON.parse(JSON.stringify(clone.toSnapshot()))",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "recipe": "Scan each completed raw season before checkpoint serialization, including warehouse. Carry contiguous per-season receipts into source/config-bound checkpoints, preserve fail/incomplete across resume, and explicitly mark legacy missing coverage incomplete. Validate receipt shape/sequence before restoration. Tests inject raw non-finite state lost by JSON and omitted warehouse data, resume with no further seasons, reject malformed coverage, and compare uninterrupted/resumed football and RNG results. Run a fresh continuous 24-season hosted diagnostic and retain its actual integrity/calibration findings.",
+      "acceptance": "Scan each completed raw season before checkpoint serialization, including warehouse. Carry contiguous per-season receipts into source/config-bound checkpoints, preserve fail/incomplete across resume, and explicitly mark legacy missing coverage incomplete. Validate receipt shape/sequence before restoration. Tests inject raw non-finite state lost by JSON and omitted warehouse data, resume with no further seasons, reject malformed coverage, and compare uninterrupted/resumed football and RNG results. Run a fresh continuous 24-season hosted diagnostic and retain its actual integrity/calibration findings.",
+      "ladder": {
+        "L1": {
+          "effortHours": 4.5,
+          "recipe": "Reproduce the specific boundary and preserve nonpassing evidence."
+        },
+        "L2": {
+          "effortHours": 9,
+          "recipe": "Scan each completed raw season before checkpoint serialization, including warehouse. Carry contiguous per-season receipts into source/config-bound checkpoints, preserve fail/incomplete across resume, and explicitly mark legacy missing coverage incomplete. Validate receipt shape/sequence before restoration. Tests inject raw non-finite state lost by JSON and omitted warehouse data, resume with no further seasons, reject malformed coverage, and compare uninterrupted/resumed football and RNG results. Run a fresh continuous 24-season hosted diagnostic and retain its actual integrity/calibration findings."
+        },
+        "L3": {
+          "effortHours": 18,
+          "recipe": "Extend unchanged contract to larger stress samples; no additional gameplay features."
+        }
+      },
+      "executionLog": [
+        {
+          "at": "2026-12-02T18:46:42.264Z",
+          "status": "implementation-verified",
+          "note": "Implemented L2 raw scanning and before-serialization coverage; independent review round2 approved after3 resolved findings. Focused first run16/17 with fixture seed-offset failure retained, corrected three regression controls3/3 passed. Full focused rerun and native Studio shard currently live; exact-candidate hosted CI, continuous24 and staging/production remain pending. No shipped claim."
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "count": 2,
+    "priority": 23.7,
+    "top3": [
+      "bounded-raw-integrity",
+      "checkpoint-raw-coverage"
+    ]
+  },
+  "innovationReserve": [
+    "rival-memory",
+    "season-counterfactual",
+    "scout-disagreement-map"
+  ],
+  "gameLoopReview": {
+    "loopTightness": 8,
+    "progression": 6,
+    "sessionEngagement": 8,
+    "retention": 6,
+    "soulFidelity": null,
+    "soulReason": "Public SOUL has no creative non-negotiables; GAME_LOOP contract inspected.",
+    "actions": [
+      "Bounded raw scanner.",
+      "Preserve contiguous raw checkpoint coverage.",
+      "Separate QB calibration and real participation measurement."
+    ],
+    "evidence": "Independent fresh game-loop review; judgments, no cohort/retention claim."
+  },
+  "generatedAt": "2026-12-02T18:37:41.123Z",
+  "premiseGate": {
+    "recordedAt": "2026-12-02T18:37:41.683Z",
+    "sourceRevision": "7b0a490aa60e7980aa36d38766c190dfd0a8d8e3",
+    "premiseDigest": "2c54fc43f7f59fa7af27acb4e58dcf8a89190b17411432dafae496252bbe0683",
+    "verified": 2,
+    "unverified": 0,
+    "openContradicted": 0,
+    "scope": "Native strict premise observation; timing proof is separate. Initial S134 pre-edit hashes are in reports/s134-premise-gate.json."
+  },
+  "executionUpdatedAt": "2026-12-02T18:46:42.264Z"
+}

@@ -4,6 +4,7 @@ import {previewRegularMedicalRecovery,applyRegularMedicalRecovery} from '../doma
 import {startOffseasonMedicalCalendar,advanceOffseasonMedicalCalendar,validateSnapshotOffseasonMedicalCalendar} from '../domain/offseasonMedicalCalendar.js';
 
 import { teamLabel } from "../domain/teamLabel.js";
+import { restoreNumericCoverage, numericCoverageCheckpoint, summarizeNumericCoverage } from "../stats/numericIntegrityCoverage.js";
 import { challengeGameplaySettingsChanged, invalidateChallengeSetup } from "./challengeSetupProvenance.js";
 import { recordDevelopmentInjury } from "../domain/livingPotential.js";
 import { playerAppearance, playerFrame } from "../domain/playerIdentity.js";
@@ -8804,7 +8805,8 @@ export class GameSession {
   runRealismVerification({ seasons = 12, seedOffset = null, checkpoint = null, onCheckpoint = null, maxSeasons = null } = {}) {
     const simYears = normalizeCount(seasons, 1, 30, 12);
     const progressionStart = summarizeLeagueProgression(this.league);
-    const sourceIntegrity = scanFiniteSimulationState({ league: this.league, statBook: this.statBook });
+    const scanRaw = session => scanFiniteSimulationState({ league: session.league, statBook: session.statBook }, { maxPasses: 8 });
+    const sourceIntegrity = scanRaw(this);
     const snapshot = JSON.parse(JSON.stringify(this.toSnapshot()));
     const historyIndex = Array.isArray(this.realismVerificationHistory) ? this.realismVerificationHistory.length : 0;
     const resolvedSeedOffset = seedOffset == null ? 9_973 + historyIndex * 7_919 : Number(seedOffset || 0);
@@ -8814,12 +8816,16 @@ export class GameSession {
     const sourceSignature = JSON.stringify({ progressionStart, sourceIntegrity, seed: snapshot.rngSeed,
       streams: snapshot.rngStreams, year: snapshot.currentYear, seasonsSimulated: snapshot.seasonsSimulated,
       settings: this.getLeagueSettings(), seasonProfile: this.realismProfile, careerProfile: this.careerRealismProfile });
+    const legacySignature = JSON.parse(sourceSignature);
+    delete legacySignature.sourceIntegrity.passes;
+    const matchesSource = !checkpoint || checkpoint.sourceSignature === sourceSignature
+      || (checkpoint.schemaVersion === "1.0" && checkpoint.sourceSignature === JSON.stringify(legacySignature));
     if (maxSeasons != null && (!Number.isInteger(maxSeasons) || maxSeasons < 1 || maxSeasons > 30)) {
       throw new Error("Realism segment size must be an integer from 1 to 30.");
     }
-    if (checkpoint && (checkpoint.schemaVersion !== "1.0" || checkpoint.kind !== "continuous-realism-checkpoint"
+    if (checkpoint && (!["1.0", "2.0"].includes(checkpoint.schemaVersion) || checkpoint.kind !== "continuous-realism-checkpoint"
       || checkpoint.seasons !== simYears || checkpoint.seedOffset !== resolvedSeedOffset || checkpoint.shiftedSeed !== shiftedSeed
-      || checkpoint.sourceSignature !== sourceSignature || !Number.isInteger(checkpoint.completedSeasons)
+      || !matchesSource || !Number.isInteger(checkpoint.completedSeasons)
       || checkpoint.completedSeasons < 0 || checkpoint.completedSeasons > simYears || !checkpoint.snapshot
       || checkpoint.snapshot.seasonsSimulated !== Number(snapshot.seasonsSimulated || 0) + checkpoint.completedSeasons)) {
       throw new Error("Realism checkpoint does not match this source, seed, profiles or season window.");
@@ -8827,15 +8833,20 @@ export class GameSession {
     snapshot.rngSeed = shiftedSeed;
     if (snapshot.rngStreams?.baseSeed != null) snapshot.rngStreams.baseSeed = shiftedSeed;
 
+    const rawScans = restoreNumericCoverage(checkpoint, sourceIntegrity.scannedRoots);
     const clone = GameSession.fromSnapshot(checkpoint ? checkpoint.snapshot : snapshot, (seed) => new this.rng.constructor(seed));
     let completedSeasons = checkpoint?.completedSeasons || 0;
     const stopAfter = Math.min(simYears, completedSeasons + (maxSeasons ?? simYears));
     for (; completedSeasons < stopAfter;) {
       clone.simulateOneSeason({ runOffseasonAfter: true });
       completedSeasons += 1;
+      // This must precede toSnapshot/JSON: warehouse is omitted there and JSON
+      // would erase NaN/Infinity. Keep failures even if later seasons recover.
+      rawScans.push(scanRaw(clone));
       if (typeof onCheckpoint === "function") onCheckpoint({
-        schemaVersion: "1.0", kind: "continuous-realism-checkpoint", seasons: simYears,
+        schemaVersion: "2.0", kind: "continuous-realism-checkpoint", seasons: simYears,
         completedSeasons, seedOffset: resolvedSeedOffset, shiftedSeed, sourceSignature,
+        rawNumericCoverage: numericCoverageCheckpoint(rawScans),
         snapshot: JSON.parse(JSON.stringify(clone.toSnapshot()))
       });
     }
@@ -8851,7 +8862,7 @@ export class GameSession {
       seed: shiftedSeed,
       developmentProfile: PLAYER_DEVELOPMENT_PROFILE
     });
-    const simulatedIntegrity = scanFiniteSimulationState({ league: clone.league, statBook: clone.statBook });
+    const simulatedIntegrity = summarizeNumericCoverage(rawScans, sourceIntegrity.scannedRoots);
     const numericIntegrity = {
       status: sourceIntegrity.status === "pass" && simulatedIntegrity.status === "pass" ? "pass" : "fail",
       source: sourceIntegrity,

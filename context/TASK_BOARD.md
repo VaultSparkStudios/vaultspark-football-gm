@@ -1,3 +1,9 @@
+## S135 Wave status
+
+- [x] Wave 1 — Fresh startup and admitted nine-axis audit, two verified pre-edit premises.
+- [ ] Wave 2 — Implement and independently verify bounded raw scanner and raw checkpoint coverage at L2.
+- [ ] Wave 3 — Exact candidate staging/CI, continuous24-season evidence, production and ordered closeout/push.
+
 ## S134 Wave status
 
 Session Intent: fresh full arc; audit beta reliability, implement the six selected outcomes, verify staging and production, then close out and push main. Native goal association is retained in the ignored arc binding.

@@ -1,4 +1,8 @@
-# Latest Handoff — Session 134 → Session 135
+# Latest Handoff — Session 135 in progress
+
+Session Intent: Fresh /arc, direct commit/push to main and full staging/production technical deployment. Native goal association is S135 in ignored .cache/arc-goals; start source7b0a490a. Prior S134 closeout verified current before this startup. Selected audit: docs/AUDIT_2026-12-02_SESSION135.json, two L2 raw numeric-integrity outcomes. Ordered closeout and exact release remain pending.
+
+Wave 1 complete: startup, live canon reconciliation, fresh nine-axis audit and2/2 pre-edit premises, admitted plan. Wave2 in progress: bounded raw scan and checkpoint coverage; independent review fixes applied, acceptance running. Wave3 pending: exact staging, CI,24-season diagnostic, production and full closeout. The S134 record below is historical evidence only.
 
 ## Where We Left Off
 

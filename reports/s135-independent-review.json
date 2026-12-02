@@ -1,0 +1,31 @@
+{
+  "session": 135,
+  "observedAt": "2026-12-02T18:46:42.251Z",
+  "reviewer": "game_review independent studio-reviewer",
+  "rounds": [
+    {
+      "round": 1,
+      "verdict": "fix",
+      "findings": [
+        "Genuine legacy signature includes no passes field.",
+        "Replay fixture needs original seedOffset.",
+        "Sparse coverage/issues can evade array validation."
+      ],
+      "fixed": 3
+    },
+    {
+      "round": 2,
+      "verdict": "approve",
+      "findings": [],
+      "evidence": "Reviewer reran three corruption/legacy/retained-failure controls; scanner reads only, no gameplay/RNG mutation."
+    }
+  ],
+  "sourceHashes": {
+    "src/runtime/GameSession.js": "643cfd4cbf5cd9cfed3a58dade64d9f5dc0dbce605c1578f40bd1ca26ec206a1",
+    "src/stats/progressionParity.js": "09ae2be37103000850610afdaf7dac57126aca3ccbf1643d52c4f7e5ae72c4d3",
+    "src/stats/numericIntegrityCoverage.js": "d3015e5e2b62add6d0600fc46dd9b63159813efe1446197ad2d7d649244ecd23",
+    "test/progression-parity.test.js": "4a7183e4337415dd444df0995fffb8a93fe3875c92a82f6438530e9dbfac84b4",
+    "test/realism-checkpoints.test.js": "fdce299033c6feb9612bade254faa897fe725b9af410c4118b0b4ef3f125c9f0"
+  },
+  "boundary": "Review approval is separate from full tests, continuous24 evidence and deployment acceptance."
+}

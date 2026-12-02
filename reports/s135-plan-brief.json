@@ -1,0 +1,30 @@
+{
+  "kind": "plan",
+  "session": 135,
+  "date": "2026-12-02",
+  "agent": "codex",
+  "repo": "franchise-architect-football",
+  "headline": "Preserve raw integrity evidence before serialization can erase it.",
+  "items": [
+    {
+      "id": 1,
+      "slug": "bounded-raw-integrity",
+      "title": "Complete raw numeric scans in bounded, cycle-safe passes",
+      "axis": "security",
+      "leftScore": 8,
+      "rightScore": 4,
+      "insight": "Complete raw numeric scans in bounded, cycle-safe passes. Scan the original graph in bounded passes and preserve incomplete results when the total limit is reached.",
+      "evidence": "Live src/stats/progressionParity.js contains the inspected boundary."
+    },
+    {
+      "id": 2,
+      "slug": "checkpoint-raw-coverage",
+      "title": "Carry raw integrity coverage through every realism checkpoint",
+      "axis": "observability-honesty",
+      "leftScore": 9,
+      "rightScore": 5,
+      "insight": "Carry raw integrity coverage through every realism checkpoint. Carry each raw season result through resume so a later clean snapshot cannot erase a failed or missing scan.",
+      "evidence": "Live src/runtime/GameSession.js contains the inspected boundary."
+    }
+  ]
+}

@@ -765,49 +765,32 @@ export function appendProgressionHistory(history = [], progression, generatedAt 
  * Scan numeric simulation state without laundering NaN/Infinity into zero.
  * Traversal is bounded and cycle-safe; a truncated scan is never called a pass.
  *
- * S91 — the budget was 4,000,000 nodes and a simulated decade now exceeds it.
- * That is growth, not corruption: a 10-season league accumulates a season-stats
- * record per player per year, and the S91 camp-cuts fix moves more players into
- * the unrostered population, so the same decade carries more nodes than it did.
- * The scan reported `incomplete` with `issueCount: 0` — behaving exactly as
- * designed, since a bounded scan that cannot finish is never called a pass.
- *
- * Raising the ceiling is therefore the honest remedy and not a force-green: the
- * guard was reporting that it ran out of budget, not that the league was clean.
- * Leaving it would have converted a real integrity check into a permanent
- * `incomplete`, which is the same as deleting it. Measured, a 10-season league
- * scans ~4.1M nodes, so the budget is set to 12M — enough headroom for a decade
- * to keep growing without the check quietly stopping doing its job.
+ * The one-shot default retains the 12M-node bound. Realism may consume up to
+ * eight passes over the same raw graph, with a hard 96M-node total ceiling.
+ * Exhaustion remains incomplete. No scan round-trips its input through JSON.
  */
-export function scanFiniteSimulationState({ league, statBook }, { maxNodes = 12_000_000, maxIssues = 12 } = {}) {
+export function createFiniteSimulationScan({ league, statBook }, { maxIssues = 12 } = {}) {
+  positiveScanBudget(maxIssues, "maxIssues");
   const issues = [];
   const seen = new WeakSet();
   let inspectedNodes = 0;
   let inspectedNumbers = 0;
-  let truncated = false;
-
-  const visit = (value, path) => {
-    if (truncated || issues.length >= maxIssues) return;
-    inspectedNodes += 1;
-    if (inspectedNodes > maxNodes) {
-      truncated = true;
-      return;
-    }
-    if (typeof value === "number") {
-      inspectedNumbers += 1;
-      if (!Number.isFinite(value)) issues.push({ path, kind: Number.isNaN(value) ? "NaN" : "Infinity" });
-      return;
-    }
-    if (!value || typeof value !== "object") return;
-    if (seen.has(value)) return;
-    seen.add(value);
-    if (Array.isArray(value)) {
-      value.forEach((entry, index) => visit(entry, `${path}[${index}]`));
-      return;
-    }
-    for (const [key, entry] of Object.entries(value)) visit(entry, `${path}.${key}`);
+  let complete = false;
+  let passes = 0;
+  // Linked paths avoid quadratic strings for deep graphs. Child iterators keep
+  // memory proportional to depth instead of eagerly copying a wide archive.
+  const pathString = link => {
+    const parts = [];
+    for (; link; link = link.parent) parts.push(link.part);
+    return parts.reverse().join("");
   };
-
+  function* children(value, parent) {
+    for (const key in value) {
+      if (!Object.hasOwn(value, key)) continue;
+      const part = Array.isArray(value) && /^(0|[1-9]\d*)$/.test(key) ? `[${key}]` : `.${key}`;
+      yield { value: value[key], path: { part, parent } };
+    }
+  }
   const criticalLeagueState = {
     players: league?.players,
     retiredPlayers: league?.retiredPlayers,
@@ -818,17 +801,25 @@ export function scanFiniteSimulationState({ league, statBook }, { maxNodes = 12_
     hallOfFame: league?.hallOfFame,
     draftHistory: league?.draftHistory
   };
-  visit(criticalLeagueState, "league");
-  visit(
-    {
+  const roots = [
+    { value: criticalLeagueState, path: { part: "league", parent: null } },
+    { value: {
       teamSeasonArchive: statBook?.teamSeasonArchive,
       warehouse: statBook?.warehouse
-    },
-    "statBook"
-  );
-
-  return {
-    status: issues.length ? "fail" : truncated ? "incomplete" : "pass",
+    }, path: { part: "statBook", parent: null } }
+  ];
+  const stack = [roots.values()];
+  let pending = null;
+  const next = () => {
+    while (stack.length) {
+      const entry = stack.at(-1).next();
+      if (!entry.done) return entry.value;
+      stack.pop();
+    }
+    return null;
+  };
+  const receipt = () => ({
+    status: issues.length ? "fail" : complete ? "pass" : "incomplete",
     scannedRoots: [
       "league.players",
       "league.retiredPlayers",
@@ -843,8 +834,55 @@ export function scanFiniteSimulationState({ league, statBook }, { maxNodes = 12_
     ],
     inspectedNodes,
     inspectedNumbers,
-    truncated,
+    truncated: !complete,
     issueCount: issues.length,
-    issues
+    issues: issues.map(issue => ({ ...issue })),
+    passes
+  });
+  return {
+    // Retains the SAME raw objects across calls. The caller must not mutate them
+    // between passes; serialized snapshots cannot stand in for this graph.
+    step(maxNodes = 12_000_000) {
+      positiveScanBudget(maxNodes, "maxNodes");
+      if (complete || issues.length >= maxIssues) return receipt();
+      passes += 1;
+      let count = 0;
+      while (count < maxNodes && issues.length < maxIssues) {
+        const entry = pending || next();
+        pending = null;
+        if (!entry) { complete = true; break; }
+        count += 1;
+        inspectedNodes += 1;
+        const { value, path } = entry;
+        if (typeof value === "number") {
+          inspectedNumbers += 1;
+          if (!Number.isFinite(value)) issues.push({ path: pathString(path), kind: Number.isNaN(value) ? "NaN" : "Infinity" });
+        } else if (value && typeof value === "object" && !seen.has(value)) {
+          seen.add(value);
+          stack.push(children(value, path));
+        }
+      }
+      // Determine exact completion without consuming another node's budget.
+      pending = next();
+      if (!pending) complete = true;
+      return receipt();
+    }
   };
+}
+
+function positiveScanBudget(value, name) {
+  if (!Number.isSafeInteger(value) || value < 1) throw new Error(`${name} must be a positive safe integer.`);
+}
+
+export function scanFiniteSimulationState(state, { maxNodes = 12_000_000, maxIssues = 12, maxPasses = 1 } = {}) {
+  positiveScanBudget(maxNodes, "maxNodes");
+  positiveScanBudget(maxPasses, "maxPasses");
+  if (!Number.isSafeInteger(maxNodes * maxPasses)) throw new Error("Total scan budget must be a safe integer.");
+  const scan = createFiniteSimulationScan(state, { maxIssues });
+  let result;
+  for (let pass = 0; pass < maxPasses; pass += 1) {
+    result = scan.step(maxNodes);
+    if (!result.truncated || result.issueCount >= maxIssues) break;
+  }
+  return result;
 }
