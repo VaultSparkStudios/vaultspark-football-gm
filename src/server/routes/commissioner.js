@@ -1,5 +1,6 @@
 import { executeAdvanceWeekTransaction } from "../../runtime/advanceWeekCommand.js";
 import { resolveChampionTeamId, firstSeasonTotals } from "../../engine/gmLegacyScore.js";
+import { getChallengeSetupEligibility } from "../../runtime/challengeSetupProvenance.js";
 import { startChallenge, advanceChallengeSeason, checkChallengeComplete, formatLeaderboardEntry, rankEntry } from "../../engine/speedrunChallenge.js";
 import { createLobby, addPlayerToLobby, queueIntent, markPlayerReady, lockGate, openGate, applyIntents, recordAdvance, lobbyStatus, ADVANCE_GATE_STATUS } from "../../runtime/multiplayerSession.js";
 import { readRequestBody } from "../httpHardening.js";
@@ -179,6 +180,8 @@ export async function handleCommissionerRoutes(req, res, url, ctx) {
         seed: ctx.session.rngStreams?.baseSeed ?? ctx.session.rng?.seed ?? null,
         startYear: ctx.session.startYear ?? ctx.session.currentYear ?? null,
         controlledTeamId: ctx.session.controlledTeamId || null,
+        franchiseArchetype: ctx.session.getLeagueSettings().franchiseArchetype,
+        challengeSetup: getChallengeSetupEligibility(ctx.session),
         currentYear: ctx.session.currentYear ?? null,
         firstSeason: firstSeasonTotals(ctx.session.league, ctx.session.startYear)
       }

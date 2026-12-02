@@ -21,6 +21,33 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseAuditPlanHeader } from './audit-plan-header.mjs';
+
+function containedOrdinaryFile(repoRoot, relPath) {
+  if (typeof relPath !== 'string' || path.isAbsolute(relPath) || relPath.includes('\\') || relPath.split('/').includes('..')) return false;
+  try {
+    const base = fs.realpathSync(repoRoot);
+    const lexical = path.resolve(base, relPath);
+    const inside = file => { const rel = path.relative(base, file); return rel && rel !== '..' && !rel.startsWith(`..${path.sep}`) && !path.isAbsolute(rel); };
+    const stat = fs.lstatSync(lexical);
+    return Boolean(inside(lexical) && stat.isFile() && !stat.isSymbolicLink() && inside(fs.realpathSync(lexical)));
+  } catch { return false; }
+}
+
+/** Only a tie-break among already known exact-session audits. No admission is inferred. */
+function explicitPlanSelection(repoRoot, session, exact) {
+  const rel = 'docs/IMPLEMENT_PLAN.md';
+  if (!containedOrdinaryFile(repoRoot, rel)) return { state: 'unavailable', errors: ['plan-not-contained-ordinary-file'] };
+  let header;
+  try { header = parseAuditPlanHeader(fs.readFileSync(path.join(repoRoot, rel), 'utf8')); }
+  catch { return { state: 'unavailable', errors: ['plan-unreadable'] }; }
+  if (!header.ok) return { state: 'invalid-header', errors: header.errors };
+  if (header.session !== session) return { state: 'foreign-session', errors: ['plan-session-mismatch'] };
+  const candidate = exact.find(c => c.relPath === header.source);
+  if (!candidate) return { state: 'unknown-candidate', errors: ['plan-source-not-exact-candidate'] };
+  if (!containedOrdinaryFile(repoRoot, candidate.relPath)) return { state: 'invalid-candidate', errors: ['candidate-not-contained-ordinary-file'] };
+  return { state: 'selected', errors: [], candidate };
+}
 
 /**
  * S321 [audit #6] — ONE COERCION FOR THE FIELD THE WHOLE CONTRACT BINDS ON.
@@ -150,13 +177,16 @@ export function selectSessionAudit({ repoRoot, session, handoffPath } = {}) {
     const exact = candidates.filter((c) => c.session === want.value);
     if (exact.length) {
       // Prefer the canonical (unsuffixed) sidecar when both exist for a session.
-      const pick = exact.find((c) => c.canonical) ?? exact[exact.length - 1];
+      const planChoice = exact.length > 1 ? explicitPlanSelection(repoRoot, want.value, exact) : null;
+      const pick = planChoice?.candidate ?? exact.find((c) => c.canonical) ?? exact[exact.length - 1];
       return {
         mode: 'exact-session',
         selected: strip(pick),
         latest: strip(latest),
         newest,
-        reason: `sidecar ${pick.file} carries session=${want.value}`,
+        reason: `sidecar ${pick.file} carries session=${want.value}${planChoice?.state === 'selected' ? ' · explicit leading plan header selects this known candidate (context only, not admission/completion)' : ''}`,
+        sameSessionAudits: exact.map(strip),
+        ...(planChoice ? { planSelection: { state: planChoice.state, errors: planChoice.errors } } : {}),
         queryState: want.state,
         corrupt,
       };
@@ -225,7 +255,11 @@ export function findUnresolvableSessionAudit({ repoRoot, session, handoffPath } 
   const files = names.filter((f) => {
     if (token.test(f)) return true;
     try {
-      const head = fs.readFileSync(path.join(docs, f), 'utf8').split(/\r?\n/).slice(0, 15).join('\n');
+      // Only title-position lines claim a session: headings, blockquote bylines and HTML
+      // comment provenance. An item row or list entry that CITES a session (a nightly routine
+      // audit ranking "S425 review M5") is a reference, not authorship (S425 false abort).
+      const head = fs.readFileSync(path.join(docs, f), 'utf8').split(/\r?\n/).slice(0, 15)
+        .filter((l) => /^\s*(#|>|<!--)/.test(l)).join('\n');
       return header.test(head);
     } catch { return false; }
   }).map((f) => `docs/${f}`);

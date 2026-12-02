@@ -6,14 +6,6 @@ Public-safe decisions only. Detailed internal decision history is maintained pri
 
 > Older entries S112 live verbatim in `context/archive/DECISIONS_S112-S112.md`.
 
-## 2026-10-25 — Session 123 — Optional storage and exact release evidence
-
-Storage operations fail independently, retaining tab memory and explicit empty tombstones so denied deletion cannot resurrect a cleared credential during the tab session. Persistent legacy cleanup stays best-effort under browser denial. Owner events share one type resolver and canonical Boardroom destination; mark opened only after visible focus succeeds and the originating Inbox/dashboard franchise scope still matches. Deployment receipts retain their observed verdict/count/revision rather than implicit object coercion or invented verification.
-
-The existing CANON-045 identity readiness gap remains a separate launch gate: this routine promotion does not change identity/trust policy or claim account-bearing launch readiness. CANON-055 is fulfilled through the actual game/cloud surfaces, hosted both-theme journeys and source-bound release receipts. Missing recipient canonical timing recorder is preserved as UNKNOWN; strict premises3/3 and candidate admission were observed before edits. No hook bypass, force push, dependency or public-policy change.
-
-Candidate456682bf introduced an async owner-action race: switching logical franchise during either await could mark a never-clicked recipient same-key warning opened. It was withheld from production and superseded by49035219, whose guards compare originating Inbox and current dashboard franchise scope after both awaits. Actual old/corrected hosted modules reproduce8incorrectly-resolved versus8preserved-unresolved recipient warnings;16rendered scope-state images were individually inspected and hash-bound in reports/s123-scope-visual-review.json. The fixture is a synthetic browser authority switch, not real account/server data.
-
 ## 2026-10-27 — Session 124 — Best-effort optional state and truthful saving
 
 Resolve browser storage access inside a guard before default arguments use it. Preserve existing injected stores and franchise keys. Tutorial persistence is best effort; authoritative applied-contract receipts remain required. Feedback saving requires an actual writer: failed receipt writes retain the draft/error and never call success or mark completed. Return-boundary writes without a writer return false.
@@ -169,11 +161,6 @@ Barlow and Barlow Semi Condensed are bundled from the fontsource packages (SIL O
 
 The least-privilege database role is prepared but not applied, because the service still runs its own migrations at start and would lose the rights it needs.
 
-<!-- ledger-roll:pointer -->
----
-
-Older entries are retained verbatim in `context/archive/DECISIONS.archive.md`. Nothing is summarised or removed on the way; the live file holds the working set only (newest 10 entries), so a reader does not pay for the whole project's history to learn what is true this week.
-
 ## 2026-11-24 — Session 133 — Default-on anonymous counts, and bodies in the sim
 
 Studio decision: anonymous league totals (the Gridiron Census) are on by default with a one-click opt-out, and per-browser detail stays opt-in. The default-on part carries no identifier, stores nothing in the browser except the player's own off switch, honours Global Privacy Control and Do Not Track, and is inert outside a real page. The service keeps one total per metric per day and counts only the live origin. It is named the Gridiron Census because "League Pulse" is already an in-game screen. Several EU states require consent even for cookieless analytics; that is to be checked before launch.
@@ -185,3 +172,8 @@ Pages that repeated other pages were folded into them with 301s rather than kept
 ## 2026-12-02 — S133 recovery — Preserve the stylesheet decision
 
 The owner's 2026-11-29 decision keeps the shipped public stylesheet subset and the full game stylesheet. The per-screen split is closed, not carried. This recovery changes records only; no launch or lifecycle approval is inferred.
+
+<!-- ledger-roll:pointer -->
+---
+
+Older entries are retained verbatim in `context/archive/DECISIONS.archive.md`. Nothing is summarised or removed on the way; the live file holds the working set only (newest 10 entries), so a reader does not pay for the whole project's history to learn what is true this week.

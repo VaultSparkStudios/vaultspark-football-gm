@@ -67,6 +67,17 @@ export const SUITE_PREFLIGHT_CHECKS = Object.freeze([
     stands: 'persisted doctorScore is under 24h old (refresh: node scripts/ops.mjs doctor --update-json)',
     inspect: 'node scripts/test/tier2-doctor-score-coherence.mjs',
   },
+  // S428 [audit #2] · [SIL][S427 #1] — S427's first full pass went red, after all 64 shards, on
+  // one producer whose whole-file hash pin in scripts/lib/status-producer-ownership.json had not
+  // been rebound after an edit. The test reads every pinned producer in ~2s (measured 1973ms,
+  // 2026-11-24), so it runs whole-tree here rather than from a session-diff filter: a filter
+  // would add a way to miss the pin and save nothing.
+  {
+    id: 'producer-pins',
+    file: 'scripts/test/tier2-status-producer-ownership.mjs',
+    stands: 'status-producer source pins (every writeProjectStatus producer still hashes to its sourceHash in scripts/lib/status-producer-ownership.json)',
+    inspect: 'node scripts/test/tier2-status-producer-ownership.mjs',
+  },
 ]);
 
 export const PREFLIGHT_SKIP_FLAG = '--no-preflight';

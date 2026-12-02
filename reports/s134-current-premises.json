@@ -1,0 +1,77 @@
+{
+  "audit": "docs/AUDIT_2026-12-02_SESSION134.json",
+  "session": 134,
+  "premises": [
+    {
+      "slug": "weekly-challenge-comparability",
+      "status": "pending",
+      "hasOutcome": true,
+      "claim": "The inspected boundary in public/lib/weeklyChallenge.js is present.",
+      "target": "public/lib/weeklyChallenge.js",
+      "adapter": "file-content",
+      "expected": true,
+      "observed": true,
+      "verdict": "verified"
+    },
+    {
+      "slug": "cloud-save-round-trip",
+      "status": "pending",
+      "hasOutcome": true,
+      "claim": "The inspected boundary in public/lib/gistSync.js is present.",
+      "target": "public/lib/gistSync.js",
+      "adapter": "file-content",
+      "expected": true,
+      "observed": false,
+      "verdict": "contradicted"
+    },
+    {
+      "slug": "continuous-realism-checkpoints",
+      "status": "pending",
+      "hasOutcome": true,
+      "claim": "The inspected boundary in src/runtime/GameSession.js is present.",
+      "target": "src/runtime/GameSession.js",
+      "adapter": "file-content",
+      "expected": true,
+      "observed": false,
+      "verdict": "contradicted"
+    },
+    {
+      "slug": "browser-boot-headroom",
+      "status": "pending",
+      "hasOutcome": true,
+      "claim": "The inspected boundary in public/app.js is present.",
+      "target": "public/app.js",
+      "adapter": "file-content",
+      "expected": true,
+      "observed": false,
+      "verdict": "contradicted"
+    },
+    {
+      "slug": "recipient-tooling-compatibility",
+      "status": "pending",
+      "hasOutcome": true,
+      "claim": "The forbidden generic helper exists after startup.",
+      "target": "scripts/check-last-session-summary.mjs",
+      "adapter": "file-exists",
+      "expected": true,
+      "observed": false,
+      "verdict": "contradicted"
+    },
+    {
+      "slug": "supply-chain-baseline",
+      "status": "pending",
+      "hasOutcome": true,
+      "claim": "The inspected boundary in .github/dependabot.yml is present.",
+      "target": ".github/dependabot.yml",
+      "adapter": "file-content",
+      "expected": true,
+      "observed": true,
+      "verdict": "verified"
+    }
+  ],
+  "verified": 2,
+  "contradicted": 4,
+  "resolvedContradicted": 4,
+  "openContradicted": 0,
+  "unverified": 0
+}

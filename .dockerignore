@@ -1,4 +1,12 @@
 node_modules
+.cache
+.env
+.env.*
+secrets
+docs
+context
+logs
+reports
 npm-debug.log
 test
 tests-ui

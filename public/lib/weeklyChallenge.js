@@ -12,7 +12,7 @@
  *
  * Pure functions; nothing here reads the clock unless the caller passes no date.
  */
-import { decodeChallengeCode, encodeChallengeCode, fnv1a } from "./challengeCodes.js";
+import { CHALLENGE_SETUP_VERSION, decodeChallengeCode, encodeChallengeCode, fnv1a } from "./challengeCodes.js";
 
 export const WEEKLY_CHALLENGE_PARAM = "challenge";
 export const WEEKLY_CHALLENGE_VALUE = "weekly";
@@ -71,6 +71,18 @@ export function weeklyChallengeWeekForSeed(seed, date = new Date()) {
   return null;
 }
 
+/** Weekly result links use ordinary codes, but still select the weekly preset. */
+export function isWeeklyChallengeCode(code, teamIds = [], date = new Date()) {
+  const now = date instanceof Date ? date.getTime() : Number(date);
+  if (!weeklyChallengeWeekForSeed(code?.seed, date) || (code?.archetype && code.archetype !== "balanced")) return false;
+  for (let back = 0; back <= 4; back += 1) {
+    const challenge = weeklyChallenge(teamIds, new Date(now - back * 7 * 86_400_000));
+    if (challenge && challenge.seed === Number(code?.seed) && challenge.startYear === Number(code?.startYear)
+      && challenge.teamId === String(code?.teamId || "").toUpperCase()) return true;
+  }
+  return false;
+}
+
 /**
  * Whether a league in play is one of the open weekly challenges, and whether it
  * is being played the way the challenge sets it up. `league` is
@@ -89,10 +101,14 @@ export function weeklyChallengeForLeague(league, teamIds = [], date = new Date()
     if (candidate?.key === week.key) challenge = candidate;
   }
   const club = String(league?.controlledTeamId || "").toUpperCase();
+  const setup = league?.challengeSetup;
+  const recordedSetup = setup?.version === CHALLENGE_SETUP_VERSION && setup?.eligible === true
+    && setup.seed === Number(league?.seed) && setup.startYear === Number(league?.startYear) && setup.teamId === club;
   return {
     ...week,
     teamId: challenge?.teamId || null,
-    asSetUp: Boolean(challenge) && challenge.teamId === club && Number(league?.startYear) === challenge.startYear
+    asSetUp: Boolean(challenge) && challenge.teamId === club && Number(league?.startYear) === challenge.startYear && recordedSetup,
+    setupReason: !setup ? "legacy-setup" : setup.reason || (recordedSetup ? null : "different-settings")
   };
 }
 

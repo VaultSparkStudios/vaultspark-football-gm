@@ -8,7 +8,7 @@ test("browser authority and save-sensitive ledgers cannot regress to global iden
   const app = read("../public/app.js");
   const flow = read("../public/lib/gameFlow.js");
   const tutorial = read("../public/lib/tutorialCampaign.js");
-  const digest = read("../public/lib/returnDigest.js");
+  const digest = read("../public/lib/returnBoundary.js");
   const core = read("../public/lib/appCore.js");
 
   assert.doesNotMatch(app, /dashboard\?\.leagueId \|\| state\.dashboard\?\.startYear/);

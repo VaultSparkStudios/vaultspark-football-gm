@@ -1,0 +1,640 @@
+{
+  "schemaVersion": "2.1",
+  "date": "2026-12-02",
+  "session": 134,
+  "source": "a3f46670610397848bb3f8145537c799df78f255",
+  "project": {
+    "slug": "franchise-architect-football",
+    "name": "Franchise Architect: Football",
+    "type": "game"
+  },
+  "scope": "Fresh full arc: beta reliability, comparable challenges, cloud-save integrity, bounded continuous realism evidence, boot headroom and recipient tooling/security adoption. All six selected outcomes at L2; no public launch or lifecycle transition.",
+  "profile": {
+    "rubric": "product",
+    "audience": "public-unlaunched",
+    "type": "game",
+    "source": "Fresh live code, separate game/tooling audit passes, baseline Studio464/467 and current provider/analytics observations.",
+    "staging": "Independent Pages staging origin"
+  },
+  "lifecycleFocus": {
+    "stage": "FB",
+    "recordedStage": "FB",
+    "display": "FORGE · BETA",
+    "audience": "public-unlaunched",
+    "health": "yellow",
+    "releaseTarget": null,
+    "mode": "public-beta-hardening",
+    "readiness": true,
+    "areas": [
+      "core journeys and product correctness",
+      "onboarding and identity/access",
+      "accessibility, mobile parity and every supported theme",
+      "performance and capacity",
+      "security, privacy, data integrity and abuse controls",
+      "backup, recovery and rollback",
+      "email and notifications where used",
+      "observability and actionable analytics",
+      "feedback, support and issue triage",
+      "branding, legal, contact and rights/provenance",
+      "human and agent access where applicable",
+      "staging, release evidence and truthful beta/release communication"
+    ],
+    "stageConflict": null,
+    "statusSource": "project-status",
+    "stageSource": "project-status"
+  },
+  "readinessAssessment": [
+    {
+      "area": "core journeys and product correctness",
+      "status": "partial",
+      "evidence": "Fresh challenge reproduction admitted Sandbox and Standard as equally ranked.",
+      "sourceRevision": "a3f46670610397848bb3f8145537c799df78f255",
+      "observedAt": "2026-12-02T03:41:59.897Z",
+      "owner": "project-agent",
+      "nextAcceptanceCheck": "Run selected acceptance and exact-candidate release gates; retain wider unmeasured scope."
+    },
+    {
+      "area": "onboarding and identity/access",
+      "status": "partial",
+      "evidence": "Browser-local/no accounts; weekly setup inherits prior league settings.",
+      "sourceRevision": "a3f46670610397848bb3f8145537c799df78f255",
+      "observedAt": "2026-12-02T03:41:59.898Z",
+      "owner": "project-agent",
+      "nextAcceptanceCheck": "Run selected acceptance and exact-candidate release gates; retain wider unmeasured scope."
+    },
+    {
+      "area": "accessibility, mobile parity and every supported theme",
+      "status": "stale",
+      "evidence": "Historical206 image review at f58cb3af; current touched states need fresh desktop/mobile both themes.",
+      "sourceRevision": "a3f46670610397848bb3f8145537c799df78f255",
+      "observedAt": "2026-12-02T03:41:59.898Z",
+      "owner": "project-agent",
+      "nextAcceptanceCheck": "Run selected acceptance and exact-candidate release gates; retain wider unmeasured scope."
+    },
+    {
+      "area": "performance and capacity",
+      "status": "partial",
+      "evidence": "Static graph649989/650000 target before work; fresh reclaim and hosted lab check required.",
+      "sourceRevision": "a3f46670610397848bb3f8145537c799df78f255",
+      "observedAt": "2026-12-02T03:41:59.898Z",
+      "owner": "project-agent",
+      "nextAcceptanceCheck": "Run selected acceptance and exact-candidate release gates; retain wider unmeasured scope."
+    },
+    {
+      "area": "security, privacy, data integrity and abuse controls",
+      "status": "partial",
+      "evidence": "32 incoming supply-chain baseline findings; ID-free counts and opt-in detail preserved. EU prelaunch policy review remains separate.",
+      "sourceRevision": "a3f46670610397848bb3f8145537c799df78f255",
+      "observedAt": "2026-12-02T03:41:59.898Z",
+      "owner": "project-agent",
+      "nextAcceptanceCheck": "Run selected acceptance and exact-candidate release gates; retain wider unmeasured scope."
+    },
+    {
+      "area": "backup, recovery and rollback",
+      "status": "partial",
+      "evidence": "Hybrid local backups exist; Gist truncated inline handling and raw10 MB cap need repair. Provider rollback needs current deployment IDs.",
+      "sourceRevision": "a3f46670610397848bb3f8145537c799df78f255",
+      "observedAt": "2026-12-02T03:41:59.898Z",
+      "owner": "project-agent",
+      "nextAcceptanceCheck": "Run selected acceptance and exact-candidate release gates; retain wider unmeasured scope."
+    },
+    {
+      "area": "email and notifications where used",
+      "status": "unknown",
+      "evidence": "On-domain email round trip remains unproved; no email required for browser play or technical promotion.",
+      "sourceRevision": "a3f46670610397848bb3f8145537c799df78f255",
+      "observedAt": "2026-12-02T03:41:59.898Z",
+      "owner": "project-agent",
+      "nextAcceptanceCheck": "Retain prelaunch hold until real delivery/reply evidence."
+    },
+    {
+      "area": "observability and actionable analytics",
+      "status": "partial",
+      "evidence": "7-day page-path counts verified:50 landing/7 game; scheduled24-season sweep timed out with no completed JSON.",
+      "sourceRevision": "a3f46670610397848bb3f8145537c799df78f255",
+      "observedAt": "2026-12-02T03:41:59.898Z",
+      "owner": "project-agent",
+      "nextAcceptanceCheck": "Run selected acceptance and exact-candidate release gates; retain wider unmeasured scope."
+    },
+    {
+      "area": "feedback, support and issue triage",
+      "status": "partial",
+      "evidence": "Feedback and error routes exist; actual support response times unmeasured.",
+      "sourceRevision": "a3f46670610397848bb3f8145537c799df78f255",
+      "observedAt": "2026-12-02T03:41:59.898Z",
+      "owner": "project-agent",
+      "nextAcceptanceCheck": "Run selected acceptance and exact-candidate release gates; retain wider unmeasured scope."
+    },
+    {
+      "area": "branding, legal, contact and rights/provenance",
+      "status": "partial",
+      "evidence": "Public proprietary/legal/contact surfaces exist; on-domain reply proof remains separate.",
+      "sourceRevision": "a3f46670610397848bb3f8145537c799df78f255",
+      "observedAt": "2026-12-02T03:41:59.898Z",
+      "owner": "project-agent",
+      "nextAcceptanceCheck": "Run selected acceptance and exact-candidate release gates; retain wider unmeasured scope."
+    },
+    {
+      "area": "human and agent access where applicable",
+      "status": "partial",
+      "evidence": "agents.json/llms and Co-GM schema exist; no account-bearing native login claimed.",
+      "sourceRevision": "a3f46670610397848bb3f8145537c799df78f255",
+      "observedAt": "2026-12-02T03:41:59.898Z",
+      "owner": "project-agent",
+      "nextAcceptanceCheck": "Run selected acceptance and exact-candidate release gates; retain wider unmeasured scope."
+    },
+    {
+      "area": "staging, release evidence and truthful beta/release communication",
+      "status": "partial",
+      "evidence": "Fresh live readback f58cb3af; new exact candidate must pass CI, staging, production readback and closeout.",
+      "sourceRevision": "a3f46670610397848bb3f8145537c799df78f255",
+      "observedAt": "2026-12-02T03:41:59.898Z",
+      "owner": "project-agent",
+      "nextAcceptanceCheck": "Run selected acceptance and exact-candidate release gates; retain wider unmeasured scope."
+    }
+  ],
+  "gameLoopReview": {
+    "loopTightness": 4,
+    "progression": 4,
+    "sessionEngagement": 4,
+    "retention": 3,
+    "soulFidelity": 4,
+    "overall": "3.8/5 engineering judgment; real player outcomes unmeasured"
+  },
+  "axes": {
+    "features-depth": 1.5,
+    "ui-ux-feedback": 3,
+    "gamification-immersion": 5,
+    "ai-intelligence": 1.5,
+    "security": 2,
+    "speed-organization-efficiency": 2,
+    "token-cost": 1,
+    "observability-honesty": 2,
+    "sil-debt": 1
+  },
+  "axisCoverage": {
+    "features-depth": {
+      "surviving": [
+        "cloud-save-round-trip"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "new-offseason-game",
+          "premise": "Offseason gameplay is missing.",
+          "evidence": "Body programmes, staff, draft and offseason progression already exist; no missing-loop premise verified."
+        }
+      ]
+    },
+    "ui-ux-feedback": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "landing-redesign",
+          "premise": "The landing page needs a redesign to fix conversion.",
+          "evidence": "Fresh analytics are only50 landing loads and7 game loads; no controlled user evidence supports another redesign."
+        },
+        {
+          "slug": "new-feedback-service",
+          "premise": "Feedback cannot be sent in game.",
+          "evidence": "betaFeedback.js and community feedback endpoints already exist with opt-in/error separation."
+        }
+      ]
+    },
+    "gamification-immersion": {
+      "surviving": [
+        "weekly-challenge-comparability"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "new-dynasty-system",
+          "premise": "There is no long-run reward.",
+          "evidence": "GM legacy, draft retrospectives and career trophies already ship."
+        }
+      ]
+    },
+    "ai-intelligence": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "paid-co-gm",
+          "premise": "A paid model is necessary for useful advice.",
+          "evidence": "Existing local frontOfficeAdvisor and Co-GM export provide browser-safe advice; no measured failure requires API spend."
+        },
+        {
+          "slug": "cpu-body-programs",
+          "premise": "CPU bodies cannot progress.",
+          "evidence": "Existing deterministic progression changes physical ratings; autonomous programme strategy is a future feature, not a verified beta prerequisite."
+        }
+      ]
+    },
+    "security": {
+      "surviving": [
+        "supply-chain-baseline"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "new-account-system",
+          "premise": "Beta requires local accounts.",
+          "evidence": "The game is deliberately browser-local; Obelisk migration remains separate, no local auth authorized."
+        }
+      ]
+    },
+    "speed-organization-efficiency": {
+      "surviving": [
+        "browser-boot-headroom"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "screen-css-split",
+          "premise": "Splitting the game stylesheet is required.",
+          "evidence": "Owner explicitly declined on Nov29; public subset already shipped, largest screen-only block2.4 KB."
+        }
+      ]
+    },
+    "token-cost": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "smaller-model",
+          "premise": "A cheaper model would improve product cost.",
+          "evidence": "No new API inference in selected work; notional subscription usage is not a measured variable product cost."
+        },
+        {
+          "slug": "duplicate-report-cache",
+          "premise": "Another evidence cache would reduce repeat work.",
+          "evidence": "Existing test receipts, shard progress and source-bound reuse already exist; no measured new token-saving premise."
+        }
+      ]
+    },
+    "observability-honesty": {
+      "surviving": [
+        "continuous-realism-checkpoints"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "new-census",
+          "premise": "Anonymous counts are absent.",
+          "evidence": "Gridiron Census and aggregate page-path analytics are live; this invocation read the actual totals instead."
+        }
+      ]
+    },
+    "sil-debt": {
+      "surviving": [
+        "recipient-tooling-compatibility"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "restart-s133",
+          "premise": "The prior release must be reimplemented.",
+          "evidence": "Recovered source f58cb3af is live on staging/production; only missing record anchor required repair."
+        }
+      ]
+    }
+  },
+  "items": [
+    {
+      "id": 1,
+      "rank": 1,
+      "slug": "weekly-challenge-comparability",
+      "axis": "gamification-immersion",
+      "category": "gamification-immersion",
+      "tier": "🔥",
+      "title": "Keep weekly challenges comparable and rival targets in their own league",
+      "impact": 9,
+      "innovation": 5,
+      "effortHours": 8,
+      "priority": 67.7,
+      "status": "pending",
+      "readinessArea": "core journeys and product correctness",
+      "stageRationale": "FORGE/FB beta hardening prioritizes demonstrated reliability and comparability failures before new breadth.",
+      "premise": "Live public/lib/weeklyChallenge.js contains the problem boundary inspected in the fresh audit.",
+      "premises": [
+        {
+          "claim": "The inspected boundary in public/lib/weeklyChallenge.js is present.",
+          "adapter": "file-content",
+          "target": "public/lib/weeklyChallenge.js",
+          "pattern": "asSetUp: Boolean(challenge)",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "recipe": "Apply the balanced quick-start baseline before weekly creation; persist initial eligibility, invalidate it irreversibly on relevant settings/club changes, preserve it through snapshots and both API adapters, refuse legacy unstamped leagues for ranking, and scope rival targets to their league.",
+      "acceptance": "Unit and browser controls prove common setup despite prior Sandbox/contender settings, save/reload continuity, change-back refusal, legacy explanation, and unrelated rival suppression. The shared board remains self-reported.",
+      "ladder": {
+        "L1": {
+          "effortHours": 4,
+          "recipe": "Reproduce and repair the narrow failure with negative controls."
+        },
+        "L2": {
+          "effortHours": 8,
+          "recipe": "Apply the balanced quick-start baseline before weekly creation; persist initial eligibility, invalidate it irreversibly on relevant settings/club changes, preserve it through snapshots and both API adapters, refuse legacy unstamped leagues for ranking, and scope rival targets to their league."
+        },
+        "L3": {
+          "effortHours": 16,
+          "recipe": "Extend the same verified outcome with wider device and interruption sampling; no new product scope."
+        }
+      },
+      "executionLog": [
+        {
+          "at": "2026-12-02T04:03:27.187Z",
+          "status": "implementation-verified",
+          "note": "Implementation focus34/34 includes imported inputs, permanent invalidation and capability-await race; independent review2 fixes resolved. Native UI initial4/5 plus corrected race1/1; built client four theme/viewport combinations exercise canonical, legacy and changed-back eligibility with zero page errors. Final exact-candidate CI/hosted release still pending."
+        },
+        {
+          "at": "2026-12-02T04:17:37.858Z",
+          "status": "implementation-verified",
+          "note": "Final current-source native browser suite20/20 (3.4min): first season scored identically in two browsers with only sharing browser submitting; settings/change-back/race; all theme/accents, keyboard and mobile390/320/768 panel bounds. Built cloud snapshot round trips4/4. Final hosted acceptance remains pending."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "rank": 2,
+      "slug": "cloud-save-round-trip",
+      "axis": "features-depth",
+      "category": "features-depth",
+      "tier": "🔥",
+      "title": "Make cloud saves round-trip beyond the truncated inline response",
+      "impact": 9,
+      "innovation": 4,
+      "effortHours": 6,
+      "priority": 18,
+      "status": "pending",
+      "readinessArea": "backup, recovery and rollback",
+      "stageRationale": "FORGE/FB beta hardening prioritizes demonstrated reliability and comparability failures before new breadth.",
+      "premise": "Live public/lib/gistSync.js contains the problem boundary inspected in the fresh audit.",
+      "premises": [
+        {
+          "claim": "The inspected boundary in public/lib/gistSync.js is present.",
+          "adapter": "file-content",
+          "target": "public/lib/gistSync.js",
+          "pattern": "if (typeof file.content === \"string\")",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "recipe": "Prefer raw content when GitHub marks a file truncated, bound streamed bytes before allocation, and reuse the existing snapshot codec for compressed Gist exports/imports with integrity over the stored representation. Keep legacy raw saves compatible and explain cloud versus local limits.",
+      "acceptance": "Real export/import round trips for raw and compressed saves; truncated inline controls, corruption/authentication, streaming oversize cancellation and a >10 MB raw save that compresses within the cloud cap. No new dependency.",
+      "ladder": {
+        "L1": {
+          "effortHours": 3,
+          "recipe": "Reproduce and repair the narrow failure with negative controls."
+        },
+        "L2": {
+          "effortHours": 6,
+          "recipe": "Prefer raw content when GitHub marks a file truncated, bound streamed bytes before allocation, and reuse the existing snapshot codec for compressed Gist exports/imports with integrity over the stored representation. Keep legacy raw saves compatible and explain cloud versus local limits."
+        },
+        "L3": {
+          "effortHours": 12,
+          "recipe": "Extend the same verified outcome with wider device and interruption sampling; no new product scope."
+        }
+      },
+      "executionLog": [
+        {
+          "at": "2026-12-02T04:03:27.205Z",
+          "status": "implementation-verified",
+          "note": "Gist+storage focused16/16 incl >10 MB raw compressed authenticated round trip, truncated raw fallback, bounded stream cancellation and independent inflation/layout limits. Independent code review pass; actual built cloud UI and final release pending."
+        },
+        {
+          "at": "2026-12-02T04:17:37.868Z",
+          "status": "implementation-verified",
+          "note": "Final current-source native browser suite20/20 (3.4min): first season scored identically in two browsers with only sharing browser submitting; settings/change-back/race; all theme/accents, keyboard and mobile390/320/768 panel bounds. Built cloud snapshot round trips4/4. Final hosted acceptance remains pending."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "rank": 3,
+      "slug": "continuous-realism-checkpoints",
+      "axis": "observability-honesty",
+      "category": "observability-honesty",
+      "tier": "⚡",
+      "title": "Finish the same 24-season realism sample across bounded checkpoint segments",
+      "impact": 8,
+      "innovation": 5,
+      "effortHours": 12,
+      "priority": 21,
+      "status": "pending",
+      "readinessArea": "observability and actionable analytics",
+      "stageRationale": "FORGE/FB beta hardening prioritizes demonstrated reliability and comparability failures before new breadth.",
+      "premise": "Live src/runtime/GameSession.js contains the problem boundary inspected in the fresh audit.",
+      "premises": [
+        {
+          "claim": "The inspected boundary in src/runtime/GameSession.js is present.",
+          "adapter": "file-content",
+          "target": "src/runtime/GameSession.js",
+          "pattern": "clone.simulateSeasons(simYears, { runOffseasonAfterLast: true })",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "recipe": "Preserve the original source baseline, shifted seed, continuous clone and final metrics while checkpointing completed seasons. Bind resume to source/profile/config bytes, refuse malformed/stale checkpoints, emit actual completed-season progress, and run bounded consecutive segments in the scheduled workflow.",
+      "acceptance": "Focused uninterrupted versus resumed parity including source nonmutation, seed/RNG state and final sample count; real short integration; dispatch full scheduled contract and retain its actual result. Partial samples never count as completed24.",
+      "ladder": {
+        "L1": {
+          "effortHours": 6,
+          "recipe": "Reproduce and repair the narrow failure with negative controls."
+        },
+        "L2": {
+          "effortHours": 12,
+          "recipe": "Preserve the original source baseline, shifted seed, continuous clone and final metrics while checkpointing completed seasons. Bind resume to source/profile/config bytes, refuse malformed/stale checkpoints, emit actual completed-season progress, and run bounded consecutive segments in the scheduled workflow."
+        },
+        "L3": {
+          "effortHours": 24,
+          "recipe": "Extend the same verified outcome with wider device and interruption sampling; no new product scope."
+        }
+      },
+      "executionLog": [
+        {
+          "at": "2026-12-02T04:03:27.227Z",
+          "status": "implementation-verified",
+          "note": "Focused7/7 includes actual full season and exact restored next-week/RNG parity; workflow1/1; final code/profile/public-contract fingerprint controls4/4 pass. Six chained4-season segments preserve one24-season career. Hosted full24 dispatch/result and final release pending; no completed24 claim."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "rank": 4,
+      "slug": "browser-boot-headroom",
+      "axis": "speed-organization-efficiency",
+      "category": "speed-organization-efficiency",
+      "tier": "⚡",
+      "title": "Move optional customization behind a lazy boundary before adding challenge logic",
+      "impact": 7,
+      "innovation": 3,
+      "effortHours": 3,
+      "priority": 18.1,
+      "status": "pending",
+      "readinessArea": "performance and capacity",
+      "stageRationale": "FORGE/FB beta hardening prioritizes demonstrated reliability and comparability failures before new breadth.",
+      "premise": "Live public/app.js contains the problem boundary inspected in the fresh audit.",
+      "premises": [
+        {
+          "claim": "The inspected boundary in public/app.js is present.",
+          "adapter": "file-content",
+          "target": "public/app.js",
+          "pattern": "import { initThemeCustomizer }",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "recipe": "Measure the static graph, move optional theme-customizer initialization behind a lazy import with observed failure handling, preserve theme behavior and the existing byte/module budgets.",
+      "acceptance": "Before/after boot receipt shows reduced bytes and at least 10 KB reclaimed without raising budgets; theme browser controls and module reachability pass.",
+      "ladder": {
+        "L1": {
+          "effortHours": 1.5,
+          "recipe": "Reproduce and repair the narrow failure with negative controls."
+        },
+        "L2": {
+          "effortHours": 3,
+          "recipe": "Measure the static graph, move optional theme-customizer initialization behind a lazy import with observed failure handling, preserve theme behavior and the existing byte/module budgets."
+        },
+        "L3": {
+          "effortHours": 6,
+          "recipe": "Extend the same verified outcome with wider device and interruption sampling; no new product scope."
+        }
+      },
+      "executionLog": [
+        {
+          "at": "2026-12-02T04:03:27.237Z",
+          "status": "implementation-verified",
+          "note": "Static graph649989 to634619 bytes,15370 reclaimed, unchanged budgets,0lazy leaks, all island headroom checks pass; return-boundary focused24/24 and independent inspection. Final theme browser and hosted release gates pending."
+        },
+        {
+          "at": "2026-12-02T04:17:37.864Z",
+          "status": "implementation-verified",
+          "note": "Final current-source native browser suite20/20 (3.4min): first season scored identically in two browsers with only sharing browser submitting; settings/change-back/race; all theme/accents, keyboard and mobile390/320/768 panel bounds. Built cloud snapshot round trips4/4. Final hosted acceptance remains pending."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "rank": 5,
+      "slug": "recipient-tooling-compatibility",
+      "axis": "sil-debt",
+      "category": "sil-debt",
+      "tier": "⚡",
+      "title": "Adopt incoming tooling without violating this project’s authority contract",
+      "impact": 8,
+      "innovation": 3,
+      "effortHours": 5,
+      "priority": 8.5,
+      "status": "pending",
+      "readinessArea": "staging, release evidence and truthful beta/release communication",
+      "stageRationale": "FORGE/FB beta hardening prioritizes demonstrated reliability and comparability failures before new breadth.",
+      "premise": "Startup delivered a helper explicitly forbidden by the project authority contract.",
+      "premises": [
+        {
+          "claim": "The forbidden generic helper exists after startup.",
+          "adapter": "file-exists",
+          "target": "scripts/check-last-session-summary.mjs",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "recipe": "Remove only the two ignored forbidden generic helpers delivered by startup, verify the incoming shared bundle locally, and make the native premise CLI reject empty/unresolved strict plans and record the selected audit/time/source before implementation. Keep all historical failures explicit; refresh derived SIL and closeout surfaces.",
+      "acceptance": "Project-authority, marker scan, premise negative controls, incoming-contract tests and full Studio shard pass. Source-bound pre-edit premise/admission receipts remain preserved even when the native canonical recorder is unavailable.",
+      "ladder": {
+        "L1": {
+          "effortHours": 2.5,
+          "recipe": "Reproduce and repair the narrow failure with negative controls."
+        },
+        "L2": {
+          "effortHours": 5,
+          "recipe": "Remove only the two ignored forbidden generic helpers delivered by startup, verify the incoming shared bundle locally, and make the native premise CLI reject empty/unresolved strict plans and record the selected audit/time/source before implementation. Keep all historical failures explicit; refresh derived SIL and closeout surfaces."
+        },
+        "L3": {
+          "effortHours": 10,
+          "recipe": "Extend the same verified outcome with wider device and interruption sampling; no new product scope."
+        }
+      },
+      "executionLog": [
+        {
+          "at": "2026-12-02T04:03:27.246Z",
+          "status": "implementation-verified",
+          "note": "Native authority checker passes after removing two forbidden ignored startup helpers. Strict empty/unknown admission and one-time recorder controls added. Recipient selector reads native test tree; independent real Git controls3/3 pass. Full Studio and smoke termination remain pending; typed implementation evidence does not complete final acceptance."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "rank": 6,
+      "slug": "supply-chain-baseline",
+      "axis": "security",
+      "category": "security",
+      "tier": "⚡",
+      "title": "Pin existing CI action versions and adopt the dependency cooldown baseline",
+      "impact": 8,
+      "innovation": 3,
+      "effortHours": 4,
+      "priority": 18.6,
+      "status": "pending",
+      "readinessArea": "security, privacy, data integrity and abuse controls",
+      "stageRationale": "FORGE/FB beta hardening prioritizes demonstrated reliability and comparability failures before new breadth.",
+      "premise": "Live .github/dependabot.yml contains the problem boundary inspected in the fresh audit.",
+      "premises": [
+        {
+          "claim": "The inspected boundary in .github/dependabot.yml is present.",
+          "adapter": "file-content",
+          "target": ".github/dependabot.yml",
+          "pattern": "open-pull-requests-limit",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "recipe": "Resolve existing action tags through authoritative GitHub refs and pin those exact commits, add npm install-script suppression and release-age policy, add ecosystem cooldowns, verify lockfile-pinned dependencies still work, then activate the complete incoming hook bundle only after all checkers pass.",
+      "acceptance": "All action pins resolve to the same existing tags, no dependency version upgrades; supply-chain and agent-surface checks pass on committed source; a clean isolated npm-ci/build succeeds with policy.",
+      "ladder": {
+        "L1": {
+          "effortHours": 2,
+          "recipe": "Reproduce and repair the narrow failure with negative controls."
+        },
+        "L2": {
+          "effortHours": 4,
+          "recipe": "Resolve existing action tags through authoritative GitHub refs and pin those exact commits, add npm install-script suppression and release-age policy, add ecosystem cooldowns, verify lockfile-pinned dependencies still work, then activate the complete incoming hook bundle only after all checkers pass."
+        },
+        "L3": {
+          "effortHours": 8,
+          "recipe": "Extend the same verified outcome with wider device and interruption sampling; no new product scope."
+        }
+      },
+      "executionLog": [
+        {
+          "at": "2026-12-02T04:03:27.253Z",
+          "status": "implementation-verified",
+          "note": "Existing action tags pinned through official GitHub refs (no version upgrades), npm script suppression and cooldowns added; explicit registry publish-age gate covers locked versions because npm11.9 ignores declaration. Isolated npm-ci installs21/audits22 with0vulnerabilities and isolated esbuild builds actual app. Independent hook controls pass; committed baseline/hook installation and release pending."
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "count": 6,
+    "priority": 151.9,
+    "top3": [
+      "weekly-challenge-comparability",
+      "cloud-save-round-trip",
+      "continuous-realism-checkpoints"
+    ]
+  },
+  "candidateReview": {
+    "count": 26,
+    "novelUnselected": [
+      "Counterfactual owner-patience forecast from multiple seeded futures; no measured need.",
+      "A draft fog calibration trail comparing estimates with future careers; no new beta prerequisite.",
+      "Career-fork comparison from exported saves; preserve existing deterministic snapshots first."
+    ],
+    "marketSources": [
+      {
+        "url": "https://football-gm.com/manual/",
+        "observation": "Free browser management game; no competitor feature claims beyond its manual."
+      },
+      {
+        "url": "https://basketball-gm.com/faq/",
+        "observation": "Browser-local data and export/recovery are documented; save custody is a relevant parity concern."
+      }
+    ],
+    "cloudflareReference": "https://developers.cloudflare.com/pages/configuration/rollbacks/"
+  },
+  "generatedAt": "2026-12-02T03:41:59.904Z",
+  "executionUpdatedAt": "2026-12-02T04:17:37.868Z"
+}

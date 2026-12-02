@@ -1,0 +1,5130 @@
+{
+  "recordedAt": "2026-12-02T03:43:14.734Z",
+  "sourceRevision": "a3f46670610397848bb3f8145537c799df78f255",
+  "session": 134,
+  "phase": "before-implementation",
+  "scope": "Native local --input strict6/6, all source bytes captured; canonical --record/timing CLI absent in recipient at admission.",
+  "premise": {
+    "audit": "docs/AUDIT_2026-12-02_SESSION134.json",
+    "session": 134,
+    "premises": [
+      {
+        "slug": "weekly-challenge-comparability",
+        "status": "pending",
+        "hasOutcome": false,
+        "claim": "The inspected boundary in public/lib/weeklyChallenge.js is present.",
+        "target": "public/lib/weeklyChallenge.js",
+        "adapter": "file-content",
+        "expected": true,
+        "observed": true,
+        "verdict": "verified"
+      },
+      {
+        "slug": "cloud-save-round-trip",
+        "status": "pending",
+        "hasOutcome": false,
+        "claim": "The inspected boundary in public/lib/gistSync.js is present.",
+        "target": "public/lib/gistSync.js",
+        "adapter": "file-content",
+        "expected": true,
+        "observed": true,
+        "verdict": "verified"
+      },
+      {
+        "slug": "continuous-realism-checkpoints",
+        "status": "pending",
+        "hasOutcome": false,
+        "claim": "The inspected boundary in src/runtime/GameSession.js is present.",
+        "target": "src/runtime/GameSession.js",
+        "adapter": "file-content",
+        "expected": true,
+        "observed": true,
+        "verdict": "verified"
+      },
+      {
+        "slug": "browser-boot-headroom",
+        "status": "pending",
+        "hasOutcome": false,
+        "claim": "The inspected boundary in public/app.js is present.",
+        "target": "public/app.js",
+        "adapter": "file-content",
+        "expected": true,
+        "observed": true,
+        "verdict": "verified"
+      },
+      {
+        "slug": "recipient-tooling-compatibility",
+        "status": "pending",
+        "hasOutcome": false,
+        "claim": "The forbidden generic helper exists after startup.",
+        "target": "scripts/check-last-session-summary.mjs",
+        "adapter": "file-exists",
+        "expected": true,
+        "observed": true,
+        "verdict": "verified"
+      },
+      {
+        "slug": "supply-chain-baseline",
+        "status": "pending",
+        "hasOutcome": false,
+        "claim": "The inspected boundary in .github/dependabot.yml is present.",
+        "target": ".github/dependabot.yml",
+        "adapter": "file-content",
+        "expected": true,
+        "observed": true,
+        "verdict": "verified"
+      }
+    ],
+    "verified": 6,
+    "contradicted": 0,
+    "resolvedContradicted": 0,
+    "openContradicted": 0,
+    "unverified": 0
+  },
+  "hashes": [
+    {
+      "file": "package-lock.json",
+      "sha256": "522ed7e3fb3c09ff944fceed38f90641251fb89a99548d4fb40520010bcb348d"
+    },
+    {
+      "file": "package.json",
+      "sha256": "8dea9c313e0c91545957728ebf4aeec05340cf73395bc7fb650391b16df27d92"
+    },
+    {
+      "file": "playwright.config.mjs",
+      "sha256": "40333a34985f3031c0a0a4a04f5daa8c9726894c13624cb4c76d397f65018639"
+    },
+    {
+      "file": "public/404.html",
+      "sha256": "33f059866416085d046aa593c9cb6ec01204782fb74a15477bd3ed8836652f18"
+    },
+    {
+      "file": "public/about.html",
+      "sha256": "147912b3d305778d50d8f314e15eba3ecaa758331b46fae66b2824b9ac6bb177"
+    },
+    {
+      "file": "public/agents.json",
+      "sha256": "36312a23d4536ed66bdf9a6e606b2cbbc4f3f1b3e5f31944f726c6e4fca2e358"
+    },
+    {
+      "file": "public/app.js",
+      "sha256": "67f710b7bf1505093f87750cddc37676dfe01e745e8e6c59985ed2dbd460d7ca"
+    },
+    {
+      "file": "public/boot-manifest.json",
+      "sha256": "0a161378ec384eda1aaaca99f6df84a9e196e3fe80d0fc6d818a85913cf7ab79"
+    },
+    {
+      "file": "public/community-stats.js",
+      "sha256": "c87ab307b97b58c87face16fabb24a8ce50292806252cd91fe2ec933139671ae"
+    },
+    {
+      "file": "public/content/claims.json",
+      "sha256": "369bbe0baecbd9e5b205660325f27d9f841743b15b073c0fa3f8cd88472ba022"
+    },
+    {
+      "file": "public/faq.html",
+      "sha256": "4cbfd9144fa7df3c86813ad37094d0dc1c01c22de9fc665d2d656d9442055bee"
+    },
+    {
+      "file": "public/features.html",
+      "sha256": "e15281751517913854826764a5c7d8b5bbe2727ff08620e16ab36325cc0c4aca"
+    },
+    {
+      "file": "public/footer-manifest.json",
+      "sha256": "0f274f411be74eeee2c84179491005cefe22e2594be0a727240c70856d81d907"
+    },
+    {
+      "file": "public/game.html",
+      "sha256": "29aeaf6641115d810b9222dce6fbdc403de056fcae05cd2a6a7f38cf5fc172d5"
+    },
+    {
+      "file": "public/guides.html",
+      "sha256": "8b192a3174c4f1e3dd626b41210a83c983861a4a8038f01253fd7972d80f64c1"
+    },
+    {
+      "file": "public/index.html",
+      "sha256": "78304b64596544ffbe27a57e11074c7886d469f894f967fb1809e47443654ddf"
+    },
+    {
+      "file": "public/lib/achievements.js",
+      "sha256": "312d506800d32150a214f21472b0186c9356f9d911b22688e614ed12bb1e670e"
+    },
+    {
+      "file": "public/lib/actionCoordinator.js",
+      "sha256": "2574f80d8c55c69f678c21c7e482b82f83300e26f523a5300fc34a2c51fcd96a"
+    },
+    {
+      "file": "public/lib/api/clientSessionRecovery.js",
+      "sha256": "90cece6bd4990b54b19fee769d55a8b692217086e20378fcbca2344e6c6987e3"
+    },
+    {
+      "file": "public/lib/api/createApiClient.js",
+      "sha256": "77f0da339d494fadf99cea14030111c8628cbfb834f1192fe7db22d48662d605"
+    },
+    {
+      "file": "public/lib/api/localRuntimeWorker.js",
+      "sha256": "4e76d369959eb57c14fd69c80f44c97bcd4f6b99918d0e29b6745b75544f23ce"
+    },
+    {
+      "file": "public/lib/api/recoverySnapshotState.js",
+      "sha256": "8951e759850a18e52e83fb53635a5b74519eee907fde50e35a4fe0238d6506d9"
+    },
+    {
+      "file": "public/lib/api/workerTransport.js",
+      "sha256": "7335d20537d8a268b588d9099a8d0c6cfb9b3aa97fcbfe1ae4b7002c7a016ab8"
+    },
+    {
+      "file": "public/lib/apiContract.js",
+      "sha256": "02e4efa2bf360a1f30711f3123c130a6d22f6e3efa7ace807123138d6e355ccd"
+    },
+    {
+      "file": "public/lib/appCore.js",
+      "sha256": "2c4109de07efd67aa7b2af3df046ff0bd212c86b6387b6509815eafc6b1f3afb"
+    },
+    {
+      "file": "public/lib/appState.js",
+      "sha256": "8bffb177795afba3db3e497434380fcfa232aebd87df0de4ef74eddb26f8bc78"
+    },
+    {
+      "file": "public/lib/appearancePalette.js",
+      "sha256": "7e065e4085bc8544062643b57c5272e5e6d8d5a9cadf0e48a80e090deb48a305"
+    },
+    {
+      "file": "public/lib/architectCut.js",
+      "sha256": "5edb460f761619cef360a87293f212c7b4fc280432398304f47009f3c0c1d963"
+    },
+    {
+      "file": "public/lib/architectPlanRehearsal.js",
+      "sha256": "57fdf2e82c484bda3930965b6c04fe84d8b7a6dd2e434f81129e45d72df49524"
+    },
+    {
+      "file": "public/lib/audioFeedback.js",
+      "sha256": "ed261e77be93456a8f3de1b649ec2e784020306541210b8d01d478eab2c74abe"
+    },
+    {
+      "file": "public/lib/authorityEpoch.js",
+      "sha256": "fd8619500e7fd5f7484dbcc25f952252311ecda9e5723e6586b2f6727c257371"
+    },
+    {
+      "file": "public/lib/autoHighlights.js",
+      "sha256": "018d274694d97a3e60fffd4f5e3b293e853cd3d825d736413b87366be36d3deb"
+    },
+    {
+      "file": "public/lib/betaFeedback.js",
+      "sha256": "e67fe5e5c9087226846cacc3f9a42c5eff8eb61de80c05bc22f4089e098d793c"
+    },
+    {
+      "file": "public/lib/boxScorePresentation.js",
+      "sha256": "cde2ae34bac10813b2b0a2cafe0136a1e6e0ae182f09d5c70fd1047d26589f8f"
+    },
+    {
+      "file": "public/lib/browserStorage.js",
+      "sha256": "03d7ca99e5652bfe51db32fd9a1d5af2bf4c869cb21918a42d658481e598fe1a"
+    },
+    {
+      "file": "public/lib/censusBoard.js",
+      "sha256": "365facd3dffa3a79e6038c90c57c046d1410cf787359b1cf508581428d57a932"
+    },
+    {
+      "file": "public/lib/challengeCodes.js",
+      "sha256": "13f3bce522ab0e3e13f774c3d5d19a4df81aee33facbefddd8a9ffaf7338785b"
+    },
+    {
+      "file": "public/lib/clientDiagnostics.js",
+      "sha256": "ed7a4633b7f2c2206c0e07f5dc6a16bf52d9a4483c7beda32c4b311270aefe6c"
+    },
+    {
+      "file": "public/lib/clientRecoveryUi.js",
+      "sha256": "66454a03f17780920b93d1b78dfc489c1ba14745ee8152d2ff0128e02b9d55c1"
+    },
+    {
+      "file": "public/lib/coGmBriefPanel.js",
+      "sha256": "cfb33ec4f1d28723fb5721efa10ff1d7ac29ec234aba746379d86173fc4584ec"
+    },
+    {
+      "file": "public/lib/coGmBriefing.js",
+      "sha256": "aa72bf79765b92f1e0bcd1e0c249c36433363516b965454693e948cadb9b835c"
+    },
+    {
+      "file": "public/lib/coachingMarketActions.js",
+      "sha256": "2b119e3fe4a5da33b7b6c8f001b8293fa706b027f1554bf3a8f67751829ad318"
+    },
+    {
+      "file": "public/lib/coachingMarketPanel.js",
+      "sha256": "81f802dd703000e99fda12686ef38fd48ae686dff246ea87a5462a0b3d2b6410"
+    },
+    {
+      "file": "public/lib/communityConsentPrompt.js",
+      "sha256": "e1e05ffeaa0316898e6b08c6d817922b3407834ef657190cfb3e9c4ef879143b"
+    },
+    {
+      "file": "public/lib/communityEventContract.js",
+      "sha256": "ca6965c6ec28ffd2d181b4be251cefb7644dc91ddabcb5d9dbe469fc4a947508"
+    },
+    {
+      "file": "public/lib/communityFeedbackContract.js",
+      "sha256": "60c97b09aad2aef1829662fb5d0f05985f4d490913f2bbc4d3d2b2bbe5dc0a3d"
+    },
+    {
+      "file": "public/lib/communityTelemetry.js",
+      "sha256": "09bc59f93d637c26a6fcfdc0427bbc5625463dc651aabe7d4ad9786152bb4059"
+    },
+    {
+      "file": "public/lib/contextualFeedback.js",
+      "sha256": "a3301ab872de56d9ee874a0ea929449b093f041e261e8a14fda68347496fb140"
+    },
+    {
+      "file": "public/lib/continuousHairTexture.js",
+      "sha256": "001e26613e82e50c3a4d30a18e634e81b2980ccd37af3b50fcd19309d5e2903f"
+    },
+    {
+      "file": "public/lib/croppedHairVolume.js",
+      "sha256": "71b3064332890e6edd1f51f2bfc2d9f749a7a18d8a667db4566252dc3ac71d3e"
+    },
+    {
+      "file": "public/lib/decisionAnthology.js",
+      "sha256": "96a791b4dc4af5b9444618a18773d2d58d9c51fea38004bb6a88d28aa9a28951"
+    },
+    {
+      "file": "public/lib/decisionArchive.js",
+      "sha256": "f1733d13e24ebc7d51b656082a789c2bd2a0df08dafb658dae08d4f701aaf76f"
+    },
+    {
+      "file": "public/lib/depthBoard.js",
+      "sha256": "ce3ad9a6b17c1a5dfc600b8d1ad1a4ed5247481e25bc47f86fbc68e8c2c41867"
+    },
+    {
+      "file": "public/lib/depthReorder.js",
+      "sha256": "85e6c2307fa16f5cba758c11ae578258d6aec7722f020f0b528ac3fc2c119db2"
+    },
+    {
+      "file": "public/lib/deskIslands.js",
+      "sha256": "84d6649422ad0b2c91144055427c7db20f270b6653ade47d43d59e4e42f79f14"
+    },
+    {
+      "file": "public/lib/deskRivalry.js",
+      "sha256": "31bdb1850ad87069e06177f47f4e914d24498e715b3978c634270bdd04d8c666"
+    },
+    {
+      "file": "public/lib/devSurfaces.js",
+      "sha256": "c19928d9eada8145f5cc688bafc38cf57949e8e6aa75cf5411fd7e2b927df2f4"
+    },
+    {
+      "file": "public/lib/draftCombineTable.js",
+      "sha256": "a6b18c0b97198c8cbdc1b8d91b853c06e5c304d57ea808b4a53c19607b0294d8"
+    },
+    {
+      "file": "public/lib/draftPickReveal.js",
+      "sha256": "71757db9aa7cdce68712047479ca8e50fffd511f5f71a602660137f31f372300"
+    },
+    {
+      "file": "public/lib/dynastyTimeline.js",
+      "sha256": "b1d89cd34e7d6301eb022c3c4ef2a3372ebacd2ff6ddff83bd3ddd6acecb8bd3"
+    },
+    {
+      "file": "public/lib/engagementFeatures.js",
+      "sha256": "792e0c74e001840551345a357c7fffde6f8db1b1ddea6043fde33aacd3a113ea"
+    },
+    {
+      "file": "public/lib/exactSurfaceNavigation.js",
+      "sha256": "0a89878a5deb3de0eefd93b26104a1013b39dfe1877d857ed5399282b69ccf3e"
+    },
+    {
+      "file": "public/lib/extractCommunityEvents.js",
+      "sha256": "e1c507fc40fb87675e17797951ff7a36bcb80e2d9a41e9a2c8583fc483c62a64"
+    },
+    {
+      "file": "public/lib/facilitiesPanel.js",
+      "sha256": "2d1cbd0dcfb79c441d939c06359a2912a3eeb04f0ef00a5b5ee9f9fb6ad1e352"
+    },
+    {
+      "file": "public/lib/fastSimulationPolicy.js",
+      "sha256": "4181fa619506961b34db77f2a1db7915fa76508524481ec15c500053f6255c00"
+    },
+    {
+      "file": "public/lib/feedbackModal.js",
+      "sha256": "0c98f8ebe0b639da371697bff8a03a11d6525de288112afc4420b10fd63c76eb"
+    },
+    {
+      "file": "public/lib/feedbackTransport.js",
+      "sha256": "8daf238c6e58b718bd34516a922c7f9723eb81328b495708edb0bc83649c1c4b"
+    },
+    {
+      "file": "public/lib/fineFaceGeometry.js",
+      "sha256": "82557815ee93db40a64340701ceac6f14c417f128aab1f5c4a0d575e64ff7025"
+    },
+    {
+      "file": "public/lib/firstDebriefPulse.js",
+      "sha256": "2e6ae61e7e660f366d15ad2baf4a1f04e56e12c91ec9799ed91e82c3012b8a30"
+    },
+    {
+      "file": "public/lib/firstSeasonContract.js",
+      "sha256": "42a4d3fd30126264f8128fe0931c7c2939703cba8afe3929bd98fc6ebefbb67c"
+    },
+    {
+      "file": "public/lib/franchiseArchitecture.js",
+      "sha256": "0035be48f9b922bfa88a5122fd04ef5aecd3d82c585a820264cb71b14302e03a"
+    },
+    {
+      "file": "public/lib/franchiseCommandCenter.js",
+      "sha256": "b8a41c783ca5d4e4edb83cb465c908f63b8514b9d73e4c027e14a42f962590cd"
+    },
+    {
+      "file": "public/lib/franchiseNewsletter.js",
+      "sha256": "05ba677bd601ab86411a9181fad49d8ea8d17cf9db86aed9a5c678fefa5ab6c1"
+    },
+    {
+      "file": "public/lib/franchiseScope.js",
+      "sha256": "8be3d6a97ecab23b96330c650f5f0eaa65d7dcfaa2a296b323da57f52a533178"
+    },
+    {
+      "file": "public/lib/frontOfficeAdvisor.js",
+      "sha256": "7c8e7fefd0b89c329232e075a18a0af2ab2e35db49a6621689519aedc9aef308"
+    },
+    {
+      "file": "public/lib/gameFlow.js",
+      "sha256": "e844e6f83e2a4ec4adcb8cb2770d34d154e4b8dfe56cf82f81f372fc920eb975"
+    },
+    {
+      "file": "public/lib/gameOutcome.js",
+      "sha256": "738c31cead7673f36a59e111d9755b40b086fb383d58093f682d582cf2c584bd"
+    },
+    {
+      "file": "public/lib/gamePlanDepth.js",
+      "sha256": "b8484c3e767668354695d01891fcb86bbda32a91de7c0bd5526770ecf5dc9bca"
+    },
+    {
+      "file": "public/lib/gamePlanDials.js",
+      "sha256": "d6780843750b7209785af6bb637450b9c3dd1a572df69dddae225bd1e3194143"
+    },
+    {
+      "file": "public/lib/gameplayNavigation.js",
+      "sha256": "ae1ab7e2665343fafbe28c9ba1b42aa767174dc0b9edb4a954d8c4958a8ac39c"
+    },
+    {
+      "file": "public/lib/gistAuthentication.js",
+      "sha256": "737be150b40d767dff6f1d43b7e4c2e5f96eff106aed193d4cc7fba192c7f359"
+    },
+    {
+      "file": "public/lib/gistCredentials.js",
+      "sha256": "f358cc804d864e5013ddf8f06fe541d27d4129cb9df2c35b802310f5caaceda4"
+    },
+    {
+      "file": "public/lib/gistSync.js",
+      "sha256": "3f043febf9ae1fb8a2b86e89ce4d52c4071cafb1200abd7e12266cea0bea8993"
+    },
+    {
+      "file": "public/lib/gistVerification.js",
+      "sha256": "11f6ac5bd9a7a6461d75c4d6734bdad435d84fc566b91d930adfcf8c6b1d517a"
+    },
+    {
+      "file": "public/lib/gmCareerUi.js",
+      "sha256": "85429dd7e58259781cd4c75527ebcb5fe7d826d6fc6f7d6e45fad55ec42b3cba"
+    },
+    {
+      "file": "public/lib/gmLegacyLedger.js",
+      "sha256": "3ea473424328ca268d333799c62526a088db513d0df30143c1653ce4d16d107f"
+    },
+    {
+      "file": "public/lib/gmProfile.js",
+      "sha256": "3f17c9996605f0e8c002cd5d526b1d93171c7d7fb4605451bcf717b67be977cb"
+    },
+    {
+      "file": "public/lib/gmProfileModel.js",
+      "sha256": "80440e67250c29bfa5c9e1783c26acd2c4c192dd4e85d4befbf2d354075c68ee"
+    },
+    {
+      "file": "public/lib/hairArrangement.js",
+      "sha256": "696367efde09ac238552ab1b5802c0ba4e05659f624bdbf10e07863f053aec26"
+    },
+    {
+      "file": "public/lib/hairGrayFibers.js",
+      "sha256": "b6b42e70c8c19f76c3554ce5302931c3a0ad679ca9f4e1fb9f6922150936aa49"
+    },
+    {
+      "file": "public/lib/hallOfFameCeremony.js",
+      "sha256": "7ca70ec97ef3f38add573af53d780174827f381779cf4dfc23f7f4bb8348fe3d"
+    },
+    {
+      "file": "public/lib/historyFormatting.js",
+      "sha256": "aa6d22845a7fdfd0ec88680880458002cbabd613e32a0cfdbeee6631550833a5"
+    },
+    {
+      "file": "public/lib/humanCheck.js",
+      "sha256": "b6a6d8b4709f46a77729326ca1376698b18a449f33a90e342bd4cb4b9a66c1d8"
+    },
+    {
+      "file": "public/lib/injurySalaryClaimsPanel.js",
+      "sha256": "7bccd36c6ce7e1a67447080ec48c3afc17f49c8ce916b7ab1a7fa1f6847a9886"
+    },
+    {
+      "file": "public/lib/injuryStatus.js",
+      "sha256": "d923f04977592b349c37bd1e8b6554e18ed410792723b3250d2d6ef784618911"
+    },
+    {
+      "file": "public/lib/installPrompt.js",
+      "sha256": "cdfc6484be3eea8d0edbe6899617dc451f7d81b4889f1fdf4d895c05175fe84e"
+    },
+    {
+      "file": "public/lib/launchReadiness.js",
+      "sha256": "afe142b199929e0923bf08771675970bbbdcffa6b0b9eb064b187c1d2d83f1b0"
+    },
+    {
+      "file": "public/lib/leagueLensPanel.js",
+      "sha256": "dc9fe60927b67a7e0dbc354719a44afb56ab1129d9e024026b48f68a59b33505"
+    },
+    {
+      "file": "public/lib/leaguePulse.js",
+      "sha256": "8e0ef6a8f901c48e00380ae6a0cbe035da43b64bcbcc6f11d9b438ffad13a4e1"
+    },
+    {
+      "file": "public/lib/leaguePulseContract.js",
+      "sha256": "b073e1f143e893ad827f9da876b391c6f25ef4aa7f944938557ef1cba8e3fdbb"
+    },
+    {
+      "file": "public/lib/leaguePulseNotice.js",
+      "sha256": "2d7ca07b9e2c67004490778405a40321d0713b2d2dd0c1a8c0ac5cbeeeb0f5e9"
+    },
+    {
+      "file": "public/lib/leagueStoryExport.js",
+      "sha256": "58d2e879ad8f4ffb20e6c3597e2feb504c726c5ac6447a57ea4a41949d0983e8"
+    },
+    {
+      "file": "public/lib/longHairFlow.js",
+      "sha256": "4cdd4c2a3f2fff6709072a9f4ec64dee66bf4585ede6463f58ae055fa71ca0ba"
+    },
+    {
+      "file": "public/lib/lookAhead.js",
+      "sha256": "f5f83462192dff00d60831ca69223dcfa5d4177e419672ab580937831f0deb40"
+    },
+    {
+      "file": "public/lib/marqueeBadge.js",
+      "sha256": "18cf4ea5f6ee32ebaff173dafc8403f0d8c5b2d9189b26918939c7fa9fc3378e"
+    },
+    {
+      "file": "public/lib/mentorshipPanel.js",
+      "sha256": "f944718618e8d51af9909908364058bf99acd4f071b28a9d533f73c49e4e2050"
+    },
+    {
+      "file": "public/lib/mobileLoop.js",
+      "sha256": "415b1a4cd55523d45952394a357687cdea023099ce1a3ebf1709dc9ff97467cd"
+    },
+    {
+      "file": "public/lib/mobileNavigation.js",
+      "sha256": "97da5c63ccaa16ea140ad4ed4dc5c4f695d429264e54043595f1ec537c870b61"
+    },
+    {
+      "file": "public/lib/modalManager.js",
+      "sha256": "d274fee8513330371c141e782b07988043ec66c267b02a98773cecb58917aff9"
+    },
+    {
+      "file": "public/lib/momentCard.js",
+      "sha256": "dfdb3f2c5d15cf6d1903cb2b780e355a0f3bdb5bb2a4b8ad385c4559e7cf2550"
+    },
+    {
+      "file": "public/lib/offseasonDevelopmentReport.js",
+      "sha256": "c644c99eb069256885075c85ed9119ce0881022c5ec17077c20be5afa8f85bbc"
+    },
+    {
+      "file": "public/lib/onClockTradeMarketPanel.js",
+      "sha256": "c9944026c098d9b62670359dea2ac3601111a18c99e44bf1260c985b2a6755b6"
+    },
+    {
+      "file": "public/lib/operatingStatementPanel.js",
+      "sha256": "9f685f33c5e2301bef562091e70bc7ed8a5aa43b3dd5beaaea5c25f066ff57dd"
+    },
+    {
+      "file": "public/lib/partedHairFlow.js",
+      "sha256": "d3460fe30217eb67eed58ba4287be9555181f3326a11216fd0c00c455c700d35"
+    },
+    {
+      "file": "public/lib/physiqueGeometryContract.js",
+      "sha256": "98d0033e0120a6e26cd6eec5de7f0405987dd994e48c985bf31bab8c4a418f1d"
+    },
+    {
+      "file": "public/lib/playerBody3d.js",
+      "sha256": "b214af25db170da632d972a039d107137e5bc22bc6c74993b27325e8f001aa8e"
+    },
+    {
+      "file": "public/lib/playerBodyAnimation3d.js",
+      "sha256": "ef6920eb7f435ce19a4119c937de85335e283d1890432592b03aa36a75c15d98"
+    },
+    {
+      "file": "public/lib/playerCapacityStudy.js",
+      "sha256": "8636b84a1a0f33dacaaf337091f645804796e1c3f61682019a02463627dddaf7"
+    },
+    {
+      "file": "public/lib/playerCharacter3d.js",
+      "sha256": "22800c62a89d58a3d763591ac42caae465a59539c7b2491ad5201c6a1acf6801"
+    },
+    {
+      "file": "public/lib/playerFootArticulation.js",
+      "sha256": "2ca2890c5814109f64a60b5f8443423c124712e01413ab57d3548489175bab7e"
+    },
+    {
+      "file": "public/lib/playerFootwear.js",
+      "sha256": "cae06f6b6ec69582d916990bde2678d41f26d3814482880ad9a4bff4068934e5"
+    },
+    {
+      "file": "public/lib/playerFrameCard.js",
+      "sha256": "ebbc806643290daf1f1be01453435fc9fa0af288a89c6a4623890eff4a2c5e45"
+    },
+    {
+      "file": "public/lib/playerHand.js",
+      "sha256": "86ff703c672af0e782638110e9092b1831c7426014242bd6618e3e8840fc14ca"
+    },
+    {
+      "file": "public/lib/playerHead3d.js",
+      "sha256": "b410c81a2633052a77589cb84d4401358ee490f68f8de737be92276bc0d95abb"
+    },
+    {
+      "file": "public/lib/playerHeadImage.js",
+      "sha256": "f4c264f72ba4643abe271fc8298e8395e9096570db18e281666791c998639a0f"
+    },
+    {
+      "file": "public/lib/playerLimbSweep3d.js",
+      "sha256": "726f2d17b7234ca00b589d83b89dd0d0cbd779ce2d4a099f643ebfddc089244d"
+    },
+    {
+      "file": "public/lib/playerMotion.js",
+      "sha256": "6653b51b8f97115986d69fdc3c9c34d3cd9dfc628a3a0136b5af8cb0933f1df5"
+    },
+    {
+      "file": "public/lib/playerPortrait.js",
+      "sha256": "5ab04b81a9b55df55f1bdbdde47294c59169e83d842b9ef93fc6b238e49ddb4a"
+    },
+    {
+      "file": "public/lib/playerPortraitFace.js",
+      "sha256": "5dc09d6bdfbd474a8aa01c1950ae8b843d32d313520028496d2e6ac75f03c223"
+    },
+    {
+      "file": "public/lib/playerPortraitMotion.js",
+      "sha256": "44d7a46274ecc99c71bff3089aadfdccf0555435229e7e45bbe7570a4da091f9"
+    },
+    {
+      "file": "public/lib/playerProfileNarrative.js",
+      "sha256": "10459e5f9cc8e99d9a968e89e7393d3b0000a62691852f12e02ae8f4c0843ae3"
+    },
+    {
+      "file": "public/lib/playerShareCard.js",
+      "sha256": "5121d963bab103b50b08ce341d37f64a1287fa3a4a3269ed23f117486ef5c358"
+    },
+    {
+      "file": "public/lib/playerSideAppearance.js",
+      "sha256": "6fe363c14175e3857739f5ea7df8f6044909f2a1bc3806a22f22d8e1543d6c60"
+    },
+    {
+      "file": "public/lib/playerSurfaceLighting.js",
+      "sha256": "88f6fa0d1b32d7c305d7bed8bdd070f6597dc6f8c6ee08030bc4fd4ead9a8171"
+    },
+    {
+      "file": "public/lib/playerTorsoSurface3d.js",
+      "sha256": "9c69ad1c48d087205161c97f5acbd7aff164a47e7901923f9044afeb4015b70d"
+    },
+    {
+      "file": "public/lib/playerTrainingKit.js",
+      "sha256": "4753d3432504266653fdd6e04faba690b9c5e4df999471fc3058d259507a65ec"
+    },
+    {
+      "file": "public/lib/playtestJourney.js",
+      "sha256": "bb3f8aeae0814da8cb820a0e9e7ad22e7a770c2cc463345fae82e501eca0e050"
+    },
+    {
+      "file": "public/lib/playtestReceipts.js",
+      "sha256": "219783e865a96feb88717ee4b9401212a65b4f83d339a90ffdb5b214cf9b538e"
+    },
+    {
+      "file": "public/lib/portraitAppearanceContract.js",
+      "sha256": "1a9e00be9cc00ecc86e837606fac047d5bf9f7cb444bd89a42e5fe1ef74c8d96"
+    },
+    {
+      "file": "public/lib/portraitEyeSurface.js",
+      "sha256": "d7b4e22337e95447e1d519936fdae1046d4103e8f020732aff55f49d92546f8f"
+    },
+    {
+      "file": "public/lib/portraitSurfaceLighting.js",
+      "sha256": "35b8f2cd1b0ad86b0e83740e9e0b748eb1e7bba141f7d42c8a27ecd5d5cf3b72"
+    },
+    {
+      "file": "public/lib/postCommitHydration.js",
+      "sha256": "14fa8311e110fcb89217ce0343619c8d797d55309034c8bae08863f92e21cbae"
+    },
+    {
+      "file": "public/lib/predictionPanel.js",
+      "sha256": "25e6a578537f1b77e47619098115a03396d1c130306ce14202c203119aa06b63"
+    },
+    {
+      "file": "public/lib/pressRoomPanel.js",
+      "sha256": "cf807f96e9ff510ff84a4afaee24cf0363dd4f8f6226a16975830573ab0a9bcc"
+    },
+    {
+      "file": "public/lib/profiledLimbSurface.js",
+      "sha256": "b57c17eccd20af15caa442b5f500cbd2a46dc2d413a2c8460063a7aeac36aa07"
+    },
+    {
+      "file": "public/lib/progressionWatch.js",
+      "sha256": "8254616bd7d5987eafdb4f41b198cb843f6475414363951844de0e5aebc4630c"
+    },
+    {
+      "file": "public/lib/prospectNarratives.js",
+      "sha256": "124e0becdc00bb020287e1bc7a724628c250eea3f1614342d63fa79d8af4fc7a"
+    },
+    {
+      "file": "public/lib/returnDigest.js",
+      "sha256": "c2cd061e9d42fc85e246d91df0085894bc6a0b1a406dfdf239b2326bbb542bd0"
+    },
+    {
+      "file": "public/lib/rewardBeats.js",
+      "sha256": "0c40e419f41823600ae5dcfbe44a65de049c81174f7e965acf2736a8fca9e8ab"
+    },
+    {
+      "file": "public/lib/rivalCoachIntel.js",
+      "sha256": "f7885fa55083a9038cc830ecf1e47574a5de0fc077916b2ad930b26249e3f870"
+    },
+    {
+      "file": "public/lib/rivalFrontOfficeCard.js",
+      "sha256": "9a3a1321ddd8db463507385cc402b2b9b03492db6b62be7719fe9c9ce435a289"
+    },
+    {
+      "file": "public/lib/rosterActions.js",
+      "sha256": "e18e5d4a29242291e9b9afac77ac0c67043fda94b34e1300bf9879a6bb01c35b"
+    },
+    {
+      "file": "public/lib/scoreline.js",
+      "sha256": "9a6b5f64abce6b15988eb85b5ab7cc1092d0f056564f186c651fa8fef2290003"
+    },
+    {
+      "file": "public/lib/seasonChapters.js",
+      "sha256": "d63c6d03f887b05689eb79caf235044dc0b66189f891b7d32a4e4723b190e20d"
+    },
+    {
+      "file": "public/lib/seasonEpilogue.js",
+      "sha256": "f832da600d35aca6aa56b15d4e1f32fa7784e7ce84913472d485bb6ab60d76cd"
+    },
+    {
+      "file": "public/lib/seasonReviewTransition.js",
+      "sha256": "373f0b73cd6cfacdb72f97a5c62e5e4ddb54c3f123e97425fc7df87cac8479d8"
+    },
+    {
+      "file": "public/lib/setupTeamChoice.js",
+      "sha256": "9363cd8c08290ad13453bb705ba2dfc37171a32151dc0d1e72ac89b138fd7487"
+    },
+    {
+      "file": "public/lib/simWatchDirector.js",
+      "sha256": "153319bc02523f9d1c78a92007d19e49ab5c47a15c82274a537f3a47d70535ad"
+    },
+    {
+      "file": "public/lib/simWatchDriveChart.js",
+      "sha256": "cfbebab6aa592a0bd1e2e61515dbe2a1edaa41a4f3742cdc4cdcd8d1e2e95c34"
+    },
+    {
+      "file": "public/lib/simWatchPlayback.js",
+      "sha256": "4e310959e5a4dc4ca2180208ad2a504411c6533b0a60b00ac9dbadb0cac257f3"
+    },
+    {
+      "file": "public/lib/simulationCheckpoints.js",
+      "sha256": "f371488ebc68a78a1350e01320bfbbcc5ce735dd6c4621ecfbd2714b178d6eca"
+    },
+    {
+      "file": "public/lib/situationalCallsPanel.js",
+      "sha256": "630cf0715481a00d2e6fb41ba370eba8c76ccf252a90f9077471b0f298c026ca"
+    },
+    {
+      "file": "public/lib/spreadPredictions.js",
+      "sha256": "9b050094ac3396d463048b5d403af0112ac061f782b00d6c16897dfcd4539909"
+    },
+    {
+      "file": "public/lib/startScenarioContract.js",
+      "sha256": "f20d0cc2b5d814b8365e05a17856ecebe868f636778c04388e8bc27c6b27b198"
+    },
+    {
+      "file": "public/lib/structuredHair.js",
+      "sha256": "ce4e9f616ff7018d777fd84c23f9440d5103d682fc5c8e646c430acc4a9a5ea1"
+    },
+    {
+      "file": "public/lib/tabContracts.js",
+      "sha256": "d6a8b92e0e8a79ddbe65afd1c184fc6802b8b75b20727784a1ebc64b1b585f1b"
+    },
+    {
+      "file": "public/lib/tabDraft.js",
+      "sha256": "ff1a0147e6acf44253bb9d4e11a60fef01cf68a6b17d9618c6e0d48e781d5329"
+    },
+    {
+      "file": "public/lib/tabHistory.js",
+      "sha256": "925db4d41c36dc868192c6131a2514253c6dddefb1d011d0e549882639571f88"
+    },
+    {
+      "file": "public/lib/tabHydration.js",
+      "sha256": "5be8fb98e12b328c83f52928354237f3b01bf3c6c318d5cc431b84dd68dd6328"
+    },
+    {
+      "file": "public/lib/tabKeyboardNavigation.js",
+      "sha256": "88f0a334c69c5e7ee3f6781cd207fd0206a0215b12bdc261c5a24ed99dd1a026"
+    },
+    {
+      "file": "public/lib/tabOverview.js",
+      "sha256": "7d3b62dc3edc3a7411a259368d3094fc12ce1d6191663e1b1ebcba93fe2406c0"
+    },
+    {
+      "file": "public/lib/tabRoster.js",
+      "sha256": "0624c58bb205f1fd8663cfde6bf4db352b7c97eab4281716fd51409a05886610"
+    },
+    {
+      "file": "public/lib/tabSettings.js",
+      "sha256": "b9477dcddb8d9698549002f415cf2eb16cc5a6f962ffa4354779365085b794af"
+    },
+    {
+      "file": "public/lib/tabStats.js",
+      "sha256": "d7ec9a0daa4adb55a27386bf14984c432eb10613a179516ff469d9e791ca143f"
+    },
+    {
+      "file": "public/lib/tacticalFilmRoom.js",
+      "sha256": "1300fc9e3058cc45e5283c3be84dce0de582e70738edcfe1d8c1f282fe65b80e"
+    },
+    {
+      "file": "public/lib/teamCrest.js",
+      "sha256": "8c7c1a37fedad3c2955c5276f5e8b3762282eaa65dda92abbc9eba217dab03f9"
+    },
+    {
+      "file": "public/lib/teamDisplay.js",
+      "sha256": "27ea4d04c2c09fe6baf3cd4e7c36e3486e3225911958e6171ed1014cbc9187a8"
+    },
+    {
+      "file": "public/lib/teamRecord.js",
+      "sha256": "9490aeed93a8295cae7ce9366698f7871fc29f4b9ebeb0ffe89bb981958c84e6"
+    },
+    {
+      "file": "public/lib/themeBoot.js",
+      "sha256": "52934271712177e3a627d569df400cfac1b608f7caaac78167678b39533c959f"
+    },
+    {
+      "file": "public/lib/themeCustomizer.js",
+      "sha256": "d8b34bf2efd31be1f2557dcf38be420d13c0c58a1b9ab237a9caeb9e4c115abe"
+    },
+    {
+      "file": "public/lib/torsoSurface.js",
+      "sha256": "15657b25856bf96ea4cf5f0c1abea43e666534908d1ca771ff3ce55de35d40fc"
+    },
+    {
+      "file": "public/lib/tradeDeadlineFrenzy.js",
+      "sha256": "3af3d2a20be5351af4e74ee12e2e17279c6912c1e948fa5004522f7001c6299a"
+    },
+    {
+      "file": "public/lib/tradeWindow.js",
+      "sha256": "ae3cd16bbad79e54d94dda978ebdab22af87a037d0c4848f7dcc9a39448f316c"
+    },
+    {
+      "file": "public/lib/tutorialCampaign.js",
+      "sha256": "a71c2d97ec9e9bdd9a5a4d172fec5a6719e6fca0dd347ae8a668b2dbfbe3f8cd"
+    },
+    {
+      "file": "public/lib/uiIslands.js",
+      "sha256": "e3132e640dfa02ef9e832714e1388eab10f76bf10934ccfafd515ad369eadbed"
+    },
+    {
+      "file": "public/lib/weeklyChallenge.js",
+      "sha256": "c9231a076c7eb541e1f0345acfc0ed51492dc11f6e65825701dfc893e90c2124"
+    },
+    {
+      "file": "public/lib/weeklyChallengeBoard.js",
+      "sha256": "cb025cec0ee34a12fef0352babe48e8d3b9071e1deca2bb4c2e364a8f8e5239b"
+    },
+    {
+      "file": "public/lib/weeklyChallengePanel.js",
+      "sha256": "29646c743f1f88022591f6bc25c3c510bf972c96585458582ebd206e9bb8f7e6"
+    },
+    {
+      "file": "public/lib/weeklyChallengeScoreContract.js",
+      "sha256": "220d5f9f1689b776a9826d19b61224842aa24f012bf6240a19425918d160cd84"
+    },
+    {
+      "file": "public/lib/weeklyPlanComposer.js",
+      "sha256": "3b1d6dc461d8bbe3e3463cb2d4d2e1ba4f119e177623135bf99871288746599d"
+    },
+    {
+      "file": "public/media.html",
+      "sha256": "71a53f126694c2d22e08bcfdad1110ea90b5539b8438cb3e3928ee28d1b26bff"
+    },
+    {
+      "file": "public/privacy.html",
+      "sha256": "7e96cc55f7f4ea081fcbe305653ca6ff3279d4b30b78defaf3b3529b1a556448"
+    },
+    {
+      "file": "public/public-identity.json",
+      "sha256": "39a81c7ebeead641bc7aeef0087798797a6f2a960f99eb8ba0e1c29db299ac3e"
+    },
+    {
+      "file": "public/schemas/co-gm-briefing-1.0.schema.json",
+      "sha256": "67c658714153beade5151863aa1a179ab3d3e1945711d92fdc5c72899d3b55fc"
+    },
+    {
+      "file": "public/setup.js",
+      "sha256": "19e568fad8ee7380a4fc04cb5b00f1ee7f401cfc4648b0822d14d1de283236a7"
+    },
+    {
+      "file": "public/showcase-league.json",
+      "sha256": "afd3a761cf7f51d288de04ac498c3dbc46e808a5e11fde41ff02329d37cbd77e"
+    },
+    {
+      "file": "public/simulation.html",
+      "sha256": "3c876b6645440a65eac6883b3d4e27667f668292b0477a7133c8c0854cbf6c52"
+    },
+    {
+      "file": "public/site.css",
+      "sha256": "8370b9268e906a9a6c7dc2e9d3a9a3b92abdd1c168e439f098eae529099a67fa"
+    },
+    {
+      "file": "public/stats-surface.json",
+      "sha256": "afcd571cbd3379cb1904974a2cf6be98893d807940d1ed0821113de1181184da"
+    },
+    {
+      "file": "public/stats.html",
+      "sha256": "2ebeb298159cd333a10a81a8974cf97ab32ab0a5453102ba379c9f74f3e10d0b"
+    },
+    {
+      "file": "public/status.html",
+      "sha256": "64e42b49d157b31801873a9687a07ced184e718baea694b4015bb9136d6311e4"
+    },
+    {
+      "file": "public/styles.css",
+      "sha256": "502ddd5e0f53a21885ec1879e0b8be2a8f910f42eee5cd1446085ccd2e844f2c"
+    },
+    {
+      "file": "public/terms.html",
+      "sha256": "2a322c162ab7d6cba7fa4f016a05bf5d1d238e6a79ed7a754d00afe3f5af0326"
+    },
+    {
+      "file": "scripts/aggregate-responsive-evidence.mjs",
+      "sha256": "a44221b444c5cf3d7cba9b3a8c45b9eb6bb3b4853b72416911f6d1e98d009054"
+    },
+    {
+      "file": "scripts/arc-goal-binding.mjs",
+      "sha256": "dadd7d5ebe6545a161b347e807bd74a2b9d3847a1fd5268560db3dbe00daf2a6"
+    },
+    {
+      "file": "scripts/arc-profile.mjs",
+      "sha256": "deb950db40fd722eb3448a07047915cbe2966283a4683a2acbfd52154f349f11"
+    },
+    {
+      "file": "scripts/ark.mjs",
+      "sha256": "eee323c69e3ffa3f0f45e5b13a2a14f464b9e4b4dfc6f3534a2644dbe976d096"
+    },
+    {
+      "file": "scripts/audit-lane-delta.mjs",
+      "sha256": "1f26bca1083218002ff4c5bd4eabbb30b644320a265c418ea616d28d3ab50972"
+    },
+    {
+      "file": "scripts/blocker-preflight.mjs",
+      "sha256": "7adcfc4c4259fb0e426534d138062dc48324a982562a64f3e1dd654493f5f83d"
+    },
+    {
+      "file": "scripts/build-bundle.mjs",
+      "sha256": "ece03cb8a8d25487d7837399203aebc87cdb15dc3ccc63edf9a8292c8981a132"
+    },
+    {
+      "file": "scripts/build-pages.mjs",
+      "sha256": "7340e808efe59806093dd1f68f327e256c1eb47e91d96f84453b85dc73ec6d4f"
+    },
+    {
+      "file": "scripts/build-showcase-league.mjs",
+      "sha256": "55792f85380be1fa81afc70d27f732f2aa8f8120fb0f403e1dd12ad5b158931c"
+    },
+    {
+      "file": "scripts/cache-genius-list.mjs",
+      "sha256": "e82cec2f33de2ef05de00ad6d3683c949f3d9e801bbdcfa3cacbf16824a764cc"
+    },
+    {
+      "file": "scripts/cache-ledger-rollup.mjs",
+      "sha256": "e93b497f085210cfbaecd14232ac931606d356ca89cbd51da715d1581b0e9f52"
+    },
+    {
+      "file": "scripts/capture-public-qa.mjs",
+      "sha256": "9701c75de349a7d7fa2e321ccad7563ed59aa456ffb85e7da4d95800a99c0dfa"
+    },
+    {
+      "file": "scripts/check-agent-surface-integrity.mjs",
+      "sha256": "f033382853bc258c8610fcd33ed3f26b7d1728ec7ee10bc87960ba240226fe60"
+    },
+    {
+      "file": "scripts/check-api-contract-parity.mjs",
+      "sha256": "7dd328b01f02eef3798fab4b0005082982826dbdeaff9004cad0f46a5ee26c62"
+    },
+    {
+      "file": "scripts/check-audit-plan-preflight.mjs",
+      "sha256": "0a8aa5d4e3454e6f9a089cb7616bee279cf3b4a1c5aab9e9de566ff4241d3eec"
+    },
+    {
+      "file": "scripts/check-audit-premises.mjs",
+      "sha256": "19b72b177fb844a02b7da4e3bd218dfcbbeb4a057302703b7288a91eeae2721c"
+    },
+    {
+      "file": "scripts/check-brief-staleness.mjs",
+      "sha256": "126e99c8e0d4c419b99348f62a561ca1b3ff68627f38df5c3c99d54fde6ad301"
+    },
+    {
+      "file": "scripts/check-browser-boot-budget.mjs",
+      "sha256": "bad41903e9aae68f2d3ec1c48cfe50447c17007713136a67594054ff1eadf14d"
+    },
+    {
+      "file": "scripts/check-browser-module-reachability.mjs",
+      "sha256": "278d7a3c6dd3df8d11953ba7d882ff75e8ee3874b73de38a5981fa5e7fa10b53"
+    },
+    {
+      "file": "scripts/check-browser-promise-observability.mjs",
+      "sha256": "14a1450ebabdeee6540a80b410be6ede71fc7af175d298a97df4f4f9dae4dd35"
+    },
+    {
+      "file": "scripts/check-canon-044-waves.mjs",
+      "sha256": "6d08138d311d3291132ae8827ce94af3591567062367603990148de482ec3630"
+    },
+    {
+      "file": "scripts/check-card-visibility.mjs",
+      "sha256": "676fad8cd58e0431cdade3422597d5f8c015db7024fe0db0c00dde859a1d0794"
+    },
+    {
+      "file": "scripts/check-codex-trusted-project.mjs",
+      "sha256": "a7e65b508fbafc16250a353f931118c3bcc1aa7186d9fc16a1324db3a6dd2cf4"
+    },
+    {
+      "file": "scripts/check-duplicate-prs.mjs",
+      "sha256": "e4ac5231a58fb276ecb87a475ff2fbd123127be193136496d651257948dc715a"
+    },
+    {
+      "file": "scripts/check-last-session-summary.mjs",
+      "sha256": "5061d260411cfac186448d4f639ef9740e6e8bd58bf53cfe88ef96c5ca261445"
+    },
+    {
+      "file": "scripts/check-minified-engine-parity.mjs",
+      "sha256": "bc104a9d211410fe840bf75bf7ad4894f402596fae46895e5f30872c0e143991"
+    },
+    {
+      "file": "scripts/check-project-authority-contract.mjs",
+      "sha256": "c9f3198024a2f131e82562493a10750cd3cf3bbda2514cd41e7d9c15b0cb7cda"
+    },
+    {
+      "file": "scripts/check-protocol-skill-parity.mjs",
+      "sha256": "5c5f6dbb3fc57573cb010fc6536191cc8d2ce0c2b2a5e037c50fb95fba3d65be"
+    },
+    {
+      "file": "scripts/check-public-truth.mjs",
+      "sha256": "3519a36382044b1c0bc129d1a6c18864855cef849c8d2177ee299a0cf503cf72"
+    },
+    {
+      "file": "scripts/check-push-committed-secrets.mjs",
+      "sha256": "e7365dd1c6d982921acd66ce7b5df6c0aa804d0d29a40b3795a07f83b6adc9fd"
+    },
+    {
+      "file": "scripts/check-release-authority-currency.mjs",
+      "sha256": "8240b571cf3b9e1a5339051463c64ef1b8a583af2dad7610aaa867eb90676b2a"
+    },
+    {
+      "file": "scripts/check-release-evidence-freshness.mjs",
+      "sha256": "01b68e1bf254de2c703e237d6764d45d0a788536c26100b0d8e7b7fc29ba29b9"
+    },
+    {
+      "file": "scripts/check-scheduled-write-admission.mjs",
+      "sha256": "371cbc1ee05fa1190e0ec3c83dde9cb6ef10522ae802b1841857dcd2fcd9f126"
+    },
+    {
+      "file": "scripts/check-secrets.mjs",
+      "sha256": "0a5a2ec8f77d7bc57f06d72ee7f2975801f697101f6d578903c453f7fae33c3e"
+    },
+    {
+      "file": "scripts/check-supply-chain-baseline.mjs",
+      "sha256": "67ea0dd0a19aa8b9a1a665803ce1e2b41c71ff2ee07e47edfdc1d318ac6b1110"
+    },
+    {
+      "file": "scripts/check-windows-hide.mjs",
+      "sha256": "adb2d341bb550eafcc702dafe78a2399e7a055905edae785800f3e5575dc5b01"
+    },
+    {
+      "file": "scripts/check-writeback-currency.mjs",
+      "sha256": "48aa155879e007bbda45fe04e408caf6c92cd5cde493e983e54e3b9a222fa7d3"
+    },
+    {
+      "file": "scripts/classify-session-intent.mjs",
+      "sha256": "71d59705fe89561f009f671a47a5ea9abdf0da89b0bbca856342621a9c39222d"
+    },
+    {
+      "file": "scripts/classify-warning-provenance.mjs",
+      "sha256": "1ed4d0a9b421d9a6cdd22a632704733b4d749f9cfd6722f877c2ed8ad09d8e0e"
+    },
+    {
+      "file": "scripts/codemod-safe-spawn.mjs",
+      "sha256": "7853091c3d0b3f5de4504c0eaff10ccfd1c15b0e73ed91b48cc5cdb8c00256e5"
+    },
+    {
+      "file": "scripts/codemod-theme-tokens.mjs",
+      "sha256": "e8772fa3b565bca18c28b9993b415fd4a3ae7e02ac499466b6b4cc190fe237e4"
+    },
+    {
+      "file": "scripts/community-stats-evidence.mjs",
+      "sha256": "90a3f5b53d87efdaeb8e140b6a76260bf5aaebc865ec73fd292b361203a18e50"
+    },
+    {
+      "file": "scripts/compact-handoff.mjs",
+      "sha256": "b97cfb7df9f22b29cfad438b90edfa9aa1e1b780a0dce89429271a6738366fa4"
+    },
+    {
+      "file": "scripts/context-meter.mjs",
+      "sha256": "1f0d7804cbab337da0ff4f71880137595e433ab19ddb4e786fff9cc365f49980"
+    },
+    {
+      "file": "scripts/credential-watch.mjs",
+      "sha256": "25c8a91310b62162962d7e5a5da7706e59061fd868acc4abc194b1bd64ef2e1b"
+    },
+    {
+      "file": "scripts/deploy-backend-ssh.mjs",
+      "sha256": "2495012e0f4b4848e30805210556b664127cad965078e4570b01e4e01599b7db"
+    },
+    {
+      "file": "scripts/deploy-staging.mjs",
+      "sha256": "edad96dc0b770ba3e2875fc2e84e8960b7260a2147f33e06093cec964e81c672"
+    },
+    {
+      "file": "scripts/detect-session-mode.mjs",
+      "sha256": "9ddc7c28886db7737bc45e381966ec0e2d70575a18000caa041fd5d2751ce3c6"
+    },
+    {
+      "file": "scripts/dev-playwright-server.mjs",
+      "sha256": "240930b9865944599222c03532c7021d597ce1f11b2a2925496b15b037ec032a"
+    },
+    {
+      "file": "scripts/doctor.mjs",
+      "sha256": "0fce6391be25326ce4315e81270596837d66eb3d0a5e2aa55bac8428c4842785"
+    },
+    {
+      "file": "scripts/generate-cover-image.mjs",
+      "sha256": "7ad6d9abecbac78abc405c8185b001a549788c5772945dc2efab146d81574107"
+    },
+    {
+      "file": "scripts/generate-favicon.mjs",
+      "sha256": "7a53565a6104bc44c24b0bcfc51fc2437f0ffe6b40cb054ffe6a0c6467d88dfe"
+    },
+    {
+      "file": "scripts/generate-innovation-pack.mjs",
+      "sha256": "2d1da56197328464b9cd5b6797f2e4fab5636791ec1276d59acb7fbc7e55cca1"
+    },
+    {
+      "file": "scripts/generate-share-images.mjs",
+      "sha256": "6151e137557a5ea1bc15fb0e966627d903d6eb05b3729820045bd466bce520a8"
+    },
+    {
+      "file": "scripts/golden-master.mjs",
+      "sha256": "74892cf501921c6e7d832b37233159dc8a2de2577e4a502ac895c18a8bab0464"
+    },
+    {
+      "file": "scripts/import-ci-test-receipt.mjs",
+      "sha256": "17e53052dd136712e28bed5e72bb526a54c07b9ee707c0b8d631d138e7fa0d08"
+    },
+    {
+      "file": "scripts/inspect-player-cohorts.mjs",
+      "sha256": "68275f3558b20308a13240813a11c7644341f55ce2d49e166151aaef243ba7b6"
+    },
+    {
+      "file": "scripts/install-git-window-guard.mjs",
+      "sha256": "9f7022e0ac650f7a47a91b6d6e29b5a33fd452b10946b0ae8105c87e682767eb"
+    },
+    {
+      "file": "scripts/install-hooks.mjs",
+      "sha256": "89092a6b8ae9b0e10afad6f9cd16fa04596e087941eec9a3f020069dbf579806"
+    },
+    {
+      "file": "scripts/launch-evidence-report.mjs",
+      "sha256": "6eb3d602245885c4fd4c16979a31841b924f7a55b02ba7e017024c9c37480eed"
+    },
+    {
+      "file": "scripts/ledger-roll.mjs",
+      "sha256": "ab4856ac4bb72a0fc624a3392a05712053dda9805ad769143e3a3995dde6123a"
+    },
+    {
+      "file": "scripts/lib/action-pinning.mjs",
+      "sha256": "43e1bf7a039006864e97b416df7a85eb818f89e654edaef0fae1f5b786ed8fe5"
+    },
+    {
+      "file": "scripts/lib/agent-identity.mjs",
+      "sha256": "4d7ed128b4c590029fbc443488b151b296e75db2dd389f19c0998c437e6d241e"
+    },
+    {
+      "file": "scripts/lib/agent-surface-integrity.mjs",
+      "sha256": "1cffde7fd0e66e3199f9ce273fc227b3ff995d78b7680f7cc626ac954fb6fdf2"
+    },
+    {
+      "file": "scripts/lib/arc-goal-binding.mjs",
+      "sha256": "c8874bb21fcbdcbe0764e8f0b233473ab5414f754429e296bb957f37cc557eb6"
+    },
+    {
+      "file": "scripts/lib/archive-then-compact.mjs",
+      "sha256": "24a9896808eacc8ed269dcc58a5605eeabacd7969a3bc715a19698210b77b16f"
+    },
+    {
+      "file": "scripts/lib/argv-guard.mjs",
+      "sha256": "0600c15692710021afc2a8b2f3c991afb36643f814db1f365946c1a3190739ae"
+    },
+    {
+      "file": "scripts/lib/artifact-fingerprint.mjs",
+      "sha256": "2f1f83846b46c0dae36396b07c512817f028475563a188f5200c0cbfc975ee87"
+    },
+    {
+      "file": "scripts/lib/artifact-io.mjs",
+      "sha256": "aa6774fea67a7e22196639ef8ce353bc71ad208ea2be5b43aa445b0cb2112141"
+    },
+    {
+      "file": "scripts/lib/audit-completion.mjs",
+      "sha256": "936a1e70832e86b87c1d71a6be1299254b70be4f98a37f596444971b923c1b65"
+    },
+    {
+      "file": "scripts/lib/audit-exec-log.mjs",
+      "sha256": "c4860c42c515b6f33a4a7f2c17448788ee00594dea6988637e2dbe0d3a491e35"
+    },
+    {
+      "file": "scripts/lib/audit-plan-header.mjs",
+      "sha256": "c0e5404f8480f2d6c0ac1e1886fc5397a5a9b11712580d151ad3f64620401e21"
+    },
+    {
+      "file": "scripts/lib/audit-plan-preflight.mjs",
+      "sha256": "47b53b63f889c8016b81fde452f8a51317025c327f71c14770b1e3fab0e61340"
+    },
+    {
+      "file": "scripts/lib/audit-premises.mjs",
+      "sha256": "ea34b4d061e569587de9974d9b6d0f2e6036abb79d9bd0e22b1d0052d52f08ca"
+    },
+    {
+      "file": "scripts/lib/audit-selector.mjs",
+      "sha256": "4f6699234021780cbb1a325d1774c3f1e407093c46af66828e1596350ee0a7fc"
+    },
+    {
+      "file": "scripts/lib/audit-sidecar.mjs",
+      "sha256": "d4d83dba40262ea04d54b32f06c4ced1334b51e01470dc0c7be60c1f562e8b9d"
+    },
+    {
+      "file": "scripts/lib/blocker-rules.mjs",
+      "sha256": "e61c48290f284cca9e6a2bc27d66dd46520471ef6a8fbbab0db71d919e852ec8"
+    },
+    {
+      "file": "scripts/lib/boot-amortization.mjs",
+      "sha256": "4531efed23356bc13736b25abf00fea37b64839b39a3c0b523c8df282a0fffc1"
+    },
+    {
+      "file": "scripts/lib/brief-blocks.mjs",
+      "sha256": "17145b7c5c3ebf003b3200cff37d06e614521fbe57c210fb8af9d85bd4d1bc73"
+    },
+    {
+      "file": "scripts/lib/brief-destination.mjs",
+      "sha256": "3166c6a7de59aa43c44570d34f244cf595a69adab5c87cb0a40d3a96684217df"
+    },
+    {
+      "file": "scripts/lib/brief-preflight.mjs",
+      "sha256": "ce8ef84ba9c208b6325b311720603088a9471258da892fbfe450c0c1c451dade"
+    },
+    {
+      "file": "scripts/lib/brief-semantic-fingerprint.mjs",
+      "sha256": "3d4997d08c53398adb154336d859ff776b20f8cbb51069b1c87e05c635e5be9d"
+    },
+    {
+      "file": "scripts/lib/capability-action-probes.mjs",
+      "sha256": "88275886114aac92719cda2e7091232173659254d866d63134653c3c72d047f8"
+    },
+    {
+      "file": "scripts/lib/capability-operations.mjs",
+      "sha256": "535ee5243de2cd46fffaed8eb1c2901dbab2619f4fcb511211e1f59ef4a816a9"
+    },
+    {
+      "file": "scripts/lib/capture-readiness.mjs",
+      "sha256": "5d3b5801576120bcac71d1146920c5eaa07c4ff64a7dad41a98d1af253e521ab"
+    },
+    {
+      "file": "scripts/lib/cli-contract.mjs",
+      "sha256": "1bbeb671ebbeebf8ec6a527ff95dc56064557c1e05e67840d46de3ac4b3a9008"
+    },
+    {
+      "file": "scripts/lib/closeout-finalize.mjs",
+      "sha256": "1adb56f02a6798ba88752c6834553532110afff779840d272120e9c07995ecfc"
+    },
+    {
+      "file": "scripts/lib/closeout-suite-proof.mjs",
+      "sha256": "f1b9f5da512c4839c7b13ffc54555743991e352762bfef04f60252dfdde9b228"
+    },
+    {
+      "file": "scripts/lib/context-recommendation.mjs",
+      "sha256": "f76473bf2616c4e176dd0858f8e01d654c55c4b6681b444eb1a879f8cb2703a0"
+    },
+    {
+      "file": "scripts/lib/context-verdicts.mjs",
+      "sha256": "f7c91f434fee623b3792828ab3ab097b8fb242946e927fce8cff20cad8289f4a"
+    },
+    {
+      "file": "scripts/lib/context-wipe-guard.mjs",
+      "sha256": "b8e106f8b131eb3e3d9f414af61e1cd4b6e808333ec59fbb9b15cdef588e2156"
+    },
+    {
+      "file": "scripts/lib/contract-test-selector.mjs",
+      "sha256": "7d6c6a833092691d8a0d665af7039f78ea200a12823c72d68c247f4e9b18fc3a"
+    },
+    {
+      "file": "scripts/lib/control-plane.mjs",
+      "sha256": "89f6b52c6615c5faf9f2d3ec3917d61b48ac27a067d20c82cc7ffd537df49342"
+    },
+    {
+      "file": "scripts/lib/cross-repo-tasks.mjs",
+      "sha256": "2e08620f6544555b9a928335b2f8d8af1962f4041c9e554966016e59cc3f0059"
+    },
+    {
+      "file": "scripts/lib/doctor-predicates.mjs",
+      "sha256": "fce2a1aab1db469f0133cf67b45fc160c6c82fe29101caee50080408905cb39c"
+    },
+    {
+      "file": "scripts/lib/doctor-remedies.mjs",
+      "sha256": "41c66c190be918a597e499b135712df5428391cd30eaf121ea5c005ac1ffda67"
+    },
+    {
+      "file": "scripts/lib/doctor-score-coherence.mjs",
+      "sha256": "609f12e483bd3f7d30cb339c62863d8681b87b972df3e68cd11da425545b4bf8"
+    },
+    {
+      "file": "scripts/lib/edge-security-policy.mjs",
+      "sha256": "4ae40cde2cd4004939e011b214cf5eb1988c254bbeb45d014bbe61702b098e5d"
+    },
+    {
+      "file": "scripts/lib/env-blocked.mjs",
+      "sha256": "e6d06c33df443290f20f87b1e83960bf24ee3f39221b4d25392066ad6f62bae8"
+    },
+    {
+      "file": "scripts/lib/env-local.mjs",
+      "sha256": "6e5c970ba6a5b3867683112356ca6f1633f4b170107f2ecfea99dec3019eb0f1"
+    },
+    {
+      "file": "scripts/lib/execution-contract.mjs",
+      "sha256": "f91156854c2f9232d5221c9b1ac1097769ae50aac99a5bf73c6d689c581d769d"
+    },
+    {
+      "file": "scripts/lib/fast-node.mjs",
+      "sha256": "e7a6fe7b99ee810ed89ec9dc220fdad036d24bfb944f4cee4ccd90413e2d739d"
+    },
+    {
+      "file": "scripts/lib/flaky-trend.mjs",
+      "sha256": "3834ff39abc0dc0ded4fe36c8d9377b5f6ba39975f38f6db85162069b2e64f34"
+    },
+    {
+      "file": "scripts/lib/fleet-propagation-freshness.mjs",
+      "sha256": "4ddd95cb98bf0332f9340099a8f248ef222496f8e54b58251d99bf89817b96f5"
+    },
+    {
+      "file": "scripts/lib/forecast-ledger.mjs",
+      "sha256": "598f274b36d97dc353d09e7847de3b9c509563037b49f8c56e467ac65d183241"
+    },
+    {
+      "file": "scripts/lib/git-tree-source.mjs",
+      "sha256": "9e46be0a502f56f139f92b16c8bb343fb1c2f1079a06ef2353ff687d3fa161a1"
+    },
+    {
+      "file": "scripts/lib/git-window-guard.mjs",
+      "sha256": "b226f223f10c7782f30a90c6d3f050c0d8c2bed3c7f1c789098f84a99d32d8c8"
+    },
+    {
+      "file": "scripts/lib/hook-install.mjs",
+      "sha256": "474dc0cbbf4c0b9b3b83d0ef33d3e961673c44581746e52cd6ef98281c6e9f98"
+    },
+    {
+      "file": "scripts/lib/hook-version.mjs",
+      "sha256": "4eb6bb9c9e3f51a6bbe9a0ee528e7d04b26f0b2ceacd5939affd690144781032"
+    },
+    {
+      "file": "scripts/lib/host-load.mjs",
+      "sha256": "ba2d0409cb122641d3f98e916449afcc0d63d3371b0a2f0b02e7cedb95fe69cd"
+    },
+    {
+      "file": "scripts/lib/hosted-performance.mjs",
+      "sha256": "42358213270cbb96078b0f1c1a4614fbc3d098dbaa3416a04ddc9efd873fa52f"
+    },
+    {
+      "file": "scripts/lib/human-action-ages.mjs",
+      "sha256": "6493f2dc1d461f650b1d812ba28110d97ec7bd2e741c772beb820b21309d2862"
+    },
+    {
+      "file": "scripts/lib/ignis-insight.mjs",
+      "sha256": "75fc2978b9ea6bc11a598051436c16fdadc04b6f700954ccb4cd5cf0c2c67740"
+    },
+    {
+      "file": "scripts/lib/import-scan.mjs",
+      "sha256": "d172faf5890646ead3c5144e58aa878b1f9d4e8668215280875fd1ae6b3cc4c5"
+    },
+    {
+      "file": "scripts/lib/inline-public-entry.mjs",
+      "sha256": "bcc838652124428044978c75ed0a4fe403445e5de6e5bdd60cee66c07a3eacda"
+    },
+    {
+      "file": "scripts/lib/innovation-candidates.mjs",
+      "sha256": "3db7fbf92e94e1451577640709c016db78bc8344abc64b5a3c79429d69410055"
+    },
+    {
+      "file": "scripts/lib/insight-voice-linter.mjs",
+      "sha256": "cf0354554713e804a0436ea4744edd12018f96472fe78179009b12da6f8b8bde"
+    },
+    {
+      "file": "scripts/lib/json-schema-lite.mjs",
+      "sha256": "83c6ed2af06c73a5d49bdea012995ef07926a85e0ede96fd1b45dee8e5f88f9c"
+    },
+    {
+      "file": "scripts/lib/ladder.mjs",
+      "sha256": "c81de83dc5f0ab01cb2a919d158998f38733c6ab2b4e06f0c619d18eaa176a19"
+    },
+    {
+      "file": "scripts/lib/lifecycle-skill-profile.mjs",
+      "sha256": "a9d77010e7d1bf3dcfcdafa7f70813f1ad0f3a503128b3160bc6b55b5f484977"
+    },
+    {
+      "file": "scripts/lib/live-state-lag.mjs",
+      "sha256": "6b552b357cfd25367bca325854df423d3e71da1e7236510d00c8733550eee68e"
+    },
+    {
+      "file": "scripts/lib/media-profile.mjs",
+      "sha256": "91510c2423c012361dc5c5ca4f6d88f5e10cbf2dfaef90141fe95da70d6f89c2"
+    },
+    {
+      "file": "scripts/lib/media-quality-gate.mjs",
+      "sha256": "936ce6ad535cc7ce8b4fef8e3749227608c3af3ffb24f416487623a8f9a921f8"
+    },
+    {
+      "file": "scripts/lib/medium-quality-gates.mjs",
+      "sha256": "a40ac6c655d91124ef70ddc6e1e38ca3f356d740d7cd622d9d523ba9ec83c10c"
+    },
+    {
+      "file": "scripts/lib/model-router.mjs",
+      "sha256": "74c2206d5407d19dbb94bfd3d3be3a6a19a5691e97738825bb980ff07d4a11e8"
+    },
+    {
+      "file": "scripts/lib/pending-queue-lock.mjs",
+      "sha256": "565b2eafddd36a1ffdadfb318c8f0c88d9462a7c338ffd27de640fb86c160e66"
+    },
+    {
+      "file": "scripts/lib/process-tree.mjs",
+      "sha256": "50f2e46d6f30367bee7ce8234ee4cce6c79356e6d258b36d71d42f41845a7f5b"
+    },
+    {
+      "file": "scripts/lib/project-profile.mjs",
+      "sha256": "6a438e08faeea7477b51851492515ab33962c2135d9c1317fdb90b75f0cbcb3f"
+    },
+    {
+      "file": "scripts/lib/project-status-contract.mjs",
+      "sha256": "b5d730749748667d8840f765837cbcebe75cd3a53272b80fc5064a2234a4907a"
+    },
+    {
+      "file": "scripts/lib/proof-source-manifest.mjs",
+      "sha256": "3cd8a910e6171ccfd534c5a73720a8e68a9d5721b4e1b549f3adcd07df8b7823"
+    },
+    {
+      "file": "scripts/lib/propagation-ownership.mjs",
+      "sha256": "61c61f66a59f50c1cf0d9dc1f8534211ee4d8207479ab3fd5e650348f513bc7f"
+    },
+    {
+      "file": "scripts/lib/protocol-scripts-manifest.mjs",
+      "sha256": "be8c24676d58cbc1b3456eb21caed76eeb6715f0ddfdf542532d20f5621f4a2d"
+    },
+    {
+      "file": "scripts/lib/public-chrome.mjs",
+      "sha256": "e70334f806b273d72501cde15d3cdbffe00a67cb43aff8b03196485997fa4ca0"
+    },
+    {
+      "file": "scripts/lib/public-claims.mjs",
+      "sha256": "0edb9ff54e427b99b06e4c1d7c837fb669e9063a584ec9c6c86fe3a342ad1ea4"
+    },
+    {
+      "file": "scripts/lib/public-footer.mjs",
+      "sha256": "25eaadfb95e3c8439e58b76667cca06a15b1e05874b90587ca3a3f4f3a78f9b0"
+    },
+    {
+      "file": "scripts/lib/push-committed-secrets.mjs",
+      "sha256": "63bbc784b3a2243ef15122252d8d193ebe10f994a6fefbc7723113483e5b82fd"
+    },
+    {
+      "file": "scripts/lib/regenerated-surface.mjs",
+      "sha256": "8aa782289fa5034eab5aef502f046c5c57370b0b64a07cf605797f112db5a916"
+    },
+    {
+      "file": "scripts/lib/release-authority.mjs",
+      "sha256": "8992d701d8aa7c22cdf0255ead311f37e64ec420d686857dbaa7881ffb8e7668"
+    },
+    {
+      "file": "scripts/lib/release-candidate.mjs",
+      "sha256": "8429a0752220d3b65e66a8ff860c2f1fff3aaeb3270014c53b8631980030e20f"
+    },
+    {
+      "file": "scripts/lib/release-truth.mjs",
+      "sha256": "11d63d6a7787d93cfdb372d565cd425b0b6c569991ad1d452b04ecdc21edce05"
+    },
+    {
+      "file": "scripts/lib/responsive-evidence-aggregate.mjs",
+      "sha256": "ddf888a1c3b2cce263c629b3a11cdb6af63ba19b17572a29869e3994a407891e"
+    },
+    {
+      "file": "scripts/lib/responsive-evidence-contract.mjs",
+      "sha256": "216bc2ddadda4c7a86f795b084572a9e4171d3d5b08f375a6827fce5e07c9717"
+    },
+    {
+      "file": "scripts/lib/rotate-ledger.mjs",
+      "sha256": "dfaf70d8037fd7d613377eaadb5ce723669655ea0cef4e0a3eb17dcd0d148c39"
+    },
+    {
+      "file": "scripts/lib/safe-spawn.mjs",
+      "sha256": "57b466cf2a5f8f61d1a150447b6ed2b5b6bb60367ee2ee63029d885bc63ffb4f"
+    },
+    {
+      "file": "scripts/lib/secrets.mjs",
+      "sha256": "9b14b366b95ea707487f0c1be36ed8d72d01a9d1fb6f91150a8fe8144cf3843c"
+    },
+    {
+      "file": "scripts/lib/server-source.mjs",
+      "sha256": "8d7c71214e4a5913f79a3cfd73ef8a50da979db86c3678306984ee59e438482d"
+    },
+    {
+      "file": "scripts/lib/service-worker.mjs",
+      "sha256": "aab6566c2bb957f4074cdc9c0ed857588ecae8cdde5be321b267b0242ea999a9"
+    },
+    {
+      "file": "scripts/lib/session-authority.mjs",
+      "sha256": "e7691e25c039eb5ecc6ac98eace748f4f2a12e68d54652eecc31b449bc8d59c1"
+    },
+    {
+      "file": "scripts/lib/session-beacon.mjs",
+      "sha256": "36def22543cc10b2d19019202e3bf5781e743eec14512233540132f24b2f0acb"
+    },
+    {
+      "file": "scripts/lib/session-economics.mjs",
+      "sha256": "2943f04a1cdf95466fd82e770673aeedaefcb0fcf799716fb7fec191310868f4"
+    },
+    {
+      "file": "scripts/lib/session-floor-items.mjs",
+      "sha256": "7283404e20919cc2aec802596d5d0cdd90f3400c15133436a18e544456c5a77b"
+    },
+    {
+      "file": "scripts/lib/session-identity.mjs",
+      "sha256": "798469858a7f9134375f3695e6d7181ad7562b82efa5dc103822ba602d838eb7"
+    },
+    {
+      "file": "scripts/lib/shard-proof-sources.mjs",
+      "sha256": "a5edcb4d5dcee75c6c63669fa380ce1410c3f34bff697f0cdd53982a525360b6"
+    },
+    {
+      "file": "scripts/lib/shared-policies.mjs",
+      "sha256": "a6bb47586badfc4972c73a5a1b083c7db101d517e60a59be23e2f6e1e9b3b96b"
+    },
+    {
+      "file": "scripts/lib/sil-categories.mjs",
+      "sha256": "8b26cc2a3f3f234939deb1855fbf8b25a3c30963e50cc7495e1a103e7e629be2"
+    },
+    {
+      "file": "scripts/lib/sil-forecaster.mjs",
+      "sha256": "91fb3fe9ce607d024892a183898d8155ab545d6065a1c6e1aec819b442d6b301"
+    },
+    {
+      "file": "scripts/lib/sil-ledger.mjs",
+      "sha256": "831d9e1677bef806bc0c378cdfe00d4d5d6226575956b10af0006f7247846b3b"
+    },
+    {
+      "file": "scripts/lib/sil-v6.mjs",
+      "sha256": "5920aa4c38ce75d05ed30eb057b3761a76afbaaf465ae189cf96ea48ad400165"
+    },
+    {
+      "file": "scripts/lib/simulation-methodology.mjs",
+      "sha256": "e67eaa469cc0c970c5c1bffa589254d494948370ccbe2e106d08e8ce500c934f"
+    },
+    {
+      "file": "scripts/lib/site-stylesheet-subset.mjs",
+      "sha256": "792da8756ac2135339931eeabb7b909e8a143ba7730324316b7e3863fcd4b04d"
+    },
+    {
+      "file": "scripts/lib/skill-brief.mjs",
+      "sha256": "ec0baac8ef3c4c79399869f5d4f4a3037b38460b7c66e286942e30a8fda5c774"
+    },
+    {
+      "file": "scripts/lib/skill-cost-ledger.mjs",
+      "sha256": "57251f38765276e8f46b04d8c7ff7425d07fb90a419756771f0e1c65e88c1194"
+    },
+    {
+      "file": "scripts/lib/skill-profile.mjs",
+      "sha256": "5af0e65a92ac10df7eb7adbe6f6a612b581eb1aafa61e8c1fe1be22c160c27ba"
+    },
+    {
+      "file": "scripts/lib/skill-trace.mjs",
+      "sha256": "645710e50ef35e8d2cf86da8e7f8f4e9888188b4bb7ae8f27bc0e6fff47155d5"
+    },
+    {
+      "file": "scripts/lib/spawn-failure-cause.mjs",
+      "sha256": "36ddb395f2fddf259bdd12d3ffc21e96a5e3d902bc2e357230cf3bb620766f2c"
+    },
+    {
+      "file": "scripts/lib/spawn-resilience.mjs",
+      "sha256": "2f11f841ab8674efe1884c16f64fca069da909d40301d88007b2d583b9aedb9d"
+    },
+    {
+      "file": "scripts/lib/sport-conformance.mjs",
+      "sha256": "5e705fe20564e4aac12fbb3d25264154f8765eae859da8c137ff9618700241af"
+    },
+    {
+      "file": "scripts/lib/sprint-runner.mjs",
+      "sha256": "98b351be67b2aa2ce4c5522d5e3e008dc6bbced6e10ac56bf6114769df4a7630"
+    },
+    {
+      "file": "scripts/lib/startup-authority.mjs",
+      "sha256": "ba5b8655e63eb5cc4d8ad5a753d494ca06a48300742fff78f2b5df1f71c84410"
+    },
+    {
+      "file": "scripts/lib/startup-sil-truth.mjs",
+      "sha256": "626a48b67a637f9d32362ee335e2d4d716261cf49318da5a7aa5085dda894f43"
+    },
+    {
+      "file": "scripts/lib/startup-test-evidence.mjs",
+      "sha256": "1b760ecb15c12e79be3bec53149c10da7f8ff264bdf2ae0aa3097b7b615e2d87"
+    },
+    {
+      "file": "scripts/lib/status-transaction.mjs",
+      "sha256": "37dea0bbb5de262c3e23e5583b8e6cc145c109985e472a2ebe4d72896821aa4f"
+    },
+    {
+      "file": "scripts/lib/stranded-closeout.mjs",
+      "sha256": "304c9a5f1b277e7b8122dfbc3b68ae35965edab4b85943e76fd7cf49e68768f8"
+    },
+    {
+      "file": "scripts/lib/strict-number.mjs",
+      "sha256": "a8e159622633e66316f262e7e608e650bf06bfb0f9db9b0c643df72413ecb75f"
+    },
+    {
+      "file": "scripts/lib/studio-state-dirs.mjs",
+      "sha256": "649a31b349a22200e9d12cee1fdbd399f96811cd57e57b83daf6d8a1f62dc4c8"
+    },
+    {
+      "file": "scripts/lib/suite-preflight.mjs",
+      "sha256": "65165e3baa5cb4a0115f47a78d0c1df6b06ef5c91c9e07bf4d4fe3f63186bcc4"
+    },
+    {
+      "file": "scripts/lib/suite-status-write.mjs",
+      "sha256": "f612eb390dc8a438dc0fb565f873088f37bf60cbb9d757402f9aede780a38671"
+    },
+    {
+      "file": "scripts/lib/suite-tree-purity.mjs",
+      "sha256": "6dba7e74412f4ea09f35e9da7eb6cebe123cfb3fa6cc24cc99036d3443c1b1cb"
+    },
+    {
+      "file": "scripts/lib/suite-window.mjs",
+      "sha256": "e44e516671fd2b7bfb19ecd81086dee0dbca15d35e9f07d2dabdb7af93edc0de"
+    },
+    {
+      "file": "scripts/lib/task-board.mjs",
+      "sha256": "3996f962fe3be6c1292c14bde3be0419111613c414cb7b1a69e9f2bfbaf0d4b5"
+    },
+    {
+      "file": "scripts/lib/test-discovery.mjs",
+      "sha256": "55391a25979778f4df0e70b567951b2310a3861dc45afec675b62f751c9d68d3"
+    },
+    {
+      "file": "scripts/lib/test-duration-ordering.mjs",
+      "sha256": "e66faacb27445e87567f1366278a854191582499ce33db0fc16ec0f1836af34e"
+    },
+    {
+      "file": "scripts/lib/test-file-timeout.mjs",
+      "sha256": "0e1a92fea58eb2f2b92cf7ccf84a58da538326434c7e8359f6377286fde8dab9"
+    },
+    {
+      "file": "scripts/lib/test-live-state.mjs",
+      "sha256": "8b190b5c82ccea5ad66a41837eae844f52f8ffa62a31fca2ed6cc10b551f7df4"
+    },
+    {
+      "file": "scripts/lib/test-progress.mjs",
+      "sha256": "13ef6916c98c7c40dd15146b0b6a144dc7b95d6e6adbfa6e2abd13ebacefd182"
+    },
+    {
+      "file": "scripts/lib/test-proof-reconciliation.mjs",
+      "sha256": "8ade033d96a6cc77e3834022c3565a56ffa2f4a45b40aa22cf499e800141ee22"
+    },
+    {
+      "file": "scripts/lib/test-receipt.mjs",
+      "sha256": "03ad400c65794f41e48d388222c4f5b66f7c5771914c5b656ce76406603ef843"
+    },
+    {
+      "file": "scripts/lib/test-sidecar-summary.mjs",
+      "sha256": "90b9d9b69f086526a415901228cff1744d41aa06bcfa27d8f60eb13f6f31d32a"
+    },
+    {
+      "file": "scripts/lib/test-signal.mjs",
+      "sha256": "0e967022f6f6b11d18724d9b0a647aa8b648e79b4eadb0a9e63e85f9ad9cc222"
+    },
+    {
+      "file": "scripts/lib/token-cost-tier.mjs",
+      "sha256": "4fd5d7472ab003cd4e28a6567f7b077d80f28a9ceb16bec1da8bfeca978f2ca1"
+    },
+    {
+      "file": "scripts/lib/tree-residue.mjs",
+      "sha256": "91e9057166e1893379b4cbdb1e3700cdabcc6e798b1d2b4d543423e204028326"
+    },
+    {
+      "file": "scripts/lib/turn-classifier.mjs",
+      "sha256": "d9d0011f99abe5b142e49de87cb59065137a3eefee063d394a9e83321e3fe27e"
+    },
+    {
+      "file": "scripts/lib/vault-client.mjs",
+      "sha256": "ba4d1b2368a3ba0e0dfb2547b56e6b3eb59cda888461b7502c6fe673761824d5"
+    },
+    {
+      "file": "scripts/lib/visual-blocks.mjs",
+      "sha256": "de3b081097c982c9e9cfd8fbcec53e73d8374e7fc9ab432861b7622b886a425d"
+    },
+    {
+      "file": "scripts/lib/visual-game-receipt.mjs",
+      "sha256": "04845adb7def2c8a611756630a3f24ca00ae8cbb56dc772e9ba1aa384854960f"
+    },
+    {
+      "file": "scripts/lib/write-project-status.mjs",
+      "sha256": "11606282cec0cf12aeebf3ebf3404a72fb027423890c418487535b6a0b55b879"
+    },
+    {
+      "file": "scripts/lifecycle-coherence.mjs",
+      "sha256": "1bde5ebb1e2d8222be08ee62b82c69505d8f71655000f060642cb745dbf68ee4"
+    },
+    {
+      "file": "scripts/mark-plan-mode.mjs",
+      "sha256": "947edc57df32bea4e93c43f4971747a51cf9762f4a7a62f73810cef074b0b7ef"
+    },
+    {
+      "file": "scripts/measure-hosted-performance.mjs",
+      "sha256": "e83b8aed3b5eb67c66258112efca8370f86d82dfbc0dab2e240602792df411d1"
+    },
+    {
+      "file": "scripts/ops.mjs",
+      "sha256": "aa5322658bc35dd95be121ec11edd8448bc9aba7d58ed4c5dec2e7b8844c6156"
+    },
+    {
+      "file": "scripts/paste-credential.mjs",
+      "sha256": "1708fa9f5b1cff10518f04f98c87ac4992d6b74e98ba8dd05d06122223e77324"
+    },
+    {
+      "file": "scripts/probe-capability.mjs",
+      "sha256": "87f053b6236af36ff564cb0489bf1ce051776cf40777bbc82ffcd4ad1707253f"
+    },
+    {
+      "file": "scripts/probe-position-balance.mjs",
+      "sha256": "f62d6d954f14e793e875e79fa85cf02b55d917445f241b90141fc25af9d0e284"
+    },
+    {
+      "file": "scripts/reconcile-release-authority.mjs",
+      "sha256": "4f9c8b301d6fb2436f32ecce0e5cc0aada8ea1f7696a6be9f173b5d0b1807437"
+    },
+    {
+      "file": "scripts/reconcile-release-truth.mjs",
+      "sha256": "ec2682f1619d9893b630628ca41ac8b52a102aa359e6dc6aa10e1b3a9c76ff59"
+    },
+    {
+      "file": "scripts/reconcile-staging-authority.mjs",
+      "sha256": "1901f546200669570c1354f47557ce648b46ba5be5e006b3f6e4f32cb32bae35"
+    },
+    {
+      "file": "scripts/record-review.mjs",
+      "sha256": "fb0f63b8484047c6103e79a57c893f7159c459dff545349889bf3f72330f2da1"
+    },
+    {
+      "file": "scripts/record-skill-cost.mjs",
+      "sha256": "d8d02036ecf4d6ab18ad0d93914b095c39b931eb496d1cab77ba20d645030cde"
+    },
+    {
+      "file": "scripts/refresh-test-count.mjs",
+      "sha256": "54f864852e78641fdb02baef2aefdeb7a524c270794904e13c8cc4a451820fcc"
+    },
+    {
+      "file": "scripts/render-audit-md.mjs",
+      "sha256": "bbaf5810c4e445dc1ee3f1cded808b6b9211adfdc4bc43bf2f35691984646a98"
+    },
+    {
+      "file": "scripts/render-closeout-board.mjs",
+      "sha256": "7d9375ef0a81b85106b5c4c530997538113ce671ef1f28113966f930e9b738cd"
+    },
+    {
+      "file": "scripts/render-closeout-brief.mjs",
+      "sha256": "e233c54dd5fa39ffdfa49db890b2a0b7b96851028a86ab0d595eda41bb317f46"
+    },
+    {
+      "file": "scripts/render-closeout-checklist.mjs",
+      "sha256": "4cd980e078f9ff16102cc7e93be2dcbe89877a1b2f3b9d1139e49d9c1df62928"
+    },
+    {
+      "file": "scripts/render-sil-rolling-status.mjs",
+      "sha256": "71ad77dbe0ea0cb8e0b18f5e4989ac9422d52a13dc7582829578f42941510b65"
+    },
+    {
+      "file": "scripts/render-startup-brief.mjs",
+      "sha256": "28cc691d682c9bb55504fb82947a2683f7c210ced09e55f007108d56d6e113ba"
+    },
+    {
+      "file": "scripts/responsive-evidence.mjs",
+      "sha256": "8ce04f953ffe1503e95afd77881a054949833e0488919b689631dae1f127ec8a"
+    },
+    {
+      "file": "scripts/run-test-shard.mjs",
+      "sha256": "836eba7b4f2c3be064395e8f701c727974b8b5422a933808ac03446ae246b9d9"
+    },
+    {
+      "file": "scripts/run-tests.mjs",
+      "sha256": "6a19d3f7daaf63a6595bcb21fee85680c32303596deeef4267e1d0835df7bcad"
+    },
+    {
+      "file": "scripts/sample-codebase.mjs",
+      "sha256": "e5ba15e964e83afedf561d3f2a06da73fad10cd78a61ecaa5cde6f4b476888c5"
+    },
+    {
+      "file": "scripts/select-contract-tests.mjs",
+      "sha256": "bda95849301453cafc6973520c720da7d5e37e5479060a0d03c16d997c872fc4"
+    },
+    {
+      "file": "scripts/session-beacon.mjs",
+      "sha256": "0ab1cdc74b227d66bee2c8651eb0595e656635901c2aa65368d104d09429daf0"
+    },
+    {
+      "file": "scripts/session-floor.mjs",
+      "sha256": "3eeced4ae6aa0326d8b8bc6efbd1c31e3f4e4ed10e5bc60ced6c25a57d0ddf04"
+    },
+    {
+      "file": "scripts/set-active-skill.mjs",
+      "sha256": "c8a0ffe54fe36136a3a07634c5a705779e0dfcada25e2ddd0bfca17c2b2a5170"
+    },
+    {
+      "file": "scripts/smoke-pages.mjs",
+      "sha256": "f8c0aa4712c321a6f7690ef29d29e2ecbc1013b71f54df180c21de43c929beb4"
+    },
+    {
+      "file": "scripts/start-sync.mjs",
+      "sha256": "ba45a3b182de1cd6f903ca007e4f5050afe2a6f5e2ddb625a413feb95c6e3ca5"
+    },
+    {
+      "file": "scripts/task-slice.mjs",
+      "sha256": "b29c289a0a5498adb4c37fdbd4b07ef3786dbf39171c020fc415f69a36cc6c50"
+    },
+    {
+      "file": "scripts/test/_harness.mjs",
+      "sha256": "20fc8558fee4a1696b525b30e1b27eca27a50077a18d461c25436bdb85f7b25e"
+    },
+    {
+      "file": "scripts/test/tier2-audit-plan-preflight.mjs",
+      "sha256": "b217ede4cbe8f117ef19be62df632661dd527cba65947e42adff338605e40f2d"
+    },
+    {
+      "file": "scripts/test/tier2-release-candidate.mjs",
+      "sha256": "c4cd4457d852ed638561cebb42848710162112ea0c7caa030dcea2308cdcaac9"
+    },
+    {
+      "file": "scripts/validate-agent-dna.mjs",
+      "sha256": "6a74da9d25a4b70ea700d09c2384a8a35401b5dd224fa41ca21cb5c3f4456e44"
+    },
+    {
+      "file": "scripts/validate-brief-format.mjs",
+      "sha256": "7b307a34717ae0801ecededa0595ae3c54d06a20e2e98eeb168096bda00596e4"
+    },
+    {
+      "file": "scripts/validate-closeout-board-format.mjs",
+      "sha256": "4c9103e5dcfcd66686dd3705955865513e63043e91bf732ec714351cbdb0114a"
+    },
+    {
+      "file": "scripts/validate-skill-yaml.mjs",
+      "sha256": "d4217933f605b2433b42453307c6851d64862782667521c86844274aca4a442c"
+    },
+    {
+      "file": "scripts/validate-task-ids.mjs",
+      "sha256": "f401eac7a8262d63e70e9779725afcb9c8161d9ae46fe19db32b1c71ffa7ac68"
+    },
+    {
+      "file": "scripts/verify-cloudflare-web-analytics.mjs",
+      "sha256": "f8c3f68702c58284dacd860dabea5e92bd4f0f32a555acb1430733333786a226"
+    },
+    {
+      "file": "scripts/verify-edge-policy-application.mjs",
+      "sha256": "0c413ee6b492b67c9142f457e4fc32781450c4a1520ffc5e2fc35f4b3a6f10cb"
+    },
+    {
+      "file": "scripts/verify-live-origin.mjs",
+      "sha256": "eb253ad3fa613fb25e2e7c58c14f28d9298edfac29da7136ec670654f5a480e2"
+    },
+    {
+      "file": "scripts/verify-managed-franchise.mjs",
+      "sha256": "a2d979aa1b6e956d8e4312d7e15e3fc052c2fb15129a230889c8792169c0c665"
+    },
+    {
+      "file": "scripts/verify-plan-mode.mjs",
+      "sha256": "f50e6c346ce180d5a41785dbda9d543872c21024842e5600ffae89d4a7d84035"
+    },
+    {
+      "file": "scripts/verify-promotion-bind.mjs",
+      "sha256": "91931f689d790eb9ac68e5f3594ad1577841021a5daa08ff895ff7f2c340a09b"
+    },
+    {
+      "file": "scripts/verify-release-provenance.mjs",
+      "sha256": "55fbce7c0ed334139fb785f065cf90bee669b5087f24162f552df36f23d34872"
+    },
+    {
+      "file": "scripts/verify-staging-receipt.mjs",
+      "sha256": "6a54d4e30a0ecdd5b707329aa91acede37adc40b894a8d76f9e7abdbc11ffe37"
+    },
+    {
+      "file": "scripts/visual-qa-retention.mjs",
+      "sha256": "fee468f75fba2ed3a9c08898be65ee53fdebf9268ccf0baf2f9cd5ddf0e7f38e"
+    },
+    {
+      "file": "scripts/wait-for-candidate-ci.mjs",
+      "sha256": "3534595e29dfb3db2624036a7c2d4b5dff2a7f69f06306d6f6b43cc5f0f50635"
+    },
+    {
+      "file": "scripts/write-session-lock.mjs",
+      "sha256": "7e0ee46d174daece21971ae3ce91eccff4bd0cccf9878bedadc6e363ef1f318a"
+    },
+    {
+      "file": "scripts/write-visual-qa-receipt.mjs",
+      "sha256": "c7b0fd792ede93961f994fef4d08eb201a0672bb2122d821a5b7e451949eafd2"
+    },
+    {
+      "file": "src/adapters/persistence/browserSaveStore.js",
+      "sha256": "b41e37dfaf8cc7328efa603ac05aacddf4b7fbad1be3f98954b42e67dda81353"
+    },
+    {
+      "file": "src/adapters/persistence/fileSaveStore.js",
+      "sha256": "c068e5476f3a7e4e5de5a4c657bd71510674a176ea499ce059f872b8db1e8d23"
+    },
+    {
+      "file": "src/adapters/persistence/hybridSaveStore.js",
+      "sha256": "a39c082678bbf4fcd505b8411cdbb32bb5c03aa8d96333099c7dde19e9bd464f"
+    },
+    {
+      "file": "src/adapters/persistence/indexedDbSaveStore.js",
+      "sha256": "d025bb91e8c2c09e5fdd00df36499198b2850f64418158b19d116c5cc91221dc"
+    },
+    {
+      "file": "src/adapters/persistence/jsonLayouts.js",
+      "sha256": "ad74c2748791f529e7d9b49851dca246be5c666a5a11fe2a561b5e633db4f435"
+    },
+    {
+      "file": "src/adapters/persistence/rewindRetention.js",
+      "sha256": "fa45f931976f6b1ac4697fa75e54db092a75f1b2aef89f9d104913fb5822899a"
+    },
+    {
+      "file": "src/adapters/persistence/saveStoreShared.js",
+      "sha256": "8881f866cae3ee2e4d5ba0a6706453dcaa87a4719b5f0967a646c1d13394f8da"
+    },
+    {
+      "file": "src/adapters/persistence/snapshotCodec.js",
+      "sha256": "15e0996f3b8660a8f144d1f0f9e9e54b4201ea88de2e4dfa2e1eb3a53c270903"
+    },
+    {
+      "file": "src/app/api/localApiRuntime.js",
+      "sha256": "41a53b4da289cd31f4b07d07e471dbd0fb5a5dae3a79fcc41d4d373e559346d5"
+    },
+    {
+      "file": "src/app/devCors.js",
+      "sha256": "d449fd89df9e4b0ea06281db0d913db3ce0ab21d0b47239ac2c84930fb8f4d3f"
+    },
+    {
+      "file": "src/community/aggregateCommunitySnapshot.js",
+      "sha256": "523e76c32cb5bac43a9cfec4b290f2f9c563960ecdb0064d833be1be67af9809"
+    },
+    {
+      "file": "src/community/challengeContract.js",
+      "sha256": "07cb4b2386b68d2edd90e517a4f69c5f9f5d31369cf8613f4c533a1ed1c04f5f"
+    },
+    {
+      "file": "src/community/communityStore.js",
+      "sha256": "94d2d975f6b5ed3f491d409aa157d95672451b9de9f18d935c6aa2f4fb7666c8"
+    },
+    {
+      "file": "src/community/eventContract.js",
+      "sha256": "98d9501c64fe206481d070c657f38c5236835ae6ef71469c640db8b4b7ddd909"
+    },
+    {
+      "file": "src/community/extractCommunityEvents.js",
+      "sha256": "d12f9a19aef23dc7d6e52a49ce7e0c8ca59dfbcfac8c6861d017840900740ec3"
+    },
+    {
+      "file": "src/community/feedbackContract.js",
+      "sha256": "5ff4aad5534914d094077dc52e06c3f37ebbb03c1fe3267d37432880cbeb22c6"
+    },
+    {
+      "file": "src/community/humanCheck.js",
+      "sha256": "e10d978f00e1e69edfcce309ba03b007b206b818de44cce59e7e7be83a3a4a35"
+    },
+    {
+      "file": "src/community/pulseContract.js",
+      "sha256": "932142f0170be9357a8508a82788887a50951632f8840265f9eaf3e6cd95fe07"
+    },
+    {
+      "file": "src/community/server.js",
+      "sha256": "afa3e9589411b210fb66430d9a24d545bf7b2da34d865c41aadd3e9d477c177f"
+    },
+    {
+      "file": "src/config.js",
+      "sha256": "aef7fa9a74de17414e4a7adb200d4556bf8638de409d76d595b1fd12e4585e5d"
+    },
+    {
+      "file": "src/config/leagueSetup.js",
+      "sha256": "323d6d4f2319ee34ee2eeb469a4b0afa57e81fc51baaeb725616338d6ec7260d"
+    },
+    {
+      "file": "src/data/nflElevationSalary.js",
+      "sha256": "ba5e378c60627a7bf9ffd8be8e4833c903d2f941c833d620dda98bc102b84b0e"
+    },
+    {
+      "file": "src/data/nflEliteDensityBaseline.js",
+      "sha256": "99719bf9298ce2a5027a831bbb0956b196d4a03c6ccd3e97e75766f41cc95f9d"
+    },
+    {
+      "file": "src/data/nflPostseasonSalary.js",
+      "sha256": "fcf4c04325de0ddfb926881a876c6213af29f1d456d32e14e267f3440a6a9267"
+    },
+    {
+      "file": "src/data/nflPracticeSalary.js",
+      "sha256": "87a9ceaf9dc9009c595889ca7b602c81fdd0fc43c53b8b2c4f878af3a7299a54"
+    },
+    {
+      "file": "src/data/nflSalaryCap.js",
+      "sha256": "c0f32cc7f21707c7812eb4bad2394ed9d9b1b33a74a09bedef203e1c6a73f40d"
+    },
+    {
+      "file": "src/data/nflSalaryMinimum.js",
+      "sha256": "4ead3c363a28e537dc49076f7c1a33b9055afc140116d92a8e78d5fc637f7a44"
+    },
+    {
+      "file": "src/data/pfrAdapter.js",
+      "sha256": "1813bc06622043df34c7ba1c5694c0e395e1f685a6f3223e4853c4af857fb109"
+    },
+    {
+      "file": "src/data/playerDemographicBaseline.js",
+      "sha256": "cc25ff5a65990b33aad5881bbc6f5ba1eea69b2350aacf3859217d3765afc294"
+    },
+    {
+      "file": "src/data/playerFamilyHeritage.js",
+      "sha256": "2b016c14dd6098bbe98c476a9a0084f5dbb91ea057aa885be898595684bcafe8"
+    },
+    {
+      "file": "src/data/scripts/buildOfficialNfl2025Baseline.js",
+      "sha256": "a549e81b0c1319198b5f0e6ddbcc5f944cd449a232c16b74056ff8a0e9ed645c"
+    },
+    {
+      "file": "src/data/scripts/buildRealismProfile.js",
+      "sha256": "1c67ee84213eb6e9ad6a0bfe6d0573a381f601d812bf9c510543f9919a416c10"
+    },
+    {
+      "file": "src/data/scripts/buildStatmuseBaseline.js",
+      "sha256": "b8c0e196fd53dc58c4e9aa5f5a8e520e0d1f82c0d5a64a795fc8b01b2caad5fa"
+    },
+    {
+      "file": "src/data/scripts/pfrEtl.js",
+      "sha256": "9981c85f51dbdf8a95c3c523c7cf66e6c66427ffd9457bd7eb5eb88313569f74"
+    },
+    {
+      "file": "src/data/scripts/verifyRealism.js",
+      "sha256": "2377ff90b70680e138fc4dc3cedd3721ecb5aaac239cc13205cc2fe527459fae"
+    },
+    {
+      "file": "src/domain/activeInactiveHistory.js",
+      "sha256": "d523bc4d3925a9931337207bdde4672c5cebcbcf1ca8e87a3d741e7aaceb1f50"
+    },
+    {
+      "file": "src/domain/admittedInjuryContinuation.js",
+      "sha256": "6797888f7e71b09677975a7e16a359e2fa417625367d6e0d0faa5fd80513aed2"
+    },
+    {
+      "file": "src/domain/admittedInjuryPayroll.js",
+      "sha256": "094c73eb04d19b4f36a28c0864d6950af97a6f395ba3401bb54dcfe58dd8ea48"
+    },
+    {
+      "file": "src/domain/admittedPostseasonRecovery.js",
+      "sha256": "2fcc9ae6fdcb4d91baeb8df2cc667490934066f7f4b2b5c2113c6cb7d3eeecfb"
+    },
+    {
+      "file": "src/domain/annualElevationInjuryResolution.js",
+      "sha256": "6f62481afa07315cab10d9391d5f6b3fdfc970d5e8cd5b118b2cf14b655e26da"
+    },
+    {
+      "file": "src/domain/attributeCategories.js",
+      "sha256": "ce8063dfff5b4c4b54a672ef625c85c53fc59497e0081ab9af4b97df9566afd4"
+    },
+    {
+      "file": "src/domain/bodyProgram.js",
+      "sha256": "fd4950ccd36c34100f6ad23bc087ff94b04fbccc8273d9601c7dc54cf49a117e"
+    },
+    {
+      "file": "src/domain/capCarryover.js",
+      "sha256": "de0824f3edb85ad66491c010a5ca8c1df93f398cfc35e9f495aa33ed12308524"
+    },
+    {
+      "file": "src/domain/contracts.js",
+      "sha256": "e874ca544e4725a627113b1ea7e7147558f4a5953b392962667f0d774b720df7"
+    },
+    {
+      "file": "src/domain/developmentEnvironment.js",
+      "sha256": "b581802b2ae0c740c256b0c79adf463ebdb3bbd6fdbc1c481902a0a0d98e48a1"
+    },
+    {
+      "file": "src/domain/draftCohort.js",
+      "sha256": "02c84980926cfbe6d9976d6dcf3f35c76bd9c01e6fe9a5cfb805bc042050b8cf"
+    },
+    {
+      "file": "src/domain/earnedPracticeCap.js",
+      "sha256": "4076592967650994bf7895e132ee9a9f92c90bac9287e0a21f0f9f4ed91187a4"
+    },
+    {
+      "file": "src/domain/elevationInjuryPay.js",
+      "sha256": "bbfea859508c404864d9362b73a4afbdbc20bb81bd13c337b5c88db0403fd02c"
+    },
+    {
+      "file": "src/domain/facilityInvestment.js",
+      "sha256": "ae3d1805d056ec4fdb5079336367d6814f319a4e8f073170cea753d58938c6eb"
+    },
+    {
+      "file": "src/domain/footballGameReference.js",
+      "sha256": "4c8e8b9b2d827807ec7b7798a4bd6710e7e99d85ab5eb3f8fd78bf323bdc157a"
+    },
+    {
+      "file": "src/domain/injuryClaimNegotiation.js",
+      "sha256": "3bf9a66372ef6fc95ea1abd2e1c69c600071e0efc96ee09d23b7e45bfc359ce6"
+    },
+    {
+      "file": "src/domain/injurySalaryClaims.js",
+      "sha256": "90bbe003eb519d59156716b0b85a2c6d85930822e5db06c567e9bb3a8fddd482"
+    },
+    {
+      "file": "src/domain/leagueIdentity.js",
+      "sha256": "ee14173fa1ea30bb67968d3566b665224d2efdbcbf995009e5d3aa97e41b0c40"
+    },
+    {
+      "file": "src/domain/livingPotential.js",
+      "sha256": "5c1d0a367ae07a541f5dedadaec5267203bc6fbdafffba759787f92ce7957ce9"
+    },
+    {
+      "file": "src/domain/offseasonMedicalCalendar.js",
+      "sha256": "d6fdb4ec3663efc80c75fc4aa840403c0ae7137b2c540de447e53fe06de16861"
+    },
+    {
+      "file": "src/domain/operatingStatement.js",
+      "sha256": "1db31770b675d875f8bbbbd5412793b258a9fdd47ce83dbef9274a9aa80dc381"
+    },
+    {
+      "file": "src/domain/ownerEconomy.js",
+      "sha256": "fcf17ea60adf2fc16d93c23807d00ac16999d038e87ae0d2a3da4b38920f30ec"
+    },
+    {
+      "file": "src/domain/pensionService.js",
+      "sha256": "9cf7c4c4110f08bedc61b669bd32005d6ad6c067e441fb3cd88e5615071c7015"
+    },
+    {
+      "file": "src/domain/physicalProfile.js",
+      "sha256": "464704d1cda451572501797166d36311c1081441b915399af28fb47836bcc7ca"
+    },
+    {
+      "file": "src/domain/playerDemographicModel.js",
+      "sha256": "7d1f12af1ad37b8b8926b5bebce33f4f4113d7e19929d768aca40ccff59fc370"
+    },
+    {
+      "file": "src/domain/playerFactory.js",
+      "sha256": "616f136e07074d33fa64f21732f50b16c1e22ff9ca8b71f57b9dc22083db47b3"
+    },
+    {
+      "file": "src/domain/playerFamilyIdentity.js",
+      "sha256": "7a319e232c58c2c8f50477fb96d81287b2769214f2e8377010eed6707bac5d4d"
+    },
+    {
+      "file": "src/domain/playerIdentity.js",
+      "sha256": "c25aea313929cf1dd9c1890f675a754b2b1f8c501aada635afbf513bb07ff7f7"
+    },
+    {
+      "file": "src/domain/playerMeasurements.js",
+      "sha256": "68156e5be124649c7549c02dcbad706fb56dd9cbc95fc52f6bdeb0dcd1cef90e"
+    },
+    {
+      "file": "src/domain/playerService.js",
+      "sha256": "0fe0b44f6a7931ac6f980393f847c41f6a370e7e6eee0185ce4de100ade83b60"
+    },
+    {
+      "file": "src/domain/playerVisualIdentity.js",
+      "sha256": "aee4524633f194c8125221cf7af971015686716d6b7d4618d5a6f0f17cebc6af"
+    },
+    {
+      "file": "src/domain/playerWorkouts.js",
+      "sha256": "41714bb1c2f9f2018d6b13d96d70ad8af6788b66ae739e1065d3ef5c80e286d4"
+    },
+    {
+      "file": "src/domain/playingStyle.js",
+      "sha256": "375fef6702dd972c872097a269c42e91ec0530d5c1a34b07bab84390688a8e81"
+    },
+    {
+      "file": "src/domain/postseasonMedicalClock.js",
+      "sha256": "01850182d8b292c9cdec395f193a83a2bda739f86ae778c3f10499fed9a107a9"
+    },
+    {
+      "file": "src/domain/potentialReversion.js",
+      "sha256": "fe05b45e3db7c27c32f2ff9eda50e0c0213a6c158c7a7a9c8ac447eb8af54d87"
+    },
+    {
+      "file": "src/domain/practiceContractTerm.js",
+      "sha256": "c904bcd76c56d6e000c95a1fc68d04c843fbf90b839c2bfdfb9aecb5f46f0238"
+    },
+    {
+      "file": "src/domain/practiceContracts.js",
+      "sha256": "26b6420a346b868edeaba4a3ba1f10a4bab27b56ccc09579fa8c8917a20ed934"
+    },
+    {
+      "file": "src/domain/practiceSquadEligibility.js",
+      "sha256": "46bd2f55349cdb6035e5fbab6290caa6b63599d0484887325121ab09640d1e4c"
+    },
+    {
+      "file": "src/domain/preRolloverMedicalCalendar.js",
+      "sha256": "e474d4b3157835e38f4eeaa653645e821923e9bf2894ae731590de84168d7f47"
+    },
+    {
+      "file": "src/domain/ratings.js",
+      "sha256": "6bf4854d8aa7c71dc12bdc400cc6469c5bc0c2776a6f93b7b371e7c63d8a98dd"
+    },
+    {
+      "file": "src/domain/regularInjuryAccrual.js",
+      "sha256": "fd73a24e593e375ed6992e184f33dd02294476cd7e7852018159507dc4e37c98"
+    },
+    {
+      "file": "src/domain/regularMedicalRecovery.js",
+      "sha256": "190b0893fd6a499cb4f3f559a0b85fbe2509eef5fa6a137a1f49de7a38c49bf2"
+    },
+    {
+      "file": "src/domain/reserveLists.js",
+      "sha256": "8de3dc5c8c73b7c374e2301ac0e8a9d1290037bf7d274a89dcd1c8bb873016be"
+    },
+    {
+      "file": "src/domain/standardElevations.js",
+      "sha256": "972dfd39552524ea9f93da6baf4c5852914cc5d8d2740f85b4ca890207c91a0c"
+    },
+    {
+      "file": "src/domain/talentDistribution.js",
+      "sha256": "cbc4d5b0cc7ad80350c833603c6f4aebdcf173959daa10f6abda791d77f96050"
+    },
+    {
+      "file": "src/domain/teamFactory.js",
+      "sha256": "0a9b96e90ae387b07e2429e727a1306144ef4c98712339597b568cd8ebe152ad"
+    },
+    {
+      "file": "src/domain/teamLabel.js",
+      "sha256": "40b964d54436a4fc91afb83715a7fc866488fed172f5fd1d633cd7974996173c"
+    },
+    {
+      "file": "src/domain/ticketDemand.js",
+      "sha256": "397d433178d9f89e0835d84e1dc2247ef57a6c142f4be0451cc30c07fc52a174"
+    },
+    {
+      "file": "src/domain/undraftedFreeAgency.js",
+      "sha256": "8386d8e27f3b4b5823c8aedd097cbf88a966a8eaf6b3c98aebfcd3ddebbf2905"
+    },
+    {
+      "file": "src/engine/adaptiveDifficulty.js",
+      "sha256": "2fd89c8ee1bbf8ce3b0b53f1f515c25f9a9b04abd40b367d4dd566ee07fd6763"
+    },
+    {
+      "file": "src/engine/aiTeamStrategy.js",
+      "sha256": "71b9499ebfd80293e12962694ef3f269e27761ccf734702948c9c2826ba4d020"
+    },
+    {
+      "file": "src/engine/architectFocusReview.js",
+      "sha256": "dc15a4d0fdcabf3cbcea406a1e908d9aff4c347b2bc6abd7d40e7dd12648cea0"
+    },
+    {
+      "file": "src/engine/architectMasteryPortfolio.js",
+      "sha256": "c81b72ffd44e4976560699401d25fb611f1a580ab7b3718eef74cbc8f9fb159f"
+    },
+    {
+      "file": "src/engine/architectThesis.js",
+      "sha256": "9df3335ed3f76de572380d58589cdee89322d488ed2553e18de6601b87109f82"
+    },
+    {
+      "file": "src/engine/beatReporter.js",
+      "sha256": "a9ba04315cb20a21f9d0c52cc240749c1f107f723d6d51fbab9267675006a2d6"
+    },
+    {
+      "file": "src/engine/capAlerts.js",
+      "sha256": "6be318cb78060758cf1ae9f25b795b3d5ce54d6d857bfe14a8dc1725b1ffee03"
+    },
+    {
+      "file": "src/engine/capCompliance.js",
+      "sha256": "30370a229f12980503ad255d5489e4ec552fa387a593894f91a316a21f2c0168"
+    },
+    {
+      "file": "src/engine/coachingMarket.js",
+      "sha256": "c14857dbdd606a4367e726a4270d1605b0f82fd98c1da9295c8e99fe9d26d011"
+    },
+    {
+      "file": "src/engine/coachingTree.js",
+      "sha256": "11aa298893e8da144eb41a3bc25c4f73ef4dafff7ba23f4326e0a156da4d8f73"
+    },
+    {
+      "file": "src/engine/continuityLedger.js",
+      "sha256": "b6e8b08689c26158ab5baaa0c3c4e5517907b5a2f027fee3ce93b598a5047896"
+    },
+    {
+      "file": "src/engine/cpuDraftScouting.js",
+      "sha256": "c47341960868082213799cbe8694db30bab1a399b8d3f9943393182bfd95087b"
+    },
+    {
+      "file": "src/engine/cpuStandardElevations.js",
+      "sha256": "e0e0adb0bbd5c0a6a11f8e54b7c9551c6376ec382c96ab8708bf3f2ef2ca36a3"
+    },
+    {
+      "file": "src/engine/cpuTradeMarket.js",
+      "sha256": "8a78017fdf15a2f2a5c684150e83f6838fd145a0a1a0268a90a98d3caa6de8d2"
+    },
+    {
+      "file": "src/engine/depthChartUsage.js",
+      "sha256": "7a6022425e0f801c8cf2778957a66c27f41230099b43bcadc650b37723888ee1"
+    },
+    {
+      "file": "src/engine/draftCombine.js",
+      "sha256": "90ae5d9937de483c08679ed5b006047a6b8c084ac5dc1182d53df773a55582e6"
+    },
+    {
+      "file": "src/engine/facilityMarket.js",
+      "sha256": "d559760c28e95169d2534134b8e0025fa86c4693cab6bbaa4d2661b35d2ce097"
+    },
+    {
+      "file": "src/engine/fanSentiment.js",
+      "sha256": "816b3681a493f0eaa4bfe4e75e9a6a16e1ac5fb29750f71818fd76e15c51be58"
+    },
+    {
+      "file": "src/engine/gameDayRoster.js",
+      "sha256": "45a2cd077f888261ec8d6198271f3ef6e31bc7f68b77d1adaf25db392065aa36"
+    },
+    {
+      "file": "src/engine/gamePlanDepth.js",
+      "sha256": "9259c00d7e27987e39bde0d03b738344aaf72d8307d7f94b063b74f94fbac0bd"
+    },
+    {
+      "file": "src/engine/gameSimulator.js",
+      "sha256": "7abce01c1d4a5cac92400d64239bb188fa00abd775fe685058f4839a11186775"
+    },
+    {
+      "file": "src/engine/gmArchetype.js",
+      "sha256": "403bf6342211551353411038896ac1dddbb902a76886c65ab7573efcac836a23"
+    },
+    {
+      "file": "src/engine/gmCareer.js",
+      "sha256": "b15d2638332192f79ec809bc56ab003bed437c72eca564b3117c64fcb09a20d5"
+    },
+    {
+      "file": "src/engine/gmDecisionAuthority.js",
+      "sha256": "1201cd6015692af41586de3a56ef37914fcc81a9faff45a359f76851920df7b1"
+    },
+    {
+      "file": "src/engine/gmDecisionConsequences.js",
+      "sha256": "57b7e2258057306a27440c4ac1175520941540bdf3e4b69529dc3bc38d69f95a"
+    },
+    {
+      "file": "src/engine/gmLegacyScore.js",
+      "sha256": "ab27298f9025874006bf9cf31236ba34ad11d4f3735f06789ee8005c8c3b68f9"
+    },
+    {
+      "file": "src/engine/injurySystem.js",
+      "sha256": "ad9dc8f1dbf356169c413069ef2e3a95828391c85904af932c49b36f0bd88add"
+    },
+    {
+      "file": "src/engine/leagueSimulator.js",
+      "sha256": "a0829b9e01a34e7a398ba4f5925ccc033eae9526ce48f808802a663740e3c29f"
+    },
+    {
+      "file": "src/engine/matchupEdge.js",
+      "sha256": "5db513dacc629dc1b6c08dc7101149c9cc1bd99079b8d9676d0e62c5c26ac83b"
+    },
+    {
+      "file": "src/engine/narrativeEvents.js",
+      "sha256": "e3db2b41c23aeff62312b7e1bc29806c4e65528b6ac010f321da4793bbfdd6bc"
+    },
+    {
+      "file": "src/engine/offseasonDevelopmentReport.js",
+      "sha256": "471d7720dc1e5d7405cb32a3e0e9d0127ff7a0794137ecd61ef6c3d8894d9705"
+    },
+    {
+      "file": "src/engine/offseasonSimulator.js",
+      "sha256": "de3bc450f6de683146bf8234f8062d098e136f7e43389462adb7cffedd481afa"
+    },
+    {
+      "file": "src/engine/onClockTradeMarket.js",
+      "sha256": "6befec37eb896928a1fac8d2e13fc113f06fd738c9af48b6e93c44c16f3098f7"
+    },
+    {
+      "file": "src/engine/overtime.js",
+      "sha256": "76b1026e34db2abfa084c4a5047c8750d9031c72af5caf2f9ad2fc8268788d64"
+    },
+    {
+      "file": "src/engine/ownerConfidence.js",
+      "sha256": "7a68572bc612ffc8a8229c3980d5e2cba592c564211fc926767e721faa7fedee"
+    },
+    {
+      "file": "src/engine/playCalling.js",
+      "sha256": "9a16cf10342d08c3e81a0f1d1acacc765ef7fc9d794dea9d056f7156427f3c23"
+    },
+    {
+      "file": "src/engine/playerAgentAI.js",
+      "sha256": "4d27b1842115689ddd0de4f264180acd2d765e44e47118af1c8c5d5d7aea381d"
+    },
+    {
+      "file": "src/engine/pressConference.js",
+      "sha256": "b035672661939747124269fe48577d447318ebda0f31862f56f46879f533107f"
+    },
+    {
+      "file": "src/engine/pressRoom.js",
+      "sha256": "9a3acadb1eb2899afd28e9a3a4bc97d7ad5c03176ac303f77b219b75111e92fa"
+    },
+    {
+      "file": "src/engine/rivalFrontOffice.js",
+      "sha256": "8cb3e45088f7ae187b194794fc2f6b9fe8844365caf912097b93002182440e76"
+    },
+    {
+      "file": "src/engine/rivalGmPersona.js",
+      "sha256": "65a05e12f9fd8e8a405f5b524926e83cf0d4a48f788e6e59294c7d39e757a1c8"
+    },
+    {
+      "file": "src/engine/rivalTradeOffers.js",
+      "sha256": "3d2dd5e3652e77918a40b5a65acf877b1735df1c397ff382b0ecd83f50395a11"
+    },
+    {
+      "file": "src/engine/rivalryDNA.js",
+      "sha256": "be7954d5d0c3e71f5efbd9f2d9a466463a40f94d40f0734dffa2f7705c290962"
+    },
+    {
+      "file": "src/engine/schedule.js",
+      "sha256": "91a7a994aa673efcc416597f86d37d27723da6301230d1bcfa76ccb8a2f6a6ec"
+    },
+    {
+      "file": "src/engine/seasonSimulator.js",
+      "sha256": "0a4c35c296fe967bfc7d3379e1536400d8b170cab9328437781f894ce03c93b9"
+    },
+    {
+      "file": "src/engine/situationalCalls.js",
+      "sha256": "6bb5abc288c544abfbc94af009034c092f112e73a309f53600664e589a9a43db"
+    },
+    {
+      "file": "src/engine/speedrunChallenge.js",
+      "sha256": "762a3672e22c63660938c6c72923410cd9d299e59d8c53890e150c2a199a6feb"
+    },
+    {
+      "file": "src/engine/staffGeneration.js",
+      "sha256": "5c3a08775aeb8bcf208a1e11849c7d43dd01e8f5b04ceef5d00714f25c869038"
+    },
+    {
+      "file": "src/engine/standings.js",
+      "sha256": "7fdcfe91675c3651993d91b3efaeb5c8860f18703c5cf266d3f0e932603f19f2"
+    },
+    {
+      "file": "src/engine/timeCapsule.js",
+      "sha256": "8e5c44f4bd8dffd7457c7651bc8e8f45d51da14b115bdffdbca3d6fda0748f89"
+    },
+    {
+      "file": "src/engine/veteranMentorship.js",
+      "sha256": "dd8807ac9e360e29b652c3799c507a3521e7582f107075b055dc5e6774fb43e3"
+    },
+    {
+      "file": "src/engine/weeklySimulator.js",
+      "sha256": "440a40ac722a66f4864e7106fa957823690d4fdc6905eaf683864127380c7771"
+    },
+    {
+      "file": "src/engine/whatIfReplay.js",
+      "sha256": "dc4df01eed9e474960b6d1b863ee8dc5a3bbb9d818fc09aa34d7ccc76b4d9f6a"
+    },
+    {
+      "file": "src/index.js",
+      "sha256": "d764b521e6f650456fa0a4fb2bf6dc34776b045fcf0248b6add95461db9a804f"
+    },
+    {
+      "file": "src/runtime/GameSession.js",
+      "sha256": "2a7f7faa14bef7c70525d7e56587f13f3a6f9228f145fa47fe47d42760c82ebf"
+    },
+    {
+      "file": "src/runtime/advanceWeekCommand.js",
+      "sha256": "a8acef50fc3135438682de72c5d426ad1054115082a7757a771b1e32f1be14ac"
+    },
+    {
+      "file": "src/runtime/applyLeagueSetup.js",
+      "sha256": "c42e4a2fc320a2160f340f12f0f044e0b38fb9443e47954a15d49f305d93f957"
+    },
+    {
+      "file": "src/runtime/architectLedger.js",
+      "sha256": "865e1b823679b343e504ba2e1f161092286bc5a3d0a3fb29de723cef6031b24a"
+    },
+    {
+      "file": "src/runtime/bootstrap.js",
+      "sha256": "96ae7089f30ebbf7c0eb70a4484d5e110a978c8c372e144c01781323f7724db5"
+    },
+    {
+      "file": "src/runtime/careerCommand.js",
+      "sha256": "07fdbca645ac52263f559870088292b62e945cd0abf6694d1eede5caf1207272"
+    },
+    {
+      "file": "src/runtime/franchiseAuthority.js",
+      "sha256": "f620b330445a945e400be7c99aa2aa24d79ac235ae907f7e656d55a34cde7ec3"
+    },
+    {
+      "file": "src/runtime/handlers/architectThesisHandler.js",
+      "sha256": "4ff485ab93b43492730d9a27257f09aeefa62416a4871b46a91cd459572dd968"
+    },
+    {
+      "file": "src/runtime/handlers/franchiseMomentHandler.js",
+      "sha256": "dd9104a2e6597bb6276e720e50f850df23fcadb295ea050de23653d0469b315a"
+    },
+    {
+      "file": "src/runtime/handlers/tradeOffersHandler.js",
+      "sha256": "56c0c8fabe9b90678f495e1720d1b6a7cb6d20cf419be9be775b04bbf829adf2"
+    },
+    {
+      "file": "src/runtime/identityMetadataSnapshot.js",
+      "sha256": "dfc7d5afcfd0e253350c030f690d4c539c039dbc7d2c1c507bb64684156432ad"
+    },
+    {
+      "file": "src/runtime/measurementProvenanceSnapshot.js",
+      "sha256": "bfca51ab2806d7ff8f05e63d3130cae56aaec48b7406361bc60d0e87b9174063"
+    },
+    {
+      "file": "src/runtime/modLoader.js",
+      "sha256": "a91ee27ea50bec41bf2a87b104313411c95ca0a715a78936a807263ac16073f5"
+    },
+    {
+      "file": "src/runtime/modules/sessionModules.js",
+      "sha256": "5fae311b47f28f8a0cd0614fa456c6605e1407a9c1e9ea29f9d62f391790eb63"
+    },
+    {
+      "file": "src/runtime/multiplayerSession.js",
+      "sha256": "83edf347a528230f71c533cf18564350129554a3d0a551f564a52ed45a145ef2"
+    },
+    {
+      "file": "src/runtime/pensionServiceSnapshot.js",
+      "sha256": "7995f8c5de52a1df51e488f8e45329dacf9ae19a7281e3c46427e483288f3119"
+    },
+    {
+      "file": "src/runtime/persistence.js",
+      "sha256": "fd5e978e9f40995d20a92dbc2c7f4a708fa1e9ff666ede002590e4fadc29d757"
+    },
+    {
+      "file": "src/runtime/profileLoader.js",
+      "sha256": "7984d0270aa2ad8dee2dea7e8761d41d60c9d10f5b69afdc1f2ceccd6559497b"
+    },
+    {
+      "file": "src/runtime/rewindManager.js",
+      "sha256": "288c6c602f8bf34e84183bedcce5bb534bdbe38bf6e57274de4be5191b047959"
+    },
+    {
+      "file": "src/runtime/saveStore.js",
+      "sha256": "9cbccee481afa3a2ed5b72801ad89d6ac035360b1e61bbeb792294d08f58363c"
+    },
+    {
+      "file": "src/runtime/services/CoachingService.js",
+      "sha256": "b2abaab4d884b1cc700b7ba3289618bd1efd653c50053899f5e17e005535fbaf"
+    },
+    {
+      "file": "src/runtime/services/ContractService.js",
+      "sha256": "9f2309bbcd0013ad6fdac87618c575ce69417735fed37e1eeb1d69c4e4ef5b97"
+    },
+    {
+      "file": "src/runtime/services/TradeService.js",
+      "sha256": "d405436a00adb654764e3262d15f268851c1e7734ac561e3566430fe29ca0cf5"
+    },
+    {
+      "file": "src/runtime/services/index.js",
+      "sha256": "2296511ccb6da03fe56f35365409dba277f704de3099ea458b14989f4ac1a6d6"
+    },
+    {
+      "file": "src/runtime/services/tradePlan.js",
+      "sha256": "b245a3f8c32d033105e40a7bf7d4890634f6441f24215e9084e5878e95501e04"
+    },
+    {
+      "file": "src/runtime/snapshotMigration.js",
+      "sha256": "46894a2b069fb4ce3c2b54ecb1717ee893c5e9cd5d485de95f7f6bd587cb3c00"
+    },
+    {
+      "file": "src/runtime/statSnapshot.js",
+      "sha256": "5cc463a1929836c5548340ec860cc7dd858d0aa81f1fc5ca8a29c03313dcbf86"
+    },
+    {
+      "file": "src/runtime/weekResultProjection.js",
+      "sha256": "54f8dc1512afbd6dcc1dc46d8e3b884faafe9f17357444636ff026203bc67117"
+    },
+    {
+      "file": "src/runtime/weeklyTactic.js",
+      "sha256": "cd5d5db8ceba294c5196c17d0dde59282b5f6ece6a7a986a1335c524aff767ef"
+    },
+    {
+      "file": "src/server.js",
+      "sha256": "00b351ca6dee2c31cb6cc70efc91cca0655b5f2642623cafc8bda89f73f0e6a8"
+    },
+    {
+      "file": "src/server/httpHardening.js",
+      "sha256": "b319b0dd3cb9037351bb10d41165766709a084568010ae4fa9b7fa645395eafb"
+    },
+    {
+      "file": "src/server/routes/commissioner.js",
+      "sha256": "d327d9d22e79820d17e6b43ba7d5cfddeabc819868ca7dd79973ca895cec1f67"
+    },
+    {
+      "file": "src/server/routes/contracts.js",
+      "sha256": "71f10428681823c0688ca07f47f64b76ee05fbb670ef63d5027aaad23781f2c7"
+    },
+    {
+      "file": "src/server/routes/diagnostics.js",
+      "sha256": "22e3f321e10a094945f01e2706b362fc68302e8a1673ceb06ba36a965ace0c7f"
+    },
+    {
+      "file": "src/server/routes/draft.js",
+      "sha256": "5d95e66b9c5c28fb4d49ee0cb81a0ec69cafddfdcff83535d2bd259f54c3714d"
+    },
+    {
+      "file": "src/server/routes/franchiseOffice.js",
+      "sha256": "52e49d22838f18e1ab145f1d1e05f265966a1eaa0288cd38db31b6efc711bb12"
+    },
+    {
+      "file": "src/server/routes/freeAgency.js",
+      "sha256": "40fc2a1d8067cb070998a804fa296d39e77870db6144ed5bff717a08d658c934"
+    },
+    {
+      "file": "src/server/routes/league.js",
+      "sha256": "80aee2e633e6541d7152a71f29aaf1ff738d95a85a50f6ba5ff97f4213d12c5d"
+    },
+    {
+      "file": "src/server/routes/roster.js",
+      "sha256": "216c25049963196af3f55ff8281744d5d22f8d851037163ba23d37bb91ed2d84"
+    },
+    {
+      "file": "src/server/routes/saves.js",
+      "sha256": "ca8f132cfebe9822239e4468b824cc003c2797aded9520287449d6a18f703b03"
+    },
+    {
+      "file": "src/server/routes/stats.js",
+      "sha256": "984c18d74fef5f0049ce9301eb474f178a50646c6d5330a2b8cbf2dff6ce2226"
+    },
+    {
+      "file": "src/server/routes/trades.js",
+      "sha256": "6e463749f87e2695ffd61d0c8ac514a6e1f23f7c5bd56c34b6292a1b7b85c082"
+    },
+    {
+      "file": "src/sport/calendarContract.js",
+      "sha256": "caf5a986143bfbcbf5f7f9295ac36fa39cd3e81259d3c3d52874ec10f98e2179"
+    },
+    {
+      "file": "src/sport/competitionContract.js",
+      "sha256": "9f0df43d7c7801344993d3492a0012965331ab4b955f32e650704596add0cc76"
+    },
+    {
+      "file": "src/sport/football/calendar.js",
+      "sha256": "6b361650154951e960380cbea28587425aa5fb2945f771b0562455769a53cbf8"
+    },
+    {
+      "file": "src/sport/football/competition.js",
+      "sha256": "45f183fe0fbe3ae526092644abd9f0ff14e822259f00f21484411109c0bbce55"
+    },
+    {
+      "file": "src/sport/football/index.js",
+      "sha256": "b72d5900f838814b7ad04ba726d8def5e2073bd7f1c0e47bb5a7dccf0a7e1e84"
+    },
+    {
+      "file": "src/sport/football/postseason.js",
+      "sha256": "6007428021bb6258e375f4a9a7b8ac5787a0992436f155970130090fd7d6c318"
+    },
+    {
+      "file": "src/sport/football/rules.js",
+      "sha256": "334b007f5f991bb44c9f2355b1fcd9ad443605ed2d7f939613b2f6772ccc67ad"
+    },
+    {
+      "file": "src/sport/football/statSchema.js",
+      "sha256": "750b5f9882a0ece690d3c6077b3bd5224d921d3222bfcb1da7fcca7c7f85364c"
+    },
+    {
+      "file": "src/sport/matchEngineContract.js",
+      "sha256": "51b17a8052bbf0ed9e87618b20a0a940eea5aa6e6a8bf9e9bc7e278778a8fb9b"
+    },
+    {
+      "file": "src/sport/matchReadiness.js",
+      "sha256": "3046c80ccd2be7228a958f4e87f6663005217e6c34a4855ec336eca38ff10aa5"
+    },
+    {
+      "file": "src/sport/registry.js",
+      "sha256": "f5958f541d40c6b75dfe420de00061f1a336cfeb62e0171f48b9991916d3a2b5"
+    },
+    {
+      "file": "src/stats/applyGameStats.js",
+      "sha256": "cbc980c05c0d4cf600a0c8c6fbff88311197b9f05a7d49fe79f696750901f64f"
+    },
+    {
+      "file": "src/stats/approximateValue.js",
+      "sha256": "6abe8fc07159a14c2008e97108088f4965bd4678c6a68b86bff4e9bc7fc27486"
+    },
+    {
+      "file": "src/stats/gameImpact.js",
+      "sha256": "9a0f1781da1bc7ac58a87857b9603b90b9cb129fb0bcbd5451b7386110db4be5"
+    },
+    {
+      "file": "src/stats/gmReportCard.js",
+      "sha256": "ad70b0275eb9577102298045b16ab0ab97bedf0e29db57b20db7f0fcdfcd8c54"
+    },
+    {
+      "file": "src/stats/leagueLens.js",
+      "sha256": "b2171af8985982f16fce7dff6311011c7a64fb40dc237de7358b8c8edd36a26f"
+    },
+    {
+      "file": "src/stats/profiles/pfrCareerWeightedProfile.js",
+      "sha256": "1072fdb5711a28a22ecf5c0d4bbce90d1cf6e702abbdd39c57b94c84ea200eb0"
+    },
+    {
+      "file": "src/stats/profiles/pfrRecentWeightedProfile.js",
+      "sha256": "bad1cc35d2c4b5b692f9370b5ec4617b60611b3909b10abb23bb202b1be41866"
+    },
+    {
+      "file": "src/stats/progressionParity.js",
+      "sha256": "5a2463858ae535d60586e3cccfce035114fd14060697cf17663f1eb2eb805667"
+    },
+    {
+      "file": "src/stats/realismCalibrator.js",
+      "sha256": "c7b747175495c06191ecc27add45fbb25ebea64dc1c9872614559c0061f0bb32"
+    },
+    {
+      "file": "src/stats/scoreline.js",
+      "sha256": "02ce98a9d69dc0415f3c9f68e77b6b3ab7ff513ec692db62c62a033598c03c5b"
+    },
+    {
+      "file": "src/stats/statBook.js",
+      "sha256": "e891459b0012384c525d15131714e0334a072b7fe3a779152d9b272b4b735683"
+    },
+    {
+      "file": "src/stats/teamRecord.js",
+      "sha256": "45648a0f4669dc8887bd4897093e75169904e87472d3b8a035c4064a85828f51"
+    },
+    {
+      "file": "src/utils/rng.js",
+      "sha256": "f6a657984fd920ab21f879a41d82d44ca35026b9aacac3f4ac8f69f402979b8e"
+    },
+    {
+      "file": "src/utils/rngStreams.js",
+      "sha256": "5d5c225c96e274e7b764798e8929f75e720b899452ac24a38554b23ea17ad181"
+    },
+    {
+      "file": "test/action-coordinator.test.js",
+      "sha256": "937224b9f13d961ad66a6e0f5f3cdb92a26cd8691de72174199655ef8de75b4f"
+    },
+    {
+      "file": "test/admitted-injury-continuation.test.js",
+      "sha256": "b5e34596b0ca20c380a88fb5643a35bd6b49c05c8d14300ac3425eb9d0486f75"
+    },
+    {
+      "file": "test/admitted-injury-payroll.test.js",
+      "sha256": "9bb663d97896351ab2e1488e2033a336789278a8a9125b910543fdf55a8f74a7"
+    },
+    {
+      "file": "test/admitted-pension-service.test.js",
+      "sha256": "fd2a2b5a8df3a46382f8f1781cbb5d4b1914c8c23f2dc599466b52ec3efa8d9f"
+    },
+    {
+      "file": "test/admitted-postseason-recovery.test.js",
+      "sha256": "f57967421760e250a322dfd7077a32ab90e94c72e982cefda6413208b0201db2"
+    },
+    {
+      "file": "test/admitted-pre-rollover-recovery.test.js",
+      "sha256": "d2be883ed3f0279fcc632c13269abd1aedec75fd3d42c1286cc426cf4bce93cf"
+    },
+    {
+      "file": "test/admitted-regular-reconciliation.test.js",
+      "sha256": "65b394d3d6e6c8397c18eb9115c748b139f7c085de66a51db47cd1117d67f989"
+    },
+    {
+      "file": "test/admitted-source-year-payroll.test.js",
+      "sha256": "1c9dccdf1ce9193128402e42a38b263b08eb413d06d93b82e40297d9ee346c55"
+    },
+    {
+      "file": "test/advance-week-command.test.js",
+      "sha256": "5ee77d3e1f897f797f9a98d6a54ad9e4a5b7678a17c90d83aed5905f97869777"
+    },
+    {
+      "file": "test/annual-admitted-injury-transition.test.js",
+      "sha256": "d5f74da51d2eeb742ad311563a88d11d3b940aadb6f84f0ad8408dd8a180b7bd"
+    },
+    {
+      "file": "test/annual-injury-command-readiness.test.js",
+      "sha256": "33ca469fd4df06060ad7600a6791ba142047d30c54095be6e9764a6628b94e8c"
+    },
+    {
+      "file": "test/annual-scouting-cycle.test.js",
+      "sha256": "6d6c73d6b1790de4341bbe7dd485c50157e5bba694ca4c20c1473b0143b87956"
+    },
+    {
+      "file": "test/api-contract-parity.test.js",
+      "sha256": "8a3fb5fcc020e0fe0ca570d8268f26a3079f6b72d94eb463b0ac4ceaf3a9859f"
+    },
+    {
+      "file": "test/api.test.js",
+      "sha256": "7257cb780def4643eeaafe99ccf705325c0fd31b1ec5dc3ff91483eca999b9c6"
+    },
+    {
+      "file": "test/architect-cut.test.js",
+      "sha256": "ab60cf7583ecbcc9296fda8d6e45db89e0552b39b25f90a94789a2e6042458ce"
+    },
+    {
+      "file": "test/architect-focus-review-browser.test.js",
+      "sha256": "5bcae94cb5cc388a2d4c6e8eaf0c29b2c6273b5d2a300de9d37ddae547618527"
+    },
+    {
+      "file": "test/architect-focus-review.test.js",
+      "sha256": "7f4f9bb71a44938fd5873efc16851ccbb3207fee32057d40592c4b367b559a29"
+    },
+    {
+      "file": "test/architect-mastery-portfolio.test.js",
+      "sha256": "9c55eaaf5ef70b119b0f59be46c68a3d84ea43785b6e0dfcf71409598b0f258f"
+    },
+    {
+      "file": "test/architect-plan-rehearsal.test.js",
+      "sha256": "768c803777d18a6f23b0892112441abff0ae299cafdde249a86aa0721a7eb44e"
+    },
+    {
+      "file": "test/architect-thesis-browser-wiring.test.js",
+      "sha256": "88be832075a4a338dd4a62e0b1c171c1140e835d0fe3d47afd73261d0b0f4008"
+    },
+    {
+      "file": "test/architect-thesis-handler.test.js",
+      "sha256": "67d5680e631e3de30f4e23b07f36b307627e6b6461d8a3f4e18170a3f5eb0d2c"
+    },
+    {
+      "file": "test/architect-thesis.test.js",
+      "sha256": "ab38dbd7a19a3b3acb60dc36f5794d2410b04ef933b92dc10e3100848f289fff"
+    },
+    {
+      "file": "test/attribute-categories.test.js",
+      "sha256": "566c439febe3ae9d4d62be428e21cfcb27a2bedb9dc350a0dc53d608e84b0768"
+    },
+    {
+      "file": "test/audio-feedback.test.js",
+      "sha256": "aa7ff3aa126dc990611012ee43a636d3d7b56b4891507c11d18af148f332056a"
+    },
+    {
+      "file": "test/audit-completion-contract.test.js",
+      "sha256": "41c3bce63e021fb223b5f58ba4dbf4e5a5e50dd93290cd15c3ce15bfed279fae"
+    },
+    {
+      "file": "test/audit-renderer.test.js",
+      "sha256": "966f00107505ef5a0d13a2e71669cbc4b7393128764b88ef8caa80a167d74383"
+    },
+    {
+      "file": "test/authority-epoch.test.js",
+      "sha256": "05dfea5553300cd8ad6d90279577c6cac24677ae9c1a323503198aeb07baf938"
+    },
+    {
+      "file": "test/backend-ssh-transport.test.js",
+      "sha256": "6f3d311f7c3842311d5b0781d62ae725fb0bd85727097b7b0c18808336af773d"
+    },
+    {
+      "file": "test/beta-feedback.test.js",
+      "sha256": "9bddbef59e528f5cb1c0a86873c4be5ca9cba6a87670d767c2cb2b696ddd878a"
+    },
+    {
+      "file": "test/body-program.test.js",
+      "sha256": "38a4b51faa126d70a96f70bef5977015b4479c6e41a6b30d2786f6ec0bb1b1eb"
+    },
+    {
+      "file": "test/bootstrap-realism-profile.test.js",
+      "sha256": "f2f030552bbaff37679338a1ccb10d4b0fda2776b78060904829a5430c5e46fb"
+    },
+    {
+      "file": "test/box-score-presentation.test.js",
+      "sha256": "05a64a30b583642870f3304a0ef9793a66f771146e91fd9a19dc0db66a101c29"
+    },
+    {
+      "file": "test/browser-boot-budget.test.js",
+      "sha256": "70a6251a60532ddd9fbfaa850f09538c8d24945e2cb88be21c48f5048b816029"
+    },
+    {
+      "file": "test/browser-memory-scope.test.js",
+      "sha256": "3b81b14ead9824e84b6f452c69adcb15be3b1adcf3abf350994d9b99a52d1903"
+    },
+    {
+      "file": "test/browser-module-reachability.test.js",
+      "sha256": "1029993b48dc06861bfbd04f517b2876e0bf93420dc2b1b2fa62675f64b7e654"
+    },
+    {
+      "file": "test/browser-promise-observability.test.js",
+      "sha256": "c63e468296b90e43cbdd9ae18fcab5f8d54c0ea1ef9233978583a6aa76bfc8af"
+    },
+    {
+      "file": "test/browser-save-store.test.js",
+      "sha256": "4cfc1bcee0abb7006cd631e8e149fd08089fe2918f5daa788def6febc6130c1d"
+    },
+    {
+      "file": "test/browser-wiring.test.js",
+      "sha256": "7384738eaea0bd30801a0495335fcd956d395b8696cf9f16880dd35f2c358612"
+    },
+    {
+      "file": "test/button-action-contracts.test.js",
+      "sha256": "6ff50a5585bbdb5430b31041be0c6a3a915090ca01292670dbd836bc8258eb6f"
+    },
+    {
+      "file": "test/calendar-contract.test.js",
+      "sha256": "9e5b2a929105253d839bf48c4ff19506f3afff3ed34b571ccfe478cf21886bef"
+    },
+    {
+      "file": "test/calibration.test.js",
+      "sha256": "ea27b15e20ff807334a56c6624181226ced58a4f20e4793a163bac8f655ef621"
+    },
+    {
+      "file": "test/candidate-ci-wait.test.js",
+      "sha256": "8566bcb007c7cbe63be361956bc148ec142214616d96f8f29ce2856cf155318f"
+    },
+    {
+      "file": "test/cap-war-room.test.js",
+      "sha256": "fcfd636b9618a8eda5d7c5e92b63a1024fbea915b9c13b87076cf17b47745140"
+    },
+    {
+      "file": "test/capability-operations-authority.test.js",
+      "sha256": "28e99d0a0878d50db7fbed5c981041212a17ac31a2aa63d046cdd0e461e5a80c"
+    },
+    {
+      "file": "test/card-visibility-gate.test.js",
+      "sha256": "dc75918401248004e1a17841e626cfe29413470ff1490c49d47a6369267aa477"
+    },
+    {
+      "file": "test/challenge-codes.test.js",
+      "sha256": "2a87a6d729d689f0e9954e0644d6343617045636ed9faaf249b43f5954d8501e"
+    },
+    {
+      "file": "test/ci-test-receipt-import.test.js",
+      "sha256": "863102ec6dfcea94c2774331abbb464e9b3216c4c4d7af859dd003f88619b2d2"
+    },
+    {
+      "file": "test/client-diagnostics.test.js",
+      "sha256": "5429ff0ce8ac22c8148a1a94b271c5670ac298e9d2f87bbf6f76f9895cb7885a"
+    },
+    {
+      "file": "test/closeout-board-truth.test.js",
+      "sha256": "128fd955f85fc9e1907dc72331978dac39e44a709228700ea086f4b58279b6a6"
+    },
+    {
+      "file": "test/cloudflare-web-analytics.test.js",
+      "sha256": "fa8c611274fdcd9a5da696457d76734b64a2ba5c3ca3cb22015e11eb6add7810"
+    },
+    {
+      "file": "test/co-gm-briefing-schema.test.js",
+      "sha256": "7a4021cc33619a3fc83d6a34c2b3cf0d162c87275f68cc5781bce5a139ddebfa"
+    },
+    {
+      "file": "test/co-gm-briefing.test.js",
+      "sha256": "e969210c9961b48b0d6e2b6b32cff81e0348fce2c875ca14a2c129332f5f79d7"
+    },
+    {
+      "file": "test/coaching-lineage-authority.test.js",
+      "sha256": "555319ecc2b8d12874ebde3536532872a6cc133768f75d6fe2c6e6bcfc63edf2"
+    },
+    {
+      "file": "test/coaching-market.test.js",
+      "sha256": "203eb0a66e9b58948eab53ec301ff67a21c7ea48d10a5a6887b6f1faed662341"
+    },
+    {
+      "file": "test/community-aggregate.test.js",
+      "sha256": "4f69a293c9082a7dba32a0d88d216cea8e407241ffb7367572b1eb87d9d06d6e"
+    },
+    {
+      "file": "test/community-challenge-board.test.js",
+      "sha256": "3ab3466e6687a987a4fa016019ec634bf371e7f47472eb3f37f3df8fafa027f4"
+    },
+    {
+      "file": "test/community-deploy-config.test.js",
+      "sha256": "8b18d212e67d24c6eb4f5a0f264f247470da131090d8e539486bf34e16786a61"
+    },
+    {
+      "file": "test/community-event-contract.test.js",
+      "sha256": "fd4f4f0389ff6c825b598efada32440bbe9fb3a47058fb0fa8b527a31643585a"
+    },
+    {
+      "file": "test/community-human-check.test.js",
+      "sha256": "ba6623276c3ba557722946b4f5f95d39bc7353912be0adffcd340893459344c7"
+    },
+    {
+      "file": "test/community-resilience.test.js",
+      "sha256": "241afddf68fb444e68aba91168517544fa231054c7b8583f4b321c0c2d124dc4"
+    },
+    {
+      "file": "test/community-server.test.js",
+      "sha256": "b24922bf4d48a54800f5c07508e99d8eff5521013b3b5a854dc7f62011afeba0"
+    },
+    {
+      "file": "test/community-store.test.js",
+      "sha256": "d92d93a3dc52cd9cc7053941a82faebd783bca72404196ef74fb010dacab29d4"
+    },
+    {
+      "file": "test/community-telemetry-consent.test.js",
+      "sha256": "0c6ec03a91c4a993ae90f41e48bf0ca19785df22d28a2a9603a9b45b259faa45"
+    },
+    {
+      "file": "test/competition-contract.test.js",
+      "sha256": "79ffedb6314b114cc7cfae8692773da6964d0e219e4b47b4fec240aeab8ead2f"
+    },
+    {
+      "file": "test/context-meter-authority.test.js",
+      "sha256": "1292575950470d5f31d773a93d6b532dd8ee5a0297852b9543a2382408d2ff0b"
+    },
+    {
+      "file": "test/contextual-feedback.test.js",
+      "sha256": "c7a1bd45b315c2e89eee23a7883c411fc0b38f688b988cfd719f2b7aa411fcab"
+    },
+    {
+      "file": "test/continuity-ledger.test.js",
+      "sha256": "38dd9817a96fe2f2fa514ec4e596ddf7ec216916526ea6c1c4b81a0a382acadb"
+    },
+    {
+      "file": "test/coverage-depth-ratings.test.js",
+      "sha256": "4213418f74c846e84be43c3ba3b7ef7e338b4cbc887d747509e486e4461eeb4d"
+    },
+    {
+      "file": "test/cpu-draft-depth.test.js",
+      "sha256": "12456629a5bca4a1a0390844657471e7f3b78fda64ea7adaa2636038cda15741"
+    },
+    {
+      "file": "test/cpu-draft-scouting.test.js",
+      "sha256": "b0631a96618657a90fdb8e87783998d3014c4cc1b946fcaaf8dd46318f4f6316"
+    },
+    {
+      "file": "test/cpu-market-funding.test.js",
+      "sha256": "99c42ed21cb88b623486f5c81769dc91db24465cb32fef3a7e69aa3359eebad1"
+    },
+    {
+      "file": "test/cpu-practice-replenishment.test.js",
+      "sha256": "e2b5f834d79d36934cf136842995af74431dd2606876b6d6ffc4e09c2b73638b"
+    },
+    {
+      "file": "test/cpu-retention-funding.test.js",
+      "sha256": "4073c7a40b4da24683e3a80e3e615ca8652d81f3b349cc2e60bffcb4327ac932"
+    },
+    {
+      "file": "test/cpu-standard-elevations.test.js",
+      "sha256": "37dcba8f5a396583e5f84b0ded102201917dc136904823e7c71cf5b09ff9fa17"
+    },
+    {
+      "file": "test/create-api-client.test.js",
+      "sha256": "c46a462d4cebffd4a8c2033a9f95d7a0e3330a98366da7f00e481a8c071e76dd"
+    },
+    {
+      "file": "test/current-character-mass-fit.test.js",
+      "sha256": "737564816dec9c621b826b1f0a25b1ac2a411c6d564c48948b68c29988584be0"
+    },
+    {
+      "file": "test/decision-anthology.test.js",
+      "sha256": "5060776a726882e068e140fef25304cd23d6362090b00825d4fed4e71290825f"
+    },
+    {
+      "file": "test/decision-archive.test.js",
+      "sha256": "3c120671bb2b11f447ed4157c7fb87f657dfd08f0b4cadf789f057562f5ee975"
+    },
+    {
+      "file": "test/desk-groups.test.js",
+      "sha256": "e6bcb972d2dcec3dd21b31f8090c9205e9d0290ed6de8b059b85741c60ef8578"
+    },
+    {
+      "file": "test/determinism-smoke.test.js",
+      "sha256": "fcab29d779c73da429efb77e41aa4c4386fbc3d2e168aeacbe4afc2a0d061ab3"
+    },
+    {
+      "file": "test/determinism.test.js",
+      "sha256": "0233bf1c59bb29e2eae5d11d0f359d866fea33144a07cc7c8b063b371ca088cd"
+    },
+    {
+      "file": "test/deterministic-ids.test.js",
+      "sha256": "ad7e938c5279cb777b4177bbc8751c082494e8c208feec2c248249e5120a0cc1"
+    },
+    {
+      "file": "test/draft-agency.test.js",
+      "sha256": "d5613b9c7a3f8097f209f3460dccc5d9aedc78c88557cb3a9d33cc2106534c06"
+    },
+    {
+      "file": "test/draft-cohort-capacity.test.js",
+      "sha256": "06908c98669d0c187d3362396bc97ba9bd522d39ab666d34764374dfb3adff16"
+    },
+    {
+      "file": "test/draft-prospect-profile.test.js",
+      "sha256": "51fd86c4e10a6295a026dd6d205d706dadfbef7e6511e68c3347d29108ccafc6"
+    },
+    {
+      "file": "test/draft-retrospective.test.js",
+      "sha256": "5b9d404006092ee883df33c6d3b248f343ef34bf3ca7b05fc8411e847ef6e33d"
+    },
+    {
+      "file": "test/draft-war-room.test.js",
+      "sha256": "9fab8c1c1671415f1288b661effee2db1c17410b55427074799cd1589a169467"
+    },
+    {
+      "file": "test/drive-chart.test.js",
+      "sha256": "ac8bb2ae3f0b961253ffdb8e13539e312b50a0933c97ee1a553608406add6bf0"
+    },
+    {
+      "file": "test/duplicate-pr-guard.test.js",
+      "sha256": "673d90ef72e655a69ced4d66af2cf65cd3c02140dfd9f8fb2b91fe6bac6b2cf1"
+    },
+    {
+      "file": "test/dynasty-timeline.test.js",
+      "sha256": "f94ab11f58ac29276f85ff2a84226252826942d129080497fc5bb6b43409fbf1"
+    },
+    {
+      "file": "test/e2e-session.test.js",
+      "sha256": "9f54e4cb34df560fbfbbbdb60d7e4b459a005a527ef5de546ec11db9a6ecce52"
+    },
+    {
+      "file": "test/edge-policy-application.test.js",
+      "sha256": "64249269a4a0a194ffe768c5dcbb9038bc3103c8476741c54e01e029d7ee1be4"
+    },
+    {
+      "file": "test/edge-security-policy.test.js",
+      "sha256": "b0d077244393c79c9390f398fc46d91e7852346c0284799d210702c6a6240cb5"
+    },
+    {
+      "file": "test/edge-style-hash.test.js",
+      "sha256": "b7c052e2558263d230af0e2a3d5973059d07a377ad63c6b724ee1ab624acba03"
+    },
+    {
+      "file": "test/elevation-injury-pay.test.js",
+      "sha256": "e3d286b06c8087dd67a03d39ca0f02337fdd3e017ca0e70e9144a9e9d5574470"
+    },
+    {
+      "file": "test/exact-surface-navigation.test.js",
+      "sha256": "fb1edc87be6807aa0b273e0680411460462bceb8ae30e738d10444b5783dfac2"
+    },
+    {
+      "file": "test/fa-market-competition.test.js",
+      "sha256": "2c81c92b020b7807d0169ec9f07b4140a962b3fc996eae4f478e5cd81b177ca8"
+    },
+    {
+      "file": "test/fast-sim-architect-policy.test.js",
+      "sha256": "6cee6c903611e44ecc174888fc4a335fdc60f6e1fd4eb2192bbd41e2f21e3277"
+    },
+    {
+      "file": "test/fast-sim-checkpoints.test.js",
+      "sha256": "e9e218f0bcb8ee6ea29ed4ed29bcf7843ac951352668ffe29e9f161dd46bf906"
+    },
+    {
+      "file": "test/feature-pack-v1.test.js",
+      "sha256": "583c14ccd1c5acd0b67b42144481c349402abdc47a5cef9295446d26e5589d00"
+    },
+    {
+      "file": "test/file-save-store.test.js",
+      "sha256": "7d31f5df2c77574f18a372239260abbd669b5d0fdad6e83f2f7d2d7d8ac7d376"
+    },
+    {
+      "file": "test/first-run-flow.test.js",
+      "sha256": "5a39d0ff0747644d97259eb44992e80c9f157a21bde6e096db6262cf1f009ee9"
+    },
+    {
+      "file": "test/fixtures/football-golden-master.json",
+      "sha256": "4901d3487f119b9fc7485e139135a663738c32062668f7eaa66dc32517de1190"
+    },
+    {
+      "file": "test/fixtures/football-golden-master.s118-v2.json",
+      "sha256": "d9b95a052a21e85b789a42d0d7320d55e7b50427f58f923fb5bc8ef832066b26"
+    },
+    {
+      "file": "test/fixtures/football-golden-master.s119-v3.json",
+      "sha256": "d1230f6155dfcfc115d2960edc0f6e45be61eda611951f1a435ffe0cdb56a0bb"
+    },
+    {
+      "file": "test/fixtures/football-golden-master.s131-v4.json",
+      "sha256": "e507876912facc646026c29141496fb2309acc29fd170d5554eac79fe35b8ab4"
+    },
+    {
+      "file": "test/fixtures/football-golden-master.s132-v5.json",
+      "sha256": "b57decefff6fe62573635582e015496be9e4575932545b75e64902c04c94c292"
+    },
+    {
+      "file": "test/fixtures/football-golden-master.s132-v6.json",
+      "sha256": "58e0e9acf054574d1d39093b0fe2f1269f366f77cb58754530aa88dbdd25f42e"
+    },
+    {
+      "file": "test/fixtures/football-golden-master.s132-v7.json",
+      "sha256": "9f109807151189f5c0c4262aaba5d71e581d66f1979bcfd99f1bd51549a0a752"
+    },
+    {
+      "file": "test/fixtures/football-golden-master.s133-v8.json",
+      "sha256": "0404689fe13411fddf1e4af3ee4a109853249f45e5fbd341b272df227a9f589d"
+    },
+    {
+      "file": "test/fixtures/football-golden-master.s133-v9.json",
+      "sha256": "9b386a9b531e2960cb0ffffa70e26e493829212390d7afd94aa8575757ecdf1d"
+    },
+    {
+      "file": "test/fixtures/launch-evidence-ready.json",
+      "sha256": "062162b302688822ec0a275b913e46aec9ac0b4b3c1e5e794caac91a42861311"
+    },
+    {
+      "file": "test/fixtures/player-body-union-fit.json",
+      "sha256": "65ce3bed9faa4cab46a616c20ef45482f7c45916ca9301078177abfc024ee070"
+    },
+    {
+      "file": "test/fixtures/player-body-union-fit.provenance.json",
+      "sha256": "ff12d04452372d700fcb5ea7e764adf9b994209baa062e2022318001d5aaf261"
+    },
+    {
+      "file": "test/fixtures/player-capacity-baseline-poses.json",
+      "sha256": "dc5d18547595f700088d7a5fd935211918633ebf51ce16a712f094f41cf05709"
+    },
+    {
+      "file": "test/fixtures/player-head-pole-case.json",
+      "sha256": "a2c7f7a586c356fd0f8159f228b1048fa068f08489d2d614005dba6d9b6f6ab1"
+    },
+    {
+      "file": "test/fixtures/player-regional-limbs-v3.json",
+      "sha256": "7c026588cb7a176cdc1a8546c1c457b7b4f473727c6d47955d81c50bc26961f0"
+    },
+    {
+      "file": "test/fixtures/player-regional-sections-v1.json",
+      "sha256": "9f976ee5026ab12a018e24e2121e4027daa45b6ed6fc56c3547dd73712c4ada6"
+    },
+    {
+      "file": "test/fixtures/player-structured-hair-legacy.json",
+      "sha256": "31868b8c6dedaa65dd8331f91dd5fb27f2c1eafd8bd96e10bcf5169fc78b1457"
+    },
+    {
+      "file": "test/fixtures/portrait-feature-cases.js",
+      "sha256": "14d6ac6c7aa071d8f5fbea844a9d17778f174bd5e5f909ff8e66bc7b8527793f"
+    },
+    {
+      "file": "test/fixtures/regular-clearance-before-snapshot.provenance.json",
+      "sha256": "1ed4752bb832c59443d48f11851913e34b65876af5c5b84becbb9419c6cc75e6"
+    },
+    {
+      "file": "test/fixtures/regular-clearance-loss-before.json",
+      "sha256": "541991d099a83b37a6b4bc9f27e93268ed500798519cf4bb5dfdd3c87c25d942"
+    },
+    {
+      "file": "test/fixtures/whole-head-legacy-hashes.json",
+      "sha256": "0d0b256f019a39392a2fe07119d340da5f0482e2791178c2ba00e38310c9e93a"
+    },
+    {
+      "file": "test/fixtures/whole-head-legacy-inputs.json",
+      "sha256": "97f287f6239776b4cf9d74c57be2977eaa1464248f791dbdee41c6520f78b662"
+    },
+    {
+      "file": "test/football-golden-master.test.js",
+      "sha256": "0bea2dff5000084e8cd85f620af3c815050e8a311e63010cccd5e0f1441f4693"
+    },
+    {
+      "file": "test/franchise-authority.test.js",
+      "sha256": "af2f711edfbf9416ffa699570f32cf5f3352fd8792ade9966673dc2d211168e4"
+    },
+    {
+      "file": "test/franchise-command-center.test.js",
+      "sha256": "cd5219c87d31c405b8d5615c3a2e942cc709d43c752db302eb72ab6d1b19f51b"
+    },
+    {
+      "file": "test/franchise-scope-contract.test.js",
+      "sha256": "11b6406f66fe7d83a0afc96cb477ebec2db49fbe16cfde1f3e91fd98dfe6bb23"
+    },
+    {
+      "file": "test/franchise-scope.test.js",
+      "sha256": "14ef4f84f2c5df819b497e17ac91cb5d397eff8d632651f8db280537a15b4c92"
+    },
+    {
+      "file": "test/game-plan-depth.test.js",
+      "sha256": "e57da02a6684c06708afdf3c509eee4cd6b1cd97f216602370c2e654e3a84129"
+    },
+    {
+      "file": "test/generated-league-presentation.test.js",
+      "sha256": "2db02eb7040064251944be2ad5b3095124f194fba47ecb003b3db9d1e75e8287"
+    },
+    {
+      "file": "test/gist-storage-resilience.test.js",
+      "sha256": "eed6f8dac340d9e2d5b21242bd9573d70fe319f093b0e4dc1e4a4a60839f8946"
+    },
+    {
+      "file": "test/gist-sync-security.test.js",
+      "sha256": "1ba3c94c31f25917c2b98863788430c80132cb27de20c39399511eec15f2b267"
+    },
+    {
+      "file": "test/gm-career-dismissal.test.js",
+      "sha256": "3f7912cf879de9c05a3d46ac8bb6d63d70762b3ff80802ed77888f3e24aa4786"
+    },
+    {
+      "file": "test/gm-career.test.js",
+      "sha256": "2fd7272c2f8942de4f3e5e11d402774e49b1c4bce6f1a914739ec42cb3f7d051"
+    },
+    {
+      "file": "test/gm-decision-authority.test.js",
+      "sha256": "89087a4008eb52b392be8a9fb133a954a44be902b7e55e4d46200ac8d03d2499"
+    },
+    {
+      "file": "test/gm-decision-commitments.test.js",
+      "sha256": "bd11d44963ee79c8bcb281c62aab19edcfd9e83959d67a628eeee49ca3708e51"
+    },
+    {
+      "file": "test/gm-decision-expansion.test.js",
+      "sha256": "ede6da0603869a2d8fcf8c05c0cdd3a3c23ce0b978a5624697842119dd67fbf3"
+    },
+    {
+      "file": "test/gm-legacy-ledger.test.js",
+      "sha256": "51bdd69b17d9b1df1ec04f64e7b19facd375cc83e76e9dfaa17e5ed706bf31a3"
+    },
+    {
+      "file": "test/gm-profile.test.js",
+      "sha256": "be81d9d23fda15bfe6de547775725fae4718121d3ee5ed4407c154f8a63892b1"
+    },
+    {
+      "file": "test/gm-stewardship-report.test.js",
+      "sha256": "4ebb7c4df6103dcc3f38bc56b19abc5c470335e88224a307533d412c592ceb73"
+    },
+    {
+      "file": "test/hall-of-fame-batch.test.js",
+      "sha256": "3cfea46e44c56df9e7b225247ea830616552cad9b1fd115670d4c10c573a0cae"
+    },
+    {
+      "file": "test/hall-of-fame-ceremony.test.js",
+      "sha256": "50ef5b3eb3f05bff932dd5c81e544aa87361945b94090bf348995651956c599c"
+    },
+    {
+      "file": "test/headless-regular-medical.test.js",
+      "sha256": "337d6b4d994469bc34253c0e0b07e3252597ac3899a51c7427bb8fc89881ba76"
+    },
+    {
+      "file": "test/helpers/admittedPostseasonFixture.js",
+      "sha256": "09f286aa6c63b2a247925c6802af72b852283eefe1e8edc0a6b0467a329ce966"
+    },
+    {
+      "file": "test/helpers/admittedPreRolloverFixture.js",
+      "sha256": "0081520cb308e125ecf62809d7557db3d5f02993ca026dd30119e3771b6bbc87"
+    },
+    {
+      "file": "test/helpers/annualAdmittedFixture.js",
+      "sha256": "e0eacc1f09d9101aec510bba0733661306ef4cb7f86bd121887810bcecd93a8d"
+    },
+    {
+      "file": "test/helpers/completedSeasonFixture.js",
+      "sha256": "7f70277eadf8663383eb873ce759b792710d78650c2f02ce02f380d202f567b2"
+    },
+    {
+      "file": "test/helpers/regularMedicalFixture.js",
+      "sha256": "361338e3893e6531906bb1dde30de32dc50b53274c2e86f0bcf58412e22b66ba"
+    },
+    {
+      "file": "test/history-formatting.test.js",
+      "sha256": "955cae21676329e6ea5e11319c36aafeb1417fd6f8be137044ab389fa9f6ee36"
+    },
+    {
+      "file": "test/home-field-advantage.test.js",
+      "sha256": "d7e05b1d539bdde71a77376beda126c70f987e36a5b5e10cb825007ed0f68938"
+    },
+    {
+      "file": "test/hosted-performance.test.js",
+      "sha256": "191b8e0aa97f0206abd4cb9ae2a66c84ebdc2ddcee9988fcba3acf1dc090ee91"
+    },
+    {
+      "file": "test/html-escape-helpers.test.js",
+      "sha256": "e53c960cc7fd9b6d7fce97f4bb34ed97628afe73064cf58dcac640c0e58d8f87"
+    },
+    {
+      "file": "test/hybrid-save-store.test.js",
+      "sha256": "2b018278c3e6d337003709f8bcb601c144a5fe0580d19b63e5f27916e6dc71a7"
+    },
+    {
+      "file": "test/identity-metadata-snapshot.test.js",
+      "sha256": "e810ef6b4da7020fc99557a788273054ce2270c345b809813f01e97a8b5aade8"
+    },
+    {
+      "file": "test/inbox-persistence.test.js",
+      "sha256": "68781984a6009ad533977c98ce366ff6ee693d33b39960dd19fdb2201a2b98b7"
+    },
+    {
+      "file": "test/injury-claim-negotiation.test.js",
+      "sha256": "ddfcd65f5c35ced0fec3b5911574b8c10fadeb4cbad9987f705994afe373f93f"
+    },
+    {
+      "file": "test/injury-clock-truth.test.js",
+      "sha256": "f57c0afdde2e9b9d0076852964f78168dc8f804431377aed65befa41e8f23c17"
+    },
+    {
+      "file": "test/injury-eligibility.test.js",
+      "sha256": "3cb58663117bf20a2be6da615de6c76861ed5fd975ddcae2b6c1e21977f92cc0"
+    },
+    {
+      "file": "test/injury-rehab-command.test.js",
+      "sha256": "1ab8bdb48686002aa6844fee5286bf407e7e11d85698aaf6dabde3f2699195b5"
+    },
+    {
+      "file": "test/injury-salary-claims.test.js",
+      "sha256": "b141fb05530c9f389a11b20129d1b9638716fb309e127773d007e4138dc78da1"
+    },
+    {
+      "file": "test/inline-public-entry.test.js",
+      "sha256": "fce1415a439154e80d9592fc16f81f091b65274f4efe636876964eff8b1eaa7c"
+    },
+    {
+      "file": "test/innovation-candidate-dedup.test.js",
+      "sha256": "19b6f323b0b47354ed52c2d234c6abad5be23cdebc1c040d2c28a155b7f772a2"
+    },
+    {
+      "file": "test/install-and-auto-highlights.test.js",
+      "sha256": "4509a97fd53f61beb25ed2ab8122bfc22f2319bc57d6d71228a20068e94b68ec"
+    },
+    {
+      "file": "test/interactive-press-conference.test.js",
+      "sha256": "72804d06ccb55beea73722e63e1b3ceadc8f8339d563ef44f42febc9c6f50a0c"
+    },
+    {
+      "file": "test/json-layouts.test.js",
+      "sha256": "cccffe5e2376be499ccf8118f3b58fe7a6a1ff95c0b4f45308e12fc228dce0e7"
+    },
+    {
+      "file": "test/launch-evidence-report.test.js",
+      "sha256": "1ebe7f8e813771a33d88b1c1f52b2836f64370d106b0e30ed2cc4a90dd84a246"
+    },
+    {
+      "file": "test/launch-readiness.test.js",
+      "sha256": "b692c5b4973d3736cf4beb266011f6891ce0f70e2600c971d4f3439ac33b5b01"
+    },
+    {
+      "file": "test/league-pulse.test.js",
+      "sha256": "4175a6f67d8827ea80c6cf0f7bc06366537eac78a219c624bafb6f8a5bc0f5c2"
+    },
+    {
+      "file": "test/league-story-export.test.js",
+      "sha256": "fcc6cb8158831d210340d000f25b6b76e624b11eed0e95ca1bd6305181ca24f8"
+    },
+    {
+      "file": "test/lifecycle-coherence.test.js",
+      "sha256": "57521d096ab2b8d0d6df4aa245a81303e90eff36301763ed0ebbbaf4828ff324"
+    },
+    {
+      "file": "test/living-potential.test.js",
+      "sha256": "22500ae9b320a2f6030713d233cee18a4adbb106c9b8f981e4d6131f95a2582c"
+    },
+    {
+      "file": "test/local-api-runtime.test.js",
+      "sha256": "c571ee8c0e418b2dfaae9e304300fe7703913882d86b6a2544212dcbfd7249cd"
+    },
+    {
+      "file": "test/marquee-badge.test.js",
+      "sha256": "eb152de3fe26e084e1dc8bcc8de9153c3ed9429f8736ec4ac8105c42bdd0b956"
+    },
+    {
+      "file": "test/match-engine-contract.test.js",
+      "sha256": "8418b04ab3685527ac2add0f19b82f49b44a1b52f3fe36d592b2a59ab33104cb"
+    },
+    {
+      "file": "test/measurement-provenance-snapshot.test.js",
+      "sha256": "ec70015cde05dd6f75647fd7a1ee592e4be15224e49515cb397e3a00909bd8de"
+    },
+    {
+      "file": "test/mentorship-covenants.test.js",
+      "sha256": "ae451ffb43f10406e6150868a55b803a0e1fe0924d1196c195e77027c8749acc"
+    },
+    {
+      "file": "test/milestone-moments.test.js",
+      "sha256": "7e865df454fcc49cd5bce90a3d1cf299e6d94c97e58b8431f44fd24031ddbcaf"
+    },
+    {
+      "file": "test/mobile-loop.test.js",
+      "sha256": "0431181185d5a4d904668f5e5346bedc1756486ff208edb20417dbdfa1d403f9"
+    },
+    {
+      "file": "test/mobile-mode-recovery.test.js",
+      "sha256": "8cf86bde4ca5e352543628c6dbdfe30b2771c89be8e44f0c56f9a8088f196a61"
+    },
+    {
+      "file": "test/mobile-weekly-intent.test.js",
+      "sha256": "b1b32aa65666b96dc427602fe657242f8815ca380a2e86a6f9c2359a9c8b1005"
+    },
+    {
+      "file": "test/modal-manager.test.js",
+      "sha256": "872170e5578c7e74764b9eadc81c8908e5429976dcd97d1c17d789801101f8a4"
+    },
+    {
+      "file": "test/monte-carlo-regression.test.js",
+      "sha256": "cd79c7a71e4a69a8e743504422cf28b426e52ca1b33eca0531edfc6b3d9dee9d"
+    },
+    {
+      "file": "test/new-systems.test.js",
+      "sha256": "f6833990a1a0edb4654fc02dee8998837d2a7e73a68484a9888b84c9d6fd7533"
+    },
+    {
+      "file": "test/nfl-cap-year-boundary.test.js",
+      "sha256": "a3c4cc815a4834900c8bddf127014fa9108edcd68c6b691e5905a31be996e7dd"
+    },
+    {
+      "file": "test/nfl-contract-market.test.js",
+      "sha256": "3cfa37d89c95daf4c6621fddfa09835259aed3f293675d98c949ad665ac1c6d7"
+    },
+    {
+      "file": "test/nfl-elevation-salary.test.js",
+      "sha256": "c347ebca064559a5aec9c63417892af365fd8482314f4e9a72b8dc66cbfd3642"
+    },
+    {
+      "file": "test/nfl-game-day-roster.test.js",
+      "sha256": "e4deec6bf552419fbe7f7008a007e2989d196aba572e77438737a39c77ea8c8c"
+    },
+    {
+      "file": "test/nfl-overtime.test.js",
+      "sha256": "9ac7e39c582dd51b3316c461cbd08b2f75162e69ca7ad6ba3cc2a93cfaf58549"
+    },
+    {
+      "file": "test/nfl-pension-service.test.js",
+      "sha256": "8985999772b1ed229d7232aa792983a0e048150304399ce7822167347eb9c171"
+    },
+    {
+      "file": "test/nfl-player-service.test.js",
+      "sha256": "6ea9964ecb6f3de586ced58705d9e9164d88e0e9048b97170e20d4c5609aa544"
+    },
+    {
+      "file": "test/nfl-practice-eligibility.test.js",
+      "sha256": "eb3bfe85fb556b4f6e64c1d89b39029c132b7fbaec5bb132c97612fdc98f7825"
+    },
+    {
+      "file": "test/nfl-reserve-api.test.js",
+      "sha256": "da5f236b8d0da4fbe0cf481bbba5d1ac2b25dd38d04f2f918f25ff63569f1d64"
+    },
+    {
+      "file": "test/nfl-reserve-lists.test.js",
+      "sha256": "1e3c080e04741330303d890c2052c3d257bbd20626e85fbe8e09e044eef09afb"
+    },
+    {
+      "file": "test/nfl-roster-backstop-affordability.test.js",
+      "sha256": "377b9811c5fc22b038a5145017253dd999d974ca6e1850187bd737ba5d7ce331"
+    },
+    {
+      "file": "test/nfl-schedule-bye-window.test.js",
+      "sha256": "9e75610701f847378866417b3a872611da39502414a2b8f7adfbde6d6e5de4d9"
+    },
+    {
+      "file": "test/nfl-season-economics.test.js",
+      "sha256": "3266d86a76928443782e1f929fa63366d5c821bee297c689766133490b7405b7"
+    },
+    {
+      "file": "test/obelisk-migration-boundary.test.js",
+      "sha256": "55bad62af1890254e66ab76bcf50c8bc1adc388d4f453f7e704e622ac618a92d"
+    },
+    {
+      "file": "test/offseason-calendar.test.js",
+      "sha256": "c5140ff8b9628ed74179141725c929ed8c01916aeac0c654132f5b7595ca1bd4"
+    },
+    {
+      "file": "test/offseason-medical-calendar.test.js",
+      "sha256": "1ac5ae16a404b3f78f43bc78fbd5a95f6e69ff81f3dc38dc8b94f6de9bf2e34d"
+    },
+    {
+      "file": "test/offseason-surfaces.test.js",
+      "sha256": "16f5120e8987b24c94f4f895a33fc5a1e6ef8eecca12dfe63f1dca5ce8c0b620"
+    },
+    {
+      "file": "test/on-clock-trade-market.test.js",
+      "sha256": "8da1cab6208d87c623fc81d8cd65ca900a1f952f44397c878ff9e62c13c8a751"
+    },
+    {
+      "file": "test/opening-contract-choice-matrix.test.js",
+      "sha256": "07bc8a0427318b9935a75cb3f6746f85895330979dff6b3ac3a5705c291fdb54"
+    },
+    {
+      "file": "test/opening-contract-prologue.test.js",
+      "sha256": "1ff72d68513644933429e38a6835ad2e603d274421041e229397c88d003827a4"
+    },
+    {
+      "file": "test/opening-contract-recovery.test.js",
+      "sha256": "f952b22ea97f8687a25b744c0a00d2051ab16c9aaabc8ba032466f274f614ba9"
+    },
+    {
+      "file": "test/opponent-aware-gameplanning.test.js",
+      "sha256": "4a9562bc83af049711c337d24e34bb225a4f94bada09e63728c01cf89d3ecdb0"
+    },
+    {
+      "file": "test/optional-storage-resilience.test.js",
+      "sha256": "69bfe75c5d5bed89204867b8a10172c45d5bdeb1c7ba63cbbad9b8f5e5528744"
+    },
+    {
+      "file": "test/owner-confidence.test.js",
+      "sha256": "8d9013d257a07045bd89e0e2710b80473a97f0c860b1ebd5dfb00700b7b54a28"
+    },
+    {
+      "file": "test/pass-structure-regression.test.js",
+      "sha256": "a2567b944571f64a34045f9653bdef0b4df9786ddbfa25f1c8b839db1f65fb3f"
+    },
+    {
+      "file": "test/passer-rating.test.js",
+      "sha256": "b317ff34a33eb6a43e1d2331eee0fc2c9886dafc10befeba2b66846f43b6c68a"
+    },
+    {
+      "file": "test/pension-service-snapshot.test.js",
+      "sha256": "5b188cf23be496a7d78543d335c777df27e56bc40773098592c5e6b4ee82abba"
+    },
+    {
+      "file": "test/physical-profile.test.js",
+      "sha256": "eec4cad94d3dd248819ccb9c54f4f3ac5f4b67f848620037f214d1b45c50e85e"
+    },
+    {
+      "file": "test/player-agent-negotiation.test.js",
+      "sha256": "b2320199ab151be6e38b5ffc0c3de0b28c6ebc5d314b74cc15e8ca1ad65d68f8"
+    },
+    {
+      "file": "test/player-beard-volume.test.js",
+      "sha256": "ffa2b8c1fb97f9a92cc0bba3fede1809e1a15e94e5142698537da4c32e428027"
+    },
+    {
+      "file": "test/player-body-3d.test.js",
+      "sha256": "10fbb54950ddbeaf7182dd98cf45fa1ea1c6cd3f80efa0e01a07e65bcb682dc5"
+    },
+    {
+      "file": "test/player-body-animation-3d.test.js",
+      "sha256": "4ef46ba79376e305019aee58cdf373f475775184ca8ceaf487a333cc5672f868"
+    },
+    {
+      "file": "test/player-body-batching.test.js",
+      "sha256": "2d0fea8061e81e80ed9172ec97039772fa4dbec2260f58fbbbad6c52d584b932"
+    },
+    {
+      "file": "test/player-body-measurement-tails.test.js",
+      "sha256": "156be04f051cafe36b440ccf3eb17e7feedfe2ed8599afd7d96b0d3f0238c520"
+    },
+    {
+      "file": "test/player-capacity-study.test.js",
+      "sha256": "8f9ebe834afeee694c1c3a3e93859cefeeaaa71eb5e05b27a2e9bdd0bc255abb"
+    },
+    {
+      "file": "test/player-character-3d.test.js",
+      "sha256": "e3a92f0c6e8a05ef4963eea7a353b7f932fd7305ab5bb7f03affd79e5256b00e"
+    },
+    {
+      "file": "test/player-continuous-hair-fallback.test.js",
+      "sha256": "3a728a9fb12025372a1f02b019753abea5d54be528064209662cfd878553eeb0"
+    },
+    {
+      "file": "test/player-continuous-hair-identity.test.js",
+      "sha256": "225a744f0b736810235c317a6b712c0bdbb53611be0e64abb59dc2f5aa387f78"
+    },
+    {
+      "file": "test/player-continuous-hair.test.js",
+      "sha256": "099d96880eccece3af9436c7c126e08f555200b8cf06124a1ce3b4e55b40bc6d"
+    },
+    {
+      "file": "test/player-copy-vocabulary.test.js",
+      "sha256": "1a7999c18aec203b3e48274457e5f153135d6fb684440027656811683ee02bd0"
+    },
+    {
+      "file": "test/player-crown-surface.test.js",
+      "sha256": "dc056e6628131005f4a55cd237b7f0b0c2f16cac559c56dd0deedacbb8b9aabb"
+    },
+    {
+      "file": "test/player-cut-motion.test.js",
+      "sha256": "e201a60201041d7d75da96e7dcf252438399f638c1b66fcef2434f2d6966bed6"
+    },
+    {
+      "file": "test/player-extremities-3d.test.js",
+      "sha256": "b9fb1d75be13e7c8539434812e0e59bf652af26b7439a9ede33efc9db8835974"
+    },
+    {
+      "file": "test/player-face-lighting.test.js",
+      "sha256": "43276a6f633a76a5b94db8b712f157d87abc12c24310e95441760be36db2d8eb"
+    },
+    {
+      "file": "test/player-facial-hair-form.test.js",
+      "sha256": "7fc36c6be2c65bb43a8c7aa6033269510711149e8919435a69bed56a0e348652"
+    },
+    {
+      "file": "test/player-facial-pigment.test.js",
+      "sha256": "91352c86a54d225d8b261c67e2f5b99343b01b985d5bc0d1300c147359e056fa"
+    },
+    {
+      "file": "test/player-family-identity.test.js",
+      "sha256": "c5dd93ecb6874d8002be426822b705cba939a77e7849fe131b5924c2fbab17c5"
+    },
+    {
+      "file": "test/player-fine-face.test.js",
+      "sha256": "e63327dda2fc1d5a09c9e1305e2fc2d38644da02eb823bec00ab9b785b124459"
+    },
+    {
+      "file": "test/player-gray-fibers.test.js",
+      "sha256": "fdec5ea8f984e90cfdacd3e7f14f050a8b4997db258c1493c96b4d1148840458"
+    },
+    {
+      "file": "test/player-hair-arrangement.test.js",
+      "sha256": "3a4a1171e86597d7d13b99076ca0a4e2a556d9662138095c880015e0171ed8f0"
+    },
+    {
+      "file": "test/player-hair-volume.test.js",
+      "sha256": "b7345b5974e339d33e838f12ced36b1ab329a71655f16e7a0cb0e1a94ef284fe"
+    },
+    {
+      "file": "test/player-hand-length.test.js",
+      "sha256": "c5e3d3b3dbb04c72e979ab9d88744b59f830c4bb78bcb4bfd0499ca94d091e5b"
+    },
+    {
+      "file": "test/player-head-poles.test.js",
+      "sha256": "a0e419f272ec3d9399d16fd155fec8817b6b30e71f070546efdbc5e5b572fccb"
+    },
+    {
+      "file": "test/player-identity.test.js",
+      "sha256": "d634f00fcb09b86e80773c61a62087fcc53a89da80f5f66c60994c14aa35b1bf"
+    },
+    {
+      "file": "test/player-individual-anatomy.test.js",
+      "sha256": "af8c6d05c7786c5c2243d4e1edf9fbdd15d8319ff7d6733231c461e64e930b31"
+    },
+    {
+      "file": "test/player-iris-rendering.test.js",
+      "sha256": "a37304715a5e328d2dd50f7c43f4a4505dd74d38ada88bbe8b311875df8d8a49"
+    },
+    {
+      "file": "test/player-limb-contours.test.js",
+      "sha256": "65529573e8c20140711cf2c48ec2cbf2c4d302a4fc2a03ecc31fa82ef2e0453b"
+    },
+    {
+      "file": "test/player-limb-sweep-cpu.test.js",
+      "sha256": "956cca7bad83bd73f6dcc2180f6d4f9039743c662eccdabecbefd6d9276409ba"
+    },
+    {
+      "file": "test/player-limb-sweep.test.js",
+      "sha256": "b7bec0695914b8f74bb8d2d56dd4e8d8d22fe51b43e6bff49fec3ea1f1d01642"
+    },
+    {
+      "file": "test/player-long-texture-volume.test.js",
+      "sha256": "8e7a68bee10eeb3e26123f1dd4f3990c4439dbfb85144f4ffc2972b114d187de"
+    },
+    {
+      "file": "test/player-measured-rig.test.js",
+      "sha256": "b3094fc73a3455080031335f4244a96fc1027c1d605f0d2abe42fdbbbe6282af"
+    },
+    {
+      "file": "test/player-measurements.test.js",
+      "sha256": "2cb306578e32773b50c2a0f4645c5a38df34021f587bcab002414c2b682e19b6"
+    },
+    {
+      "file": "test/player-motion-surfaces.test.js",
+      "sha256": "73d5379f32cacf6e8ebc9d2263c054a0754eab989498a2b0571a6fe8cbebe068"
+    },
+    {
+      "file": "test/player-motion.test.js",
+      "sha256": "0c5c03760db3af198c2710a0af86cce9b88c357e52c1258ae11ccf50d210fb7f"
+    },
+    {
+      "file": "test/player-occupied-hair.test.js",
+      "sha256": "919c929c997f269757a51dc8faa6ee4c40462d6e1f6c6413e7e70fb4a4a7d20c"
+    },
+    {
+      "file": "test/player-physique-side.test.js",
+      "sha256": "67f849fc43252bb579d11bbebc170b02dac76b3d68ba6968e441d1e55c56fbc5"
+    },
+    {
+      "file": "test/player-portrait-features.test.js",
+      "sha256": "0b275512266e85f48ee86d9bf2f17ed6acbe9dd88fba89c5d10d26ef1b55f634"
+    },
+    {
+      "file": "test/player-profile-narrative.test.js",
+      "sha256": "9dc6f8d9bc2ea211de1d3899e0b47381a14613e10c4023fa8af747826e9a8d1a"
+    },
+    {
+      "file": "test/player-proximal-joins.test.js",
+      "sha256": "bd2f6107c5ee237b322b798ac846e0e865f9416e2cf93ea7a2c942dee44a060a"
+    },
+    {
+      "file": "test/player-recorded-anatomy.test.js",
+      "sha256": "777a3289008492c4508c9c765288aea8bf5432b9f41a430ff1817d18bd70bf68"
+    },
+    {
+      "file": "test/player-regional-body-shape.test.js",
+      "sha256": "f3cd9e4c0360c5db93d7fc4351285a91ce3830394e92571cdb77a47fd917eced"
+    },
+    {
+      "file": "test/player-regional-limbs.test.js",
+      "sha256": "852c7838ed95049edba6c65d1cde3093be155999ee6293e4159a380bf65e5e82"
+    },
+    {
+      "file": "test/player-regional-sections.test.js",
+      "sha256": "7dff4fc54125bf702a967633ee0272a472dc1e9230c7d6b68dfb020bc58de694"
+    },
+    {
+      "file": "test/player-relaxed-hand-form.test.js",
+      "sha256": "d6ea697656aba11025451854925d21f08ed2634013bb75365ea06cd0c8a648a9"
+    },
+    {
+      "file": "test/player-scalp-volume.test.js",
+      "sha256": "39003e80ed2484cfc712c91d4940b5546c78546847ab1190bd834bcca7c704f7"
+    },
+    {
+      "file": "test/player-share-card.test.js",
+      "sha256": "7e23b1b5ca19a9bffb0e0f3baeb12a45dd0d9c6b2e73a1bd0c64ce714099c795"
+    },
+    {
+      "file": "test/player-shared-head.test.js",
+      "sha256": "13699c14156d2329e37b84a6df9f8f10f55235bf7632d8fcaf9d58a42ba6b5e5"
+    },
+    {
+      "file": "test/player-side-appearance.test.js",
+      "sha256": "29df035ffc389e77da2eb8d831ea20f2e9f92f1d87d71005b4c28534e3c0cb96"
+    },
+    {
+      "file": "test/player-side-grooming.test.js",
+      "sha256": "23729ebf1a4f27cc4e3f6ea65edde97f28a48105972426491f454174ff3006f4"
+    },
+    {
+      "file": "test/player-state-storage-failure.test.js",
+      "sha256": "37f1ec9b8d6791520be537f36e6c70390f2c67eb9896ede9ca18f372623c997f"
+    },
+    {
+      "file": "test/player-static-definition.test.js",
+      "sha256": "aa63ec3361eb0b869d5c4185e6c6afa7acdc62a6ac56a94e8b55d121ebca103d"
+    },
+    {
+      "file": "test/player-structured-hair.test.js",
+      "sha256": "cd3ca9fff84316cc7a85bc10a319fe979e5c5a28e76994bd3a782b6ce053bdd3"
+    },
+    {
+      "file": "test/player-surface-lighting.test.js",
+      "sha256": "d62abef8ebb6fa36f0e3f6168b5843ac1cdde53115f03ecb6713c3b06bac2fc4"
+    },
+    {
+      "file": "test/player-talent-distribution.test.js",
+      "sha256": "e06bfa70c66a440441e64cd15dda004cee7ea4fc05a90896ba20c6d599f6b054"
+    },
+    {
+      "file": "test/player-torso-craft-current.test.js",
+      "sha256": "a79a3db7d2662bcc2614bd76d385fdde12792d30f9fba56f62153bcc39187bbf"
+    },
+    {
+      "file": "test/player-torso-envelope.test.js",
+      "sha256": "19fcb7583c678e92ad10b82a93c7b58a6672b437b83b8f34c7ea1c359ae50a74"
+    },
+    {
+      "file": "test/player-torso-surface-3d.test.js",
+      "sha256": "6c9c4e1614cd942993853fe1fee9e56facadd885aac80dc0f55b9816a95cf288"
+    },
+    {
+      "file": "test/player-visual-identity.test.js",
+      "sha256": "aacb358dd97e51e7ec06e71f123bf3f6c6af79f43333b732f7b3e72cd8f733e5"
+    },
+    {
+      "file": "test/player-whole-head-form.test.js",
+      "sha256": "a4783be539eda137edf9881c962f3f22881bc0838ae0ad517575cb96eff538a5"
+    },
+    {
+      "file": "test/player-workouts.test.js",
+      "sha256": "e570213ed173bed31701f02b66968d1587b3865a0a29e961ece7d445898ca0ba"
+    },
+    {
+      "file": "test/playtest-journey.test.js",
+      "sha256": "69850e0aa6031be70d6fdd851d77367da58a24f185aabb58c7e7e6f73966d28b"
+    },
+    {
+      "file": "test/playtest-receipt-integrity.test.js",
+      "sha256": "cbe36525f31f3bf70e941e18cd9ef0519866e5ebfe1b6551accdd36fb2d34d40"
+    },
+    {
+      "file": "test/post-commit-hydration.test.js",
+      "sha256": "d89fffa3472d1d9e869ac58f97398b8df6669fbf3fb6fa93c838b05d0ff4d5cb"
+    },
+    {
+      "file": "test/postseason-chronology.test.js",
+      "sha256": "b05a3aba07c3baeadbe82684d14f2255ee4e491a75f8fd211345c22168c6f321"
+    },
+    {
+      "file": "test/postseason-medical-clock.test.js",
+      "sha256": "9e7638c9b6de2e2a3d8e3f2680b1923826538c7f80765d13b08bbb322f759831"
+    },
+    {
+      "file": "test/postseason-participating-accrual.test.js",
+      "sha256": "db6b29b4b316b72b62d62843ffdb4e760639a064d67a8489a7fd813a66be40c3"
+    },
+    {
+      "file": "test/postseason-recovery-completion.test.js",
+      "sha256": "ab5f339377db9361e2648c81183617dd98ddecf69277148f920fbe44b5ed58cd"
+    },
+    {
+      "file": "test/postseason-reserve-absences.test.js",
+      "sha256": "964e7dc5171f36f9403cb4bad91b566bb3a0e48b5d572b0179df3915ef294a13"
+    },
+    {
+      "file": "test/potential-visibility.test.js",
+      "sha256": "6820e343a6de947067a04c4e0fa4c796d9084331a66f90ed55de2cb6c1f2d3ce"
+    },
+    {
+      "file": "test/practice-contract-pay.test.js",
+      "sha256": "31c3034c3f1c606ac382380add0eab9e0ef64a1a7c8e57acd21e7c0629440305"
+    },
+    {
+      "file": "test/practice-contract-term.test.js",
+      "sha256": "a20f9ee39334a517b75b71810bb6906280d658ee4f9a4ebeb5d16c451602dcbb"
+    },
+    {
+      "file": "test/practice-postseason-pay.test.js",
+      "sha256": "09b40171c8fa58cd129b217fd645503542d10d9a678b3b6449ef277e44cfb2ef"
+    },
+    {
+      "file": "test/practice-squad-injured.test.js",
+      "sha256": "d1c6872ae66219b1ac90ad4b757883debf0273a6dce5e001055fce8614db22af"
+    },
+    {
+      "file": "test/pre-rollover-medical-calendar.test.js",
+      "sha256": "18c23a9e82bc350b746263ea2eb85fc3f18f31ae95c6cfcd923f0381684f94d1"
+    },
+    {
+      "file": "test/prediction-corruption.test.js",
+      "sha256": "73dd8dfdeba21190486856a677d20d2d6883977694896c09a0f1c27db7b12e9e"
+    },
+    {
+      "file": "test/prediction-panel.test.js",
+      "sha256": "265801c7820c4af3311243c3a0acdfd1671a2fbba215e51d43a499b7e6632de2"
+    },
+    {
+      "file": "test/press-room-truth.test.js",
+      "sha256": "fe0a9cc8a3ec10d11e17e5b6447b27132247b8c5e8149d008dd723e5259bad35"
+    },
+    {
+      "file": "test/progression-parity.test.js",
+      "sha256": "2061cc7234ce56ff74928002bbebe84d54a2ded9c74897beb89b14a761555fac"
+    },
+    {
+      "file": "test/progression-watch.test.js",
+      "sha256": "c403888cd391ac3defc44f490fbf8aba5fb60884d47fb5a30ebca6ba25eebbac"
+    },
+    {
+      "file": "test/progressive-week-room.test.js",
+      "sha256": "80449bd87d08409abf9f614fd1f96ac5328660708a51ad1b69c94e349091fc4a"
+    },
+    {
+      "file": "test/project-authority-contract.test.js",
+      "sha256": "6ee8b4eb2d810bbb2ade58298946824f99fffe437fa8b583dec3a55357f94578"
+    },
+    {
+      "file": "test/promotion-bind.test.js",
+      "sha256": "216120f6c8493a2cc40a14682df31d19acb60ee54deb14cf43964f39e7bbbf91"
+    },
+    {
+      "file": "test/public-claims.test.js",
+      "sha256": "f248058201923978510ebe0255b367aecc57190e0abcb2f145988bf197347d21"
+    },
+    {
+      "file": "test/public-compliance.test.js",
+      "sha256": "370628c03e70f805dae0f508220350972240c9129c41b3e5379fd2cc05ef33cf"
+    },
+    {
+      "file": "test/publish-path-shard-gate.test.js",
+      "sha256": "69c2eddf7964bfe380c7ecb7baf51be25e32d3078d5e715fbfea6bd774c3bf72"
+    },
+    {
+      "file": "test/quarterback-depth-ratings.test.js",
+      "sha256": "aa052cbdded546715cbecf2c432f428eb77e9f5f0ef8016adcb6e445f75f017f"
+    },
+    {
+      "file": "test/ratings-regression.test.js",
+      "sha256": "e132dce29c4cf02165d0ee9c92dadec93d431adcf99b1f964526c09089847417"
+    },
+    {
+      "file": "test/realism-career-regression.test.js",
+      "sha256": "ea69b4ced9f767a30b7b8dd71b5d15db706edc837855c15c0cc162a01b2dc124"
+    },
+    {
+      "file": "test/regular-injury-accrual.test.js",
+      "sha256": "8432ad763c7217cb6318f64ba8c4f2684c95d037c9059d2a11fb70e4fbcc6840"
+    },
+    {
+      "file": "test/regular-medical-recovery.test.js",
+      "sha256": "b7b5aa2755a3938ff0c120082da5e8e62abcabb3cd80dc5a21e6d9e0c72aa855"
+    },
+    {
+      "file": "test/release-authority.test.js",
+      "sha256": "8b13686b62073b7513df9ff7f3a17a579e706a82d144ea1996712f5eaf4db392"
+    },
+    {
+      "file": "test/release-provenance.test.js",
+      "sha256": "bfebad5e1a6f811adbeed59d6ccb9287fdba47106c9fe99872c4fc8570257608"
+    },
+    {
+      "file": "test/release-truth.test.js",
+      "sha256": "9996567c58694c1233df145899ea42ccc4de1c027c742ab7845519e5c8a1ddee"
+    },
+    {
+      "file": "test/responsive-evidence-shards.test.js",
+      "sha256": "82162c5fa580750b6d4708b0edcb038eec16738ea0897c3de3e6e3283486e5da"
+    },
+    {
+      "file": "test/return-digest.test.js",
+      "sha256": "60bc80abb2123cde6ad6ee85bc0a7efb17d9f478056ce28e65db930ef4259045"
+    },
+    {
+      "file": "test/reward-layer.test.js",
+      "sha256": "1c0648ff0760bfd1263c20773cb3ff967cac7b9a41232a9516ae734ffbbc20e6"
+    },
+    {
+      "file": "test/rival-gm-persona.test.js",
+      "sha256": "e3717d416a8b21cf3bd3246825a92fb6eecc9118401b743c6b5712f389066e28"
+    },
+    {
+      "file": "test/rival-trade-offers.test.js",
+      "sha256": "a2bd1cb1fab74af8baa0314445f44059c98320009695f68fcdaded6c3f806c35"
+    },
+    {
+      "file": "test/s4-systems.test.js",
+      "sha256": "bdc9abc9b7de6200b1235ccca236ea0462b63653a1ae496b33db3203807ea60c"
+    },
+    {
+      "file": "test/save-import-size-cap.test.js",
+      "sha256": "f0a51a4b505215332aebab387ba4385f0463520198762bf09fab4dba93ceb17f"
+    },
+    {
+      "file": "test/save-integrity.test.js",
+      "sha256": "c9006cee1088cca529bc6ad491ffaa988b05f81bedb24949e735b6af19a5aeb0"
+    },
+    {
+      "file": "test/save-payload-budget.test.js",
+      "sha256": "2bdce7c20ccd0dfda1d365deabf6fd48774f6e14b115ddc1adb09688d2d9c1e9"
+    },
+    {
+      "file": "test/scouting-skill-reveal.test.js",
+      "sha256": "034cd37400d685103b5b72966ded8cd9edc6fa6bbc3428b069819817af07d515"
+    },
+    {
+      "file": "test/script-cli-smoke.test.js",
+      "sha256": "edc957a030ce911f1631aca95860cd45c790656f156d36d2bd2610c8d4c3f8f1"
+    },
+    {
+      "file": "test/season-chapters.test.js",
+      "sha256": "6ad88cf9c950644dccaceae943568a3d5e4be62cda7a27bc261c96ff91b37756"
+    },
+    {
+      "file": "test/season-value-authority.test.js",
+      "sha256": "4d930a69b4f117f0e6e04069058ae9b810ffd773e848c885b69fc5a7de65c7a8"
+    },
+    {
+      "file": "test/second-order-s62.test.js",
+      "sha256": "1cce37523a0100386e1c45706fd9ff137f0e6a2ac5d7d8ddb93bbd4d77944d4e"
+    },
+    {
+      "file": "test/second-order-s63.test.js",
+      "sha256": "221934468fc7040baa671f1d3eb4aa6fc8a04013310cfd0caa2c655f69e57184"
+    },
+    {
+      "file": "test/secrets-gateway-authority.test.js",
+      "sha256": "50083a1764650be4af2b513a47a1d7e8de46182a119cffd2380d2af07d642682"
+    },
+    {
+      "file": "test/server-route-split.test.js",
+      "sha256": "cf58bde9ccdc40814c79f6e48e608038141495818935b4d73fcfee67b1288e3b"
+    },
+    {
+      "file": "test/server-routes.test.js",
+      "sha256": "71f3643c2ccf75a53b8472242044b8d564243f44fcd74e89fc409db7eac7773d"
+    },
+    {
+      "file": "test/service-authority.test.js",
+      "sha256": "c725e3601c65ed1352344552e7d5d2700ba3aec9b337df0aecb11b0065c28695"
+    },
+    {
+      "file": "test/service-worker-precache.test.js",
+      "sha256": "696fac02b7426c2445ca1d6c218a81db5d9b2c89884a168b1bf6f9001cdd0b21"
+    },
+    {
+      "file": "test/session-actions.test.js",
+      "sha256": "e3928bd2765bd80bcbc2b6ec84a37b3e2102efac87953d0b9520c3bb321c7824"
+    },
+    {
+      "file": "test/session-authority.test.js",
+      "sha256": "f6c8e7e262f219d16dd9daa421c7897f918b027d33c6fcc2a23c891b33e69388"
+    },
+    {
+      "file": "test/session-intent-classifier.test.js",
+      "sha256": "59074803fbd59a3700dd2bb0f746a5f0245ba4884be3377c7af06d0cd75552b1"
+    },
+    {
+      "file": "test/session-lock-goal-binding.test.js",
+      "sha256": "77b7757627c84a83419fc14c380bce5592c5c9cd0ce850e1a6fc8c59b67229be"
+    },
+    {
+      "file": "test/session-lookup-indexes.test.js",
+      "sha256": "64c3896514125593f514dc24548864440506cb8fbba0ef63f933456591cde9aa"
+    },
+    {
+      "file": "test/session101-cap-authority.test.js",
+      "sha256": "0bac36b9e90d4175bddf562377bdc59936efb8f3c7a5b1749095a74c6ab4fee0"
+    },
+    {
+      "file": "test/session101-league-economy.test.js",
+      "sha256": "e7dab887b236cbc8e17193b612979cf936e14929a9e0155452ec291fbdaae6cc"
+    },
+    {
+      "file": "test/session101-restore-and-rewind.test.js",
+      "sha256": "b81eec7ea462273778e6a8a2519602476b833021037e8dcf0179265c416f3d37"
+    },
+    {
+      "file": "test/session101-trade-deadline.test.js",
+      "sha256": "5a5e90219b3c9d21d4d84951d84aba5111912de0090f0a6695e9fbd3ff55c8af"
+    },
+    {
+      "file": "test/session101-writeback-currency.test.js",
+      "sha256": "642836289c986bef062e7173c4c271685509f106558835dce472afb999d51b77"
+    },
+    {
+      "file": "test/session102-contract-proration.test.js",
+      "sha256": "2421b13a0620093bbd2ee64e2b7a8b5282495f80b637f857f3a6bbff6f34a132"
+    },
+    {
+      "file": "test/session102-free-agent-pool.test.js",
+      "sha256": "d941a6e5c86f05419ba14ae58732fff586883a2e0ef5fccae6bdd8b0afaedcc4"
+    },
+    {
+      "file": "test/session102-gated-population.test.js",
+      "sha256": "7ede749ea45bff6abec0d68a3a4f52b2041ee9383bffced6ae50e5a57aaa7dbf"
+    },
+    {
+      "file": "test/session102-lazy-frenzy-board.test.js",
+      "sha256": "1c8cfbb0322dac1fcb144f3007568b993bde281b119940c128b9e5549cc421fd"
+    },
+    {
+      "file": "test/session102-potential-centre.test.js",
+      "sha256": "bd1aab101e031fb23dedbd24c7a825a4fbd1ecc04e3955acb1848dc1b96298c2"
+    },
+    {
+      "file": "test/session102-staff-and-bye.test.js",
+      "sha256": "2c0c4fb68a865f7a818432025deb9d79862b0d7dba494337cf28dfeb5e13a422"
+    },
+    {
+      "file": "test/session103-league-identity.test.js",
+      "sha256": "752feba19fbcc07080f476008f9dbc285978afc1a9debdbecff9b6512cc73b3b"
+    },
+    {
+      "file": "test/session104-audit-premise-decay.test.js",
+      "sha256": "698593060e923e9745ad31a7008c0cb2d23314c9ee9c83df9eb9557d6657530a"
+    },
+    {
+      "file": "test/session104-fieldable-depth.test.js",
+      "sha256": "741d2037569b99298a522ed425c234ad7ca67e0ffb7de9e07557f1585627d05f"
+    },
+    {
+      "file": "test/session105-brief-authority-writers.test.js",
+      "sha256": "2f48aa6dc872d57f6e59def513cfbb8343ce6291fee737c65581ac95f37fd5bd"
+    },
+    {
+      "file": "test/session106-ledger-population-and-authority.test.js",
+      "sha256": "82c5392b0bf4f3896abb0a7224f69d4977b7d9341bf2349d19ae05e80d208d2d"
+    },
+    {
+      "file": "test/session107-position-relative-potential.test.js",
+      "sha256": "bee4d1c6ce98c05f243e6df850c8691d7b13e88a5de6873c85a3850e2f4ed7a2"
+    },
+    {
+      "file": "test/session108-development-outlook.test.js",
+      "sha256": "50cc2b060bfb099ba49a8c3114f6f9dfc4732b7572a39600bcfc3cc2e6dd4f6f"
+    },
+    {
+      "file": "test/session108-draft-board-fog.test.js",
+      "sha256": "2784061d19a04159cdcce6f640f8ddc71a8715327eb787d339b29b427f1c5ba9"
+    },
+    {
+      "file": "test/session108-elite-composition.test.js",
+      "sha256": "1f4fd96e9070234447e37aac6e15be34bbd6eb777c538fd06a95ef73f2a375e5"
+    },
+    {
+      "file": "test/session108-ledger-retention-by-session.test.js",
+      "sha256": "bb1cd64ea8289e8cbcdf0b9ee35b0cc46a2d8931f2dee90f4247f52a07a3a363"
+    },
+    {
+      "file": "test/session108-offseason-development-report.test.js",
+      "sha256": "8743bfd7f81b2bb0fdeba15d5d35ed52b545b8088856449a768fd9f5a8fae4f5"
+    },
+    {
+      "file": "test/session109-css-tokens.test.js",
+      "sha256": "d396f6b345ae7f7dece8f95cdf783710e50fd84657ddaf9b24c3027ac921b777"
+    },
+    {
+      "file": "test/session109-dev-cors.test.js",
+      "sha256": "c986ad9ab5e8dbcd051fd7f54806a0136c8e8722dea3da76c842b7dcc2388507"
+    },
+    {
+      "file": "test/session109-first-season-contract.test.js",
+      "sha256": "3ec399b8b7bf74d898d9603fe57cb60cb235133765e2d22d5570d6428e8e8aff"
+    },
+    {
+      "file": "test/session109-front-office-advisor.test.js",
+      "sha256": "7087eb14263354ae02019e3f12dc906d54fdb065c08d2e259afae46c1fb21351"
+    },
+    {
+      "file": "test/session109-live-standings.test.js",
+      "sha256": "d0fd8a079a2979c2143af29c8835c4919d208c19b134d69f8b1b052eee269224"
+    },
+    {
+      "file": "test/session109-moment-card.test.js",
+      "sha256": "46d14c39c609adc36c46e436ffe3e674d60ca2f59f73c4243d7a2c42bce1427c"
+    },
+    {
+      "file": "test/session109-persona-causal-trades.test.js",
+      "sha256": "182524e73950ebbf74d794d54ab65fde78cabda6c15b81d23a59ddcc9bd18f81"
+    },
+    {
+      "file": "test/session109-public-chrome.test.js",
+      "sha256": "f5e6509a9fc206d3af72122eef2f555a31876a8da61f236f44c0d79e3b394df2"
+    },
+    {
+      "file": "test/session109-team-crest.test.js",
+      "sha256": "d0b53d5d894ff51b6a96c22da763d9088c08396a14e9ddb816fec256d4d321f5"
+    },
+    {
+      "file": "test/session109-worker-transport-contract.test.js",
+      "sha256": "3ab051d2ad36a9f33d435d541c141fe8640b19070f4500c273609f01cf2ef03d"
+    },
+    {
+      "file": "test/session111-cpu-trade-market.test.js",
+      "sha256": "2e2e253012d5522847acccc7a84ccbf5a8fa985732b8dc2df4f0e8dea476480d"
+    },
+    {
+      "file": "test/session112-advisor-evidence.test.js",
+      "sha256": "4364c5c7ae1f51a640355bdc9b542c9b35380416f23e7d87610d423ff9f62721"
+    },
+    {
+      "file": "test/session112-client-session-recovery.test.js",
+      "sha256": "8c40292d4e48373b6accc25aa5d1b7068ec6d28e24f94f9b855d6a2410be628b"
+    },
+    {
+      "file": "test/session112-complete-trade-law.test.js",
+      "sha256": "159f802b55b7d47997d612235300980b6146690ccdbfab2cb95ee6dc8364b0b0"
+    },
+    {
+      "file": "test/session112-signing-evidence.test.js",
+      "sha256": "71cf3e2632ad2afc43166a5d9280cba4cb9a149ffb0da9c3bb3860aba774ef2b"
+    },
+    {
+      "file": "test/session112-worker-durability.test.js",
+      "sha256": "3fdc82dfddb5bff5d97bf19912a7e8207d041c989ad6fcec056639b0979c037c"
+    },
+    {
+      "file": "test/session113-gm-archetype.test.js",
+      "sha256": "f9685bcc782b23c50d8091f71ec1d673da8d7771d1b3cdd81d2c2bf68d32ca57"
+    },
+    {
+      "file": "test/session113-league-lens.test.js",
+      "sha256": "c7eb97244d8b1fe1974e966d5a4314f2fe97d3d2413ffd9da33f85ffa4acc2a5"
+    },
+    {
+      "file": "test/session113-look-ahead.test.js",
+      "sha256": "7b48a73f58ab32386cf664b2579222b911a502203426f5120ea57e3bc05a58d9"
+    },
+    {
+      "file": "test/session113-operating-statement.test.js",
+      "sha256": "a5da223a35e038fcc2c8d1c2d9839208abf1bad3121faaa904d3963d656a49fc"
+    },
+    {
+      "file": "test/session113-potential-fog.test.js",
+      "sha256": "8fcd8832bf1b0a5dc1a0640995ea01c4ab3fce5456e766abf0e872b67e672e25"
+    },
+    {
+      "file": "test/session113-server-hardening.test.js",
+      "sha256": "a6545734916be67351fcf06dfb0784e3c7234d86a22edc84af2733de11515b39"
+    },
+    {
+      "file": "test/session113-sim-watch-field.test.js",
+      "sha256": "256b5280f4f970b8e5e711b9bd428be6783be758a059b3a31bf1390dd6f19708"
+    },
+    {
+      "file": "test/session114-draft-persona.test.js",
+      "sha256": "1fae19d3dfb4570e79feffb3e534fae9222266063d6c43eac81ab97ce82723da"
+    },
+    {
+      "file": "test/session126-trophy-continuity.test.js",
+      "sha256": "4c7ebd2f2f48820ff73bce5e5763b36bb970bbdd2878bd0ed4af1739ef739b40"
+    },
+    {
+      "file": "test/session127-first-season-contract.test.js",
+      "sha256": "302ca1c4880ebf375c0029f958b748c9e55293b3cbaf0e0dcadafd3ad8dc51a9"
+    },
+    {
+      "file": "test/session127-rewind-retention.test.js",
+      "sha256": "af1144fbb8a98fb0c604c45a3041b427e286655e488e33e5a4902516ec7aac8e"
+    },
+    {
+      "file": "test/session20-features.test.js",
+      "sha256": "2ad6e21972846d57a7f948b82de7e26a151238d1cfe1e7d3abd4375119740320"
+    },
+    {
+      "file": "test/session52-innovations.test.js",
+      "sha256": "d384c2e64bf7e681f57effbdb8fc758f7dbecc5bef5327f28b44d1642a6de1ce"
+    },
+    {
+      "file": "test/session53-innovations.test.js",
+      "sha256": "3f03e68fb4ea018329ef3b5ecf2781ccda7e5245647695bebeda15eb318171f2"
+    },
+    {
+      "file": "test/session54-innovations.test.js",
+      "sha256": "39010f91a65a461240faf20caed9f6ccfeacfaa3451a28356c5b7ee518dc9ac5"
+    },
+    {
+      "file": "test/session8-contract-edges.test.js",
+      "sha256": "7b7d97171f6b3626b109f3c34bd77dc5fb315f28170c64d13e78e072a5015b5b"
+    },
+    {
+      "file": "test/session8-endpoints.test.js",
+      "sha256": "844fca0f3b5e8df5969a75c0584c1cc12fe5c12b45ca7673f9ddf5e813ba02ad"
+    },
+    {
+      "file": "test/session86-core-loop-truth.test.js",
+      "sha256": "122816616d99da71731fbdd049206837575b4f5f370fc60f6fe1ae4f0a212064"
+    },
+    {
+      "file": "test/session86-snapshot-parity.test.js",
+      "sha256": "98d97699b2d95dfa0b6c549bfcb498426fef3da95fb8c8736360734b08dbf2cb"
+    },
+    {
+      "file": "test/session87-franchise-truth.test.js",
+      "sha256": "5041f98eca8c17f59113800605b6fe1016a37c1cf61e89ef9ed27b6b057da90b"
+    },
+    {
+      "file": "test/session89-cap-legality-regression.test.js",
+      "sha256": "7997edd71961f241a08e6f85e47c20a9efd62a4a11277b6ebec85625084b4f11"
+    },
+    {
+      "file": "test/session89-franchise-economy-truth.test.js",
+      "sha256": "0c1adf8d42535d87ad9e845345d7efe7a33aaa4a793861db6a5f117d1cf67ec7"
+    },
+    {
+      "file": "test/session90-development-environment.test.js",
+      "sha256": "f4b45c6a92f8042810c2be9c23f64e5dfbe1cb7fc1248e7de345ab09ebaebf3f"
+    },
+    {
+      "file": "test/session91-potential-reversion.test.js",
+      "sha256": "9c4ecbd100bfb200b2058a2f15f17a74d4d554e0a4296df720021132cc51c849"
+    },
+    {
+      "file": "test/session92-nfl-elite-density-baseline.test.js",
+      "sha256": "522c9efdc1f4eb7fad90c6c2f8582db12c07fbae554d51bb5e3a1b68c94003c7"
+    },
+    {
+      "file": "test/session93-owner-capital-authority.test.js",
+      "sha256": "e45bc534ce06395a4046f303c299abe1822dd5b461974f8befc877c079f3efae"
+    },
+    {
+      "file": "test/session94-context-budget.test.js",
+      "sha256": "0844ccf5ccbe89afa19ef494ab9611fb084f7c625136853c8b0d5d816c18b64f"
+    },
+    {
+      "file": "test/session94-game-surfaces.test.js",
+      "sha256": "678141e3181ebeff7ec15a3063f6e9028caa2aaa8d749bfda7566975397f5f4f"
+    },
+    {
+      "file": "test/session94-public-surface.test.js",
+      "sha256": "b52a7ac2bf685c07ee5aad82d8e06fdc162d8c44b7e9f4dbae201e79c4134cae"
+    },
+    {
+      "file": "test/session94-review-fixes.test.js",
+      "sha256": "7da013999799e9a83c0eb941bbd7faf862ac07b02f24ed73ed563e4aad3a729f"
+    },
+    {
+      "file": "test/session94-rival-front-office.test.js",
+      "sha256": "f4c315b358dce4529b265011394955947c847cc2557864b54ec0059c640a923c"
+    },
+    {
+      "file": "test/shard-coverage.test.js",
+      "sha256": "849336574bf4a9642e33ff6b8807f1c821d4be54ebfc0635d78a787ccf87aae5"
+    },
+    {
+      "file": "test/sim-watch-playback.test.js",
+      "sha256": "400506f98a4048b4b784ad59d3026759c28109d5fd8d46c7879997ad04471905"
+    },
+    {
+      "file": "test/sim-watch-touch.test.js",
+      "sha256": "705d876ffb1dc2e547411b7bb2764d65732b7d30b57d9d4fc5437c9d6bd9f034"
+    },
+    {
+      "file": "test/site-one-template.test.js",
+      "sha256": "d61b060c6cfca75892b7045de5226227511fba2232f07715ee3ce693b5eb07bc"
+    },
+    {
+      "file": "test/site-stylesheet-subset.test.js",
+      "sha256": "c1a0a1553a54f3b11bbc5429c55086d9f041a8640cc693989faa0ddcdf2fd689"
+    },
+    {
+      "file": "test/situational-calls.test.js",
+      "sha256": "d40deb61ae2d340859a467a1dc45fe52ad9eec9ba4daaa7dbc16603addec5a41"
+    },
+    {
+      "file": "test/situational-playcalling.test.js",
+      "sha256": "2253762aa6b32d3c991eeecb70b31709102b9a580155a376b4b90ef8819f605d"
+    },
+    {
+      "file": "test/snap-allocation.test.js",
+      "sha256": "70e2347d5b82cf5c746589fdece8b077dea8c22d48a3a969895a163264a91a25"
+    },
+    {
+      "file": "test/snapshot-codec.test.js",
+      "sha256": "42be80f6bd4ebe056d5e4b89d57b8d1b2f687272b7161dc14da131c013cff351"
+    },
+    {
+      "file": "test/snapshot-migration.test.js",
+      "sha256": "aa6085f24a19f42dad3a594705b15839829979b0604905fa2df336c04eb6bb24"
+    },
+    {
+      "file": "test/sport-conformance-football.test.js",
+      "sha256": "3813fac05bbf0ed803039b4d53f1918a55c7f8b6d044f804ba377982eeb153c6"
+    },
+    {
+      "file": "test/sport-registry.test.js",
+      "sha256": "681f19ec0a57c2dc8175fd1657ca3689b172d23f6e4aad9ad83fe457938f3ab5"
+    },
+    {
+      "file": "test/spread-predictions.test.js",
+      "sha256": "86c5ba1ae536101f400c1327548581b1ef723e065065805c66462360683db7ec"
+    },
+    {
+      "file": "test/staging-authority-reconcile.test.js",
+      "sha256": "95f1d54156d272fa0c618d961a178021df2ed8ee8f68275ca14bdc20c51ddd51"
+    },
+    {
+      "file": "test/staging-receipt.test.js",
+      "sha256": "43715255ddbbf8b250f221e8564534370373e3dfc61bb1699b7f97806b680f55"
+    },
+    {
+      "file": "test/standard-elevation-commands.test.js",
+      "sha256": "82b80421c07e412ebbd5ec0d8e05c0af033317531d2bbc93e497e59df5976e39"
+    },
+    {
+      "file": "test/standard-elevation-games.test.js",
+      "sha256": "602d2d61943e098b83a2555438a3145483f23147b9288161f02b50af1f740d66"
+    },
+    {
+      "file": "test/standard-elevations.test.js",
+      "sha256": "5eb41fdd52aaae2e47268d4c10ad559c3ed092e3c680eaf1f74bae11cbbe76bd"
+    },
+    {
+      "file": "test/standings-tiebreaker.test.js",
+      "sha256": "246d3ae00b74856fc5ba56c6355a14f43177977ce90cca221de9c65081be4a67"
+    },
+    {
+      "file": "test/start-scenario.test.js",
+      "sha256": "fb6d1a0a33db4b7a4f7698b7481bcf666869c9b5a931ff4a6f043cd19ac9afdb"
+    },
+    {
+      "file": "test/startup-authority-contract.test.js",
+      "sha256": "947aaf4464b64778198304ed12ecdaa817e0cbb2019785902aafda537ae4837f"
+    },
+    {
+      "file": "test/startup-brief-last-session.test.js",
+      "sha256": "363be1ce8893e7ce01569ca50af83a73cb92f5e7e4ed19f9dee3c131750beabc"
+    },
+    {
+      "file": "test/startup-sil-truth.test.js",
+      "sha256": "b64e4c297229b1fe661f4690f1c2697aa4ce11d53ba0d9ba2acc9dfae60b4ca3"
+    },
+    {
+      "file": "test/startup-test-evidence.test.js",
+      "sha256": "949520ce84cc13dc5078f6bc22a613c4805c03d3bf927e33e2f4a23eeb124c7a"
+    },
+    {
+      "file": "test/stat-schema-contract.test.js",
+      "sha256": "b804a0cf51ab108fbaead39ebd2856661b3f2a642cec25c5c5bf826481e1d04d"
+    },
+    {
+      "file": "test/stat-snapshot.test.js",
+      "sha256": "312bb79eb578f3537369f062013e69f3f66bd67cff811395cde8122b2e5390c4"
+    },
+    {
+      "file": "test/static-module-roots.test.js",
+      "sha256": "c3ed8facc93d0a0ef5233eaef80ff2acdc1334ee3ccd078388b14b17bd9ca52c"
+    },
+    {
+      "file": "test/stats-regression.test.js",
+      "sha256": "1c2ac6dc4edc1e2c2c091ce12b57a1eab7812a086b87baac5e38b26476f3421f"
+    },
+    {
+      "file": "test/strategy-contract-scouting.test.js",
+      "sha256": "b08906621ab23b9931f56d434f0ab1c7f51af611b5b93a2a03a2038449c62210"
+    },
+    {
+      "file": "test/studio-protocol-smoke.test.js",
+      "sha256": "400c3b852ed285893d95bc6c1b91786456bc61e09ccdf59e917ea5b7a8f732d7"
+    },
+    {
+      "file": "test/tab-hydration.test.js",
+      "sha256": "87b406ece407fcb9e100f73a1a4a720302a16b08bc2f8c90a8353ba89d684d96"
+    },
+    {
+      "file": "test/tablet-decision-deck.test.js",
+      "sha256": "900aba01fe6e4a4ac17c3c76843ee0cd010114ca06842b8ace6e9941d29eff39"
+    },
+    {
+      "file": "test/tactical-film-room.test.js",
+      "sha256": "d0899d364db408da038c6b37710a35675ab3c651a2a7a057495a00a1c3c8c141"
+    },
+    {
+      "file": "test/task-board-parser-authority.test.js",
+      "sha256": "9ccb1d05b2319797e6bb78d0e6f53eec74b49252f0ec7a1fef55dd0391281feb"
+    },
+    {
+      "file": "test/td-flourish.test.js",
+      "sha256": "c2c5a78e5d49ce6987c5fa895881fcc9a779563bc5e1619d1643ddc5c800bcc1"
+    },
+    {
+      "file": "test/team-record-truth.test.js",
+      "sha256": "46edd9788dd4e725a38d9a9f385e9efa2f3964c877cdf385fda5ead8fccd05fb"
+    },
+    {
+      "file": "test/test-receipt.test.js",
+      "sha256": "a6207478af3da601ac79db85aa69fa2385f22aa31b9761633c7821feeb560873"
+    },
+    {
+      "file": "test/test-shard-progress.test.js",
+      "sha256": "db6da624d5ddf2011e565c5543ba3e6fce957a388a28c0242d03f545ab4d87eb"
+    },
+    {
+      "file": "test/theme-customizer.test.js",
+      "sha256": "d9aa83bda1a1c3164925ee41f6d446967a3136dfa5e3bc4aa7ed932eea68532d"
+    },
+    {
+      "file": "test/time-capsule.test.js",
+      "sha256": "a6961b084117928c5b75e2f69687dca91d3016660192650cac92f27aeaf7c3f7"
+    },
+    {
+      "file": "test/trade-deadline-frenzy.test.js",
+      "sha256": "d1e0ec888dbb000a33464dfc6614d9bbf53b6152931c0c0af0a4d5e4893ebbf4"
+    },
+    {
+      "file": "test/trade-plan-authority.test.js",
+      "sha256": "b97b36e98bfeb266d09982c63af2b6cf0e4e3bda2342dcb38a394ccaaf4c5bc5"
+    },
+    {
+      "file": "test/trade-plan-browser-wiring.test.js",
+      "sha256": "878061f65abc90a0aee8ea54bf8b29d4be1b0fbc0d7dfb1852a8d17245766694"
+    },
+    {
+      "file": "test/triangle-solid-volume.test.js",
+      "sha256": "5260c2a4f13fb10c18a47809f2ca7b727621da2cffde7c001525808091c6a49f"
+    },
+    {
+      "file": "test/tutorial-layout-stability.test.js",
+      "sha256": "f6ac27b102db3f8559afcfa7bae1c3e07317ba35ea1984700638905c3da39cbb"
+    },
+    {
+      "file": "test/ui-islands.test.js",
+      "sha256": "2b02aeff3be6cab43c718fe0deb0cf837bc8afb86b93857e394df32ed3aeedc1"
+    },
+    {
+      "file": "test/undrafted-free-agency.test.js",
+      "sha256": "c262ce63e97185fa78e9800f51497d20e34c54fa12a196a228d070ebe0736308"
+    },
+    {
+      "file": "test/visual-game-receipt.test.js",
+      "sha256": "c062bcc9c1176bf1034cc480d06f34122803651fc98d7217166679429d8a972d"
+    },
+    {
+      "file": "test/weekly-challenge-score.test.js",
+      "sha256": "1aa99babdf221b5b7bd426b97416e3ce0de894c8f6693b044a20423e7b40f688"
+    },
+    {
+      "file": "test/weekly-challenge.test.js",
+      "sha256": "2291abe039722bb9f827953678e85967d55aebb6ec03684e22cd36bd15b072bb"
+    },
+    {
+      "file": "test/weekly-plan-composer.test.js",
+      "sha256": "b8fe00c6a2521c5e9b7fed72e678fd4db50e880e5d51d759fe88f060e4f12ff3"
+    },
+    {
+      "file": "test/what-if-replay.test.js",
+      "sha256": "f76ccf8bcba5d5e7757d40463efd48bff0bbc4876cbf73cc9779e3be5df061e0"
+    },
+    {
+      "file": "test/whole-season-management.test.js",
+      "sha256": "3c740772f648b0f1f3a569b110c1c94b6bbecfc69b60f6aaedf5e58aac40c268"
+    },
+    {
+      "file": "test/world-state-next-step.test.js",
+      "sha256": "5b36d31b1e05b6027d4a89e593f9c2fb755424a2371487ac86adc9cf2d5aebda"
+    },
+    {
+      "file": "tests-ui/admitted-injury-payroll-client.spec.js",
+      "sha256": "74deb52eccdeb795de506933074b52b629eb78a5d195c017eef2ef22d61b60be"
+    },
+    {
+      "file": "tests-ui/admitted-postseason-recovery-client.spec.js",
+      "sha256": "9550558b6ede6de77a238ae046da6d60ebcf9d00c774e8e7a4f3de9c78a53ad0"
+    },
+    {
+      "file": "tests-ui/admitted-pre-rollover-recovery-client.spec.js",
+      "sha256": "38bfcaae0d36ad33b16f381d0d41d23a9006d1557d410b1fee96ffa5c3a309e7"
+    },
+    {
+      "file": "tests-ui/admitted-regular-reconciliation-client.spec.js",
+      "sha256": "f67e4a536ae5ebb479a90de1c2b616e9a952d7720511be972ee54c3f85320d8c"
+    },
+    {
+      "file": "tests-ui/admitted-source-year-client.spec.js",
+      "sha256": "19ef9135805cdb47edebe545b8b7088198d70629c675bc67dcd627d94a9462f8"
+    },
+    {
+      "file": "tests-ui/annual-admitted-injury-client.spec.js",
+      "sha256": "fb9cce2273ad3bbe8642e9febf818687ed2d689f96fb42bb9b7096aaa4c043f4"
+    },
+    {
+      "file": "tests-ui/annual-scouting-cycle.spec.js",
+      "sha256": "b88879bf78c2ccef1166e1d1258bcb498e42bd19d4d2be7413d40fffc8af04c8"
+    },
+    {
+      "file": "tests-ui/app.spec.js",
+      "sha256": "d26cbca7d540f012aacb6a22ec2f332c2d4c6f4f75c5c61d4dc64a222dd8dfae"
+    },
+    {
+      "file": "tests-ui/cap-carryover.spec.js",
+      "sha256": "841951632971bdea89a1732def0142a194b8c80edda85ed45dad154995d514e2"
+    },
+    {
+      "file": "tests-ui/capture-readiness.spec.js",
+      "sha256": "f57e69c4df41d95b26fe459b1250ebacf292e36d9a0aa5ca2c41f5159f189981"
+    },
+    {
+      "file": "tests-ui/client-session-recovery.spec.js",
+      "sha256": "acdf4500a93ac66abd64ae880af963790293936cda17b547b27623ea0fc33981"
+    },
+    {
+      "file": "tests-ui/cpu-standard-elevations-client.spec.js",
+      "sha256": "50310e8f10bdff4a17b2874f5b73cefa6ad8dbc6da108be83f63a97d18eb14af"
+    },
+    {
+      "file": "tests-ui/cropped-hair-visual.spec.js",
+      "sha256": "a0019436952986e5b7621ad5cda56ccc6b43ff21dbfdc533bfeb0d361d129ed0"
+    },
+    {
+      "file": "tests-ui/demographic-surface-coverage.spec.js",
+      "sha256": "a71f3c01f96c83b4b71406360d2d91c6732961bf823a795bf83b1c90f6e0aa14"
+    },
+    {
+      "file": "tests-ui/depth-chart-reorder.spec.js",
+      "sha256": "55e4a95c23d4df56a8537ae3a9f50b5deda8190796a4bb7709e797b01f0dd8d9"
+    },
+    {
+      "file": "tests-ui/desk-groups.spec.js",
+      "sha256": "09f36cc19df16517557b9cc1a77d375dfe38ff28bd80fb4ae024cf21fe677653"
+    },
+    {
+      "file": "tests-ui/desk-islands.spec.js",
+      "sha256": "a03d1dac113b23827d0528ca6714535a3c95da60ec9078162e1ced0dfac2790a"
+    },
+    {
+      "file": "tests-ui/elevation-injury-recovery.spec.js",
+      "sha256": "b4ea27d8b01166478d702279fc96d608b0150ba293c09111efb0f993b9fe9c0c"
+    },
+    {
+      "file": "tests-ui/first-debrief-storage.spec.js",
+      "sha256": "b5fc5529fae1ac31f28488eb0f0517085b46316d944810d890b75a0b38c3346b"
+    },
+    {
+      "file": "tests-ui/game-plan-depth.spec.js",
+      "sha256": "85b892f0a9117703f78a9711b007d98f530e5562d9384a236c120710933f60b6"
+    },
+    {
+      "file": "tests-ui/gm-career.spec.js",
+      "sha256": "c6c626d0faadd0d041cf1cc61514c5479b9c952ffb9badb0814e67d91127847f"
+    },
+    {
+      "file": "tests-ui/gm-profile.spec.js",
+      "sha256": "7f20f76e03668eec4784aafb1408cfdc3ae9109469057350b398ce7cf84f7192"
+    },
+    {
+      "file": "tests-ui/helpers/static-client.js",
+      "sha256": "715d6aed4e3d48117fc05b081cd3b05ceee17d3348661afac839cb35ca575ab1"
+    },
+    {
+      "file": "tests-ui/helpers/weekly-scenarios.js",
+      "sha256": "e2293d23d4a12703c6740c2d749b55bb09065e3adc49016998c334494aabbd0d"
+    },
+    {
+      "file": "tests-ui/injury-claim-negotiation.spec.js",
+      "sha256": "d7a108f8f5b5bee6607902e1ddfdae69c0bb6acce3e15a5a0b750c5dbd382870"
+    },
+    {
+      "file": "tests-ui/injury-salary-claims.spec.js",
+      "sha256": "2fc21eff94bf36b372f4c54647e0c6e0353cb515dc455ae116748cacab19521c"
+    },
+    {
+      "file": "tests-ui/managed-career-persistence.spec.js",
+      "sha256": "35bae437b435dc76a1ba58f76fe5468e9d436c85fc1a9b3dbd224292f4f95199"
+    },
+    {
+      "file": "tests-ui/milestone-news.spec.js",
+      "sha256": "5eb43469aa65b0917e19f013fe509053f9766f76c32b67d19484321d85bf7224"
+    },
+    {
+      "file": "tests-ui/mobile-desk-width.spec.js",
+      "sha256": "0c8c5d70bc0799c2b9a9cd9a301397248999f98274ab6ca78361d641192455c1"
+    },
+    {
+      "file": "tests-ui/mobile-nav.spec.js",
+      "sha256": "0d088696ac8c4bc85ab0bf0811bee0072760baac72edf219361fd8cad99efc66"
+    },
+    {
+      "file": "tests-ui/moment-card.spec.js",
+      "sha256": "5a40c8274b6fd251c485ab09212a2a98ed51e98376dcfb4de3152167cd9aba23"
+    },
+    {
+      "file": "tests-ui/offseason-development.spec.js",
+      "sha256": "352d0ecb2d0e4f7c42a55f1b212eb900509dd8a208eb1525d8526b3ddc586376"
+    },
+    {
+      "file": "tests-ui/offseason-medical-calendar-client.spec.js",
+      "sha256": "a08c274efb14614c59c4bd44c2ee06b543cd7b3c2423aa359d01a635e968b7f8"
+    },
+    {
+      "file": "tests-ui/opening-contract-performance.spec.js",
+      "sha256": "9639d693279a6d5f2e6227fa08a9c857b97c2d1714585d34a9fb6f693e0cc525"
+    },
+    {
+      "file": "tests-ui/optional-storage-recovery.spec.js",
+      "sha256": "d0f1d81a4755fb3e72372d5e54517284a7ad74e62fb713f2d053e7e11f1ccf94"
+    },
+    {
+      "file": "tests-ui/overtime-scoreboard.spec.js",
+      "sha256": "e84807f6859c2504b8b37b162e895907e04644bf9bb64bf6427dd88886a3b069"
+    },
+    {
+      "file": "tests-ui/pension-service-recovery.spec.js",
+      "sha256": "6d90ca66db645687162cb2986d918ef9c831158b1a7e1b7019ff5dea2292b4c8"
+    },
+    {
+      "file": "tests-ui/physique-anatomy.spec.js",
+      "sha256": "f52ce993e76642ea2467ef8d54c3a33eef7e3c3febcb2130f801a65e3e08451c"
+    },
+    {
+      "file": "tests-ui/play-mode-smoke.spec.js",
+      "sha256": "c22a3749030787017878fe8596ea4179339668937fd01fbdf875ba2030849932"
+    },
+    {
+      "file": "tests-ui/player-acceleration-study.spec.js",
+      "sha256": "eeb454595941719647d0ac0deeab60b8fdd2fdcb7ce29564087a2d8811e9b0ae"
+    },
+    {
+      "file": "tests-ui/player-athletic-motion.spec.js",
+      "sha256": "de77517c3c6a41b7a8e2987cf13bcf7fe0258166b38483169402374f8ec1217c"
+    },
+    {
+      "file": "tests-ui/player-beard-gallery.spec.js",
+      "sha256": "302ee99c78deb76af515f12b518c5863700f1f2956a60600269fe85664b034e8"
+    },
+    {
+      "file": "tests-ui/player-beard-production.spec.js",
+      "sha256": "b8b3d3335baa0d762b868e469cfa52818caccea54c5dce5a8f9b60faf70c3d8f"
+    },
+    {
+      "file": "tests-ui/player-body-3d-prototype.spec.js",
+      "sha256": "028e922ed3f63efcf74dfacbfcbbe5823b13dc85ebde160565776ca630115333"
+    },
+    {
+      "file": "tests-ui/player-body-animation-3d.spec.js",
+      "sha256": "42cd4321ee034ed206f11012a8f8b9ca2a2589dda03a41abc4e6eea20c519d46"
+    },
+    {
+      "file": "tests-ui/player-body-batching.spec.js",
+      "sha256": "22b03a572fd36fbca8d2a5d9203df2836e0eee850445edfb0c721113319ff691"
+    },
+    {
+      "file": "tests-ui/player-body-measurement-tails.spec.js",
+      "sha256": "a1d0209063c7f208da3d6888b045edb610c9861ba84f9403f21a7b1ed1e2b2a3"
+    },
+    {
+      "file": "tests-ui/player-body-union-fit.spec.js",
+      "sha256": "b8cf9d040974906ff1d268330e7c68160f2cba421caaf000357948d204a0ddfa"
+    },
+    {
+      "file": "tests-ui/player-capacity-client.spec.js",
+      "sha256": "5c662875ef64605f4e94c2772485a2502a920aef6e07d91f35d437889ac0a49c"
+    },
+    {
+      "file": "tests-ui/player-capacity-movement.spec.js",
+      "sha256": "274e4cd32e09f925ad443b83d3cf0d646ec557c9c3c3a3927a528842001ff9dd"
+    },
+    {
+      "file": "tests-ui/player-character-3d.spec.js",
+      "sha256": "68f4798d99a50972578f0566636c3ccbc7133dc5fdba66a8b00213687ea499fe"
+    },
+    {
+      "file": "tests-ui/player-character-client.spec.js",
+      "sha256": "7b99b4468e90b22fa1e9c4a7a0a1a1a6cd9188b6ca7a82e59ca5634ea2de8060"
+    },
+    {
+      "file": "tests-ui/player-character-head-compat.spec.js",
+      "sha256": "a45c73918dfde23b8006b62d4a3a18fab56eb8e19a56a28de160e27156150b42"
+    },
+    {
+      "file": "tests-ui/player-character-variation.spec.js",
+      "sha256": "869d56131248786fee9fd392e824e43ed952940dd3f87a19c1e7719c8b9f845d"
+    },
+    {
+      "file": "tests-ui/player-continuous-hair-fallback.spec.js",
+      "sha256": "e987e4e7851736b059e842293b3e87a60ce47715fa3e56d3677dae9363237d75"
+    },
+    {
+      "file": "tests-ui/player-continuous-hair-gallery.spec.js",
+      "sha256": "191660c228da7e68d3f8b3690dbbbf2474d866ac4c63a970eddf2140b746e547"
+    },
+    {
+      "file": "tests-ui/player-continuous-hair-production.spec.js",
+      "sha256": "3a806569f205acb8a3ae0b1d3f97c5a680942208c4aaa25a27e58f5b8f4d5d49"
+    },
+    {
+      "file": "tests-ui/player-crown-surface-client.spec.js",
+      "sha256": "8d99a3eff3f9221f18273cfbadb443293451696b128027a7f3069cd672686134"
+    },
+    {
+      "file": "tests-ui/player-crown-surface-production.spec.js",
+      "sha256": "592f72c4b88e9a4718a62fb7d29bd22799fc69df79406b4e3bf28507e3860492"
+    },
+    {
+      "file": "tests-ui/player-cut-study.spec.js",
+      "sha256": "43e7edb45321be0f92334046c0bd15fa08baa009522310a2a9aaa8208f6750c9"
+    },
+    {
+      "file": "tests-ui/player-dossier-layout.spec.js",
+      "sha256": "11beeabf6820dc22bf1b9b1b84cfe1e50112da564263f722adedc48b9a10b841"
+    },
+    {
+      "file": "tests-ui/player-ear-gallery.spec.js",
+      "sha256": "1045b4101ac1147ae9a435c23cdb2ff6032720210867746f66a8325fdc2cfbfd"
+    },
+    {
+      "file": "tests-ui/player-ear-production.spec.js",
+      "sha256": "3618b42a3fd882be5f60228de51f8874f7cd1309cb515954086301e1035c1869"
+    },
+    {
+      "file": "tests-ui/player-extremities.spec.js",
+      "sha256": "e8997f9372a8663f06e351ce1e0df084d2fe34fa66710d9a6d3ea1a1957043f8"
+    },
+    {
+      "file": "tests-ui/player-face-lighting.spec.js",
+      "sha256": "3a812ecaa9e99c22c3745811995a0bfab10adf12a8ae968fe3447033642a525f"
+    },
+    {
+      "file": "tests-ui/player-face-relief.spec.js",
+      "sha256": "814cca4c8d28c5af608f28df5fc7ca3c4b26dd4e006701ec5ee490f137e106e8"
+    },
+    {
+      "file": "tests-ui/player-face-sculpt-gallery.spec.js",
+      "sha256": "1cde224f84178835d23160f58569e201f8779cbd7a9d764c0a7251c8cb940ec7"
+    },
+    {
+      "file": "tests-ui/player-facial-hair-client.spec.js",
+      "sha256": "341a6d235a60662e2a864e84c7bfbe5dc65759485f6b757493f5c7e9ff1a0413"
+    },
+    {
+      "file": "tests-ui/player-facial-hair-gallery.spec.js",
+      "sha256": "b8a6775e6e14ea4b1b500d47fc2f541197d422b220c04b9b09dc93e061d3ffe9"
+    },
+    {
+      "file": "tests-ui/player-facial-hair-production.spec.js",
+      "sha256": "3759e204303f69c6f48c488cee02ca0dd59f157048a589c5c7a8a91ff33e41d0"
+    },
+    {
+      "file": "tests-ui/player-facial-pigment-client.spec.js",
+      "sha256": "37df70e0335dd7f2f8864215c7732ba10d1741b10cdfb0987ae63bb2815f8f0e"
+    },
+    {
+      "file": "tests-ui/player-family.spec.js",
+      "sha256": "1d961fdce51654193ef995bfc06509deaa8de7d29cabf0b7e0c376bf6f5ed26b"
+    },
+    {
+      "file": "tests-ui/player-fine-face.spec.js",
+      "sha256": "34831510b7dc43ee9440d38cbfece15e8bc1f31fb29508db7972bb94736689e5"
+    },
+    {
+      "file": "tests-ui/player-gray-fibers.spec.js",
+      "sha256": "d62d8e095b360709be3d35464d5f2d0a6a794cc7e59055094857566b9e194229"
+    },
+    {
+      "file": "tests-ui/player-hair-arrangement.spec.js",
+      "sha256": "7268040d0fb68f146126ae699a2421e908904193099434122453dd7f438e5fb9"
+    },
+    {
+      "file": "tests-ui/player-hair-coherence-dossier.spec.js",
+      "sha256": "d64f17d96bb1e13d7bb986d1a80b70ae93036f03070d7e0406121813f720cf84"
+    },
+    {
+      "file": "tests-ui/player-hair-volume-client.spec.js",
+      "sha256": "306fcdbcab94a517719c20793b70bd7a090b4844764e17869e4e5a501230b568"
+    },
+    {
+      "file": "tests-ui/player-hair-volume-gallery.spec.js",
+      "sha256": "df48fefd98c6ec2f1079fde0f797d727c9e53a457906719be541f62361c50a14"
+    },
+    {
+      "file": "tests-ui/player-hair-volume-production.spec.js",
+      "sha256": "dbb9d7580bf95f67c6e24ebbf60992492bb2b3bd2ffc306ab54312a4d543c252"
+    },
+    {
+      "file": "tests-ui/player-hand-length.spec.js",
+      "sha256": "5fb3b1e11d73d89510ca26ffe6a66367afdaf25249a820aa9410737832533c2b"
+    },
+    {
+      "file": "tests-ui/player-head-anatomy-gallery.spec.js",
+      "sha256": "c97a8a3dfc5d02b5cc05c1ba2f53ef5386a681e4f3b29ac011b3df5b1f2e9ab8"
+    },
+    {
+      "file": "tests-ui/player-head-anatomy-production.spec.js",
+      "sha256": "f177d4c4d80fa35fff34b52054c18d6b0115e487402e6c618c1c584beddd25d9"
+    },
+    {
+      "file": "tests-ui/player-head-poles-client.spec.js",
+      "sha256": "4e87151d113c7720205e5ec45fdf0bd7ffa351173c762d8c1fd2eba6b8f64fec"
+    },
+    {
+      "file": "tests-ui/player-head-poles-gallery.spec.js",
+      "sha256": "6b54a6091305cb04c8c53d933bc5840f7a849981a90318c639d64b5d0708ed1e"
+    },
+    {
+      "file": "tests-ui/player-head-poles-production.spec.js",
+      "sha256": "9498f0e1b5d5965d8b19bc7e76954d6200c3af419fd4d0fb559ae2156ad58481"
+    },
+    {
+      "file": "tests-ui/player-identity.spec.js",
+      "sha256": "c1630f713aa3d29e4ea7459b5a3668fbce2402bb256f7ee5c8f893bccbf2b8f4"
+    },
+    {
+      "file": "tests-ui/player-individual-anatomy.spec.js",
+      "sha256": "ed314d94c3de70f1987ff499ddb3688ee64421c9397df679fe021332d32f27cd"
+    },
+    {
+      "file": "tests-ui/player-legal-hair-gallery.spec.js",
+      "sha256": "86b5a3519172ec7951429adfb52a3d1b08dc570beb85ef66a9472f18e46ddbf4"
+    },
+    {
+      "file": "tests-ui/player-limb-cpu.spec.js",
+      "sha256": "60c4f6ffaa27755ce8f051dcfc6555e3f28bdce6b1b1d4f6f64a2ab0b0733288"
+    },
+    {
+      "file": "tests-ui/player-limb-sweep.spec.js",
+      "sha256": "38568d5c601895de95afea88e64eeb081bfff74752c072ac071606e5539c3302"
+    },
+    {
+      "file": "tests-ui/player-measured-body-comparisons.spec.js",
+      "sha256": "577c1c53e8d9797a233caf1e5a1d53b67fe15c3e72034a7f404a4497df880297"
+    },
+    {
+      "file": "tests-ui/player-motion-surfaces.spec.js",
+      "sha256": "97abf26c3d29959ee6496f0ed3936cbb538235cb3315e4197c510f245166ff7c"
+    },
+    {
+      "file": "tests-ui/player-occupied-hair-gallery.spec.js",
+      "sha256": "de790baf54d6b37ab6ea2346cf7779337916c992a6d50679881ac42c14879f0e"
+    },
+    {
+      "file": "tests-ui/player-occupied-hair-production.spec.js",
+      "sha256": "98b17cb4ce4489cc341d416ff256457516a2e539b66b6334ee6e242dc97884f4"
+    },
+    {
+      "file": "tests-ui/player-person-material.spec.js",
+      "sha256": "78100b2eced495bc02a0bbc39fc71f5a1e7aa7abf681cd111d9314bd9e68faf8"
+    },
+    {
+      "file": "tests-ui/player-portrait-motion.spec.js",
+      "sha256": "dce257e95760f24cd23e66b6298c4cbcac6c00ee65e50cef9cb31989c52d69d4"
+    },
+    {
+      "file": "tests-ui/player-position-traits.spec.js",
+      "sha256": "fac4356a6cd4387fe77b83553d9066360b751c227318f12f14d2a5bf2e4cbdc1"
+    },
+    {
+      "file": "tests-ui/player-proximal-joins-gallery.spec.js",
+      "sha256": "b0059063e8888edc8090b960578a1579e845f5a00876b413089bba21379760e0"
+    },
+    {
+      "file": "tests-ui/player-recorded-anatomy.spec.js",
+      "sha256": "5e45078942a170d8179150ba4ab67cf9e87ec973da71ef4f65fb795bf9abf2ef"
+    },
+    {
+      "file": "tests-ui/player-regional-body-shape.spec.js",
+      "sha256": "46ecb2549585941e156a85f9178804e66c63fb63c09d4d06771773e0f5a60010"
+    },
+    {
+      "file": "tests-ui/player-regional-limbs.spec.js",
+      "sha256": "51f94ad5c92c9785e283fa32d558ba2a48cb4958d0def0117a0f827f6baf55fa"
+    },
+    {
+      "file": "tests-ui/player-scalp-gallery.spec.js",
+      "sha256": "0acf45a8c526ccdc0bddf0770aa161a2be6f498a04a359c8e00a8cd11bc2e12e"
+    },
+    {
+      "file": "tests-ui/player-scalp-production.spec.js",
+      "sha256": "1882d620d13bbde13b2ea8c5b8873112628c0d6b5f4261e621c6f6d726b44ec7"
+    },
+    {
+      "file": "tests-ui/player-share-card.spec.js",
+      "sha256": "015a45c2f84a1dc8bce1d84aba039ad97e7d28c34770f223192bd62ac35bc7a1"
+    },
+    {
+      "file": "tests-ui/player-shared-head-production.spec.js",
+      "sha256": "838285640552937078e5bc46d5b9211272e2ab85ef45b62c0cbe98ec7ae6d859"
+    },
+    {
+      "file": "tests-ui/player-shoulders.spec.js",
+      "sha256": "6d9f1f0985e08343e07c49d1fae250d5cfa0da034b6d48a0c46c165e5d7599fa"
+    },
+    {
+      "file": "tests-ui/player-side-grooming.spec.js",
+      "sha256": "e8463c46dcb7cbd17f0bafaaa5274c87a65162dada86a3b6410cc5af3d5bb48a"
+    },
+    {
+      "file": "tests-ui/player-side-identity.spec.js",
+      "sha256": "cc5cbe2611fb988d890e66cc9bd3bd5deb1700916d5ba211463f4d9f76391de6"
+    },
+    {
+      "file": "tests-ui/player-skin-continuity.spec.js",
+      "sha256": "0faa9a909156894832865a0b3f32fc0b32616dfd726d15ca2562cecba6cad527"
+    },
+    {
+      "file": "tests-ui/player-skin-surface-candidate.spec.js",
+      "sha256": "c71eb80c910b5113e45d032f2ba75686449b7573ff13a32d7fc5d707d3d0d4ba"
+    },
+    {
+      "file": "tests-ui/player-state-resilience.spec.js",
+      "sha256": "f689d640d3b5f1e011910dfba834d7bdd0893f6521bda9722db80c8b912a79cf"
+    },
+    {
+      "file": "tests-ui/player-static-definition.spec.js",
+      "sha256": "b9a865344fb671d4d55f6cf061e0059177583e2cacba513ec6b1f53f5c07e0d4"
+    },
+    {
+      "file": "tests-ui/player-structured-hair.spec.js",
+      "sha256": "8922e7d2ae12e1ff4a50b1a4c3ca0cef0279d6bf0619e6eb7e83d695b6eec5f3"
+    },
+    {
+      "file": "tests-ui/player-torso-contour.spec.js",
+      "sha256": "32e345833949e54a6bb1361a9d7c9449ede3570c0b794ac1b82db2f816c61860"
+    },
+    {
+      "file": "tests-ui/player-torso-envelope.spec.js",
+      "sha256": "a4348617fc77e8a3996fde86f2f33fef50d98c4f4b4c335e9de9b45ad735164d"
+    },
+    {
+      "file": "tests-ui/portrait-appearance-coverage.spec.js",
+      "sha256": "1961cac4b0218e393549e6a351510e1b58be3ee913325c62a4af7a9795e900de"
+    },
+    {
+      "file": "tests-ui/portrait-combinations.spec.js",
+      "sha256": "2a5656be7d23246d4fa388f6786f76839b19f87db60a189c74a2ce60d9802cb1"
+    },
+    {
+      "file": "tests-ui/portrait-feature-gallery.spec.js",
+      "sha256": "d7f6bf76610aba2ef59c0510704a717d36ff1969b1617b6a50722c581a947b36"
+    },
+    {
+      "file": "tests-ui/portrait-iris.spec.js",
+      "sha256": "e2ceb5cf1c5af8699afafc120fc015f6f79b8cfcc60909b8e9ae6a811c558245"
+    },
+    {
+      "file": "tests-ui/portrait-lifetime-motion.spec.js",
+      "sha256": "eae10a94e381ef3798e5300e5590ec50e373a36c234bcad7f05fc7c2e436f755"
+    },
+    {
+      "file": "tests-ui/portrait-natural-detail.spec.js",
+      "sha256": "fbbd716f66b279e1bf12461be06cb31b11eeba2a90e138d47c3f1d8d2840c638"
+    },
+    {
+      "file": "tests-ui/portrait-surface.spec.js",
+      "sha256": "17225de2dab988e10f23d04b9b0121eb44d6a72b459d8e6eb4e1b6d1af69a488"
+    },
+    {
+      "file": "tests-ui/postseason-chronology-client.spec.js",
+      "sha256": "07065ea30625de09a0102a11f7986772308a00bc9e851e95c2ed6a6f36b92b6b"
+    },
+    {
+      "file": "tests-ui/postseason-participating-accrual-client.spec.js",
+      "sha256": "213d4615c5c7cbda51ecf5f84223f9189293523e3109b8a7b4709438a42dd472"
+    },
+    {
+      "file": "tests-ui/postseason-recovery-completion-client.spec.js",
+      "sha256": "d28caecc462cba901fea5b534c02d7f648c73139da786881ee7b929708fa45a7"
+    },
+    {
+      "file": "tests-ui/postseason-reserve-absences-client.spec.js",
+      "sha256": "f8905d1efd3dad8a94c482190f05d8208d48676063c29079d673b9fdddbeeca4"
+    },
+    {
+      "file": "tests-ui/practice-signing.spec.js",
+      "sha256": "88cdda233d2c77b90f8e1599176f614a55d643893bd2b1c9063b199ee26364b9"
+    },
+    {
+      "file": "tests-ui/practice-squad-injured-client.spec.js",
+      "sha256": "abec25b54a8d1f755677117681f32e5e177964619ae0765c907c859e98e976d2"
+    },
+    {
+      "file": "tests-ui/practice-squad-injured-ui.spec.js",
+      "sha256": "e7256f2edae15bf34f21eee747b009730ac610c19800e287fc6e739fbdbdb654"
+    },
+    {
+      "file": "tests-ui/pre-rollover-medical-client.spec.js",
+      "sha256": "c940bc9437a0d630ad0556f91dada3840973771a5676f98bf76a2a9bd42cf489"
+    },
+    {
+      "file": "tests-ui/regular-injury-accrual-client.spec.js",
+      "sha256": "7694609031b3d42856581a0da4081b2bec287ba3cc96d052e77951a97552d40f"
+    },
+    {
+      "file": "tests-ui/regular-medical-recovery-client.spec.js",
+      "sha256": "3abc7aae6ee3be6060ae3a1675aaeee542928d18db4e96ec6400bde7126c0648"
+    },
+    {
+      "file": "tests-ui/reserve-lists.spec.js",
+      "sha256": "86b9664db899812b98cd963c9e58c46d2cbb1df0820b352b70ec9713e799ef0e"
+    },
+    {
+      "file": "tests-ui/reveal-table-race.spec.js",
+      "sha256": "8d6da58558f14f3b5768c6693e043c7fd8101547050f8e4158ba2f8d176f344e"
+    },
+    {
+      "file": "tests-ui/reward-beats.spec.js",
+      "sha256": "53f71686fb46254c1d1ebfbf54a89a2df9561d77155efc7d0b7884eb0563a82e"
+    },
+    {
+      "file": "tests-ui/s122-navigation.spec.js",
+      "sha256": "e6f9aaa877bd650dc62955035d92868e7c35caa6fddfd1065b0820c765f2ee30"
+    },
+    {
+      "file": "tests-ui/s123-owner-inbox.spec.js",
+      "sha256": "efb6b72b8ccf5215e718e0f7c7288dbfd5ef36b15360c08bc3f9a47a0450533a"
+    },
+    {
+      "file": "tests-ui/s130-beta-hardening.spec.js",
+      "sha256": "5cade526e593f8961b2e4a8325816497b9d32b637968b55a335a72041b72c605"
+    },
+    {
+      "file": "tests-ui/s131-injury-status.spec.js",
+      "sha256": "4595d742f555fb04990d7b93107560f058b64300a53be317f6bbed1d1ea42cb6"
+    },
+    {
+      "file": "tests-ui/s63-surfaces.spec.js",
+      "sha256": "b8ab3ee71c2f505bc95a600e95f92b5c22396c44aa738530d7116adf3b0e64b8"
+    },
+    {
+      "file": "tests-ui/s93-owner-capital.spec.js",
+      "sha256": "89d9301448c7101bb5e086607b2855ea38992dbd9ced9fb973d32831c3bca373"
+    },
+    {
+      "file": "tests-ui/s94-public-surface.spec.js",
+      "sha256": "b35a7a7d6048b94f734a6c5aababbf715c57d9237fd9cc574a449ba783352fdd"
+    },
+    {
+      "file": "tests-ui/schedule-weekly-visual.spec.js",
+      "sha256": "98a8a8cc684bd2fc022d6dcaade5f0644dd1aa61fbf180f8d15eed96119e8732"
+    },
+    {
+      "file": "tests-ui/setup-funnel.spec.js",
+      "sha256": "fae948a5e94a894dd2d42f7cca34d24705a72e90c664412fd87b03cc33d8a23d"
+    },
+    {
+      "file": "tests-ui/setup-seed-readiness.spec.js",
+      "sha256": "16adec6941a71c6a82e97be4a6a85b74685481c3ea84c2f822fdb04a7fbdf7c3"
+    },
+    {
+      "file": "tests-ui/standard-elevation-client.spec.js",
+      "sha256": "7207b06aea339abd577bf8b17a0fd9f76b51f7934a5cdfd5af713956a974ec54"
+    },
+    {
+      "file": "tests-ui/standard-elevation-roster.spec.js",
+      "sha256": "1bd068c98ab76a7c4e12d1316688ba0912edc87214cc6eb792377ed4c6126879"
+    },
+    {
+      "file": "tests-ui/theme.spec.js",
+      "sha256": "72d929b565cdc3311fb4ac3cce00e7dbb4979df5dc859f854fbcdfc6669a6e9a"
+    },
+    {
+      "file": "tests-ui/weekly-challenge-score.spec.js",
+      "sha256": "d4f3a52dedab81668c8096a3742a6970bcdfec84ac29a3a28110b9e8bb47a6ac"
+    },
+    {
+      "file": "tests-ui/weekly-challenge.spec.js",
+      "sha256": "d100805626658d91008f0669a94f17dd478268d0221e094963757146663531a4"
+    },
+    {
+      "file": "tests-ui/whole-player-craft.spec.js",
+      "sha256": "a60bdde073952214af7a3b375bfd2a6ce608677cee6870b70a26cb1d6a4be4e5"
+    },
+    {
+      "file": "tests-ui/worker-runtime.spec.js",
+      "sha256": "f004fd05f4da24a73a4bf3b07ff7e65ea6fb4f5f8c869a26d7f4c8a71f0af73d"
+    }
+  ]
+}

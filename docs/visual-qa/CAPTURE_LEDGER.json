@@ -33972,6 +33972,259 @@
         "bdc005be6eae8f44bf076afc8ac03d374cc48cd827df0941d26e3726775cab9e"
       ]
     },
+    "s134-after-1440-dark-cloud.png": {
+      "sha256": "789ad3275bbe8c4d14d1c130d55d72ad88486fab812c8c6295dd1954bcf1300a",
+      "bytes": 371170,
+      "session": 134,
+      "supersededSha256": [
+        "03ba9268726e2876acb8cd6ef1a21ba7f877c99e75939e4aa0dc7e4897db8c24"
+      ]
+    },
+    "s134-after-1440-dark-theme.png": {
+      "sha256": "0203d19f408981458433f9d4afc0a8f34456cf948e2b4e32109281dc4e6afa45",
+      "bytes": 389694,
+      "session": 134,
+      "supersededSha256": [
+        "43c398f1d4e90cce3ab74f360cb68a8bb80835352f477f6788376dc08405a638"
+      ]
+    },
+    "s134-after-1440-dark-updates.png": {
+      "sha256": "e9c7052e5eac172ef69276d7d282f2cb5e95660a87b1628d78c11ae373af3f93",
+      "bytes": 720119,
+      "session": 134,
+      "supersededSha256": [
+        "0d6acbc7e6e24099e975282f1053beda3aaf7bee4978beff75cd84fc17a17084"
+      ]
+    },
+    "s134-after-1440-dark-weekly-changed.png": {
+      "sha256": "01808226641df9a5da401dc821d26144446ba694aefe7f220285c3cb0f5cfbb1",
+      "bytes": 490412,
+      "session": 134
+    },
+    "s134-after-1440-dark-weekly-legacy.png": {
+      "sha256": "f6ad7a5c2a7cd5c9c7f35f718f347987f02f20a97442045ebd2a74f5572b15e9",
+      "bytes": 491415,
+      "session": 134
+    },
+    "s134-after-1440-dark-weekly.png": {
+      "sha256": "20b78a20d0a2013b4ce89052f82a9b3401d2cdb313467e91bace62e739dfb256",
+      "bytes": 667991,
+      "session": 134
+    },
+    "s134-after-1440-light-cloud.png": {
+      "sha256": "7cac655e8c6de0656083f6d5d7c6ee8724624bc146948a03280f22db412c4fd0",
+      "bytes": 307261,
+      "session": 134,
+      "supersededSha256": [
+        "4af7e510cff323f6bbcf3c5c1572fa92186f626348d212eb712188843c732cdd"
+      ]
+    },
+    "s134-after-1440-light-theme.png": {
+      "sha256": "b2f1d9436c4a3fead6a7bc4ed45711e8000c1d8885e0459b662e10817b5bd31c",
+      "bytes": 329606,
+      "session": 134,
+      "supersededSha256": [
+        "7f1677d2aee9ccc41475de961f6990be505f6038b5045b233da7082ff28fa658"
+      ]
+    },
+    "s134-after-1440-light-updates.png": {
+      "sha256": "8b2649a771357ee9d34784095756f7cec8c95ce79dc65c3531f8ad28842946a6",
+      "bytes": 649525,
+      "session": 134,
+      "supersededSha256": [
+        "0739a7935bd2d0ebd54d620e4a58fdecbce028616b0109ad208a9d583639dfa1"
+      ]
+    },
+    "s134-after-1440-light-weekly-changed.png": {
+      "sha256": "708e02377afdb22c152f1ee1f7743e93fa40ef8c35e6605df054543c90c104ad",
+      "bytes": 380986,
+      "session": 134
+    },
+    "s134-after-1440-light-weekly-legacy.png": {
+      "sha256": "89d19f975d296592beb5b9241e4bacbf8c9ad07f6aad503a75ad4af187c7ffe4",
+      "bytes": 384147,
+      "session": 134
+    },
+    "s134-after-1440-light-weekly.png": {
+      "sha256": "3b73e33dc673d9190ad2f9b5c0ba18505f744c5022b1d687336c9a38f99bfb42",
+      "bytes": 672600,
+      "session": 134
+    },
+    "s134-after-390-dark-cloud.png": {
+      "sha256": "d69eaaddff746bfee05847927d973a39ab1192374c7c4478a33aac5649695904",
+      "bytes": 163635,
+      "session": 134,
+      "supersededSha256": [
+        "79c0f07eee52337cb91e08a0a3d2205dc4d971514ede04aa9011b8b68d683966"
+      ]
+    },
+    "s134-after-390-dark-theme.png": {
+      "sha256": "649141320c8126aeae17ac392658aaa59d27fad6e6db9d1664de2c1679fd5add",
+      "bytes": 172464,
+      "session": 134,
+      "supersededSha256": [
+        "052d71d0dd7762e3a8f68321d22aec598aeda79df18c2dc5f16cc7be8799e67d"
+      ]
+    },
+    "s134-after-390-dark-updates.png": {
+      "sha256": "fbf754bdd02601e801c4ca2419ef1b9a97660f305534a5ef8c8b109f5b0f0d10",
+      "bytes": 216904,
+      "session": 134,
+      "supersededSha256": [
+        "7ed42bb3cf9633a342165decd047dcf31e75f04ab7c841cf1554d1cefeb6da06"
+      ]
+    },
+    "s134-after-390-dark-weekly-changed.png": {
+      "sha256": "949f65c072d7a5cc2c130286d0511b5b249404b9e92edd7707f47cbc999bb050",
+      "bytes": 165145,
+      "session": 134
+    },
+    "s134-after-390-dark-weekly-legacy.png": {
+      "sha256": "60a455ee6bd32191a070a3d6f0ebf647936065ef9a564a719a1115158d6db702",
+      "bytes": 164032,
+      "session": 134
+    },
+    "s134-after-390-dark-weekly.png": {
+      "sha256": "2de283795d4fbf1bad63a0da9db47c533508cf3e9404180aa0759f7d891869cf",
+      "bytes": 149193,
+      "session": 134
+    },
+    "s134-after-390-light-cloud.png": {
+      "sha256": "2d4d52686d0a16c1f089b141dff21b6dd4749a00159b44ec3bb57a225d9c0908",
+      "bytes": 151737,
+      "session": 134,
+      "supersededSha256": [
+        "21173e5233a209043b1f41be08b2a2d3462cf2d7dba94156d762defd1db78168"
+      ]
+    },
+    "s134-after-390-light-theme.png": {
+      "sha256": "6131401466b2d07f7ab5aa198311e8547de59bdae337b330d7aa1e2a0dec3bd0",
+      "bytes": 159131,
+      "session": 134,
+      "supersededSha256": [
+        "365777a3b99b5c5b160c18d95b1e4cbb9dd4031ac3393d4e86fb4abb15c981bb"
+      ]
+    },
+    "s134-after-390-light-updates.png": {
+      "sha256": "a625353189451619ecb54c6abeae80437661dfa0110b531c2bb8d89afba775da",
+      "bytes": 155515,
+      "session": 134,
+      "supersededSha256": [
+        "c92f1807267670ce74fc2e58355bbf51dab060aab9fd5310f5d53e7179cfd134"
+      ]
+    },
+    "s134-after-390-light-weekly-changed.png": {
+      "sha256": "ff04cd01f8f3890cb48e4ccf1ef107d8d75c74405f67e523c196d8b7763efeb8",
+      "bytes": 161057,
+      "session": 134
+    },
+    "s134-after-390-light-weekly-legacy.png": {
+      "sha256": "a9fce9e8f9d9b8cef6ff0788f2086cc1a32158a70155ace8d48f3c151703801f",
+      "bytes": 159600,
+      "session": 134
+    },
+    "s134-after-390-light-weekly.png": {
+      "sha256": "737ac42545b96c3e4380a163d64d083763c6839cf4f78e3019c7c4e099b4ff8e",
+      "bytes": 133583,
+      "session": 134
+    },
+    "s134-before-1440-dark-cloud.png": {
+      "sha256": "4370bc20aec93ed83c04b91d2459b3d64f8cf26ebfec541d03dbd5dc65777483",
+      "bytes": 356617,
+      "session": 134
+    },
+    "s134-before-1440-dark-theme.png": {
+      "sha256": "894f88d3b7bbf80e1622451aeac61ef1b18218bd6f5d8459836472989e9ef9c1",
+      "bytes": 375521,
+      "session": 134
+    },
+    "s134-before-1440-dark-updates.png": {
+      "sha256": "bcf72696f4fd320d6c36cc67182ab31fd2c56dda15c6e9a905637cefc5e82295",
+      "bytes": 769338,
+      "session": 134,
+      "supersededSha256": [
+        "83a474c8f9aa4c26cd1e4db300ca14faef1afcb22dc52dc2b55ab613cca070f8"
+      ]
+    },
+    "s134-before-1440-dark-weekly.png": {
+      "sha256": "8014d6daad29d012b741cdaea9fcfca51b11b62b8bc86c7b0664027fde374a9c",
+      "bytes": 635802,
+      "session": 134
+    },
+    "s134-before-1440-light-cloud.png": {
+      "sha256": "1ef2a595262844b656a283e326b1dfe0e66722a83ebd381c5f321116d0c3b5f5",
+      "bytes": 295207,
+      "session": 134
+    },
+    "s134-before-1440-light-theme.png": {
+      "sha256": "5ab6833436b9f545948b1ade2b5af95ea08cf5809b0293626dd64622dca649b3",
+      "bytes": 316822,
+      "session": 134
+    },
+    "s134-before-1440-light-updates.png": {
+      "sha256": "f4511d498690fcba588cc1eeca774295b9663d64a7f362dcfa80a9ab18bf502a",
+      "bytes": 651875,
+      "session": 134,
+      "supersededSha256": [
+        "cdc08b685de2ecfb7f1e035e3eaebf2a5ff44c72014df0cc3e8d94b65811e708"
+      ]
+    },
+    "s134-before-1440-light-weekly.png": {
+      "sha256": "cc6a9a85d95eee724edee73ef2f9a1f3f64eb3b9cd9c5ee3d5da23fe88396edc",
+      "bytes": 634962,
+      "session": 134
+    },
+    "s134-before-390-dark-cloud.png": {
+      "sha256": "916a6e62e57aa8e53b3b5bdcf8df9adfdab0e04685d6b771ba8bcd7ca09b25c2",
+      "bytes": 153470,
+      "session": 134
+    },
+    "s134-before-390-dark-theme.png": {
+      "sha256": "1ada9107b5aac5a9616be3df717408d8e416a2834a0ca26b100b362338fcc204",
+      "bytes": 154950,
+      "session": 134
+    },
+    "s134-before-390-dark-updates.png": {
+      "sha256": "8cec5ad904ffb1c371a0f04fe186e59c6697a15fad73db46d4f10e8c0e297783",
+      "bytes": 218363,
+      "session": 134,
+      "supersededSha256": [
+        "a683793b753604f77c1b000671ada173337ab478da9c30b90b815c105d21f718"
+      ]
+    },
+    "s134-before-390-dark-weekly.png": {
+      "sha256": "20266bc4248be225dfa69fae70fa062ee5f3f16c51e34eea60b4853b7487d703",
+      "bytes": 164374,
+      "session": 134
+    },
+    "s134-before-390-light-cloud.png": {
+      "sha256": "aa3e25134b5a657cfce2d21e1f487b6a3e2e5b7ea6fb11ddfd8450159d62a082",
+      "bytes": 130376,
+      "session": 134
+    },
+    "s134-before-390-light-theme.png": {
+      "sha256": "ff4335e4c3b1df73e0e5effa7639cf32da3e08f27b3e51b7e9797d87b0c3bd27",
+      "bytes": 137381,
+      "session": 134
+    },
+    "s134-before-390-light-updates.png": {
+      "sha256": "86b6d00560d327065566f142befeb3179fbc3f8d3e417e8d20954c003c07a239",
+      "bytes": 149632,
+      "session": 134,
+      "supersededSha256": [
+        "18616861775bf70b6141cc4f03ead1d8373c7cd25fa2a4a5df136681058830b9"
+      ]
+    },
+    "s134-before-390-light-weekly.png": {
+      "sha256": "fefd635e4110f44a5cad205c5b3032cd17ff6df1672ed4cf6e14e3593a0ae3ef",
+      "bytes": 147218,
+      "session": 134
+    },
+    "s134-before-fix-1440-light-weekly-hover.png": {
+      "sha256": "1bb3b6e60c69871c42842de952e06b9788a388da25e239967fd4657636f29fa1",
+      "bytes": 384025,
+      "session": 134
+    },
     "s69-desktop-gm-persona-dark.png": {
       "sha256": "6fceb8a7121d7c6ebe4d5bb955fd2be60b49d247dc97b43bcc00860a909a5bc5",
       "bytes": 52906,

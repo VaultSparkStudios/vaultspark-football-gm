@@ -4,6 +4,7 @@ import {previewRegularMedicalRecovery,applyRegularMedicalRecovery} from '../doma
 import {startOffseasonMedicalCalendar,advanceOffseasonMedicalCalendar,validateSnapshotOffseasonMedicalCalendar} from '../domain/offseasonMedicalCalendar.js';
 
 import { teamLabel } from "../domain/teamLabel.js";
+import { challengeGameplaySettingsChanged, invalidateChallengeSetup } from "./challengeSetupProvenance.js";
 import { recordDevelopmentInjury } from "../domain/livingPotential.js";
 import { playerAppearance, playerFrame } from "../domain/playerIdentity.js";
 import { ensurePlayerVisualIdentity, validateSnapshotVisualIdentity } from "../domain/playerVisualIdentity.js";
@@ -2025,7 +2026,8 @@ export class GameSession {
     importedPlayers = [],
     controlledTeamId = "BUF",
     realismProfile = null,
-    careerRealismProfile = null
+    careerRealismProfile = null,
+    customSetupInputs = false
   }) {
     this.rng = rng;
     this.rngStreams = rngStreams || new RNGStreams(this.rng.seed, this.rng.constructor);
@@ -2042,6 +2044,9 @@ export class GameSession {
     this.careerRealismProfile = careerRealismProfile || PFR_CAREER_WEIGHTED_PROFILE;
 
     this.league = createLeagueBase(startYear, this.rng);
+    if (customSetupInputs || importedPlayers.length > 0
+      || (realismProfile && realismProfile !== PFR_RECENT_WEIGHTED_PROFILE)
+      || (careerRealismProfile && careerRealismProfile !== PFR_CAREER_WEIGHTED_PROFILE)) this.league.customSetupInputs = true;
     this.services = createServices(this, {
       clamp,
       ensureDepthCharts,
@@ -2489,6 +2494,7 @@ export class GameSession {
   updateLeagueSettings(patch = {}) {
     const previous = this.getLeagueSettings();
     const next = resolveLeagueSettings(patch, previous);
+    if (challengeGameplaySettingsChanged(previous, next)) invalidateChallengeSetup(this, "settings-changed");
     this.league.settings = next;
     if (!this.league.scouting) this.league.scouting = { teams: {}, weeklyPoints: next.scoutingWeeklyPoints };
     this.league.scouting.weeklyPoints = next.scoutingWeeklyPoints;
@@ -4275,6 +4281,7 @@ export class GameSession {
   setControlledTeam(teamId) {
     const next = teamById(this.league, teamId);
     if (next) {
+      if (next.id !== this.controlledTeamId) invalidateChallengeSetup(this, "club-changed");
       // Situational calls are the player's standing posture, carried only by the
       // team they control: they follow the GM to the new club and never stay
       // behind on a club the CPU now runs.
@@ -4312,6 +4319,7 @@ export class GameSession {
 
   /** A live commissioner lobby keeps its existing behaviour: no firing, free choice of club. */
   setCommissionerLobbyActive(active) {
+    if (active === true) invalidateChallengeSetup(this, "commissioner-mode");
     this.league.commissionerLobby = active === true;
     return this.league.commissionerLobby;
   }
@@ -8793,7 +8801,7 @@ export class GameSession {
       );
   }
 
-  runRealismVerification({ seasons = 12, seedOffset = null } = {}) {
+  runRealismVerification({ seasons = 12, seedOffset = null, checkpoint = null, onCheckpoint = null, maxSeasons = null } = {}) {
     const simYears = normalizeCount(seasons, 1, 30, 12);
     const progressionStart = summarizeLeagueProgression(this.league);
     const sourceIntegrity = scanFiniteSimulationState({ league: this.league, statBook: this.statBook });
@@ -8801,11 +8809,40 @@ export class GameSession {
     const historyIndex = Array.isArray(this.realismVerificationHistory) ? this.realismVerificationHistory.length : 0;
     const resolvedSeedOffset = seedOffset == null ? 9_973 + historyIndex * 7_919 : Number(seedOffset || 0);
     const shiftedSeed = Number(snapshot.rngSeed || Date.now()) + resolvedSeedOffset;
+    // A continuation is the SAME career and baseline, not a new shorter sample.
+    // The CLI additionally binds its checkpoint to the complete source/configuration.
+    const sourceSignature = JSON.stringify({ progressionStart, sourceIntegrity, seed: snapshot.rngSeed,
+      streams: snapshot.rngStreams, year: snapshot.currentYear, seasonsSimulated: snapshot.seasonsSimulated,
+      settings: this.getLeagueSettings(), seasonProfile: this.realismProfile, careerProfile: this.careerRealismProfile });
+    if (maxSeasons != null && (!Number.isInteger(maxSeasons) || maxSeasons < 1 || maxSeasons > 30)) {
+      throw new Error("Realism segment size must be an integer from 1 to 30.");
+    }
+    if (checkpoint && (checkpoint.schemaVersion !== "1.0" || checkpoint.kind !== "continuous-realism-checkpoint"
+      || checkpoint.seasons !== simYears || checkpoint.seedOffset !== resolvedSeedOffset || checkpoint.shiftedSeed !== shiftedSeed
+      || checkpoint.sourceSignature !== sourceSignature || !Number.isInteger(checkpoint.completedSeasons)
+      || checkpoint.completedSeasons < 0 || checkpoint.completedSeasons > simYears || !checkpoint.snapshot
+      || checkpoint.snapshot.seasonsSimulated !== Number(snapshot.seasonsSimulated || 0) + checkpoint.completedSeasons)) {
+      throw new Error("Realism checkpoint does not match this source, seed, profiles or season window.");
+    }
     snapshot.rngSeed = shiftedSeed;
     if (snapshot.rngStreams?.baseSeed != null) snapshot.rngStreams.baseSeed = shiftedSeed;
 
-    const clone = GameSession.fromSnapshot(snapshot, (seed) => new this.rng.constructor(seed));
-    clone.simulateSeasons(simYears, { runOffseasonAfterLast: true });
+    const clone = GameSession.fromSnapshot(checkpoint ? checkpoint.snapshot : snapshot, (seed) => new this.rng.constructor(seed));
+    let completedSeasons = checkpoint?.completedSeasons || 0;
+    const stopAfter = Math.min(simYears, completedSeasons + (maxSeasons ?? simYears));
+    for (; completedSeasons < stopAfter;) {
+      clone.simulateOneSeason({ runOffseasonAfter: true });
+      completedSeasons += 1;
+      if (typeof onCheckpoint === "function") onCheckpoint({
+        schemaVersion: "1.0", kind: "continuous-realism-checkpoint", seasons: simYears,
+        completedSeasons, seedOffset: resolvedSeedOffset, shiftedSeed, sourceSignature,
+        snapshot: JSON.parse(JSON.stringify(clone.toSnapshot()))
+      });
+    }
+    if (completedSeasons < simYears) return {
+      kind: "realism-verification-progress", status: "incomplete", authoritative: false,
+      completedSeasons, totalSeasons: simYears
+    };
     const progressionEnd = summarizeLeagueProgression(clone.league);
     const progression = buildProgressionParityReceipt({
       start: progressionStart,

@@ -1,48 +1,48 @@
 <!-- generated-by: scripts/render-closeout-board.mjs v1.0 -->
-<!-- generated-at: 2026-11-13 (Session 129 closeout) -->
+<!-- generated-at: 2026-12-02 (Session 133 closeout) -->
 
 # Closeout Status Board — Franchise Architect: Football
 
 ```
-╔══ SESSION CLOSEOUT · Franchise Architect: Football · S129 ═════╗
-║  Date: 2026-11-13  ·  SIL: 532/1000  ·  Velocity: 5 →            ║
-║  Mode: BUILDER  ·  Agent: claude-code                            ║
+╔══ SESSION CLOSEOUT · Franchise Architect: Football · S133 ═════╗
+║  Date: 2026-12-02  ·  SIL: 604/1000  ·  Velocity: 12 →           ║
+║  Mode: BUILDER  ·  Agent: codex                                  ║
 ║  Live:  preview  →  https://playfranchisearchitect.com/          ║
 ╚════════════════════════════════════════════════════════════════╝
-╔══ WHAT SHIPPED ════════════════════════════════════════════════╗
-║  ✓ **Weekly challenge** (implemented): one league per ISO week   ║
-║  ✓ **Agent surface** (implemented): `/llms.txt` at the root is   ║
-║  ✓ **Site truth** (reduced): the Pages build ships no developer  ║
-║  ✓ **Player identity L1** (reduced): football playing styles pr  ║
-║  ✓ **Recovered depth chart** (c2e5a5ca, reduced): drag/keyboard  ║
+╔══ WHAT SHIPPED · last 5 commits ═══════════════════════════════╗
+║  ✓ [SIL] Record the owner's decision to keep the stylesheet as   ║
+║  ✓ [SIL] Record the f58cb3af release: About & Press fold and pr  ║
+║  ✓ [S133] The pre-setup sharing box reads as a sentence, not a   ║
+║  ✓ [SIL] Refresh the S133 startup brief                          ║
+║  ✓ [SIL] Measure injuries by frame; record the launch-hold evid  ║
 ╚════════════════════════════════════════════════════════════════╝
-╔══ SCORES · SIL 532/1000 ═══════════════════════════════════════╗
-║    Dev Health         88   █████████░                            ║
-║    Alignment          72   ███████░░░                            ║
-║    Momentum           65   ███████░░░                            ║
-║    Engagement         47   █████░░░░░                            ║
-║    Process Qual       55   ██████░░░░                            ║
-║    Coherence          60   ██████░░░░                            ║
-║    Security           62   ██████░░░░                            ║
+╔══ SCORES · SIL 604/1000 ═══════════════════════════════════════╗
+║    Dev Health         86   █████████░                            ║
+║    Alignment          88   █████████░                            ║
+║    Momentum           82   ████████░░                            ║
+║    Engagement         66   ███████░░░                            ║
+║    Process Qual       62   ██████░░░░                            ║
+║    Coherence          58   ██████░░░░                            ║
+║    Security           74   ███████░░░                            ║
 ║    Ecosystem          20   ██░░░░░░░░                            ║
 ║    Capital            0    ░░░░░░░░░░                            ║
-║    Automation         63   ██████░░░░                            ║
+║    Automation         68   ███████░░░                            ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ WRITE-BACK STATUS ═══════════════════════════════════════════╗
 ║  ✓ context/CURRENT_STATE.md                                      ║
-║  ✓ context/TASK_BOARD.md                                         ║
-║  ✓ context/LATEST_HANDOFF.md                                     ║
+║  · context/TASK_BOARD.md                                         ║
+║  · context/LATEST_HANDOFF.md                                     ║
 ║  ✓ logs/WORK_LOG.md                                              ║
 ║  ✓ context/DECISIONS.md                                          ║
 ║  ✓ context/SELF_IMPROVEMENT_LOOP.md                              ║
 ║  · docs/CREATIVE_DIRECTION_RECORD.md                             ║
-║  ✓ context/TRUTH_AUDIT.md                                        ║
+║  · context/TRUTH_AUDIT.md                                        ║
 ║  ✓ context/PROJECT_STATUS.json                                   ║
 ║  ✓ agent memory (~/.codex or ~/.claude project memory)           ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ GIT STATUS ══════════════════════════════════════════════════╗
-║  Changes: 1051 files  ·  M:17 A:220 D:808 ?:6                    ║
-║  Ahead: 0  ·  Behind: 1                                          ║
+║  Changes: 41 files  ·  M:21 A:0 D:0 ?:20                         ║
+║  Ahead: 0  ·  Behind: 0                                          ║
 ║  Branch: main                                                    ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ DEPLOYMENT ══════════════════════════════════════════════════╗
@@ -50,16 +50,17 @@
 ║  Live:     https://playfranchisearchitect.com/  ·  preview/FORG  ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ POST-SESSION SIGNALS ════════════════════════════════════════╗
-║  Doctor:        10/12                                            ║
+║  Doctor:        12/12                                            ║
 ║  Compliance:    37/37                                            ║
-║  Tests:         1752/1752 · STALE                                ║
-║  IGNIS:         2d ago                                           ║
-║  Truth:         Selected S128 technical release and formal clos  ║
-║  Sanitization:  15d ago                                          ║
+║  Tests:         441/441 · STALE                                  ║
+║  IGNIS:         19d ago                                          ║
+║  Truth:         S133 released at f58cb3af (artifact 8ffeaa21).   ║
+║  Sanitization:  34d ago                                          ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ NEXT SESSION ════════════════════════════════════════════════╗
-║  #1: player-identity — Add a derived identity module (derivedRn  ║
-║      features-depth                                              ║
+║  #1: Latest audit exhausted; run /audit for a fresh live-code p  ║
+║      Latest audit has no open ranked items; run /audit for a ne  ║
+║      ↳ node scripts/ops.mjs genius-list                          ║
 ╚════════════════════════════════════════════════════════════════╝
 ```
 

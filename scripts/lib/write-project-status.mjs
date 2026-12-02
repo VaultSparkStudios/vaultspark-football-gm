@@ -24,6 +24,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { types } from 'node:util';
 import { acquirePendingQueueLock } from './pending-queue-lock.mjs';
+import { declareOperatorWrite } from './suite-window.mjs';
 import { parseArgvStrict, missingFlagValues, strayPositionals, HELP_ALIASES, DRY_ALIASES } from './argv-guard.mjs';
 
 // S156 #21: canonical list lives in lib/sil-categories.mjs (policy-drift extraction)
@@ -99,6 +100,9 @@ function atomicWriteJson(file, value, assertHeld) {
     fs.writeFileSync(temp, JSON.stringify(value, null, 2) + '\n');
     assertHeld();
     fs.renameSync(temp, file);
+    // S432 [audit #3] — attribute this write if a suite window is open (no-op otherwise;
+    // the suite's own status write runs as a suite child and stays the suite's).
+    declareOperatorWrite(path.resolve(path.dirname(file), '..'), file, 'write-project-status');
   } finally {
     if (fs.existsSync(temp)) fs.unlinkSync(temp);
   }

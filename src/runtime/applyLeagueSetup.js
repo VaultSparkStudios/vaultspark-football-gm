@@ -1,6 +1,7 @@
 import { clamp } from "../utils/rng.js";
 import { recalculateAllTeamRatings } from "../domain/teamFactory.js";
 import { CHALLENGE_MODES, DEFAULT_LEAGUE_SETTINGS, FRANCHISE_ARCHETYPES, getLeagueConfigSummary } from "../config/leagueSetup.js";
+import { recordChallengeSetup } from "./challengeSetupProvenance.js";
 
 function teamById(league, teamId) {
   return league?.teams?.find((team) => team.id === teamId) || null;
@@ -137,6 +138,7 @@ export function applyInitialLeagueSetup(session, teamId = session?.controlledTea
   });
 
   recalculateAllTeamRatings(session.league);
+  recordChallengeSetup(session);
   return session.league.startScenario;
 }
 

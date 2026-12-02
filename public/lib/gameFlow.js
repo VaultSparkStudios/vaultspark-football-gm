@@ -13,7 +13,7 @@ import { maybeMountContextualFeedback } from "./contextualFeedback.js";
 import { dashboardAuthorityKey } from "./franchiseScope.js";
 import { planRehearsalEvidence } from "./architectPlanRehearsal.js";
 import { createTabHydrationAuthority } from "./tabHydration.js";
-import { recordReturnBoundary } from "./returnDigest.js";
+import { recordReturnBoundary } from "./returnBoundary.js";
 import { recordAchievementEvent, renderTrophyRoad } from "./achievements.js";
 import { resolveDashboardPredictions } from "./spreadPredictions.js";
 import { findTeamStanding, formatTeamRecord, normalizeTeamRecord } from "./teamRecord.js";

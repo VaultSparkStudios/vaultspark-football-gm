@@ -4,10 +4,7 @@ import { decoratePlayerColumnFromRows, escapeHtml, fmtMoney, formatTransactionDe
 import { openGuideModal } from "./tabOverview.js";
 import { hallOfFamePolicyLine, retiredNumberPolicyLine } from "./historyFormatting.js";
 import { activateTab, applyDashboard } from "./gameFlow.js";
-import {
-  getSavedToken, getSavedGistId, saveGistId,
-  exportToGist, importFromGist, listGists
-} from "./gistSync.js";
+import { getSavedToken, getSavedGistId } from "./gistCredentials.js";
 import { closeModal, openModal } from "./modalManager.js";
 import { getClientDiagnosticsSnapshot, observeBackgroundTask } from "./clientDiagnostics.js";
 import { buildTimelineData, injectStyles as injectDynastyTimelineStyles, mount as mountDynastyTimeline } from "./dynastyTimeline.js";
@@ -849,6 +846,7 @@ export async function renderGistList() {
     const token = getSavedToken();
     if (!token) { el.innerHTML = `<div class="small muted">Set a GitHub token to see your cloud saves.</div>`; return; }
     el.innerHTML = `<div class="small muted">Loading…</div>`;
+    const { listGists } = await import("./gistSync.js");
     const gists = await listGists(token);
     if (!gists.length) { el.innerHTML = `<div class="small muted">No VaultSpark saves found in your Gists.</div>`; return; }
     el.innerHTML = gists.map((g) =>

@@ -222,9 +222,21 @@ export function initThemeCustomizer(buttonId) {
   function open() {
     panel.sync();
     panel.hidden = false;
+    positionPanel();
     button.setAttribute("aria-expanded", "true");
     focusSelectedControl(panel);
   }
+
+  function positionPanel() {
+    panel.style.left = "";
+    panel.style.right = "";
+    const bounds = panel.getBoundingClientRect();
+    const viewportWidth = document.documentElement.clientWidth;
+    const left = Math.max(8, Math.min(bounds.left, viewportWidth - bounds.width - 8));
+    panel.style.left = `${left - wrap.getBoundingClientRect().left}px`;
+    panel.style.right = "auto";
+  }
+  window.addEventListener("resize", () => { if (!panel.hidden) positionPanel(); });
 
   button.addEventListener("click", (event) => {
     event.stopPropagation();

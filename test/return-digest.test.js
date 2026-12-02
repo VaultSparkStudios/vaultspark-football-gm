@@ -137,7 +137,7 @@ test("boundary writes are versioned, scoped, and recoverable", () => {
 test("weekly, fast-sim, and pagehide paths share the boundary authority", () => {
   const appSource = readFileSync(new URL("../public/app.js", import.meta.url), "utf8");
   const flowSource = readFileSync(new URL("../public/lib/gameFlow.js", import.meta.url), "utf8");
-  const digestSource = readFileSync(new URL("../public/lib/returnDigest.js", import.meta.url), "utf8");
+  const digestSource = readFileSync(new URL("../public/lib/returnBoundary.js", import.meta.url), "utf8");
   assert.match(appSource, /recordReturnBoundary\(state\.dashboard.*weekly-commit/);
   assert.equal((flowSource.match(/recordReturnBoundary\(response\.state.*fast-sim-commit/g) || []).length, 2);
   assert.match(digestSource, /addEventListener\("pagehide"/);

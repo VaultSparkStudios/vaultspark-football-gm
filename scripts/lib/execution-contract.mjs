@@ -61,7 +61,11 @@ export function scopeSemanticFindings(text) {
   const lines=String(text).split(/\r?\n/);
   return lines.flatMap((line,i)=>{
     if(/supersedes|never authorize|no automatic|does not authorize|not .*reason|historical|obsolete/i.test(line))return [];
-    const bad=/EXHAUSTED\+budget|S175 saturation|empty list.*impossible|auto-expand|DO NOT stop\. Expand|then generate second-order|climbs? the ladder.*budget|budget remains.*(?:innovation|expand)|"Saturate".*innovation pack|no scope cap/i.test(line);
+    const bad=/EXHAUSTED\+budget|S175 saturation|empty list.*impossible|auto-expand|DO NOT stop\. Expand|then generate second-order|climbs? the ladder.*budget|budget remains.*(?:innovation|expand)|"Saturate".*innovation pack|no scope cap|until[^.]*\bexhausted|second-order[^.]*\b(?:are|be|get) implemented|\bship ALL items\b/i.test(line);
+    // S432: the three alternatives above are the /arc §3 wording that survived every
+    // check since S250 ("until the Unified Genius List is exhausted AND second-order
+    // innovation candidates are implemented", "ship ALL items") — the arc read as an
+    // expansion directive while this detector passed it.
     return bad?[{line:i+1,rule:'unauthorized-expansion',text:line.trim()}]:[];
   });
 }

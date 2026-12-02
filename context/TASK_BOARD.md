@@ -1,3 +1,12 @@
+## S134 Wave status
+
+Session Intent: fresh full arc; audit beta reliability, implement the six selected outcomes, verify staging and production, then close out and push main. Native goal association is retained in the ignored arc binding.
+
+- [x] Wave 1: recover S133 record at a3f46670; start and bind S134; fresh six-outcome audit and candidate admission, premises 6/6 before edits.
+- [ ] Wave 2: finish code/browser acceptance for weekly comparability, compressed cloud-save integrity, continuous realism checkpoints, boot headroom, recipient tooling and supply-chain adoption. Implementation-only evidence is recorded in the audit; all final outcomes remain pending.
+- [ ] Wave 3: exact-candidate CI, complete 24-season hosted sweep, staging first, frontend/API production deployment, rendered review and release readback.
+- [ ] Wave 4: canonical ordered write-back, final audit dispositions, memory, closeout visuals, security scan, main push and native completion audit.
+
 ## S133 Wave status
 
 Session Intent: /start, audit, implement the plan in efficiency order, close out, push to main and deploy.
@@ -154,27 +163,6 @@ Historical release dependency — resolved by C2: candidate `1c73ef6` passed all
 
 - [ ] [SIL:125] Validate real client authority and optional per-key storage failure boundaries before hosted acceptance.
 - [ ] [SIL:125] Check current session projections, exact committed source bytes and complete image-ledger hash coverage before the next candidate; retain original failed observations.
-
-## S124 Wave status
-
-- [x] Wave 1 — Fresh startup, native goal binding, nine-axis audit and pending-candidate admission.
-- [x] Wave 2 — Three selected storage recovery outcomes; focused45/45, browser9/9, independent round2approve and24reviewed captures.
-- [x] Wave 3 — Exact candidate, staging, required checks and actual frontend/API production verified.
-- [x] Wave 4 — Closeout artifacts verified: ordered records, metadata389/389, first receipt publication/readback, signed impact and owned checkout cleanup. Final native publication/job/original-lock guard remains required before goal completion.
-
-## S124 future discipline — unselected follow-ups
-
-- [ ] [SIL:124] Check native premise-recorder CLI compatibility before future implementation; require complete staged/untracked timing evidence.
-- [ ] [SIL:124] Use real product themes and complete callback/receipt paths in future storage-fault capture matrices; preserve raw structured browser results.
-
-
-## S123 Wave status
-
-- [x] S123 closeout artifacts: metadata389/389, first receipt publication, HMAC impact and owned checkout cleanup verified. Native completion requires final containing-commit readback and owned job/lock release.
-
-- [x] Wave 1 — Cloud storage resilience: focused and real-browser denied-storage POST/PATCH/clear checks pass locally and on staging.
-- [x] Wave 2 — Owner ultimatum opens Boardroom: corrected async ownership guard passes26units and local browser5/5 including8cross-franchise boundary cases;16images inspected/hash-bound. Hosted corrected-source proof remains in Wave3.
-- [x] Wave 3 — Candidate456682bf withheld from production after the introduced ownership race; corrected candidate 49035219b7511bb5a54c438eba73f62798f0e072 verified on exact CI, staging and production. Ordered writeback recorded; final metadata checks, receipt publication and cleanup are tracked below.
 
 <!-- ledger-roll:pointer -->
 ---

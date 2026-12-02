@@ -33,8 +33,9 @@ function rememberPosted(key, score) {
  * @returns {Promise<{ status: "off" | "invalid" | "sent" | "already-sent" | "failed", reason?: string }>}
  * Never throws. "off" means sharing is off and nothing left the browser.
  */
-export async function submitChallengeScore({ week, objective, score } = {}, { now = Date.now() } = {}) {
+export async function submitChallengeScore({ week, objective, score } = {}, { now = Date.now(), admitted: stillCurrent = () => true } = {}) {
   if (!getCommunityParticipation()) return { status: "off" };
+  if (!stillCurrent()) return { status: "off" };
   const entry = normalizeChallengeScore({ week, objective, score }, { now });
   if (!entry) return { status: "invalid" };
   const browserId = participantId();
@@ -45,7 +46,7 @@ export async function submitChallengeScore({ week, objective, score } = {}, { no
   if (typeof fetch !== "function" || globalThis.navigator?.onLine === false) return { status: "failed", reason: "offline" };
   const flightKey = `${key}:${entry.score}`;
   if (inFlight.has(flightKey)) return inFlight.get(flightKey);
-  const admitted = () => getCommunityParticipation() && participantId() === browserId;
+  const admitted = () => stillCurrent() && getCommunityParticipation() && participantId() === browserId;
   const flight = (async () => {
     try {
       const { response } = await capabilityMutation("challenge/score", browserId, { schemaVersion: "1.0", participantId: browserId, entry }, {}, admitted);

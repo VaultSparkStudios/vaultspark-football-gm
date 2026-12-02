@@ -3,20 +3,14 @@
 
 
 <!-- rolling-status-start -->
-Last session: 133 (2026-11-27) | Total: 604/1000 | Velocity: 2 | Debt: →
+Last session: 133 (2026-12-02) | Total: 604/1000 | Velocity: 2 | Debt: →
 Avgs — 3: 573.7 | 5: 559.6 | 10: 541.3 | 25: 700.3 | all: 905
 Sparkline: ▁▁▁▁▁
-Intent rate: 80% (4/5 last 5)
+Intent rate: 60% (3/5 last 5)
 SIL delta: 580 → 604 (+24). Engineering assessments, not user-outcome measurements. Derived by scripts/render-sil-rolling-status.mjs from 87 unique sessions scored /1000 in the live file and its archive (calibration sessions 1–3 excluded); Velocity and Debt are carried, not derived.
 <!-- rolling-status-end -->
 
 > Older entries S112 live verbatim in `context/archive/SELF_IMPROVEMENT_LOOP_S112-S112.md`.
-
-## 2026-10-25 — Session 123 — Storage resilience and ownership decisions
-
-SIL v3.0: **500 / 1000** (Dev Health 85, Creative Alignment 65, Momentum 75, Engagement 45, Process Quality 70, Cross-Repo Coherence 50, Security Posture 50, Ecosystem Integration 20, Capital Efficiency 0, Automation Coverage 40). Intent outcome: **Achieved** for selected implementation and exact technical release; final receipt publication remains pending at scoring. Engineering judgment, not measured player retention, field performance or financial outcomes.
-
-Three selected outcomes verified. Exact candidate CI7/7; local focused49/49; corrected-source clean Studio389/389; hosted staging/production browser5/5 each including8cross-franchise boundary cases per phase; native staging/production14/14. Final receipt metadata acceptance is separate. Aggregate application case count unmeasured. Score changes reflect a single accepted source candidate, denied-storage custody/clear coverage and repeatable hosted owner-action regressions; cohort/capacity/financial metrics earn no invented credit. Initial source/working-checkout failures remain classified. Future discipline: preserve complete premise-timing evidence with a compatible recipient recorder, and run final metadata acceptance after all receipts/boards are present.
 
 ## 2026-10-27 — Session 124 — Storage faults stay optional
 
@@ -312,11 +306,6 @@ Velocity: 12 selected product outcomes, excluding SIL/meta tasks. Debt: →; car
 - [SIL:133] Future improvement — unselected: Run the studio shard and the boot-budget check locally before every push; three of the eleven CI defects were studio gates that run in under a minute.
 - [SIL:133] Future improvement — unselected: Any default-on network feature needs an "inert in Node" test before its first call site.
 
-<!-- ledger-roll:pointer -->
----
-
-Older entries are retained verbatim in `context/archive/SELF_IMPROVEMENT_LOOP.archive.md`. Nothing is summarised or removed on the way; the live file holds the working set only (newest 10 entries), so a reader does not pay for the whole project's history to learn what is true this week.
-
 ## 2026-11-25 — Session 133, second release — Bodies that age, a kit that fits and a legacy across saves
 
 SIL v3.0: **600 / 1000** (Dev Health 86, Creative Alignment 88, Momentum 80, Engagement 66, Process Quality 60, Cross-Repo Coherence 58, Security Posture 74, Ecosystem Integration 20, Capital Efficiency 0, Automation Coverage 68). Intent outcome: Achieved for implementation and deployment — 15 of 16 audit items shipped or shipped reduced and released at a8b46bb3; the stylesheet split is deferred. Prior 592; delta +8. Engineering judgment, not measured player, financial or launch outcomes.
@@ -370,3 +359,10 @@ SIL v3.0: **604 / 1000**, unchanged (Dev Health 86, Creative Alignment 88, Momen
 Future improvement, unselected: bind each final release follow-up to its SIL anchor rather than updating only receipt surfaces.
 
 Recovery verification: the studio shard completed 464/467 on 2026-12-02. Three failures remain nonpassing; a focused protocol-smoke run is isolating them. No product regression or green full-suite claim is inferred. These tooling failures are carried into the fresh arc for diagnosis.
+
+Intent outcome: Partial for recovery verification: the final release record and live identity readback were recovered; the 464/467 studio observation remains nonpassing and its tooling findings are selected in the fresh arc. The historical S133 implementation/deployment receipts are unchanged.
+
+<!-- ledger-roll:pointer -->
+---
+
+Older entries are retained verbatim in `context/archive/SELF_IMPROVEMENT_LOOP.archive.md`. Nothing is summarised or removed on the way; the live file holds the working set only (newest 10 entries), so a reader does not pay for the whole project's history to learn what is true this week.

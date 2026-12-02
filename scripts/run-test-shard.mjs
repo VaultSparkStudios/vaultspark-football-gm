@@ -323,6 +323,7 @@ export const SHARDS = {
     "test/weekly-plan-composer.test.js"
   ],
   "sim-contract": [
+    "test/realism-checkpoints.test.js",
     "test/football-golden-master.test.js",
     "test/sport-conformance-football.test.js",
     "test/sport-registry.test.js",
@@ -381,6 +382,8 @@ export const SHARDS = {
     "test/gm-career-dismissal.test.js"
   ],
   studio: [
+    "test/smoke-resource-lifecycle.test.js",
+    "test/recipient-tooling-adoption.test.js",
     "test/session109-public-chrome.test.js",
     "test/session109-css-tokens.test.js",
     "test/session109-dev-cors.test.js",

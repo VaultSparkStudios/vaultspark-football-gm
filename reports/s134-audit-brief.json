@@ -1,0 +1,72 @@
+{
+  "kind": "audit",
+  "session": 134,
+  "date": "2026-12-02",
+  "agent": "codex",
+  "repo": "franchise-architect-football",
+  "headline": "Fix the challenge and save failures before adding another reason to play.",
+  "items": [
+    {
+      "id": 1,
+      "slug": "weekly-challenge-comparability",
+      "title": "Keep weekly challenges comparable and rival targets in their own league",
+      "axis": "gamification-immersion",
+      "leftScore": 9,
+      "rightScore": 5,
+      "insight": "Keep weekly challenges comparable and rival targets in their own league. Unit and browser controls prove common setup despite prior Sandbox/contender settings, save/reload continuity, change-back refusal, legacy explanation, and unrelated rival suppression. The shared board remains self-reported.",
+      "evidence": "Live public/lib/weeklyChallenge.js contains the problem boundary inspected in the fresh audit."
+    },
+    {
+      "id": 2,
+      "slug": "cloud-save-round-trip",
+      "title": "Make cloud saves round-trip beyond the truncated inline response",
+      "axis": "features-depth",
+      "leftScore": 9,
+      "rightScore": 4,
+      "insight": "Make cloud saves round-trip beyond the truncated inline response. Real export/import round trips for raw and compressed saves; truncated inline controls, corruption/authentication, streaming oversize cancellation and a >10 MB raw save that compresses within the cloud cap. No new dependency.",
+      "evidence": "Live public/lib/gistSync.js contains the problem boundary inspected in the fresh audit."
+    },
+    {
+      "id": 3,
+      "slug": "continuous-realism-checkpoints",
+      "title": "Finish the same 24-season realism sample across bounded checkpoint segments",
+      "axis": "observability-honesty",
+      "leftScore": 8,
+      "rightScore": 5,
+      "insight": "Finish the same 24-season realism sample across bounded checkpoint segments. Focused uninterrupted versus resumed parity including source nonmutation, seed/RNG state and final sample count; real short integration; dispatch full scheduled contract and retain its actual result. Partial samples never count as completed24.",
+      "evidence": "Live src/runtime/GameSession.js contains the problem boundary inspected in the fresh audit."
+    },
+    {
+      "id": 4,
+      "slug": "browser-boot-headroom",
+      "title": "Move optional customization behind a lazy boundary before adding challenge logic",
+      "axis": "speed-organization-efficiency",
+      "leftScore": 7,
+      "rightScore": 3,
+      "insight": "Move optional customization behind a lazy boundary before adding challenge logic. Before/after boot receipt shows reduced bytes and at least 10 KB reclaimed without raising budgets; theme browser controls and module reachability pass.",
+      "evidence": "Live public/app.js contains the problem boundary inspected in the fresh audit."
+    },
+    {
+      "id": 5,
+      "slug": "recipient-tooling-compatibility",
+      "title": "Adopt incoming tooling without violating this project’s authority contract",
+      "axis": "sil-debt",
+      "leftScore": 8,
+      "rightScore": 3,
+      "insight": "Adopt incoming tooling without violating this project’s authority contract. Project-authority, marker scan, premise negative controls, incoming-contract tests and full Studio shard pass. Source-bound pre-edit premise/admission receipts remain preserved even when the native canonical recorder is unavailable.",
+      "evidence": "Startup delivered a helper explicitly forbidden by the project authority contract."
+    },
+    {
+      "id": 6,
+      "slug": "supply-chain-baseline",
+      "title": "Pin existing CI action versions and adopt the dependency cooldown baseline",
+      "axis": "security",
+      "leftScore": 8,
+      "rightScore": 3,
+      "insight": "Pin existing CI action versions and adopt the dependency cooldown baseline. All action pins resolve to the same existing tags, no dependency version upgrades; supply-chain and agent-surface checks pass on committed source; a clean isolated npm-ci/build succeeds with policy.",
+      "evidence": "Live .github/dependabot.yml contains the problem boundary inspected in the fresh audit."
+    }
+  ],
+  "followUps": [],
+  "blockers": []
+}

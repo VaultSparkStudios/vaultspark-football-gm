@@ -1,0 +1,45 @@
+{
+  "capturedAt": "2026-12-02T03:43:22.878Z",
+  "captures": [
+    {
+      "file": "docs/visual-qa/s134-before-1440-dark-weekly.png",
+      "theme": "dark",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "sourceRevision": "a3f46670610397848bb3f8145537c799df78f255",
+      "sha256": "8014d6daad29d012b741cdaea9fcfca51b11b62b8bc86c7b0664027fde374a9c"
+    },
+    {
+      "file": "docs/visual-qa/s134-before-1440-light-weekly.png",
+      "theme": "light",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "sourceRevision": "a3f46670610397848bb3f8145537c799df78f255",
+      "sha256": "cc6a9a85d95eee724edee73ef2f9a1f3f64eb3b9cd9c5ee3d5da23fe88396edc"
+    },
+    {
+      "file": "docs/visual-qa/s134-before-390-dark-weekly.png",
+      "theme": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sourceRevision": "a3f46670610397848bb3f8145537c799df78f255",
+      "sha256": "20266bc4248be225dfa69fae70fa062ee5f3f16c51e34eea60b4853b7487d703"
+    },
+    {
+      "file": "docs/visual-qa/s134-before-390-light-weekly.png",
+      "theme": "light",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sourceRevision": "a3f46670610397848bb3f8145537c799df78f255",
+      "sha256": "fefd635e4110f44a5cad205c5b3032cd17ff6df1672ed4cf6e14e3593a0ae3ef"
+    }
+  ]
+}

@@ -1,0 +1,314 @@
+{
+  "session": 134,
+  "capturedAt": "2026-12-02T04:08:22.502Z",
+  "scope": "Actual built Pages artifact on isolated local static HTTP origin, client runtime; not hosted release proof.",
+  "health": {
+    "status": "ok",
+    "service": "franchise-architect-football",
+    "sourceRevision": "local-worktree",
+    "artifactFingerprint": {
+      "algorithm": "sha256",
+      "digest": "1fd644e2a4b8f91c29fd704bc5c6c9a0a94672b488884a1b54575c6075546047",
+      "files": 465,
+      "exclusions": [
+        "_health",
+        "deploy-manifest.json",
+        "edge-policy-receipt.json"
+      ]
+    },
+    "styleAsset": "styles.475d8bfb26.css",
+    "communityStatsAsset": "community-stats.bb8e6dd346.js",
+    "edgePolicyFingerprint": "sha256:8a0658f3bf360e01b941037bf5f442c95571d07b885c481ed91b1ef5cfe80bf2",
+    "edgePolicyAppliedToHostedOrigin": false,
+    "generatedAt": "2026-12-02T04:06:43.521Z",
+    "launchReady": false,
+    "launchNote": "Runtime health is green; launch readiness still requires separate contact-channel, edge-header, deploy-currency, and release-approval evidence."
+  },
+  "sourceFiles": [
+    {
+      "file": "public/setup.js",
+      "sha256": "709993576759f14bc276a76b0052b4e0f4e533189c76955037234bd30c019540"
+    },
+    {
+      "file": "public/styles.css",
+      "sha256": "ef0f13e70a784f500a7d7a5cdda7a4f7733011f41c738b342384691dcef34e9c"
+    },
+    {
+      "file": "public/lib/weeklyChallenge.js",
+      "sha256": "f6aeaab3c2d47ae33258123891fd8b1f0462dc55f464e72f120f1e530d75a9f9"
+    },
+    {
+      "file": "public/lib/weeklyChallengePanel.js",
+      "sha256": "96d445f59c103a0bdc8a2d0b9284e33fc6f1e9406b5e26cc95c393d22f75214d"
+    },
+    {
+      "file": "public/lib/weeklyChallengeScoreContract.js",
+      "sha256": "7aa48c9d728f9145fe653c232cbd4b4b74414802a4819c14c58ef4087718782b"
+    },
+    {
+      "file": "public/lib/weeklyChallengeBoard.js",
+      "sha256": "8706574ceb1981de1a0af32094fd671f263eaee8c278deee45fcd0039ea3a92c"
+    },
+    {
+      "file": "public/lib/challengeCodes.js",
+      "sha256": "70fe9418ed06a77e69628531ec6ed03d7851dd6461add36d8d99aa9be07c5915"
+    },
+    {
+      "file": "src/runtime/challengeSetupProvenance.js",
+      "sha256": "a05b0ef6f6de341ace3a36de34e15a05c1183b7592f2185dff0b6cb80467cf18"
+    },
+    {
+      "file": "src/runtime/applyLeagueSetup.js",
+      "sha256": "410854945d44669069b7687f73f630337643c6284005c99aa6d077cfebf614d9"
+    },
+    {
+      "file": "src/runtime/GameSession.js",
+      "sha256": "a6e18220fbcb68db84490f10e1bb83aa76b02a5e3cefbd23d73609d362284e85"
+    },
+    {
+      "file": "src/app/api/localApiRuntime.js",
+      "sha256": "1d36d086e636c52b3bc737dbaa9260307638b1bc719580c80def7d44e019dc3b"
+    },
+    {
+      "file": "src/server/routes/commissioner.js",
+      "sha256": "21e0e43f83599a0bfc32cc6f32e13a8091e3f8ddbdcda15274bd4365e090d259"
+    },
+    {
+      "file": "src/runtime/bootstrap.js",
+      "sha256": "6c2c086fe550618c226888998b6c112d481621541aa2fdbe1e56ca94e6aff07b"
+    }
+  ],
+  "checks": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "dark",
+      "canonicalEligible": true,
+      "legacyUnranked": true,
+      "changedBackUnranked": true,
+      "contrast": {
+        "color": "rgb(245, 241, 231)",
+        "background": "rgba(9, 15, 17, 0.62)",
+        "backgroundImage": "none",
+        "minContrastAcrossAllOpaqueUnderlays": 4.830189751413073
+      },
+      "pageErrors": []
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "canonicalEligible": true,
+      "legacyUnranked": true,
+      "changedBackUnranked": true,
+      "contrast": {
+        "color": "rgb(20, 35, 43)",
+        "background": "rgb(231, 240, 234)",
+        "backgroundImage": "none",
+        "minContrastAcrossAllOpaqueUnderlays": 13.830925923392462
+      },
+      "pageErrors": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "canonicalEligible": true,
+      "legacyUnranked": true,
+      "changedBackUnranked": true,
+      "contrast": {
+        "color": "rgb(245, 241, 231)",
+        "background": "rgba(9, 15, 17, 0.62)",
+        "backgroundImage": "none",
+        "minContrastAcrossAllOpaqueUnderlays": 4.830189751413073
+      },
+      "pageErrors": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "canonicalEligible": true,
+      "legacyUnranked": true,
+      "changedBackUnranked": true,
+      "contrast": {
+        "color": "rgb(20, 35, 43)",
+        "background": "rgb(231, 240, 234)",
+        "backgroundImage": "none",
+        "minContrastAcrossAllOpaqueUnderlays": 13.830925923392462
+      },
+      "pageErrors": []
+    }
+  ],
+  "captures": [
+    {
+      "file": "docs/visual-qa/s134-after-1440-dark-weekly.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "dark",
+      "state": "weekly",
+      "sha256": "20b78a20d0a2013b4ce89052f82a9b3401d2cdb313467e91bace62e739dfb256",
+      "artifactDigest": "1fd644e2a4b8f91c29fd704bc5c6c9a0a94672b488884a1b54575c6075546047"
+    },
+    {
+      "file": "docs/visual-qa/s134-after-1440-dark-weekly-legacy.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "dark",
+      "state": "weekly-legacy",
+      "sha256": "f6ad7a5c2a7cd5c9c7f35f718f347987f02f20a97442045ebd2a74f5572b15e9",
+      "artifactDigest": "1fd644e2a4b8f91c29fd704bc5c6c9a0a94672b488884a1b54575c6075546047"
+    },
+    {
+      "file": "docs/visual-qa/s134-after-1440-dark-weekly-changed.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "dark",
+      "state": "weekly-changed",
+      "sha256": "01808226641df9a5da401dc821d26144446ba694aefe7f220285c3cb0f5cfbb1",
+      "artifactDigest": "1fd644e2a4b8f91c29fd704bc5c6c9a0a94672b488884a1b54575c6075546047"
+    },
+    {
+      "file": "docs/visual-qa/s134-after-1440-light-weekly.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "state": "weekly",
+      "sha256": "3b73e33dc673d9190ad2f9b5c0ba18505f744c5022b1d687336c9a38f99bfb42",
+      "artifactDigest": "1fd644e2a4b8f91c29fd704bc5c6c9a0a94672b488884a1b54575c6075546047"
+    },
+    {
+      "file": "docs/visual-qa/s134-after-1440-light-weekly-legacy.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "state": "weekly-legacy",
+      "sha256": "89d19f975d296592beb5b9241e4bacbf8c9ad07f6aad503a75ad4af187c7ffe4",
+      "artifactDigest": "1fd644e2a4b8f91c29fd704bc5c6c9a0a94672b488884a1b54575c6075546047"
+    },
+    {
+      "file": "docs/visual-qa/s134-after-1440-light-weekly-changed.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "state": "weekly-changed",
+      "sha256": "708e02377afdb22c152f1ee1f7743e93fa40ef8c35e6605df054543c90c104ad",
+      "artifactDigest": "1fd644e2a4b8f91c29fd704bc5c6c9a0a94672b488884a1b54575c6075546047"
+    },
+    {
+      "file": "docs/visual-qa/s134-after-390-dark-weekly.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "state": "weekly",
+      "sha256": "2de283795d4fbf1bad63a0da9db47c533508cf3e9404180aa0759f7d891869cf",
+      "artifactDigest": "1fd644e2a4b8f91c29fd704bc5c6c9a0a94672b488884a1b54575c6075546047"
+    },
+    {
+      "file": "docs/visual-qa/s134-after-390-dark-weekly-legacy.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "state": "weekly-legacy",
+      "sha256": "60a455ee6bd32191a070a3d6f0ebf647936065ef9a564a719a1115158d6db702",
+      "artifactDigest": "1fd644e2a4b8f91c29fd704bc5c6c9a0a94672b488884a1b54575c6075546047"
+    },
+    {
+      "file": "docs/visual-qa/s134-after-390-dark-weekly-changed.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "state": "weekly-changed",
+      "sha256": "949f65c072d7a5cc2c130286d0511b5b249404b9e92edd7707f47cbc999bb050",
+      "artifactDigest": "1fd644e2a4b8f91c29fd704bc5c6c9a0a94672b488884a1b54575c6075546047"
+    },
+    {
+      "file": "docs/visual-qa/s134-after-390-light-weekly.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "state": "weekly",
+      "sha256": "737ac42545b96c3e4380a163d64d083763c6839cf4f78e3019c7c4e099b4ff8e",
+      "artifactDigest": "1fd644e2a4b8f91c29fd704bc5c6c9a0a94672b488884a1b54575c6075546047"
+    },
+    {
+      "file": "docs/visual-qa/s134-after-390-light-weekly-legacy.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "state": "weekly-legacy",
+      "sha256": "a9fce9e8f9d9b8cef6ff0788f2086cc1a32158a70155ace8d48f3c151703801f",
+      "artifactDigest": "1fd644e2a4b8f91c29fd704bc5c6c9a0a94672b488884a1b54575c6075546047"
+    },
+    {
+      "file": "docs/visual-qa/s134-after-390-light-weekly-changed.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "state": "weekly-changed",
+      "sha256": "ff04cd01f8f3890cb48e4ccf1ef107d8d75c74405f67e523c196d8b7763efeb8",
+      "artifactDigest": "1fd644e2a4b8f91c29fd704bc5c6c9a0a94672b488884a1b54575c6075546047"
+    }
+  ],
+  "review": {
+    "status": "pass",
+    "reviewer": "codex-rendered-image-inspection",
+    "reviewedAt": "2026-12-02T04:09:16.269Z",
+    "capturesReviewed": 12,
+    "beforeCapturesReviewed": 4,
+    "blockingFindings": 0,
+    "resolvedFindings": [
+      "Challenge control hover label now uses semantic ink; measured contrast at least4.83:1 in dark and13.83:1 in light."
+    ]
+  },
+  "artifactDigest": "1fd644e2a4b8f91c29fd704bc5c6c9a0a94672b488884a1b54575c6075546047",
+  "beforeCaptureReceipt": "reports/s134-before-captures.json",
+  "beforeScope": "Historical source a3f46670 on local development origin; after images use the built local static client artifact. Legacy and changed-settings explanations are new states.",
+  "builtParityReceipt": "reports/s134-weekly-built-parity.json",
+  "failureHistory": [
+    {
+      "phase": "mobile capture navigation",
+      "finding": "Initial images showed Mobile Loop instead of the touched Settings state; next navigation attempt was blocked by the tutorial.",
+      "resolution": "Used real tutorial Skip and Full View controls, recaptured and inspected the actual unranked state."
+    },
+    {
+      "phase": "light hover inspection",
+      "finding": "Adjacent Copy Challenge Code label used low-contrast theme-neutral cyan.",
+      "evidence": "docs/visual-qa/s134-before-fix-1440-light-weekly-hover.png",
+      "sha256": "1bb3b6e60c69871c42842de952e06b9788a388da25e239967fd4657636f29fa1",
+      "resolution": "Narrow semantic hover/focus style, rebuilt, recomputed contrast and recaptured every theme/viewport."
+    }
+  ]
+}

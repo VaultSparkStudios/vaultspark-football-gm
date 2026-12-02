@@ -4020,6 +4020,8 @@ body.mobile-loop-active .mobile-loop-overlay {
 }
 #speedrunPanel .speedrun-stat { margin: 4px 0; }
 #speedrunPanel .speedrun-stat strong { color: var(--fg); }
+#speedrunPanel .btn-sm:hover,
+#speedrunPanel .btn-sm:focus-visible { color: var(--ink); border-color: var(--accent); }
 #speedrunPanel .speedrun-lb-table {
   width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 6px;
 }

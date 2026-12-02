@@ -2,6 +2,27 @@
 
 Append-only archive of entries rolled out of the live ledger. Verbatim; newest first. See `context/TASK_BOARD.md` for the working set.
 
+## S124 Wave status
+
+- [x] Wave 1 — Fresh startup, native goal binding, nine-axis audit and pending-candidate admission.
+- [x] Wave 2 — Three selected storage recovery outcomes; focused45/45, browser9/9, independent round2approve and24reviewed captures.
+- [x] Wave 3 — Exact candidate, staging, required checks and actual frontend/API production verified.
+- [x] Wave 4 — Closeout artifacts verified: ordered records, metadata389/389, first receipt publication/readback, signed impact and owned checkout cleanup. Final native publication/job/original-lock guard remains required before goal completion.
+
+## S124 future discipline — unselected follow-ups
+
+- [ ] [SIL:124] Check native premise-recorder CLI compatibility before future implementation; require complete staged/untracked timing evidence.
+- [ ] [SIL:124] Use real product themes and complete callback/receipt paths in future storage-fault capture matrices; preserve raw structured browser results.
+
+
+## S123 Wave status
+
+- [x] S123 closeout artifacts: metadata389/389, first receipt publication, HMAC impact and owned checkout cleanup verified. Native completion requires final containing-commit readback and owned job/lock release.
+
+- [x] Wave 1 — Cloud storage resilience: focused and real-browser denied-storage POST/PATCH/clear checks pass locally and on staging.
+- [x] Wave 2 — Owner ultimatum opens Boardroom: corrected async ownership guard passes26units and local browser5/5 including8cross-franchise boundary cases;16images inspected/hash-bound. Hosted corrected-source proof remains in Wave3.
+- [x] Wave 3 — Candidate456682bf withheld from production after the introduced ownership race; corrected candidate 49035219b7511bb5a54c438eba73f62798f0e072 verified on exact CI, staging and production. Ordered writeback recorded; final metadata checks, receipt publication and cleanup are tracked below.
+
 ## S122 Wave status
 
 - [ ] [SIL:0][S122 #2] Future pre-implementation check: supported canonical premise recorder and complete staged/untracked snapshot; preserve this session's UNKNOWN timing conformance.

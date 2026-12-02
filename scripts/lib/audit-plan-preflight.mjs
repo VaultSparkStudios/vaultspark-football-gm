@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { validateAuditContract, validateAuditWriteContract, validateAuditPremiseContract } from './audit-sidecar.mjs';
 import { parseSessionId } from './audit-selector.mjs';
+import { parseAuditPlanHeader } from './audit-plan-header.mjs';
 import { validate as validateBrief, render as renderBrief } from './skill-brief.mjs';
 
 const object = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -17,19 +18,6 @@ const explanations = {
   'session-mismatch': 'Artifact session must equal the selected audit session.',
   'pending-candidate-required': 'Admission requires a nonempty pending plan; historical shipped audits use existing readers.',
 };
-
-function planHeader(plan) {
-  const comment = plan.match(/^\uFEFF?\s*<!--([\s\S]*?)-->/);
-  if (comment) return comment[1];
-  const lines = plan.replace(/^\uFEFF/, '').trimStart().split(/\r?\n/);
-  if (!/^#\s+\S/.test(lines[0] ?? '')) return '';
-  const header = [lines[0]];
-  for (const line of lines.slice(1)) {
-    if (!line.trim() || /^\s*(?:Audit\s+)?source:\s*/i.test(line) || /^\s*Session\s+\d+\s*$/i.test(line)) header.push(line);
-    else break;
-  }
-  return header.join('\n');
-}
 
 /** Read-only admission of a pending candidate. This is not a historical closeout gate.
  * Diagnostics contain fixed codes only: malformed artifact contents never become logs.
@@ -78,20 +66,18 @@ export function checkAuditPlanPreflight({ root, audit: auditFile, plan: planFile
   if (session.state !== 'parsed') fail('audit', 'session-required');
 
   // Established comment and Markdown title metadata are headers; body prose is not.
-  const header = planHeader(plan);
-  const sources = [...header.matchAll(/\bsource:\s*([^\s·]+)/gi)];
-  const sessions = [...header.matchAll(/\bSession\s+(\d+)\b/gi)];
-  if (sources.length !== 1) fail('plan', 'source-header-required');
+  const header = parseAuditPlanHeader(plan);
+  if (header.sourceCount !== 1 || !header.kind) fail('plan', 'source-header-required');
   else {
-    const source = sources[0][1];
+    const source = header.source;
     const expected = path.relative(base, paths.audit.lexical).split(path.sep).join('/');
-    if (!/^docs\/AUDIT_[^/\\]+\.json$/.test(source) || source !== expected) fail('plan', 'source-mismatch');
+    if (header.errors.includes('source-path') || !/^docs\/AUDIT_[^/\\]+\.json$/.test(source) || source !== expected) fail('plan', 'source-mismatch');
     else {
       try { if (fs.realpathSync(path.resolve(base, source)) !== paths.audit.real) fail('plan', 'source-mismatch'); }
       catch { fail('plan', 'source-mismatch'); }
     }
   }
-  if (sessions.length !== 1 || session.state !== 'parsed' || Number(sessions[0][1]) !== session.value) fail('plan', 'session-mismatch');
+  if (header.sessionCount !== 1 || session.state !== 'parsed' || header.session !== session.value) fail('plan', 'session-mismatch');
 
   const slugs = Array.isArray(audit.items) ? audit.items.map((item) => item?.slug) : [];
   for (const [label, brief] of Object.entries(briefs)) {

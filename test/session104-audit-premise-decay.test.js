@@ -8,9 +8,48 @@ import path from "node:path";
 // `windowsHide: true`, because a burst of un-hidden children floods the screen
 // with console windows on Windows. A test file is not an exception.
 import { spawnSync } from "../scripts/lib/safe-spawn.mjs";
-import { checkAudit, expectedBoolean, hasOutcome, observePremise, runCheck } from "../scripts/check-audit-premises.mjs";
+import { checkAudit, expectedBoolean, hasOutcome, observePremise, runCheck, strictPremiseExit } from "../scripts/check-audit-premises.mjs";
+import { isAuditComplete } from '../scripts/lib/audit-completion.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, "..");
+
+test('strict admission refuses empty, unknown and mixed unresolved evidence', () => {
+  assert.equal(strictPremiseExit({ verified: 0, openContradicted: 0, unverified: 0 }), 1);
+  assert.equal(strictPremiseExit({ verified: 0, openContradicted: 0, unverified: 1 }), 1);
+  assert.equal(strictPremiseExit({ verified: 2, openContradicted: 0, unverified: 1 }), 1);
+  assert.equal(strictPremiseExit({ verified: 2, openContradicted: 0, unverified: 0 }), 0);
+  assert.equal(strictPremiseExit({ verified: 2, openContradicted: 1, unverified: 0 }), 1);
+});
+
+test('typed implementation evidence resolves premise decay without completing pending acceptance',()=>{
+ const item={slug:'pending-release',status:'pending',premises:[{adapter:'file-exists',target:'package.json',operator:'eq',expected:false}]};
+ for(const executionLog of [[],[{status:'in-progress',at:new Date().toISOString(),note:'implementation-verified'}],[{status:'implementation-verified',at:'unknown',note:'tests passed'}],[{status:'implementation-verified',at:new Date().toISOString(),note:''}]]){
+  assert.equal(checkAudit({items:[{...item,executionLog}]},ROOT).openContradicted,1);
+ }
+ const acted={...item,executionLog:[{status:'implementation-verified',at:new Date().toISOString(),note:'Focused code acceptance passed; hosted final report still pending.'}]};
+ const result=checkAudit({items:[acted]},ROOT);
+ assert.equal(result.openContradicted,0);assert.equal(result.resolvedContradicted,1);
+ assert.equal(acted.status,'pending');assert.equal(isAuditComplete(acted.status),false);
+});
+
+test('native premise recorder writes a passing selected observation once and refuses to redate it', () => {
+  const dir=fs.mkdtempSync(path.join(ROOT,'.cache','premise-record-'));
+  try {
+    const file=path.join(dir,'AUDIT_fixture.json');
+    fs.writeFileSync(file,JSON.stringify({session:134,items:[{slug:'fixture',status:'pending',premises:[{adapter:'file-exists',target:'package.json',operator:'eq',expected:true}]}]}));
+    const script=path.join(ROOT,'scripts','check-audit-premises.mjs');
+    const first=spawnSync(process.execPath,[script,'--audit',file,'--strict','--record','--json'],{encoding:'utf8'});
+    assert.equal(first.status,0,first.stderr);
+    const bytes=fs.readFileSync(file,'utf8');
+    const recorded=JSON.parse(bytes).premiseGate;
+    assert.equal(recorded.verified,1);
+    assert.match(recorded.sourceRevision,/^[a-f0-9]{40}$/);
+    assert.match(recorded.scope,/timing proof is separate/);
+    const second=spawnSync(process.execPath,[script,'--audit',file,'--strict','--record'],{encoding:'utf8'});
+    assert.equal(second.status,2);
+    assert.equal(fs.readFileSync(file,'utf8'),bytes);
+  } finally { fs.rmSync(dir,{recursive:true,force:true}); }
+});
 
 /**
  * The defect this file exists for.

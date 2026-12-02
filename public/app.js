@@ -1,7 +1,6 @@
-import { initThemeCustomizer } from "./lib/themeCustomizer.js";
 const recoveryUi = () => import("./lib/clientRecoveryUi.js");
-import { encodeChallengeCode, loadRivalTarget } from "./lib/challengeCodes.js";
-import { maybeShowReturnDigest, recordReturnBoundary } from "./lib/returnDigest.js";
+import { encodeChallengeCode, loadRivalTarget, rivalTargetForLeague } from "./lib/challengeCodes.js";
+import { recordReturnBoundary } from "./lib/returnBoundary.js";
 import { initPressRoomPanel } from "./lib/pressRoomPanel.js";
 import { initCoachingMarketPanel } from "./lib/coachingMarketActions.js";
 import {
@@ -2286,7 +2285,7 @@ function renderSpeedrunPanel() {
   if (!statusEl) return;
 
   const ch = state.speedrunChallenge;
-  const rival = loadRivalTarget();
+  const rival = rivalTargetForLeague(loadRivalTarget(), state.speedrunLeagueMeta);
   const rivalHtml = rival?.rivalSeasons
     ? `<div class="speedrun-rival">🎯 Challenge target: beat <strong>${rival.rivalSeasons} season${rival.rivalSeasons === 1 ? "" : "s"}</strong>${rival.rivalName ? ` by ${escapeHtml(rival.rivalName)}` : ""}</div>`
     : "";
@@ -2513,7 +2512,7 @@ async function init() {
     { surface: "community-telemetry", operation: "league-pulse", authorityKey: "league-pulse", severity: "degraded" }
   );
   observeBackgroundTask(
-    () => maybeShowReturnDigest(state.dashboard, {
+    async () => (await import("./lib/returnDigest.js")).maybeShowReturnDigest(state.dashboard, {
       getDashboard: () => state.dashboard,
       onJumpToInbox: () => openInbox(),
       onContinueChapter: continueSeasonChapter
@@ -2543,4 +2542,7 @@ init().catch(async (error) => {
   catch { document.querySelector(".game-boot-card").textContent = "Unable to open the franchise. Reload this page to retry."; }
 });
 
-initThemeCustomizer("themeToggleBtn");
+observeBackgroundTask(
+  () => import("./lib/themeCustomizer.js").then(({ initThemeCustomizer }) => initThemeCustomizer("themeToggleBtn")),
+  { surface: "appearance", operation: "load-theme-customizer" }
+);

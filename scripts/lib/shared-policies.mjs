@@ -70,6 +70,11 @@ export const CONSOLE_TREE_DIRTY_GIT_ARGS = ['status', '--short', '--', 'studio-c
 // synced that the other calls behind.
 export const GIT_UPSTREAM_REF_ARGS = ['rev-parse', '--abbrev-ref', '--symbolic-full-name', '@{u}'];
 
+// Canonical "every dirty path, NUL-separated, untracked expanded" git status argv. The
+// stranded-closeout recorder and the dirty-tree age signal (S432) must enumerate the same
+// population, or one could call a path dirty that the other never saw.
+export const DIRTY_STATUS_Z_ARGS = Object.freeze(['status', '--porcelain', '-z', '--untracked-files=all']);
+
 // extracted S369 from scripts/lib/inflight-census.mjs <-> scripts/render-launch-control.mjs (similarity 1).
 // The Launch Control tiers whose founder actions are surfaced. Launch Control builds its
 // founder-action list from these tiers and the inflight-blocker census re-reads the same

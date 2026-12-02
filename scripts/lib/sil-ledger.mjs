@@ -124,10 +124,24 @@ function parseCategories(block) {
     const run = [];
     for (const c of cells) {
       if (/^\d+$/.test(c)) run.push(Number(c));
+      // Explicit ratio cells carry their own units. Bare historical integers retain
+      // their original values; this is not a historical rubric migration.
+      else if (/^\d+\s*\/\s*(?:25|100)$/.test(c)) {
+        const [score, max] = c.split('/').map(Number);
+        run.push(score * 100 / max);
+      }
       else if (run.length) break;            // contiguous run ended
       else if (c !== '') break;              // a non-numeric first cell: not a score row
     }
     if (run.length) categories[label] = run[run.length - 1];
+  }
+  // Legacy labelled ratio lines, e.g. `**Engagement:** 5/25`. Restrict this to an
+  // entire known category label and a score field, not arbitrary prose mentioning ratios.
+  const known = new Set(Object.values(SIL_CATEGORY_LABELS));
+  const prose = /^\s*(?:[-*]\s+)?(?:\*\*)?([A-Za-z][A-Za-z ()-]*?)(?::(?:\*\*)?|(?:\*\*)?:)\s*(\d+)\s*\/\s*(25|100)(?=\s|$)/gm;
+  for (const m of String(block).matchAll(prose)) {
+    const label = canonicalLabel(m[1].trim());
+    if (known.has(label) && categories[label] == null) categories[label] = Number(m[2]) * 100 / Number(m[3]);
   }
   return categories;
 }

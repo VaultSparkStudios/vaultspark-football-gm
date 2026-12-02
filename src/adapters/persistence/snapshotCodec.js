@@ -68,9 +68,27 @@ function base64ToBytes(base64) {
   return bytes;
 }
 
-async function streamThrough(transform, bytes) {
+async function streamThrough(transform, bytes, maxBytes = Infinity) {
   const stream = new Blob([bytes]).stream().pipeThrough(transform);
-  return new Uint8Array(await new Response(stream).arrayBuffer());
+  const reader = stream.getReader();
+  const chunks = [];
+  let size = 0;
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > maxBytes) {
+        await reader.cancel();
+        throw new Error("Decompressed cloud save exceeds the 64 MiB limit. Your local saves are unaffected.");
+      }
+      chunks.push(value);
+    }
+  } finally { reader.releaseLock(); }
+  const result = new Uint8Array(size);
+  let offset = 0;
+  for (const chunk of chunks) { result.set(chunk, offset); offset += chunk.byteLength; }
+  return result;
 }
 
 /**
@@ -99,7 +117,10 @@ export async function encodeSnapshot(snapshot) {
  * encoded form and legacy plain JSON.
  * @returns {Promise<object>}
  */
-export async function decodeSnapshot(text) {
+export async function decodeSnapshot(text, { maxDecodedBytes = Infinity } = {}) {
+  if (Number.isFinite(maxDecodedBytes) && new TextEncoder().encode(text).byteLength > maxDecodedBytes) {
+    throw new Error("Cloud save exceeds the supported import limit. Your local saves are unaffected.");
+  }
   if (!isEncodedSnapshot(text)) return JSON.parse(text);
   if (!compressionAvailable()) {
     throw new Error(
@@ -108,7 +129,7 @@ export async function decodeSnapshot(text) {
   }
   const currentFormat = text.startsWith(ENCODED_PREFIX);
   const bytes = base64ToBytes(text.slice(currentFormat ? ENCODED_PREFIX.length : LEGACY_ENCODED_PREFIX.length));
-  const inflated = await streamThrough(new DecompressionStream("gzip"), bytes);
+  const inflated = await streamThrough(new DecompressionStream("gzip"), bytes, maxDecodedBytes);
   const decoded = JSON.parse(new TextDecoder().decode(inflated));
-  return currentFormat ? unpackJsonLayouts(decoded) : decoded;
+  return currentFormat ? unpackJsonLayouts(decoded, { maxBytes: maxDecodedBytes }) : decoded;
 }

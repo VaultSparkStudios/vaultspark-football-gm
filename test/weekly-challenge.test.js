@@ -6,6 +6,7 @@ import {
   challengeLink,
   decodeChallengeInput,
   isoWeek,
+  isWeeklyChallengeCode,
   weeklyChallenge,
   weeklyChallengeWeekForSeed
 } from "../public/lib/weeklyChallenge.js";
@@ -57,6 +58,9 @@ test("a weekly league is recognised by its seed for a few weeks, and other seeds
   assert.equal(weeklyChallengeWeekForSeed(challenge.seed, new Date("2026-11-25T00:00:00Z")).week, 46);
   assert.equal(weeklyChallengeWeekForSeed(challenge.seed + 1, now), null);
   assert.equal(weeklyChallengeWeekForSeed(null, now), null);
+  assert.equal(isWeeklyChallengeCode(challenge, TEAMS, now), true, "weekly result codes choose the common preset");
+  assert.equal(isWeeklyChallengeCode({ ...challenge, archetype: "cap-hell" }, TEAMS, now), false, "a different scenario using the same seed stays a scenario");
+  assert.equal(isWeeklyChallengeCode({ ...challenge, teamId: "BAD" }, TEAMS, now), false);
 });
 
 test("a challenge link round-trips, and a damaged one is reported instead of ignored", () => {

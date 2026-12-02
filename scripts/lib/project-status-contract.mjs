@@ -20,7 +20,7 @@ export function sessionReferences(value) {
   return [...new Set(references)];
 }
 
-function usesStructuredSessionContract(status = {}) {
+export function usesStructuredSessionContract(status = {}) {
   const version = Number.parseFloat(String(status.schemaVersion ?? '0'));
   return version >= Number.parseFloat(STRUCTURED_SESSION_SCHEMA_VERSION);
 }

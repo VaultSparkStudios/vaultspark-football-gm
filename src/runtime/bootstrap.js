@@ -39,6 +39,7 @@ export function createSession({
     startYear,
     mode,
     importedPlayers,
+    customSetupInputs: Boolean(pfrPath || realismProfilePath || careerRealismProfilePath),
     controlledTeamId,
     realismProfile,
     careerRealismProfile

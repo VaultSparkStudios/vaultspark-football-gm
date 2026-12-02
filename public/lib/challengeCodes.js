@@ -15,6 +15,7 @@
  */
 
 const CODE_PREFIX = "VSFC1";
+export const CHALLENGE_SETUP_VERSION = "balanced-1";
 const RIVAL_KEY = "vsfgm_challenge_rival_v1";
 export const CHALLENGE_CODE_MAX_LENGTH = 512;
 const CHALLENGE_BODY_MAX_LENGTH = 384;
@@ -164,4 +165,14 @@ export function loadRivalTarget() {
   } catch {
     return null;
   }
+}
+
+/** A friend's target belongs only to the league described by that code. */
+export function rivalTargetForLeague(target, league) {
+  if (!target || !league) return null;
+  return Number(target.seed) === Number(league.seed)
+    && Number(target.startYear) === Number(league.startYear)
+    && String(target.teamId || "").toUpperCase() === String(league.controlledTeamId || "").toUpperCase()
+    && (target.archetype || "balanced") === (league.franchiseArchetype || "balanced")
+    ? target : null;
 }

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "cloudflare-web-analytics-aggregate-proof",
+  "host": "playfranchisearchitect.com",
+  "window": {
+    "since": "2026-11-25T03:59:28.457Z",
+    "observedAt": "2026-12-02T03:59:28.457Z"
+  },
+  "aggregate": {
+    "pageLoads": 63,
+    "paths": [
+      {
+        "requestPath": "/",
+        "pageLoads": 50
+      },
+      {
+        "requestPath": "/game",
+        "pageLoads": 7
+      },
+      {
+        "requestPath": "/features",
+        "pageLoads": 3
+      },
+      {
+        "requestPath": "/faq",
+        "pageLoads": 2
+      },
+      {
+        "requestPath": "/guides",
+        "pageLoads": 1
+      }
+    ]
+  },
+  "funnel": {
+    "landingLoads": 50,
+    "gameLoads": 7,
+    "landingToGame": 0.14,
+    "note": "Human page loads only (beacon-executing browsers). Game sessions, franchises founded and first games come from the Gridiron Census: GET /community/v1/pulse."
+  },
+  "conclusions": {
+    "reportingVerified": true,
+    "engagementVerified": false,
+    "retentionVerified": false,
+    "cohortVerified": false
+  },
+  "privacy": {
+    "granularity": "aggregate page path counts only",
+    "personalDataStored": false
+  },
+  "capability": {
+    "used": "cloudflare.deploy",
+    "leastPrivilegeAnalyticsReadRecommended": true
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "capturedAt": "2026-12-02T04:15:19.776Z",
+  "scope": "Actual current built client artifact on isolated local origin; iteration evidence, not hosted release proof. Community requests blocked and GPC enabled.",
+  "captures": [
+    {
+      "file": "docs/visual-qa/s134-after-1440-dark-cloud.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "dark",
+      "state": "cloud",
+      "sourceRevision": "local-worktree",
+      "artifactDigest": "39b3b8227520ce1f70d15bb55355eb1f47c2dd394f40805537ab4fc266bfd649",
+      "sha256": "789ad3275bbe8c4d14d1c130d55d72ad88486fab812c8c6295dd1954bcf1300a"
+    },
+    {
+      "file": "docs/visual-qa/s134-after-1440-dark-theme.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "dark",
+      "state": "theme",
+      "sourceRevision": "local-worktree",
+      "artifactDigest": "39b3b8227520ce1f70d15bb55355eb1f47c2dd394f40805537ab4fc266bfd649",
+      "sha256": "0203d19f408981458433f9d4afc0a8f34456cf948e2b4e32109281dc4e6afa45"
+    },
+    {
+      "file": "docs/visual-qa/s134-after-1440-light-cloud.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "state": "cloud",
+      "sourceRevision": "local-worktree",
+      "artifactDigest": "39b3b8227520ce1f70d15bb55355eb1f47c2dd394f40805537ab4fc266bfd649",
+      "sha256": "7cac655e8c6de0656083f6d5d7c6ee8724624bc146948a03280f22db412c4fd0"
+    },
+    {
+      "file": "docs/visual-qa/s134-after-1440-light-theme.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "state": "theme",
+      "sourceRevision": "local-worktree",
+      "artifactDigest": "39b3b8227520ce1f70d15bb55355eb1f47c2dd394f40805537ab4fc266bfd649",
+      "sha256": "b2f1d9436c4a3fead6a7bc4ed45711e8000c1d8885e0459b662e10817b5bd31c"
+    },
+    {
+      "file": "docs/visual-qa/s134-after-390-dark-cloud.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "state": "cloud",
+      "sourceRevision": "local-worktree",
+      "artifactDigest": "39b3b8227520ce1f70d15bb55355eb1f47c2dd394f40805537ab4fc266bfd649",
+      "sha256": "d69eaaddff746bfee05847927d973a39ab1192374c7c4478a33aac5649695904"
+    },
+    {
+      "file": "docs/visual-qa/s134-after-390-dark-theme.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "state": "theme",
+      "sourceRevision": "local-worktree",
+      "artifactDigest": "39b3b8227520ce1f70d15bb55355eb1f47c2dd394f40805537ab4fc266bfd649",
+      "sha256": "649141320c8126aeae17ac392658aaa59d27fad6e6db9d1664de2c1679fd5add"
+    },
+    {
+      "file": "docs/visual-qa/s134-after-390-light-cloud.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "state": "cloud",
+      "sourceRevision": "local-worktree",
+      "artifactDigest": "39b3b8227520ce1f70d15bb55355eb1f47c2dd394f40805537ab4fc266bfd649",
+      "sha256": "2d4d52686d0a16c1f089b141dff21b6dd4749a00159b44ec3bb57a225d9c0908"
+    },
+    {
+      "file": "docs/visual-qa/s134-after-390-light-theme.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "state": "theme",
+      "sourceRevision": "local-worktree",
+      "artifactDigest": "39b3b8227520ce1f70d15bb55355eb1f47c2dd394f40805537ab4fc266bfd649",
+      "sha256": "6131401466b2d07f7ab5aa198311e8547de59bdae337b330d7aa1e2a0dec3bd0"
+    }
+  ],
+  "checks": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "dark",
+      "roundTrip": {
+        "equal": true,
+        "integrity": "corruption-checked",
+        "storedBytes": 716976
+      }
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "roundTrip": {
+        "equal": true,
+        "integrity": "corruption-checked",
+        "storedBytes": 718360
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "roundTrip": {
+        "equal": true,
+        "integrity": "corruption-checked",
+        "storedBytes": 713632
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "roundTrip": {
+        "equal": true,
+        "integrity": "corruption-checked",
+        "storedBytes": 717804
+      }
+    }
+  ],
+  "sourceFiles": [
+    {
+      "file": "public/app.js",
+      "sha256": "b2bb21d34a2af86eb95d72d532693e64b467fff610e67b6c60315e46cb6b129e"
+    },
+    {
+      "file": "public/game.html",
+      "sha256": "00fba8206582c01eaf19f15fea5bae4505bf41934e462ff3dcf58d60d787181a"
+    },
+    {
+      "file": "public/lib/gistSync.js",
+      "sha256": "11fda364dac9bdca9a32e30643bbd9952b088f875cd65874d1e5b420395c501d"
+    },
+    {
+      "file": "public/lib/gistRead.js",
+      "sha256": "536431bfa5b0f37d326e20327b2abee99c79b74506bfb6db85abd8b07ac7decc"
+    },
+    {
+      "file": "public/lib/returnBoundary.js",
+      "sha256": "798c66238601dff618152339ad86812d3385f37a3dcfcda8275faa7984554ccc"
+    },
+    {
+      "file": "public/lib/returnDigest.js",
+      "sha256": "bb8d10b208aefe0eb110070c7ef1b3b300f56a8d66b7fa6ba8808e4292d72b51"
+    },
+    {
+      "file": "public/lib/themeCustomizer.js",
+      "sha256": "169c92380b2b9523bcb968b66b72b9f426f8863f248e53a7738de7a7f496068f"
+    },
+    {
+      "file": "src/adapters/persistence/snapshotCodec.js",
+      "sha256": "f117edd869cbe40675252b8f9a3f604505b174bb61f3b25b5ed1b861681c8492"
+    },
+    {
+      "file": "src/adapters/persistence/jsonLayouts.js",
+      "sha256": "59e659871ec383cd71f24e3cc789c2b6be1ee47dc0b6033e77e20d21ba62f3cb"
+    }
+  ],
+  "inspection": {
+    "renderedPixelsReviewed": true,
+    "blockingDefectsOpen": 0,
+    "findings": [
+      "Initial mobile theme popover crossed the left viewport edge; fixed horizontal positioning and verified390/320/768px control."
+    ],
+    "scope": "Current local iteration; final hosted artifact remains separate."
+  }
+}

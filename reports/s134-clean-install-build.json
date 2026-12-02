@@ -1,0 +1,8 @@
+{
+  "scope": "Isolated npm-ci --ignore-scripts, exact lockfile; installed esbuild bundles the real browser app graph without lifecycle scripts.",
+  "packagesInstalled": 21,
+  "vulnerabilitiesReported": 0,
+  "outputBytes": 1628033,
+  "sha256": "bebabff452e722f156847f697115e1df663f090551d92e54f3ef1bd493178f5f",
+  "observedAt": "2026-12-02T03:58:26.882Z"
+}

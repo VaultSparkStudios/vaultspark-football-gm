@@ -1,60 +1,75 @@
 name: Realism Sweep
 
-# Deep statistical confidence sweep with its own time budget.
-# Never wired into the push-blocking path — scheduled + manual only.
+# One continuous 24-season sample with bounded checkpoint-transfer jobs.
+# Diagnostic schedule only; exact-candidate CI is the release gate.
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17 6 * * 1" # weekly, Monday 06:17 UTC
+    - cron: "17 6 * * 1"
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: realism-sweep-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
-  deep-realism:
+  long-smoke:
     runs-on: ubuntu-latest
-    # 45m long smoke + 90m sweep + setup/upload headroom. The job budget must be
-    # larger than its bounded child steps or the outer timer can erase evidence.
-    # S133: the long shard takes ~30m in CI; the old 20m step timed out three
-    # Mondays running (runs 42573852053, 43818308017, 45125235715).
-    timeout-minutes: 150
-
+    timeout-minutes: 60
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
-
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - name: Setup Node
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
-          node-version: "24.14.0" # pinned: Node 24.16 hangs playwright install post-download (S14 evidence: runs 26991314776, 26991314875)
+          node-version: "24.14.0"
           cache: npm
-
       - name: Install dependencies
-        run: npm ci
-
+        run: |
+          node scripts/check-install-policy.mjs
+          npm ci --ignore-scripts
       - name: Long smoke shard (determinism + career realism)
         timeout-minutes: 45
         run: npm run test:long
 
-      - name: Deep realism verification (24-season sample)
-        timeout-minutes: 90
-        shell: bash
-        run: |
-          set -o pipefail
-          mkdir -p output
-          printf 'started_at=%s\nseasons=24\nstatus=running\n' "$(date -u +%FT%TZ)" > realism-sweep-progress.txt
-          if node src/data/scripts/verifyRealism.js --seasons 24 2>&1 | tee realism-sweep-report.txt; then
-            printf 'finished_at=%s\nstatus=completed\n' "$(date -u +%FT%TZ)" >> realism-sweep-progress.txt
-          else
-            status=$?
-            printf 'finished_at=%s\nstatus=failed\nexit_code=%s\n' "$(date -u +%FT%TZ)" "$status" >> realism-sweep-progress.txt
-            exit "$status"
-          fi
-
-      - name: Upload sweep report and partial progress
-        if: always()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1, Node 24
-        with:
-          name: realism-sweep-report
-          path: |
-            realism-sweep-report.txt
-            realism-sweep-progress.txt
-            output/realism-verification.json
-          if-no-files-found: warn
+  # Each successor restores the exact prior snapshot and original baseline,
+  # never an independent shorter sample that would change career statistics.
+  segment-1:
+    needs: long-smoke
+    uses: ./.github/workflows/realism-segment.yml
+    with:
+      segment: 1
+      previous_segment: 0
+  segment-2:
+    needs: segment-1
+    uses: ./.github/workflows/realism-segment.yml
+    with:
+      segment: 2
+      previous_segment: 1
+  segment-3:
+    needs: segment-2
+    uses: ./.github/workflows/realism-segment.yml
+    with:
+      segment: 3
+      previous_segment: 2
+  segment-4:
+    needs: segment-3
+    uses: ./.github/workflows/realism-segment.yml
+    with:
+      segment: 4
+      previous_segment: 3
+  segment-5:
+    needs: segment-4
+    uses: ./.github/workflows/realism-segment.yml
+    with:
+      segment: 5
+      previous_segment: 4
+  segment-6:
+    needs: segment-5
+    uses: ./.github/workflows/realism-segment.yml
+    with:
+      segment: 6
+      previous_segment: 5

@@ -28,6 +28,40 @@ test("two separate browsers get the same weekly league", async ({ browser }) => 
   }
 });
 
+test("the weekly challenge replaces previous form settings with its complete common setup", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#setupStatus")).toContainText("Ready");
+  await page.locator("#advanced > summary").click();
+  await page.selectOption("#modeInput", "play");
+  await page.selectOption("#eraProfileInput", "legacy");
+  await page.selectOption("#franchiseArchetypeInput", "contender");
+  await page.selectOption("#rulesPresetInput", "sandbox");
+  await page.selectOption("#difficultyPresetInput", "brutal");
+  await page.selectOption("#challengeModeInput", "no-free-agency");
+  await page.evaluate(() => {
+    document.getElementById("pfrPathInput").value = "custom-players.json";
+    document.getElementById("profilePathInput").value = "custom-profile.json";
+  });
+  for (const id of ["ownerModeInput", "narrativesInput", "compPicksInput", "chemistryInput"]) await page.uncheck(`#${id}`);
+  await page.click("#weeklyChallengeBtn");
+  await expect(page.locator("#setupStatus")).toContainText(/Week \d+ challenge loaded/);
+  for (const [id, value] of Object.entries({ modeInput: "drive", eraProfileInput: "balanced", franchiseArchetypeInput: "balanced", rulesPresetInput: "standard", difficultyPresetInput: "standard", challengeModeInput: "open" })) {
+    await expect(page.locator(`#${id}`)).toHaveValue(value);
+  }
+  for (const id of ["ownerModeInput", "narrativesInput", "compPicksInput", "chemistryInput"]) await expect(page.locator(`#${id}`)).toBeChecked();
+  await expect(page.locator("#pfrPathInput")).toHaveValue("");
+  await expect(page.locator("#profilePathInput")).toHaveValue("");
+
+  // A shared result uses an ordinary code; following that code must apply
+  // the same common setup rather than inheriting the next visitor's form.
+  const code = encodeChallengeCode({ seed: Number(await page.locator("#seedInput").inputValue()), startYear: Number(await page.locator("#startYearInput").inputValue()), teamId: await page.locator("#teamSelect").inputValue() });
+  await page.selectOption("#rulesPresetInput", "sandbox");
+  await page.locator("#challengeCodeInput").fill(code);
+  await page.click("#applyChallengeCodeBtn");
+  await expect(page.locator("#rulesPresetInput")).toHaveValue("standard");
+  await expect(page.locator("#modeInput")).toHaveValue("drive");
+});
+
 test("a weekly link sets up this week's league on arrival", async ({ page, browser }) => {
   const reference = await browser.newContext();
   let expected;

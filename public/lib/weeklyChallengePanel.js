@@ -14,16 +14,18 @@ import { escapeHtml, showToast } from "./appCore.js";
 import { recordClientDiagnostic } from "./clientDiagnostics.js";
 import { dashboardAuthorityKey } from "./franchiseScope.js";
 import { encodeChallengeCode } from "./challengeCodes.js";
-import { challengeLink, isoWeek, weeklyChallengeWeekForSeed } from "./weeklyChallenge.js";
+import { challengeLink, isoWeek, weeklyChallengeForLeague, weeklyChallengeWeekForSeed } from "./weeklyChallenge.js";
 
 const HOST_ID = "weeklyChallengeScore";
 let bound = false;
 let lastKey = null;
 let renderToken = 0;
+let syncToken = 0;
+let pendingStatus = 0;
 let announced = "";
 
 function leagueKey(dashboard = state.dashboard) {
-  return `${dashboard?.controlledTeamId}|${dashboard?.startYear}|${dashboard?.currentYear}|${dashboard?.phase}`;
+  return `${dashboardAuthorityKey(dashboard)}|${JSON.stringify(dashboard?.settings || {})}`;
 }
 
 function host() {
@@ -71,6 +73,8 @@ function boardLine(contract, standing, board, sharing, submission) {
 
 async function render(meta) {
   const token = ++renderToken;
+  const authority = leagueKey();
+  const current = () => !pendingStatus && token === renderToken && meta === state.speedrunLeagueMeta && authority === leagueKey();
   const element = host();
   if (!element) return;
   const weekly = meta?.seed != null && weeklyChallengeWeekForSeed(meta.seed);
@@ -78,12 +82,15 @@ async function render(meta) {
 
   const contract = await import("./weeklyChallengeScoreContract.js");
   const standing = contract.weeklyChallengeStanding(meta, (state.dashboard?.teams || []).map((team) => team.id));
-  if (token !== renderToken) return;
+  if (!current()) return;
   if (!standing) { element.replaceChildren(); return; }
   const goal = `<div class="speedrun-rival" data-testid="weekly-challenge-goal"><strong>Week ${standing.week.week} goal:</strong> ${escapeHtml(standing.objective.goal)}</div>`;
 
   if (standing.state === "other-setup") {
-    element.innerHTML = `${goal}<p class="small">This league was not started with the challenge's own club and start year, so this run is not scored.</p>`;
+    const explanation = standing.setupReason === "legacy-setup"
+      ? "This older league has no record of its original challenge settings. You can keep playing, but this run is not ranked. Start the weekly challenge again for a comparable score."
+      : "This run uses different settings or clubs from the weekly challenge, or changed them during play. You can keep playing, but this run is not ranked. Start the weekly challenge again for a comparable score.";
+    element.innerHTML = `${goal}<p class="small" data-testid="weekly-challenge-state">${explanation}</p>`;
     return;
   }
   if (standing.state === "playing") {
@@ -114,14 +121,16 @@ async function render(meta) {
 
   const transport = await import("./weeklyChallengeBoard.js");
   const { getCommunityParticipation } = await import("./communityTelemetry.js");
+  if (!current()) return;
   const sharing = getCommunityParticipation();
   let submission = null;
   let board = null;
   if (sharing) {
-    submission = await transport.submitChallengeScore({ week: standing.week.key, objective: standing.objective.id, score: standing.score });
+    submission = await transport.submitChallengeScore({ week: standing.week.key, objective: standing.objective.id, score: standing.score }, { admitted: current });
+    if (!current()) return;
     board = await transport.fetchChallengeBoard(standing.week.key);
   }
-  if (token !== renderToken) return;
+  if (!current()) return;
   const line = element.querySelector("#weeklyChallengeBoardLine");
   if (line) line.textContent = boardLine(contract, standing, board, sharing, submission);
   const percentile = board ? contract.challengePercentile(board, standing.score) : null;
@@ -142,13 +151,28 @@ export async function syncWeeklyChallenge() {
     document.addEventListener("vsfgm:dashboard-applied", () => {
       if (leagueKey() !== lastKey) syncWeeklyChallenge().catch(reportFailure);
     });
-    window.addEventListener("fa:community-participation", () => { render(state.speedrunLeagueMeta).catch(reportFailure); });
+    window.addEventListener("fa:community-participation", () => {
+      if (!pendingStatus) render(state.speedrunLeagueMeta).catch(reportFailure);
+    });
   }
   lastKey = leagueKey();
-  const status = await api("/api/speedrun/status");
+  // Invalidate an old scored render before the replacement status arrives.
+  ++renderToken;
+  const token = ++syncToken;
+  pendingStatus = token;
+  const authority = leagueKey();
+  // A participation event during the fetch must not re-admit the old league
+  // under the replacement dashboard's authority.
+  state.speedrunLeagueMeta = null;
+  state.speedrunWeeklyWeek = null;
+  let status;
+  try { status = await api("/api/speedrun/status"); }
+  finally { if (pendingStatus === token) pendingStatus = 0; }
+  if (token !== syncToken || authority !== leagueKey()) return state.speedrunWeeklyWeek;
   const meta = status?.leagueMeta || null;
   state.speedrunLeagueMeta = meta;
-  state.speedrunWeeklyWeek = meta?.seed != null ? weeklyChallengeWeekForSeed(meta.seed) : null;
+  const weekly = weeklyChallengeForLeague(meta, (state.dashboard?.teams || []).map((team) => team.id));
+  state.speedrunWeeklyWeek = weekly?.asSetUp ? weekly : null;
   globalThis._renderSpeedrunPanel?.();
   await render(meta);
   return state.speedrunWeeklyWeek;

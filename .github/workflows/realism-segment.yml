@@ -1,0 +1,87 @@
+name: Continuous realism segment
+
+on:
+  workflow_call:
+    inputs:
+      segment:
+        required: true
+        type: number
+      previous_segment:
+        required: true
+        type: number
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  continuous-segment:
+    runs-on: ubuntu-latest
+    # Bounded steps total 100m; retain 10m for runner overhead and failure upload.
+    timeout-minutes: 110
+    steps:
+      - name: Checkout exact source
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        timeout-minutes: 5
+      - name: Setup Node
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        timeout-minutes: 5
+        with:
+          node-version: "24.14.0"
+          cache: npm
+      - name: Install dependencies
+        timeout-minutes: 5
+        run: |
+          node scripts/check-install-policy.mjs
+          npm ci --ignore-scripts
+      - name: Restore previous continuous career
+        if: inputs.previous_segment > 0
+        timeout-minutes: 5
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIOUS_SEGMENT: ${{ inputs.previous_segment }}
+        run: gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "realism-segment-${PREVIOUS_SEGMENT}" --dir output
+      - name: Simulate four more seasons of the same career
+        timeout-minutes: 75
+        shell: bash
+        env:
+          SEGMENT: ${{ inputs.segment }}
+          PREVIOUS_SEGMENT: ${{ inputs.previous_segment }}
+          CANDIDATE_SHA: ${{ github.sha }}
+        run: |
+          set -o pipefail
+          mkdir -p output
+          args=(--seasons 24 --seed 2026 --startYear 2026 --max-seasons-per-run 4 --checkpoint output/realism-checkpoint.json.gz --progress output/realism-progress.json --outFile output/realism-verification.json --source-revision "$CANDIDATE_SHA")
+          if [[ "$PREVIOUS_SEGMENT" -gt 0 ]]; then args+=(--resume); fi
+          status=0
+          node src/data/scripts/verifyRealism.js "${args[@]}" 2>&1 | tee "output/realism-segment-${SEGMENT}.txt" || status=$?
+          # Exit 75 is an INCOMPLETE checkpoint transfer, never a completed
+          # sweep. Only segment 6 may complete with a final report.
+          if [[ "$SEGMENT" -lt 6 ]]; then test "$status" -eq 75; else test "$status" -eq 0; fi
+          node --input-type=module -e '
+            import fs from "node:fs";
+            import assert from "node:assert/strict";
+            const p = JSON.parse(fs.readFileSync("output/realism-progress.json", "utf8"));
+            const expected = Number(process.env.SEGMENT) * 4;
+            assert.equal(p.completedSeasons, expected);
+            assert.equal(p.totalSeasons, 24);
+            assert.equal(p.sourceRevision, process.env.CANDIDATE_SHA);
+            assert.equal(p.status, expected === 24 ? "complete" : "incomplete");
+            assert.equal(fs.existsSync("output/realism-verification.json"), expected === 24);
+            if (expected === 24) {
+              const report = JSON.parse(fs.readFileSync("output/realism-verification.json", "utf8"));
+              assert.equal(report.simulatedYears.length, 24);
+              assert.equal(report.progression.observedSeasons, 24);
+              assert.equal(report.execution.continuousCareer, true);
+            }
+          '
+      - name: Preserve checkpoint, progress and any completed report
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1, Node 24
+        timeout-minutes: 5
+        with:
+          name: realism-segment-${{ inputs.segment }}
+          path: output/
+          overwrite: true
+          retention-days: 14
+          if-no-files-found: error

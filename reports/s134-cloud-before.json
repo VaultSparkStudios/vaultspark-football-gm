@@ -1,0 +1,102 @@
+{
+  "capturedAt": "2026-12-02T04:06:05.893Z",
+  "scope": "Actual previous production browser pixels; local scratch league, community requests blocked and GPC enabled.",
+  "captures": [
+    {
+      "file": "docs/visual-qa/s134-before-1440-dark-cloud.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "dark",
+      "state": "cloud",
+      "sourceRevision": "f58cb3aff8dde6a49b07ba4ffdd1c6a4a13f38f3",
+      "artifactDigest": "8ffeaa21339e1250f41886a6cdec3de7115b0a1ae3162f4899526f48682060f2",
+      "sha256": "4370bc20aec93ed83c04b91d2459b3d64f8cf26ebfec541d03dbd5dc65777483"
+    },
+    {
+      "file": "docs/visual-qa/s134-before-1440-dark-theme.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "dark",
+      "state": "theme",
+      "sourceRevision": "f58cb3aff8dde6a49b07ba4ffdd1c6a4a13f38f3",
+      "artifactDigest": "8ffeaa21339e1250f41886a6cdec3de7115b0a1ae3162f4899526f48682060f2",
+      "sha256": "894f88d3b7bbf80e1622451aeac61ef1b18218bd6f5d8459836472989e9ef9c1"
+    },
+    {
+      "file": "docs/visual-qa/s134-before-1440-light-cloud.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "state": "cloud",
+      "sourceRevision": "f58cb3aff8dde6a49b07ba4ffdd1c6a4a13f38f3",
+      "artifactDigest": "8ffeaa21339e1250f41886a6cdec3de7115b0a1ae3162f4899526f48682060f2",
+      "sha256": "1ef2a595262844b656a283e326b1dfe0e66722a83ebd381c5f321116d0c3b5f5"
+    },
+    {
+      "file": "docs/visual-qa/s134-before-1440-light-theme.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "theme": "light",
+      "state": "theme",
+      "sourceRevision": "f58cb3aff8dde6a49b07ba4ffdd1c6a4a13f38f3",
+      "artifactDigest": "8ffeaa21339e1250f41886a6cdec3de7115b0a1ae3162f4899526f48682060f2",
+      "sha256": "5ab6833436b9f545948b1ade2b5af95ea08cf5809b0293626dd64622dca649b3"
+    },
+    {
+      "file": "docs/visual-qa/s134-before-390-dark-cloud.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "state": "cloud",
+      "sourceRevision": "f58cb3aff8dde6a49b07ba4ffdd1c6a4a13f38f3",
+      "artifactDigest": "8ffeaa21339e1250f41886a6cdec3de7115b0a1ae3162f4899526f48682060f2",
+      "sha256": "916a6e62e57aa8e53b3b5bdcf8df9adfdab0e04685d6b771ba8bcd7ca09b25c2"
+    },
+    {
+      "file": "docs/visual-qa/s134-before-390-dark-theme.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "state": "theme",
+      "sourceRevision": "f58cb3aff8dde6a49b07ba4ffdd1c6a4a13f38f3",
+      "artifactDigest": "8ffeaa21339e1250f41886a6cdec3de7115b0a1ae3162f4899526f48682060f2",
+      "sha256": "1ada9107b5aac5a9616be3df717408d8e416a2834a0ca26b100b362338fcc204"
+    },
+    {
+      "file": "docs/visual-qa/s134-before-390-light-cloud.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "state": "cloud",
+      "sourceRevision": "f58cb3aff8dde6a49b07ba4ffdd1c6a4a13f38f3",
+      "artifactDigest": "8ffeaa21339e1250f41886a6cdec3de7115b0a1ae3162f4899526f48682060f2",
+      "sha256": "aa3e25134b5a657cfce2d21e1f487b6a3e2e5b7ea6fb11ddfd8450159d62a082"
+    },
+    {
+      "file": "docs/visual-qa/s134-before-390-light-theme.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "state": "theme",
+      "sourceRevision": "f58cb3aff8dde6a49b07ba4ffdd1c6a4a13f38f3",
+      "artifactDigest": "8ffeaa21339e1250f41886a6cdec3de7115b0a1ae3162f4899526f48682060f2",
+      "sha256": "ff4335e4c3b1df73e0e5effa7639cf32da3e08f27b3e51b7e9797d87b0c3bd27"
+    }
+  ]
+}

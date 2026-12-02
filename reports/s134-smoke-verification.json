@@ -1,0 +1,9 @@
+{
+  "session": 134,
+  "scope": "Current local built artifact and authored engine, not hosted release acceptance",
+  "original": { "exitCode": 1, "elapsedMs": 181942, "cause": "The synchronous two 16-week parity samples starved the parent watchdog until its deadline elapsed." },
+  "corrected": { "exitCode": 0, "elapsedMs": 80363, "watchdogMs": 180000, "sampleWeeksPerEngine": 16, "enginesCompared": 2, "workerExitsAwaited": true, "successAfterCleanup": true },
+  "negativeControl": { "case": "browser launch failure", "exitCode": 1, "elapsedMs": 558, "naturalCleanup": true },
+  "lifecycleTests": { "passed": 7, "total": 7 },
+  "hostedExactCandidateAcceptance": "pending"
+}

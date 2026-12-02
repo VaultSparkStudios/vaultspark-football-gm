@@ -155,16 +155,8 @@ Four selected S121 outcomes are implemented and live at5410b8b5: persistent sess
 <!-- /s120-closeout:state -->
 
 <!-- s119-closeout:state -->
-- 2026-10-23: Session 119 shipped two player-visible fixes to production, exact candidate c0ce44b4b3c99f2c494b1ca7c6f243c371f4c10e, artifact 8a8057c7a86f34c9b53ec0833bf779fa3a7214acfbff14a684e9010d3f0065fe. The phone Desk is no longer clipped: the shared .team-mode-switch was width:max-content, which inside grid intrinsic sizing set the minimum width of the whole Desk column (356 px in a 321 px column), so every card ran 35.6 px past the panel; it is now fit-content and wraps. tests-ui/mobile-desk-width.spec.js guards 390 and 320 px and goes red on the old rule. The passer rating is one NFL formula: season/career tables and the browser profile rows had clamped before scaling (89.3 for a 99.3 season, perfect game 147.4), disagreeing with the box score; the box score now imports the stat schema's formula and the client copy is held equal by reference lines. Existing saves show corrected ratings because rows recompute from stored counters. Golden master moved only seasonTable.passing (football-golden-master.s119-v3.json; S118 and S116 fixtures byte-identical). AGENT_MEMORY.md is a registered newest-first rollable ledger (S118's closeout had reddened the studio shard). CI39900408127 all seven jobs, Pages39900428496 and backend39900432601 succeeded; staging and production provenance verified, hosted fix check passed on both, hosted performance verified, release authority verified, doctor 12/12. The expanded-mobile Desk clipping recorded since S117 is fixed. Launch/email/lifecycle holds are unchanged.
-<!-- /s119-closeout:state -->
-
-<!-- s118-closeout:state -->
 
 <!-- ledger-roll:pointer -->
 ---
 
 Older entries are retained verbatim in `context/archive/CURRENT_STATE.archive.md`. Nothing is summarised or removed on the way; the live file holds the working set only (newest 10 entries), so a reader does not pay for the whole project's history to learn what is true this week.
-
-## 2026-12-02 — S133 recovery
-
-Final S133 follow-up is live at f58cb3af, artifact 8ffeaa21: About & Press fold, the pre-setup sharing choice and the frame-injury measurement. See LATEST_HANDOFF for the release narrative. The per-screen stylesheet split was declined by the owner. Live authority and doctor rechecked during recovery; no product change made.

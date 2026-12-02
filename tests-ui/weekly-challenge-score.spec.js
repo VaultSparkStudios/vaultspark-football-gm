@@ -40,7 +40,7 @@ async function startWeeklyLeague(page, { sharing }) {
   await page.locator("#weeklyChallengeBtn").click();
   await expect(page.locator("#setupStatus")).toContainText(/Week \d+ challenge loaded/);
   await page.click("#createLeagueBtn");
-  await expect(page).toHaveURL(/\/game\.html$/, { timeout: 90_000 });
+  await expect(page).toHaveURL(/\/game\.html(?:\?resume=tab)?$/, { timeout: 90_000 });
   await expect(page.locator("#statusChip")).toContainText("Ready", { timeout: 60_000 });
   const decline = page.locator("#firstDebriefDecline");
   if (await decline.isVisible({ timeout: 2_000 }).catch(() => false)) await decline.click();
@@ -50,6 +50,7 @@ async function startWeeklyLeague(page, { sharing }) {
     await expect(page.locator(".tutorial-overlay")).toHaveCount(0);
   }
   await page.click('[data-testid="tab-settings"]');
+  await expect(page.locator("#settingsTab")).not.toHaveAttribute("aria-busy", "true");
 }
 
 /**
@@ -75,6 +76,101 @@ async function showFinishedSeason(page) {
     await (await import("./lib/weeklyChallengePanel.js")).syncWeeklyChallenge();
   });
 }
+
+test("an older weekly save stays playable but unranked and never submits a score", async ({ page }) => {
+  const requests = await communityFixture(page, (week) => summarizeChallengeBoard(week, []));
+  await page.route("**/api/speedrun/status", async (route) => {
+    const response = await route.fetch();
+    const payload = await response.json();
+    if (payload.leagueMeta) delete payload.leagueMeta.challengeSetup;
+    await route.fulfill({ response, json: payload });
+  });
+  await startWeeklyLeague(page, { sharing: true });
+  const panel = page.getByTestId("weekly-challenge-score");
+  await expect(panel.getByTestId("weekly-challenge-state")).toContainText("This older league has no record of its original challenge settings.");
+  await expect(panel.getByTestId("weekly-challenge-state")).toContainText("You can keep playing, but this run is not ranked.");
+  await expect(panel.getByTestId("weekly-challenge-result")).toHaveCount(0);
+  expect(requests.filter((request) => request.path.startsWith("challenge/"))).toEqual([]);
+  await expect(page.locator("#speedrunStatus")).not.toContainText("Everyone who played it that week started from the same roster.");
+});
+
+for (const runtime of ["server", "client"]) test(`${runtime}: changing gameplay settings back leaves the weekly run unranked after reload`, async ({ page }) => {
+  await page.addInitScript((mode) => localStorage.setItem("vsfgm:runtime-mode", mode), runtime);
+  const requests = await communityFixture(page, (week) => summarizeChallengeBoard(week, []));
+  await startWeeklyLeague(page, { sharing: true });
+  await expect(page.getByTestId("weekly-challenge-state")).toContainText("Your score is counted when this first season ends.");
+  const statuses = await page.evaluate(async () => {
+    const { api } = await import("./lib/appState.js");
+    const statuses = [];
+    for (const allowInjuries of [false, true]) {
+      const response = await api("/api/settings", { method: "POST", body: { allowInjuries } });
+      statuses.push(response.ok);
+    }
+    await (await import("./lib/clientRecoveryUi.js")).flushLocalSessionCheckpoint();
+    await (await import("./lib/weeklyChallengePanel.js")).syncWeeklyChallenge();
+    return statuses;
+  });
+  expect(statuses).toEqual([true, true]);
+  await expect(page.getByTestId("weekly-challenge-state")).toContainText("changed them during play");
+  await expect(page.getByTestId("weekly-challenge-result")).toHaveCount(0);
+  expect(requests.filter((request) => request.path.startsWith("challenge/"))).toEqual([]);
+  await showFinishedSeason(page);
+  await expect(page.getByTestId("weekly-challenge-state")).toContainText("changed them during play");
+});
+
+test("a delayed scored render cannot post while replacement league status is pending", async ({ page }) => {
+  const requests = await communityFixture(page, (week) => summarizeChallengeBoard(week, []));
+  await startWeeklyLeague(page, { sharing: true });
+  await expect(page.getByTestId("weekly-challenge-state")).toContainText("Your score is counted when this first season ends.");
+  let releaseModule;
+  let moduleRequested;
+  const moduleGate = new Promise((resolve) => { releaseModule = resolve; });
+  const moduleSeen = new Promise((resolve) => { moduleRequested = resolve; });
+  await page.route("**/lib/weeklyChallengeBoard.js", async (route) => {
+    moduleRequested();
+    await moduleGate;
+    await route.continue();
+  });
+  let releaseStatus;
+  let nextStatusRequested;
+  const statusGate = new Promise((resolve) => { releaseStatus = resolve; });
+  const nextStatusSeen = new Promise((resolve) => { nextStatusRequested = resolve; });
+  let statusCalls = 0;
+  await page.route("**/api/speedrun/status", async (route) => {
+    const response = await route.fetch();
+    const payload = await response.json();
+    if (++statusCalls > 1) {
+      nextStatusRequested();
+      await statusGate;
+    }
+    const meta = payload.leagueMeta;
+    meta.firstSeason = { teamId: meta.controlledTeamId, wins: 11, losses: 6, ties: 0, pointsFor: 400, pointsAgainst: 300, capSpace: 10_000_000 };
+    await route.fulfill({ response, json: payload });
+  });
+  try {
+    await page.evaluate(() => {
+      globalThis.__oldChallengeSync = import("./lib/weeklyChallengePanel.js").then((module) => module.syncWeeklyChallenge());
+    });
+    await moduleSeen;
+    await page.evaluate(async () => {
+      const { api } = await import("./lib/appState.js");
+      await api("/api/settings", { method: "POST", body: { allowInjuries: false } });
+      globalThis.__newChallengeSync = (await import("./lib/weeklyChallengePanel.js")).syncWeeklyChallenge();
+    });
+    await nextStatusSeen;
+    await page.evaluate(() => window.dispatchEvent(new Event("fa:community-participation")));
+    releaseModule();
+    await page.evaluate(() => globalThis.__oldChallengeSync);
+    expect(requests.filter((request) => request.path === "challenge/score")).toEqual([]);
+    releaseStatus();
+    await page.evaluate(() => globalThis.__newChallengeSync);
+    await expect(page.getByTestId("weekly-challenge-state")).toContainText("this run is not ranked");
+    expect(requests.filter((request) => request.path === "challenge/score")).toEqual([]);
+  } finally {
+    releaseModule();
+    releaseStatus();
+  }
+});
 
 test("the weekly league states its goal, scores the first season the same in two browsers, and only a sharing browser posts", async ({ browser }) => {
   test.setTimeout(420_000);

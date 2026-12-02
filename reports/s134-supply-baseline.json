@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "rev": null,
+  "npmRoots": 1,
+  "actionRefs": 43,
+  "ecosystems": 2,
+  "detail": "1 npm root(s) script-free with release-age floor · 43 action ref(s) SHA-pinned · 2 Dependabot ecosystem(s) with cooldown",
+  "findings": []
+}

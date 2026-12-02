@@ -30,6 +30,23 @@ async function setTheme(page, theme) {
   }, theme);
 }
 
+test('theme controls stay inside the mobile viewport and remain positioned after resize', async ({ page }) => {
+  await page.setViewportSize({width:390,height:844});
+  await createLeague(page);
+  const fullView=page.locator('#mlFullViewBtn');
+  if(await fullView.isVisible())await fullView.click();
+  const button=page.locator('#themeToggleBtn');
+  await expect(button).toHaveAttribute('aria-haspopup','dialog');
+  await button.click();
+  const panel=page.locator('.theme-cx-panel:visible');
+  for(const width of [390,320,768]) {
+    await page.setViewportSize({width,height:844});
+    await expect.poll(async()=>{const box=await panel.boundingBox();return box && box.x>=0 && box.x+box.width<=width;}).toBeTruthy();
+  }
+  await page.keyboard.press('Escape');
+  await expect(button).toBeFocused();
+});
+
 // Resolve a CSS custom property on <html> and estimate the luminance of the
 // first color token found inside it (handles hex + rgb/rgba + gradients).
 async function tokenLuminance(page, varName) {

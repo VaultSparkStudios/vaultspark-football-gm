@@ -1,6 +1,17 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { CHALLENGE_CODE_MAX_LENGTH, encodeChallengeCode, decodeChallengeCode, fnv1a } from "../public/lib/challengeCodes.js";
+import { CHALLENGE_CODE_MAX_LENGTH, encodeChallengeCode, decodeChallengeCode, fnv1a, rivalTargetForLeague } from "../public/lib/challengeCodes.js";
+
+test("a rival target is shown only for its own league and scenario", () => {
+  const target = { seed: 42, startYear: 2026, teamId: "BUF", rivalSeasons: 4 };
+  const league = { seed: 42, startYear: 2026, controlledTeamId: "BUF", franchiseArchetype: "balanced" };
+  assert.equal(rivalTargetForLeague(target, league), target);
+  for (const change of [{ seed: 43 }, { startYear: 2027 }, { controlledTeamId: "KC" }, { franchiseArchetype: "cap-hell" }]) {
+    assert.equal(rivalTargetForLeague(target, { ...league, ...change }), null);
+  }
+  assert.equal(rivalTargetForLeague(target, null), null);
+  assert.equal(rivalTargetForLeague(null, league), null);
+});
 
 // ── Shareable challenge codes (S14) ──────────────────────────────────────────
 

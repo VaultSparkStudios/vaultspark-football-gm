@@ -170,15 +170,24 @@ const EXPECTED_PATHS = new Map(EXPECTED_REGENERATIONS.map((e) => [e.path, e.by])
 
 /** Split a purity delta into attributed regenerations and genuinely new mutations. */
 export function partitionPurity(delta) {
-  if (!delta?.measurable) return { measurable: false, expected: [], unexpected: [], reason: delta?.reason ?? null };
+  if (!delta?.measurable) return { measurable: false, expected: [], unexpected: [], operatorDeclared: [], reason: delta?.reason ?? null };
   const expected = [];
   const unexpected = [];
+  // S432 [audit #3] — a write an operator process declared into the open suite window
+  // (lib/suite-window) is ATTRIBUTED to that operator, not to the suite. It is reported,
+  // never dropped; only writes no window declared remain unexpected.
+  const operatorDeclared = [];
   for (const m of delta.mutated) {
     if (EXPECTED_PATHS.has(m.path)) expected.push({ ...m, by: EXPECTED_PATHS.get(m.path) });
+    else if (m.declaredBy) operatorDeclared.push(m);
     else unexpected.push(m);
   }
-  return { measurable: true, expected, unexpected, reason: null };
+  return { measurable: true, expected, unexpected, operatorDeclared, reason: null };
 }
+
+const declaredNote = (p) => (p.operatorDeclared?.length
+  ? ` · ${p.operatorDeclared.length} operator-declared write(s) during the window (${p.operatorDeclared.slice(0, 3).map((m) => `${m.path} ← ${m.declaredBy}`).join('; ')}) — attributed to the operator, not the suite (by path: a suite write to the same path in the same shard window cannot be separated from it)`
+  : '');
 
 /**
  * Verdict over the partition. An UNEXPECTED mutation fails; a known regeneration is
@@ -188,13 +197,18 @@ export function describePartitionedPurity(delta) {
   const p = partitionPurity(delta);
   if (!p.measurable) return { pass: false, warn: true, detail: p.reason };
   if (p.unexpected.length) {
-    const names = p.unexpected.slice(0, 5).map((m) => m.path).join(', ');
+    // S433 [audit #2]: name the writer when the window recorded one.
+    const named = (m) => m.path
+      + (m.suspects?.length ? ` (suspect: ${m.suspects.slice(0, 2).join('; ')})` : '')
+      + (m.declareFailures?.length ? ` (operator declaration FAILED: ${m.declareFailures.slice(0, 2).join('; ')})` : '');
+    const names = p.unexpected.slice(0, 5).map(named).join(', ');
     return {
       pass: false,
       warn: true,
       detail: `${p.unexpected.length} UNEXPECTED tracked file(s) written by the suite: ${names}`
         + `${p.expected.length ? ` · ${p.expected.length} known regeneration(s)` : ''}`
-        + ' — attribution PRESUMPTIVE (a concurrent writer inside the window is indistinguishable from the suite)',
+        + declaredNote(p)
+        + ' — attribution PRESUMPTIVE for undeclared writes (an operator writer that does not declare into the suite window is indistinguishable from the suite)',
     };
   }
   // Checked BEFORE the known-regeneration pass (S385 review #1): the suite always rewrites
@@ -212,9 +226,10 @@ export function describePartitionedPurity(delta) {
       pass: true,
       warn: true,
       detail: `${p.expected.length} known regeneration(s) — the suite rewrites tracked repo state BY DESIGN and they land in the closeout commit. `
-        + 'Attributed, not excused: the durable fix is running the suite in a throwaway worktree.',
+        + 'Attributed, not excused: the durable fix is running the suite in a throwaway worktree.' + declaredNote(p),
     };
   }
+  if (p.operatorDeclared.length) return { pass: true, warn: true, detail: `suite wrote nothing unexpected${declaredNote(p)}` };
   return { pass: true, warn: false, detail: cleanDetail(delta) };
 }
 
@@ -239,11 +254,24 @@ export function describePartitionedPurity(delta) {
  *     the file is byte-identical.
  *   · portfolio/RETROFIT_REPORT_<date>.json — scripts/test/tier2-retrofit-mode-smoke.mjs;
  *     initiate.mjs --retrofit now takes --report-dir and the smoke uses a scratch one.
+ *
+ * S429 — attributed by per-shard purity windows (S428 run) plus a one-test-at-a-time
+ * re-run with a before/after hash of the target; both writers fixed AT SOURCE:
+ *   · docs/GENIUS_LIST.md — scripts/test/tier2-cache-genius-list-smoke.mjs ran
+ *     cache-genius-list --write at the live root; it now runs in an owned temp fixture.
+ *   · portfolio/ark/DISPATCH_ESCALATIONS.json — scripts/test/tier2-orchestrate-warning-provenance.mjs
+ *     ran the full orchestrate brief, whose dispatch escalator writes; the test now passes
+ *     --no-escalate and asserts the file is byte-identical.
+ * Still unattributed: the same one-test re-run of their shards (6 and 8) did NOT reproduce
+ * either write. Both are Doctor-run receipts (supabase health 02:18:07Z, blocker discipline
+ * 02:20:15Z) landing in CONSECUTIVE shard windows with the same ~2 min spacing as a standalone
+ * Doctor run earlier that night (02:00:37Z / 02:01:58Z), and no test in either shard spawns
+ * Doctor or a detached child. A concurrent Doctor process is the leading explanation — not a
+ * proven one, so they stay listed here rather than in EXPECTED_REGENERATIONS.
  */
 export const UNATTRIBUTED_OBSERVED = Object.freeze([
-  'docs/GENIUS_LIST.md',
   'portfolio/BLOCKER_DISCIPLINE_LOG.ndjson',
-  'portfolio/ark/DISPATCH_ESCALATIONS.json',
+  'portfolio/ops/supabase-service-health.ndjson',
 ]);
 
 /**
@@ -268,7 +296,20 @@ export function mergeInvocationPurity(invocations, { filesRun = null } = {}) {
     delta = { measurable: false, mutated: [], preExisting: 0, reason: broken.delta.reason || 'UNMEASURABLE — an invocation could not snapshot the tree' };
   } else {
     const byPath = new Map();
-    for (const row of rows) for (const m of row.delta.mutated) byPath.set(m.path, m);
+    // S432 review r1 #1 — an UNDECLARED row for a path always beats a declared one: an
+    // operator declaring a write in a later window must never hide an undeclared suite
+    // write to the same path in an earlier window.
+    // S433 [audit #2] — suspects and failed declarations are evidence from EVERY window that
+    // saw the path; whichever row wins, the union of that evidence is kept.
+    const evidence = (a, b, k) => {
+      const u = [...new Set([...(a?.[k] || []), ...(b?.[k] || [])])];
+      return u.length ? { [k]: u } : {};
+    };
+    for (const row of rows) for (const m of row.delta.mutated) {
+      const prev = byPath.get(m.path);
+      const kept = prev && !prev.declaredBy && m.declaredBy ? prev : m;
+      byPath.set(m.path, { ...kept, ...evidence(prev, m, 'suspects'), ...evidence(prev, m, 'declareFailures') });
+    }
     // Bytes count as measured only if EVERY window fingerprinted; one unfingerprinted
     // path in any window keeps the merged verdict from claiming byte purity.
     delta = {
@@ -286,6 +327,7 @@ export function mergeInvocationPurity(invocations, { filesRun = null } = {}) {
     invocations: rows.length,
     expected: parts.expected,
     unexpected: parts.unexpected,
+    operatorDeclared: parts.operatorDeclared,
     pass: verdict.pass,
     detail: verdict.detail,
   };

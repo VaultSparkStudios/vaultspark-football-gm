@@ -366,8 +366,11 @@ export function writeAuditSidecar(repoRoot, date, audit) {
     );
   }
   const p = sidecarPath(repoRoot, date);
+  return writeSidecarBytes(p, JSON.stringify(safe, null, 2) + '\n');
+}
+
+function writeSidecarBytes(p, bytes) {
   fs.mkdirSync(path.dirname(p), { recursive: true });
-  const bytes = JSON.stringify(safe, null, 2) + '\n';
   const tmp = `${p}.tmp-${process.pid}-${Date.now()}`;
   let fd;
   try {
@@ -463,4 +466,49 @@ export function appendExecution(audit, slug, entry) {
   return it;
 }
 
-export default { sidecarPath, readAuditSidecar, writeAuditSidecar, findLatestAuditSidecar, mergeAudit, appendExecution };
+/**
+ * S430 [SIL][S429 #1] — the EXECUTION write path.
+ *
+ * writeAuditSidecar is the plan-admission writer: its write contract requires
+ * axisCoverage.surviving to equal the PENDING items, which is right when a plan is
+ * admitted and wrong forever after — it refuses every update that moves an item off
+ * pending. S428 and S429 both wrote their execution logs around it by hand, outside any
+ * contract. This writer records execution and nothing else:
+ *
+ *   - the sidecar on disk must already pass the read contract;
+ *   - one item gains one log entry; its status changes only to a canonical item status
+ *     (an entry status such as "source-shipped" is kept in the log, never copied onto
+ *     the item, which is how S429's first update would have become unreadable);
+ *   - every other byte of the plan — axisCoverage, premises, premiseGate, admission
+ *     proof — must be unchanged, so the original admission evidence is preserved;
+ *   - the result must pass the read contract before it is written atomically.
+ */
+export function writeAuditExecution(repoRoot, date, slug, entry, { itemStatus = null, now = new Date() } = {}) {
+  const p = sidecarPath(repoRoot, date);
+  const before = JSON.parse(fs.readFileSync(p, 'utf8'));
+  const readErrors = validateAuditContract(before);
+  if (readErrors.length) throw new Error(`existing audit sidecar fails its read contract:\n${readErrors.map((e) => `  - ${e}`).join('\n')}`);
+  const after = structuredClone(before);
+  const index = (after.items || []).findIndex((it) => it && it.slug === slug);
+  if (index < 0) throw new Error(`audit execution: no item with slug ${JSON.stringify(slug)}`);
+  const item = after.items[index];
+  const normalized = redactFounderIdentity(normalizeEntry({ at: now.toISOString(), ...entry }));
+  if (!normalized || typeof normalized.note !== 'string' || !normalized.note.trim()) throw new Error('audit execution: an entry needs a non-empty note (the evidence)');
+  item.executionLog = [...(item.executionLog || []), normalized];
+  const nextStatus = itemStatus ?? (ITEM_STATUSES.has(normalized.status) ? normalized.status : null);
+  if (nextStatus != null) {
+    if (!ITEM_STATUSES.has(nextStatus)) throw new Error(`audit execution: item status must be one of ${[...ITEM_STATUSES].join(', ')}; got ${JSON.stringify(nextStatus)}`);
+    item.status = nextStatus;
+  }
+  after.executionUpdatedAt = now.toISOString();
+
+  // Only this item's status and log, and the execution timestamp, may differ.
+  const plan = (a) => JSON.stringify({ ...a, executionUpdatedAt: null, items: (a.items || []).map((it, i) => (i === index ? { ...it, status: null, executionLog: null } : it)) });
+  if (plan(before) !== plan(after)) throw new Error('audit execution: refusing a write that changes the admitted plan');
+  const afterErrors = validateAuditContract(after);
+  if (afterErrors.length) throw new Error(`audit execution would break the read contract:\n${afterErrors.map((e) => `  - ${e}`).join('\n')}`);
+  writeSidecarBytes(p, JSON.stringify(after, null, 2) + '\n');
+  return { path: p, slug, status: item.status, entries: item.executionLog.length };
+}
+
+export default { sidecarPath, readAuditSidecar, writeAuditSidecar, writeAuditExecution, findLatestAuditSidecar, mergeAudit, appendExecution };

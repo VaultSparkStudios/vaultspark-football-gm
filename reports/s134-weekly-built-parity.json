@@ -1,0 +1,45 @@
+{
+  "checkedAt": "2026-12-02T04:07:59.816Z",
+  "rows": [
+    {
+      "file": "public/setup.js",
+      "equal": true
+    },
+    {
+      "file": "public/styles.css",
+      "equal": true
+    },
+    {
+      "file": "public/lib/weeklyChallengePanel.js",
+      "equal": true
+    },
+    {
+      "file": "public/lib/weeklyChallenge.js",
+      "equal": true
+    },
+    {
+      "file": "public/lib/weeklyChallengeBoard.js",
+      "equal": true
+    },
+    {
+      "file": "public/lib/challengeCodes.js",
+      "equal": true
+    },
+    {
+      "file": "src/runtime/challengeSetupProvenance.js",
+      "equal": true
+    },
+    {
+      "file": "src/runtime/applyLeagueSetup.js",
+      "equal": true
+    },
+    {
+      "file": "src/runtime/GameSession.js",
+      "equal": true
+    },
+    {
+      "file": "src/app/api/localApiRuntime.js",
+      "equal": true
+    }
+  ]
+}

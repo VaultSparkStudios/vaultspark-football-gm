@@ -17,6 +17,7 @@ import {
 } from "../public/lib/weeklyChallengeScoreContract.js";
 import * as serviceContract from "../src/community/challengeContract.js";
 import { firstSeasonTotals, updateGmLegacyAfterSeason } from "../src/engine/gmLegacyScore.js";
+import { CHALLENGE_SETUP_SELECTIONS, CHALLENGE_SETUP_VERSION, getChallengeSetupEligibility } from "../src/runtime/challengeSetupProvenance.js";
 
 const TEAMS = ["BUF", "KC", "DAL", "GB", "SF", "PHI", "NE", "MIA"];
 const NOW = new Date("2026-11-19T12:00:00Z"); // 2026-W47
@@ -78,7 +79,9 @@ test("a season that could not have happened, or lacks what the goal needs, has n
 
 test("two browsers on the same weekly league with the same results reach the same score", () => {
   const challenge = weeklyChallenge(TEAMS, NOW);
-  const meta = (overrides = {}) => ({ seed: challenge.seed, startYear: challenge.startYear, controlledTeamId: challenge.teamId, currentYear: challenge.startYear + 1, firstSeason: { ...SEASON, teamId: challenge.teamId }, ...overrides });
+  const meta = (overrides = {}) => ({ seed: challenge.seed, startYear: challenge.startYear, controlledTeamId: challenge.teamId, currentYear: challenge.startYear + 1,
+    challengeSetup: { version: CHALLENGE_SETUP_VERSION, seed: challenge.seed, startYear: challenge.startYear, teamId: challenge.teamId, eligible: true, reason: null },
+    firstSeason: { ...SEASON, teamId: challenge.teamId }, ...overrides });
   const first = weeklyChallengeStanding(meta(), TEAMS, NOW);
   const second = weeklyChallengeStanding(meta(), [...TEAMS].reverse().map((id) => id.toLowerCase()), new Date("2026-11-22T23:00:00Z"));
   assert.equal(first.state, "scored");
@@ -97,6 +100,9 @@ test("two browsers on the same weekly league with the same results reach the sam
   assert.equal(weeklyChallengeStanding(meta({ seed: challenge.seed + 1 }), TEAMS, NOW), null, "an ordinary league is not a challenge");
   assert.equal(weeklyChallengeStanding(meta(), TEAMS, new Date("2027-03-01T00:00:00Z")), null, "a week that closed long ago is not scored");
   assert.equal(weeklyChallengeForLeague(meta(), [], NOW).asSetUp, false, "without the club list the setup cannot be confirmed");
+  assert.equal(weeklyChallengeStanding(meta({ challengeSetup: null }), TEAMS, NOW).state, "other-setup", "old saves without setup history are not ranked");
+  assert.equal(weeklyChallengeStanding(meta({ challengeSetup: { ...meta().challengeSetup, eligible: false, reason: "settings-changed" } }), TEAMS, NOW).state, "other-setup");
+  assert.equal(weeklyChallengeStanding(meta({ challengeSetup: { ...meta().challengeSetup, seed: challenge.seed + 1 } }), TEAMS, NOW).state, "other-setup", "a different league's setup does not qualify");
 });
 
 test("a board entry is exactly week, goal and score, and impossible entries are refused", () => {
@@ -218,7 +224,7 @@ test("the game reports the league's own seed and its finished first season, so a
   assert.ok(teamIds.length > 8, "setup lists the clubs");
   const challenge = weeklyChallenge(teamIds, NOW);
   await runtime.request("/api/new-league", {
-    method: "POST", body: { seed: challenge.seed, startYear: challenge.startYear, controlledTeamId: challenge.teamId, mode: "play", eraProfile: "modern" }
+    method: "POST", body: { ...CHALLENGE_SETUP_SELECTIONS, seed: challenge.seed, startYear: challenge.startYear, controlledTeamId: challenge.teamId }
   });
   const session = runtime.getSession();
   assert.notEqual(session.rng.seed, challenge.seed, "the generator has moved on from the league seed, so it cannot identify the league");
@@ -240,6 +246,61 @@ test("the game reports the league's own seed and its finished first season, so a
   const standing = weeklyChallengeStanding(finished, leagueTeamIds, NOW);
   assert.equal(standing.state, "scored");
   assert.equal(standing.score, scoreWeeklyChallenge(weeklyObjective(WEEK).id, SEASON));
+
+  // Both transports expose the same provenance, not separately inferred flags.
+  const { handleCommissionerRoutes } = await import("../src/server/routes/commissioner.js");
+  let serverStatus;
+  await handleCommissionerRoutes({ method: "GET" }, {}, new URL("http://test.local/api/speedrun/status"), {
+    session, serverSpeedrunChallenge: null, sendJson(_res, _status, payload) { serverStatus = payload; }
+  });
+  assert.deepEqual(serverStatus.leagueMeta, finished);
+
+  const { GameSession } = await import("../src/runtime/GameSession.js");
+  const { RNG } = await import("../src/utils/rng.js");
+  const originalSnapshot = structuredClone(session.toSnapshot());
+  const restored = GameSession.fromSnapshot(structuredClone(originalSnapshot), (seed) => new RNG(seed));
+  assert.equal(getChallengeSetupEligibility(restored).eligible, true, "save/reload preserves the initial setup");
+  restored.updateLeagueSettings({ onboardingCompleted: true, archivePlayByPlayGames: 32 });
+  assert.equal(getChallengeSetupEligibility(restored).eligible, true, "tutorial and archive preferences do not change the challenge");
+  restored.updateLeagueSettings({ allowInjuries: false });
+  restored.updateLeagueSettings({ allowInjuries: true });
+  assert.equal(getChallengeSetupEligibility(restored).eligible, false, "changing gameplay settings back cannot restore eligibility");
+  const changed = GameSession.fromSnapshot(restored.toSnapshot(), (seed) => new RNG(seed));
+  assert.equal(getChallengeSetupEligibility(changed).reason, "settings-changed", "invalidation survives save/reload");
+  const switched = GameSession.fromSnapshot(structuredClone(originalSnapshot), (seed) => new RNG(seed));
+  const otherClub = leagueTeamIds.find((id) => id !== challenge.teamId);
+  switched.setControlledTeam(otherClub);
+  switched.setControlledTeam(challenge.teamId);
+  assert.equal(getChallengeSetupEligibility(switched).reason, "club-changed", "switching back does not repair a ranked run");
+  const shared = GameSession.fromSnapshot(structuredClone(originalSnapshot), (seed) => new RNG(seed));
+  shared.setCommissionerLobbyActive(true);
+  shared.setCommissionerLobbyActive(false);
+  assert.equal(getChallengeSetupEligibility(shared).reason, "commissioner-mode");
+  const legacySnapshot = structuredClone(originalSnapshot);
+  delete legacySnapshot.league.challengeSetup;
+  const legacy = GameSession.fromSnapshot(legacySnapshot, (seed) => new RNG(seed));
+  assert.equal(getChallengeSetupEligibility(legacy).reason, "legacy-setup", "restoration never invents historical eligibility");
+
+  await runtime.request("/api/new-league", {
+    method: "POST", body: { ...CHALLENGE_SETUP_SELECTIONS, seed: challenge.seed, startYear: challenge.startYear, controlledTeamId: challenge.teamId, rulesPreset: "sandbox" }
+  });
+  assert.equal((await runtime.request("/api/speedrun/status")).payload.leagueMeta.challengeSetup.eligible, false, "Sandbox using the right seed and club remains unranked");
+
+  const { applyInitialLeagueSetup } = await import("../src/runtime/applyLeagueSetup.js");
+  const { resolveLeagueSettings } = await import("../src/config/leagueSetup.js");
+  const { createSession } = await import("../src/runtime/bootstrap.js");
+  const imported = { ...structuredClone(session.league.players.find((player) => player.position === "QB")), id: "weekly-import-qb", teamId: challenge.teamId };
+  for (const options of [{ importedPlayers: [imported] }, { realismProfile: { ...session.realismProfile } }, { careerRealismProfile: { ...session.careerRealismProfile } }]) {
+    const custom = new GameSession({ rng: new RNG(challenge.seed), mode: "drive", startYear: challenge.startYear, controlledTeamId: challenge.teamId, ...options });
+    custom.league.settings = resolveLeagueSettings(CHALLENGE_SETUP_SELECTIONS);
+    applyInitialLeagueSetup(custom);
+    assert.equal(getChallengeSetupEligibility(custom).eligible, false, "custom roster or profiles never qualify by merely matching the form");
+  }
+  const customPath = createSession({ seed: challenge.seed, startYear: challenge.startYear, controlledTeamId: challenge.teamId, realismProfilePath: ".cache/nonexistent-weekly-profile.json" });
+  customPath.league.settings = resolveLeagueSettings(CHALLENGE_SETUP_SELECTIONS);
+  applyInitialLeagueSetup(customPath);
+  assert.equal(getChallengeSetupEligibility(customPath).eligible, false, "a supplied custom path stays noncomparable even when its loader falls back");
+  assert.equal((await runtime.request("/api/new-league", { method: "POST", body: { ...CHALLENGE_SETUP_SELECTIONS, realismProfilePath: "custom.json" } })).status, 400, "the browser API refuses developer profile paths");
 });
 
 test("the in-game panel is loaded on demand and never becomes part of boot", async () => {
@@ -348,5 +409,21 @@ test("a failed post is reported, not thrown, and is tried again next time", asyn
     assert.equal((await h.module.submitChallengeScore(currentEntry())).status, "failed");
     assert.equal(h.calls.filter((call) => call.path === "challenge/score").length, 2);
     assert.equal(await h.module.fetchChallengeBoard(currentEntry().week), null);
+  });
+});
+
+test("a score cannot leave after its league stops being current during capability acquisition", async () => {
+  await browser([[CONSENT, "participating"], [PARTICIPANT, "browser-stale-challenge-0003"]], async (h) => {
+    let current = true;
+    h.respond = (call) => {
+      if (call.path === "capability") {
+        current = false;
+        return new Response(JSON.stringify({ capability: "fixture-deferred-score-capability", expiresAt: new Date(Date.now() + 60_000).toISOString(), remainingUses: 8 }), { status: 201 });
+      }
+      return new Response("{}", { status: 202 });
+    };
+    const result = await h.module.submitChallengeScore(currentEntry(), { admitted: () => current });
+    assert.equal(result.status, "failed");
+    assert.equal(h.calls.filter((call) => call.path === "challenge/score").length, 0);
   });
 });

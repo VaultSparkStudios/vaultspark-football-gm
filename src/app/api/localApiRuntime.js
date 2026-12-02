@@ -7,6 +7,7 @@ import { getLeagueConfigCatalog, getLeagueConfigSummary, resolveLeagueSettings }
 import { createLeagueBase } from "../../domain/teamFactory.js";
 import { GameSession, scoutedDraftResult } from "../../runtime/GameSession.js";
 import { applyInitialLeagueSetup } from "../../runtime/applyLeagueSetup.js";
+import { getChallengeSetupEligibility } from "../../runtime/challengeSetupProvenance.js";
 import { RNG } from "../../utils/rng.js";
 import { RNGStreams } from "../../utils/rngStreams.js";
 import { initGmLegacy, getGmLegacySummary, buildGmReputationProfile, resolveChampionTeamId, firstSeasonTotals } from "../../engine/gmLegacyScore.js";
@@ -1919,6 +1920,8 @@ export function createLocalApiRuntime({
               seed: metaSession.rngStreams?.baseSeed ?? metaSession.rng?.seed ?? null,
               startYear: metaSession.startYear ?? metaSession.currentYear ?? null,
               controlledTeamId: metaSession.controlledTeamId || null,
+              franchiseArchetype: metaSession.getLeagueSettings().franchiseArchetype,
+              challengeSetup: getChallengeSetupEligibility(metaSession),
               currentYear: metaSession.currentYear ?? null,
               firstSeason: firstSeasonTotals(metaSession.league, metaSession.startYear)
             }

@@ -13,6 +13,71 @@ import path from "node:path";
 const REAL_FETCH = globalThis.fetch;
 after(() => { globalThis.fetch = REAL_FETCH; });
 
+test('truncated inline content is replaced by the complete raw file, never parsed as a save', async () => {
+  const calls = [];
+  globalThis.fetch = async url => {
+    calls.push(String(url));
+    if (String(url).endsWith('/truncated')) return Response.json({ files: {
+      'vsfgm-save.json': { content: '{"league":', truncated: true, raw_url: 'https://raw.example/complete' }
+    } });
+    return new Response('{"league":{"year":2080}}');
+  };
+  const result = await (await freshModule('truncated')).importFromGist('truncated','');
+  assert.equal(result.snapshot.league.year, 2080);
+  assert.deepEqual(calls, ['https://api.github.com/gists/truncated','https://raw.example/complete']);
+  globalThis.fetch = async () => Response.json({ files: { 'vsfgm-save.json': { content: '{}', truncated: true } } });
+  await assert.rejects(() => import('../public/lib/gistSync.js').then(g => g.importFromGist('no-raw','')), /truncated/);
+});
+
+test('oversized raw streams cancel before reading the remaining body', async () => {
+  let cancelled = false, pulls = 0;
+  globalThis.fetch = async url => {
+    if (String(url).includes('api.github.com')) return Response.json({ files: {
+      'vsfgm-save.json': { truncated: true, raw_url: 'https://raw.example/oversize' }
+    } });
+    return new Response(new ReadableStream({
+      pull(controller) { pulls++; controller.enqueue(new Uint8Array(6_000_000)); },
+      cancel() { cancelled = true; }
+    }));
+  };
+  await assert.rejects(() => freshModule('oversized-stream').then(g => g.importFromGist('oversize','')), /too large/);
+  assert.equal(cancelled,true);
+  assert.ok(pulls <= 3, 'must not consume an unbounded response');
+});
+
+test('a save larger than the raw cloud limit round-trips with integrity and passphrase authentication', async t => {
+  globalThis.localStorage = storage(); globalThis.sessionStorage = storage();
+  const snapshot = { league: { year: 2041 }, players: Array.from({length:8000},(_,id)=>({id,history:'football '.repeat(160)})) };
+  const original = JSON.stringify(snapshot);
+  assert.ok(new Blob([original]).size > 10_000_000);
+  let exported;
+  globalThis.fetch = async (_url, init) => { exported=JSON.parse(init.body);return Response.json({id:'compressed',html_url:'https://gist.example/compressed'}); };
+  const gist=await freshModule('compressed');
+  const priorId = gist.getSavedGistId();
+  t.after(() => gist.saveGistId(priorId));
+  const passphrase='a sufficiently long test passphrase';
+  await gist.exportToGist(original,'token',null,{passphrase});
+  const content=exported.files['vsfgm-save.json'].content;
+  assert.ok(new Blob([content]).size < 10_000_000);
+  assert.equal(exported.files['vsfgm-save.integrity.json'].content.includes(passphrase),false);
+  globalThis.fetch=async()=>Response.json({files:exported.files});
+  const imported=await gist.importFromGist('compressed','',{passphrase});
+  assert.equal(imported.integrity,'authenticated');
+  assert.equal(JSON.stringify(imported.snapshot),original);
+  exported.files['vsfgm-save.json'].content=content.replace('vsfgz2:', 'vsfgz1:');
+  await assert.rejects(()=>gist.importFromGist('compressed','',{passphrase}), /corruption check/);
+});
+
+test('decompression and layout expansion enforce independent decoded limits', async () => {
+  const {encodeSnapshot,decodeSnapshot}=await import('../src/adapters/persistence/snapshotCodec.js');
+  const encoded=await encodeSnapshot({history:'x'.repeat(50000)});
+  await assert.rejects(()=>decodeSnapshot(encoded,{maxDecodedBytes:4096}),/limit/);
+  const {unpackJsonLayouts}=await import('../src/adapters/persistence/jsonLayouts.js');
+  const hugeKey='k'.repeat(10000);
+  const packed={format:'json-layouts-v1',layouts:[[hugeKey]],data:[0,...Array.from({length:100},()=>[1,null])]};
+  assert.throws(()=>unpackJsonLayouts(packed,{maxBytes:50000}), /expands beyond/);
+});
+
 
 function storage(initial = {}) {
   const data = new Map(Object.entries(initial));

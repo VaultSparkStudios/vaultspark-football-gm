@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
 import { checkMinifiedEngineParity } from "./check-minified-engine-parity.mjs";
 import { PROBE_BODY_LIMIT } from "./launch-evidence-report.mjs";
+import { closeSmokeResources } from "./lib/smoke-resource-lifecycle.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
@@ -104,7 +105,7 @@ async function createServer() {
   });
 }
 
-async function assertPublishedMountContract() {
+async function assertPublishedMountContract(parityPromise) {
   const manifest = JSON.parse(await fs.readFile(path.join(staticDir, "deploy-manifest.json"), "utf8"));
   if (JSON.stringify(manifest.publishedMounts) !== JSON.stringify(["/"])) {
     throw new Error(`Deploy manifest must publish one copy at the root; received ${JSON.stringify(manifest.publishedMounts)}.`);
@@ -139,7 +140,7 @@ async function assertPublishedMountContract() {
   await assertNoNestedMounts(manifest.publishedMounts);
   await assertShippedAssetsMinified();
   await assertManifestFitsProbe();
-  const parity = await checkMinifiedEngineParity();
+  const parity = await parityPromise;
   if (!parity.ok) throw new Error(`Shipped engine diverges from the authored engine: ${JSON.stringify(parity)}`);
 }
 
@@ -209,11 +210,19 @@ async function assertNoNestedMounts(publishedMounts) {
 
 async function main() {
   const server = await createServer();
-  await new Promise((resolve) => server.listen(port, host, resolve));
-  const browser = await chromium.launch({ headless: true, ...(process.env.PLAYWRIGHT_CHANNEL ? { channel: process.env.PLAYWRIGHT_CHANNEL } : {}) });
-  const page = await browser.newPage();
-
+  const controller = new AbortController();
+  let browser, parityPromise;
   try {
+    await new Promise((resolve, reject) => {
+      server.once("error", reject);
+      server.listen(port, host, resolve);
+    });
+    // The independent engine work overlaps the browser journey. The exact
+    // authored/shipped samples are unchanged; all workers are awaited below.
+    parityPromise = checkMinifiedEngineParity({ signal: controller.signal });
+    parityPromise.catch(() => {}); // observed at the contract gate, or cancelled on an earlier browser failure
+    browser = await chromium.launch({ headless: true, ...(process.env.PLAYWRIGHT_CHANNEL ? { channel: process.env.PLAYWRIGHT_CHANNEL } : {}) });
+    const page = await browser.newPage();
     await page.goto(baseUrl, { waitUntil: "networkidle" });
     await page.evaluate(() => window.localStorage.clear());
     await page.goto(baseUrl, { waitUntil: "networkidle" });
@@ -256,12 +265,13 @@ async function main() {
     await assertStaticPath(`/edge-policy-receipt.json`, /"status": "source-authored"/);
     await assertStaticPath(`/.well-known/security.txt`, /Canonical: https:\/\/playfranchisearchitect\.com/);
 
-    await assertPublishedMountContract();
-    console.log("Static Pages smoke pass completed.");
+    await assertPublishedMountContract(parityPromise);
   } finally {
-    await browser.close();
-    await new Promise((resolve, reject) => server.close((error) => (error ? reject(error) : resolve())));
+    controller.abort();
+    await Promise.allSettled(parityPromise ? [parityPromise] : []);
+    await closeSmokeResources({ browser, server });
   }
+  console.log("Static Pages smoke pass completed.");
 }
 
 // Watchdog: the smoke must never be the step that hangs a ship pipeline.

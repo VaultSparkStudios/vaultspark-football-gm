@@ -447,37 +447,36 @@ test("innovation-pack marker scan ignores intentional guard sentinels", () => {
   assert.doesNotMatch(result.stdout, /Pending implementation|Pending classification/);
 });
 
-test("scheduled realism verification cannot be greened by tee", () => {
+test("scheduled realism verification transfers one continuous sample and cannot be greened by tee or partial progress", () => {
   const workflow = readFileSync(
     resolve(repoRoot, ".github/workflows/realism-sweep.yml"),
     "utf8"
   );
-  const step = workflow.match(
-    /- name: Deep realism verification[\s\S]*?(?=\n\s+- name: Upload sweep report)/
-  )?.[0] || "";
-  assert.match(step, /shell:\s*bash/);
-  assert.match(step, /set -o pipefail/);
-  assert.match(step, /verifyRealism\.js[\s\S]*\|\s*tee/);
-
-  const job = workflow.match(/deep-realism:[\s\S]*$/)?.[0] || "";
-  assert.match(step, /timeout-minutes:\s*90/);
-  // The job budget must exceed its bounded steps plus setup and upload, or the
-  // outer timer kills the job before the report uploads. Asserted as that
-  // relationship, not a number: S133 raised the long step from 20 to 45 minutes.
-  const [jobBudget, ...stepBudgets] = [...job.matchAll(/timeout-minutes:\s*(\d+)/g)].map((m) => Number(m[1]));
-  assert.ok(stepBudgets.length >= 2, "the long smoke and sweep steps are both bounded");
-  const stepsTotal = stepBudgets.reduce((sum, minutes) => sum + minutes, 0);
-  assert.ok(jobBudget >= stepsTotal + 10, `job budget ${jobBudget}m leaves at least 10m beyond its steps (${stepsTotal}m)`);
-  assert.match(step, /realism-sweep-progress\.txt/);
-
-  const upload = workflow.match(
-    /- name: Upload sweep report and partial progress[\s\S]*$/
-  )?.[0] || "";
-  assert.match(upload, /if:\s*always\(\)/);
-  assert.match(upload, /realism-sweep-report\.txt/);
-  assert.match(upload, /realism-sweep-progress\.txt/);
-  assert.match(upload, /output\/realism-verification\.json/);
-  assert.match(upload, /if-no-files-found:\s*warn/);
+  assert.match(workflow, /timeout-minutes:\s*60/);
+  assert.match(workflow, /timeout-minutes:\s*45/);
+  for (let segment = 1; segment <= 6; segment++) {
+    const job = workflow.match(new RegExp(`  segment-${segment}:[\\s\\S]*?(?=\\n  segment-|$)`))?.[0] || "";
+    assert.match(job, new RegExp(`needs: ${segment === 1 ? "long-smoke" : `segment-${segment - 1}`}`));
+    assert.match(job, /uses: \.\/\.github\/workflows\/realism-segment\.yml/);
+    assert.match(job, new RegExp(`previous_segment: ${segment - 1}\\b`));
+  }
+  const reusable = readFileSync(resolve(repoRoot, ".github/workflows/realism-segment.yml"), "utf8");
+  assert.match(reusable, /shell:\s*bash/);
+  assert.match(reusable, /set -o pipefail/);
+  assert.match(reusable, /verifyRealism\.js[\s\S]*\|\s*tee/);
+  assert.match(reusable, /--seasons 24/);
+  assert.match(reusable, /--max-seasons-per-run 4/);
+  assert.match(reusable, /args\+=\(--resume\)/);
+  assert.match(reusable, /gh run download "\$GITHUB_RUN_ID"/);
+  assert.match(reusable, /--name "realism-segment-\$\{PREVIOUS_SEGMENT\}"/);
+  assert.match(reusable, /test "\$status" -eq 75/);
+  assert.match(reusable, /else test "\$status" -eq 0/);
+  assert.match(reusable, /report\.progression\.observedSeasons, 24/);
+  assert.match(reusable, /report\.execution\.continuousCareer, true/);
+  assert.match(reusable, /if:\s*always\(\)/);
+  assert.match(reusable, /if-no-files-found:\s*error/);
+  const [jobBudget, ...stepBudgets] = [...reusable.matchAll(/timeout-minutes:\s*(\d+)/g)].map(m => Number(m[1]));
+  assert.ok(jobBudget >= stepBudgets.reduce((sum, minutes) => sum + minutes, 0) + 10, "job budget covers bounded steps, evidence upload and runner overhead");
 });
 
 test("Pages publication is gated by the real browser suite", () => {
@@ -517,7 +516,7 @@ test("Pages production build has full git history for deterministic sitemap iden
   );
   const buildJob = workflow.match(/\n  build:[\s\S]*?(?=\n  deploy:)/)?.[0] || "";
   const checkout = buildJob.match(
-    /- uses: actions\/checkout@v5[\s\S]*?(?=\n\s+- uses:)/
+    /- uses: actions\/checkout@[a-f0-9]{40}[^\n]*[\s\S]*?(?=\n\s+- uses:)/
   )?.[0] || "";
   assert.match(checkout, /fetch-depth:\s*0/);
 });

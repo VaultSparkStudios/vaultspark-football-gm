@@ -107,7 +107,7 @@ export function weeklyChallengeStanding(league, teamIds = [], now = Date.now()) 
   const week = weeklyChallengeForLeague(league, teamIds, new Date(now instanceof Date ? now.getTime() : Number(now)));
   const objective = week ? weeklyObjective(week.key) : null;
   if (!objective) return null;
-  const standing = { week: { year: week.year, week: week.week, key: week.key }, objective, state: "other-setup", score: null };
+  const standing = { week: { year: week.year, week: week.week, key: week.key }, objective, state: "other-setup", setupReason: week.setupReason, score: null };
   if (!week.asSetUp) return standing;
   const season = league.firstSeason;
   if (!season) return { ...standing, state: Number(league.currentYear) > Number(league.startYear) ? "unscored" : "playing" };

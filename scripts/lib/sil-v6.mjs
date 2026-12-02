@@ -43,7 +43,14 @@ export const IMPACT_SIGNALS = {
 };
 
 function daysBetween(asOf, now) {
-  try { return Math.max(0, Math.floor((now - new Date(asOf)) / 86400000)); } catch { return 0; }
+  if (!asOf) return 0;
+  try {
+    const parsed = new Date(asOf);
+    if (Number.isNaN(parsed.getTime())) return 0;
+    return Math.max(0, Math.floor((now - parsed) / 86400000));
+  } catch {
+    return 0;
+  }
 }
 
 // ── HEALTH: v3 categories + per-staleness decay ──────────────────────────────

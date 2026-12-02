@@ -59,6 +59,8 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { findAuditSidecar } from "./render-audit-md.mjs";
 import { isAuditComplete } from "./lib/audit-completion.mjs";
+import { createHash } from "node:crypto";
+import { spawnSync } from "./lib/safe-spawn.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -79,6 +81,13 @@ export function hasOutcome(status) {
   // decision; the suffix is commentary on it.
   const [head] = normalized.split("-");
   return isAuditComplete(head) || DECIDED_WITHOUT_COMPLETING.has(head);
+}
+
+// This receipt proves an implementer acted on the original problem. It does
+// not complete the item: final hosted/release acceptance can still be pending.
+export function hasImplementationEvidence(item) {
+  return item?.executionLog?.some(entry => entry?.status === 'implementation-verified'
+    && Number.isFinite(Date.parse(entry.at)) && typeof entry.note === 'string' && entry.note.trim().length > 0) === true;
 }
 
 function readTarget(root, target) {
@@ -149,7 +158,7 @@ export function expectedBoolean(premise) {
 export function checkAudit(audit, root = ROOT) {
   const results = [];
   for (const item of audit?.items || []) {
-    const outcome = hasOutcome(item?.status);
+    const outcome = hasOutcome(item?.status) || hasImplementationEvidence(item);
     for (const premise of item?.premises || []) {
       const { observed, reason } = observePremise(premise, root);
       const expected = expectedBoolean(premise);
@@ -199,16 +208,48 @@ export function runCheck({ root = ROOT, input = null } = {}) {
   return { audit: path.relative(root, file).split(path.sep).join("/"), session: audit?.session ?? null, ...checkAudit(audit, root) };
 }
 
-function main(argv) {
+export function strictPremiseExit(report) {
+  return report.openContradicted > 0 || report.verified === 0 || report.unverified > 0 ? 1 : 0;
+}
+
+export function main(argv) {
   const args = argv.slice(2);
-  const inputIndex = args.indexOf("--input");
+  if (args.includes('--help') || args.includes('-h')) {
+    console.log('Usage: check-audit-premises.mjs [--input|--audit <file>] [--strict] [--record] [--json]');
+    return 0;
+  }
+  const values = new Set(['--input', '--audit']);
+  for (let i = 0; i < args.length; i++) {
+    if (values.has(args[i])) { if (!args[++i] || args[i].startsWith('--')) return 2; }
+    else if (!['--strict', '--record', '--json'].includes(args[i])) return 2;
+  }
+  if (args.includes('--input') && args.includes('--audit')) return 2;
+  const inputIndex = Math.max(args.indexOf("--input"), args.indexOf('--audit'));
   const report = runCheck({ input: inputIndex >= 0 ? args[inputIndex + 1] : null });
+  const exit = args.includes('--strict') ? strictPremiseExit(report) : 0;
+  if (args.includes('--record')) {
+    if (!args.includes('--strict') || exit !== 0) return 1;
+    const file = path.resolve(ROOT, report.audit);
+    if (!file.startsWith(ROOT + path.sep)) return 2;
+    const audit = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (audit.premiseGate || !audit.items?.length || audit.items.some(item => item.status !== 'pending')) return 2;
+    const head = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' });
+    if (head.status !== 0) return 2;
+    const record = {
+      recordedAt: new Date().toISOString(), sourceRevision: head.stdout.trim(),
+      premiseDigest: createHash('sha256').update(JSON.stringify(audit.items.map(item => [item.slug, item.premises]))).digest('hex'),
+      verified: report.verified, unverified: report.unverified, openContradicted: report.openContradicted,
+      scope: 'Native strict premise observation; timing proof is separate. Initial S134 pre-edit hashes are in reports/s134-premise-gate.json.'
+    };
+    audit.premiseGate = record;
+    fs.writeFileSync(file, JSON.stringify(audit, null, 2) + '\n');
+  }
   if (args.includes("--json")) {
     process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
   } else {
     process.stdout.write(
       `${report.audit}: ${report.verified} verified · ${report.contradicted} contradicted ` +
-        `(${report.resolvedContradicted} confirming a shipped fix, ${report.openContradicted} open decay) · ` +
+        `(${report.resolvedContradicted} confirming an acted-on change, ${report.openContradicted} open decay) · ` +
         `${report.unverified} unverified\n`
     );
     for (const row of report.premises.filter((entry) => entry.verdict !== "verified")) {
@@ -218,7 +259,7 @@ function main(argv) {
   }
   // Advisory by default: the caller is a brief render that must never be blocked
   // by a stale plan. `--strict` is for a caller that wants this as a gate.
-  return args.includes("--strict") && report.openContradicted > 0 ? 1 : 0;
+  return exit;
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] || "").href) {

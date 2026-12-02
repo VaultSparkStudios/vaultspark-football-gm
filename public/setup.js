@@ -694,7 +694,7 @@ function bindEvents() {
 
   // Challenge code redemption: prefill the exact league a rival played.
   document.getElementById("applyChallengeCodeBtn")?.addEventListener("click", async () => {
-    const { challengeFromSearch, decodeChallengeInput } = await loadWeeklyChallenge();
+    const { challengeFromSearch, decodeChallengeInput, isWeeklyChallengeCode } = await loadWeeklyChallenge();
     const input = document.getElementById("challengeCodeInput");
     const text = input?.value || "";
     // A pasted weekly link means this week's league, not a fixed code.
@@ -709,7 +709,7 @@ function bindEvents() {
       setStatus("Invalid challenge code — check for typos and try again.");
       return;
     }
-    applyChallenge(decoded);
+    applyChallenge(decoded, null, { weekly: isWeeklyChallengeCode(decoded, state.teams.map((team) => team.id)) });
   });
   document.getElementById("weeklyChallengeBtn")?.addEventListener("click", () => applyWeeklyChallenge());
   document.getElementById("copyWeeklyChallengeLinkBtn")?.addEventListener("click", async () => {
@@ -817,7 +817,19 @@ function bindEvents() {
   });
 }
 
-function applyChallenge(decoded, message = null) {
+function applyChallenge(decoded, message = null, { weekly = false } = {}) {
+  // A weekly league starts from one complete preset, never whichever league
+  // this browser last played. Ordinary challenge codes retain their scenario.
+  if (weekly) {
+    const selections = state.configCatalog?.quickStarts?.find((entry) => entry.id === "balanced")?.selections;
+    if (!selections) throw new Error("The weekly challenge settings are not ready. Try again.");
+    document.getElementById("modeInput").value = selections.mode;
+    applySettingsToForm({ ...selections });
+    for (const id of ["pfrPathInput", "profilePathInput"]) {
+      const input = document.getElementById(id);
+      if (input) input.value = "";
+    }
+  }
   document.getElementById("seedInput").value = decoded.seed;
   document.getElementById("startYearInput").value = decoded.startYear;
   const teamSelect = document.getElementById("teamSelect");
@@ -826,7 +838,7 @@ function applyChallenge(decoded, message = null) {
     syncHeroTeam();
   }
   const archetype = document.getElementById("franchiseArchetypeInput");
-  if (decoded.archetype && archetype && [...archetype.options].some((o) => o.value === decoded.archetype)) archetype.value = decoded.archetype;
+  if (!weekly && archetype && [...archetype.options].some((o) => o.value === (decoded.archetype || "balanced"))) archetype.value = decoded.archetype || "balanced";
   saveRivalTarget(decoded.rivalSeasons ? decoded : null);
   setStatus(
     message ||
@@ -862,18 +874,18 @@ async function applyWeeklyChallenge() {
     setStatus("League data is still loading. Try again in a moment.");
     return;
   }
-  applyChallenge(challenge, `Week ${challenge.week} challenge loaded: the ${weeklyClubLabel(challenge)}. Create the league to begin.`);
+  applyChallenge(challenge, `Week ${challenge.week} challenge loaded: the ${weeklyClubLabel(challenge)}. Create the league to begin.`, { weekly: true });
 }
 
 // A shared link (?challenge=weekly or ?challenge=<code>) sets up its league as
 // soon as the club list is ready, so the person who opens it is one click away.
 async function applyChallengeFromUrl() {
   if (!new URLSearchParams(location.search).has("challenge")) return;
-  const { challengeFromSearch } = await loadWeeklyChallenge();
+  const { challengeFromSearch, isWeeklyChallengeCode } = await loadWeeklyChallenge();
   const request = challengeFromSearch(location.search);
   if (!request) return;
   if (request.weekly) await applyWeeklyChallenge();
-  else if (request.decoded) applyChallenge(request.decoded);
+  else if (request.decoded) applyChallenge(request.decoded, null, { weekly: isWeeklyChallengeCode(request.decoded, state.teams.map((team) => team.id)) });
   else setStatus("That challenge link is damaged. Ask for the link again, or paste the code below.");
 }
 

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "project": "franchise-architect-football",
+  "owned": [
+    "scripts/run-tests.mjs",
+    "scripts/check-last-session-summary.mjs",
+    "scripts/check-audit-premises.mjs",
+    "scripts/git-hooks/pre-push",
+    "scripts/select-contract-tests.mjs",
+    "scripts/lib/contract-test-selector.mjs"
+  ],
+  "reason": "Preserve the project-native test, status and startup authorities. Forbidden generic helpers stay absent; the native hook adopts shared committed security checkers without importing a foreign suite authority."
+}

@@ -1,0 +1,213 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "browser-boot-budget-receipt",
+  "ok": true,
+  "entry": "app.js",
+  "staticBytes": 649989,
+  "staticModules": 53,
+  "budgets": {
+    "staticBytes": 730000,
+    "staticModules": 58
+  },
+  "targets": {
+    "staticBytes": 650000
+  },
+  "lazyRoots": [
+    "lib/playerPortrait.js",
+    "lib/tutorialCampaign.js",
+    "lib/betaFeedback.js",
+    "lib/tabRoster.js",
+    "lib/rosterActions.js",
+    "lib/injurySalaryClaimsPanel.js",
+    "lib/tabContracts.js",
+    "lib/tabDraft.js",
+    "lib/tabStats.js",
+    "lib/tabHistory.js",
+    "lib/tabSettings.js",
+    "lib/gistSync.js",
+    "lib/gistAuthentication.js",
+    "lib/gistVerification.js",
+    "lib/franchiseNewsletter.js",
+    "lib/leagueStoryExport.js",
+    "lib/seasonEpilogue.js",
+    "lib/devSurfaces.js",
+    "lib/tradeDeadlineFrenzy.js",
+    "lib/offseasonDevelopmentReport.js",
+    "lib/momentCard.js",
+    "lib/frontOfficeAdvisor.js",
+    "lib/firstSeasonContract.js",
+    "lib/deskIslands.js",
+    "lib/api/workerTransport.js",
+    "lib/api/localRuntimeWorker.js",
+    "lib/teamCrest.js",
+    "lib/situationalCallsPanel.js",
+    "lib/deskRivalry.js",
+    "lib/gmProfile.js",
+    "lib/weeklyChallengePanel.js",
+    "lib/gamePlanDials.js",
+    "lib/gamePlanDepth.js"
+  ],
+  "lazyLeaks": [],
+  "minimumIslandHeadroomRatio": 0.15,
+  "islands": {
+    "roster": {
+      "bytes": 12283,
+      "maxBytes": 22000,
+      "headroomRatio": 0.4416818181818182,
+      "roots": [
+        "lib/tabRoster.js",
+        "lib/rosterActions.js"
+      ],
+      "modules": [
+        "lib/rosterActions.js",
+        "lib/tabRoster.js"
+      ]
+    },
+    "injuryClaims": {
+      "bytes": 3151,
+      "maxBytes": 6000,
+      "headroomRatio": 0.47483333333333333,
+      "roots": [
+        "lib/injurySalaryClaimsPanel.js"
+      ],
+      "modules": [
+        "lib/injurySalaryClaimsPanel.js"
+      ]
+    },
+    "contracts": {
+      "bytes": 38413,
+      "maxBytes": 46000,
+      "headroomRatio": 0.16493478260869565,
+      "roots": [
+        "lib/tabContracts.js"
+      ],
+      "modules": [
+        "lib/tabContracts.js"
+      ]
+    },
+    "draft": {
+      "bytes": 28238,
+      "maxBytes": 34000,
+      "headroomRatio": 0.16947058823529412,
+      "roots": [
+        "lib/tabDraft.js"
+      ],
+      "modules": [
+        "lib/prospectNarratives.js",
+        "lib/tabDraft.js"
+      ]
+    },
+    "stats": {
+      "bytes": 9756,
+      "maxBytes": 12000,
+      "headroomRatio": 0.187,
+      "roots": [
+        "lib/tabStats.js"
+      ],
+      "modules": [
+        "lib/tabStats.js"
+      ]
+    },
+    "history": {
+      "bytes": 61045,
+      "maxBytes": 72000,
+      "headroomRatio": 0.15215277777777778,
+      "roots": [
+        "lib/tabHistory.js"
+      ],
+      "modules": [
+        "lib/architectCut.js",
+        "lib/decisionAnthology.js",
+        "lib/decisionArchive.js",
+        "lib/hallOfFameCeremony.js",
+        "lib/tabHistory.js"
+      ]
+    },
+    "settings": {
+      "bytes": 62780,
+      "maxBytes": 74000,
+      "headroomRatio": 0.15162162162162163,
+      "roots": [
+        "lib/tabSettings.js"
+      ],
+      "modules": [
+        "lib/dynastyTimeline.js",
+        "lib/gistSync.js",
+        "lib/historyFormatting.js",
+        "lib/progressionWatch.js",
+        "lib/tabSettings.js"
+      ]
+    },
+    "exports": {
+      "bytes": 29150,
+      "maxBytes": 36000,
+      "headroomRatio": 0.19027777777777777,
+      "roots": [
+        "lib/gistSync.js",
+        "lib/franchiseNewsletter.js",
+        "lib/leagueStoryExport.js"
+      ],
+      "modules": [
+        "lib/franchiseNewsletter.js",
+        "lib/gistSync.js",
+        "lib/leagueStoryExport.js"
+      ]
+    }
+  },
+  "modules": [
+    "app.js",
+    "lib/achievements.js",
+    "lib/actionCoordinator.js",
+    "lib/api/createApiClient.js",
+    "lib/apiContract.js",
+    "lib/appCore.js",
+    "lib/appState.js",
+    "lib/architectPlanRehearsal.js",
+    "lib/audioFeedback.js",
+    "lib/authorityEpoch.js",
+    "lib/autoHighlights.js",
+    "lib/boxScorePresentation.js",
+    "lib/browserStorage.js",
+    "lib/challengeCodes.js",
+    "lib/clientDiagnostics.js",
+    "lib/coachingMarketActions.js",
+    "lib/contextualFeedback.js",
+    "lib/engagementFeatures.js",
+    "lib/exactSurfaceNavigation.js",
+    "lib/fastSimulationPolicy.js",
+    "lib/franchiseArchitecture.js",
+    "lib/franchiseCommandCenter.js",
+    "lib/franchiseScope.js",
+    "lib/gameFlow.js",
+    "lib/gameplayNavigation.js",
+    "lib/gistCredentials.js",
+    "lib/injuryStatus.js",
+    "lib/marqueeBadge.js",
+    "lib/mobileLoop.js",
+    "lib/modalManager.js",
+    "lib/playerProfileNarrative.js",
+    "lib/playtestJourney.js",
+    "lib/playtestReceipts.js",
+    "lib/postCommitHydration.js",
+    "lib/predictionPanel.js",
+    "lib/pressRoomPanel.js",
+    "lib/returnDigest.js",
+    "lib/scoreline.js",
+    "lib/seasonChapters.js",
+    "lib/seasonReviewTransition.js",
+    "lib/simWatchDirector.js",
+    "lib/simWatchPlayback.js",
+    "lib/simulationCheckpoints.js",
+    "lib/spreadPredictions.js",
+    "lib/tabHydration.js",
+    "lib/tabOverview.js",
+    "lib/tacticalFilmRoom.js",
+    "lib/teamDisplay.js",
+    "lib/teamRecord.js",
+    "lib/themeCustomizer.js",
+    "lib/tradeWindow.js",
+    "lib/uiIslands.js",
+    "lib/weeklyPlanComposer.js"
+  ],
+  "findings": []
+}

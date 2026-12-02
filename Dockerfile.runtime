@@ -5,8 +5,9 @@ LABEL org.opencontainers.image.revision=$SOURCE_REVISION
 
 WORKDIR /app
 
-COPY package.json package-lock.json ./
-RUN npm ci --omit=dev
+COPY package.json package-lock.json .npmrc ./
+COPY scripts/check-install-policy.mjs ./scripts/check-install-policy.mjs
+RUN node scripts/check-install-policy.mjs && npm ci --omit=dev --ignore-scripts
 
 COPY public ./public
 COPY src ./src

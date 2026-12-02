@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# hook-version: 12
+# Recipient-owned native hook; shared check-push-committed-secrets.mjs,
+# check-agent-surface-integrity.mjs, check-supply-chain-baseline.mjs execute
+# against every introduced commit. Project native CI/shards own test authority.
+set -euo pipefail
+REPO_ROOT=$(git rev-parse --show-toplevel)
+exec node "$REPO_ROOT/scripts/native-pre-push.mjs"

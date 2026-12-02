@@ -18,6 +18,9 @@ const GIST_API = "https://api.github.com/gists";
 const GIST_FILENAME = "vsfgm-save.json";
 const INTEGRITY_FILENAME = "vsfgm-save.integrity.json";
 const MAX_GIST_BYTES = 10_000_000;
+const MAX_SNAPSHOT_BYTES = 64 * 1024 * 1024;
+const MAX_METADATA_BYTES = 64 * 1024;
+const CLOUD_FORMAT = "vsfgm-cloud-save-v1";
 const METADATA_SCHEMA_VERSION = 2;
 
 // ── Integrity stamp (S14) ─────────────────────────────────────────────────────
@@ -54,20 +57,6 @@ async function buildSyncMetadata(serialized, passphrase) {
 
 import { getSavedGistId, getSavedToken, saveGistId, saveToken } from "./gistCredentials.js";
 export { getSavedGistId, getSavedToken, saveGistId, saveToken };
-async function readGistFile(file, label) {
-  if (!file) return null;
-  if (typeof file.content === "string") {
-    if (new Blob([file.content]).size > MAX_GIST_BYTES) throw new Error(`${label} is too large (> 10 MB).`);
-    return file.content;
-  }
-  if (!file.raw_url) return null;
-  const response = await fetch(file.raw_url, { headers: { Accept: "application/vnd.github.raw+json" } });
-  if (!response.ok) throw new Error(`Could not fetch ${label}: HTTP ${response.status}`);
-  const content = await response.text();
-  if (new Blob([content]).size > MAX_GIST_BYTES) throw new Error(`${label} is too large (> 10 MB).`);
-  return content;
-}
-
 // ── Core Gist API ─────────────────────────────────────────────────────────────
 
 async function gistRequest(method, path, token, body = null) {
@@ -103,9 +92,13 @@ async function gistRequest(method, path, token, body = null) {
  */
 export async function exportToGist(snapshot, token, gistId, { passphrase = "" } = {}) {
   if (!token) throw new Error("GitHub token is required. Set it in GM Profile → Cloud Save Sync.");
-  const content = typeof snapshot === "string" ? snapshot : JSON.stringify(snapshot, null, 0);
+  const raw = typeof snapshot === "string" ? snapshot : JSON.stringify(snapshot);
+  if (new Blob([raw]).size > MAX_SNAPSHOT_BYTES) throw new Error("Cloud Sync supports saves up to 64 MiB before compression. Use Export Save for a larger league; your local saves are unaffected.");
+  const { encodeSnapshot, isEncodedSnapshot } = await import(new URL("../../src/adapters/persistence/snapshotCodec.js", import.meta.url));
+  const encoded = await encodeSnapshot(JSON.parse(raw));
+  const content = isEncodedSnapshot(encoded) ? JSON.stringify({ format: CLOUD_FORMAT, payload: encoded }) : raw;
   const size = (new Blob([content]).size / 1024).toFixed(0);
-  if (new Blob([content]).size > MAX_GIST_BYTES) throw new Error("Snapshot too large for Gist (> 10 MB). Try exporting after a shorter session.");
+  if (new Blob([content]).size > MAX_GIST_BYTES) throw new Error("Cloud save exceeds 10 MB after compression. Use Export Save to transfer this league; your local saves are unaffected.");
   const metadata = await buildSyncMetadata(content, passphrase);
 
   const targetId = gistId || getSavedGistId();
@@ -146,6 +139,7 @@ export async function exportToGist(snapshot, token, gistId, { passphrase = "" } 
  */
 export async function importFromGist(gistId, token, { passphrase = "" } = {}) {
   if (!gistId) throw new Error("No Gist ID provided.");
+  const { readGistFile, boundedText } = await import("./gistRead.js");
   const headers = {
     "Accept": "application/vnd.github+json"
   };
@@ -154,7 +148,8 @@ export async function importFromGist(gistId, token, { passphrase = "" } = {}) {
   const resp = await fetch(`${GIST_API}/${gistId}`, { headers });
   if (!resp.ok) throw new Error(`Could not fetch Gist ${gistId}: HTTP ${resp.status}`);
 
-  const data = await resp.json();
+  // Gist responses include file bodies; cap the envelope as well as each file.
+  const data = JSON.parse(await boundedText(resp, 2 * MAX_GIST_BYTES + MAX_METADATA_BYTES, "Gist response"));
   const file = data.files?.[GIST_FILENAME];
   if (!file) throw new Error(`Gist does not contain a "${GIST_FILENAME}" file.`);
 
@@ -169,7 +164,7 @@ export async function importFromGist(gistId, token, { passphrase = "" } = {}) {
   if (integrityFile) {
     let metadata = null;
     try {
-      const integrityRaw = await readGistFile(integrityFile, "integrity sidecar");
+      const integrityRaw = await readGistFile(integrityFile, "integrity sidecar", MAX_METADATA_BYTES);
       metadata = integrityRaw ? JSON.parse(integrityRaw) : null;
     } catch {
       metadata = null;
@@ -181,7 +176,13 @@ export async function importFromGist(gistId, token, { passphrase = "" } = {}) {
     throw new Error("This legacy cloud save has no passphrase authentication metadata.");
   }
 
-  const snapshot = JSON.parse(raw);
+  const parsed = JSON.parse(raw);
+  let snapshot = parsed;
+  if (parsed?.format === CLOUD_FORMAT) {
+    const { decodeSnapshot, isEncodedSnapshot } = await import(new URL("../../src/adapters/persistence/snapshotCodec.js", import.meta.url));
+    if (!isEncodedSnapshot(parsed.payload)) throw new Error("Cloud save compression metadata is malformed.");
+    snapshot = await decodeSnapshot(parsed.payload, { maxDecodedBytes: MAX_SNAPSHOT_BYTES });
+  }
   return { snapshot, description: data.description, integrity };
 }
 
