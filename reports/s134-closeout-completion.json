@@ -38,5 +38,13 @@
   "signedImpact": "reports/s134-ark-delivery.json",
   "lockRelease": "Original S134 lock identity verified and removed by this finalization invocation",
   "releaseCurrency": "Native doctor on containing closeout commit confirms allowed receipt-only descendant covers unchanged deployed application.",
-  "remainingSelectedOutcomes": 0
+  "remainingSelectedOutcomes": 0,
+  "finalDoctor": {
+    "blockingFailing": 0,
+    "passing": 12,
+    "head": "f96805fc",
+    "releaseCurrency": "current; all net changes from deployed f8 candidate are native permitted receipt-only paths"
+  },
+  "nativeExecutionReceipts": "reports/s134-native-closeout-receipts.ndjson",
+  "executionRecordCorrection": "Temporary native portfolio receipt was tracked in first closing commit; preserved under reports and removed from tracked portfolio before final native currency passed. No release policy changed."
 }
