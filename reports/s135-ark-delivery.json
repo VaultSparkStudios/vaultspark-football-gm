@@ -1,0 +1,24 @@
+{
+  "session": 135,
+  "observedAt": "2026-12-02T21:36:12.038Z",
+  "status": "shipped",
+  "transport": "signed Studio Ark",
+  "recipient": "vaultspark-studio-ops",
+  "result": "✓ shipped session-impact-summary → vaultspark-studio-ops  id=01K8SAVG5HEA08BB08D3DC8246  sig=6ba179c57ce6…\n  msg: inform P2 thread=t-a9d370633274c432 due=2026-12-09T21:36:11.499Z",
+  "adoption": "not claimed",
+  "payload": {
+    "sessionId": "135",
+    "slug": "franchise-architect-football",
+    "headline": "Original raw numeric coverage now survives every football diagnostic checkpoint",
+    "bullets": [
+      "Two selected L2 outcomes accepted; source715f3d76/e303 deployed to staging and production with matching community backend/schema4.",
+      "Fresh original24-season career completed with full raw numeric integritypass; longest scan13,119,047nodes in2passes. Career2QB misses and progressionwatch retained.",
+      "Exact CI11/11; hosted3001pass5historicalskip0fail; final nativeStudio487/487 and corrected ledger controls24/24."
+    ],
+    "synopsis": "This fresh S135 arc completed its two bounded technical outcomes and exact release. Version2 checkpoints retain original raw receipts and prior failures before JSON serialization. Closing records and independent review were corrected and verified; broader player outcomes and public launch remain separate.",
+    "owner": "franchise-architect-football",
+    "artifact": "reports/s135-release-acceptance.json",
+    "dependency": "No recipient implementation requested",
+    "acceptance": "Exact source/artifact and source-bound continuous24 raw coverage; containing main publication verified. Delivery alone does not prove recipient adoption."
+  }
+}

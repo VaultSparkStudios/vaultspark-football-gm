@@ -1,6 +1,6 @@
 {
   "session": 135,
-  "status": "prepared-not-complete",
+  "status": "verified-complete",
   "preparedAt": "2026-12-02T21:30:11.839Z",
   "selectedOutcomes": 2,
   "shipped": 2,
@@ -43,18 +43,20 @@
   },
   "nativeEquivalent": "Recipient has no generic closeout-autopilot; owner-rooted foreign mutation is refused. Actual recipient-native doctor/Studio/status/supply/staged-blob checks and ordinary main publication are executed, without bypass.",
   "publicLaunch": false,
-  "remaining": [
-    "Staged security and containing ordinary commit/push/readback",
-    "Signed Ark impact, lock release and actual process/shell cleanup",
-    "Final receipt-only publication/readback and native goal completion"
-  ],
+  "remaining": [],
   "finalDoctor": {
     "blockingFailing": 0,
-    "failing": 0,
-    "warning": 0,
     "passing": 12,
-    "generatedAt": "2026-12-02T21:29:07.725Z",
-    "log": ".cache/s135-closeout-doctor.log"
+    "head": "44d718a12b976c2d07c32fbae7c48af674fc3b5b"
   },
-  "nativeGateStatus": "doctor/studio/status/supply/supply-baseline all completed exit0"
+  "nativeGateStatus": "doctor/studio/status/supply/supply-baseline all completed exit0",
+  "observedAt": "2026-12-02T21:38:47.240Z",
+  "containingCommit": "44d718a12b976c2d07c32fbae7c48af674fc3b5b",
+  "publication": "Actual containing main publication fetched and verified0ahead/0behind. This receipt-only descendant is guarded by native pre-push and actual remote readback before native goal completion.",
+  "signedImpact": "reports/s135-ark-delivery.json",
+  "nativeExecutionReceipts": "reports/s135-native-closeout-receipts.ndjson",
+  "lockRelease": "Original S135 lock session135/startHead7b0a490a verified and removed by finalization",
+  "releaseCurrency": "Containing44d718a1 doctor0blocking; live715/e303 deployment covers only permitted receipt descendants.",
+  "remainingSelectedOutcomes": 0,
+  "shellHygiene": "reports/s135-shell-hygiene.json"
 }

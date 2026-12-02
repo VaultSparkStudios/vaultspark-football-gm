@@ -24,5 +24,10 @@
   "remainingArcAcceptance": [
     "Original24-season checkpoint coverage terminal acceptance",
     "Canonical closing publication, review, signed impact and hygiene"
-  ]
+  ],
+  "subsequentVerification": {
+    "raw24": "reports/s135-realism-acceptance.json",
+    "closeout": "reports/s135-closeout-completion.json",
+    "scope": "Earlier remaining-at-evaluation list retained as historical snapshot; later accepted evidence supersedes it."
+  }
 }

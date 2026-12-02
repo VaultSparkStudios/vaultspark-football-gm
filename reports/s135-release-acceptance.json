@@ -96,11 +96,10 @@
   "visualReceipt": "docs/visual-qa/LATEST.json",
   "performanceReceipt": "docs/performance/LATEST.json",
   "rollback": "reports/s135-release-rollback.json",
-  "remainingArcAcceptance": [
-    "Canonical closeout, final independent review, guarded publication, signed impact and hygiene"
-  ],
+  "remainingArcAcceptance": [],
   "scope": "This invocation exact application deployment verified; no universal calibration, retention, financial, lifecycle or public-launch inference.",
   "productionDeployment": "reports/s135-production-deployment.json",
   "rollbackRegistry": "reports/s135-backend-rollback.json",
-  "continuousSampleAcceptance": "reports/s135-realism-acceptance.json"
+  "continuousSampleAcceptance": "reports/s135-realism-acceptance.json",
+  "closeoutCompletion": "reports/s135-closeout-completion.json"
 }

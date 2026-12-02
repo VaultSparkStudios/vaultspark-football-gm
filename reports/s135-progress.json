@@ -1,7 +1,7 @@
 {
   "session": 135,
-  "observedAt": "2026-12-02T20:51:35.531Z",
-  "phase": "Exact715/e303 staging/production/backend release verified; firstL2 scanner outcome shipped; checkpoint coverage16/24pending8seasons",
+  "observedAt": "2026-12-02T21:41:53.398Z",
+  "phase": "Both selectedL2outcomes, original24-season raw coverage, exact staging/production/backend release and canonical closeout verified. Containing main publication, signed impact and original lock release proved.",
   "selectedAudit": "docs/AUDIT_2026-12-02_SESSION135.json",
   "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
   "artifactDigest": "e3035b55ee3a80673559c20688fb324eca346496c77ead77eaf88b6c8f158d06",
@@ -23,7 +23,7 @@
     "archiveCollectorControls": "Own fixture archive extracted; traversal and Windows alternate-stream names refused before extraction. No dependency installs."
   },
   "hosted": {
-    "observedAt": "2026-12-02T19:57:52.650Z",
+    "observedAt": "2026-12-02T21:41:53.103Z",
     "runs": [
       {
         "kind": "ci",
@@ -106,8 +106,8 @@
         "kind": "promotion",
         "id": 46945100592,
         "sha": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
-        "status": "in_progress",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "success",
         "attempt": 1,
         "url": "https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/46945100592",
         "jobs": [
@@ -132,8 +132,68 @@
           {
             "id": 143690969693,
             "name": "gate (sim contract)",
-            "status": "in_progress",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143743563215,
+            "name": "build",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143744866420,
+            "name": "responsive-capture (mobile)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143744866481,
+            "name": "browser-release-gate (2)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143744866509,
+            "name": "browser-release-gate (3)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143744866537,
+            "name": "responsive-capture (tablet)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143744866652,
+            "name": "responsive-capture (desktop)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143744866655,
+            "name": "browser-release-gate (4)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143744866663,
+            "name": "browser-release-gate (1)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143770496459,
+            "name": "publish",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143771601292,
+            "name": "deploy",
+            "status": "completed",
+            "conclusion": "success"
           }
         ]
       },
@@ -141,8 +201,8 @@
         "kind": "realism",
         "id": 46945028947,
         "sha": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
-        "status": "in_progress",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "success",
         "attempt": 1,
         "url": "https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/46945028947",
         "jobs": [
@@ -167,8 +227,26 @@
           {
             "id": 143728828054,
             "name": "segment-3 / continuous-segment",
-            "status": "in_progress",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143743140070,
+            "name": "segment-4 / continuous-segment",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143761252508,
+            "name": "segment-5 / continuous-segment",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143774245885,
+            "name": "segment-6 / continuous-segment",
+            "status": "completed",
+            "conclusion": "success"
           }
         ]
       },
@@ -176,16 +254,16 @@
         "kind": "backend",
         "id": 46947284833,
         "sha": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
-        "status": "in_progress",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "success",
         "attempt": 1,
         "url": "https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/46947284833",
         "jobs": [
           {
             "id": 143699002173,
             "name": "gate (sim-contract)",
-            "status": "in_progress",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "success"
           },
           {
             "id": 143699002649,
@@ -210,15 +288,30 @@
             "name": "gate (core)",
             "status": "completed",
             "conclusion": "success"
+          },
+          {
+            "id": 143749710523,
+            "name": "build-images (api)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143749711448,
+            "name": "build-images (play)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143750726889,
+            "name": "deploy-server",
+            "status": "completed",
+            "conclusion": "success"
           }
         ]
       }
     ]
   },
-  "remaining": [
-    "Last8continuous seasons and terminal raw checkpoint acceptance",
-    "Canonical closeout/review/security/publication/signed impact/hygiene/native completion"
-  ],
+  "remaining": [],
   "localProcesses": {
     "studio": {
       "execSessionId": 24626,
@@ -259,7 +352,7 @@
     "realismVerifier": ".cache/s135-verify-realism.mjs .cache/s135-realism-artifacts : expects six realism-segment-N directories plus actual terminal run/jobs metadata in .cache/s135-realism-terminal.json; snapshot archive root is teamSeasonArchive."
   },
   "artifactException": "reports/s135-artifact-trust-exception.json",
-  "numericPrefix": "reports/s135-realism-progress.json",
+  "numericPrefix": "Historical20-season prefix only; final24acceptance supersedes for completion.",
   "committedSource": "reports/s135-committed-source-fingerprint.json",
   "exactCi": {
     "receipt": "reports/s135-ci-accepted.json",
@@ -276,5 +369,9 @@
     "reports/s135-frontend-rollback-before.json",
     "reports/s135-backend-rollback.json"
   ],
-  "releaseAcceptance": "reports/s135-release-acceptance.json"
+  "releaseAcceptance": "reports/s135-release-acceptance.json",
+  "status": "verified-complete",
+  "rawCoverage": "reports/s135-realism-acceptance.json",
+  "closeout": "reports/s135-closeout-completion.json",
+  "finalPublicationGuard": "This receipt-only descendant must pass native outgoing checks and actual remote readback before native goal completion."
 }

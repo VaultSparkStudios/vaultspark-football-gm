@@ -3541,9 +3541,9 @@
     }
   ],
   "sanitizationEvidence": {
-    "session": 134,
-    "receipt": "reports/s134-staged-security.json",
-    "scope": "335 actual staged blobs clean, settings check clean, native outgoing-commit security3/3 passed. Final receipt descendants scanned again before push."
+    "session": 135,
+    "receipt": "reports/s135-staged-security.json",
+    "scope": "Actual staged blobs clean; local settings0findings; first containing outgoing commit native3/3security checks passed. Final receipt descendant scanned again."
   },
   "s129Closeout": {
     "session": 129,
@@ -3624,12 +3624,13 @@
   "silRollingAveragesSource": "Native rendered unique-session SIL live/archive, calibration1-3excluded",
   "sessionShellHygiene": {
     "session": 135,
-    "started": 14,
-    "closed": 14,
+    "started": 18,
+    "closed": 18,
     "running": 0,
-    "enumeratedAt": "2026-12-02T21:33:53.5628921Z",
+    "enumeratedAt": "2026-12-02T21:41:53.381Z",
     "scope": "All retained harness handles terminal and own current s135 process roots/previously enumerated descendants absent. Original ephemeral full launch count unmeasured; no arbitrary user process stopped.",
     "receipt": "reports/s135-shell-hygiene.json"
   },
-  "testsLastRunMode": "changed-current-studio"
+  "testsLastRunMode": "changed-current-studio",
+  "closeoutCompletion": "reports/s135-closeout-completion.json"
 }

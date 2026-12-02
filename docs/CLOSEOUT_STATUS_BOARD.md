@@ -10,11 +10,11 @@
 ║  Live:  preview  →  https://playfranchisearchitect.com/          ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ WHAT SHIPPED · last 5 commits ═══════════════════════════════╗
+║  ✓ [SIL] S135 closeout: two raw-integrity outcomes and verified  ║
 ║  ✓ fix: preserve closed-session authority during active arc      ║
 ║  ✓ fix: preserve raw realism integrity across bounded checkpoin  ║
 ║  ✓ chore(closeout): bind final S134 publication receipts         ║
 ║  ✓ chore(proof): record final S134 currency and closeout checks  ║
-║  ✓ chore(closeout): finalize S134 delivery and retain native ex  ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ SCORES · SIL 617/1000 ═══════════════════════════════════════╗
 ║    Dev Health         89   █████████░                            ║
@@ -29,19 +29,19 @@
 ║    Automation         72   ███████░░░                            ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ WRITE-BACK STATUS ═══════════════════════════════════════════╗
-║  ✓ context/CURRENT_STATE.md                                      ║
+║  · context/CURRENT_STATE.md                                      ║
 ║  ✓ context/TASK_BOARD.md                                         ║
-║  ✓ context/LATEST_HANDOFF.md                                     ║
-║  ✓ logs/WORK_LOG.md                                              ║
-║  ✓ context/DECISIONS.md                                          ║
-║  ✓ context/SELF_IMPROVEMENT_LOOP.md                              ║
+║  · context/LATEST_HANDOFF.md                                     ║
+║  · logs/WORK_LOG.md                                              ║
+║  · context/DECISIONS.md                                          ║
+║  · context/SELF_IMPROVEMENT_LOOP.md                              ║
 ║  · docs/CREATIVE_DIRECTION_RECORD.md                             ║
-║  ✓ context/TRUTH_AUDIT.md                                        ║
+║  · context/TRUTH_AUDIT.md                                        ║
 ║  ✓ context/PROJECT_STATUS.json                                   ║
 ║  ✓ agent memory (~/.codex or ~/.claude project memory)           ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ GIT STATUS ══════════════════════════════════════════════════╗
-║  Changes: 275 files  ·  M:19 A:0 D:0 ?:256                       ║
+║  Changes: 11 files  ·  M:9 A:0 D:0 ?:2                           ║
 ║  Ahead: 0  ·  Behind: 0                                          ║
 ║  Branch: main                                                    ║
 ╚════════════════════════════════════════════════════════════════╝

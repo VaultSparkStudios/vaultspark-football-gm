@@ -2,7 +2,7 @@
 
 - [x] Wave 1 — Fresh startup and admitted nine-axis audit, two verified pre-edit premises.
 - [x] Wave 2 — Both selected L2 implementations verified, independent review fixes resolved, complete24-season original raw receipts and checkpoint lineage accepted.
-- [ ] Wave 3 — Technical release and24-season acceptance verified; closing native gates and independent review passed. Remaining: actual containing publication/readback, signed impact and final lock/receipt cleanup.
+- [x] Wave 3 — Exact technical release,24original raw seasons, final487/487/doctor0/reviewPASS, containing main push/readback and signed Ark delivery verified. Final receipt-only publication/readback guards native completion.
 
 ## S135 future follow-ups — unselected
 
