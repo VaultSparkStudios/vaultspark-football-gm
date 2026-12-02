@@ -1,0 +1,21 @@
+{
+  "scope": "Exact candidate native required CI contract; filtered official listing, paginated unfiltered fallback only when provider index omits observed run. Native SHA/job/step predicates unchanged; original bounded deadline retained.",
+  "sha": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+  "ok": true,
+  "runId": 46945328590,
+  "attempt": 1,
+  "requiredJobs": [
+    "unit-shards (core)",
+    "unit-shards (runtime)",
+    "unit-shards (sim:contract)",
+    "unit-shards (sim:realism)",
+    "unit-shards (long)",
+    "unit-shards (studio)",
+    "browser-shards (1)",
+    "browser-shards (2)",
+    "browser-shards (3)",
+    "browser-shards (4)",
+    "browser-gates"
+  ],
+  "lane": "hosted-exact-sha"
+}

@@ -1,0 +1,966 @@
+{
+  "session": 135,
+  "kind": "continuous-raw-integrity-acceptance",
+  "observedAt": "2026-12-02T21:18:28.824Z",
+  "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+  "sourceFingerprint": "1ffa6698060ee4b77e2db8b033665a098ee33e0f990ce6d0e4eb19a6516867e6",
+  "runId": 46945028947,
+  "runAttempt": 1,
+  "reportSha256": "37975c01007e243c0d9333e14a7e204d13f2a08032607677ae5a57bed8eede29",
+  "originalBaselineSha256": "876168dcc0f3a94fe0c996efc54775ac80e1a63230d2776393c790f7b05bb7de",
+  "sourceSignatureSha256": "eb25d7ae6748d554c30a47c128940bcbe6975718b1af946e5143d1ceaaef1c90",
+  "configuration": {
+    "seasons": 24,
+    "seed": 2026,
+    "startYear": 2026,
+    "seasonProfile": "default",
+    "careerProfile": "default"
+  },
+  "verifiedSeasons": 24,
+  "rawCoverageComplete": true,
+  "longestRawScanNodes": 13119047,
+  "maxObservedPasses": 2,
+  "numericIntegrityVerified": true,
+  "actualNumericIntegrity": {
+    "status": "pass",
+    "source": {
+      "status": "pass",
+      "scannedRoots": [
+        "league.players",
+        "league.retiredPlayers",
+        "league.teams",
+        "league.schedule",
+        "league.champions",
+        "league.awards",
+        "league.hallOfFame",
+        "league.draftHistory",
+        "statBook.teamSeasonArchive",
+        "statBook.warehouse"
+      ],
+      "inspectedNodes": 563149,
+      "inspectedNumbers": 296468,
+      "truncated": false,
+      "issueCount": 0,
+      "issues": [],
+      "passes": 1
+    },
+    "simulated": {
+      "status": "pass",
+      "scannedRoots": [
+        "league.players",
+        "league.retiredPlayers",
+        "league.teams",
+        "league.schedule",
+        "league.champions",
+        "league.awards",
+        "league.hallOfFame",
+        "league.draftHistory",
+        "statBook.teamSeasonArchive",
+        "statBook.warehouse"
+      ],
+      "inspectedNodes": 172052279,
+      "inspectedNumbers": 117267614,
+      "truncated": false,
+      "issueCount": 0,
+      "issues": [],
+      "passes": 27,
+      "coveredSeasons": 24,
+      "totalSeasons": 24,
+      "missingSeasons": [],
+      "boundary": "Each covered season was scanned in raw memory before checkpoint serialization; historical missing coverage remains incomplete."
+    }
+  },
+  "actualStatusSummary": {
+    "season": {
+      "onTarget": 44,
+      "watch": 0,
+      "outOfRange": 0
+    },
+    "career": {
+      "onTarget": 44,
+      "watch": 17,
+      "outOfRange": 2
+    },
+    "progression": "watch",
+    "numericIntegrity": "pass"
+  },
+  "segments": [
+    {
+      "segment": 1,
+      "artifactId": 15643809216,
+      "artifactDigest": "sha256:7425aaac1a28e9d54b185b3a362549f3d52e0f5b450021479cd5393c96c2cfcb",
+      "artifactBytes": 6483903,
+      "completedSeasons": 4,
+      "currentYear": 2030,
+      "teamSeasonRows": 128,
+      "checkpointSha256": "385b1d139f01fc405597f79d18d8edde944ad0092b86cc7e7932463c22d0ce22",
+      "envelopeBodySha256": "9d63186fea9d17d58ba162ae6ffc3ad40b9e4bbaf63260f452048a1664e69645",
+      "sourceFingerprint": "1ffa6698060ee4b77e2db8b033665a098ee33e0f990ce6d0e4eb19a6516867e6",
+      "originalBaselineSha256": "876168dcc0f3a94fe0c996efc54775ac80e1a63230d2776393c790f7b05bb7de",
+      "rawReceiptPrefixSha256": "a2185e9d911da5c4e1db756dc555320bb15ae81635c5deb638a0fce61b5803a0",
+      "coveredSeasons": 4,
+      "missingSeasons": [],
+      "status": "pass",
+      "truncated": false,
+      "rawScans": [
+        {
+          "season": 1,
+          "inspectedNodes": 1174877,
+          "inspectedNumbers": 717723,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 2,
+          "inspectedNodes": 1678013,
+          "inspectedNumbers": 1069094,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 3,
+          "inspectedNodes": 2214799,
+          "inspectedNumbers": 1446821,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 4,
+          "inspectedNodes": 2726020,
+          "inspectedNumbers": 1809001,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "segment": 2,
+      "artifactId": 15646622091,
+      "artifactDigest": "sha256:5a373a132e8fc1697dd374cec11b624049fea194f59f198bc9381d63ec0bcbae",
+      "artifactBytes": 8900446,
+      "completedSeasons": 8,
+      "currentYear": 2034,
+      "teamSeasonRows": 256,
+      "checkpointSha256": "e811a289e4fd51782e6f6457fb637fa693767981528571338b7606a7d69abe5b",
+      "envelopeBodySha256": "154a69338e4ea7d24777903dd8476a7939a3ab65d525a0d917166df76790cd6a",
+      "sourceFingerprint": "1ffa6698060ee4b77e2db8b033665a098ee33e0f990ce6d0e4eb19a6516867e6",
+      "originalBaselineSha256": "876168dcc0f3a94fe0c996efc54775ac80e1a63230d2776393c790f7b05bb7de",
+      "rawReceiptPrefixSha256": "15bd1e7c574b1b808e0a67c20edeb2751ac06bfd6f2b2b8ae00007becef877f5",
+      "coveredSeasons": 8,
+      "missingSeasons": [],
+      "status": "pass",
+      "truncated": false,
+      "rawScans": [
+        {
+          "season": 1,
+          "inspectedNodes": 1174877,
+          "inspectedNumbers": 717723,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 2,
+          "inspectedNodes": 1678013,
+          "inspectedNumbers": 1069094,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 3,
+          "inspectedNodes": 2214799,
+          "inspectedNumbers": 1446821,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 4,
+          "inspectedNodes": 2726020,
+          "inspectedNumbers": 1809001,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 5,
+          "inspectedNodes": 3247949,
+          "inspectedNumbers": 2157818,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 6,
+          "inspectedNodes": 3769062,
+          "inspectedNumbers": 2525000,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 7,
+          "inspectedNodes": 4290948,
+          "inspectedNumbers": 2892792,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 8,
+          "inspectedNodes": 4816387,
+          "inspectedNumbers": 3261947,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "segment": 3,
+      "artifactId": 15649270120,
+      "artifactDigest": "sha256:c61779693eee7f6520ba1d117361ae11cd21c83c9fb46af700f55098e968eb56",
+      "artifactBytes": 11101022,
+      "completedSeasons": 12,
+      "currentYear": 2038,
+      "teamSeasonRows": 384,
+      "checkpointSha256": "445a89eb1fc346ed1e32db9dbf640ffe0d0b743965d1003d2e4ec9cf95e8a8bf",
+      "envelopeBodySha256": "1147584cce7b69cdddacc29b5d69f532a28bbe970a785e2a20aba586e15bc3ea",
+      "sourceFingerprint": "1ffa6698060ee4b77e2db8b033665a098ee33e0f990ce6d0e4eb19a6516867e6",
+      "originalBaselineSha256": "876168dcc0f3a94fe0c996efc54775ac80e1a63230d2776393c790f7b05bb7de",
+      "rawReceiptPrefixSha256": "ca74f7f3062c3b0be27aeb2b474da38a1b1363c3c2d06f8349703996afa77915",
+      "coveredSeasons": 12,
+      "missingSeasons": [],
+      "status": "pass",
+      "truncated": false,
+      "rawScans": [
+        {
+          "season": 1,
+          "inspectedNodes": 1174877,
+          "inspectedNumbers": 717723,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 2,
+          "inspectedNodes": 1678013,
+          "inspectedNumbers": 1069094,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 3,
+          "inspectedNodes": 2214799,
+          "inspectedNumbers": 1446821,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 4,
+          "inspectedNodes": 2726020,
+          "inspectedNumbers": 1809001,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 5,
+          "inspectedNodes": 3247949,
+          "inspectedNumbers": 2157818,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 6,
+          "inspectedNodes": 3769062,
+          "inspectedNumbers": 2525000,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 7,
+          "inspectedNodes": 4290948,
+          "inspectedNumbers": 2892792,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 8,
+          "inspectedNodes": 4816387,
+          "inspectedNumbers": 3261947,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 9,
+          "inspectedNodes": 5355459,
+          "inspectedNumbers": 3621224,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 10,
+          "inspectedNodes": 5884206,
+          "inspectedNumbers": 3992528,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 11,
+          "inspectedNodes": 6413704,
+          "inspectedNumbers": 4363429,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 12,
+          "inspectedNodes": 6938413,
+          "inspectedNumbers": 4732101,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "segment": 4,
+      "artifactId": 15650585859,
+      "artifactDigest": "sha256:09dff1e9a1d606f841a141af702a32d5d6a9a691139d88a0867eef7fdc2cee55",
+      "artifactBytes": 13103999,
+      "completedSeasons": 16,
+      "currentYear": 2042,
+      "teamSeasonRows": 512,
+      "checkpointSha256": "2ae557270da8631d8d0343ba610ed36ad2f16c7406fe2418d7184c1a8c9d8352",
+      "envelopeBodySha256": "caca579347fef4beaf29f42063b1b7fa72a8620043f3ac49a6044107bb735f7c",
+      "sourceFingerprint": "1ffa6698060ee4b77e2db8b033665a098ee33e0f990ce6d0e4eb19a6516867e6",
+      "originalBaselineSha256": "876168dcc0f3a94fe0c996efc54775ac80e1a63230d2776393c790f7b05bb7de",
+      "rawReceiptPrefixSha256": "4eddbda0a90730eddd920c9a5c34c115ff86def44e225546c8dee54c5a2ccc07",
+      "coveredSeasons": 16,
+      "missingSeasons": [],
+      "status": "pass",
+      "truncated": false,
+      "rawScans": [
+        {
+          "season": 1,
+          "inspectedNodes": 1174877,
+          "inspectedNumbers": 717723,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 2,
+          "inspectedNodes": 1678013,
+          "inspectedNumbers": 1069094,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 3,
+          "inspectedNodes": 2214799,
+          "inspectedNumbers": 1446821,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 4,
+          "inspectedNodes": 2726020,
+          "inspectedNumbers": 1809001,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 5,
+          "inspectedNodes": 3247949,
+          "inspectedNumbers": 2157818,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 6,
+          "inspectedNodes": 3769062,
+          "inspectedNumbers": 2525000,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 7,
+          "inspectedNodes": 4290948,
+          "inspectedNumbers": 2892792,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 8,
+          "inspectedNodes": 4816387,
+          "inspectedNumbers": 3261947,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 9,
+          "inspectedNodes": 5355459,
+          "inspectedNumbers": 3621224,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 10,
+          "inspectedNodes": 5884206,
+          "inspectedNumbers": 3992528,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 11,
+          "inspectedNodes": 6413704,
+          "inspectedNumbers": 4363429,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 12,
+          "inspectedNodes": 6938413,
+          "inspectedNumbers": 4732101,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 13,
+          "inspectedNodes": 7469838,
+          "inspectedNumbers": 5085327,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 14,
+          "inspectedNodes": 7979637,
+          "inspectedNumbers": 5444818,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 15,
+          "inspectedNodes": 8491442,
+          "inspectedNumbers": 5805977,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 16,
+          "inspectedNodes": 9003964,
+          "inspectedNumbers": 6167800,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "segment": 5,
+      "artifactId": 15653332678,
+      "artifactDigest": "sha256:87f9ec59a982afabe2b45f166ccb6d933b6a50a3bb00e244ff9c71e3e5ac8772",
+      "artifactBytes": 15072714,
+      "completedSeasons": 20,
+      "currentYear": 2046,
+      "teamSeasonRows": 640,
+      "checkpointSha256": "1d2d5416cb14e230a78660f1e6855464bc2674b0410324e848b77b8aca20353a",
+      "envelopeBodySha256": "c0815347d8875964fab803055137e48d936bcd2f73361703caebc3a4b0761ab4",
+      "sourceFingerprint": "1ffa6698060ee4b77e2db8b033665a098ee33e0f990ce6d0e4eb19a6516867e6",
+      "originalBaselineSha256": "876168dcc0f3a94fe0c996efc54775ac80e1a63230d2776393c790f7b05bb7de",
+      "rawReceiptPrefixSha256": "4424f9c8f20fc86b6cd65e4523c8eb558d7ff50b3f7f981a0eaf1bbfc4592575",
+      "coveredSeasons": 20,
+      "missingSeasons": [],
+      "status": "pass",
+      "truncated": false,
+      "rawScans": [
+        {
+          "season": 1,
+          "inspectedNodes": 1174877,
+          "inspectedNumbers": 717723,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 2,
+          "inspectedNodes": 1678013,
+          "inspectedNumbers": 1069094,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 3,
+          "inspectedNodes": 2214799,
+          "inspectedNumbers": 1446821,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 4,
+          "inspectedNodes": 2726020,
+          "inspectedNumbers": 1809001,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 5,
+          "inspectedNodes": 3247949,
+          "inspectedNumbers": 2157818,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 6,
+          "inspectedNodes": 3769062,
+          "inspectedNumbers": 2525000,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 7,
+          "inspectedNodes": 4290948,
+          "inspectedNumbers": 2892792,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 8,
+          "inspectedNodes": 4816387,
+          "inspectedNumbers": 3261947,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 9,
+          "inspectedNodes": 5355459,
+          "inspectedNumbers": 3621224,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 10,
+          "inspectedNodes": 5884206,
+          "inspectedNumbers": 3992528,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 11,
+          "inspectedNodes": 6413704,
+          "inspectedNumbers": 4363429,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 12,
+          "inspectedNodes": 6938413,
+          "inspectedNumbers": 4732101,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 13,
+          "inspectedNodes": 7469838,
+          "inspectedNumbers": 5085327,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 14,
+          "inspectedNodes": 7979637,
+          "inspectedNumbers": 5444818,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 15,
+          "inspectedNodes": 8491442,
+          "inspectedNumbers": 5805977,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 16,
+          "inspectedNodes": 9003964,
+          "inspectedNumbers": 6167800,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 17,
+          "inspectedNodes": 9532178,
+          "inspectedNumbers": 6519004,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 18,
+          "inspectedNodes": 10044659,
+          "inspectedNumbers": 6879890,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 19,
+          "inspectedNodes": 10553609,
+          "inspectedNumbers": 7239129,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 20,
+          "inspectedNodes": 11061501,
+          "inspectedNumbers": 7597559,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "segment": 6,
+      "artifactId": 15655221302,
+      "artifactDigest": "sha256:c954e57dfceae3397d31fb3ae2c452085e032d27a4ceffd17f86eec352060a82",
+      "artifactBytes": 17051810,
+      "completedSeasons": 24,
+      "currentYear": 2050,
+      "teamSeasonRows": 768,
+      "checkpointSha256": "572721071a3cebc468108872f003720d3922a6b465e8c866b7f8eaf4a9c390da",
+      "envelopeBodySha256": "f9a6f96bfecc8c426352861772943b7aefd0cdf0c90c034950545da4d09aa426",
+      "sourceFingerprint": "1ffa6698060ee4b77e2db8b033665a098ee33e0f990ce6d0e4eb19a6516867e6",
+      "originalBaselineSha256": "876168dcc0f3a94fe0c996efc54775ac80e1a63230d2776393c790f7b05bb7de",
+      "rawReceiptPrefixSha256": "4f1fcd53d291c547732c9f60a40f6d34b13bf87c4dd6e335b97f7de2dc7806a9",
+      "coveredSeasons": 24,
+      "missingSeasons": [],
+      "status": "pass",
+      "truncated": false,
+      "rawScans": [
+        {
+          "season": 1,
+          "inspectedNodes": 1174877,
+          "inspectedNumbers": 717723,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 2,
+          "inspectedNodes": 1678013,
+          "inspectedNumbers": 1069094,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 3,
+          "inspectedNodes": 2214799,
+          "inspectedNumbers": 1446821,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 4,
+          "inspectedNodes": 2726020,
+          "inspectedNumbers": 1809001,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 5,
+          "inspectedNodes": 3247949,
+          "inspectedNumbers": 2157818,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 6,
+          "inspectedNodes": 3769062,
+          "inspectedNumbers": 2525000,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 7,
+          "inspectedNodes": 4290948,
+          "inspectedNumbers": 2892792,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 8,
+          "inspectedNodes": 4816387,
+          "inspectedNumbers": 3261947,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 9,
+          "inspectedNodes": 5355459,
+          "inspectedNumbers": 3621224,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 10,
+          "inspectedNodes": 5884206,
+          "inspectedNumbers": 3992528,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 11,
+          "inspectedNodes": 6413704,
+          "inspectedNumbers": 4363429,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 12,
+          "inspectedNodes": 6938413,
+          "inspectedNumbers": 4732101,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 13,
+          "inspectedNodes": 7469838,
+          "inspectedNumbers": 5085327,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 14,
+          "inspectedNodes": 7979637,
+          "inspectedNumbers": 5444818,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 15,
+          "inspectedNodes": 8491442,
+          "inspectedNumbers": 5805977,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 16,
+          "inspectedNodes": 9003964,
+          "inspectedNumbers": 6167800,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 17,
+          "inspectedNodes": 9532178,
+          "inspectedNumbers": 6519004,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 18,
+          "inspectedNodes": 10044659,
+          "inspectedNumbers": 6879890,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 19,
+          "inspectedNodes": 10553609,
+          "inspectedNumbers": 7239129,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 20,
+          "inspectedNodes": 11061501,
+          "inspectedNumbers": 7597559,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 21,
+          "inspectedNodes": 11581574,
+          "inspectedNumbers": 7942914,
+          "passes": 1,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 22,
+          "inspectedNodes": 12094580,
+          "inspectedNumbers": 8304040,
+          "passes": 2,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 23,
+          "inspectedNodes": 12610413,
+          "inspectedNumbers": 8666444,
+          "passes": 2,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        },
+        {
+          "season": 24,
+          "inspectedNodes": 13119047,
+          "inspectedNumbers": 9025234,
+          "passes": 2,
+          "truncated": false,
+          "status": "pass",
+          "issues": []
+        }
+      ]
+    }
+  ],
+  "boundary": "Source-bound raw scans were captured by the inspected candidate before every serialized checkpoint. This verifies coverage and retains actual numeric/calibration findings; it does not assert universal realism, retention or launch readiness."
+}

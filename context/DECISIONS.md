@@ -184,3 +184,10 @@ Older entries are retained verbatim in `context/archive/DECISIONS.archive.md`. N
 
 S134 conformance closeout: offline scan reports 0 ABSOLUTE gaps and 1 STRONG gap, CANON-045. Existing identity integration remains outside this selection: no new account/auth flow or launch transition was introduced. Keep the gap open for identity/launch readiness; deployment authorization remains bounded to the verified technical candidate. Manual, doctor-owned and portfolio checks are not claimed conformed.
 
+## 2026-12-02 — Session 135 — Preserve original raw evidence before serialization
+
+Numeric validation now uses an iterative cursor over the unchanged raw graph, with explicit per-pass and total bounds. Realism scans each completed season before JSON or warehouse omission can erase evidence; version2 checkpoints retain contiguous raw receipts and earlier failures. Legacy missing coverage is incomplete, and malformed/sparse controls fail closed. Gameplay/RNG were unchanged.
+
+The actual24-season report and calibration findings remain unchanged evidence, independent of coverage success. Official CI archives were digest-verified and safely extracted under the founder's bounded exception for only runs46945028947/46945100592 at715f3d76; original Package Trust BLOCK verdicts remain. No archive code executed, dependency installed or broader trust policy changed. Public QA ran independently built local code matching the official artifact.
+
+Canonical timing checker unavailable; genuine pre-edit evidence retained without fabricated conformance. Earlier authority heading and static build/read race failures remain documented. No hook bypass or public/lifecycle launch occurred.

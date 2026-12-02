@@ -1,0 +1,15 @@
+{
+  "session": 135,
+  "kind": "pre-promotion-backend-readback",
+  "observedAt": "2026-12-02T19:05:45.392Z",
+  "healthUrl": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/health",
+  "health": {
+    "ok": true,
+    "database": "ready",
+    "latencyMs": 1,
+    "schemaVersion": 4,
+    "service": "franchise-architect-community-stats",
+    "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15"
+  },
+  "scope": "Actual live API before S135 backend promotion; rollback source remains separate from current candidate."
+}

@@ -3,11 +3,11 @@
 
 
 <!-- rolling-status-start -->
-Last session: 134 (2026-12-02) | Total: 612/1000 | Velocity: 4 product outcomes (6 selected) | Debt: ↑ net+1 scoped (2 closed,3 new)
-Avgs — 3: 598.7 | 5: 575.6 | 10: 551.5 | 25: 686.5 | all: 901.7
+Last session: 135 (2026-12-02) | Total: 617/1000 | Velocity: 2 selected outcomes | Debt: ↑ net+1 scoped (1 closed,2 new)
+Avgs — 3: 611 | 5: 590 | 10: 562.7 | 25: 673.1 | all: 898.5
 Sparkline: ▁▁▁▁▁
 Intent rate: 80% (4/5 last 5)
-SIL delta: 604 → 612 (+8). Engineering assessments, not user-outcome measurements. Derived by scripts/render-sil-rolling-status.mjs from 88 unique sessions scored /1000 in the live file and its archive (calibration sessions 1–3 excluded); Velocity and Debt are carried, not derived.
+SIL delta: 612 → 617 (+5). Engineering assessments, not user-outcome measurements. Derived by scripts/render-sil-rolling-status.mjs from 89 unique sessions scored /1000 in the live file and its archive (calibration sessions 1–3 excluded); Velocity and Debt are carried, not derived.
 <!-- rolling-status-end -->
 
 > Older entries S112 live verbatim in `context/archive/SELF_IMPROVEMENT_LOOP_S112-S112.md`.
@@ -378,3 +378,41 @@ Older entries are retained verbatim in `context/archive/SELF_IMPROVEMENT_LOOP.ar
 
 SIL remains612/1000 with unchanged categories and scope. Final proof head e9072de2392dbb44b89ad32d91fd9f16eeb11178 was pushed to main and independently fetched with0ahead/0behind and clean tracked tree. Native outgoing checks passed6/6 across the last two commits, doctor12/12, board format and SIL invariant passed, signed Ark delivery recorded, original S134 lock removed. The execution-receipt path correction is retained in reports/s134-closeout-completion.json; it does not alter the deployed application. This append binds the final receipt-only publications to this closeout; the containing final append is read back before native goal completion.
 
+## 2026-12-02 — Session 135 — Complete raw measurement across checkpoints
+
+SIL v3.0: **617 / 1000**.
+
+**Total:** 617/1000
+
+| Category | Score |
+|---|---|
+| Dev Health | 89/100 |
+| Creative Alignment | 88/100 |
+| Momentum | 82/100 |
+| Engagement | 66/100 |
+| Process Quality | 64/100 |
+| Cross-Repo Coherence | 60/100 |
+| Security Posture | 76/100 |
+| Ecosystem Integration | 20/100 |
+| Capital Efficiency | 0/100 |
+| Automation Coverage | 72/100 |
+
+ Prior612; delta+5. Intent outcome: Achieved — selected technical outcomes and authorized deployment achieved, closing publication guarded by actual readback. Proposed engineering assessments, not measured player or financial outcomes.
+
+Velocity:2selected outcomes; debt delta scoped+1 (one prior raw-coverage task resolved; two future operational improvements recorded). Unrelated backlog not recensused.
+
+- Dev Health89: complete24-season original raw measurement, CI11/11, currentStudio487/487; actual calibration misses and5historical skips retained.
+- Creative Alignment88: management-game identity and football/RNG rules preserved; no new creative direction.
+- Momentum82: two bounded outcomes and technical release verified; no broader launch claim.
+- Engagement66: diagnostic reliability supports trust; player retention unmeasured.
+- Process Quality64: independent review and negative controls caught3fixes; avoidable heading/build race and artifact admission friction remain; native timing checker unavailable.
+- Cross-Repo Coherence60: recipient-native evidence and signed transport; delivery does not prove fleet adoption.
+- Security Posture76: bounded raw traversal, fail-retaining receipts, validated archive paths/digests and scoped exception; no broad security-completion claim.
+- Ecosystem Integration20: local reporting only; no new fleet integration measured.
+- Capital Efficiency0 proof credit: token/runway attribution unmeasured.
+- Automation Coverage72: current continuous raw receipts and exact release gates verified; further harness/trust automation unselected.
+
+- [SIL:135] Future improvement — unselected: serialize build mutations against Studio artifact reads.
+- [SIL:135] Future improvement — unselected: canonical first-party CI artifact trust with immutable digests and safe extraction.
+
+Closing-record correction: the first closing Studio run was484/487 (three record failures,0skips): newest-last SIL order, exact prior DECISIONSentry preservation and the current-state archive pointer. Original raw log retained. Prior HEAD ledger bytes were restored before the new S135 append, pointers added, and native targeted24/24 controls passed unchanged. The stale status average was also reconciled to native SIL611 and the state vector regenerated. Final full closing rerun is recorded separately; no failed run was relabeled.

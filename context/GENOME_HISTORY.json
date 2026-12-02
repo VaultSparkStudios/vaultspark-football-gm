@@ -665,6 +665,23 @@
       },
       "delta": 0,
       "cause": "S134 six selected L2 outcomes and exact technical release verified at f8f11726/d144939b: comparable weekly starts, cloud"
+    },
+    {
+      "date": "2026-12-02",
+      "session": 135,
+      "total": 0,
+      "maxTotal": 25,
+      "overallStatus": "S135 two L2 outcomes and exact715/e303 technical release verified, with complete original24-season raw numeric coverage; actual calibration findings retained. reports/s135-release-acceptance.json and reports/s135-realism-acceptance.json.",
+      "lastReviewed": "2026-12-02",
+      "dimensions": {
+        "schema_alignment": 0,
+        "prompt_template_alignment": 0,
+        "derived_view_freshness": 0,
+        "handoff_continuity": 0,
+        "contradiction_density": 0
+      },
+      "delta": 0,
+      "cause": "S135 two L2 raw-integrity outcomes and exact715/e303 technical release verified. Original24-season raw receipts survive "
     }
   ]
 }

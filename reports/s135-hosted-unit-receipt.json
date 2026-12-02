@@ -1,0 +1,216 @@
+{
+  "kind": "hosted-unit-test-evidence",
+  "session": 135,
+  "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+  "generatedAt": "2026-12-02T19:56:03.859Z",
+  "scope": "Actual exact-candidate six native unit shards; workflow/required-step acceptance and browser jobs are separate. No current local all-shard green receipt claimed.",
+  "origin": {
+    "type": "hosted-ci",
+    "workflow": "CI",
+    "runId": 46945328590,
+    "attempt": 1
+  },
+  "directTapTotals": {
+    "tests": 3006,
+    "pass": 3001,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 5,
+    "todo": 0
+  },
+  "shards": [
+    {
+      "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+      "runId": 46945328590,
+      "jobId": 143691824323,
+      "name": "unit-shards (runtime)",
+      "conclusion": "success",
+      "summary": {
+        "valid": true,
+        "reason": null,
+        "tests": 1389,
+        "pass": 1389,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "rawSha256": "937d7805c127ab47531174a32434493287c7af3badf9bae881b538eca821fc00",
+      "retrieval": "Authenticated official per-job raw log; exact run/source verified first; ISO timestamp framing stripped for native TAP parser.",
+      "observedAt": "2026-12-02T19:25:23.853Z"
+    },
+    {
+      "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+      "runId": 46945328590,
+      "jobId": 143691824369,
+      "name": "unit-shards (sim:contract)",
+      "conclusion": "success",
+      "summary": {
+        "valid": true,
+        "reason": null,
+        "tests": 303,
+        "pass": 303,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "rawSha256": "1b5a9912fda6b332d5e5ede259024068f601fc60bf38a26263f12902246d2d71",
+      "retrieval": "Authenticated official per-job raw log; exact run/source verified first; ISO timestamp framing stripped for native TAP parser.",
+      "observedAt": "2026-12-02T19:55:02.587Z"
+    },
+    {
+      "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+      "runId": 46945328590,
+      "jobId": 143691824444,
+      "name": "unit-shards (long)",
+      "conclusion": "success",
+      "summary": {
+        "valid": true,
+        "reason": null,
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "rawSha256": "743efcbf951fd8d6bcdfa6753514dee076b6a333df376048a8fde40e70243836",
+      "retrieval": "Authenticated official per-job raw log; exact run/source verified first; ISO timestamp framing stripped for native TAP parser.",
+      "observedAt": "2026-12-02T19:28:00.113Z"
+    },
+    {
+      "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+      "runId": 46945328590,
+      "jobId": 143691824514,
+      "name": "unit-shards (studio)",
+      "conclusion": "success",
+      "summary": {
+        "valid": true,
+        "reason": null,
+        "tests": 487,
+        "pass": 487,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "rawSha256": "16f2e09dc3b9f310deca8a0f229370f2deac6891008425c51fdec90564f79c0c",
+      "retrieval": "Authenticated official per-job raw log; exact run/source verified first; ISO timestamp framing stripped for native TAP parser.",
+      "observedAt": "2026-12-02T19:17:21.946Z"
+    },
+    {
+      "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+      "runId": 46945328590,
+      "jobId": 143691824648,
+      "name": "unit-shards (core)",
+      "conclusion": "success",
+      "summary": {
+        "valid": false,
+        "reason": "TAP totals do not reconcile.",
+        "tests": 814,
+        "pass": 809,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 5,
+        "todo": 0
+      },
+      "rawSha256": "3e2fdab40ba7bf7e586efb9d1b318f75ab595a60f8947d9698445eb1d5d6ad7e",
+      "retrieval": "Authenticated official per-job raw log; exact run/source verified first; ISO timestamp framing stripped for native TAP parser.",
+      "observedAt": "2026-12-02T19:28:17.716Z"
+    },
+    {
+      "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+      "runId": 46945328590,
+      "jobId": 143691824730,
+      "name": "unit-shards (sim:realism)",
+      "conclusion": "success",
+      "summary": {
+        "valid": true,
+        "reason": null,
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "rawSha256": "fef25269aaf6c7956f759dfec2db860c634db8c8ab166c5fe668e281ceb87cef",
+      "retrieval": "Authenticated official per-job raw log; exact run/source verified first; ISO timestamp framing stripped for native TAP parser.",
+      "observedAt": "2026-12-02T19:27:59.856Z"
+    }
+  ],
+  "nativeReceipt": {
+    "written": false,
+    "status": "refused",
+    "reason": "Hosted core shard totals are unusable: TAP totals do not reconcile.",
+    "scope": "Native importer unchanged; skipped assertions are not relabeled as passing."
+  },
+  "skippedTestProvenance": [
+    {
+      "name": "legacy static and moving silhouettes remain exact without the new saved recipe",
+      "reason": "Preserved pre-change source available only in the implementation evidence workspace.",
+      "sourcePath": "test/player-individual-anatomy.test.js",
+      "line": 76,
+      "condition": "Skip when fs.existsSync(\".cache/individual-anatomy-before\") is false; preserved local implementation baseline not distributed in hosted checkout",
+      "priorRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "candidateRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+      "wholeTestFileByteIdenticalToPrior": true,
+      "sourceBlobSha256": "af8c6d05c7786c5c2243d4e1edf9fbdd15d8319ff7d6733231c461e64e930b31",
+      "selectedS135Outcome": false,
+      "scope": "Unchanged historical anatomy/limb/torso renderer baseline comparison; unrelated to selected raw numeric diagnostics."
+    },
+    {
+      "name": "actual static/moving surfaces change without changing the saved frame, appearance or solved poses",
+      "reason": "Immediate pre-change renderer is local evidence only.",
+      "sourcePath": "test/player-limb-contours.test.js",
+      "line": 70,
+      "condition": "Skip when fs.existsSync(\".cache/limb-contour-before/playerPortrait.js\") is false; preserved local implementation baseline not distributed in hosted checkout",
+      "priorRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "candidateRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+      "wholeTestFileByteIdenticalToPrior": true,
+      "sourceBlobSha256": "65529573e8c20140711cf2c48ec2cbf2c4d302a4fc2a03ecc31fa82ef2e0453b",
+      "selectedS135Outcome": false,
+      "scope": "Unchanged historical anatomy/limb/torso renderer baseline comparison; unrelated to selected raw numeric diagnostics."
+    },
+    {
+      "name": "legacy renderings and unspecified contour calls remain byte-identical to immediate baseline",
+      "reason": "Immediate pre-change renderer is local evidence only.",
+      "sourcePath": "test/player-limb-contours.test.js",
+      "line": 87,
+      "condition": "Skip when fs.existsSync(\".cache/limb-contour-before/playerPortrait.js\") is false; preserved local implementation baseline not distributed in hosted checkout",
+      "priorRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "candidateRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+      "wholeTestFileByteIdenticalToPrior": true,
+      "sourceBlobSha256": "65529573e8c20140711cf2c48ec2cbf2c4d302a4fc2a03ecc31fa82ef2e0453b",
+      "selectedS135Outcome": false,
+      "scope": "Unchanged historical anatomy/limb/torso renderer baseline comparison; unrelated to selected raw numeric diagnostics."
+    },
+    {
+      "name": "absent regional recipe retains exact prior frame for legacy and anatomy-only saves",
+      "reason": "Preserved previous source exists only in local implementation evidence.",
+      "sourcePath": "test/player-regional-body-shape.test.js",
+      "line": 58,
+      "condition": "Skip when fs.existsSync(\".cache/regional-body-shape-before\") is false; preserved local implementation baseline not distributed in hosted checkout",
+      "priorRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "candidateRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+      "wholeTestFileByteIdenticalToPrior": true,
+      "sourceBlobSha256": "f3cd9e4c0360c5db93d7fc4351285a91ce3830394e92571cdb77a47fd917eced",
+      "selectedS135Outcome": false,
+      "scope": "Unchanged historical anatomy/limb/torso renderer baseline comparison; unrelated to selected raw numeric diagnostics."
+    },
+    {
+      "name": "legacy static and moving renderers retain their exact saved appearance",
+      "reason": "Local preserved renderer evidence absent",
+      "sourcePath": "test/player-torso-envelope.test.js",
+      "line": 114,
+      "condition": "Skip when fs.existsSync(\".cache/torso-envelope-before\") is false; preserved local implementation baseline not distributed in hosted checkout",
+      "priorRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "candidateRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+      "wholeTestFileByteIdenticalToPrior": true,
+      "sourceBlobSha256": "19fcb7583c678e92ad10b82a93c7b58a6672b437b83b8f34c7ea1c359ae50a74",
+      "selectedS135Outcome": false,
+      "scope": "Unchanged historical anatomy/limb/torso renderer baseline comparison; unrelated to selected raw numeric diagnostics."
+    }
+  ]
+}

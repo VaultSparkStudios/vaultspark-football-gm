@@ -1,11 +1,11 @@
 # Current State
 
-## 2026-12-02 — Session 134 — Reliable weekly starts, cloud recovery and continuous evidence
+## 2026-12-02 — Session 135 — Complete raw numeric coverage across checkpoints
 
-Six selected L2 outcomes are accepted in docs/AUDIT_2026-12-02_SESSION134.json. Exact application f8f11726da8b1b4f589c5f352f8d0b0efdf3da15 (artifact d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149) is deployed to independent staging and production; the API reports the same source, database ready, schema4. Required CI11/11, staging14/14 and production14/14 passed; hosted selected flows,272 reviewed images and five-run desktop/mobile performance are verified.
+Both selected L2 outcomes are accepted in docs/AUDIT_2026-12-02_SESSION135.json. The numeric scanner resumes bounded passes without recursion, and every completed realism season retains its raw receipt before JSON serialization, including warehouse state. Restored checkpoints preserve earlier failures and missing legacy coverage remains incomplete. Gameplay and RNG rules were unchanged.
 
-The continuous24-season diagnostic completed one preserved career across six segments. Its actual report retains2 quarterback career calibration misses,17 career watch metrics, progression watch and an incomplete12M-node numeric scan. Sample completion does not establish complete numeric integrity or universal calibration.
+The fresh continuous24-season diagnostic retains complete original raw coverage, with numeric integrity pass. Its longest raw scan inspected 13119047 nodes in at most 2 passes. Actual calibration findings remain in the unchanged native report; full coverage is separate from universal realism.
 
-The authoritative session narrative and proof scopes are in [LATEST_HANDOFF](LATEST_HANDOFF.md). Current project health remains yellow/public-unlaunched; email delivery, founder launch approval and lifecycle steps are separate. No new creative direction or launch transition was made.
+Exact application 715f3d767fac995cce973c48c150f0ff8fa15b1c, artifact e3035b55ee3a80673559c20688fb324eca346496c77ead77eaf88b6c8f158d06, is verified on independent staging and production; backend source matches with schema4 ready. CI11/11, hosted3001pass/5historicalskip/0fail, current Studio487/487,218 reviewed images and three-run hosted lab performance are distinct evidence scopes. See context/LATEST_HANDOFF.md and reports/s135-release-acceptance.json. Public launch, email delivery, player retention and financial outcomes remain separate.
 
-History: context/archive/CURRENT_STATE_BEFORE_S134.md and context/archive/CURRENT_STATE.archive.md.
+Prior session narrative retained verbatim in context/archive/CURRENT_STATE_BEFORE_S135.md.

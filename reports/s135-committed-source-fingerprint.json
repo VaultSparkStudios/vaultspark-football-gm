@@ -1,0 +1,163 @@
+{
+  "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+  "digest": "1ffa6698060ee4b77e2db8b033665a098ee33e0f990ce6d0e4eb19a6516867e6",
+  "files": 396,
+  "workingTreeByteDifferences": [
+    {
+      "file": "src/adapters/persistence/browserSaveStore.js",
+      "lineEndingsOnly": true,
+      "committedSha256": "ec8f692dbf53e14e20bcd675138984f0f7f99991a565bd66f73fe4315e43d342",
+      "localSha256": "b41e37dfaf8cc7328efa603ac05aacddf4b7fbad1be3f98954b42e67dda81353"
+    },
+    {
+      "file": "src/adapters/persistence/fileSaveStore.js",
+      "lineEndingsOnly": true,
+      "committedSha256": "e23c03418c7278e8083cbe217363c12799fdfd038360361e507032e5d28c2921",
+      "localSha256": "c068e5476f3a7e4e5de5a4c657bd71510674a176ea499ce059f872b8db1e8d23"
+    },
+    {
+      "file": "src/data/pfrAdapter.js",
+      "lineEndingsOnly": true,
+      "committedSha256": "11ee1d1cbe19d969425dbcffa056990b87d2faf5f3002be94fbcf985602963ac",
+      "localSha256": "1813bc06622043df34c7ba1c5694c0e395e1f685a6f3223e4853c4af857fb109"
+    },
+    {
+      "file": "src/data/scripts/pfrEtl.js",
+      "lineEndingsOnly": true,
+      "committedSha256": "26a101c84d8985961238b0c27414059615497cc90c45fd3f9f98adeb3c3bb5cf",
+      "localSha256": "9981c85f51dbdf8a95c3c523c7cf66e6c66427ffd9457bd7eb5eb88313569f74"
+    },
+    {
+      "file": "src/domain/teamLabel.js",
+      "lineEndingsOnly": true,
+      "committedSha256": "3fd9f4306747ff9d5bfd0a823305f92fc027eac943a037d39c902f180be760df",
+      "localSha256": "40b964d54436a4fc91afb83715a7fc866488fed172f5fd1d633cd7974996173c"
+    },
+    {
+      "file": "src/engine/depthChartUsage.js",
+      "lineEndingsOnly": true,
+      "committedSha256": "6137615931198349196ee514370eee3888cddcd50132e1b09e22f75a705471fb",
+      "localSha256": "7a6022425e0f801c8cf2778957a66c27f41230099b43bcadc650b37723888ee1"
+    },
+    {
+      "file": "src/engine/leagueSimulator.js",
+      "lineEndingsOnly": true,
+      "committedSha256": "897d1636373901ffe38ce5fe52517db00c6488b785e2237305b9cb1dc6970c57",
+      "localSha256": "a0829b9e01a34e7a398ba4f5925ccc033eae9526ce48f808802a663740e3c29f"
+    },
+    {
+      "file": "src/index.js",
+      "lineEndingsOnly": true,
+      "committedSha256": "c08ca0e92173d9123dc215c3316815a0a6b4e6c4c60093875094f55c49ae64b4",
+      "localSha256": "d764b521e6f650456fa0a4fb2bf6dc34776b045fcf0248b6add95461db9a804f"
+    },
+    {
+      "file": "src/runtime/applyLeagueSetup.js",
+      "lineEndingsOnly": true,
+      "committedSha256": "eebd589cca8c675da7ccd59d2a15022df93589720fac0790196129a5f3f985d5",
+      "localSha256": "410854945d44669069b7687f73f630337643c6284005c99aa6d077cfebf614d9"
+    },
+    {
+      "file": "src/runtime/architectLedger.js",
+      "lineEndingsOnly": true,
+      "committedSha256": "5becde66a0333294a2001a1cea294c8811e3edb3bb3bad01f839f57f78eebd85",
+      "localSha256": "865e1b823679b343e504ba2e1f161092286bc5a3d0a3fb29de723cef6031b24a"
+    },
+    {
+      "file": "src/runtime/bootstrap.js",
+      "lineEndingsOnly": true,
+      "committedSha256": "b002a4158f3343f31d90e675a893f8bb022406e646faedcf273c27a2e2878d0a",
+      "localSha256": "6c2c086fe550618c226888998b6c112d481621541aa2fdbe1e56ca94e6aff07b"
+    },
+    {
+      "file": "src/runtime/multiplayerSession.js",
+      "lineEndingsOnly": true,
+      "committedSha256": "834151078c7990d52fbcdd4f203527b991939b7aa86f5a42dc39ca50acdb55a7",
+      "localSha256": "83edf347a528230f71c533cf18564350129554a3d0a551f564a52ed45a145ef2"
+    },
+    {
+      "file": "src/runtime/persistence.js",
+      "lineEndingsOnly": true,
+      "committedSha256": "d40c7a542a352588959f724584862aa909d741bf0e7abb24de15a142e72847e7",
+      "localSha256": "fd5e978e9f40995d20a92dbc2c7f4a708fa1e9ff666ede002590e4fadc29d757"
+    },
+    {
+      "file": "src/runtime/profileLoader.js",
+      "lineEndingsOnly": true,
+      "committedSha256": "601d23b80074f0af6f9f1a1d4019f4746aa45c94853433c3acbe869f3bc4b781",
+      "localSha256": "7984d0270aa2ad8dee2dea7e8761d41d60c9d10f5b69afdc1f2ceccd6559497b"
+    },
+    {
+      "file": "src/runtime/saveStore.js",
+      "lineEndingsOnly": true,
+      "committedSha256": "90741f8ba16e45f123c8aab1840150443b113d7dd17c1ea54c052bcd1315cb86",
+      "localSha256": "9cbccee481afa3a2ed5b72801ad89d6ac035360b1e61bbeb792294d08f58363c"
+    },
+    {
+      "file": "src/runtime/snapshotMigration.js",
+      "lineEndingsOnly": true,
+      "committedSha256": "973e583b9d43e680757c80a521e18bc302ae959ee35018f9db9ebb30ba0d1481",
+      "localSha256": "46894a2b069fb4ce3c2b54ecb1717ee893c5e9cd5d485de95f7f6bd587cb3c00"
+    },
+    {
+      "file": "src/runtime/weekResultProjection.js",
+      "lineEndingsOnly": true,
+      "committedSha256": "89ddf5d63abb22222d3a0a86cb3a234b122f06d9c69b22ccb5daa97a3838b983",
+      "localSha256": "54f8dc1512afbd6dcc1dc46d8e3b884faafe9f17357444636ff026203bc67117"
+    },
+    {
+      "file": "src/sport/football/rules.js",
+      "lineEndingsOnly": true,
+      "committedSha256": "64fef4a35a808ee4ca33f504b5ff774ee08b24803a3157ca167d419a0af87de1",
+      "localSha256": "334b007f5f991bb44c9f2355b1fcd9ad443605ed2d7f939613b2f6772ccc67ad"
+    },
+    {
+      "file": "src/stats/realismCalibrator.js",
+      "lineEndingsOnly": true,
+      "committedSha256": "e9d51c5555059430201a8fd31dabee7eb71b75f895f754cdbffe64afb5c17d58",
+      "localSha256": "c7b747175495c06191ecc27add45fbb25ebea64dc1c9872614559c0061f0bb32"
+    },
+    {
+      "file": "src/utils/rng.js",
+      "lineEndingsOnly": true,
+      "committedSha256": "12b630dea99627b266aef906d5344ba17ce77316b336ca2dab113c655d41d089",
+      "localSha256": "f6a657984fd920ab21f879a41d82d44ca35026b9aacac3f4ac8f69f402979b8e"
+    },
+    {
+      "file": "public/lib/mobileNavigation.js",
+      "lineEndingsOnly": true,
+      "committedSha256": "a563a6432cd9f387fccc9ec8a55606889362355261b48e778d72f7abfe82980f",
+      "localSha256": "97da5c63ccaa16ea140ad4ed4dc5c4f695d429264e54043595f1ec537c870b61"
+    },
+    {
+      "file": "public/lib/playerPortraitFace.js",
+      "lineEndingsOnly": true,
+      "committedSha256": "4ce1948454a0c2dce47d71d28bc18d2d1788750d19d2331fafa5d5e53116faf7",
+      "localSha256": "5dc09d6bdfbd474a8aa01c1950ae8b843d32d313520028496d2e6ac75f03c223"
+    },
+    {
+      "file": "public/lib/playerSideAppearance.js",
+      "lineEndingsOnly": true,
+      "committedSha256": "1430931336bca32de1221275152cedf59189bcab07268b2be6a4b53739e51e30",
+      "localSha256": "6fe363c14175e3857739f5ea7df8f6044909f2a1bc3806a22f22d8e1543d6c60"
+    },
+    {
+      "file": "public/lib/postCommitHydration.js",
+      "lineEndingsOnly": true,
+      "committedSha256": "7bf28b18ec26dc059ae17537a00566a2efe3684558ad0b989ab34a69f7f62bfe",
+      "localSha256": "14fa8311e110fcb89217ce0343619c8d797d55309034c8bae08863f92e21cbae"
+    },
+    {
+      "file": "public/lib/structuredHair.js",
+      "lineEndingsOnly": true,
+      "committedSha256": "9022287ee0d777c9459607719fa3aabb1addd4cc3445ed5ea2831bedb8f7e755",
+      "localSha256": "ce4e9f616ff7018d777fd84c23f9440d5103d682fc5c8e646c430acc4a9a5ea1"
+    },
+    {
+      "file": "public/lib/teamDisplay.js",
+      "lineEndingsOnly": true,
+      "committedSha256": "adf9834822fb376d8324eba63177071ca3458e79b85d386677179bea87af1595",
+      "localSha256": "27ea4d04c2c09fe6baf3cd4e7c36e3486e3225911958e6171ed1014cbc9187a8"
+    }
+  ]
+}

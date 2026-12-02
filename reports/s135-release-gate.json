@@ -1,0 +1,28 @@
+{
+  "session": 135,
+  "evaluatedAt": "2026-12-02T20:50:07.501Z",
+  "action": "authorized routine technical promotion",
+  "verdict": "VERIFIED_EXECUTED_TECHNICAL_RELEASE",
+  "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+  "artifactDigest": "e3035b55ee3a80673559c20688fb324eca346496c77ead77eaf88b6c8f158d06",
+  "authorization": "Founder explicitly authorized direct main publication and full staging/production deployment as part of arc.",
+  "checks": {
+    "exactCandidateCi": "reports/s135-ci-accepted.json",
+    "nativeWorkflowGates": "reports/s135-frontend-release.json",
+    "staging": "reports/s135-staging-provenance.json",
+    "production": "reports/s135-production-provenance.json",
+    "backend": "reports/s135-backend-release.json",
+    "pixels": "docs/visual-qa/LATEST.json",
+    "performance": "docs/performance/LATEST.json",
+    "rollback": "reports/s135-release-rollback.json"
+  },
+  "timing": {
+    "rollbackObservedAt": "2026-12-02T20:33:25.790Z",
+    "publicationStep": "success"
+  },
+  "scope": "Post-execution verification of actual workflow gates and release evidence; not a backdated preflight or public/lifecycle launch authorization.",
+  "remainingArcAcceptance": [
+    "Original24-season checkpoint coverage terminal acceptance",
+    "Canonical closing publication, review, signed impact and hygiene"
+  ]
+}

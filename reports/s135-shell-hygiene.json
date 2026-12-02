@@ -1,0 +1,12 @@
+{
+  "running": 0,
+  "trackedClosed": 14,
+  "stage": "Before containing publication",
+  "trackedStarted": 14,
+  "activeOwnedRoots": 0,
+  "survivingObservedDescendants": 0,
+  "scope": "All retained harness handles terminal and own current s135 process roots/previously enumerated descendants absent. Original ephemeral full launch count unmeasured; no arbitrary user process stopped.",
+  "observedAt": "2026-12-02T21:33:53.5628921Z",
+  "session": 135,
+  "observedDescendantsClosed": 8
+}

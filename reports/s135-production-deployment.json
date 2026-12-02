@@ -1,0 +1,24 @@
+{
+  "session": 135,
+  "observedAt": "2026-12-02T20:48:58.021Z",
+  "project": "franchise-architect-football",
+  "currentDeployment": {
+    "id": "15ec20c2-71ca-4afa-8a5d-d4ccb0d20b52",
+    "url": "https://15ec20c2.franchise-architect-football.pages.dev",
+    "environment": "production",
+    "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+    "status": "success",
+    "createdAt": "2026-12-02T20:47:28.045064Z"
+  },
+  "rollbackDeployment": {
+    "id": "40aa72d5-74ac-45b0-bc26-ce578ddd30cb",
+    "url": "https://40aa72d5.franchise-architect-football.pages.dev",
+    "environment": "production",
+    "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+    "status": "success",
+    "createdAt": "2026-12-02T06:14:18.977356Z"
+  },
+  "verified": true,
+  "independentProvenance": "reports/s135-production-provenance.json",
+  "scope": "Read-only provider identity and retained prior successful deployment; actual same-origin HTTP artifact checks remain separate."
+}

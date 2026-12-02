@@ -1,0 +1,106 @@
+{
+  "session": 135,
+  "kind": "technical-release-acceptance",
+  "observedAt": "2026-12-02T20:48:37.182Z",
+  "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+  "artifactDigest": "e3035b55ee3a80673559c20688fb324eca346496c77ead77eaf88b6c8f158d06",
+  "technicalReleaseVerified": true,
+  "authority": {
+    "schemaVersion": "1.0",
+    "kind": "unified-release-authority",
+    "observedAt": "2026-12-02T20:48:36.946Z",
+    "status": "verified",
+    "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+    "publicationRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+    "publicationDelta": null,
+    "artifactFingerprint": {
+      "algorithm": "sha256",
+      "digest": "e3035b55ee3a80673559c20688fb324eca346496c77ead77eaf88b6c8f158d06"
+    },
+    "identities": {
+      "staging": {
+        "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+        "artifactDigest": "e3035b55ee3a80673559c20688fb324eca346496c77ead77eaf88b6c8f158d06"
+      },
+      "production": {
+        "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+        "artifactDigest": "e3035b55ee3a80673559c20688fb324eca346496c77ead77eaf88b6c8f158d06"
+      },
+      "visual": {
+        "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+        "artifactDigest": "e3035b55ee3a80673559c20688fb324eca346496c77ead77eaf88b6c8f158d06"
+      },
+      "performance": {
+        "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+        "artifactDigest": "e3035b55ee3a80673559c20688fb324eca346496c77ead77eaf88b6c8f158d06"
+      }
+    },
+    "checks": [
+      {
+        "name": "staging verifier green",
+        "ok": true
+      },
+      {
+        "name": "production verifier green",
+        "ok": true
+      },
+      {
+        "name": "visual pixels reviewed",
+        "ok": true
+      },
+      {
+        "name": "hosted performance green",
+        "ok": true
+      },
+      {
+        "name": "one exact deployable source revision",
+        "ok": true
+      },
+      {
+        "name": "production source is candidate or verified receipt-only descendant",
+        "ok": true
+      },
+      {
+        "name": "one exact artifact fingerprint",
+        "ok": true
+      }
+    ],
+    "evidenceVerified": true,
+    "launchReady": false,
+    "blockerCodes": [
+      "email-delivery-unverified",
+      "founder-approval-unverified",
+      "lifecycle-authority-unverified"
+    ],
+    "backendAuthority": {
+      "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+      "verifiedAt": "2026-12-02T20:24:02.085Z",
+      "note": "Backend runtime is independently attested and is not collapsed into the static artifact identity."
+    },
+    "receipts": {
+      "stagingSha256": "7a88a78aabd4f8522b4c88fe60a8682516be89174279113771ee6b2671b22aa6",
+      "productionSha256": "234145612bc851ea0c1f0c28859c3be4ea9ee6787861d35c978d5955947c8cd2",
+      "visualSha256": "ce0337eceae8ea008f3d7fbda8ce24c0b95713c1066f0f5aa86a61f40d2e5361",
+      "performanceSha256": "caa7c02673527f37f880b3599ef2852b7857ffddae232997a8661feeafffaca7"
+    },
+    "receiptSha256": "e80dc3819640c994ea16ef1fe7b5ea7935472c5263f09800f018c4175caf8e41"
+  },
+  "ci": "reports/s135-ci-accepted.json",
+  "unitEvidence": "reports/s135-hosted-unit-receipt.json",
+  "frontend": "reports/s135-frontend-release.json",
+  "stagingProvenance": "reports/s135-staging-provenance.json",
+  "productionProvenance": "reports/s135-production-provenance.json",
+  "stagingBehavior": "reports/s135-staging-browser-integrity.json",
+  "productionBehavior": "reports/s135-production-browser-integrity.json",
+  "backend": "reports/s135-backend-release.json",
+  "visualReceipt": "docs/visual-qa/LATEST.json",
+  "performanceReceipt": "docs/performance/LATEST.json",
+  "rollback": "reports/s135-release-rollback.json",
+  "remainingArcAcceptance": [
+    "Canonical closeout, final independent review, guarded publication, signed impact and hygiene"
+  ],
+  "scope": "This invocation exact application deployment verified; no universal calibration, retention, financial, lifecycle or public-launch inference.",
+  "productionDeployment": "reports/s135-production-deployment.json",
+  "rollbackRegistry": "reports/s135-backend-rollback.json",
+  "continuousSampleAcceptance": "reports/s135-realism-acceptance.json"
+}

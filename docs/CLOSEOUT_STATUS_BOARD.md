@@ -1,49 +1,48 @@
-<!-- generated-by: scripts/render-closeout-board.mjs v1.1 -->
-<!-- generated-at: 2026-12-02 (Session 134 closeout) -->
+<!-- generated-by: scripts/render-closeout-board.mjs v1.0 -->
+<!-- generated-at: 2026-12-02 (Session 135 closeout) -->
 
 # Closeout Status Board — Franchise Architect: Football
 
 ```
-╔══ SESSION CLOSEOUT · Franchise Architect: Football · S134 ═════╗
-║  Date: 2026-12-02  ·  SIL: 612/1000  ·  Velocity: 4 →            ║
+╔══ SESSION CLOSEOUT · Franchise Architect: Football · S135 ═════╗
+║  Date: 2026-12-02  ·  SIL: 617/1000  ·  Velocity: 2 ↑ net+1 sco  ║
 ║  Mode: BUILDER  ·  Agent: codex                                  ║
-║  Autopilot: proven (S134)                                        ║
 ║  Live:  preview  →  https://playfranchisearchitect.com/          ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ WHAT SHIPPED · last 5 commits ═══════════════════════════════╗
+║  ✓ fix: preserve closed-session authority during active arc      ║
+║  ✓ fix: preserve raw realism integrity across bounded checkpoin  ║
+║  ✓ chore(closeout): bind final S134 publication receipts         ║
+║  ✓ chore(proof): record final S134 currency and closeout checks  ║
 ║  ✓ chore(closeout): finalize S134 delivery and retain native ex  ║
-║  ✓ [SIL] S134 closeout: six outcomes and verified technical rel  ║
-║  ✓ [S134] Record current local acceptance and pending release w  ║
-║  ✓ [S134] Comparable weekly challenges, compressed cloud saves   ║
-║  ✓ [S133] Recover final release closeout record and verificatio  ║
 ╚════════════════════════════════════════════════════════════════╝
-╔══ SCORES · SIL 612/1000 ═══════════════════════════════════════╗
-║    Dev Health         88   █████████░                            ║
+╔══ SCORES · SIL 617/1000 ═══════════════════════════════════════╗
+║    Dev Health         89   █████████░                            ║
 ║    Alignment          88   █████████░                            ║
 ║    Momentum           82   ████████░░                            ║
 ║    Engagement         66   ███████░░░                            ║
-║    Process Qual       66   ███████░░░                            ║
-║    Coherence          58   ██████░░░░                            ║
-║    Security           74   ███████░░░                            ║
+║    Process Qual       64   ██████░░░░                            ║
+║    Coherence          60   ██████░░░░                            ║
+║    Security           76   ████████░░                            ║
 ║    Ecosystem          20   ██░░░░░░░░                            ║
 ║    Capital            0    ░░░░░░░░░░                            ║
-║    Automation         70   ███████░░░                            ║
+║    Automation         72   ███████░░░                            ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ WRITE-BACK STATUS ═══════════════════════════════════════════╗
-║  · context/CURRENT_STATE.md                                      ║
-║  · context/TASK_BOARD.md                                         ║
-║  · context/LATEST_HANDOFF.md                                     ║
-║  · logs/WORK_LOG.md                                              ║
-║  · context/DECISIONS.md                                          ║
-║  · context/SELF_IMPROVEMENT_LOOP.md                              ║
+║  ✓ context/CURRENT_STATE.md                                      ║
+║  ✓ context/TASK_BOARD.md                                         ║
+║  ✓ context/LATEST_HANDOFF.md                                     ║
+║  ✓ logs/WORK_LOG.md                                              ║
+║  ✓ context/DECISIONS.md                                          ║
+║  ✓ context/SELF_IMPROVEMENT_LOOP.md                              ║
 ║  · docs/CREATIVE_DIRECTION_RECORD.md                             ║
-║  · context/TRUTH_AUDIT.md                                        ║
+║  ✓ context/TRUTH_AUDIT.md                                        ║
 ║  ✓ context/PROJECT_STATUS.json                                   ║
-║  · agent memory (~/.claude/projects/<slug>/memory/)              ║
+║  ✓ agent memory (~/.codex or ~/.claude project memory)           ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ GIT STATUS ══════════════════════════════════════════════════╗
-║  Changes: 1 files  ·  M:1 A:0 D:0 ?:0                            ║
-║  Ahead: 1  ·  Behind: 0                                          ║
+║  Changes: 275 files  ·  M:19 A:0 D:0 ?:256                       ║
+║  Ahead: 0  ·  Behind: 0                                          ║
 ║  Branch: main                                                    ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ DEPLOYMENT ══════════════════════════════════════════════════╗
@@ -53,18 +52,16 @@
 ╔══ POST-SESSION SIGNALS ════════════════════════════════════════╗
 ║  Doctor:        12/12                                            ║
 ║  Compliance:    37/37                                            ║
-║  Tests:         ⛔ suite RED — 2990/2995 assertions (2026-12-02T  ║
-║  Validation:    changed-fresh                                    ║
-║  IGNIS:         0d ago                                           ║
-║  Truth:         S134 exact technical release verified; actual24  ║
-║  Sanitization:  0d ago                                           ║
-║  shells:        5 started · 5 closed · 0 running                 ║
+║  Tests:         441/441 · STALE                                  ║
+║  IGNIS:         1d ago                                           ║
+║  Truth:         S135 complete original24-season raw coverage an  ║
+║  Sanitization:  1d ago                                           ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ NEXT SESSION ════════════════════════════════════════════════╗
-║  (no genius cache — run `node scripts/cache-genius-list.mjs`)    ║
+║  #1: Latest audit exhausted; run /audit for a fresh live-code p  ║
+║      Latest audit has no open ranked items; run /audit for a ne  ║
+║      ↳ node scripts/ops.mjs genius-list                          ║
 ╚════════════════════════════════════════════════════════════════╝
 ```
 
-*Generated by `scripts/render-closeout-board.mjs v1.1`*
-
-Evidence scope: current recipient Studio487/487 passed. The strict raw-suite badge retains2990/2995 because5 historical baseline-conditional cases were skipped, with0 executed failures. No full raw green receipt is claimed. Shell totals cover the enumerated final tracked closeout set; earlier historical start count is unmeasured. Native execution used recipient phases because the owner generic autopilot refuses foreign mutation. Continuous24 sampling completed; numeric scan coverage and two QB career misses remain findings.
+*Generated by `scripts/render-closeout-board.mjs v1.0`*

@@ -1,14 +1,14 @@
 <!-- generated-by: scripts/render-startup-brief.mjs v3.1 -->
-<!-- generated-at: 2026-12-02 (Session 134 closeout) -->
+<!-- generated-at: 2026-12-02 (Session 135 closeout) -->
 <!-- fast-boot-valid-until: next session if within 24h -->
 <!-- brief-coherent: true -->
 <!-- lifecycle-authority-fingerprint: 06c3f662e849c4b7 -->
-<!-- genius-authority-fingerprint: b626d3ffffb36dab -->
-<!-- session-authority: committed=S134 · SIL=S134 · status=S134 · handoff=S134; divergent=false -->
+<!-- genius-authority-fingerprint: b80a53e3245820aa -->
+<!-- session-authority: committed=S135 · SIL=S135 · status=S135 · handoff=S135; divergent=false -->
 
 # Startup Brief — Franchise Architect: Football
 
-> **Fast-boot brief** — generated at Session 134 closeout · 2026-12-02.
+> **Fast-boot brief** — generated at Session 135 closeout · 2026-12-02.
 > Valid for next session if started within 24h. For sessions >24h later, load context files fresh (start.md §3).
 
 ---
@@ -17,12 +17,12 @@
 ╔════════════════════════════════════════════════════════════════╗
 ║  🎮 FRANCHISE ARCHITECT: FOOTBALL                                ║
 ║  game · deployed/public-unlaunched · FORGE                       ║
-║  Session 135 · 2026-12-02 · BUILDER MODE                         ║
+║  Session 136 · 2026-12-02 · BUILDER MODE                         ║
 ║  Owner: VaultSpark Studios                                       ║
 ╚════════════════════════════════════════════════════════════════╝
 
-╔══ LAST SESSION (S134) - WHAT SHIPPED ══════════════════════════╗
-║  Fresh S134 arc:6/6 selected outcomes, required CI11/11, actual  ║
+╔══ LAST SESSION (S135) - WHAT SHIPPED ══════════════════════════╗
+║  Fresh S135 full arc:2/2L2 outcomes, complete24-season raw evid  ║
 ║  Tests Unverified for this session                               ║
 ║  Deploy —                                                        ║
 ╚════════════════════════════════════════════════════════════════╝
@@ -34,62 +34,61 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ PROJECT PROFILE ═════════════════════════════════════════════╗
-║  Profile · game · cache stale 64d · refresh required             ║
+║  Profile · game · FB · arch=— · top-axis=—                       ║
 ║  ✓ Lifecycle authority · local FORGE · registry FORGE            ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ SCORE ═══════════════════════════════════════════════════════╗
 ║                                                                  ║
-║    612/1000   ██████████████░░░░░░░░░░   61%                     ║
-║    SIL v3.0  ·  Avg3: 598.7  ·  Velocity 4→                      ║
+║    617/1000   ██████████████░░░░░░░░░░   62%                     ║
+║    SIL v3.0  ·  Avg3: 611  ·  Velocity 2→                        ║
 ║    Active 0d · closeout 0d · source: newest SIL/status/handoff   ║
 ║    Trend  ▁▁▁▁▁  →  (last 5 sessions)                            ║
 ║                                                                  ║
 ║    Category         Score  Bar        Spark   Δ                  ║
 ║    ─────────────── ────── ────────── ──────── ─                  ║
-║    Dev Health        88    █████████░  —        →                ║
-║    Alignment         88    █████████░  —        →                ║
-║    Momentum          82    ████████░░  —        →                ║
-║    Engagement        66    ███████░░░  —        →                ║
-║    Process Qual      66    ███████░░░  —        →                ║
-║    Coherence         58    ██████░░░░  ········ →                ║
-║    Security          74    ███████░░░  ········ →                ║
+║    Dev Health        89    █████████░  ▇        →                ║
+║    Alignment         88    █████████░  ▇        →                ║
+║    Momentum          82    ████████░░  ▆        →                ║
+║    Engagement        66    ███████░░░  ▅        →                ║
+║    Process Qual      64    ██████░░░░  ▅        →                ║
+║    Coherence         60    ██████░░░░  ········ →                ║
+║    Security          76    ████████░░  ········ →                ║
 ║    Ecosystem         20    ██░░░░░░░░  ········ →                ║
 ║    Capital            0    ░░░░░░░░░░  ········ →                ║
-║    Automation        70    ███████░░░  ········ →                ║
+║    Automation        72    ███████░░░  ········ →                ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
-╔══ WHERE WE LEFT OFF  ·  Session 134 ═══════════════════════════╗
-║  Shipped:  S134 six selected L2 outcomes and exact technical re  ║
+╔══ WHERE WE LEFT OFF  ·  Session 135 ═══════════════════════════╗
+║  Shipped:  S135 two L2 raw-integrity outcomes and exact715/e303  ║
 ║  Tests: Unverified for this session                              ║
-║  Deploy: Exact f8/d144 frontend staging/production and f8 API v  ║
+║  Deploy: Exact715/e303 staging/production and715backend/schema4  ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ CONTEXT METER ═══════════════════════════════════════════════╗
-║  ✓  █░░░░░░░░░░░░░░░░░░░░░░░    5% used                          ║
-║     13,912 / 272,000 tok  ·  codex/codex-272k  ·  measured+heur  ║
-║     ~6,956 tok/turn  ·  cache 50%  ·  33 turns to compact        ║
+║  ✓  █░░░░░░░░░░░░░░░░░░░░░░░    4% used                          ║
+║     39,967 / 1,000,000 tok  ·  codex  ·  heuristic-stale         ║
 ║     Verdict: CONTINUE                                            ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ SIGNALS ═════════════════════════════════════════════════════╗
 ║  ⚠ Tests STALE · current unverified; historical 441/441          ║
 ║  (2026-11-13)                                                    ║
-║  ✓  Velocity      4   ·  Debt: ↑                                 ║
+║  ✓  Velocity      2   ·  Debt: ↑                                 ║
 ║  ⚠  Runway        not tracked                                    ║
 ║  ✓  Context age   0d                                             ║
-║  ✓  IGNIS         42375 FORGE  ·  0d old                         ║
-║  ⛔  Truth         S134 exact technical release verified; actual  ║
+║  ✓  IGNIS         42204 FORGE  ·  0d old                         ║
+║  ⛔  Truth         S135 two L2 outcomes and exact715/e303 techni  ║
 ║  ✓  Compliance   37/37 (100%) · status source                    ║
 ║  ✓  Genome dims   all stable  (0/25)                             ║
-║  ✓  Entropy       0.172  (healthy)                               ║
+║  ✓  Entropy       0.177  (healthy)                               ║
 ║  ✓  CDR           no gap detected                                ║
 ║  ✓  Patterns      no recurring pressure detected                 ║
 ║  ✓  Templates     v3.3 aligned                                   ║
 ║  —  Revenue sig.  prelaunch · not applicable                     ║
 ║  ✓  Deploy gaps   no gaps (run: ops deploy-gaps)                 ║
-║  ⛔  Doctor        9/12 (75%)  ·  3 failing                       ║
+║  ✓  Doctor        12/12 (100%)  ·  2026-12-02  ✓                 ║
 ║  ✓  Cost          Max flat-rate · $0.00/7d notional · no alarm   ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -107,25 +106,25 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ MOMENTUM METER ══════════════════════════════════════════════╗
-║  Velocity:   ▁▁▁▁▁  4→  (last 5 sessions)                        ║
+║  Velocity:   ▁▁▁▁▁  2→  (last 5 sessions)                        ║
 ║  Intent:     80% achieved last 5                                 ║
-║  Streak:     — (last intent not achieved)                        ║
+║  Streak:     ✓ 1 consecutive achieved-intent session             ║
+╚════════════════════════════════════════════════════════════════╝
+
+╔══ SIL FORECAST (next session) ═════════════════════════════════╗
+║  Projected:  613/1000  (↓4 vs current 617)                       ║
+║  At-risk:    Momentum Δ-3                                        ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ GENIUS HIT LIST ═════════════════════════════════════════════╗
-║  ✓ cache source: AUDIT_2026-12-02_SESSION135.json                ║
-║                                                                  ║
-║  #1 · 🔥 · bounded-raw-integrity                                 ║
-║  Complete raw numeric scans in bounded, cycle-safe passes        ║
-║                                                                  ║
-║  #2 · 🔥 · checkpoint-raw-coverage                               ║
-║  Carry raw integrity coverage through every realism checkpoint   ║
-║                                                                  ║
+║  ✓ queue exhausted · source: AUDIT_2026-12-02_SESSION135.json    ║
+║  Closed: 2 · Open: 0                                             ║
+║  All 2 live-premise-verified audit items are done.               ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ```
 
 ---
 
-*Generated by `scripts/render-startup-brief.mjs v3.1` · Session 134 closeout · 2026-12-02*
+*Generated by `scripts/render-startup-brief.mjs v3.1` · Session 135 closeout · 2026-12-02*
 *Run `node scripts/ops.mjs doctor` for live health check · `node scripts/ops.mjs genius-list` to refresh hit list*

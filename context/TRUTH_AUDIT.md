@@ -1,3 +1,8 @@
+Overall status: S135 two L2 outcomes and exact715/e303 technical release verified, with complete original24-season raw numeric coverage; actual calibration findings retained. reports/s135-release-acceptance.json and reports/s135-realism-acceptance.json.
+Last reviewed: 2026-12-02
+
+<!-- Earlier summaries and entries below are retained verbatim as history. -->
+
 Overall status: S134 exact technical release verified; actual24-season report retained with calibration/numeric gaps. See reports/s134-release-acceptance.json and reports/s134-realism-acceptance.json.
 Last reviewed: 2026-12-02
 
@@ -124,3 +129,11 @@ The actual continuous24-season sample is complete and source/baseline/archive li
 ---
 
 Older entries are retained verbatim in `context/archive/TRUTH_AUDIT.archive.md`. Nothing is summarised or removed on the way; the live file holds the working set only (newest 10 entries), so a reader does not pay for the whole project's history to learn what is true this week.
+
+## 2026-12-02 — Session 135 — Original raw coverage and exact release
+
+Both selected L2 outcomes shipped against this invocation's acceptance. Raw coverage is complete for24continuous seasons, numeric integrity pass; maximum13119047nodes/2passes. This is original pre-serialization evidence, not a scan of lossy reconstructed snapshots. Actual native calibration summary:{"season":{"onTarget":44,"watch":0,"outOfRange":0},"career":{"onTarget":44,"watch":17,"outOfRange":2},"progression":"watch","numericIntegrity":"pass"}.
+
+Exact715/e303 staging and production14/14, backend715/schema4, CI11/11, hosted3001pass5historicalskip0fail, nativeStudio487/487,218scoped pixel reviews and3-run lab performance are separate proved scopes. Strict full-green importer refusal, original heading/build-race failures, limited thumbnail scope, archive exception and unavailable native timing checker remain explicit. No local full-cache relabeling, public launch, player outcome or fleet adoption inferred.
+
+Closing-record correction: the first closing Studio run was484/487 (three record failures,0skips): newest-last SIL order, exact prior DECISIONSentry preservation and the current-state archive pointer. Original raw log retained. Prior HEAD ledger bytes were restored before the new S135 append, pointers added, and native targeted24/24 controls passed unchanged. The stale status average was also reconciled to native SIL611 and the state vector regenerated. Final full closing rerun is recorded separately; no failed run was relabeled.

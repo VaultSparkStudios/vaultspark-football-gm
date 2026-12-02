@@ -1,0 +1,105 @@
+{
+  "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+  "artifactDigest": "e3035b55ee3a80673559c20688fb324eca346496c77ead77eaf88b6c8f158d06",
+  "observedAt": "2026-12-02T20:48:23.750Z",
+  "scope": "Actual hosted modules and existing diagnostics renderer; controlled raw corruption/legacy fixtures, not a simulated career or visual review.",
+  "passed": true,
+  "configurations": [
+    {
+      "width": 1440,
+      "theme": "dark",
+      "multiPass": 22,
+      "lateCorruption": {
+        "path": "statBook.warehouse.late",
+        "kind": "NaN"
+      },
+      "cases": [
+        {
+          "expected": "fail",
+          "table": "PhaseStatusNumbersIssuesTruncatedSamplesourcepass00nononesimulatedfail811nostatBook.warehouse.late:NaN"
+        },
+        {
+          "expected": "incomplete",
+          "table": "PhaseStatusNumbersIssuesTruncatedSamplesourcepass00nononesimulatedincomplete00yesnone"
+        },
+        {
+          "expected": "pass",
+          "table": "PhaseStatusNumbersIssuesTruncatedSamplesourcepass00nononesimulatedpass10nonone"
+        }
+      ],
+      "invalidRefused": true
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "multiPass": 22,
+      "lateCorruption": {
+        "path": "statBook.warehouse.late",
+        "kind": "NaN"
+      },
+      "cases": [
+        {
+          "expected": "fail",
+          "table": "PhaseStatusNumbersIssuesTruncatedSamplesourcepass00nononesimulatedfail811nostatBook.warehouse.late:NaN"
+        },
+        {
+          "expected": "incomplete",
+          "table": "PhaseStatusNumbersIssuesTruncatedSamplesourcepass00nononesimulatedincomplete00yesnone"
+        },
+        {
+          "expected": "pass",
+          "table": "PhaseStatusNumbersIssuesTruncatedSamplesourcepass00nononesimulatedpass10nonone"
+        }
+      ],
+      "invalidRefused": true
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "multiPass": 22,
+      "lateCorruption": {
+        "path": "statBook.warehouse.late",
+        "kind": "NaN"
+      },
+      "cases": [
+        {
+          "expected": "fail",
+          "table": "PhaseStatusNumbersIssuesTruncatedSamplesourcepass00nononesimulatedfail811nostatBook.warehouse.late:NaN"
+        },
+        {
+          "expected": "incomplete",
+          "table": "PhaseStatusNumbersIssuesTruncatedSamplesourcepass00nononesimulatedincomplete00yesnone"
+        },
+        {
+          "expected": "pass",
+          "table": "PhaseStatusNumbersIssuesTruncatedSamplesourcepass00nononesimulatedpass10nonone"
+        }
+      ],
+      "invalidRefused": true
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "multiPass": 22,
+      "lateCorruption": {
+        "path": "statBook.warehouse.late",
+        "kind": "NaN"
+      },
+      "cases": [
+        {
+          "expected": "fail",
+          "table": "PhaseStatusNumbersIssuesTruncatedSamplesourcepass00nononesimulatedfail811nostatBook.warehouse.late:NaN"
+        },
+        {
+          "expected": "incomplete",
+          "table": "PhaseStatusNumbersIssuesTruncatedSamplesourcepass00nononesimulatedincomplete00yesnone"
+        },
+        {
+          "expected": "pass",
+          "table": "PhaseStatusNumbersIssuesTruncatedSamplesourcepass00nononesimulatedpass10nonone"
+        }
+      ],
+      "invalidRefused": true
+    }
+  ]
+}

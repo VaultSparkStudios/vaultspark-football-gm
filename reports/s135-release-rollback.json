@@ -1,0 +1,31 @@
+{
+  "session": 135,
+  "observedAt": "2026-12-02T20:48:37.181Z",
+  "rollbackAvailable": true,
+  "previousProductionDeployment": {
+    "id": "40aa72d5-74ac-45b0-bc26-ce578ddd30cb",
+    "url": "https://40aa72d5.franchise-architect-football.pages.dev",
+    "environment": "production",
+    "status": "success",
+    "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+    "createdAt": "2026-12-02T06:14:18.977356Z"
+  },
+  "frontendEvidence": "reports/s135-frontend-rollback-before.json",
+  "backendRollback": {
+    "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+    "image": "ghcr.io/vaultsparkstudios/franchise-architect-football-api:f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+    "evidence": "reports/s135-backend-before.json",
+    "method": "Native pinned SSH deployment of prior source tag; existing database untouched; rollback not executed.",
+    "session": 135,
+    "observedAt": "2026-12-02T20:37:39.468Z",
+    "manifestDigest": "sha256:a17ac4cd62fd8ecd2454b4907ad9a6c5ec825a3e99843c3260e21a64a5b6b275",
+    "httpStatus": 200,
+    "registryTagAvailabilityChecked": true,
+    "scope": "Anonymous public registry HEAD metadata only; no image layer download, installation, privilege expansion or token persistence."
+  },
+  "stagingRollback": {
+    "previousDeploymentId": "d7355c24-96f0-4978-bc7e-f1d7b30d5ca5",
+    "available": true
+  },
+  "scope": "Available immutable prior successful deployment/source tags retained; database schema unchanged; rollback not executed."
+}

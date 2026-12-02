@@ -32,5 +32,5 @@ Combined priority: **23.7**.
 
 | Item | Status | Evidence |
 |---|---|---|
-| bounded-raw-integrity | pending | — |
-| checkpoint-raw-coverage | pending | — |
+| bounded-raw-integrity | shipped | — |
+| checkpoint-raw-coverage | shipped | — |

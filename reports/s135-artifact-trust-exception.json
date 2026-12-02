@@ -1,0 +1,14 @@
+{
+  "session": 135,
+  "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+  "allowedRunIds": [
+    46945028947,
+    46945100592
+  ],
+  "approved": true,
+  "approvedAt": "2026-12-02T19:38:15.519Z",
+  "authorization": "Founder reply: Allow verified release artifacts",
+  "scope": "Only first-party CI evidence archives from the two named runs at the exact source; published SHA256 must match, extraction only in ignored project cache; no installation or execution.",
+  "offlineBlockRetained": true,
+  "hardIncidentOverride": false
+}

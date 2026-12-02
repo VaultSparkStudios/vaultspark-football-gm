@@ -1,0 +1,10 @@
+{
+  "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+  "artifactDigest": "e3035b55ee3a80673559c20688fb324eca346496c77ead77eaf88b6c8f158d06",
+  "files": 466,
+  "observedAt": "2026-12-02T20:15:46.137Z",
+  "nativeArchiveId": 15646299455,
+  "localBuildMatches": true,
+  "nativeBuildMatches": true,
+  "scope": "Downloaded native artifact read/hash checked only; browser/public capture executes the independently built local static directory from trusted project source, not archive code."
+}

@@ -1,8 +1,13 @@
 ## S135 Wave status
 
 - [x] Wave 1 — Fresh startup and admitted nine-axis audit, two verified pre-edit premises.
-- [ ] Wave 2 — Implement and independently verify bounded raw scanner and raw checkpoint coverage at L2.
-- [ ] Wave 3 — Exact candidate staging/CI, continuous24-season evidence, production and ordered closeout/push.
+- [x] Wave 2 — Both selected L2 implementations verified, independent review fixes resolved, complete24-season original raw receipts and checkpoint lineage accepted.
+- [ ] Wave 3 — Technical release and24-season acceptance verified; closing native gates and independent review passed. Remaining: actual containing publication/readback, signed impact and final lock/receipt cleanup.
+
+## S135 future follow-ups — unselected
+
+- [ ] [SIL:135] Serialize build output mutation against Studio checks that read static artifacts; preserve the observed transient preload failure as a regression premise.
+- [ ] [SIL:135] Establish an owner-approved first-party CI evidence trust path with immutable digests, safe extraction and scoped authorization, reducing repeated archive exception friction.
 
 ## S134 Wave status
 
@@ -17,7 +22,7 @@ Session Intent: fresh full arc; audit beta reliability, implement the six select
 ## S134 future follow-ups — unselected
 
 - [ ] [SIL:134] Capture harness reliability: establish paint readiness for long media galleries and use ordinary modal viewport/scroll frames for oversized mobile epilogues. Current evidence was corrected with reviewed retakes/supplements.
-- [ ] [SIL:134] Complete raw numeric-integrity coverage in a future lossless live run within bounded scan passes. Current12M-node scan truncated; serialized snapshots cannot recover unseen non-finite values or the omitted warehouse.
+- [x] [S135 resolved] Original raw numeric coverage retained before every checkpoint for a fresh complete24-season sample; bounded resumable passes include warehouse and preserve legacy gaps/failures. S134 original missing data was never reconstructed.
 - [ ] [SIL:134] Evaluate quarterback career calibration from the24-season report: interceptions54.53 versus90 target and rushing yards2420.26 versus1750; preserve measured watch/out-of-range results before choosing changes.
 
 ## S133 Wave status

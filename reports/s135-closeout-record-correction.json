@@ -1,0 +1,34 @@
+{
+  "session": 135,
+  "observedAt": "2026-12-02T21:29:02.896Z",
+  "initialClosingStudio": {
+    "passed": 484,
+    "total": 487,
+    "failed": 3,
+    "skipped": 0,
+    "sha256": "668f893f1db63bea53fd6ef02e12a9ece1066aef47401d962cc5aa3ef14b14bf",
+    "log": ".cache/s135-closeout-studio-initial.log"
+  },
+  "corrections": [
+    "Append S135 after all actual retained entries, including post-pointer S134 receipt.",
+    "Restore exact prior HEAD content and duplicate multiplicity before new S135 blocks.",
+    "Add actual current-state/handoff archive pointers.",
+    "Project native rolling averages into status, including611avg3, then regenerate state vector."
+  ],
+  "targetedVerification": {
+    "passed": 24,
+    "total": 24,
+    "failed": 0,
+    "skipped": 0,
+    "log": ".cache/s135-ledger-correction-tests.log"
+  },
+  "fullRerun": {
+    "passed": 487,
+    "total": 487,
+    "failed": 0,
+    "skipped": 0,
+    "log": ".cache/s135-closeout-studio.log",
+    "sha256": "c3f0c4bf54036aa490b44e655dbdf9047a6c82193f75dfcf541240865858d173"
+  },
+  "scope": "Records only; tests, application source715 and deployed artifact unchanged."
+}

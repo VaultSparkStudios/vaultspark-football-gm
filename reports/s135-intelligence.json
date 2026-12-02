@@ -1,0 +1,19 @@
+{
+  "session": 135,
+  "observedAt": "2026-12-02T21:22:36.357Z",
+  "ignis": {
+    "session": 135,
+    "score": 42204,
+    "grade": "FORGE",
+    "sourceHash": "8245650f272322e2b70425b270fe49ff15b381d74208998fb26e20554c6e932e",
+    "sourceHashScope": "Native scorer/runtime fingerprint, not application commit.",
+    "historySha256": "71636d32afb223821e984188557deaaac75c60e2fbec34e9042799dd52f7afb2",
+    "mindSha256": "f4ca6cc756d6ef3406f5422efb3c7c665ed26d0982a8478af234ee148f82f379",
+    "computedAt": "2026-12-02T21:20:07.432Z",
+    "scope": "Exactly one registered recipient rescored by native owner helper; actual outputs verified; no fleet rescore.",
+    "receipt": "reports/s135-intelligence.json"
+  },
+  "founderDirection": "Conversation reviewed: operational arc/release authorization and bounded artifact exception; no new creative direction. CDR unchanged. Owner detector is owner-rooted and was not mislabeled as a recipient-local execution.",
+  "patternExtraction": "Native CWD-scoped extractor returned zero drafts; no pattern cargo fabricated.",
+  "genome": "Native dimension parser has no scored dimension table. Zero projection is unmeasured, not a newly adjudicated product score. Initial S135 projection read the stale S134 rolling truth header; header corrected and native derivatives regenerated, retaining prior projection revision."
+}

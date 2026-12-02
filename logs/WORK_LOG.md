@@ -114,3 +114,7 @@ Six selected L2 outcomes accepted in a fresh arc; exact f8/d144 staging/producti
 ---
 
 Older entries are retained verbatim in `logs/archive/WORK_LOG.archive.md`. Nothing is summarised or removed on the way; the live file holds the working set only (newest 10 entries), so a reader does not pay for the whole project's history to learn what is true this week.
+
+## 2026-12-02 — Session 135
+
+Fresh full arc accepted2/2 L2 raw-integrity outcomes. Exact715/e303 staging/production/backend verified, required CI11/11, actual24-season raw coverage complete; calibration retained. Hosted3001pass5historicalskip0fail, currentStudio487/487,218reviewed images and3-run lab performance. Closing publication/readback and signed impact are recorded separately.

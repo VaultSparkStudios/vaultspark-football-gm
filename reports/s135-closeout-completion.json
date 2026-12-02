@@ -1,0 +1,60 @@
+{
+  "session": 135,
+  "status": "prepared-not-complete",
+  "preparedAt": "2026-12-02T21:30:11.839Z",
+  "selectedOutcomes": 2,
+  "shipped": 2,
+  "technicalRelease": "reports/s135-release-acceptance.json",
+  "rawCoverage": "reports/s135-realism-acceptance.json",
+  "orderedWriteback": 10,
+  "memory": "Native memory index check passed;12589bytes within20500target, actual private path omitted.",
+  "cdr": "Reviewed: no new creative direction; no entry added.",
+  "intelligence": "reports/s135-intelligence.json",
+  "initialClosingStudio": "reports/s135-closeout-record-correction.json",
+  "finalClosingStudio": {
+    "passed": 487,
+    "total": 487,
+    "failed": 0,
+    "skipped": 0,
+    "log": ".cache/s135-closeout-studio.log",
+    "sha256": "c3f0c4bf54036aa490b44e655dbdf9047a6c82193f75dfcf541240865858d173"
+  },
+  "independentReview": {
+    "round1": {
+      "round": 1,
+      "verdict": "fix",
+      "findings": 4,
+      "fixed": 4,
+      "items": [
+        "Newest-last SIL order",
+        "Exact prior-entry preservation",
+        "Current-state archive pointer",
+        "Stale status/state-vector average"
+      ]
+    },
+    "round2": {
+      "round": 2,
+      "verdict": "pass",
+      "findings": 0,
+      "fixed": 0,
+      "scope": "All four corrections, native487/487 and targeted24/24, release/realism/capture hashes verified; no implementation/release defect remained."
+    },
+    "receipt": "reports/s135-closeout-independent-review.json"
+  },
+  "nativeEquivalent": "Recipient has no generic closeout-autopilot; owner-rooted foreign mutation is refused. Actual recipient-native doctor/Studio/status/supply/staged-blob checks and ordinary main publication are executed, without bypass.",
+  "publicLaunch": false,
+  "remaining": [
+    "Staged security and containing ordinary commit/push/readback",
+    "Signed Ark impact, lock release and actual process/shell cleanup",
+    "Final receipt-only publication/readback and native goal completion"
+  ],
+  "finalDoctor": {
+    "blockingFailing": 0,
+    "failing": 0,
+    "warning": 0,
+    "passing": 12,
+    "generatedAt": "2026-12-02T21:29:07.725Z",
+    "log": ".cache/s135-closeout-doctor.log"
+  },
+  "nativeGateStatus": "doctor/studio/status/supply/supply-baseline all completed exit0"
+}

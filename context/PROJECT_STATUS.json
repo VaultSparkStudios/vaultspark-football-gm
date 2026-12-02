@@ -4,8 +4,8 @@
   "name": "Franchise Architect: Football",
   "status": "active",
   "health": "yellow",
-  "currentFocus": "S134 six selected L2 outcomes and exact technical release verified at f8f11726/d144939b: comparable weekly starts, cloud recovery, continuous24-season evidence, boot headroom, native tooling and supply-chain baseline. Calibration/numeric coverage findings remain explicit.",
-  "nextMilestone": "Selected arc complete after guarded closeout publication. Future unselected work: capture reliability, original numeric coverage and QB career calibration; public launch remains gated separately.",
+  "currentFocus": "S135 two L2 raw-integrity outcomes and exact715/e303 technical release verified. Original24-season raw receipts survive checkpoints; actual calibration findings retained.",
+  "nextMilestone": "Selected arc complete after guarded closeout publication. Future unselected work: build/Studio read serialization and canonical first-party evidence trust; launch remains separate.",
   "blockers": [
     "Launch HOLD — email-delivery-unverified, founder-approval-unverified, lifecycle-authority-unverified."
   ],
@@ -22,12 +22,12 @@
     "protocol": "oidc-authorization-code-s256-pkce",
     "migrationPosture": "passport-v1-artifacts-removed; relying-party registration and end-to-end verification still required"
   },
-  "truthAuditStatus": "S134 exact technical release verified; actual24-season report retained with calibration/numeric gaps. See reports/s134-release-acceptance.json and reports/s134-realism-acceptance.json.",
+  "truthAuditStatus": "S135 complete original24-season raw coverage and exact technical release verified; calibration findings retained. reports/s135-release-acceptance.json",
   "truthAuditLastRun": "2026-12-02",
-  "ignisScore": 42375,
+  "ignisScore": 42204,
   "ignisGrade": "FORGE",
   "ignisLastComputed": "2026-12-02",
-  "testSuiteStatus": "S134 exact application CI11/11; hosted2990pass/5historicalskip/0fail; current native Studio487/487. Full local cache remains stale; original raw numeric integrity is unverified.",
+  "testSuiteStatus": "S135 candidate CI11/11; hosted3001pass5historicalskip0fail; currentStudio487/487; full local receipt remains stale.",
   "testsPassing": null,
   "testsTotal": null,
   "session8Summary": {
@@ -68,28 +68,28 @@
   "silRubricVersion": "3.0",
   "silMax": 1000,
   "silScoreLegacy500": null,
-  "silScore": 612,
+  "silScore": 617,
   "silCategoriesV3": {
-    "devHealth": 88,
+    "devHealth": 89,
     "creativeAlignment": 88,
     "momentum": 82,
     "engagement": 66,
-    "processQuality": 66,
-    "crossRepoCoherence": 58,
-    "securityPosture": 74,
+    "processQuality": 64,
+    "crossRepoCoherence": 60,
+    "securityPosture": 76,
     "ecosystemIntegration": 20,
     "capitalEfficiency": 0,
-    "automationCoverage": 70
+    "automationCoverage": 72
   },
-  "currentSession": 134,
+  "currentSession": 135,
   "lastAgent": "codex",
   "sessionMode": "builder",
   "lastVerification": {
-    "session": 134,
-    "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
-    "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
-    "scope": "Exact candidate CI11/11, staging/production14/14, matching API, scoped hosted flows/pixels/performance. Current recipient Studio487/487; hosted2990pass5historicalskip0fail. Continuous24 sample complete with calibration and capped numeric findings retained.",
-    "receipt": "reports/s134-release-acceptance.json"
+    "session": 135,
+    "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+    "artifactDigest": "e3035b55ee3a80673559c20688fb324eca346496c77ead77eaf88b6c8f158d06",
+    "scope": "Two selected outcomes, original24-season raw coverage, exact technical release, scoped pixels and performance; calibration findings and5skips retained.",
+    "receipt": "reports/s135-release-acceptance.json"
   },
   "silScoreV3MigratedAt": "2026-04-21",
   "modelTier": "codex-1m",
@@ -116,36 +116,17 @@
   },
   "silImpact": 0,
   "silImpactMax": 1000,
-  "silHealth": 612,
+  "silHealth": 617,
   "silHealthMax": 1000,
   "doctorScore": {
-    "blockingFailing": 3,
+    "blockingFailing": 0,
     "total": 12,
-    "failing": 3,
-    "score": 75,
+    "failing": 0,
+    "score": 100,
     "date": "2026-12-02",
-    "passing": 9,
+    "passing": 12,
     "warning": 0,
-    "checks": [
-      {
-        "id": "release-authority-checked-staging-current",
-        "status": "failing",
-        "blocking": true,
-        "detail": "checked f8f11726da8b1b4f589c5f352f8d0b0efdf3da15 · live ed5e6b08d09810036ffffc498b341a37625fad0b"
-      },
-      {
-        "id": "release-authority-release-source-current",
-        "status": "failing",
-        "blocking": true,
-        "detail": "release source f8f11726da8b1b4f589c5f352f8d0b0efdf3da15 · live staging ed5e6b08d09810036ffffc498b341a37625fad0b"
-      },
-      {
-        "id": "release-authority-git-head-covered-by-publication",
-        "status": "failing",
-        "blocking": true,
-        "detail": "HEAD ed5e6b08d09810036ffffc498b341a37625fad0b is not covered by live production f8f11726da8b1b4f589c5f352f8d0b0efdf3da15"
-      }
-    ]
+    "checks": []
   },
   "complianceScore": 37,
   "complianceTotal": 37,
@@ -154,9 +135,9 @@
   "stagingType": "cloudflare-pages",
   "stagingUrl": "https://staging.playfranchisearchitect.com",
   "runtimeUrl": "https://playfranchisearchitect.com/",
-  "entropyScore": 0.172,
+  "entropyScore": 0.177,
   "entropyLastComputed": "2026-12-02",
-  "lastSessionSummary": "Fresh S134 arc:6/6 selected outcomes, required CI11/11, actual continuous24 sample, exact staging/production14/14 and API source parity,272 inspected images and five-run hosted performance. Raw unit5historical skips and numeric/calibration findings retained; no public launch approval claimed.",
+  "lastSessionSummary": "Fresh S135 full arc:2/2L2 outcomes, complete24-season raw evidence, exact CI11/11 and staging/production/backend,218reviewed images,3-run hosted lab performance. Hosted5historical skips and native timing limitation explicit.",
   "testingSurfaces": [
     {
       "type": "local",
@@ -177,8 +158,8 @@
       "lastChecked": "2026-12-02"
     }
   ],
-  "lastSession": 134,
-  "silLastSession": 134,
+  "lastSession": 135,
+  "silLastSession": 135,
   "bootAmortization": {
     "ratio": 6.78,
     "verdict": "excellent",
@@ -212,16 +193,15 @@
     }
   ],
   "backendDeployment": {
-    "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+    "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
     "verified": true,
-    "verifiedAt": "2026-12-02T05:47:01.7423470Z",
-    "deploymentTiming": "Switch instant not measured; verifiedAt is actual post-deployment external readback.",
-    "liveHealthSourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
-    "receipt": "reports/s134-backend-deployment.json",
+    "verifiedAt": "2026-12-02T20:24:02.085Z",
+    "liveHealthSourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+    "receipt": "reports/s135-backend-release.json",
     "transport": "guarded-github-workflow-native-pinned-ssh",
-    "imageBuildRunId": 46809888381,
+    "imageBuildRunId": 46947284833,
     "imageBuildAttempt": 1,
-    "ciRunId": 46809854449,
+    "ciRunId": 46945328590,
     "ciAttempt": 1,
     "externalHealth": {
       "ok": true,
@@ -229,23 +209,39 @@
       "latencyMs": 1,
       "schemaVersion": 4,
       "service": "franchise-architect-community-stats",
-      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15"
-    }
+      "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c"
+    },
+    "images": [
+      {
+        "image": "ghcr.io/vaultsparkstudios/franchise-architect-football-api",
+        "tag": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+        "digest": "sha256:5c85a5dd7bc110a644eb3cf32457f19301c7ba8d02b2ffc8cd0dea4c4d8f229d",
+        "jobId": 143749710523,
+        "logSha256": "6f8f3303e7d44e854decd05a1ef643f0d5c1e8f037919cd611f0c1701b88b557"
+      },
+      {
+        "image": "ghcr.io/vaultsparkstudios/franchise-architect-football-play",
+        "tag": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+        "digest": "sha256:9d0d69d6e39003391c2a8e80bbb58fd3bda0cb03f0cdb586579fb401830613ae",
+        "jobId": 143749711448,
+        "logSha256": "35820084a79e36b7dbc892f5eb737c112b94177cd67d18ef6e779910c5922d56"
+      }
+    ]
   },
   "releaseEvidence": {
     "schemaVersion": "1.1",
     "kind": "structured-release-evidence",
     "source": "scripts/launch-evidence-report.mjs",
-    "receiptSha256": "c153e38ec5bbe47bfc3642e4d45a07b46953a3b21de23582b47d21cba5d4c37a",
-    "checkedAt": "2026-12-02T06:19:36.665Z",
+    "receiptSha256": "3788c5513e599f28326eb71ca8e6be65a72b8694bee931bbcd05a1609e096d97",
+    "checkedAt": "2026-12-02T20:48:33.832Z",
     "evidenceWindow": {
-      "observedAt": "2026-12-02T06:19:36.665Z",
+      "observedAt": "2026-12-02T20:48:33.832Z",
       "maxAgeMs": 86400000,
-      "expiresAt": "2026-12-03T06:19:36.665Z",
+      "expiresAt": "2026-12-03T20:48:33.832Z",
       "statusAtIssue": "current"
     },
     "runtimeUrl": "https://playfranchisearchitect.com",
-    "deployedRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+    "deployedRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
     "routes": {
       "verified": true,
       "checked": 9
@@ -266,7 +262,7 @@
     },
     "exactRevision": {
       "verified": true,
-      "expected": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15"
+      "expected": "715f3d767fac995cce973c48c150f0ff8fa15b1c"
     },
     "independentStaging": {
       "verified": true
@@ -287,12 +283,12 @@
   },
   "stagingAuthority": {
     "schemaVersion": "1.0",
-    "receiptSha256": "e13a1443a76dcbbe85b21a9ac9634c26c4e37f2a1ca7f54ea7715c99b04fd736",
-    "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+    "receiptSha256": "c8f0ed78b8fb57f4fd8511c834da0e05c3648934a1fa8a6f44daca024444a869",
+    "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
     "artifactFingerprint": {
       "algorithm": "sha256",
-      "digest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
-      "files": 465,
+      "digest": "e3035b55ee3a80673559c20688fb324eca346496c77ead77eaf88b6c8f158d06",
+      "files": 466,
       "entries": [
         {
           "path": ".well-known/llms.txt",
@@ -1641,8 +1637,8 @@
         },
         {
           "path": "precache-manifest.json",
-          "bytes": 29899,
-          "sha256": "b3140de3c34a9862e2c32a6b61ee6803260e6d1dd685772189f6b2bc8eb32dfe"
+          "bytes": 29988,
+          "sha256": "a95c2a10239937d753a4bda5762d274d566c13ca86aadeab66ef5f9d1bca4128"
         },
         {
           "path": "privacy.html",
@@ -2336,8 +2332,8 @@
         },
         {
           "path": "src/runtime/GameSession.js",
-          "bytes": 218793,
-          "sha256": "4f29ae49638a215d3e7a3da0afb5251af20911964789104962c0282cc5503b18"
+          "bytes": 219165,
+          "sha256": "11746dbe82b8ab1060a49eb91f7adc8761b39f534b30c69f0e847ee5c93b80b2"
         },
         {
           "path": "src/runtime/advanceWeekCommand.js",
@@ -2530,6 +2526,11 @@
           "sha256": "df64463d5376c4396d1942a9b96e92d74b1a0d20aa024490fd0f85bee300d2ae"
         },
         {
+          "path": "src/stats/numericIntegrityCoverage.js",
+          "bytes": 1937,
+          "sha256": "876dbd27f3821fdb7bf8bd6d98817417d6c4937be5c782557b1e2c431a6d9eae"
+        },
+        {
           "path": "src/stats/profiles/pfrCareerWeightedProfile.js",
           "bytes": 3067,
           "sha256": "cebb05f2e4874de584ed7f5d6539c4e7ffa78962d46c926ad136c558130e33d6"
@@ -2541,8 +2542,8 @@
         },
         {
           "path": "src/stats/progressionParity.js",
-          "bytes": 13887,
-          "sha256": "cdf366ff31b0d6bc375f8843d39eae8a5da8b02418ce208b7256f2b928943abd"
+          "bytes": 14856,
+          "sha256": "d3fccfce9c2424b141a7b3dbad9ad6b66b50e9ab56d256fd043a855a19e65248"
         },
         {
           "path": "src/stats/realismCalibrator.js",
@@ -2611,8 +2612,8 @@
         },
         {
           "path": "sw.js",
-          "bytes": 14540,
-          "sha256": "f8b1cc85edd8990144c5f010f9b8d7755dc3936d0ddfbb4c4540ec94d496ec62"
+          "bytes": 14582,
+          "sha256": "c9dda7cfc3f94a5e1150fd56d17dc4504a7f837e4d3a86d3eb6400057b667388"
         },
         {
           "path": "terms.html",
@@ -2626,81 +2627,79 @@
         "edge-policy-receipt.json"
       ]
     },
-    "deploymentId": "7d232312-452f-4a76-bc86-3437c50baa05",
+    "deploymentId": "aa1b4d87-cc8a-4b0b-a51a-27318dd6d5eb",
     "stableUrl": "https://staging.playfranchisearchitect.com",
     "domainStatus": "active",
     "provenance": {
       "status": "verified",
       "checksPassed": 14,
       "checksTotal": 14,
-      "checkedAt": "2026-12-02T04:25:10.188Z"
+      "checkedAt": "2026-12-02T18:52:40.186Z"
     },
     "rollback": {
-      "previousDeploymentId": "3d64ce3a-9795-4574-bce8-83df2bd201aa",
+      "previousDeploymentId": "d7355c24-96f0-4978-bc7e-f1d7b30d5ca5",
       "available": true
     },
     "verified": true,
-    "observedAt": "2026-12-02T04:25:10.189Z"
+    "observedAt": "2026-12-02T18:52:40.186Z"
   },
   "lastCloseoutAt": "2026-10-27T01:27:00.881Z",
   "performanceAuthority": {
     "schemaVersion": "1.0",
-    "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
-    "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149",
-    "origin": "https://playfranchisearchitect.com",
+    "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+    "artifactDigest": "e3035b55ee3a80673559c20688fb324eca346496c77ead77eaf88b6c8f158d06",
+    "origin": "https://staging.playfranchisearchitect.com",
     "route": "/",
     "verified": true,
-    "observedAt": "2026-12-02T06:18:20.840Z",
+    "observedAt": "2026-12-02T18:56:07.645Z",
     "receipt": "docs/performance/LATEST.json",
-    "receiptSha256": "4a23dfbaef66531bb841322c6fac8e65f9605e56f1af3824f6b46af2714063b1",
+    "receiptSha256": "68b596d01d4d5d1dfac33717d67a5f8e84eb80a4ba5ce5815b0e840463cfa4aa",
     "profiles": [
       {
         "name": "desktop",
-        "runs": 5,
-        "lcpMs": 1196,
-        "inpMs": 48,
-        "cls": 0.011,
-        "interactionObserved": true
+        "runs": 3,
+        "lcpMs": 1176,
+        "inpMs": 24,
+        "cls": 0.0116
       },
       {
         "name": "mobile",
-        "runs": 5,
-        "lcpMs": 1092,
-        "inpMs": 48,
-        "cls": 0.0339,
-        "interactionObserved": true
+        "runs": 3,
+        "lcpMs": 572,
+        "inpMs": 16,
+        "cls": 0.0351
       }
     ],
-    "note": "Five hosted laboratory samples per profile with actual interactions; field cohorts unmeasured."
+    "note": "Three hosted lab samples per profile; field cohorts unmeasured."
   },
   "releaseAuthority": {
     "schemaVersion": "1.0",
     "kind": "unified-release-authority",
-    "observedAt": "2026-12-02T06:59:07.693Z",
+    "observedAt": "2026-12-02T20:48:36.946Z",
     "status": "verified",
-    "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
-    "publicationRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+    "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+    "publicationRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
     "publicationDelta": null,
     "artifactFingerprint": {
       "algorithm": "sha256",
-      "digest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149"
+      "digest": "e3035b55ee3a80673559c20688fb324eca346496c77ead77eaf88b6c8f158d06"
     },
     "identities": {
       "staging": {
-        "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
-        "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149"
+        "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+        "artifactDigest": "e3035b55ee3a80673559c20688fb324eca346496c77ead77eaf88b6c8f158d06"
       },
       "production": {
-        "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
-        "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149"
+        "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+        "artifactDigest": "e3035b55ee3a80673559c20688fb324eca346496c77ead77eaf88b6c8f158d06"
       },
       "visual": {
-        "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
-        "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149"
+        "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+        "artifactDigest": "e3035b55ee3a80673559c20688fb324eca346496c77ead77eaf88b6c8f158d06"
       },
       "performance": {
-        "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
-        "artifactDigest": "d144939b815e629c4c6c3c1b5850aef8b383591ba72ea61af7bf25b340fd5149"
+        "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+        "artifactDigest": "e3035b55ee3a80673559c20688fb324eca346496c77ead77eaf88b6c8f158d06"
       }
     },
     "checks": [
@@ -2741,34 +2740,34 @@
       "lifecycle-authority-unverified"
     ],
     "backendAuthority": {
-      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
-      "verifiedAt": "2026-12-02T05:47:01.7423470Z",
+      "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+      "verifiedAt": "2026-12-02T20:24:02.085Z",
       "note": "Backend runtime is independently attested and is not collapsed into the static artifact identity."
     },
     "receipts": {
-      "stagingSha256": "8e9399a68987d5c2ddc7232257abc04e45cc24845b09cff509b027756fc865e0",
-      "productionSha256": "765d8c5185c212b0cf6b02182cf948f796e2a50372679c6213a2e40f24fc273d",
-      "visualSha256": "30edb9aba63481dd9ebc320179f0ea40772a708c98235971150b1de621660a04",
-      "performanceSha256": "73a9a25ee2cd36f93485ba49f7b024e50d4007ac14364f7f9079ef3a0eb0127d"
+      "stagingSha256": "7a88a78aabd4f8522b4c88fe60a8682516be89174279113771ee6b2671b22aa6",
+      "productionSha256": "234145612bc851ea0c1f0c28859c3be4ea9ee6787861d35c978d5955947c8cd2",
+      "visualSha256": "ce0337eceae8ea008f3d7fbda8ce24c0b95713c1066f0f5aa86a61f40d2e5361",
+      "performanceSha256": "caa7c02673527f37f880b3599ef2852b7857ffddae232997a8661feeafffaca7"
     },
-    "receiptSha256": "18ab51e61e0dc0182e1c45760da19c53a6bec0aa8cfadd17fcb151b5244c5c3e"
+    "receiptSha256": "e80dc3819640c994ea16ef1fe7b5ea7935472c5263f09800f018c4175caf8e41"
   },
   "launchReady": false,
   "sil": {
     "version": "3.0",
-    "session": 134,
-    "silScore": 612,
+    "session": 135,
+    "silScore": 617,
     "categories": {
-      "devHealth": 88,
+      "devHealth": 89,
       "creativeAlignment": 88,
       "momentum": 82,
       "engagement": 66,
-      "processQuality": 66,
-      "crossRepoCoherence": 58,
-      "securityPosture": 74,
+      "processQuality": 64,
+      "crossRepoCoherence": 60,
+      "securityPosture": 76,
       "ecosystemIntegration": 20,
       "capitalEfficiency": 0,
-      "automationCoverage": 70
+      "automationCoverage": 72
     },
     "date": "2026-12-02"
   },
@@ -2782,10 +2781,10 @@
   "session112Summary": "S112 completed ten audit items and five second-order outcomes. Correction source f8b640b3774390f0dc74692b7bc7f71e7563f1e9, artifact dc8f15e50f56f251a0d26b3075fdec6248c0dc4555d27a0796b440ad6f18191a: fresh six-shard suite 1702/1702, CI https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/36896631492 success (89 browser passes, 1 intentional skip), 222 reviewed images (147 fresh, 75 exact-byte inherited), staging 14/14, production 10/10 via https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/36903401555; Doctor 0 blocking and 1 warning. The October1 release note is verified on both origins. Public launch remains HOLD.",
   "sessionState": {
     "version": 1,
-    "durableSession": 134,
-    "currentFocus": "S134 six selected L2 outcomes and exact technical release verified at f8f11726/d144939b: comparable weekly starts, cloud recovery, continuous24-season evidence, boot headroom, native tooling and supply-chain baseline. Calibration/numeric coverage findings remain explicit.",
-    "nextMilestone": "Selected arc complete after guarded closeout publication. Future unselected work: capture reliability, original numeric coverage and QB career calibration; public launch remains gated separately.",
-    "lastSessionSummary": "Fresh S134 arc:6/6 selected outcomes, required CI11/11, actual continuous24 sample, exact staging/production14/14 and API source parity,272 inspected images and five-run hosted performance. Raw unit5historical skips and numeric/calibration findings retained; no public launch approval claimed."
+    "durableSession": 135,
+    "currentFocus": "S135 two L2 raw-integrity outcomes and exact715/e303 technical release verified. Original24-season raw receipts survive checkpoints; actual calibration findings retained.",
+    "nextMilestone": "Selected arc complete after guarded closeout publication. Future unselected work: build/Studio read serialization and canonical first-party evidence trust; launch remains separate.",
+    "lastSessionSummary": "Fresh S135 full arc:2/2L2 outcomes, complete24-season raw evidence, exact CI11/11 and staging/production/backend,218reviewed images,3-run hosted lab performance. Hosted5historical skips and native timing limitation explicit."
   },
   "partialCloseout": {
     "session": 117,
@@ -3145,7 +3144,7 @@
       "One week is advanced in each isolated local browser franchise; no analytics consent is granted, account created or share transmitted."
     ]
   },
-  "velocity": 4,
+  "velocity": 2,
   "technicalDebtTrend": "decreasing",
   "closeoutExecution": {
     "session": 128,
@@ -3173,7 +3172,7 @@
     "finalContainingReceiptPublicationVerified": false,
     "nativeCompletionGuard": "Before native goal completion verify the final containing receipt commit on remote main, exact ancestor receipt bytes and current canonical derived surfaces in a clean project worktree with a fresh zero-owned-jobs observation; then release ONLY the original goal-bound S128 lock (start 2026-10-29T05:57:59.205Z, startHead a8220ea9736da857b0d1d558f70e52d769fef090). This receipt cannot attest to its own containing publication or lock release."
   },
-  "silVelocity": 4,
+  "silVelocity": 2,
   "historicalTestShardReceipt": {
     "canonicalCommand": "npm test",
     "shards": [
@@ -3271,7 +3270,7 @@
     "receipt": "reports/s118-closeout-protocol.json",
     "tests": 44
   },
-  "truthAuditNote": "S134 exact technical release verified; actual24-season report retained with calibration/numeric gaps. See reports/s134-release-acceptance.json and reports/s134-realism-acceptance.json.",
+  "truthAuditNote": "S135 complete original24-season raw coverage and exact technical release verified; calibration findings retained. reports/s135-release-acceptance.json",
   "closeoutSecurity": {
     "session": 123,
     "status": "passed",
@@ -3368,21 +3367,25 @@
     "receiptSha256": "9d22b69f8ab81adc0e355ff661a193350750cda24bf71ff067338a3743606476"
   },
   "silScoreBasis": "Root-reviewed engineering judgment; player and financial outcomes remain unmeasured.",
-  "silDebt": "→",
+  "silDebt": "↑ net+1 scoped (1 closed,2 new)",
   "testsLastRun": "2026-11-11",
   "ignisProof": {
-    "session": 134,
-    "score": 42375,
+    "session": 135,
+    "score": 42204,
     "grade": "FORGE",
     "sourceHash": "8245650f272322e2b70425b270fe49ff15b381d74208998fb26e20554c6e932e",
-    "scope": "Exactly one registered recipient rescored by native owner helper; no fleet rescore.",
-    "receipt": "reports/s134-intelligence.json"
+    "sourceHashScope": "Native scorer/runtime fingerprint, not application commit.",
+    "historySha256": "71636d32afb223821e984188557deaaac75c60e2fbec34e9042799dd52f7afb2",
+    "mindSha256": "f4ca6cc756d6ef3406f5422efb3c7c665ed26d0982a8478af234ee148f82f379",
+    "computedAt": "2026-12-02T21:20:07.432Z",
+    "scope": "Exactly one registered recipient rescored by native owner helper; actual outputs verified; no fleet rescore.",
+    "receipt": "reports/s135-intelligence.json"
   },
-  "silAvg3": 547.3,
-  "silAvg5": 541.2,
-  "silAvg10": 528.9,
-  "silAvg25": 713.9,
-  "silAvgAll": 908.3,
+  "silAvg3": 611,
+  "silAvg5": 590,
+  "silAvg10": 562.7,
+  "silAvg25": 673.1,
+  "silAvgAll": 898.5,
   "closeoutProcessEvidence": {
     "premiseTiming": {
       "strictPremisesBeforeRecordedImplementation": "proven",
@@ -3407,21 +3410,20 @@
   },
   "silDebtTrend": "→",
   "silLastUpdated": "2026-11-24",
-  "lastDeployStatus": "Exact f8/d144 frontend staging/production and f8 API verified; public launch separate.",
+  "lastDeployStatus": "Exact715/e303 staging/production and715backend/schema4 verified; public launch separate.",
   "previousBackendDeployment": {
-    "sourceRevision": "aa2eaffc2778d00caabf595c2ec0439feb3b766c",
+    "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
     "verified": true,
-    "verifiedAt": "2026-12-02T04:37:46.0252101Z",
+    "verifiedAt": "2026-12-02T19:05:45.392Z",
+    "receipt": "reports/s135-backend-before.json",
     "externalHealth": {
       "ok": true,
       "database": "ready",
       "latencyMs": 1,
       "schemaVersion": 4,
       "service": "franchise-architect-community-stats",
-      "sourceRevision": "aa2eaffc2778d00caabf595c2ec0439feb3b766c"
-    },
-    "receipt": "reports/s134-backend-before.json",
-    "note": "Independently observed actual prior API; older checked-in7f metadata was stale."
+      "sourceRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15"
+    }
   },
   "previousCurrentTestEvidence": {
     "sourceRevision": "1f001008deb1c3e8b7faaff1ae5680678f81dc9f",
@@ -3598,40 +3600,36 @@
     "acceptance": "reports/s132-release-acceptance.json",
     "audit": "docs/AUDIT_2026-11-17_SESSION132.json"
   },
-  "testsAssertionsPassing": 2990,
-  "testsAssertionsTotal": 2995,
-  "testsAssertionsLastRun": "2026-12-02T05:25:00.002Z",
+  "testsAssertionsPassing": 3001,
+  "testsAssertionsTotal": 3006,
+  "testsAssertionsLastRun": "2026-12-02T19:56:03.859Z",
   "testsAssertionsFailed": 0,
   "testsAssertionsSkipped": 5,
-  "testsCoherenceNote": "Five unchanged baseline-conditional renderer assertions were skipped in the hosted core job;0executed failures. Exact required11-job contract passed. Counts retain those skipped tests; no all-green raw-suite claim or cache relabeling.",
+  "testsCoherenceNote": "Five unchanged baseline-conditional renderer tests skipped; no selected outcome skipped. Exact11-job contract passed; strict raw-green importer refusal retained.",
   "testEvidence": {
-    "candidateCi": "reports/s134-ci-accepted.json",
-    "hostedUnits": "reports/s134-hosted-unit-receipt.json",
+    "candidateCi": "reports/s135-ci-accepted.json",
+    "hostedUnits": "reports/s135-hosted-unit-receipt.json",
+    "skips": "reports/s135-skipped-test-provenance.json",
     "localStudio": {
       "passed": 487,
       "total": 487,
       "failed": 0,
       "skipped": 0,
-      "scope": "Final current recipient Studio shard,71files; separate from hosted full configured scope",
-      "durationMs": 87428.3389
+      "scope": "Current recipient Studio shard; final closing rerun recorded separately"
     },
-    "focusedReceipt": {
-      "passed": 67,
-      "total": 67,
-      "independentPassed": 44
-    },
-    "fullLocalReceipt": "Historical cache unchanged; native importer refused5skips and source-byte mismatch"
+    "fullLocalReceipt": "Historical cache unchanged; no all-green raw-suite claim"
   },
-  "lastDeployedCommit": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
-  "closeoutRecordPreparedAt": "2026-12-02T06:57:59.815Z",
+  "lastDeployedCommit": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+  "closeoutRecordPreparedAt": "2026-12-02T21:19:12.314Z",
   "silRollingAveragesSource": "Native rendered unique-session SIL live/archive, calibration1-3excluded",
   "sessionShellHygiene": {
-    "session": 134,
-    "started": 5,
-    "closed": 5,
+    "session": 135,
+    "started": 14,
+    "closed": 14,
     "running": 0,
-    "enumeratedAt": "2026-12-02T07:29:18.544Z",
-    "scope": "Completed tracked closeout cells60376,67710,47354,20972 and independent reviewer test run. Complete earlier historical launch count unmeasured; earlier owned workers confirmed terminal."
+    "enumeratedAt": "2026-12-02T21:33:53.5628921Z",
+    "scope": "All retained harness handles terminal and own current s135 process roots/previously enumerated descendants absent. Original ephemeral full launch count unmeasured; no arbitrary user process stopped.",
+    "receipt": "reports/s135-shell-hygiene.json"
   },
   "testsLastRunMode": "changed-current-studio"
 }

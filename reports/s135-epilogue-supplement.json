@@ -1,0 +1,506 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-02T20:24:26.532Z",
+  "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+  "artifactDigest": "e3035b55ee3a80673559c20688fb324eca346496c77ead77eaf88b6c8f158d06",
+  "origin": "https://staging.playfranchisearchitect.com/",
+  "scope": "Fixture UI supplementary normal modal viewport proof, not a played season. Same native appendSeasonEpilogue dashboard fixture as responsive capture; modalManager.openModal used with ordinary within-card scrolling; no chrome hiding, CSS mutation or source/static changes.",
+  "checks": [
+    {
+      "theme": "dark",
+      "pageErrors": [],
+      "consoleErrors": [
+        {
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/snapshot"
+        },
+        {
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/pulse"
+        }
+      ],
+      "failedRequests": [
+        {
+          "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/snapshot",
+          "intentionalCommunityAbort": true,
+          "error": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/pulse",
+          "intentionalCommunityAbort": true,
+          "error": "net::ERR_FAILED"
+        }
+      ],
+      "cspViolations": []
+    },
+    {
+      "theme": "light",
+      "pageErrors": [],
+      "consoleErrors": [
+        {
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/snapshot"
+        },
+        {
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/pulse"
+        }
+      ],
+      "failedRequests": [
+        {
+          "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/snapshot",
+          "intentionalCommunityAbort": true,
+          "error": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/pulse",
+          "intentionalCommunityAbort": true,
+          "error": "net::ERR_FAILED"
+        }
+      ],
+      "cspViolations": []
+    },
+    {
+      "theme": "dark",
+      "pageErrors": [],
+      "consoleErrors": [
+        {
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/snapshot"
+        },
+        {
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/pulse"
+        }
+      ],
+      "failedRequests": [
+        {
+          "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/snapshot",
+          "intentionalCommunityAbort": true,
+          "error": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/pulse",
+          "intentionalCommunityAbort": true,
+          "error": "net::ERR_FAILED"
+        }
+      ],
+      "cspViolations": []
+    },
+    {
+      "theme": "light",
+      "pageErrors": [],
+      "consoleErrors": [
+        {
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/snapshot"
+        },
+        {
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/pulse"
+        }
+      ],
+      "failedRequests": [
+        {
+          "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/snapshot",
+          "intentionalCommunityAbort": true,
+          "error": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1/pulse",
+          "intentionalCommunityAbort": true,
+          "error": "net::ERR_FAILED"
+        }
+      ],
+      "cspViolations": []
+    }
+  ],
+  "captures": [
+    {
+      "file": "docs/visual-qa/s135-staging-epilogue-390-dark-header.png",
+      "theme": "dark",
+      "state": "header",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+      "artifactDigest": "e3035b55ee3a80673559c20688fb324eca346496c77ead77eaf88b6c8f158d06",
+      "sha256": "5e728dd9382f1eae9dd247674edadac3a2ea0158078ac0c87d8d064112253602",
+      "evidence": {
+        "activeModal": "seasonReviewModal",
+        "focusInside": true,
+        "scrollTop": 0,
+        "scrollHeight": 1246,
+        "clientHeight": 792,
+        "cardBounds": {
+          "x": 15.59375,
+          "y": 24,
+          "width": 358.796875,
+          "height": 796,
+          "top": 24,
+          "right": 374.390625,
+          "bottom": 820,
+          "left": 15.59375
+        },
+        "title": "Architect's Cut — Three Decisions That Shaped the Year",
+        "anthology": "\n      Decision Anthology\n      \n            2026\n            Protect the middle\n            partial · 1 recorded turning point · 1/4 sources\n          \n      Each volume keeps only what was recorded that season. Sparse years remain sparse, and editorial rank is not causal proof.\n    "
+      }
+    },
+    {
+      "file": "docs/visual-qa/s135-staging-epilogue-390-dark-joined-cards.png",
+      "theme": "dark",
+      "state": "joined-cards",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+      "artifactDigest": "e3035b55ee3a80673559c20688fb324eca346496c77ead77eaf88b6c8f158d06",
+      "sha256": "51e7a140e6283889b78a0116e7c5d1b139ca5b0d665d279556d01dc969b1d306",
+      "evidence": {
+        "activeModal": "seasonReviewModal",
+        "focusInside": true,
+        "scrollTop": 147,
+        "scrollHeight": 1246,
+        "clientHeight": 792,
+        "cardBounds": {
+          "x": 15.59375,
+          "y": 24,
+          "width": 358.796875,
+          "height": 796,
+          "top": 24,
+          "right": 374.390625,
+          "bottom": 820,
+          "left": 15.59375
+        },
+        "title": "Architect's Cut — Three Decisions That Shaped the Year",
+        "anthology": "\n      Decision Anthology\n      \n            2026\n            Protect the middle\n            partial · 1 recorded turning point · 1/4 sources\n          \n      Each volume keeps only what was recorded that season. Sparse years remain sparse, and editorial rank is not causal proof.\n    "
+      }
+    },
+    {
+      "file": "docs/visual-qa/s135-staging-epilogue-390-dark-anthology-bottom.png",
+      "theme": "dark",
+      "state": "anthology-bottom",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+      "artifactDigest": "e3035b55ee3a80673559c20688fb324eca346496c77ead77eaf88b6c8f158d06",
+      "sha256": "31833cbafdd11b2e2c131cf5004058b5539dd249955aaedd3b7c68e0b63d1573",
+      "evidence": {
+        "activeModal": "seasonReviewModal",
+        "focusInside": true,
+        "scrollTop": 454,
+        "scrollHeight": 1246,
+        "clientHeight": 792,
+        "cardBounds": {
+          "x": 15.59375,
+          "y": 24,
+          "width": 358.796875,
+          "height": 796,
+          "top": 24,
+          "right": 374.390625,
+          "bottom": 820,
+          "left": 15.59375
+        },
+        "title": "Architect's Cut — Three Decisions That Shaped the Year",
+        "anthology": "\n      Decision Anthology\n      \n            2026\n            Protect the middle\n            partial · 1 recorded turning point · 1/4 sources\n          \n      Each volume keeps only what was recorded that season. Sparse years remain sparse, and editorial rank is not causal proof.\n    "
+      }
+    },
+    {
+      "file": "docs/visual-qa/s135-staging-epilogue-390-light-header.png",
+      "theme": "light",
+      "state": "header",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+      "artifactDigest": "e3035b55ee3a80673559c20688fb324eca346496c77ead77eaf88b6c8f158d06",
+      "sha256": "6672e6abc798b3e7f68b9ad76486f1714832664b75520b80c86860dcf23d58cb",
+      "evidence": {
+        "activeModal": "seasonReviewModal",
+        "focusInside": true,
+        "scrollTop": 0,
+        "scrollHeight": 1246,
+        "clientHeight": 792,
+        "cardBounds": {
+          "x": 15.59375,
+          "y": 24,
+          "width": 358.796875,
+          "height": 796,
+          "top": 24,
+          "right": 374.390625,
+          "bottom": 820,
+          "left": 15.59375
+        },
+        "title": "Architect's Cut — Three Decisions That Shaped the Year",
+        "anthology": "\n      Decision Anthology\n      \n            2026\n            Protect the middle\n            partial · 1 recorded turning point · 1/4 sources\n          \n      Each volume keeps only what was recorded that season. Sparse years remain sparse, and editorial rank is not causal proof.\n    "
+      }
+    },
+    {
+      "file": "docs/visual-qa/s135-staging-epilogue-390-light-joined-cards.png",
+      "theme": "light",
+      "state": "joined-cards",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+      "artifactDigest": "e3035b55ee3a80673559c20688fb324eca346496c77ead77eaf88b6c8f158d06",
+      "sha256": "fe75e2e74118fcc56fb8f2113b5832ac4ceaf24892959e62d07ebdc0683ac1da",
+      "evidence": {
+        "activeModal": "seasonReviewModal",
+        "focusInside": true,
+        "scrollTop": 147,
+        "scrollHeight": 1246,
+        "clientHeight": 792,
+        "cardBounds": {
+          "x": 15.59375,
+          "y": 24,
+          "width": 358.796875,
+          "height": 796,
+          "top": 24,
+          "right": 374.390625,
+          "bottom": 820,
+          "left": 15.59375
+        },
+        "title": "Architect's Cut — Three Decisions That Shaped the Year",
+        "anthology": "\n      Decision Anthology\n      \n            2026\n            Protect the middle\n            partial · 1 recorded turning point · 1/4 sources\n          \n      Each volume keeps only what was recorded that season. Sparse years remain sparse, and editorial rank is not causal proof.\n    "
+      }
+    },
+    {
+      "file": "docs/visual-qa/s135-staging-epilogue-390-light-anthology-bottom.png",
+      "theme": "light",
+      "state": "anthology-bottom",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+      "artifactDigest": "e3035b55ee3a80673559c20688fb324eca346496c77ead77eaf88b6c8f158d06",
+      "sha256": "d30a157af8dbe1f657cdd312bf9d6a9d9a7bed5ff45509812554839ff865bcf6",
+      "evidence": {
+        "activeModal": "seasonReviewModal",
+        "focusInside": true,
+        "scrollTop": 454,
+        "scrollHeight": 1246,
+        "clientHeight": 792,
+        "cardBounds": {
+          "x": 15.59375,
+          "y": 24,
+          "width": 358.796875,
+          "height": 796,
+          "top": 24,
+          "right": 374.390625,
+          "bottom": 820,
+          "left": 15.59375
+        },
+        "title": "Architect's Cut — Three Decisions That Shaped the Year",
+        "anthology": "\n      Decision Anthology\n      \n            2026\n            Protect the middle\n            partial · 1 recorded turning point · 1/4 sources\n          \n      Each volume keeps only what was recorded that season. Sparse years remain sparse, and editorial rank is not causal proof.\n    "
+      }
+    },
+    {
+      "file": "docs/visual-qa/s135-staging-epilogue-1440-dark-header.png",
+      "theme": "dark",
+      "state": "header",
+      "viewport": {
+        "width": 1440,
+        "height": 844
+      },
+      "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+      "artifactDigest": "e3035b55ee3a80673559c20688fb324eca346496c77ead77eaf88b6c8f158d06",
+      "sha256": "86e3b2dab8e43210671c6f5f88385b60d3c5866b72e68c33e1cc9995c5ccbb4a",
+      "evidence": {
+        "activeModal": "seasonReviewModal",
+        "focusInside": true,
+        "scrollTop": 0,
+        "scrollHeight": 1125,
+        "clientHeight": 792,
+        "cardBounds": {
+          "x": 480,
+          "y": 24,
+          "width": 480,
+          "height": 796,
+          "top": 24,
+          "right": 960,
+          "bottom": 820,
+          "left": 480
+        },
+        "title": "Architect's Cut — Three Decisions That Shaped the Year",
+        "anthology": "\n      Decision Anthology\n      \n            2026\n            Protect the middle\n            partial · 1 recorded turning point · 1/4 sources\n          \n      Each volume keeps only what was recorded that season. Sparse years remain sparse, and editorial rank is not causal proof.\n    "
+      }
+    },
+    {
+      "file": "docs/visual-qa/s135-staging-epilogue-1440-dark-joined-cards.png",
+      "theme": "dark",
+      "state": "joined-cards",
+      "viewport": {
+        "width": 1440,
+        "height": 844
+      },
+      "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+      "artifactDigest": "e3035b55ee3a80673559c20688fb324eca346496c77ead77eaf88b6c8f158d06",
+      "sha256": "fa340e70155ebd88b6158acd9e2686d4481299ddf6b3d05e1c279d9ff02b9715",
+      "evidence": {
+        "activeModal": "seasonReviewModal",
+        "focusInside": true,
+        "scrollTop": 132,
+        "scrollHeight": 1125,
+        "clientHeight": 792,
+        "cardBounds": {
+          "x": 480,
+          "y": 24,
+          "width": 480,
+          "height": 796,
+          "top": 24,
+          "right": 960,
+          "bottom": 820,
+          "left": 480
+        },
+        "title": "Architect's Cut — Three Decisions That Shaped the Year",
+        "anthology": "\n      Decision Anthology\n      \n            2026\n            Protect the middle\n            partial · 1 recorded turning point · 1/4 sources\n          \n      Each volume keeps only what was recorded that season. Sparse years remain sparse, and editorial rank is not causal proof.\n    "
+      }
+    },
+    {
+      "file": "docs/visual-qa/s135-staging-epilogue-1440-dark-anthology-bottom.png",
+      "theme": "dark",
+      "state": "anthology-bottom",
+      "viewport": {
+        "width": 1440,
+        "height": 844
+      },
+      "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+      "artifactDigest": "e3035b55ee3a80673559c20688fb324eca346496c77ead77eaf88b6c8f158d06",
+      "sha256": "b0153c958bd9abb9e20d7fb151d18172482f154b93a9031f82ed1ecaa86fb80e",
+      "evidence": {
+        "activeModal": "seasonReviewModal",
+        "focusInside": true,
+        "scrollTop": 333,
+        "scrollHeight": 1125,
+        "clientHeight": 792,
+        "cardBounds": {
+          "x": 480,
+          "y": 24,
+          "width": 480,
+          "height": 796,
+          "top": 24,
+          "right": 960,
+          "bottom": 820,
+          "left": 480
+        },
+        "title": "Architect's Cut — Three Decisions That Shaped the Year",
+        "anthology": "\n      Decision Anthology\n      \n            2026\n            Protect the middle\n            partial · 1 recorded turning point · 1/4 sources\n          \n      Each volume keeps only what was recorded that season. Sparse years remain sparse, and editorial rank is not causal proof.\n    "
+      }
+    },
+    {
+      "file": "docs/visual-qa/s135-staging-epilogue-1440-light-header.png",
+      "theme": "light",
+      "state": "header",
+      "viewport": {
+        "width": 1440,
+        "height": 844
+      },
+      "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+      "artifactDigest": "e3035b55ee3a80673559c20688fb324eca346496c77ead77eaf88b6c8f158d06",
+      "sha256": "b8277dca947390bb22d301f4203fda0d84acbcba097e3ded7f14b762b96da92a",
+      "evidence": {
+        "activeModal": "seasonReviewModal",
+        "focusInside": true,
+        "scrollTop": 0,
+        "scrollHeight": 1125,
+        "clientHeight": 792,
+        "cardBounds": {
+          "x": 480,
+          "y": 24,
+          "width": 480,
+          "height": 796,
+          "top": 24,
+          "right": 960,
+          "bottom": 820,
+          "left": 480
+        },
+        "title": "Architect's Cut — Three Decisions That Shaped the Year",
+        "anthology": "\n      Decision Anthology\n      \n            2026\n            Protect the middle\n            partial · 1 recorded turning point · 1/4 sources\n          \n      Each volume keeps only what was recorded that season. Sparse years remain sparse, and editorial rank is not causal proof.\n    "
+      }
+    },
+    {
+      "file": "docs/visual-qa/s135-staging-epilogue-1440-light-joined-cards.png",
+      "theme": "light",
+      "state": "joined-cards",
+      "viewport": {
+        "width": 1440,
+        "height": 844
+      },
+      "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+      "artifactDigest": "e3035b55ee3a80673559c20688fb324eca346496c77ead77eaf88b6c8f158d06",
+      "sha256": "1e1e621bbc54bad292eb6163b583f256fbc2b2293d712847b7679fbf7e5d9b70",
+      "evidence": {
+        "activeModal": "seasonReviewModal",
+        "focusInside": true,
+        "scrollTop": 132,
+        "scrollHeight": 1125,
+        "clientHeight": 792,
+        "cardBounds": {
+          "x": 480,
+          "y": 24,
+          "width": 480,
+          "height": 796,
+          "top": 24,
+          "right": 960,
+          "bottom": 820,
+          "left": 480
+        },
+        "title": "Architect's Cut — Three Decisions That Shaped the Year",
+        "anthology": "\n      Decision Anthology\n      \n            2026\n            Protect the middle\n            partial · 1 recorded turning point · 1/4 sources\n          \n      Each volume keeps only what was recorded that season. Sparse years remain sparse, and editorial rank is not causal proof.\n    "
+      }
+    },
+    {
+      "file": "docs/visual-qa/s135-staging-epilogue-1440-light-anthology-bottom.png",
+      "theme": "light",
+      "state": "anthology-bottom",
+      "viewport": {
+        "width": 1440,
+        "height": 844
+      },
+      "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+      "artifactDigest": "e3035b55ee3a80673559c20688fb324eca346496c77ead77eaf88b6c8f158d06",
+      "sha256": "256cb53846ad41e4a8b8447fcf8d880ed1273c2e53c64af14f3ac6f25577762c",
+      "evidence": {
+        "activeModal": "seasonReviewModal",
+        "focusInside": true,
+        "scrollTop": 333,
+        "scrollHeight": 1125,
+        "clientHeight": 792,
+        "cardBounds": {
+          "x": 480,
+          "y": 24,
+          "width": 480,
+          "height": 796,
+          "top": 24,
+          "right": 960,
+          "bottom": 820,
+          "left": 480
+        },
+        "title": "Architect's Cut — Three Decisions That Shaped the Year",
+        "anthology": "\n      Decision Anthology\n      \n            2026\n            Protect the middle\n            partial · 1 recorded turning point · 1/4 sources\n          \n      Each volume keeps only what was recorded that season. Sparse years remain sparse, and editorial rank is not causal proof.\n    "
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "reviewedAt": "2026-12-02T20:26:55.203Z",
+    "blockingFindings": 0,
+    "reviewers": [
+      "session-agent: six mobile originals",
+      "independent game_review: six desktop originals"
+    ],
+    "findings": [
+      "Modal within viewport at header, joined cards and anthology bottom in both themes. Share and Start New Season controls visible in bottom frames.",
+      "Narrow two-card layout wraps heavily; faint background content shows through translucent surfaces, with no observed action or reading obstruction."
+    ],
+    "boundary": "Native fixture UI and ordinary scrolling only. No played-season, action execution or numeric contrast claim."
+  }
+}

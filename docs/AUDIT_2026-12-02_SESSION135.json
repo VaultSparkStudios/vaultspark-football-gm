@@ -299,7 +299,7 @@
       "innovation": 4,
       "effortHours": 6,
       "priority": 10.7,
-      "status": "pending",
+      "status": "shipped",
       "readinessArea": "security, privacy, data integrity and abuse controls",
       "stageRationale": "Current FORGE/FB beta hardening prioritizes verified raw-data and diagnostic reliability gaps.",
       "premise": "Live src/stats/progressionParity.js contains the inspected boundary.",
@@ -334,6 +334,11 @@
           "at": "2026-12-02T18:46:42.254Z",
           "status": "implementation-verified",
           "note": "Implemented L2 raw scanning and before-serialization coverage; independent review round2 approved after3 resolved findings. Focused first run16/17 with fixture seed-offset failure retained, corrected three regression controls3/3 passed. Full focused rerun and native Studio shard currently live; exact-candidate hosted CI, continuous24 and staging/production remain pending. No shipped claim."
+        },
+        {
+          "at": "2026-12-02T20:49:42.890Z",
+          "status": "shipped",
+          "note": "L2 accepted for the bounded scanner: iterative cursor, cycle/deep graph controls, issue paths, exact per-pass and hard total budgets, invalid safe-integer controls and nonpassing exhaustion verified. Focused17/17 plus separately retained additional regression, independent round2approval after resolved findings, exact candidateCI46945328590 eleven required jobs/steps, nativeStudio487/487, production/staging each14/14 and actual hosted scanner/renderer controls4/4per origin. Source715/e303 deployed frontend/backend. Complete24-season raw checkpoint outcome remains separately pending; only16/24original seasons are currently verified. reports/s135-release-acceptance.json and reports/s135-independent-review.json retain evidence scopes."
         }
       ]
     },
@@ -349,7 +354,7 @@
       "innovation": 5,
       "effortHours": 9,
       "priority": 13,
-      "status": "pending",
+      "status": "shipped",
       "readinessArea": "observability and actionable analytics",
       "stageRationale": "Current FORGE/FB beta hardening prioritizes verified raw-data and diagnostic reliability gaps.",
       "premise": "Live src/runtime/GameSession.js contains the inspected boundary.",
@@ -384,6 +389,21 @@
           "at": "2026-12-02T18:46:42.264Z",
           "status": "implementation-verified",
           "note": "Implemented L2 raw scanning and before-serialization coverage; independent review round2 approved after3 resolved findings. Focused first run16/17 with fixture seed-offset failure retained, corrected three regression controls3/3 passed. Full focused rerun and native Studio shard currently live; exact-candidate hosted CI, continuous24 and staging/production remain pending. No shipped claim."
+        },
+        {
+          "at": "2026-12-02T19:48:32.339Z",
+          "status": "implementation-verified",
+          "note": "Actual hosted sweep46945028947 has verified8/24continuous seasons in two hash-checked artifacts, exact396-blob committed source fingerprint1ffa6698, original baseline/config/source signature and prior raw-receipt/archive prefixes preserved. All eight raw scans pass without truncation. Partial only: remaining16seasons, full terminal report and final release still required. Five unrelated historical core skips remain explicit."
+        },
+        {
+          "at": "2026-12-02T20:33:46.041Z",
+          "status": "implementation-verified",
+          "note": "Actual hosted sweep46945028947 now verifies16/24continuous seasons across4SHA256-verified archives. All16original pre-JSON raw receipts pass without truncation, preserving baseline/config/source/RNG and prior archive/receipt prefixes. Prefix only; remaining8seasons and exact terminal report remain required. Source715/e303 CI11/11 and backend source/schema4verified; frontend browser gates remain active."
+        },
+        {
+          "at": "2026-12-02T21:18:58.857Z",
+          "status": "shipped",
+          "note": "L2 accepted: fresh sweep46945028947 attempt1 completed all7actual jobs and6continuous segments at source715f3d76. Exact396-blob committed fingerprint, original baseline/config/shifted RNG, every archive prefix and24contiguous original pre-JSON raw receipts verified. Native final report bytes match SHA256-verified archive; complete24/24raw coverage, no truncation, numeric integritypass. Longest raw scan 13119047 nodes, max2passes proves continuation beyond former12Mceiling. Actual career44on-target/17watch/2out-of-range and progressionwatch retained without football/RNG tuning. Legacy/JSON-normalized/omitted warehouse failure retention and resumed parity tests, independent round2approval, exactCI11/11 and technical release acceptance are separate bound evidence. reports/s135-realism-acceptance.json, reports/s135-realism-verification.json and reports/s135-release-acceptance.json."
         }
       ]
     }
@@ -425,5 +445,5 @@
     "openContradicted": 0,
     "scope": "Native strict premise observation; timing proof is separate. Initial S134 pre-edit hashes are in reports/s134-premise-gate.json."
   },
-  "executionUpdatedAt": "2026-12-02T18:46:42.264Z"
+  "executionUpdatedAt": "2026-12-02T21:18:58.857Z"
 }

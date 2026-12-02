@@ -1,0 +1,102 @@
+{
+  "kind": "closeout",
+  "session": 135,
+  "date": "2026-12-02",
+  "agent": "codex",
+  "repo": "franchise-architect-football",
+  "headline": "Two selected raw-integrity outcomes and exact staging/production release verified; all24original raw seasons covered.",
+  "items": [
+    {
+      "id": 1,
+      "slug": "bounded-raw-integrity",
+      "title": "Bounded raw numeric scanner",
+      "axis": "security",
+      "leftScore": 8,
+      "rightScore": 3,
+      "projectImpact": 8,
+      "ecosystemImpact": 3,
+      "insight": "Iterative cycle-safe cursor resumes the same raw graph across bounded passes, validates budgets and preserves nonpassing exhaustion. Deep, late-corruption and exact-limit controls passed; no football/RNG rule change.",
+      "evidence": "Focused17/17, independent round2approval, CI11/11 and hosted4config controls per origin; real13,119,047node scan in2passes.",
+      "status": "verified-selected-outcome",
+      "scoreBasis": "Proposed engineering impact judgment; no measured player, financial or recipient-adoption outcome"
+    },
+    {
+      "id": 2,
+      "slug": "checkpoint-raw-coverage",
+      "title": "Original raw coverage across every checkpoint",
+      "axis": "observability-honesty",
+      "leftScore": 9,
+      "rightScore": 4,
+      "projectImpact": 9,
+      "ecosystemImpact": 4,
+      "insight": "Each season is scanned before JSON serialization, including warehouse state. Version2 checkpoints preserve contiguous raw receipts and earlier failures; missing legacy coverage remains incomplete. One original career completed24seasons with full raw numeric integritypass.",
+      "evidence": "reports/s135-realism-acceptance.json; seven actual hosted jobs, six digest-verified segments, original baseline/config/RNG/archive lineage and final native report bytes.",
+      "status": "verified-selected-outcome",
+      "scoreBasis": "Proposed engineering impact judgment; calibration findings retained, no universal realism claim"
+    }
+  ],
+  "followUps": [
+    "Future unselected: serialize builds against Studio static reads; establish the canonical first-party CI archive trust path.",
+    "Existing capture-harness and quarterback calibration followups remain unselected."
+  ],
+  "blockers": [
+    "No selected technical outcome remains. Public/lifecycle launch remains separate: email delivery, founder launch approval and lifecycle evidence unverified."
+  ],
+  "honestyLedger": [
+    {
+      "title": "Actual long-run findings",
+      "why": "Season44on-target; career44on-target17watch2out-of-range; progressionwatch. Raw coverage/numericpass is separate from calibration."
+    },
+    {
+      "title": "Hosted unit accounting",
+      "why": "3001pass5unchanged historical skips0fail,3006total. Native full-green importer refusal retained; old local full-suite cache not relabeled."
+    },
+    {
+      "title": "Admission and prior failures",
+      "why": "Genuine pre-edit2/2premises; canonical timing checker absent. Original fixture, heading and build/read-race failures retained with corrections; no weakened tests or hook bypass."
+    },
+    {
+      "title": "Artifact exception",
+      "why": "Founder authorized only two named official CI evidence runs at715; published SHA256 and safe ignored-cache extraction required. Original Package Trust BLOCK retained; no downloaded archive code executed."
+    },
+    {
+      "title": "Scoped visuals, performance and derived metrics",
+      "why": "218physical reviews include macro/crop/fixture boundaries;3hosted lab samples/profile, no field cohort. Genome dimensions unmeasured; native IGNIS42204/FORGE is a tool projection, not player growth."
+    },
+    {
+      "title": "Closing-record correction",
+      "why": "Initial closingStudio484/487 exposed3record failures; four independent record findings corrected. Original log/hash retained, targeted24/24 and unchanged full487/487 passed; no tests weakened."
+    }
+  ],
+  "silDelta": {
+    "previous": 612,
+    "current": 617,
+    "kind": "numeric"
+  },
+  "diffStat": {
+    "files": null,
+    "insertions": null,
+    "deletions": null,
+    "suite": "CI11/11; hosted3001pass5historicalskip0fail; final nativeStudio487/487; targeted24/24; doctor0blocking; independent round2PASS.",
+    "testsDelta": null,
+    "probesDelta": null
+  },
+  "amortization": {
+    "ratio": null,
+    "verdict": "unmeasured; no manufactured startup/work token attribution"
+  },
+  "extraMetrics": [
+    {
+      "label": "EXACT CHECKS",
+      "value": "CI11/11; hosted3001pass5skip0fail; nativeStudio487/487"
+    },
+    {
+      "label": "RAW EVIDENCE",
+      "value": "24/24complete;13,119,047max nodes;2passes; numericpass"
+    },
+    {
+      "label": "SCOPE",
+      "value": "Proposed engineering ratings; player/financial outcomes unmeasured"
+    }
+  ]
+}

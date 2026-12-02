@@ -1,0 +1,76 @@
+{
+  "session": 135,
+  "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+  "observedAt": "2026-12-02T19:29:13.772Z",
+  "runId": 46945328590,
+  "jobId": 143691824648,
+  "skipped": 5,
+  "provenance": [
+    {
+      "name": "legacy static and moving silhouettes remain exact without the new saved recipe",
+      "reason": "Preserved pre-change source available only in the implementation evidence workspace.",
+      "sourcePath": "test/player-individual-anatomy.test.js",
+      "line": 76,
+      "condition": "Skip when fs.existsSync(\".cache/individual-anatomy-before\") is false; preserved local implementation baseline not distributed in hosted checkout",
+      "priorRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "candidateRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+      "wholeTestFileByteIdenticalToPrior": true,
+      "sourceBlobSha256": "af8c6d05c7786c5c2243d4e1edf9fbdd15d8319ff7d6733231c461e64e930b31",
+      "selectedS135Outcome": false,
+      "scope": "Unchanged historical anatomy/limb/torso renderer baseline comparison; unrelated to selected raw numeric diagnostics."
+    },
+    {
+      "name": "actual static/moving surfaces change without changing the saved frame, appearance or solved poses",
+      "reason": "Immediate pre-change renderer is local evidence only.",
+      "sourcePath": "test/player-limb-contours.test.js",
+      "line": 70,
+      "condition": "Skip when fs.existsSync(\".cache/limb-contour-before/playerPortrait.js\") is false; preserved local implementation baseline not distributed in hosted checkout",
+      "priorRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "candidateRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+      "wholeTestFileByteIdenticalToPrior": true,
+      "sourceBlobSha256": "65529573e8c20140711cf2c48ec2cbf2c4d302a4fc2a03ecc31fa82ef2e0453b",
+      "selectedS135Outcome": false,
+      "scope": "Unchanged historical anatomy/limb/torso renderer baseline comparison; unrelated to selected raw numeric diagnostics."
+    },
+    {
+      "name": "legacy renderings and unspecified contour calls remain byte-identical to immediate baseline",
+      "reason": "Immediate pre-change renderer is local evidence only.",
+      "sourcePath": "test/player-limb-contours.test.js",
+      "line": 87,
+      "condition": "Skip when fs.existsSync(\".cache/limb-contour-before/playerPortrait.js\") is false; preserved local implementation baseline not distributed in hosted checkout",
+      "priorRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "candidateRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+      "wholeTestFileByteIdenticalToPrior": true,
+      "sourceBlobSha256": "65529573e8c20140711cf2c48ec2cbf2c4d302a4fc2a03ecc31fa82ef2e0453b",
+      "selectedS135Outcome": false,
+      "scope": "Unchanged historical anatomy/limb/torso renderer baseline comparison; unrelated to selected raw numeric diagnostics."
+    },
+    {
+      "name": "absent regional recipe retains exact prior frame for legacy and anatomy-only saves",
+      "reason": "Preserved previous source exists only in local implementation evidence.",
+      "sourcePath": "test/player-regional-body-shape.test.js",
+      "line": 58,
+      "condition": "Skip when fs.existsSync(\".cache/regional-body-shape-before\") is false; preserved local implementation baseline not distributed in hosted checkout",
+      "priorRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "candidateRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+      "wholeTestFileByteIdenticalToPrior": true,
+      "sourceBlobSha256": "f3cd9e4c0360c5db93d7fc4351285a91ce3830394e92571cdb77a47fd917eced",
+      "selectedS135Outcome": false,
+      "scope": "Unchanged historical anatomy/limb/torso renderer baseline comparison; unrelated to selected raw numeric diagnostics."
+    },
+    {
+      "name": "legacy static and moving renderers retain their exact saved appearance",
+      "reason": "Local preserved renderer evidence absent",
+      "sourcePath": "test/player-torso-envelope.test.js",
+      "line": 114,
+      "condition": "Skip when fs.existsSync(\".cache/torso-envelope-before\") is false; preserved local implementation baseline not distributed in hosted checkout",
+      "priorRevision": "f8f11726da8b1b4f589c5f352f8d0b0efdf3da15",
+      "candidateRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+      "wholeTestFileByteIdenticalToPrior": true,
+      "sourceBlobSha256": "19fcb7583c678e92ad10b82a93c7b58a6672b437b83b8f34c7ea1c359ae50a74",
+      "selectedS135Outcome": false,
+      "scope": "Unchanged historical anatomy/limb/torso renderer baseline comparison; unrelated to selected raw numeric diagnostics."
+    }
+  ],
+  "boundary": "Actual skips remain skipped; native all-green receipt is refused, not patched or relabeled."
+}

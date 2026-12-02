@@ -1,21 +1,280 @@
 {
   "session": 135,
-  "phase": "implementation reviewed; candidate tests and release pending",
+  "observedAt": "2026-12-02T20:51:35.531Z",
+  "phase": "Exact715/e303 staging/production/backend release verified; firstL2 scanner outcome shipped; checkpoint coverage16/24pending8seasons",
   "selectedAudit": "docs/AUDIT_2026-12-02_SESSION135.json",
-  "sourceHashes": {
-    "src/runtime/GameSession.js": "643cfd4cbf5cd9cfed3a58dade64d9f5dc0dbce605c1578f40bd1ca26ec206a1",
-    "src/stats/progressionParity.js": "09ae2be37103000850610afdaf7dac57126aca3ccbf1643d52c4f7e5ae72c4d3",
-    "src/stats/numericIntegrityCoverage.js": "d3015e5e2b62add6d0600fc46dd9b63159813efe1446197ad2d7d649244ecd23",
-    "test/progression-parity.test.js": "4a7183e4337415dd444df0995fffb8a93fe3875c92a82f6438530e9dbfac84b4",
-    "test/realism-checkpoints.test.js": "fdce299033c6feb9612bade254faa897fe725b9af410c4118b0b4ef3f125c9f0"
+  "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+  "artifactDigest": "e3035b55ee3a80673559c20688fb324eca346496c77ead77eaf88b6c8f158d06",
+  "local": {
+    "focused": "17/17 completed including real season and restored next-week/RNG parity; subsequently added retained-failure test passed in separate3/3 selection with two overlapping cases.",
+    "review": "Independent round2 approve after3 fixes; source application unchanged between ed5e6b08 and715f3d76.",
+    "studio": "Stable native71-file Studio rerun487/487 passed directly,0fail/0skip. Earlier authority-format and build/read-race failures retained; focused corrective controls6/6 and3/3 passed.",
+    "staging": "14/14 exact provenance, hosted4/4 viewport/theme module-and-existing-renderer controls passed, lab performance verified.",
+    "security": "Committed outgoing security hooks passed3checks per each of2introduced commits.",
+    "hostedStudio": {
+      "jobId": 143691824514,
+      "passed": 487,
+      "total": 487,
+      "fail": 0,
+      "skipped": 0,
+      "receipt": ".cache/s135-unit-logs/143691824514.json",
+      "scope": "Actual completed hosted unit shard; full required candidateCI subsequently accepted11/11, separate from strict unskipped raw-suite admission."
+    },
+    "archiveCollectorControls": "Own fixture archive extracted; traversal and Windows alternate-stream names refused before extraction. No dependency installs."
+  },
+  "hosted": {
+    "observedAt": "2026-12-02T19:57:52.650Z",
+    "runs": [
+      {
+        "kind": "ci",
+        "id": 46945328590,
+        "sha": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1,
+        "url": "https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/46945328590",
+        "jobs": [
+          {
+            "id": 143691823889,
+            "name": "browser-shards (2)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143691824318,
+            "name": "browser-shards (3)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143691824323,
+            "name": "unit-shards (runtime)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143691824326,
+            "name": "browser-shards (1)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143691824369,
+            "name": "unit-shards (sim:contract)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143691824429,
+            "name": "browser-shards (4)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143691824444,
+            "name": "unit-shards (long)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143691824514,
+            "name": "unit-shards (studio)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143691824648,
+            "name": "unit-shards (core)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143691824730,
+            "name": "unit-shards (sim:realism)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143720515118,
+            "name": "browser-gates",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "kind": "promotion",
+        "id": 46945100592,
+        "sha": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+        "status": "in_progress",
+        "conclusion": null,
+        "attempt": 1,
+        "url": "https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/46945100592",
+        "jobs": [
+          {
+            "id": 143690968857,
+            "name": "gate (sim realism)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143690969122,
+            "name": "gate (studio (protocol truth))",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143690969240,
+            "name": "gate (core (engine + domain behavior))",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143690969693,
+            "name": "gate (sim contract)",
+            "status": "in_progress",
+            "conclusion": null
+          }
+        ]
+      },
+      {
+        "kind": "realism",
+        "id": 46945028947,
+        "sha": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+        "status": "in_progress",
+        "conclusion": null,
+        "attempt": 1,
+        "url": "https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/46945028947",
+        "jobs": [
+          {
+            "id": 143690699347,
+            "name": "long-smoke",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143713298823,
+            "name": "segment-1 / continuous-segment",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143719550194,
+            "name": "segment-2 / continuous-segment",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143728828054,
+            "name": "segment-3 / continuous-segment",
+            "status": "in_progress",
+            "conclusion": null
+          }
+        ]
+      },
+      {
+        "kind": "backend",
+        "id": 46947284833,
+        "sha": "715f3d767fac995cce973c48c150f0ff8fa15b1c",
+        "status": "in_progress",
+        "conclusion": null,
+        "attempt": 1,
+        "url": "https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/46947284833",
+        "jobs": [
+          {
+            "id": 143699002173,
+            "name": "gate (sim-contract)",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 143699002649,
+            "name": "gate (runtime)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143699002799,
+            "name": "gate (sim-realism)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143699002842,
+            "name": "gate (studio)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 143699002928,
+            "name": "gate (core)",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ]
   },
   "remaining": [
-    "Full focused and native Studio test completion",
-    "Exact candidate staging and main publication",
-    "Required hosted CI11 jobs",
-    "Fresh continuous24 report and raw numeric coverage inspection",
-    "Frontend/API production and independent readback",
-    "Full ordered closeout, Ark and final publication"
+    "Last8continuous seasons and terminal raw checkpoint acceptance",
+    "Canonical closeout/review/security/publication/signed impact/hygiene/native completion"
   ],
-  "observedAt": "2026-12-02T18:46:42.272Z"
+  "localProcesses": {
+    "studio": {
+      "execSessionId": 24626,
+      "log": ".cache/s135-studio-stable.log",
+      "status": "completed",
+      "exitCode": 0
+    },
+    "ciObserver": {
+      "execSessionId": 65649,
+      "log": ".cache/s135-ci-watch-current.log",
+      "status": "completed",
+      "exitCode": 0,
+      "scope": "Native exact-SHA11-job/actual-step acceptance; hosted jobs were never restarted by observer replacement."
+    }
+  },
+  "notes": [
+    "Prior S134 completion never substitutes for this S135 full arc.",
+    "Automatic continuation resumes bound S135; do not run a new startup or overwrite lock.",
+    "Superseded ed5e6b08 CI/Pages/backend/realism runs cancelled before release; exact app code unchanged by715f3d76record correction.",
+    "GitHub filtered run listings omitted live observed runs; directrun IDs/check suites and full paginated workflow listing provide real-state evidence. Native CI SHA/job/step checks remain unchanged.",
+    "Current doctor release-currency failures are expected until new staging/production authority is reconciled; no broad launch/lifecycle approval."
+  ],
+  "backendBaseline": "reports/s135-backend-before.json",
+  "backendWorkflow": {
+    "id": 46947284833,
+    "state": "observed in_progress; guarded by candidate CI before mutation",
+    "sourceRevision": "715f3d767fac995cce973c48c150f0ff8fa15b1c"
+  },
+  "preparedAcceptanceVerifier": {
+    "path": ".cache/s135-verify-realism.mjs",
+    "syntaxChecked": true,
+    "scope": "Verify six actual artifacts: envelope/source/config/baseline/archive and raw receipt-prefix continuity; compare complete24-season aggregate to unchanged native final report. Not yet executed against real artifacts.",
+    "review": "Independent proof review requested stronger bindings; source/profile/calendar/seed/archive/team/workflow/download checks added and first8 rerun exit75 as expected. Round2 requested final report-byte linkage; guard added, awaits actual segment6 data. No final proof-review pass claimed."
+  },
+  "preparedCollectors": {
+    "artifacts": ".cache/s135-download-artifact.mjs <allowed-run-id> [artifact-id]: list first; official owner/source/digest checked; package-trust before downloading; hash-checked safe extraction to ignored cache.",
+    "rawJobLogs": ".cache/s135-joblog.mjs <CI-unit-job-id>: actual job/run/SHA/step conclusion checked before bounded official log read; native TAP parser.",
+    "realismVerifier": ".cache/s135-verify-realism.mjs .cache/s135-realism-artifacts : expects six realism-segment-N directories plus actual terminal run/jobs metadata in .cache/s135-realism-terminal.json; snapshot archive root is teamSeasonArchive."
+  },
+  "artifactException": "reports/s135-artifact-trust-exception.json",
+  "numericPrefix": "reports/s135-realism-progress.json",
+  "committedSource": "reports/s135-committed-source-fingerprint.json",
+  "exactCi": {
+    "receipt": "reports/s135-ci-accepted.json",
+    "runId": 46945328590,
+    "attempt": 1,
+    "requiredJobs": 11,
+    "verified": true
+  },
+  "hostedUnitEvidence": "reports/s135-hosted-unit-receipt.json",
+  "skippedUnitEvidence": "reports/s135-skipped-test-provenance.json",
+  "visual": "docs/visual-qa/LATEST.json (218current-source captures reviewed; macro/fixture/crop boundaries retained)",
+  "backend": "reports/s135-backend-release.json",
+  "rollback": [
+    "reports/s135-frontend-rollback-before.json",
+    "reports/s135-backend-rollback.json"
+  ],
+  "releaseAcceptance": "reports/s135-release-acceptance.json"
 }
