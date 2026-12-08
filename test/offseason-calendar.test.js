@@ -13,6 +13,7 @@ import test from "node:test";
 import { createSession } from "../src/runtime/bootstrap.js";
 import { advanceContractYear, normalizeContract } from "../src/domain/contracts.js";
 import { expireContracts } from "../src/engine/offseasonSimulator.js";
+import { advancePreRolloverMedicalCalendar } from "../src/domain/preRolloverMedicalCalendar.js";
 import { completedSeasonFixture } from './helpers/completedSeasonFixture.js';
 
 const CANONICAL_STAGES = [
@@ -84,6 +85,10 @@ test("expireContracts moves the expiring class to free agency and remembers the 
   const sample = expiring[0];
   const formerTeam = sample.teamId;
 
+  // The rollover settles the season's medical calendar before any contract
+  // moves, and expiry refuses to run without it. A fixture season can end with
+  // an elevated player still hurt, so this takes the same step the game does.
+  advancePreRolloverMedicalCalendar(session.league, { completedYear: session.currentYear, preserveAdmittedRights: true, annualTransition: true });
   expireContracts(session.league);
 
   assert.equal(sample.teamId, "FA");
