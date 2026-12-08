@@ -1,36 +1,36 @@
 <!-- generated-by: scripts/render-closeout-board.mjs v1.0 -->
-<!-- generated-at: 2026-12-08 (Session 136 closeout) -->
+<!-- generated-at: 2026-12-08 (Session 137 closeout) -->
 
 # Closeout Status Board — Franchise Architect: Football
 
 ```
-╔══ SESSION CLOSEOUT · Franchise Architect: Football · S136 ═════╗
-║  Date: 2026-12-08  ·  SIL: 618/1000  ·  Velocity: 11 ↑ scoped +  ║
+╔══ SESSION CLOSEOUT · Franchise Architect: Football · S137 ═════╗
+║  Date: 2026-12-08  ·  SIL: 638/1000  ·  Velocity: 9 ↓ scoped -7  ║
 ║  Mode: BUILDER  ·  Agent: claude-code                            ║
 ║  Live:  preview  →  https://playfranchisearchitect.com/          ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ WHAT SHIPPED · last 5 commits ═══════════════════════════════╗
-║  ✓ [SIL] S136 closeout: eleven of 22 audit items released, exac  ║
-║  ✓ test: open league settings by id, not by first details toggl  ║
-║  ✓ feat: S136 beta-readiness pass — help page, safer community   ║
-║  ✓ [SIL] S135: publish signed closeout receipts                  ║
-║  ✓ [SIL] S135 closeout: two raw-integrity outcomes and verified  ║
+║  ✓ [SIL] S137 closeout: plan at 5 full, 13 reduced, 2 dropped,   ║
+║  ✓ test: expiry test takes the game's medical step before contr  ║
+║  ✓ fix: S137 candidate - no injured players in CPU trades, moti  ║
+║  ✓ fix: S137 candidate gates - retired word, route contract, sa  ║
+║  ✓ feat: S137 depth pass - daily league, comparables, scout spl  ║
 ╚════════════════════════════════════════════════════════════════╝
-╔══ SCORES · SIL 618/1000 ═══════════════════════════════════════╗
+╔══ SCORES · SIL 638/1000 ═══════════════════════════════════════╗
 ║    Dev Health         86   █████████░                            ║
-║    Alignment          88   █████████░                            ║
-║    Momentum           84   ████████░░                            ║
-║    Engagement         68   ███████░░░                            ║
-║    Process Qual       58   ██████░░░░                            ║
+║    Alignment          90   █████████░                            ║
+║    Momentum           88   █████████░                            ║
+║    Engagement         72   ███████░░░                            ║
+║    Process Qual       62   ██████░░░░                            ║
 ║    Coherence          60   ██████░░░░                            ║
 ║    Security           80   ████████░░                            ║
-║    Ecosystem          20   ██░░░░░░░░                            ║
+║    Ecosystem          24   ██░░░░░░░░                            ║
 ║    Capital            0    ░░░░░░░░░░                            ║
-║    Automation         74   ███████░░░                            ║
+║    Automation         76   ████████░░                            ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ WRITE-BACK STATUS ═══════════════════════════════════════════╗
 ║  · context/CURRENT_STATE.md                                      ║
-║  · context/TASK_BOARD.md                                         ║
+║  ✓ context/TASK_BOARD.md                                         ║
 ║  · context/LATEST_HANDOFF.md                                     ║
 ║  · logs/WORK_LOG.md                                              ║
 ║  · context/DECISIONS.md                                          ║
@@ -41,7 +41,7 @@
 ║  ✓ agent memory (~/.codex or ~/.claude project memory)           ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ GIT STATUS ══════════════════════════════════════════════════╗
-║  Changes: 0 files  ·  M:0 A:0 D:0 ?:0                            ║
+║  Changes: 1 files  ·  M:1 A:0 D:0 ?:0                            ║
 ║  Ahead: 0  ·  Behind: 0                                          ║
 ║  Branch: main                                                    ║
 ╚════════════════════════════════════════════════════════════════╝
@@ -54,7 +54,7 @@
 ║  Compliance:    37/37                                            ║
 ║  Tests:         441/441 · STALE                                  ║
 ║  IGNIS:         7d ago                                           ║
-║  Truth:         S136 partial plan and exact a232/9500 release v  ║
+║  Truth:         S137 partial plan and exact 2754047c/3d2e19b5 r  ║
 ║  Sanitization:  7d ago                                           ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ NEXT SESSION ════════════════════════════════════════════════╗

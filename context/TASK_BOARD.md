@@ -17,6 +17,7 @@ Session Intent: implement the rest of the S136 plan, close out, push main, fully
 - [ ] [S137] Raise or page league.gameArchive so a season's week 1 box scores survive the playoffs.
 - [ ] [S137] Find what keeps Chrome from activating a waiting service worker; the unregister fallback covers it meanwhile.
 - [ ] [S137] Apply ops/sql/community-least-privilege.sql on the backend host.
+- [ ] [S137] Studio capacity scheduler (Ark capacity-signal 01K9BU2AP96F72E191E80F9F4D, due 2026-12-15): wrap the full test command with `node ../vaultspark-studio-ops/scripts/capacity.mjs run --kind suite -- <command>` and check with `check-capacity-adoption.mjs --project . --json`. Not adopted in S137.
 - [ ] [HUMAN] Read the Terms and Privacy wording; decide bot checks, default-on counter consent, monetization and whether saves may be stored server-side for a device transfer; verify email delivery; founder-go.
 
 ## S136 Wave status
