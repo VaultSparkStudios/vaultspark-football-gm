@@ -1,47 +1,47 @@
 <!-- generated-by: scripts/render-closeout-board.mjs v1.0 -->
-<!-- generated-at: 2026-12-02 (Session 135 closeout) -->
+<!-- generated-at: 2026-12-08 (Session 136 closeout) -->
 
 # Closeout Status Board — Franchise Architect: Football
 
 ```
-╔══ SESSION CLOSEOUT · Franchise Architect: Football · S135 ═════╗
-║  Date: 2026-12-02  ·  SIL: 617/1000  ·  Velocity: 2 ↑ net+1 sco  ║
-║  Mode: BUILDER  ·  Agent: codex                                  ║
+╔══ SESSION CLOSEOUT · Franchise Architect: Football · S136 ═════╗
+║  Date: 2026-12-08  ·  SIL: 618/1000  ·  Velocity: 11 ↑ scoped +  ║
+║  Mode: BUILDER  ·  Agent: claude-code                            ║
 ║  Live:  preview  →  https://playfranchisearchitect.com/          ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ WHAT SHIPPED · last 5 commits ═══════════════════════════════╗
+║  ✓ [SIL] S136 closeout: eleven of 22 audit items released, exac  ║
+║  ✓ test: open league settings by id, not by first details toggl  ║
+║  ✓ feat: S136 beta-readiness pass — help page, safer community   ║
+║  ✓ [SIL] S135: publish signed closeout receipts                  ║
 ║  ✓ [SIL] S135 closeout: two raw-integrity outcomes and verified  ║
-║  ✓ fix: preserve closed-session authority during active arc      ║
-║  ✓ fix: preserve raw realism integrity across bounded checkpoin  ║
-║  ✓ chore(closeout): bind final S134 publication receipts         ║
-║  ✓ chore(proof): record final S134 currency and closeout checks  ║
 ╚════════════════════════════════════════════════════════════════╝
-╔══ SCORES · SIL 617/1000 ═══════════════════════════════════════╗
-║    Dev Health         89   █████████░                            ║
+╔══ SCORES · SIL 618/1000 ═══════════════════════════════════════╗
+║    Dev Health         86   █████████░                            ║
 ║    Alignment          88   █████████░                            ║
-║    Momentum           82   ████████░░                            ║
-║    Engagement         66   ███████░░░                            ║
-║    Process Qual       64   ██████░░░░                            ║
+║    Momentum           84   ████████░░                            ║
+║    Engagement         68   ███████░░░                            ║
+║    Process Qual       58   ██████░░░░                            ║
 ║    Coherence          60   ██████░░░░                            ║
-║    Security           76   ████████░░                            ║
+║    Security           80   ████████░░                            ║
 ║    Ecosystem          20   ██░░░░░░░░                            ║
 ║    Capital            0    ░░░░░░░░░░                            ║
-║    Automation         72   ███████░░░                            ║
+║    Automation         74   ███████░░░                            ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ WRITE-BACK STATUS ═══════════════════════════════════════════╗
 ║  · context/CURRENT_STATE.md                                      ║
-║  ✓ context/TASK_BOARD.md                                         ║
+║  · context/TASK_BOARD.md                                         ║
 ║  · context/LATEST_HANDOFF.md                                     ║
 ║  · logs/WORK_LOG.md                                              ║
 ║  · context/DECISIONS.md                                          ║
 ║  · context/SELF_IMPROVEMENT_LOOP.md                              ║
 ║  · docs/CREATIVE_DIRECTION_RECORD.md                             ║
 ║  · context/TRUTH_AUDIT.md                                        ║
-║  ✓ context/PROJECT_STATUS.json                                   ║
+║  · context/PROJECT_STATUS.json                                   ║
 ║  ✓ agent memory (~/.codex or ~/.claude project memory)           ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ GIT STATUS ══════════════════════════════════════════════════╗
-║  Changes: 11 files  ·  M:9 A:0 D:0 ?:2                           ║
+║  Changes: 0 files  ·  M:0 A:0 D:0 ?:0                            ║
 ║  Ahead: 0  ·  Behind: 0                                          ║
 ║  Branch: main                                                    ║
 ╚════════════════════════════════════════════════════════════════╝
@@ -53,14 +53,13 @@
 ║  Doctor:        12/12                                            ║
 ║  Compliance:    37/37                                            ║
 ║  Tests:         441/441 · STALE                                  ║
-║  IGNIS:         1d ago                                           ║
-║  Truth:         S135 complete original24-season raw coverage an  ║
-║  Sanitization:  1d ago                                           ║
+║  IGNIS:         7d ago                                           ║
+║  Truth:         S136 partial plan and exact a232/9500 release v  ║
+║  Sanitization:  7d ago                                           ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ NEXT SESSION ════════════════════════════════════════════════╗
-║  #1: Latest audit exhausted; run /audit for a fresh live-code p  ║
-║      Latest audit has no open ranked items; run /audit for a ne  ║
-║      ↳ node scripts/ops.mjs genius-list                          ║
+║  #1: site-truth-dedupe — Move the Census explanation, early-acc  ║
+║      observability-honesty                                       ║
 ╚════════════════════════════════════════════════════════════════╝
 ```
 
