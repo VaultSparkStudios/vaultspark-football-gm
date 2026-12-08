@@ -1228,7 +1228,7 @@ function appendSeasonLuck(body, luck) {
   card.dataset.testid = "season-luck";
   // Text nodes only: no markup is built from data here.
   const add = (tag, className, text) => { const el = document.createElement(tag); if (className) el.className = className; el.textContent = text; card.appendChild(el); };
-  add("div", "sr-what-if-kicker", `Luck Ledger · ${luck.year}`);
+  add("div", "sr-what-if-kicker", `Luck Report · ${luck.year}`);
   add("strong", "", luck.headline);
   add("div", "sr-what-if-line", luck.line);
   add("div", "sr-what-if-line", luck.closeLine);

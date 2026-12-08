@@ -3,7 +3,7 @@
 <!-- fast-boot-valid-until: next session if within 24h -->
 <!-- brief-coherent: true -->
 <!-- lifecycle-authority-fingerprint: 06c3f662e849c4b7 -->
-<!-- genius-authority-fingerprint: 2c8c492955999045 -->
+<!-- genius-authority-fingerprint: 5573a550386571eb -->
 <!-- session-authority: committed=S136 · SIL=S136 · status=S136 · handoff=S136; divergent=false -->
 
 # Startup Brief — Franchise Architect: Football
@@ -89,7 +89,7 @@
 ║  ✓  Templates     v3.3 aligned                                   ║
 ║  —  Revenue sig.  prelaunch · not applicable                     ║
 ║  ✓  Deploy gaps   no gaps (run: ops deploy-gaps)                 ║
-║  ✓  Doctor        12/12 (100%)  ·  2026-12-08  ✓                 ║
+║  ⛔  Doctor        9/12 (75%)  ·  3 failing                       ║
 ║  ✓  Cost          Max flat-rate · $0.14/7d notional · no alarm   ║
 ╚════════════════════════════════════════════════════════════════╝
 

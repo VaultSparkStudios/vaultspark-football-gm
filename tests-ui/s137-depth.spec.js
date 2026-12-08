@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
-// S137: comparable players on the card, and the season luck ledger's route.
-test("player card shows who he plays like, links through, and the luck ledger answers", async ({ page }) => {
+// S137: comparable players on the card, and the season luck report's route.
+test("player card shows who he plays like, links through, and the luck report answers", async ({ page }) => {
   test.setTimeout(240000);
   await page.goto("/");
   await expect(page.locator("#setupStatus")).toContainText("Ready", { timeout: 30000 });

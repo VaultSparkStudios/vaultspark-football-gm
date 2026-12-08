@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
+import { spawn } from "../scripts/lib/safe-spawn.mjs";
 import path from "node:path";
 import { createAgentPlay, fit, listRoutes, outline, PROTOCOL_VERSION, selectPath } from "../ops/agent-play.mjs";
 

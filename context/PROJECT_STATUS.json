@@ -123,14 +123,33 @@
   "silHealth": 618,
   "silHealthMax": 1000,
   "doctorScore": {
-    "blockingFailing": 0,
+    "blockingFailing": 3,
     "total": 12,
-    "failing": 0,
-    "score": 100,
+    "failing": 3,
+    "score": 75,
     "date": "2026-12-08",
-    "passing": 12,
+    "passing": 9,
     "warning": 0,
-    "checks": []
+    "checks": [
+      {
+        "id": "release-authority-checked-staging-current",
+        "status": "failing",
+        "blocking": true,
+        "detail": "checked a232b7993b14b5be37acbd345c40f0bacc589ffe · live 516b7159d792ffa0d3cc2d341445194f3b579443"
+      },
+      {
+        "id": "release-authority-release-source-current",
+        "status": "failing",
+        "blocking": true,
+        "detail": "release source a232b7993b14b5be37acbd345c40f0bacc589ffe · live staging 516b7159d792ffa0d3cc2d341445194f3b579443"
+      },
+      {
+        "id": "release-authority-git-head-covered-by-publication",
+        "status": "failing",
+        "blocking": true,
+        "detail": "HEAD 516b7159d792ffa0d3cc2d341445194f3b579443 is not covered by live production a232b7993b14b5be37acbd345c40f0bacc589ffe"
+      }
+    ]
   },
   "complianceScore": 37,
   "complianceTotal": 37,

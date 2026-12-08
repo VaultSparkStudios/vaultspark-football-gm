@@ -1,5 +1,5 @@
 /**
- * Season luck ledger: the record a club's points would normally produce,
+ * Season luck report: the record a club's points would normally produce,
  * set beside the record it actually had.
  *
  * This is arithmetic on final scores, not a re-simulation. Expected wins use

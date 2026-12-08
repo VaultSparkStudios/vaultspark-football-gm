@@ -22,7 +22,6 @@ export const ADAPTER_ONLY_CONTRACTS = Object.freeze({
 export const SHARED_NON_BROWSER_CONTRACTS = Object.freeze([
   { key: "POST /api/advance-season", reason: "explicit simulation harness command" },
   { key: "GET /api/boxscores", reason: "direct API archive query used by runtime tests" },
-  { key: "GET /api/what-if-replay", reason: "explicit non-canon replay API" },
   { key: "GET /api/events", reason: "operator event-ledger inspection" },
   { key: "GET /api/warehouse", reason: "operator warehouse snapshot inspection" },
   { key: "GET /api/records", reason: "legacy aggregate records API" },
