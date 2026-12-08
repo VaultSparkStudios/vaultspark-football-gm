@@ -201,7 +201,7 @@ export async function handleLeagueRoutes(req, res, url, ctx) {
 
   if (req.method === "GET" && url.pathname === "/api/what-if-replay") {
     const teamId = (url.searchParams.get("team") || ctx.session.controlledTeamId).toUpperCase();
-    sendJson(res, 200, { ok: true, replay: ctx.session.getWhatIfReplay({ teamId }) });
+    sendJson(res, 200, { ok: true, replay: ctx.session.getWhatIfReplay({ teamId }), seasonLuck: ctx.session.getSeasonLuck({ teamId }) });
     return true;
   }
 

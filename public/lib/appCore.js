@@ -203,6 +203,10 @@ export function renderPlayerProfileHero(profile) {
             <div class="brand-kicker">Personal File</div>
             <ul>${[...identityFacts, ...narrative.facts].map((fact) => `<li>${escapeHtml(fact)}</li>`).join("")}</ul>
           </article>
+          ${(profile.comparables || []).length ? `<article class="player-story-card player-story-card--comparables">
+            <div class="brand-kicker">Plays Like</div>
+            <ul>${profile.comparables.map((row) => `<li><button class="link-btn" data-player-id="${escapeHtml(row.id)}">${escapeHtml(row.name)}</button> <span class="small">${escapeHtml(teamCode(row.teamId))} · ${escapeHtml(row.age)} · OVR ${escapeHtml(row.overall)}</span><div class="small">${escapeHtml(row.why)}</div></li>`).join("")}</ul>
+          </article>` : ""}
           <article class="player-story-card player-story-card--achievements">
             <div class="brand-kicker">Achievements</div>
             <ul>${narrative.achievements.map((achievement) => `<li>★ ${escapeHtml(achievement)}</li>`).join("")}</ul>

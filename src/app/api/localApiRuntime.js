@@ -1105,7 +1105,7 @@ export function createLocalApiRuntime({
 
       if (method === "GET" && pathname === "/api/what-if-replay") {
         const teamId = (url.searchParams.get("team") || session.controlledTeamId || "").toUpperCase();
-        return finish(jsonResponse(200, { ok: true, replay: session.getWhatIfReplay({ teamId }) }));
+        return finish(jsonResponse(200, { ok: true, replay: session.getWhatIfReplay({ teamId }), seasonLuck: session.getSeasonLuck({ teamId }) }));
       }
 
       if (method === "GET" && pathname === "/api/calendar") {

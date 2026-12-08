@@ -77,3 +77,45 @@ test("a challenge link round-trips, and a damaged one is reported instead of ign
   assert.equal(decodeChallengeInput("https://example.test/?challenge=weekly"), null);
   assert.equal(decodeChallengeInput("nonsense"), null);
 });
+
+// S137 — today's league.
+test("the daily league is the same for every browser on a UTC day and changes at midnight UTC", async () => {
+  const { dailyChallenge, utcDayKey } = await import("../public/lib/weeklyChallenge.js");
+  const morning = new Date("2026-12-08T00:00:01Z");
+  const night = new Date("2026-12-08T23:59:59Z");
+  const next = new Date("2026-12-09T00:00:01Z");
+  const a = dailyChallenge(TEAMS, morning);
+  const b = dailyChallenge([...TEAMS].reverse().map((id) => id.toLowerCase()), night);
+  assert.deepEqual(a, b, "list order, letter case and time of day do not change the league");
+  assert.equal(a.key, "2026-12-08");
+  assert.equal(utcDayKey(next), "2026-12-09");
+  assert.notEqual(dailyChallenge(TEAMS, next).seed, a.seed);
+  assert.ok(TEAMS.includes(a.teamId));
+  assert.deepEqual(
+    { seed: decodeChallengeCode(a.code).seed, teamId: decodeChallengeCode(a.code).teamId },
+    { seed: a.seed, teamId: a.teamId },
+    "the daily league travels as an ordinary challenge code"
+  );
+  assert.equal(dailyChallenge([], morning), null);
+  assert.equal(dailyChallenge(TEAMS, new Date(NaN)), null);
+});
+
+test("a daily league never scores as a weekly one, across a full year of days", async () => {
+  const { dailyChallenge } = await import("../public/lib/weeklyChallenge.js");
+  const seeds = new Set();
+  for (let day = 0; day < 366; day += 1) {
+    const date = new Date(Date.UTC(2026, 0, 1 + day, 12));
+    const daily = dailyChallenge(TEAMS, date);
+    assert.equal(weeklyChallengeWeekForSeed(daily.seed, date), null, `${daily.key} is not a weekly seed`);
+    assert.equal(isWeeklyChallengeCode(decodeChallengeCode(daily.code), TEAMS, date), false);
+    seeds.add(daily.seed);
+  }
+  assert.equal(seeds.size, 366, "every day has its own league");
+});
+
+test("a daily link is read as today's league, and a weekly link still is not", () => {
+  assert.deepEqual(challengeFromSearch("?challenge=daily"), { daily: true });
+  assert.deepEqual(challengeFromSearch("?challenge=DAILY"), { daily: true });
+  assert.deepEqual(challengeFromSearch("?challenge=weekly"), { weekly: true });
+  assert.equal(new URL(challengeLink("daily", "https://example.test/?x=1#y")).search, "?challenge=daily");
+});

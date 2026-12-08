@@ -120,6 +120,90 @@ test("registration snippet is scoped, resilient, and update-aware", () => {
   assert.match(SW_REGISTRATION_SNIPPET, /register\("\.\/sw\.js"\)/, "mount-relative scope");
   assert.match(SW_REGISTRATION_SNIPPET, /catch\(\(\) => \{\}\)/, "registration failure never breaks the app");
   assert.match(SW_REGISTRATION_SNIPPET, /vsfgm:sw-updated/, "updates surface to the app toast");
+  assert.match(SW_REGISTRATION_SNIPPET, /postMessage\(\{ type: "SKIP_WAITING" \}\)/, "the page asks the waiting build to take over");
+  assert.match(SW_REGISTRATION_SNIPPET, /controllerchange/, "and reloads once it has");
+  assert.match(SW_REGISTRATION_SNIPPET, /registration\.unregister\(\)\.catch\(\(\) => \{\}\)\.then\(\(\) => location\.reload\(\)\)/, "an unconfirmed hand-over falls back to a clean network load");
+});
+
+// S137 — one build per session. A fake worker runtime drives the real source.
+function workerHarness(version, assets, network) {
+  const listeners = new Map();
+  const stores = new Map();
+  const open = (name) => {
+    if (!stores.has(name)) stores.set(name, new Map());
+    const store = stores.get(name);
+    return Promise.resolve({
+      add: async (request) => { store.set(String(request.url || request).replace(/^\.\//, "/"), await network(String(request.url || request))); },
+      put: async (request, response) => { store.set(new URL(request.url).pathname, response); },
+      match: async (request) => store.get(new URL(request.url).pathname)
+    });
+  };
+  const state = { skipped: 0, claimed: 0 };
+  const scope = {
+    URL, console: { warn() {} }, Promise,
+    Request: class { constructor(url, init) { this.url = url; this.cache = init?.cache; } },
+    Response: { error: () => ({ error: true }) },
+    caches: { open, keys: async () => [...stores.keys()], delete: async (name) => stores.delete(name) },
+    fetch: async (request) => network(new URL(request.url).pathname),
+    self: {
+      location: { origin: "https://example.test" },
+      addEventListener: (name, handler) => listeners.set(name, handler),
+      skipWaiting: () => { state.skipped += 1; },
+      clients: { claim: async () => { state.claimed += 1; } }
+    }
+  };
+  vm.runInNewContext(renderServiceWorker({ version, assets }), scope);
+  const run = async (name, event = {}) => { let pending; listeners.get(name)({ ...event, waitUntil: (p) => { pending = p; }, respondWith: (p) => { pending = p; } }); return pending; };
+  return { run, stores, state };
+}
+const body = (text) => ({ ok: true, text, clone() { return this; } });
+
+test("a new build installs without taking over, and takes over only when asked", async () => {
+  const worker = workerHarness("v2", [{ url: "./app.js" }], async () => body("v2"));
+  await worker.run("install");
+  assert.equal(worker.state.skipped, 0, "NEGATIVE CONTROL: the old worker called skipWaiting on install");
+  await worker.run("message", { data: { type: "other" } });
+  assert.equal(worker.state.skipped, 0);
+  await worker.run("message", { data: { type: "SKIP_WAITING" } });
+  assert.equal(worker.state.skipped, 1);
+});
+
+test("a precached file is served from this build's cache and never rewritten in place", async () => {
+  let served = "v1";
+  const worker = workerHarness("v1", [{ url: "./app.js" }], async () => body(served));
+  await worker.run("install");
+  served = "v2-on-the-server";
+  const request = { method: "GET", mode: "cors", url: "https://example.test/app.js" };
+  assert.equal((await worker.run("fetch", { request })).text, "v1");
+  await new Promise((resolve) => setTimeout(resolve, 5));
+  assert.equal((await worker.run("fetch", { request })).text, "v1", "the old worker revalidated and the second read was the new build");
+  assert.equal([...worker.stores.get("vsfgm-precache-v1").values()].every((entry) => entry.text === "v1"), true);
+});
+
+test("a file outside the build is network-first, with the last copy as the offline fallback", async () => {
+  let served = "one";
+  let online = true;
+  const worker = workerHarness("v1", [], async () => { if (!online) throw new Error("offline"); return body(served); });
+  await worker.run("install");
+  const request = { method: "GET", mode: "cors", url: "https://example.test/data/feed.json" };
+  assert.equal((await worker.run("fetch", { request })).text, "one");
+  served = "two";
+  assert.equal((await worker.run("fetch", { request })).text, "two", "fresh from the network");
+  await new Promise((resolve) => setTimeout(resolve, 5));
+  online = false;
+  assert.equal((await worker.run("fetch", { request })).text, "two", "offline: last good copy");
+  assert.equal(worker.stores.get("vsfgm-precache-v1").size, 0, "the build cache holds only the build");
+});
+
+test("activation removes every older build's caches", async () => {
+  const worker = workerHarness("v2", [], async () => body("x"));
+  worker.stores.set("vsfgm-precache-v1", new Map());
+  worker.stores.set("vsfgm-runtime-v1", new Map());
+  worker.stores.set("unrelated", new Map());
+  await worker.run("install");
+  await worker.run("activate");
+  assert.deepEqual([...worker.stores.keys()].sort(), ["unrelated", "vsfgm-precache-v2"]);
+  assert.equal(worker.state.claimed, 1);
 });
 
 test("the build injects registration into app shells and the app listens", async () => {

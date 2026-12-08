@@ -9,6 +9,7 @@
 import { teamLabel } from "../domain/teamLabel.js";
 import { getRivalGmPersona, recordRivalGmMemory } from "./rivalGmPersona.js";
 import { formatRecord } from "../stats/teamRecord.js";
+import { newsLine } from "./newsVoice.js";
 
 const MAX_NEWS_LOG = 50;
 
@@ -79,7 +80,10 @@ export function reportWeeklyResults(league, weekResults, year) {
         type: "blowout",
         week: weekResults.week,
         year,
-        headline: `${winner} demolishes ${loser} by ${margin} — dominant performance in Week ${weekResults.week}`,
+        headline: newsLine("blowout", `${year}:${weekResults.week}:${winner}:${loser}`, {
+          winner: teamLabel(league, winner), loser: teamLabel(league, loser), margin, week: weekResults.week,
+          score: `${Math.max(g.homeScore ?? 0, g.awayScore ?? 0)}-${Math.min(g.homeScore ?? 0, g.awayScore ?? 0)}`
+        }),
         teamIds: [winner, loser]
       });
     }
@@ -98,7 +102,13 @@ export function reportWeeklyResults(league, weekResults, year) {
         type: "upset",
         week: weekResults.week,
         year,
-        headline: `Upset alert: ${g.homeTeamId} knocks off division leader ${g.awayTeamId} in Week ${weekResults.week}`,
+        // S137: this line used to call every beaten favourite a "division
+        // leader", which nothing here checks. It now states only the records.
+        headline: newsLine("upsetHome", `${year}:${weekResults.week}:${g.homeTeamId}:${g.awayTeamId}`, {
+          winner: teamLabel(league, g.homeTeamId), loser: teamLabel(league, g.awayTeamId), week: weekResults.week,
+          winnerRecord: formatRecord(homeTeam.season), loserRecord: formatRecord(awayTeam.season),
+          gap: awayWins - homeWins, score: `${g.homeScore}-${g.awayScore}`
+        }),
         teamIds: [g.homeTeamId, g.awayTeamId]
       });
     } else if (g.awayScore > g.homeScore && homeWins - awayWins >= 3 && weekResults.week >= 4) {
@@ -106,7 +116,11 @@ export function reportWeeklyResults(league, weekResults, year) {
         type: "upset",
         week: weekResults.week,
         year,
-        headline: `Upset alert: ${g.awayTeamId} upsets ${g.homeTeamId} on the road in Week ${weekResults.week}`,
+        headline: newsLine("upsetRoad", `${year}:${weekResults.week}:${g.awayTeamId}:${g.homeTeamId}`, {
+          winner: teamLabel(league, g.awayTeamId), loser: teamLabel(league, g.homeTeamId), week: weekResults.week,
+          winnerRecord: formatRecord(awayTeam.season), loserRecord: formatRecord(homeTeam.season),
+          gap: homeWins - awayWins, score: `${g.awayScore}-${g.homeScore}`
+        }),
         teamIds: [g.awayTeamId, g.homeTeamId]
       });
     }
@@ -286,7 +300,9 @@ export function reportTrade(league, fromTeamId, toTeamId, playerName, year, week
     type: "trade",
     week,
     year,
-    headline: `Trade: ${playerName} dealt from ${teamLabel(league, fromTeamId)} to ${teamLabel(league, toTeamId)}`,
+    headline: newsLine("trade", `${year}:${week}:${fromTeamId}:${toTeamId}:${playerName}`, {
+      player: playerName, from: teamLabel(league, fromTeamId), to: teamLabel(league, toTeamId)
+    }),
     teamIds: [fromTeamId, toTeamId]
   });
 }
@@ -305,7 +321,7 @@ export function reportStreaks(league, year, week) {
         type: "streak",
         week,
         year,
-        headline: `${teamLabel(league, team.id)} has won ${streak} straight — building serious momentum entering the stretch`,
+        headline: newsLine("winStreak", `${year}:${week}:${team.id}`, { team: teamLabel(league, team.id), count: streak, record }),
         teamIds: [team.id]
       });
     } else if (streak <= -5) {
@@ -313,7 +329,7 @@ export function reportStreaks(league, year, week) {
         type: "streak",
         week,
         year,
-        headline: `${teamLabel(league, team.id)} has dropped ${Math.abs(streak)} in a row — hot-seat pressure building`,
+        headline: newsLine("lossStreak", `${year}:${week}:${team.id}`, { team: teamLabel(league, team.id), count: Math.abs(streak), record }),
         teamIds: [team.id]
       });
     }
@@ -323,7 +339,7 @@ export function reportStreaks(league, year, week) {
         type: "standings",
         week,
         year,
-        headline: `${teamLabel(league, team.id)} (${record}) is closing in on a playoff berth with a strong late-season push`,
+        headline: newsLine("contender", `${year}:${week}:${team.id}`, { team: teamLabel(league, team.id), record }),
         teamIds: [team.id]
       });
     }
@@ -354,7 +370,9 @@ export function reportFreeAgentSigning(league, player, toTeamId, salary, year) {
       type: "signing",
       week: 0,
       year,
-      headline: `${player.name} (${player.position}, ${player.overall} OVR) signs with ${teamLabel(league, toTeamId)} — $${salaryM}M deal`,
+      headline: newsLine("signing", `${year}:${player.id}:${toTeamId}`, {
+        player: player.name, position: player.position, overall: player.overall, team: teamLabel(league, toTeamId), salary: salaryM
+      }),
       playerIds: [player.id],
       teamIds: [toTeamId]
     });

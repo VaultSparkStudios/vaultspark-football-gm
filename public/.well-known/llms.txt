@@ -32,6 +32,7 @@ Useful paths:
 
 Starting a league from a link:
 - /?challenge=weekly - this calendar week's shared league. Everyone who opens it in the same ISO week (UTC) gets the same seed and the same club.
+- /?challenge=daily - today's shared league (UTC day). Same seed and club for everyone that day. It is a shared starting point and is not scored on the weekly board.
 - /?challenge=<code> - one exact league from a challenge code. A code looks like VSFC1.<base64url JSON>.<4-character checksum>; the JSON holds s (seed), y (start year), t (club id) and, optionally, rs (seasons to a title to beat) and rn (challenger name). A code with a wrong checksum is rejected, not repaired.
 The link fills in the start page; the visitor still presses Create League. Nothing is sent to a server.
 
@@ -42,3 +43,7 @@ Its JSON Schema: https://playfranchisearchitect.com/schemas/co-gm-briefing-1.0.s
 Headless simulation (for developers and agents with the source):
 node src/index.js --years <seasons> --seed <integer> --startYear <year> --export --outDir <folder>
 runs whole seasons without the browser. The same seed gives the same league. With --export it writes league-summary.json (meta, champions, history), team-season-table.json, player-season-tables.json, player-career-tables.json, records.json, players-active.json and players-retired.json.
+
+Running a franchise as an agent (for developers and agents with the source):
+node ops/agent-play.mjs
+is a Model Context Protocol server on stdio (JSON-RPC 2.0, one message per line; protocol 2024-11-05). It holds one league in memory and calls no model and no network. Tools: new_league {seed, controlledTeamId}, get_state, advance_week, api_get {path, select}, api_post {path, body, select}, list_routes. api_get and api_post reach the same local API the browser game uses, so the agent is bound by the same cap, trade and team-control rules as a player; a move for a club it does not run is refused. Answers are kept short: get_state and advance_week return summaries, and a route larger than 24,000 characters returns an outline of its keys so the agent can ask again with select (a dotted path such as teams.0). Same seed and same calls give the same league.

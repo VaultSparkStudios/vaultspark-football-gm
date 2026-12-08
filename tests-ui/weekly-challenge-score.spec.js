@@ -37,6 +37,7 @@ async function startWeeklyLeague(page, { sharing }) {
   }
   await page.goto("/");
   await expect(page.locator("#weeklyChallengeText")).toContainText(/Week \d+: take over the /);
+  await page.evaluate(() => { document.getElementById("moreWaysToStart").open = true; });
   await page.locator("#weeklyChallengeBtn").click();
   await expect(page.locator("#setupStatus")).toContainText(/Week \d+ challenge loaded/);
   await page.click("#createLeagueBtn");

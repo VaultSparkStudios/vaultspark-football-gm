@@ -75,6 +75,8 @@ test("fresh visitor: a scenario card below the box does not count as seeing the 
   await page.route(/api-franchise-architect-football\.vaultsparkstudios\.com/, (route) => route.abort());
   await gotoAsFreshClientVisitor(page);
   await expect(page.locator('[data-testid="hero-share-choice"]')).toBeVisible();
+  await expect(page.locator("[data-scenario]").first()).toBeHidden();
+  await page.locator('[data-testid="more-ways-toggle"]').click();
   await page.locator("[data-scenario]").first().click();
   await expect(page).toHaveURL(/\/game\.html\?resume=tab$/, { timeout: 90_000 });
   const stored = await page.evaluate(() => ({

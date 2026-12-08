@@ -186,6 +186,8 @@ export function renderDraft() {
     // engine; the board sells the reveal and this table no longer undercuts it.
     scoutOvr: prospect.scouting?.scoutedOverall ?? "-",
     scoutPot: prospect.scouting?.scoutedPotential ?? "-",
+    // S137: how sure the room is. The potential read is within this many points.
+    scoutRead: prospect.scouting?.scoutSplit ? `${prospect.scouting.scoutSplit.label.replace("Scouts ", "")} ±${prospect.scouting.scoutSplit.band}` : "-",
     projRnd: prospect.scouting?.projectedRound || "-",
     board: state.scoutingBoardDraft.indexOf(prospect.id) >= 0 ? state.scoutingBoardDraft.indexOf(prospect.id) + 1 : "-",
     action: isUserPick && !draft.completed ? "Select / Draft" : ""

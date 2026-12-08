@@ -458,6 +458,11 @@
           "at": "2026-12-08T14:00:56.695Z",
           "status": "shipped-reduced",
           "note": "Released and verified on the hosted origins. Returning players get Saved Leagues directly under the hero. Not done: collapsing the start paths, duplicate picker, duplicate sharing prompt."
+        },
+        {
+          "at": "2026-12-08T15:19:49.694Z",
+          "status": "shipped-reduced",
+          "note": "S137: scenarios, the daily league, the weekly challenge and the friend code moved behind one \"More ways to start\" disclosure, leaving the three presets and Create League as the start. Four browser specs updated; 20 of 20 pass. The second team picker stays because Create League needs it."
         }
       ]
     },
@@ -556,6 +561,11 @@
           "at": "2026-12-08T08:41:57.554Z",
           "status": "deferred",
           "note": "Needs a quiet-CPU 24-season measurement before and after each lever; not run beside this release."
+        },
+        {
+          "at": "2026-12-08T15:19:49.694Z",
+          "status": "deferred",
+          "note": "S137: not attempted. A calibration change here needs the same 24-season raw measurement before and after on a quiet CPU; this machine took 7.8 minutes for three seasons under load."
         }
       ]
     },
@@ -625,7 +635,7 @@
       "innovation": 6,
       "effortHours": 8,
       "priority": 10.5,
-      "status": "deferred",
+      "status": "shipped-reduced",
       "readinessArea": "core journeys and product correctness",
       "stageRationale": "FORGE/FB public-beta preparation: founder-directed full audit and implementation order, S136.",
       "premise": "Live public/lib/weeklyChallenge.js is the inspected boundary.",
@@ -659,6 +669,11 @@
           "at": "2026-12-08T08:41:57.554Z",
           "status": "deferred",
           "note": "Not started."
+        },
+        {
+          "at": "2026-12-08T15:19:49.694Z",
+          "status": "shipped-reduced",
+          "note": "S137: \"Today's League\" shipped: one seed and club per UTC day from the weekly machinery, its own seed namespace, link form ?challenge=daily. It is not scored. A shared daily board needs a server table and is not built."
         }
       ]
     },
@@ -674,7 +689,7 @@
       "innovation": 9,
       "effortHours": 14,
       "priority": 10.3,
-      "status": "deferred",
+      "status": "shipped-reduced",
       "readinessArea": "core journeys and product correctness",
       "stageRationale": "FORGE/FB public-beta preparation: founder-directed full audit and implementation order, S136.",
       "premise": "Live context/GAME_LOOP.md is the inspected boundary.",
@@ -708,6 +723,11 @@
           "at": "2026-12-08T08:41:57.554Z",
           "status": "deferred",
           "note": "Not started."
+        },
+        {
+          "at": "2026-12-08T15:19:49.694Z",
+          "status": "shipped-reduced",
+          "note": "S137: scout split shipped (each prospect has a real 4, 6 or 8 point band the potential read obeys, keyed off id and year only). Season luck ledger shipped (record against the record its points usually make, centred on the league). The existing what-if card was dead: nothing wrote the state it read; it now calls its route. Rival memory already existed (rivalGmPersona.js, S70), premise corrected."
         }
       ]
     },
@@ -723,7 +743,7 @@
       "innovation": 5,
       "effortHours": 7,
       "priority": 10,
-      "status": "deferred",
+      "status": "shipped-reduced",
       "readinessArea": "core journeys and product correctness",
       "stageRationale": "FORGE/FB public-beta preparation: founder-directed full audit and implementation order, S136.",
       "premise": "Live public/lib/playerBody3d.js is the inspected boundary.",
@@ -757,6 +777,11 @@
           "at": "2026-12-08T08:41:57.554Z",
           "status": "deferred",
           "note": "Not started."
+        },
+        {
+          "at": "2026-12-08T15:19:49.694Z",
+          "status": "shipped-reduced",
+          "note": "S137: \"Plays Like\" comparables shipped on the player card from public facts only, with a negative control that potential cannot change them. Grouped ratings and playing style already existed on the card, premise corrected."
         }
       ]
     },
@@ -772,7 +797,7 @@
       "innovation": 4,
       "effortHours": 8,
       "priority": 7,
-      "status": "deferred",
+      "status": "shipped-reduced",
       "readinessArea": "accessibility, mobile parity and every supported theme",
       "stageRationale": "FORGE/FB public-beta preparation: founder-directed full audit and implementation order, S136.",
       "premise": "Live public/styles.css is the inspected boundary.",
@@ -806,6 +831,11 @@
           "at": "2026-12-08T08:41:57.554Z",
           "status": "deferred",
           "note": "Not started; a token removal cannot be verified without visual evidence."
+        },
+        {
+          "at": "2026-12-08T15:19:49.694Z",
+          "status": "shipped-reduced",
+          "note": "S137: four fixed dark-console colours removed; they made six text rules near-white and eight fills near-black on light-theme surfaces. A global reduced-motion rule now covers every animation. The breakpoint scale and inline-style tokenising are not done."
         }
       ]
     },
@@ -821,7 +851,7 @@
       "innovation": 7,
       "effortHours": 8,
       "priority": 12.3,
-      "status": "deferred",
+      "status": "shipped-reduced",
       "readinessArea": "core journeys and product correctness",
       "stageRationale": "FORGE/FB public-beta preparation: founder-directed full audit and implementation order, S136.",
       "premise": "Live src/engine/beatReporter.js is the inspected boundary.",
@@ -855,6 +885,11 @@
           "at": "2026-12-08T08:41:57.554Z",
           "status": "deferred",
           "note": "Not started; touches seeded text that tests assert."
+        },
+        {
+          "at": "2026-12-08T15:19:49.694Z",
+          "status": "shipped-reduced",
+          "note": "S137: newsVoice.js gives the beat reporter several seeded phrasings per story kind and removed an untrue \"division leader\" claim. Press conference and Advisor text are unchanged."
         }
       ]
     },
@@ -870,7 +905,7 @@
       "innovation": 8,
       "effortHours": 8,
       "priority": 12,
-      "status": "deferred",
+      "status": "shipped",
       "readinessArea": "human and agent access where applicable",
       "stageRationale": "FORGE/FB public-beta preparation: founder-directed full audit and implementation order, S136.",
       "premise": "Live public/agents.json is the inspected boundary.",
@@ -904,6 +939,11 @@
           "at": "2026-12-08T08:41:57.554Z",
           "status": "deferred",
           "note": "Not started."
+        },
+        {
+          "at": "2026-12-08T15:19:49.694Z",
+          "status": "shipped",
+          "note": "S137: ops/agent-play.mjs is an MCP stdio server over the 124 local routes (new_league, get_state, advance_week, api_get, api_post, list_routes) with size-bounded results. Documented in llms.txt and agents.json. 7 tests including an authority negative control."
         }
       ]
     },
@@ -973,7 +1013,7 @@
       "innovation": 4,
       "effortHours": 4,
       "priority": 14,
-      "status": "shipped-reduced",
+      "status": "shipped",
       "readinessArea": "backup, recovery and rollback",
       "stageRationale": "FORGE/FB public-beta preparation: founder-directed full audit and implementation order, S136.",
       "premise": "Live scripts/lib/service-worker.mjs is the inspected boundary.",
@@ -1012,6 +1052,11 @@
           "at": "2026-12-08T14:00:56.695Z",
           "status": "shipped-reduced",
           "note": "Released and verified on the hosted origins. The update notice is persistent with a Reload button. The worker still activates immediately; holding old clients on the old cache was judged too risky to change in a generated worker without browser evidence."
+        },
+        {
+          "at": "2026-12-08T15:19:49.694Z",
+          "status": "shipped",
+          "note": "S137: a new build no longer takes over an open game. It waits for the Reload button or a fresh page load; precached files are never rewritten in place; other files are network-first. Five behaviour tests fail against the old worker."
         }
       ]
     },
@@ -1135,7 +1180,7 @@
       "innovation": 4,
       "effortHours": 5,
       "priority": 9.6,
-      "status": "deferred",
+      "status": "shipped",
       "readinessArea": "core journeys and product correctness",
       "stageRationale": "FORGE/FB public-beta preparation: founder-directed full audit and implementation order, S136.",
       "premise": "Live src/engine/cpuTradeMarket.js is the inspected boundary.",
@@ -1169,6 +1214,11 @@
           "at": "2026-12-08T08:41:57.554Z",
           "status": "deferred",
           "note": "Needs a multi-season divergence measurement."
+        },
+        {
+          "at": "2026-12-08T15:19:49.694Z",
+          "status": "shipped",
+          "note": "S137: weekly in-season window (weeks 2 to 10) and an offseason window of up to four swaps. Measured over three seeds and three seasons: 9.7 to 10.3 CPU trades a season against an old ceiling of four."
         }
       ]
     },
@@ -1380,6 +1430,11 @@
           "at": "2026-12-08T08:41:57.554Z",
           "status": "deferred",
           "note": "Founder-run: on-domain email delivery, the consent decision for default-on counters, the monetization decision, founder-go."
+        },
+        {
+          "at": "2026-12-08T15:19:49.694Z",
+          "status": "deferred",
+          "note": "S137: founder-run. The commands are listed in context/LATEST_HANDOFF.md."
         }
       ]
     }
@@ -1422,5 +1477,5 @@
     "openContradicted": 0,
     "scope": "Native strict premise observation; timing proof is separate. Initial S134 pre-edit hashes are in reports/s134-premise-gate.json."
   },
-  "executionUpdatedAt": "2026-12-08T14:00:56.695Z"
+  "executionUpdatedAt": "2026-12-08T15:19:49.694Z"
 }

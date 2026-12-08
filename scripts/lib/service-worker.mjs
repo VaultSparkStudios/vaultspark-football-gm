@@ -99,6 +99,7 @@ export function renderServiceWorker({ version, assets }) {
  * browser-owned navigations; network-only for /api/ and freshness evidence surfaces. */
 const CACHE_NAME = "vsfgm-precache-${version}";
 const PRECACHE_URLS = ${JSON.stringify(urls)};
+const RUNTIME_NAME = CACHE_NAME.replace("vsfgm-precache-", "vsfgm-runtime-");
 const NETWORK_ONLY = [/\\/api\\//, /_health$/, /deploy-manifest\\.json$/, /edge-policy-receipt\\.json$/];
 
 self.addEventListener("install", (event) => {
@@ -109,7 +110,9 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then((cache) =>
-        Promise.allSettled(PRECACHE_URLS.map((url) => cache.add(url))).then((results) => {
+        // S137: bypass the HTTP cache so every file in this cache comes from
+        // the same deploy, not from whatever the browser happened to hold.
+        Promise.allSettled(PRECACHE_URLS.map((url) => cache.add(new Request(url, { cache: "reload" })))).then((results) => {
           const failed = results
             .map((result, index) => (result.status === "rejected" ? PRECACHE_URLS[index] : null))
             .filter(Boolean);
@@ -118,15 +121,23 @@ self.addEventListener("install", (event) => {
           }
         })
       )
-      .then(() => self.skipWaiting())
   );
+  // S137: no skipWaiting here. A new build used to take over an open game the
+  // moment it installed, delete the old cache, and serve every screen opened
+  // afterwards from the new build while the old boot modules stayed in memory.
+  // The new worker now waits. The page asks for it (SKIP_WAITING) when the
+  // player presses Reload, or it takes over once every tab has closed.
+});
+
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SKIP_WAITING") self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
       .then((names) => Promise.all(
-        names.filter((name) => name.startsWith("vsfgm-precache-") && name !== CACHE_NAME)
+        names.filter((name) => (name.startsWith("vsfgm-precache-") && name !== CACHE_NAME) || (name.startsWith("vsfgm-runtime-") && name !== RUNTIME_NAME))
           .map((name) => caches.delete(name))
       ))
       .then(() => self.clients.claim())
@@ -143,18 +154,24 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
   if (NETWORK_ONLY.some((pattern) => pattern.test(url.pathname))) return;
   event.respondWith(
-    caches.match(request, { ignoreSearch: false }).then((cached) => {
-      const revalidate = fetch(request)
-        .then((response) => {
+    // Only this version's cache: one cache is one build. A precached file is
+    // never rewritten in place, so a session cannot end up holding half of one
+    // build and half of the next. Files outside the precache are stored on
+    // first use so they still work offline.
+    caches.open(CACHE_NAME).then((cache) =>
+      cache.match(request, { ignoreSearch: false }).then((cached) => {
+        if (cached) return cached;
+        // Not part of the build: the network is the truth, and the last good
+        // copy is only an offline fallback kept apart from the build's files.
+        return fetch(request).then((response) => {
           if (response && response.ok) {
             const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+            caches.open(RUNTIME_NAME).then((runtime) => runtime.put(request, copy));
           }
           return response;
-        })
-        .catch(() => cached);
-      return cached || revalidate;
-    })
+        }).catch(() => caches.open(RUNTIME_NAME).then((runtime) => runtime.match(request)).then((kept) => kept || Response.error()));
+      })
+    )
   );
 });
 `;
@@ -182,13 +199,50 @@ export const SW_REGISTRATION_SNIPPET = `<script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./sw.js").then((registration) => {
+      let reloading = false;
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (!reloading) return;
+        reloading = false;
+        location.reload();
+      });
+      // Hand control to the waiting build, then reload onto it.
+      window.vsfgmApplyUpdate = () => {
+        const waiting = registration.waiting;
+        if (!waiting) { location.reload(); return; }
+        reloading = true;
+        waiting.postMessage({ type: "SKIP_WAITING" });
+        // Measured S137 in Chrome: the browser sometimes will not activate a
+        // waiting worker while the old one is busy, with no end in sight. If
+        // the hand-over is not confirmed, drop the old worker and reload: the
+        // page then loads the whole new build from the network and registers
+        // afresh, so it is still one build throughout.
+        setTimeout(() => {
+          if (!reloading) return;
+          reloading = false;
+          registration.unregister().catch(() => {}).then(() => location.reload());
+        }, 2500);
+      };
+      const announce = () => {
+        if (!registration.waiting || !navigator.serviceWorker.controller) return;
+        window.vsfgmUpdateReady = true;
+        document.dispatchEvent(new CustomEvent("vsfgm:sw-updated"));
+      };
+      // A build already waiting when the page loads: this page came from the
+      // network (new) while its scripts came from the old cache. Nothing has
+      // been played yet, so take the update now. At most once a minute per
+      // tab, so a failed hand-over cannot loop.
+      const last = Number(sessionStorage.getItem("vsfgm-sw-applied") || 0);
+      if (registration.waiting && navigator.serviceWorker.controller && Date.now() - last > 60000) {
+        sessionStorage.setItem("vsfgm-sw-applied", String(Date.now()));
+        window.vsfgmApplyUpdate();
+      } else {
+        announce();
+      }
       registration.addEventListener("updatefound", () => {
         const worker = registration.installing;
         if (!worker) return;
         worker.addEventListener("statechange", () => {
-          if (worker.state === "activated" && navigator.serviceWorker.controller) {
-            document.dispatchEvent(new CustomEvent("vsfgm:sw-updated"));
-          }
+          if (worker.state === "installed") announce();
         });
       });
     }).catch(() => {});

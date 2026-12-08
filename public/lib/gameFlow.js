@@ -1184,7 +1184,14 @@ export function showSeasonEndReview() {
     </section>` : ""}
     <div class="sr-call-to-action">A new season awaits. What will your legacy be?</div>
   `;
-  appendWhatIfReplay(body);
+  // S137: this card read state.whatIfReplay, which nothing ever wrote, so it
+  // never appeared. It now asks the route that has always existed.
+  observeBackgroundTask(async () => {
+    const payload = await api("/api/what-if-replay");
+    appendSeasonLuck(body, payload?.seasonLuck);
+    state.whatIfReplay = payload?.replay || null;
+    appendWhatIfReplay(body);
+  }, { surface: "season-review", operation: "season-luck", authorityKey: dashboardAuthorityKey(d) });
   observeBackgroundTask(async () => {
     const contract = await import("./firstSeasonContract.js");
     const closeout = contract.finalizeFirstSeasonContract(d);
@@ -1213,6 +1220,21 @@ export function closeSeasonReviewModal() {
   modal.classList.remove("active");
 }
 
+
+function appendSeasonLuck(body, luck) {
+  if (!luck?.available) return;
+  const card = document.createElement("div");
+  card.className = `sr-what-if sr-season-luck sr-season-luck--${luck.verdict === "unlucky" ? "unlucky" : luck.verdict === "fortunate" ? "fortunate" : "earned"}`;
+  card.dataset.testid = "season-luck";
+  // Text nodes only: no markup is built from data here.
+  const add = (tag, className, text) => { const el = document.createElement(tag); if (className) el.className = className; el.textContent = text; card.appendChild(el); };
+  add("div", "sr-what-if-kicker", `Luck Ledger · ${luck.year}`);
+  add("strong", "", luck.headline);
+  add("div", "sr-what-if-line", luck.line);
+  add("div", "sr-what-if-line", luck.closeLine);
+  add("div", "sr-what-if-note", luck.note);
+  body.appendChild(card);
+}
 
 function appendWhatIfReplay(body) {
   const replay = state.whatIfReplay;

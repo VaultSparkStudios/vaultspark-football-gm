@@ -15,9 +15,20 @@
     "activation": "Player-initiated copy or download",
     "privacy": "Only franchise information already visible in the game; excludes save payloads, credentials, personal identifiers, and hidden simulation state"
   },
+  "agentPlay": {
+    "protocol": "model-context-protocol",
+    "protocolVersion": "2024-11-05",
+    "transport": "stdio",
+    "command": "node ops/agent-play.mjs",
+    "requires": "A copy of the source. Not a hosted service.",
+    "tools": ["new_league", "get_state", "advance_week", "api_get", "api_post", "list_routes"],
+    "rules": "The agent runs one club through the same local API as the browser game and is refused anything a player could not do.",
+    "network": "None. No model is called and nothing is sent."
+  },
   "llms": "https://playfranchisearchitect.com/llms.txt",
   "challengeLinks": {
     "weekly": "https://playfranchisearchitect.com/?challenge=weekly",
+    "daily": "https://playfranchisearchitect.com/?challenge=daily",
     "code": "https://playfranchisearchitect.com/?challenge={VSFC1 challenge code}",
     "behavior": "Fills in the start page with that league; the visitor still creates it. Nothing is sent to a server.",
     "documentation": "https://playfranchisearchitect.com/llms.txt"

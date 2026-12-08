@@ -196,7 +196,9 @@ test("create league, advance week, and open player modal", async ({ page }) => {
   await expect(page.locator("#playerModal")).not.toHaveClass(/hidden/);
   await expect(page.locator("#playerModalTitle")).not.toHaveText(/^Player$/);
   await expect(page.locator("#playerModalMeta")).toContainText("POT");
-  await expect(page.locator(".player-story-card")).toHaveCount(3);
+  // S137: Identity, Personal File, Plays Like, Achievements.
+  await expect(page.locator(".player-story-card")).toHaveCount(4);
+  await expect(page.locator(".player-story-card--comparables li").first()).toContainText(/OVR \d+/);
   await expect(page.locator(".player-story-card--bio")).toContainText(/OVR.*POT/);
   await expect(page.locator(".player-story-card--achievements")).toContainText("Achievements");
   await page.click("#closePlayerModalBtn");
@@ -445,11 +447,17 @@ test("season awards and hall of fame history render for a populated multi-year l
       body: JSON.stringify({
         hallOfFameInductionScoreMin: 120,
         hallOfFameYearsRetiredMin: 0,
-        hallOfFameMaxClassSize: 40
+        hallOfFameMaxClassSize: 40,
+        // S137: this test leaves the club unmanaged for two seasons. With the
+        // busier league that club went 7-27 and the owner dismissed the GM,
+        // which correctly stops the simulation before the second offseason.
+        // Job security is proved in gm-career.spec.js; here the owner is off.
+        enableOwnerMode: false
       })
     });
     return response.json();
   });
+  expect(hallPolicy.settings.enableOwnerMode).toBe(false);
   expect(hallPolicy.settings.hallOfFameInductionScoreMin).toBe(120);
   expect(hallPolicy.settings.hallOfFameMaxClassSize).toBe(40);
   const seeded = await simulateSeasonsByApi(page, 2);

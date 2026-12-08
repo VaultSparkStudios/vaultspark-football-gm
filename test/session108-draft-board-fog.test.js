@@ -81,3 +81,24 @@ test("every draft mutation's response carries the scout's view, never the truth"
     if (truth) assert.equal(row.overall, truth.scouting?.scoutedOverall ?? truth.overall);
   }
 });
+
+// S137 — the scout split is a real band the estimate obeys, and it leaks nothing.
+test("scout split: every band is used, the read stays inside its own band, and truth never moves the band", async () => {
+  const { scoutSplit } = await import("../src/runtime/GameSession.js");
+  const seen = new Map();
+  for (let i = 0; i < 600; i += 1) {
+    const prospect = { id: `P${i}`, potential: 60 + (i % 30) };
+    const split = scoutSplit(prospect, 2027);
+    seen.set(split.band, (seen.get(split.band) || 0) + 1);
+    assert.ok(SCOUTED_POTENTIAL_FOG.bands.includes(split.band));
+    assert.match(split.label, /^Scouts (agree|split|far apart)$/);
+    assert.ok(Math.abs(scoutedPotential(prospect, 2027) - prospect.potential) <= split.band, "the read is inside the band the board shows");
+    // NEGATIVE CONTROL: a band keyed on truth would change here.
+    assert.deepEqual(scoutSplit({ ...prospect, potential: 99 }, 2027), split);
+    assert.deepEqual(scoutSplit({ ...prospect, potential: 50, overall: 40 }, 2027), split);
+  }
+  assert.deepEqual([...seen.keys()].sort(), [4, 6, 8]);
+  for (const count of seen.values()) assert.ok(count > 150 && count < 250, `bands are evenly used: ${[...seen.values()]}`);
+  const view = scoutedProspectView({ id: "P7", potential: 80, overall: 70, ratings: { speed: 80 } }, 2027);
+  assert.deepEqual(view.scouting.scoutSplit, scoutSplit({ id: "P7" }, 2027));
+});

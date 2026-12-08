@@ -34,7 +34,7 @@ let navigationInFlight = false;
 let pendingNavigation = false;
 
 function setNavigationControlsDisabled(disabled) {
-  document.querySelectorAll("#runtimeModeSelect, #instantStartBtn, #createLeagueBtn, #presetModernBtn, #presetBalancedBtn, #presetLegacyBtn, #continueActiveBtn, #resumeLatestBtn, #applyChallengeCodeBtn, #weeklyChallengeBtn, #teamSelect, #heroTeamSelect, #eraProfileInput, #franchiseArchetypeInput, #rulesPresetInput, #difficultyPresetInput, #challengeModeInput, #ownerModeInput, #narrativesInput, #compPicksInput, #chemistryInput, [data-resume], [data-backup-resume], [data-scenario]")
+  document.querySelectorAll("#runtimeModeSelect, #instantStartBtn, #createLeagueBtn, #presetModernBtn, #presetBalancedBtn, #presetLegacyBtn, #continueActiveBtn, #resumeLatestBtn, #applyChallengeCodeBtn, #weeklyChallengeBtn, #dailyChallengeBtn, #teamSelect, #heroTeamSelect, #eraProfileInput, #franchiseArchetypeInput, #rulesPresetInput, #difficultyPresetInput, #challengeModeInput, #ownerModeInput, #narrativesInput, #compPicksInput, #chemistryInput, [data-resume], [data-backup-resume], [data-scenario]")
     .forEach((button) => { button.disabled = disabled; });
 }
 
@@ -705,8 +705,13 @@ function bindEvents() {
     const text = input?.value || "";
     // A pasted weekly link means this week's league, not a fixed code.
     try {
-      if (challengeFromSearch(new URL(text.trim()).search)?.weekly) {
+      const pasted = challengeFromSearch(new URL(text.trim()).search);
+      if (pasted?.weekly) {
         await applyWeeklyChallenge();
+        return;
+      }
+      if (pasted?.daily) {
+        await applyDailyChallenge();
         return;
       }
     } catch { /* not a link — read it as a code */ }
@@ -718,6 +723,7 @@ function bindEvents() {
     applyChallenge(decoded, null, { weekly: isWeeklyChallengeCode(decoded, state.teams.map((team) => team.id)) });
   });
   document.getElementById("weeklyChallengeBtn")?.addEventListener("click", () => applyWeeklyChallenge());
+  document.getElementById("dailyChallengeBtn")?.addEventListener("click", () => applyDailyChallenge());
   document.getElementById("copyWeeklyChallengeLinkBtn")?.addEventListener("click", async () => {
     const { challengeLink, WEEKLY_CHALLENGE_VALUE } = await loadWeeklyChallenge();
     const link = challengeLink(WEEKLY_CHALLENGE_VALUE, location.href);
@@ -824,6 +830,10 @@ function bindEvents() {
 }
 
 function applyChallenge(decoded, message = null, { weekly = false } = {}) {
+  // The challenge controls live under "More ways to start"; a link or code
+  // that lands here opens it so the result is visible.
+  const moreWays = document.getElementById("moreWaysToStart");
+  if (moreWays) moreWays.open = true;
   // A weekly league starts from one complete preset, never whichever league
   // this browser last played. Ordinary challenge codes retain their scenario.
   if (weekly) {
@@ -883,14 +893,29 @@ async function applyWeeklyChallenge() {
   applyChallenge(challenge, `Week ${challenge.week} challenge loaded: the ${weeklyClubLabel(challenge)}. Create the league to begin.`, { weekly: true });
 }
 
+// Today's league: same seed and club for everyone on the same UTC day. It is a
+// shared starting point to compare with friends, not a scored board entry.
+async function applyDailyChallenge() {
+  const { dailyChallenge } = await loadWeeklyChallenge();
+  const challenge = dailyChallenge(state.teams.map((team) => team.id));
+  if (!challenge) {
+    setStatus("League data is still loading. Try again in a moment.");
+    return;
+  }
+  applyChallenge(challenge, `Today's league loaded: the ${weeklyClubLabel(challenge)}. Everyone who starts today gets the same league. Create the league to begin.`, { weekly: false });
+}
+
 // A shared link (?challenge=weekly or ?challenge=<code>) sets up its league as
 // soon as the club list is ready, so the person who opens it is one click away.
 async function applyChallengeFromUrl() {
   if (!new URLSearchParams(location.search).has("challenge")) return;
+  const moreWays = document.getElementById("moreWaysToStart");
+  if (moreWays) moreWays.open = true;
   const { challengeFromSearch, isWeeklyChallengeCode } = await loadWeeklyChallenge();
   const request = challengeFromSearch(location.search);
   if (!request) return;
   if (request.weekly) await applyWeeklyChallenge();
+  else if (request.daily) await applyDailyChallenge();
   else if (request.decoded) applyChallenge(request.decoded, null, { weekly: isWeeklyChallengeCode(request.decoded, state.teams.map((team) => team.id)) });
   else setStatus("That challenge link is damaged. Ask for the link again, or paste the code below.");
 }

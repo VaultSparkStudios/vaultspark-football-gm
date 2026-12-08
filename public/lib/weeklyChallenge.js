@@ -8,6 +8,7 @@
  * start a league the same way.
  *
  * Links:  ?challenge=weekly      this week's league, whatever week it is opened
+ *         ?challenge=daily       today's league (UTC day), unscored, for a quick shared start
  *         ?challenge=<VSFC1 code> one exact league (a friend's run)
  *
  * Pure functions; nothing here reads the clock unless the caller passes no date.
@@ -16,6 +17,7 @@ import { CHALLENGE_SETUP_VERSION, decodeChallengeCode, encodeChallengeCode, fnv1
 
 export const WEEKLY_CHALLENGE_PARAM = "challenge";
 export const WEEKLY_CHALLENGE_VALUE = "weekly";
+export const DAILY_CHALLENGE_VALUE = "daily";
 const TEAM_ID_RE = /^[A-Z0-9_-]{1,5}$/;
 // Seeds stay well inside the range every league generator accepts.
 const SEED_SPACE = 2_000_000_000;
@@ -57,6 +59,35 @@ export function weeklyChallenge(teamIds = [], date = new Date()) {
   const code = encodeChallengeCode({ seed, startYear, teamId });
   if (!code) return null;
   return { ...week, seed, startYear, teamId, code };
+}
+
+/** The UTC calendar day of a date, as "2026-12-08". */
+export function utcDayKey(date = new Date()) {
+  const time = date instanceof Date ? date.getTime() : Number(date);
+  if (!Number.isFinite(time)) return null;
+  return new Date(time).toISOString().slice(0, 10);
+}
+
+/**
+ * Today's league: one seed and one club per UTC day, derived the same way as
+ * the weekly one but from its own namespace, so a daily seed is never mistaken
+ * for a weekly seed and never reaches the weekly board.
+ */
+export function dailyChallenge(teamIds = [], date = new Date()) {
+  const key = utcDayKey(date);
+  if (!key) return null;
+  const ids = [...new Set((teamIds || []).map((id) => String(id || "").toUpperCase()))]
+    .filter((id) => TEAM_ID_RE.test(id))
+    .sort();
+  if (!ids.length) return null;
+  let seed = fnv1a(`vsfa-daily-seed:${key}`) % SEED_SPACE;
+  // Vanishingly unlikely, but a daily league must never score as a weekly one.
+  if (weeklyChallengeWeekForSeed(seed, date)) seed = (seed + 1) % SEED_SPACE;
+  const teamId = ids[fnv1a(`vsfa-daily-club:${key}`) % ids.length];
+  const startYear = Number(key.slice(0, 4));
+  const code = encodeChallengeCode({ seed, startYear, teamId });
+  if (!code) return null;
+  return { key, seed, startYear, teamId, code };
 }
 
 /** Which week's challenge a league is, if it is one (this week or the last four). */
@@ -136,6 +167,7 @@ export function challengeFromSearch(search = "") {
   const raw = params.get(WEEKLY_CHALLENGE_PARAM);
   if (raw == null || raw === "") return null;
   if (raw.trim().toLowerCase() === WEEKLY_CHALLENGE_VALUE) return { weekly: true };
+  if (raw.trim().toLowerCase() === DAILY_CHALLENGE_VALUE) return { daily: true };
   const decoded = decodeChallengeCode(raw);
   return decoded ? { code: raw.trim(), decoded } : { invalid: true };
 }

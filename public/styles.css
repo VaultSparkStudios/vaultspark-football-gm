@@ -91,13 +91,9 @@
   /* Session-33 "GM Persona Arc" mini palette (code-console styling); these
      colors are intentionally fixed across themes. */
   --accent2: #7c5cbf; /* theme-neutral */
-  --bg3: #222736; /* theme-neutral */
-  --bg2: #1a1e28; /* theme-neutral */
   --warn: #e8a840; /* theme-neutral */
   --warn-alt: #e0b45a; /* theme-neutral */
   --gold: #e8a840; /* theme-neutral */
-  --text: #e8ebf4; /* theme-neutral */
-  --fg: #e4e6ef; /* theme-neutral */
   --code-attention: #d29922; /* theme-neutral */
   --code-muted: #7d8590; /* theme-neutral */
   --code-link: #58a6ff; /* theme-neutral */
@@ -851,6 +847,16 @@ body[data-theme="light"] .btn-primary:not(:disabled) {
 
 .setup-details--nested .setup-details-body {
   padding: 0 0.9rem 0.9rem;
+}
+
+/* S137: every other way to start, behind one disclosure. */
+.more-ways > :not(summary) {
+  margin-left: 0.9rem;
+  margin-right: 0.9rem;
+}
+
+.more-ways > :last-child {
+  margin-bottom: 0.9rem;
 }
 
 /* Footer */
@@ -1918,6 +1924,15 @@ body[data-theme="light"] .btn-primary:not(:disabled) {
 
 .player-story-card--bio {
   border-color: color-mix(in srgb, var(--accent-2) 48%, transparent);
+}
+
+.player-story-card--comparables ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.player-story-card--comparables li + li {
+  margin-top: 0.55rem;
 }
 
 .player-story-card--achievements {
@@ -3513,7 +3528,7 @@ body.mobile-loop-active .mobile-loop-overlay {
   padding: 8px 0; border-bottom: 1px solid var(--inset); font-size: 12px;
 }
 .gist-save-row:last-child { border-bottom: none; }
-.gist-save-desc { flex: 1; color: var(--text, var(--ink-dim)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gist-save-desc { flex: 1; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .gist-save-date { color: var(--muted); white-space: nowrap; }
 .btn-sm {
   font-size: 11px; padding: 3px 10px; border-radius: 4px;
@@ -3570,7 +3585,7 @@ body.mobile-loop-active .mobile-loop-overlay {
 .fan-sentiment-label { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
 .fan-sentiment-trend { font-size: 12px; color: var(--muted); }
 .fan-sentiment-approval { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
-.fs-bar-track { flex: 1; height: 6px; background: var(--bg3); border-radius: 3px; overflow: hidden; }
+.fs-bar-track { flex: 1; height: 6px; background: var(--inset); border-radius: 3px; overflow: hidden; }
 .fs-bar-fill { height: 100%; border-radius: 3px; transition: width 0.4s ease; }
 .tone-bg-positive { background: var(--success); }
 .tone-bg-warning  { background: var(--warn); }
@@ -3600,7 +3615,7 @@ body.mobile-loop-active .mobile-loop-overlay {
   display: flex; align-items: center; gap: 8px; font-size: 12px;
 }
 .inj-pos-chip {
-  background: var(--bg3); color: var(--muted);
+  background: var(--inset); color: var(--muted);
   border-radius: 4px; padding: 1px 5px; font-size: 10px; font-weight: 700; min-width: 28px; text-align: center;
 }
 .inj-name { flex: 1; font-weight: 600; }
@@ -3696,7 +3711,7 @@ body.mobile-loop-active .mobile-loop-overlay {
   display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px;
 }
 .sr-tile {
-  background: var(--bg3); border-radius: 8px; padding: 10px 12px;
+  background: var(--inset); border-radius: 8px; padding: 10px 12px;
 }
 .sr-tile .sr-tile-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
 .sr-tile .sr-tile-val { font-size: 20px; font-weight: 800; margin-top: 2px; }
@@ -3734,6 +3749,9 @@ body.mobile-loop-active .mobile-loop-overlay {
   font-size: 12px;
 }
 
+.sr-season-luck--fortunate { border-color: rgba(99, 214, 140, 0.45); }
+.sr-season-luck--unlucky { border-color: rgba(232, 168, 64, 0.45); }
+.sr-season-luck strong { display: block; font-size: 14px; }
 .sr-what-if-win { border-color: rgba(99, 214, 140, 0.45); }
 .sr-what-if-loss { border-color: rgba(232, 168, 64, 0.45); }
 .sr-what-if-kicker { color: var(--accent); font-size: 10px; text-transform: uppercase; margin-bottom: 4px; }
@@ -3816,14 +3834,14 @@ body.mobile-loop-active .mobile-loop-overlay {
 .architect-rehearsal-card h2 { margin: 6px 0 18px; }
 .architect-rehearsal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .architect-rehearsal-grid section {
-  display: grid; gap: 5px; padding: 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg2);
+  display: grid; gap: 5px; padding: 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--inset);
 }
 .architect-rehearsal-grid strong { font-size: 13px; line-height: 1.45; }
 .architect-rehearsal-grid small { color: var(--muted); line-height: 1.45; }
 .architect-counter-signal {
   display: grid; gap: 7px; margin-top: 12px; padding: 14px;
   border: 1px solid color-mix(in srgb, var(--warning) 55%, var(--line));
-  border-left: 4px solid var(--warning); border-radius: 9px; background: color-mix(in srgb, var(--warning) 8%, var(--bg2));
+  border-left: 4px solid var(--warning); border-radius: 9px; background: color-mix(in srgb, var(--warning) 8%, var(--inset));
 }
 .architect-counter-signal strong { line-height: 1.5; }
 .architect-rehearsal-disclaimer { color: var(--muted); font-size: 11px; line-height: 1.5; }
@@ -3843,7 +3861,7 @@ body.mobile-loop-active .mobile-loop-overlay {
   display: flex;
   justify-content: space-between;
   gap: 8px;
-  color: var(--text);
+  color: var(--ink);
   font-size: 11px;
 }
 .gm-mastery-focus {
@@ -3952,11 +3970,11 @@ body.mobile-loop-active .mobile-loop-overlay {
 .mentorship-list { display: flex; flex-direction: column; gap: 8px; }
 .mentorship-pair {
   display: flex; align-items: center; gap: 10px;
-  background: var(--bg2); border: 1px solid var(--line);
+  background: var(--inset); border: 1px solid var(--line);
   border-radius: 8px; padding: 10px 12px; font-size: 13px;
 }
 .mp-pos-chip {
-  background: var(--bg3); color: var(--muted);
+  background: var(--inset); color: var(--muted);
   border-radius: 4px; padding: 2px 6px; font-size: 10px; font-weight: 700;
 }
 .mp-mentor { display: flex; align-items: center; gap: 6px; flex: 1; }
@@ -4010,7 +4028,7 @@ body.mobile-loop-active .mobile-loop-overlay {
 
 /* ── Speedrun Challenge Panel ───────────────────────────────────────────── */
 #speedrunPanel .speedrun-status-card {
-  background: var(--bg2); border: 1px solid var(--line);
+  background: var(--inset); border: 1px solid var(--line);
   border-radius: 8px; padding: 12px 16px; font-size: 13px;
 }
 #speedrunPanel .speedrun-active-badge {
@@ -4019,7 +4037,7 @@ body.mobile-loop-active .mobile-loop-overlay {
   letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 6px;
 }
 #speedrunPanel .speedrun-stat { margin: 4px 0; }
-#speedrunPanel .speedrun-stat strong { color: var(--fg); }
+#speedrunPanel .speedrun-stat strong { color: var(--ink); }
 #speedrunPanel .btn-sm:hover,
 #speedrunPanel .btn-sm:focus-visible { color: var(--ink); border-color: var(--accent); }
 #speedrunPanel .speedrun-lb-table {
@@ -5145,7 +5163,7 @@ html[data-theme="light"] .bg-layer {
   color: var(--muted);
 }
 .gm-decision-opt-boundary span { display: block; }
-.gm-decision-opt-boundary strong { color: var(--text); }
+.gm-decision-opt-boundary strong { color: var(--ink); }
 .gm-decision-opt-warning { color: var(--warning); }
 .ml-decision-boundary {
   display: grid;
@@ -6153,7 +6171,7 @@ html[data-theme="light"] .bg-layer {
 .community-invitation-pact { margin:12px 0 10px; padding:0; list-style:none; display:grid; gap:9px; }
 .community-invitation-pact li { padding-left:20px; position:relative; color:var(--muted); max-width:66ch; }
 .community-invitation-pact li::before { content:"✓"; position:absolute; left:0; color:var(--accent); font-weight:700; }
-.community-invitation-pact strong { color:var(--text,inherit); }
+.community-invitation-pact strong { color:var(--ink); }
 .community-invitation-method { margin:10px 0 0; font-size:13px; color:var(--muted); }
 [data-community-pulse][data-state="pre-cohort"] .community-live-mark span { background:var(--accent); animation:none; }
 
@@ -6212,7 +6230,7 @@ html[data-theme="light"] .bg-layer {
 .front-office-style { font-size:11px; padding:1px 7px; border-radius:999px; border:1px solid var(--line); color:var(--muted); text-transform:capitalize; }
 .front-office-traits { display:flex; flex-wrap:wrap; gap:5px; margin:6px 0 4px; }
 .front-office-trait { font-size:11px; padding:2px 8px; border-radius:999px; background:var(--surface); border:1px solid var(--line); color:var(--muted); }
-.front-office-line { margin:4px 0 0; font-size:12.5px; color:var(--text,inherit); }
+.front-office-line { margin:4px 0 0; font-size:12.5px; color:var(--ink); }
 .front-office-line--cold { color:var(--muted); font-style:italic; }
 .front-office-ledger { margin:7px 0 0; padding:0; list-style:none; display:grid; gap:4px; }
 .front-office-ledger li { display:flex; gap:8px; font-size:12px; color:var(--muted); }
@@ -6624,3 +6642,16 @@ details.desk-group[open] > summary { margin-bottom: 12px; }
 .sw-drive-td line { stroke-width: 4; }
 .sw-drive-turnover line { stroke-dasharray: 3 2; }
 .sw-drive text { font-size: 6px; font-weight: 700; fill: var(--ink-strong); }
+
+/* S137: every animation and transition honours "reduce motion", including any
+   added later. Nine animations existed and four had their own guard. Durations
+   drop to near zero rather than `none`, so code waiting on an end event still
+   gets one. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -222,7 +222,9 @@ import { enrichGmDecisionQueue, getGmCommitmentState, latestGmDecision, resolveG
 import { applyWeeklyOwnerConfidence, getOwnerConfidenceSummary, resolveCareerStakes } from "../engine/ownerConfidence.js";
 import { beginTenureFromOffer, buildGmCareerView, endTenure, ensureGmCareer, isGmDismissed, recordOwnerWarning, reviewGmSeason, tenureSeasons } from "../engine/gmCareer.js";
 import { generateInboundTradeOffers, getInboundTradeOffers, respondToInboundTradeOffer } from "../engine/rivalTradeOffers.js";
-import { runCpuTradeMarket } from "../engine/cpuTradeMarket.js";
+import { runCpuOffseasonTradeMarket, runCpuTradeMarket } from "../engine/cpuTradeMarket.js";
+import { findComparables } from "../engine/playerComparables.js";
+import { buildSeasonLuck } from "../engine/seasonLuck.js";
 import { appendCounterPick, buildOnClockFingerprint, buildOnClockTradeOffers } from "../engine/onClockTradeMarket.js";
 import { generateGmDecisions } from "../engine/gmDecisionAuthority.js";
 import { answerPressQuestion, getPendingPressQuestion, getPressReceipts } from "../engine/pressRoom.js";
@@ -766,12 +768,27 @@ function freeAgencyOfferScore(player, offer, team, roster = []) {
  * with, refined by evaluations elsewhere) and a `scoutedPotential` fogged by
  * the same ±6 band from a generator keyed on the draft year and prospect id.
  */
-export const SCOUTED_POTENTIAL_FOG = Object.freeze({ min: -6, max: 6, floor: 50, ceiling: 99 });
+export const SCOUTED_POTENTIAL_FOG = Object.freeze({ min: -8, max: 8, floor: 50, ceiling: 99, bands: Object.freeze([4, 6, 8]) });
+
+/**
+ * S137 — how far apart the scouts are on a prospect. Not every read is equally
+ * sure: the room agrees on some prospects (the estimate is within 4) and is far
+ * apart on others (within 8). The band is drawn from the draft year and the
+ * prospect id only, never from his real potential, so knowing the band says
+ * nothing about which way the estimate is wrong. The average band is still 6.
+ */
+const SCOUT_SPLIT_LABELS = Object.freeze({ 4: "Scouts agree", 6: "Scouts split", 8: "Scouts far apart" });
+export function scoutSplit(prospect, draftYear) {
+  const bands = SCOUTED_POTENTIAL_FOG.bands;
+  const band = bands[derivedRng(`draft-scout-split:${draftYear}:${prospect?.id}`).int(0, bands.length - 1)];
+  return { band, label: SCOUT_SPLIT_LABELS[band] };
+}
 
 export function scoutedPotential(prospect, draftYear) {
   const truth = Number(prospect?.potential);
   if (!Number.isFinite(truth)) return null;
-  const fog = derivedRng(`draft-potential:${draftYear}:${prospect.id}`).int(SCOUTED_POTENTIAL_FOG.min, SCOUTED_POTENTIAL_FOG.max);
+  const { band } = scoutSplit(prospect, draftYear);
+  const fog = derivedRng(`draft-potential:${draftYear}:${prospect.id}`).int(-band, band);
   return clamp(Math.round(truth + fog), SCOUTED_POTENTIAL_FOG.floor, SCOUTED_POTENTIAL_FOG.ceiling);
 }
 
@@ -805,7 +822,8 @@ export function scoutedProspectView(prospect, draftYear) {
     ...rest,
     scouting: {
       ...(prospect?.scouting || {}),
-      scoutedPotential: scoutedPotential(prospect, draftYear)
+      scoutedPotential: scoutedPotential(prospect, draftYear),
+      scoutSplit: scoutSplit(prospect, draftYear)
     }
   };
 }
@@ -3487,6 +3505,14 @@ export class GameSession {
         freeAgency: this.getFreeAgencyWindow(),
         message: market.message
       };
+    }
+    // S137: rival clubs deal from the depth free agency just created, before
+    // the draft board is built. Player-for-player only, so no pick moves.
+    const offseasonSwaps = runCpuOffseasonTradeMarket(this);
+    if (offseasonSwaps.length) {
+      this.logNews(`${offseasonSwaps.length} trade${offseasonSwaps.length === 1 ? "" : "s"} between rival clubs closed out free agency`, {
+        kind: "cpu-trade-market-offseason-summary", year: this.currentYear, trades: offseasonSwaps.length
+      });
     }
     // The formula can only be resolved once the market has closed, and the
     // awards have to exist before the board is built or they are decoration.
@@ -7430,6 +7456,9 @@ export class GameSession {
       career,
       seasonRows,
       awardsHistory: this.getPlayerAwards(playerId),
+      // S137: who he resembles in today's league, from public facts only. A
+      // prospect's ratings are hidden, so a prospect gets none.
+      comparables: prospect ? [] : findComparables(player, this.league.players || []),
       eligibleRetiredNumberTeams: this.getEligibleRetiredNumberTeams(playerId),
       transactionHistory: this.getTransactionLog({ playerId, limit: 80 })
     };
@@ -8423,6 +8452,23 @@ export class GameSession {
     recalculateAllTeamRatings(this.league);
     this.statBook.reindexPlayers();
     return { ok: true, signed };
+  }
+
+  // S137: the season's record beside the record its points usually produce.
+  // Read from each club's own week-by-week results, the same rows the
+  // standings are built from. The game archive is capped at one season of
+  // games and drops the opening weeks once the playoffs are added to it.
+  getSeasonLuck({ teamId = this.controlledTeamId } = {}) {
+    const games = [];
+    for (const team of this.league.teams || []) {
+      for (const row of team.season?.weekResults || []) {
+        if (!row || String(team.id) >= String(row.opponent)) continue;
+        const [mine, theirs] = String(row.score || "").split("-").map(Number);
+        if (!Number.isFinite(mine) || !Number.isFinite(theirs)) continue;
+        games.push({ year: this.currentYear, week: row.week, seasonType: "regular", homeTeamId: team.id, awayTeamId: row.opponent, homeScore: mine, awayScore: theirs });
+      }
+    }
+    return buildSeasonLuck({ teamId, games, year: this.currentYear });
   }
 
   getWhatIfReplay({ teamId = this.controlledTeamId, maxGames = 24 } = {}) {

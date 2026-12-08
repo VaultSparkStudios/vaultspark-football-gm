@@ -230,16 +230,6 @@
           </button>
         </div>
 
-        <div class="scenario-strip" aria-labelledby="scenarioTitle">
-          <h3 id="scenarioTitle" class="scenario-title">Or take on a franchise scenario</h3>
-          <div class="scenario-grid">
-            <button type="button" class="scenario-card" data-scenario="rebuild" data-testid="scenario-rebuild"><strong>Rebuild</strong><span>A patient owner and a thin roster. Build it the right way.</span><span class="quickstart-go">Take the job →</span></button>
-            <button type="button" class="scenario-card" data-scenario="cap-hell" data-testid="scenario-cap-hell"><strong>Cap Hell</strong><span>$28M of dead money and a win-now owner. Find the cap space.</span><span class="quickstart-go">Take the job →</span></button>
-            <button type="button" class="scenario-card" data-scenario="aging-core" data-testid="scenario-aging-core"><strong>Aging Core</strong><span>A veteran locker room with one more run in it, and fragile bodies.</span><span class="quickstart-go">Take the job →</span></button>
-            <button type="button" class="scenario-card" data-scenario="no-qb" data-testid="scenario-no-qb"><strong>No Quarterback</strong><span>Everything but the most important position. Go find one.</span><span class="quickstart-go">Take the job →</span></button>
-          </div>
-        </div>
-
         <div class="setup-team-row">
           <label class="setup-team-label">
             Your Team
@@ -249,18 +239,33 @@
           <span id="setupStatus" data-testid="setup-status" class="chip">Loading league data...</span>
         </div>
 
-        <div class="challenge-code-row">
-          <label class="sr-only" for="challengeCodeInput">Challenge code</label>
-          <input id="challengeCodeInput" data-testid="challenge-code-input" type="text" maxlength="768"
-                 placeholder="Have a challenge code or link? Paste it here to accept a friend's duel" autocomplete="off" aria-describedby="challengeCodeHelp" />
-          <button id="applyChallengeCodeBtn" data-testid="apply-challenge-code-btn" class="btn-ghost">Accept Challenge</button>
-        </div>
-        <div class="challenge-code-row weekly-challenge-row">
-          <button id="weeklyChallengeBtn" data-testid="weekly-challenge-btn" class="btn-ghost" type="button">This Week's Challenge</button>
-          <button id="copyWeeklyChallengeLinkBtn" data-testid="copy-weekly-challenge-link-btn" class="btn-ghost" type="button">Copy Link</button>
-          <span id="weeklyChallengeText" data-testid="weekly-challenge-text" class="setup-help">Everyone who plays this week starts the same league with the same club.</span>
-        </div>
-        <span id="challengeCodeHelp" class="setup-help">A challenge code or link starts the same league a friend is playing, from the same seed. <a href="./faq.html#challenge-codes">How challenge codes work</a></span>
+        <!-- S137: one way to start above; every other way to start in one place. -->
+        <details id="moreWaysToStart" class="setup-details setup-details--nested more-ways">
+          <summary class="setup-details-toggle" data-testid="more-ways-toggle">More ways to start: scenarios, today's league, the weekly challenge, a friend's code</summary>
+          <div class="scenario-strip" aria-labelledby="scenarioTitle">
+            <h3 id="scenarioTitle" class="scenario-title">Take on a franchise scenario</h3>
+            <div class="scenario-grid">
+              <button type="button" class="scenario-card" data-scenario="rebuild" data-testid="scenario-rebuild"><strong>Rebuild</strong><span>A patient owner and a thin roster. Build it the right way.</span><span class="quickstart-go">Take the job →</span></button>
+              <button type="button" class="scenario-card" data-scenario="cap-hell" data-testid="scenario-cap-hell"><strong>Cap Hell</strong><span>$28M of dead money and a win-now owner. Find the cap space.</span><span class="quickstart-go">Take the job →</span></button>
+              <button type="button" class="scenario-card" data-scenario="aging-core" data-testid="scenario-aging-core"><strong>Aging Core</strong><span>A veteran locker room with one more run in it, and fragile bodies.</span><span class="quickstart-go">Take the job →</span></button>
+              <button type="button" class="scenario-card" data-scenario="no-qb" data-testid="scenario-no-qb"><strong>No Quarterback</strong><span>Everything but the most important position. Go find one.</span><span class="quickstart-go">Take the job →</span></button>
+            </div>
+          </div>
+
+          <div class="challenge-code-row">
+            <label class="sr-only" for="challengeCodeInput">Challenge code</label>
+            <input id="challengeCodeInput" data-testid="challenge-code-input" type="text" maxlength="768"
+                   placeholder="Have a challenge code or link? Paste it here to accept a friend's duel" autocomplete="off" aria-describedby="challengeCodeHelp" />
+            <button id="applyChallengeCodeBtn" data-testid="apply-challenge-code-btn" class="btn-ghost">Accept Challenge</button>
+          </div>
+          <div class="challenge-code-row weekly-challenge-row">
+            <button id="weeklyChallengeBtn" data-testid="weekly-challenge-btn" class="btn-ghost" type="button">This Week's Challenge</button>
+            <button id="dailyChallengeBtn" data-testid="daily-challenge-btn" class="btn-ghost" type="button" title="One league a day, the same for everyone. Not scored.">Today's League</button>
+            <button id="copyWeeklyChallengeLinkBtn" data-testid="copy-weekly-challenge-link-btn" class="btn-ghost" type="button">Copy Link</button>
+            <span id="weeklyChallengeText" data-testid="weekly-challenge-text" class="setup-help">Everyone who plays this week starts the same league with the same club.</span>
+          </div>
+          <span id="challengeCodeHelp" class="setup-help">A challenge code or link starts the same league a friend is playing, from the same seed. <a href="./faq.html#challenge-codes">How challenge codes work</a></span>
+        </details>
       </section>
 
       <!-- ── COMMUNITY PULSE ── -->

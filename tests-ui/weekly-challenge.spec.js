@@ -4,6 +4,7 @@ import { encodeChallengeCode } from "../public/lib/challengeCodes.js";
 async function weeklyLeague(page) {
   await page.goto("/");
   await expect(page.locator("#weeklyChallengeText")).toContainText(/Week \d+: take over the /);
+  await page.evaluate(() => { document.getElementById("moreWaysToStart").open = true; });
   await page.locator("#weeklyChallengeBtn").click();
   await expect(page.locator("#setupStatus")).toContainText(/Week \d+ challenge loaded/);
   return {
@@ -43,6 +44,7 @@ test("the weekly challenge replaces previous form settings with its complete com
     document.getElementById("profilePathInput").value = "custom-profile.json";
   });
   for (const id of ["ownerModeInput", "narrativesInput", "compPicksInput", "chemistryInput"]) await page.uncheck(`#${id}`);
+  await page.evaluate(() => { document.getElementById("moreWaysToStart").open = true; });
   await page.click("#weeklyChallengeBtn");
   await expect(page.locator("#setupStatus")).toContainText(/Week \d+ challenge loaded/);
   for (const [id, value] of Object.entries({ modeInput: "drive", eraProfileInput: "balanced", franchiseArchetypeInput: "balanced", rulesPresetInput: "standard", difficultyPresetInput: "standard", challengeModeInput: "open" })) {
@@ -56,6 +58,7 @@ test("the weekly challenge replaces previous form settings with its complete com
   // the same common setup rather than inheriting the next visitor's form.
   const code = encodeChallengeCode({ seed: Number(await page.locator("#seedInput").inputValue()), startYear: Number(await page.locator("#startYearInput").inputValue()), teamId: await page.locator("#teamSelect").inputValue() });
   await page.selectOption("#rulesPresetInput", "sandbox");
+  await page.evaluate(() => { document.getElementById("moreWaysToStart").open = true; });
   await page.locator("#challengeCodeInput").fill(code);
   await page.click("#applyChallengeCodeBtn");
   await expect(page.locator("#rulesPresetInput")).toHaveValue("standard");
@@ -92,6 +95,7 @@ test("pasting a challenge link into the code box works like pasting the code", a
   const code = encodeChallengeCode({ seed: 777, startYear: 2028, teamId: "BUF" });
   await page.goto("/");
   await expect(page.locator("#setupStatus")).toContainText("Ready");
+  await page.evaluate(() => { document.getElementById("moreWaysToStart").open = true; });
   await page.locator("#challengeCodeInput").fill(`https://playfranchisearchitect.com/?challenge=${code}`);
   await page.locator("#applyChallengeCodeBtn").click();
   await expect(page.locator("#setupStatus")).toContainText("Challenge league loaded");

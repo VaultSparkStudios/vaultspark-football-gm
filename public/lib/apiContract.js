@@ -59,7 +59,8 @@ const GET_PATHS = [
   "/api/team-archetypes",
   "/api/time-capsule",
   "/api/trade-offers",
-  "/api/transactions"
+  "/api/transactions",
+  "/api/what-if-replay"
 ];
 
 const POST_PATHS = [

@@ -2499,7 +2499,7 @@ async function init() {
   document.getElementById("gameBootOverlay")?.remove();
   setStatus("Ready");
   document.addEventListener("vsfgm:run-opening-contract", () => launchOpeningContract({ auto: false }));
-  document.addEventListener("vsfgm:sw-updated", () => {
+  const showUpdateReady = () => {
     // S136: this was a 2.6 s toast. Missed, it left the tab running old boot
     // modules while every screen opened afterwards loaded from the new build.
     // The notice now stays until the player reloads.
@@ -2513,10 +2513,15 @@ async function init() {
     const reload = document.createElement("button");
     reload.type = "button";
     reload.textContent = "Reload";
-    reload.addEventListener("click", () => location.reload());
+    // S137: the new build waits for this click; vsfgmApplyUpdate hands it
+    // control and reloads, so the next page is one build throughout.
+    reload.addEventListener("click", () => (window.vsfgmApplyUpdate ? window.vsfgmApplyUpdate() : location.reload()));
     item.append(reload);
     stack.appendChild(item);
-  });
+  };
+  document.addEventListener("vsfgm:sw-updated", showUpdateReady);
+  // The worker may have reported the update before this listener existed.
+  if (window.vsfgmUpdateReady) showUpdateReady();
   mountBetaFeedback();
   // League Pulse: anonymous totals, on by default with a one-click opt-out.
   // "Returning" is read from the franchise itself, never from an identifier.
