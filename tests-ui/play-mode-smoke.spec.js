@@ -185,7 +185,7 @@ test(`session commits exactly one ${scenario.name} with a durable evidence trail
 test("returning player can continue the exact live Season chapter", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#setupStatus")).toContainText("Ready", { timeout: 20_000 });
-  await page.click(".setup-details-toggle");
+  await page.click("#advanced > .setup-details-toggle");
   await page.selectOption("#modeInput", "play");
   await page.selectOption("#teamSelect", "BUF");
   await page.click("#createLeagueBtn");

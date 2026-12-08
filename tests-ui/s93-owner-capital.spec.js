@@ -15,7 +15,7 @@ import { test, expect } from "@playwright/test";
 async function startFranchise(page) {
   await page.goto("/");
   await expect(page.locator("#setupStatus")).toContainText("Ready", { timeout: 20_000 });
-  await page.click(".setup-details-toggle");
+  await page.click("#advanced > .setup-details-toggle");
   await page.selectOption("#modeInput", "play");
   await page.selectOption("#teamSelect", "BUF");
   await page.click("#createLeagueBtn");
