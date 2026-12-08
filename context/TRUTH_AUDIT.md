@@ -1,3 +1,8 @@
+Overall status: S136 eleven of 22 audit items released at a232/9500 on staging, production and backend; nine deferred, two dropped on corrected premises. docs/AUDIT_2026-12-08_SESSION136.json.
+Last reviewed: 2026-12-08
+
+<!-- Earlier summaries and entries below are retained verbatim as history. -->
+
 Overall status: S135 two L2 outcomes and exact715/e303 technical release verified, with complete original24-season raw numeric coverage; actual calibration findings retained. reports/s135-release-acceptance.json and reports/s135-realism-acceptance.json.
 Last reviewed: 2026-12-02
 
@@ -14,20 +19,6 @@ Last reviewed: 2026-12-02
 Overall status: S133 audit outcomes (16 of 16 shipped), the independent-review fixes, the second and third waves, the measurables glossary and the third-wave review fixes, and the matching frontend/API release are verified at aa2eaffc; the About & Press fold, the pre-setup sharing offer and the injury-by-frame measurement are verified at f58cb3af. Census uptake, player response, launch and adoption outcomes remain unmeasured.
 Last reviewed: 2026-11-24
 Public-safe summary only. Sensitive verification notes are maintained privately.
-
-## 2026-10-27 — Session 125 — Authority-correct technical release
-
-Source1ad07d9919f75d0a8ccfb024c7f42b7f58f62937 and artifact93a9391d42b5049844f5491e01bc10115f646220d43c24bc273294cf78b5fa53 bind actual technical release. Exact accepted candidate CI7/7 and image producer2/2; staging/production14/14 each; scope-bound client, contract, visual and hosted performance checks bound by 168 frozen court receipts. Aggregate real-player/capacity outcomes remain unmeasured. Source4a2 exact CI browser failure remains nonpassing; its focused13 report and local40 pixels retain original source labels. New client fixture focused14 and exact successor CI7 are separate. Historical local40 are used only under specific full payload/module byte equivalence, never as fresh successor hosted proof. Earlier server-runtime captures are historical only; authoritative client checkpoint refusal remains intentional. Initial late capture-ledger binding and failed metadata CI remain historical. Synthetic component fixtures and hosted lab performance do not prove player cohorts, complete seasons, device capacity or public launch readiness. Earlier dev-server/fixture/capture overreach, source2 Studio387/389, failed source4a2 browser288passed/3skipped/1failed, and prepared Pages admission findings remain recorded in the S125 evidence reports. No rejected attempt is relabeled passing.
-
-Closeout records require separate final metadata/publication proof. Prepared helpers, historical staging and receipt delivery never establish native completion, launch readiness or recipient adoption.
-
-## 2026-10-28 — Session 125 — Final clarification
-
-S125: Three optional player-state repairs shipped and accepted at game/API1ad; the truthful public release note is live at frontend12a8. Original evidence, actual signed GAME impact and initial owned cleanup are preserved; independent launch holds remain. GAME/API 1ad07d9919f75d0a8ccfb024c7f42b7f58f62937 remains independently accepted under original168/82fd. Current frontend 12a8abf88403ffbc4905b853a77495fb7babac1b uses artifactd541 and actual sourceCI7/native14, note12 pixels and measured public-entry performance. First containing commit a215623caf79eb326889cbecbc43ec0172e90358 and signed GAME cargo 01K604PB039056B3306CA03B39 are actual. Failed provisional metadata389/386/3 and389/388/1 remain failed. Final clarified metadata still requires one exact native full Studio, containing publication, final cleanup and the native service completion guard before the goal is marked complete.
-
-## 2026-10-28 — Session 126 — Separate implementation, source checks and finalization
-
-Exact C2 source CI7/7; source Studio398/398; selected focused143/143 and entry37/37 separately, with overlap not summed. Actual C2 staging/production browser7/7 and native provenance14/14 per origin; 60 primary plus24 prediction images cover selected named states only. Native five-run desktop/mobile performance passed both origins; production LCP1472/1456ms, INP24ms and CLS0.0003/0.0131. Matching immutable C2 API image and ready database verified with existing database/routing preservation. Earlier C1 local/browser and failed performance observations remain historical. Aggregate application case count, actual-player outcomes and full launch readiness remain unmeasured. Primary60 and prediction supplemental24 images cover named selected states and themes only. Source Studio is not final metadata acceptance; full application test totals and real-player outcomes are not measured. Original failed fixture, quota-grade and transport observations remain retained. Exact frontend/API release: reports/s126-c2-release-acceptance.json. Final exact staged closing-metadata Studio acceptance, final security/supply-chain checks, containing main commit/push/readback, actual signed impact delivery and owned process/worktree/lock cleanup remain required. No final metadata, publication, Ark delivery, cleanup or native goal completion is claimed at this checkpoint.
 
 ## 2026-10-29 — Session 127 — Separate accepted technical release from finalization
 
@@ -125,11 +116,6 @@ All six selected L2 outcomes have dated execution evidence in the fresh S134 sid
 
 The actual continuous24-season sample is complete and source/baseline/archive lineage verified. The unchanged native report retains career44on-target/17watch/2QBout-of-range, progressionwatch and fail/incomplete numeric integrity after the12M-node cap. Original raw numeric coverage remains unverified; no lossy snapshot scan or raised ceiling was substituted. Admission timing and original capture/smoke failures remain explicit. No public launch, measured user outcomes, financial result or fleet adoption is inferred.
 
-<!-- ledger-roll:pointer -->
----
-
-Older entries are retained verbatim in `context/archive/TRUTH_AUDIT.archive.md`. Nothing is summarised or removed on the way; the live file holds the working set only (newest 10 entries), so a reader does not pay for the whole project's history to learn what is true this week.
-
 ## 2026-12-02 — Session 135 — Original raw coverage and exact release
 
 Both selected L2 outcomes shipped against this invocation's acceptance. Raw coverage is complete for24continuous seasons, numeric integrity pass; maximum13119047nodes/2passes. This is original pre-serialization evidence, not a scan of lossy reconstructed snapshots. Actual native calibration summary:{"season":{"onTarget":44,"watch":0,"outOfRange":0},"career":{"onTarget":44,"watch":17,"outOfRange":2},"progression":"watch","numericIntegrity":"pass"}.
@@ -137,3 +123,14 @@ Both selected L2 outcomes shipped against this invocation's acceptance. Raw cove
 Exact715/e303 staging and production14/14, backend715/schema4, CI11/11, hosted3001pass5historicalskip0fail, nativeStudio487/487,218scoped pixel reviews and3-run lab performance are separate proved scopes. Strict full-green importer refusal, original heading/build-race failures, limited thumbnail scope, archive exception and unavailable native timing checker remain explicit. No local full-cache relabeling, public launch, player outcome or fleet adoption inferred.
 
 Closing-record correction: the first closing Studio run was484/487 (three record failures,0skips): newest-last SIL order, exact prior DECISIONSentry preservation and the current-state archive pointer. Original raw log retained. Prior HEAD ledger bytes were restored before the new S135 append, pointers added, and native targeted24/24 controls passed unchanged. The stale status average was also reconciled to native SIL611 and the state vector regenerated. Final full closing rerun is recorded separately; no failed run was relabeled.
+
+## 2026-12-08 — Session 136 — Beta-readiness pass and exact release
+
+Verified: exact a232b7993b14b5be37acbd345c40f0bacc589ffe / 95003f7963daa6e9c445e273ae86c46437dff3a3528d0516985451ffc862d3f0 on staging 14/14 and production 10/10, backend source match with schema 4, CI 11/11, Deploy Pages 14/14, Deploy Backend 7/7, release authority verified, doctor 0 failing. Local runtime 1,393/1,393 and studio 495/495 (pre-record) are separate scopes; the local core shard did not finish and is covered only by the hosted gate.
+
+Not verified: the full 22-item plan (11 shipped, 9 of those reduced); player-facing effect of any change; the returning-player landing order in captured evidence; small text on contact sheets; any independent second review of the visuals or the diff. The first candidate 8212218d failed CI and is recorded as such. The new Terms and Privacy wording has had no legal or founder review. Launch remains on hold for the three founder-run items.
+
+<!-- ledger-roll:pointer -->
+---
+
+Older entries are retained verbatim in `context/archive/TRUTH_AUDIT.archive.md`. Nothing is summarised or removed on the way; the live file holds the working set only (newest 10 entries), so a reader does not pay for the whole project's history to learn what is true this week.

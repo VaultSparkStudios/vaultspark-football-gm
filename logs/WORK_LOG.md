@@ -1,11 +1,3 @@
-## 2026-10-27 — Session 125 — Optional player state
-
-S125: Optional journey notes no longer interrupt play, Inbox storage denial is guarded, and First Season Contract progress stays in this tab when persistence fails. Exact accepted candidate CI7/7 and image producer2/2; staging/production14/14 each; scope-bound client, contract, visual and hosted performance checks bound by 168 frozen court receipts. Aggregate real-player/capacity outcomes remain unmeasured. Source1ad07d9919f75d0a8ccfb024c7f42b7f58f62937; reports/s125-release-acceptance.json. Final closeout publication/cleanup remain pending.
-
-## 2026-10-28 — Session 125 — Final clarification
-
-S125: Three optional player-state repairs shipped and accepted at game/API1ad; the truthful public release note is live at frontend12a8. Original evidence, actual signed GAME impact and initial owned cleanup are preserved; independent launch holds remain. GAME/API 1ad07d9919f75d0a8ccfb024c7f42b7f58f62937 remains independently accepted under original168/82fd. Current frontend 12a8abf88403ffbc4905b853a77495fb7babac1b uses artifactd541 and actual sourceCI7/native14, note12 pixels and measured public-entry performance. First containing commit a215623caf79eb326889cbecbc43ec0172e90358 and signed GAME cargo 01K604PB039056B3306CA03B39 are actual. Failed provisional metadata389/386/3 and389/388/1 remain failed. Final clarified metadata still requires one exact native full Studio, containing publication, final cleanup and the native service completion guard before the goal is marked complete.
-
 ## 2026-10-28 — Session 126 — Resilient player loops
 
 S126: Mobile and Full View controls remain usable when browser storage fails, damaged optional predictions cannot interrupt dashboard updates or invent graded picks, and earned trophies remain visible in this tab after failed persistence. The landing page also combines its existing theme, layout and preview in the initial response to satisfy the unchanged performance gate. Exact C2 source CI7/7; source Studio398/398; selected focused143/143 and entry37/37 separately, with overlap not summed. Actual C2 staging/production browser7/7 and native provenance14/14 per origin; 60 primary plus24 prediction images cover selected named states only. Native five-run desktop/mobile performance passed both origins; production LCP1472/1456ms, INP24ms and CLS0.0003/0.0131. Matching immutable C2 API image and ready database verified with existing database/routing preservation. Earlier C1 local/browser and failed performance observations remain historical. Aggregate application case count, actual-player outcomes and full launch readiness remain unmeasured. Source309bb0fa11f89b4fb643f1dd554dbcf860c3aff5; reports/s126-c2-release-acceptance.json. Final exact staged closing-metadata Studio acceptance, final security/supply-chain checks, containing main commit/push/readback, actual signed impact delivery and owned process/worktree/lock cleanup remain required. No final metadata, publication, Ark delivery, cleanup or native goal completion is claimed at this checkpoint.
@@ -110,11 +102,11 @@ Recovered the final S133 closeout anchor; live staging and production f58cb3af, 
 
 Six selected L2 outcomes accepted in a fresh arc; exact f8/d144 staging/production/API technical release verified, CI11/11, hosted2990pass/5historicalskip/0fail, current Studio487/487 and actual continuous24-season report retained. Calibration/numeric gaps remain explicit; canonical closing publication is verified separately.
 
+## 2026-12-02 — Session 135
+
+Fresh full arc accepted2/2 L2 raw-integrity outcomes. Exact715/e303 staging/production/backend verified, required CI11/11, actual24-season raw coverage complete; calibration retained. Hosted3001pass5historicalskip0fail, currentStudio487/487,218reviewed images and3-run lab performance. Closing publication/readback and signed impact are recorded separately.
+
 <!-- ledger-roll:pointer -->
 ---
 
 Older entries are retained verbatim in `logs/archive/WORK_LOG.archive.md`. Nothing is summarised or removed on the way; the live file holds the working set only (newest 10 entries), so a reader does not pay for the whole project's history to learn what is true this week.
-
-## 2026-12-02 — Session 135
-
-Fresh full arc accepted2/2 L2 raw-integrity outcomes. Exact715/e303 staging/production/backend verified, required CI11/11, actual24-season raw coverage complete; calibration retained. Hosted3001pass5historicalskip0fail, currentStudio487/487,218reviewed images and3-run lab performance. Closing publication/readback and signed impact are recorded separately.

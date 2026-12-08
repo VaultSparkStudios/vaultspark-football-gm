@@ -682,6 +682,23 @@
       },
       "delta": 0,
       "cause": "S135 two L2 raw-integrity outcomes and exact715/e303 technical release verified. Original24-season raw receipts survive "
+    },
+    {
+      "date": "2026-12-08",
+      "session": 136,
+      "total": 0,
+      "maxTotal": 25,
+      "overallStatus": "S136 eleven of 22 audit items released at a232/9500 on staging, production and backend; nine deferred, two dropped on corrected premises. docs/AUDIT_2026-12-08_SESSION136.json.",
+      "lastReviewed": "2026-12-08",
+      "dimensions": {
+        "schema_alignment": 0,
+        "prompt_template_alignment": 0,
+        "derived_view_freshness": 0,
+        "handoff_continuity": 0,
+        "contradiction_density": 0
+      },
+      "delta": 0,
+      "cause": "S136: 11 of 22 audit items released at a232/9500 on staging, production and backend; 9 deferred, 2 dropped on corrected "
     }
   ]
 }

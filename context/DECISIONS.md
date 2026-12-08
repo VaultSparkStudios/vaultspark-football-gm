@@ -6,27 +6,6 @@ Public-safe decisions only. Detailed internal decision history is maintained pri
 
 > Older entries S112 live verbatim in `context/archive/DECISIONS_S112-S112.md`.
 
-## 2026-10-27 — Session 125 — Optional evidence and authoritative recovery
-
-Guard optional player evidence without weakening authoritative checkpoint recovery. A denied whole sessionStorage getter must still fail closed when saved client authority cannot be read. Keep default contract storage identity stable across denial/recovery, preserve injected-store/franchise isolation, and describe undurable progress as this-tab-only.
-
-Routine exact-source promotion reuses existing bounded founder authorization. Metadata-only successor retains exact CI/image/staging/artifact/rollback gates; absence of path-filtered Pages is explicitly not success. No policy/identity/lifecycle/right/spend change is inferred. Source4a2 exact CI browser failure remains nonpassing; its focused13 report and local40 pixels retain original source labels. New client fixture focused14 and exact successor CI7 are separate. Historical local40 are used only under specific full payload/module byte equivalence, never as fresh successor hosted proof. Earlier server-runtime captures are historical only; authoritative client checkpoint refusal remains intentional. Initial late capture-ledger binding and failed metadata CI remain historical. Synthetic component fixtures and hosted lab performance do not prove player cohorts, complete seasons, device capacity or public launch readiness. Earlier dev-server/fixture/capture overreach, source2 Studio387/389, failed source4a2 browser288passed/3skipped/1failed, and prepared Pages admission findings remain recorded in the S125 evidence reports. No rejected attempt is relabeled passing.
-
-## 2026-10-28 — Session 126 — Validated optional state and durable truth
-
-Validate prediction containers and resolved grades before interpreting them. A discarded contradictory grade keeps an in-tab tombstone when persistence fails; pending writes merge with reread durable neighbors. Mobile mode choices and earned trophy feedback remain usable in this tab without claiming reload persistence. Preserve existing browser-wide cross-franchise trophies. No identity/trust-policy, license, rights, lifecycle, spending or public-launch change.
-
-Two retained production measurements missed the unchanged entry performance bar. The required C2 repair inlines the existing root theme script, two stylesheets and original preview image into the first response, preserving exact content, native CSP hashes, external assets and the existing performance limits. New native staging and production measurements pass.
-
-Exact technical release is accepted by reports/s126-c2-release-acceptance.json; closing records, final metadata and containing publication have distinct evidence boundaries. Final exact staged closing-metadata Studio acceptance, final security/supply-chain checks, containing main commit/push/readback, actual signed impact delivery and owned process/worktree/lock cleanup remain required. No final metadata, publication, Ark delivery, cleanup or native goal completion is claimed at this checkpoint.
-
-
-### S126 finalization addendum
-
-Final closing metadata passed the full unchanged native Studio suite (398/398) on staged tree 5fffb3f7898640997bd3ef376d6c23a00d709376. First containing metadata commit 463f686e3db270435bc24a1f5f859ed7b5121a4b was pushed and read back. Signed impact 01K62HHV1K620ABDCA3702225A was persisted and verified; delivery is not adoption. The owned verification checkout was removed after preserving its evidence; owned native job census found zero running. Final containing receipt publication and original-lock release are enforced post-publication guards. Independent launch holds remain in force.
-
-Proof: reports/s126-c2-closeout-completion.json. SIL remains532/1000; selected outcome count remains3.
-
 ## 2026-10-29 — Session 127 — Recovery authority and validated optional progress
 
 Apply the restored dashboard from the response state rather than passing its envelope into browser authority. Rewind retention belongs to the runtime storage writer, including acknowledged worker writes; preflight and bounded quota retry preserve a usable recent recovery point. Missing dates require a total ordering and newly written checkpoints must survive inherited future dates.
@@ -177,11 +156,6 @@ Long diagnostics preserve one career across source/profile/config-bound checkpoi
 
 Existing action tags were pinned to their observed official commits; explicit registry release-age/integrity checks enforce policy where the installed npm ignores its age setting. Native tooling ownership and a hash-checked nested visual-record adapter preserve this repository's authority. Admission timing limitations and failed capture/smoke observations remain documented rather than re-dated.
 
-<!-- ledger-roll:pointer -->
----
-
-Older entries are retained verbatim in `context/archive/DECISIONS.archive.md`. Nothing is summarised or removed on the way; the live file holds the working set only (newest 10 entries), so a reader does not pay for the whole project's history to learn what is true this week.
-
 S134 conformance closeout: offline scan reports 0 ABSOLUTE gaps and 1 STRONG gap, CANON-045. Existing identity integration remains outside this selection: no new account/auth flow or launch transition was introduced. Keep the gap open for identity/launch readiness; deployment authorization remains bounded to the verified technical candidate. Manual, doctor-owned and portfolio checks are not claimed conformed.
 
 ## 2026-12-02 — Session 135 — Preserve original raw evidence before serialization
@@ -191,3 +165,16 @@ Numeric validation now uses an iterative cursor over the unchanged raw graph, wi
 The actual24-season report and calibration findings remain unchanged evidence, independent of coverage success. Official CI archives were digest-verified and safely extracted under the founder's bounded exception for only runs46945028947/46945100592 at715f3d76; original Package Trust BLOCK verdicts remain. No archive code executed, dependency installed or broader trust policy changed. Public QA ran independently built local code matching the official artifact.
 
 Canonical timing checker unavailable; genuine pre-edit evidence retained without fabricated conformance. Earlier authority heading and static build/read race failures remain documented. No hook bypass or public/lifecycle launch occurred.
+
+## 2026-12-08 — Session 136 — Beta-readiness boundaries
+
+No runtime LLM calls, no accounts before beta, no sandbox player editor before beta, and a roughly flat page count: the founder approved these with the S136 plan. One Help page replaces the three pages the plan proposed.
+
+Census abuse is bounded per address per day and clips silently, so an honest device never sees an error and a forger learns nothing from the response. Bot checks stay off until the founder decides otherwise, because the privacy notice states they are off.
+
+An audit item whose premise fails on reading the code is recorded as skipped-premise-corrected with the reason, not implemented and not quietly dropped. A release candidate that fails CI is replaced by a new candidate through the whole staging, receipt and promotion chain; nothing is re-run until green.
+
+<!-- ledger-roll:pointer -->
+---
+
+Older entries are retained verbatim in `context/archive/DECISIONS.archive.md`. Nothing is summarised or removed on the way; the live file holds the working set only (newest 10 entries), so a reader does not pay for the whole project's history to learn what is true this week.

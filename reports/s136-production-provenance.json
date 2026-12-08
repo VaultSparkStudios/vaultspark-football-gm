@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.1",
+  "generatedBy": "scripts/verify-release-provenance.mjs",
+  "checkedAt": "2026-12-08T13:54:08.150Z",
+  "baseUrl": "https://playfranchisearchitect.com",
+  "expectedRevision": "a232b7993b14b5be37acbd345c40f0bacc589ffe",
+  "summary": {
+    "status": "verified",
+    "checksPassed": 10,
+    "checksTotal": 10
+  },
+  "checks": [
+    {
+      "name": "health reachable",
+      "ok": true
+    },
+    {
+      "name": "manifest reachable",
+      "ok": true
+    },
+    {
+      "name": "style asset reachable",
+      "ok": true
+    },
+    {
+      "name": "Community Stats asset reachable",
+      "ok": true
+    },
+    {
+      "name": "Community Stats asset identity",
+      "ok": true,
+      "expected": "community-stats.bb8e6dd346.js",
+      "observed": "community-stats.bb8e6dd346.js"
+    },
+    {
+      "name": "source revision",
+      "ok": true,
+      "expected": "a232b7993b14b5be37acbd345c40f0bacc589ffe",
+      "observed": "a232b7993b14b5be37acbd345c40f0bacc589ffe"
+    },
+    {
+      "name": "artifact fingerprint",
+      "ok": true,
+      "expected": "95003f7963daa6e9c445e273ae86c46437dff3a3528d0516985451ffc862d3f0",
+      "observed": "95003f7963daa6e9c445e273ae86c46437dff3a3528d0516985451ffc862d3f0"
+    },
+    {
+      "name": "style asset identity",
+      "ok": true,
+      "expected": "styles.475d8bfb26.css",
+      "observed": "styles.475d8bfb26.css"
+    },
+    {
+      "name": "repository identity",
+      "ok": true,
+      "expected": "VaultSparkStudios/vaultspark-football-gm",
+      "observed": "VaultSparkStudios/vaultspark-football-gm"
+    },
+    {
+      "name": "launch truth separation",
+      "ok": true,
+      "expected": false,
+      "observed": false
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "kind": "closeout",
+  "session": 136,
+  "date": "2026-12-08",
+  "agent": "claude-code",
+  "repo": "franchise-architect-football",
+  "headline": "Eleven of 22 audit items released at a232b799 on staging, production and backend; nine deferred, two dropped on corrected premises.",
+  "items": [
+    {
+      "id": 1,
+      "slug": "site-truth-dedupe",
+      "title": "Single-source public copy and remove stale or contradictory claims",
+      "axis": "ui-ux",
+      "leftScore": 6,
+      "rightScore": 2,
+      "projectImpact": 6,
+      "ecosystemImpact": 2,
+      "insight": "Fixed the shipped-kit roadmap line, launch-gate wording, legal dates and the source header; aligned the landing footer with the shared manifest; repaired the release-note freshness reader (heading ledger) with two negative controls. Not done: single-sourcing the Census, early-access and feedback copy into claims.json.",
+      "evidence": "CI 11/11 at a232b799, staging 14/14, production 10/10, focused tests for the change.",
+      "status": "verified-reduced-scope",
+      "scoreBasis": "Proposed engineering impact judgment; no measured player, financial or recipient-adoption outcome"
+    },
+    {
+      "id": 2,
+      "slug": "community-endpoint-hardening",
+      "title": "Make community counters hard to forge",
+      "axis": "security",
+      "leftScore": 8,
+      "rightScore": 2,
+      "projectImpact": 8,
+      "ecosystemImpact": 2,
+      "insight": "Per-address daily Census budget (43,200 to 120 forged titles a day, negative control), Gist ID path validation (negative control), HTML sink ratchet at 223. Not done: bot check stays off because the privacy notice states it is off and switching it on is a founder decision; the least-privilege database role still has to be applied on the backend host.",
+      "evidence": "CI 11/11 at a232b799, staging 14/14, production 10/10, focused tests for the change.",
+      "status": "verified-reduced-scope",
+      "scoreBasis": "Proposed engineering impact judgment; no measured player, financial or recipient-adoption outcome"
+    },
+    {
+      "id": 3,
+      "slug": "first-run-funnel",
+      "title": "One primary start and a saves-first landing for returning players",
+      "axis": "ui-ux",
+      "leftScore": 5,
+      "rightScore": 2,
+      "projectImpact": 5,
+      "ecosystemImpact": 2,
+      "insight": "Returning players get Saved Leagues directly under the hero. Not done: collapsing the start paths, duplicate picker, duplicate sharing prompt.",
+      "evidence": "CI 11/11 at a232b799, staging 14/14, production 10/10, focused tests for the change.",
+      "status": "verified-reduced-scope",
+      "scoreBasis": "Proposed engineering impact judgment; no measured player, financial or recipient-adoption outcome"
+    },
+    {
+      "id": 4,
+      "slug": "tokenless-device-transfer",
+      "title": "Move a save between devices without a GitHub token",
+      "axis": "ui-ux",
+      "leftScore": 2,
+      "rightScore": 2,
+      "projectImpact": 2,
+      "ecosystemImpact": 2,
+      "insight": "Help now makes Export Snapshot and Import Snapshot the stated way to move devices, with Gist sync as the optional alternative. No transfer code was built.",
+      "evidence": "CI 11/11 at a232b799, staging 14/14, production 10/10, focused tests for the change.",
+      "status": "verified-reduced-scope",
+      "scoreBasis": "Proposed engineering impact judgment; no measured player, financial or recipient-adoption outcome"
+    },
+    {
+      "id": 5,
+      "slug": "ci-repo-weight",
+      "title": "Stop paying for screenshots and repeated shards on every push",
+      "axis": "efficiency",
+      "leftScore": 2,
+      "rightScore": 2,
+      "projectImpact": 2,
+      "ecosystemImpact": 2,
+      "insight": "Removed the unused play image from the backend build matrix. Rejected on verify: 50 test files read docs/visual-qa, so a sparse checkout would break the unit shards; the Dependabot files are studio canon (CANON-043) and are not edited here.",
+      "evidence": "CI 11/11 at a232b799, staging 14/14, production 10/10, focused tests for the change.",
+      "status": "verified-reduced-scope",
+      "scoreBasis": "Proposed engineering impact judgment; no measured player, financial or recipient-adoption outcome"
+    },
+    {
+      "id": 6,
+      "slug": "service-worker-coherence",
+      "title": "Never mix old and new modules in one session",
+      "axis": "ui-ux",
+      "leftScore": 5,
+      "rightScore": 2,
+      "projectImpact": 5,
+      "ecosystemImpact": 2,
+      "insight": "The update notice is persistent with a Reload button. The worker still activates immediately; holding old clients on the old cache was judged too risky to change in a generated worker without browser evidence.",
+      "evidence": "CI 11/11 at a232b799, staging 14/14, production 10/10, focused tests for the change.",
+      "status": "verified-reduced-scope",
+      "scoreBasis": "Proposed engineering impact judgment; no measured player, financial or recipient-adoption outcome"
+    },
+    {
+      "id": 7,
+      "slug": "beta-pages",
+      "title": "Help, accessibility and credits pages; fuller terms and privacy",
+      "axis": "features",
+      "leftScore": 7,
+      "rightScore": 2,
+      "projectImpact": 7,
+      "ecosystemImpact": 2,
+      "insight": "One Help page (saves, speed and display, shortcuts, accessibility, credits) instead of three pages; terms gained saves, as-is, fair-use and changes sections; privacy gained a children section. Registered in the build, footer, sitemap, share cards, llms.txt and agents.json.",
+      "evidence": "CI 11/11 at a232b799, staging 14/14, production 10/10, focused tests for the change.",
+      "status": "verified-selected-outcome",
+      "scoreBasis": "Proposed engineering impact judgment; no measured player, financial or recipient-adoption outcome"
+    },
+    {
+      "id": 8,
+      "slug": "dev-panels-and-jargon",
+      "title": "Keep developer panels and designer jargon out of the shipped game",
+      "axis": "ui-ux",
+      "leftScore": 4,
+      "rightScore": 2,
+      "projectImpact": 4,
+      "ecosystemImpact": 2,
+      "insight": "Game page has a real title and noindex; designer wording replaced in Settings, the top bar and the feedback form. The developer surface stays behind ?dev=1 as S94 designed and tests require.",
+      "evidence": "CI 11/11 at a232b799, staging 14/14, production 10/10, focused tests for the change.",
+      "status": "verified-reduced-scope",
+      "scoreBasis": "Proposed engineering impact judgment; no measured player, financial or recipient-adoption outcome"
+    },
+    {
+      "id": 9,
+      "slug": "context-diet",
+      "title": "Archive historical keys out of PROJECT_STATUS.json",
+      "axis": "token-cost",
+      "leftScore": 6,
+      "rightScore": 2,
+      "projectImpact": 6,
+      "ecosystemImpact": 2,
+      "insight": "The weight was not historical keys: 59 KB of the 100 KB status file is a 466-entry file list copied from the staging receipt. reconcile-staging-authority now stores the digest and file count; receiptSha256 still binds the record to the full receipt. Takes effect at the next staging reconcile.",
+      "evidence": "CI 11/11 at a232b799, staging 14/14, production 10/10, focused tests for the change.",
+      "status": "verified-reduced-scope",
+      "scoreBasis": "Proposed engineering impact judgment; no measured player, financial or recipient-adoption outcome"
+    },
+    {
+      "id": 10,
+      "slug": "feedback-inbox",
+      "title": "A reader for stored feedback notes",
+      "axis": "observability-honesty",
+      "leftScore": 4,
+      "rightScore": 2,
+      "projectImpact": 4,
+      "ecosystemImpact": 2,
+      "insight": "ops/read-feedback.mjs lists stored notes read-only, with tests that it only selects and binds every value.",
+      "evidence": "CI 11/11 at a232b799, staging 14/14, production 10/10, focused tests for the change.",
+      "status": "verified-selected-outcome",
+      "scoreBasis": "Proposed engineering impact judgment; no measured player, financial or recipient-adoption outcome"
+    },
+    {
+      "id": 11,
+      "slug": "seo-clean-urls",
+      "title": "Canonical tags that do not redirect",
+      "axis": "efficiency",
+      "leftScore": 4,
+      "rightScore": 2,
+      "projectImpact": 4,
+      "ecosystemImpact": 2,
+      "insight": "Canonical, og:url and breadcrumb data use the clean address the host serves. Not done: sitemap entries still end in .html (pinned by tests and the smoke check) and the manifest has no id.",
+      "evidence": "CI 11/11 at a232b799, staging 14/14, production 10/10, focused tests for the change.",
+      "status": "verified-reduced-scope",
+      "scoreBasis": "Proposed engineering impact judgment; no measured player, financial or recipient-adoption outcome"
+    }
+  ],
+  "followUps": [
+    "Carried from the audit: one primary start path, tokenless device transfer, career calibration, daily challenge and shared boards, player card depth, visual pass, voice layer, agent-play protocol, CPU trade market.",
+    "Process: make the visual-receipt spawn test load-independent; capture a returning-player landing state in responsive evidence."
+  ],
+  "blockers": [
+    "Launch remains on hold for founder-run items: email delivery check, founder approval, lifecycle step. New Terms and Privacy wording needs a founder read; bot checks, default-on counter consent and monetization are founder decisions."
+  ],
+  "honestyLedger": [
+    {
+      "title": "Half the plan",
+      "why": "11 of 22 items released, 9 of those reduced in scope; 9 deferred. The goal asked for the full plan."
+    },
+    {
+      "title": "Wrong premises",
+      "why": "8 of 22 audit findings were wrong or overstated on reading the code, after a 22/22 grep premise gate. 2 items dropped outright."
+    },
+    {
+      "title": "Failed first candidate",
+      "why": "8212218d failed 26 browser tests in CI from one position-dependent selector; a232b799 replaced it through the whole chain."
+    },
+    {
+      "title": "Local test gaps",
+      "why": "Local core shard was cut off by a low-memory stop; one studio test times out under load. Hosted gates passed on the released commit."
+    },
+    {
+      "title": "No independent review",
+      "why": "No second reviewer read the diff or the captures this session; visual review was contact sheets plus three full-size pages."
+    }
+  ],
+  "silDelta": {
+    "previous": 617,
+    "current": 618,
+    "kind": "numeric"
+  },
+  "diffStat": {
+    "files": 45,
+    "insertions": 2023,
+    "deletions": 62,
+    "suite": "CI 11/11; Deploy Pages 14/14; Deploy Backend 7/7; local runtime 1393/1393; studio 495/495 pre-record; doctor 0 failing.",
+    "testsDelta": null,
+    "probesDelta": null
+  },
+  "amortization": {
+    "ratio": null,
+    "verdict": "unmeasured; no manufactured startup/work token attribution"
+  },
+  "extraMetrics": [
+    {
+      "label": "EXACT CHECKS",
+      "value": "CI 11/11; staging 14/14; production 10/10; backend source match"
+    },
+    {
+      "label": "AUDIT",
+      "value": "22 items: 11 shipped, 9 deferred, 2 premise-corrected"
+    },
+    {
+      "label": "SCOPE",
+      "value": "Proposed engineering ratings; player and financial outcomes unmeasured"
+    }
+  ]
+}

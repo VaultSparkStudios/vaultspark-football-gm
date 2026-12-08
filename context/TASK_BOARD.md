@@ -1,3 +1,27 @@
+## S136 Wave status
+
+Session Intent: whole-project audit, implement the 22-item plan in order, close out, push main, fully deploy.
+
+- [x] Wave 1 — Start gates, three read-only audits, 22-item ranked audit record, premises 22/22 recorded before edits.
+- [x] Wave 2 — Eleven items implemented with focused tests and negative controls; two items dropped on corrected premises.
+- [x] Wave 3 — Candidate 8212218d failed CI on one selector cause; a232b799 passed CI 11/11, staging 14/14, production 10/10, backend source match, release authority verified, doctor 0.
+- [x] Wave 4 — Ordered write-back, audit dispositions, visual review, closeout commit and push.
+
+## S136 carried work — from docs/AUDIT_2026-12-08_SESSION136.json
+
+- [ ] [S136] Single-source the Census, early-access and feedback copy into public/content/claims.json.
+- [ ] [S136] Collapse the landing page's start paths to one primary start; remove the duplicate picker and sharing prompt.
+- [ ] [S136] Tokenless device transfer (short-lived code) beside file export.
+- [ ] [S136] Service worker: do not take over open sessions mid-release; needs browser evidence.
+- [ ] [S136] Apply ops/sql/community-least-privilege.sql on the backend host.
+- [ ] [S136] Career calibration (QB interceptions and rushing, defensive tackles, 85+ inflation) with a quiet-CPU 24-season window.
+- [ ] [S136] Daily challenge and shared boards; rival memory, season counterfactual, scout-disagreement map.
+- [ ] [S136] Player card depth; visual system pass; deterministic voice layer; agent-play protocol; livelier CPU trade market.
+- [ ] [S136] Rename the first-weeks check-in title and its Clarity/Agency/Pace labels.
+- [ ] [SIL:136] Raise the 15-second spawn limit in test/responsive-evidence-shards.test.js or make it load-independent.
+- [ ] [SIL:136] Add a returning-player landing state to the responsive evidence captures.
+- [ ] [HUMAN] Read the new Terms and Privacy wording; decide bot checks, default-on counter consent and monetization; verify email delivery; founder-go.
+
 ## S135 Wave status
 
 - [x] Wave 1 — Fresh startup and admitted nine-axis audit, two verified pre-edit premises.
@@ -154,33 +178,6 @@ Session Intent: Complete five selected improvements, their authorized technical 
 
 - [ ] [SIL:127] Future discipline: when changing a recovery runway, test mixed or future dates, inherited full storage and acknowledged worker failures together before declaring retention safe.
 - [ ] [SIL:127] Future discipline: verify each named mobile capture contains its target headings/actions before cutting a candidate, and preserve transient overlay and failed-fixture evidence instead of silently replacing it.
-
-## S126 Wave status
-
-- [x] Wave 1 — Fresh startup, goal/session binding, nine-axis audit, pending admission and pre-implementation premise timing.
-- [x] Wave 2 — Mobile control recovery, prediction corruption safety and trophy continuity; local143/143 focused, client7/7 browser,32 selected final images and independent reviews accepted.
-- [x] Wave 3a — Exact source staging, required CI, main source publication and actual frontend/API technical production accepted.
-- [x] Wave 3b — Exact closing metadata, first containing publication/readback, signed impact and owned cleanup verified; final containing receipt push and original-lock release remain native completion guards.
-
-Historical release dependency — resolved by C2: candidate `1c73ef6` passed all seven CI jobs and was deployed to the frontend/API, but desktop entry LCP missed the unchanged1,800ms limit in two native runs (1,824ms and2,088ms). The required entry-only bundling repair is now accepted at exact C2 source `309bb0f`, deployed to both frontend and API, with CI7/7, provenance14/14 and browser7/7 at each origin, and passing five-run desktop/mobile performance. See reports/s126-c2-release-acceptance.json. Baseline4, pre-implementation evidence and both C1 misses remain historical in reports/s126-entry-performance-premise.json and the original performance receipts. Wave3b proof is recorded in reports/s126-c2-closeout-completion.json; final containing publication is guarded separately.
-
-## S126 future discipline — unselected follow-ups
-
-- [ ] [SIL:126] Verify container shapes and resolved grade fields together; include quota-failed invalidation before accepting optional-state recovery.
-- [ ] [SIL:126] Bind pixel matrices to source hashes and actual themes before cutting the candidate; keep captured fixture failures distinct from product defects.
-
-## S125 Wave status
-
-- [x] Wave 1 — Fresh audit and pre-implementation admission/timing; startup sync delivery/order limitation retained.
-- [x] Wave 2 — Optional journey, safe Inbox and tab-local First Season Contract repairs, independently reviewed.
-- [x] Wave 3 — Exact accepted candidate CI/images, staged/client proof and actual frontend/API technical promotion.
-- [x] Wave 4 — Accepted game/note delivery, ordered writeback, first containing publication, signed GAME impact and initial cleanup verified; final candidate records await exact native Studio/publication/service guard.
-
-
-## S125 future discipline — unselected follow-ups
-
-- [ ] [SIL:125] Validate real client authority and optional per-key storage failure boundaries before hosted acceptance.
-- [ ] [SIL:125] Check current session projections, exact committed source bytes and complete image-ledger hash coverage before the next candidate; retain original failed observations.
 
 <!-- ledger-roll:pointer -->
 ---
