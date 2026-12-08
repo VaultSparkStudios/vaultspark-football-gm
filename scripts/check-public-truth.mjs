@@ -128,6 +128,16 @@ export function inspectReleaseNoteFreshness(root = rootDir) {
   const publishedSession = sessionForDate(root, published);
   const behind = publishedSession === null ? null : lastSession - publishedSession;
   const problems = [];
+  // S136: CURRENT_STATE moved from "- date: Session N" bullets to
+  // "## date — Session N" headings and this lookup returned nothing, so the
+  // gate skipped itself for weeks and stayed green. A ledger this reader
+  // cannot parse at all is a blind gate, and a blind gate must say so.
+  if (sessionLedgerUnreadable(root)) {
+    problems.push(
+      "context/CURRENT_STATE.md carries no session entry this gate can read " +
+      "(expected '## YYYY-MM-DD — Session N' or '- YYYY-MM-DD: Session N'); release-note freshness is unverified."
+    );
+  }
   if (behind !== null && behind > RELEASE_NOTE_SESSION_TOLERANCE) {
     problems.push(
       `status.html newest release note is ${published} (session ${publishedSession}); ` +
@@ -140,11 +150,24 @@ export function inspectReleaseNoteFreshness(root = rootDir) {
 
 // Resolve a published date to the newest session recorded on or before it, so
 // the gate tracks a moving target instead of a one-time literal.
-function sessionForDate(root, isoDate) {
+const SESSION_ENTRY = /^(?:- |#{2,3} )(\d{4}-\d{2}-\d{2})\s*(?::|—|-)\s*Session (\d+)/gm;
+
+function sessionEntries(root) {
   const statePath = path.join(root, "context", "CURRENT_STATE.md");
   if (!fs.existsSync(statePath)) return null;
-  const entries = [...fs.readFileSync(statePath, "utf8").matchAll(/^- (\d{4}-\d{2}-\d{2}): Session (\d+)/gm)]
-    .map((match) => ({ date: match[1], session: Number(match[2]) }))
+  return [...fs.readFileSync(statePath, "utf8").matchAll(SESSION_ENTRY)]
+    .map((match) => ({ date: match[1], session: Number(match[2]) }));
+}
+
+function sessionLedgerUnreadable(root) {
+  const entries = sessionEntries(root);
+  return entries !== null && entries.length === 0;
+}
+
+function sessionForDate(root, isoDate) {
+  const all = sessionEntries(root);
+  if (all === null) return null;
+  const entries = all
     .filter((entry) => entry.date <= isoDate)
     .sort((a, b) => b.session - a.session);
   return entries.length ? entries[0].session : null;

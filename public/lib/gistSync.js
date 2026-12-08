@@ -90,6 +90,15 @@ async function gistRequest(method, path, token, body = null) {
  * @param {{passphrase?: string}} [options] — optional local-only authentication passphrase
  * @returns {{ gistId: string, url: string }}
  */
+// S136: the ID joins an API path that carries the token, so it must be one
+// path segment ("../user/emails" is refused). A pasted gist address is cut to its ID.
+export function normalizeGistId(value) {
+  const text = String(value ?? "").trim();
+  const id = /^https:\/\/gist\.github\.com\//i.test(text) ? text.split(/[?#]/)[0].replace(/\/+$/, "").split("/").pop() : text;
+  if (!/^[\w-]{1,64}$/.test(id)) throw new Error("That is not a valid Gist ID.");
+  return id;
+}
+
 export async function exportToGist(snapshot, token, gistId, { passphrase = "" } = {}) {
   if (!token) throw new Error("GitHub token is required. Set it in GM Profile → Cloud Save Sync.");
   const raw = typeof snapshot === "string" ? snapshot : JSON.stringify(snapshot);
@@ -101,7 +110,8 @@ export async function exportToGist(snapshot, token, gistId, { passphrase = "" } 
   if (new Blob([content]).size > MAX_GIST_BYTES) throw new Error("Cloud save exceeds 10 MB after compression. Use Export Save to transfer this league; your local saves are unaffected.");
   const metadata = await buildSyncMetadata(content, passphrase);
 
-  const targetId = gistId || getSavedGistId();
+  const requestedId = gistId || getSavedGistId();
+  const targetId = requestedId ? normalizeGistId(requestedId) : null;
   const description = `Franchise Architect: Football save — ${new Date().toISOString().slice(0, 10)} (${size} KB)`;
   const body = {
     description,
@@ -139,6 +149,7 @@ export async function exportToGist(snapshot, token, gistId, { passphrase = "" } 
  */
 export async function importFromGist(gistId, token, { passphrase = "" } = {}) {
   if (!gistId) throw new Error("No Gist ID provided.");
+  gistId = normalizeGistId(gistId);
   const { readGistFile, boundedText } = await import("./gistRead.js");
   const headers = {
     "Accept": "application/vnd.github+json"

@@ -13,7 +13,7 @@ const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 
 // A gate with no negative control is a green light nobody has tested. These
 // build a throwaway tree whose only difference from the real one is the defect.
-function scratchRoot({ newestNote, lastSession }) {
+function scratchRoot({ newestNote, lastSession, state = null }) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "s94-truth-"));
   fs.mkdirSync(path.join(dir, "public"), { recursive: true });
   fs.mkdirSync(path.join(dir, "context"), { recursive: true });
@@ -27,13 +27,33 @@ function scratchRoot({ newestNote, lastSession }) {
   );
   fs.writeFileSync(
     path.join(dir, "context", "CURRENT_STATE.md"),
-    "# Current State\n" +
+    state ??
+      "# Current State\n" +
       "- 2026-08-22: Session 93 shipped things.\n" +
       "- 2026-08-19: Session 92 shipped things.\n" +
       "- 2026-08-03: Session 69 shipped things.\n"
   );
   return dir;
 }
+
+// S136: the ledger changed to "## date — Session N" headings and the reader
+// matched nothing, so the gate skipped itself and stayed green for weeks.
+test("NEGATIVE CONTROL: freshness reads the heading ledger the project actually writes", () => {
+  const headings =
+    "# Current State\n\n## 2026-08-22 — Session 93 — Things\n\nBody.\n\n## 2026-08-03 — Session 69 — Things\n";
+  const stale = inspectReleaseNoteFreshness(scratchRoot({ newestNote: "2026-08-03", lastSession: 93, state: headings }));
+  assert.equal(stale.ok, false);
+  assert.equal(stale.behind, 24);
+  const current = inspectReleaseNoteFreshness(scratchRoot({ newestNote: "2026-08-22", lastSession: 93, state: headings }));
+  assert.equal(current.ok, true);
+});
+
+test("NEGATIVE CONTROL: a ledger the gate cannot read is red, never a silent skip", () => {
+  const drifted = "# Current State\n\n**2026-08-22** (session ninety-three) shipped things.\n";
+  const report = inspectReleaseNoteFreshness(scratchRoot({ newestNote: "2026-08-22", lastSession: 93, state: drifted }));
+  assert.equal(report.ok, false);
+  assert.match(report.problems[0], /no session entry this gate can read/);
+});
 
 test("NEGATIVE CONTROL: release-note freshness goes red on a page that stopped tracking the product", () => {
   const stale = scratchRoot({ newestNote: "2026-08-03", lastSession: 93 });

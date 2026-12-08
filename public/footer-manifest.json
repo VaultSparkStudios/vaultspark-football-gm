@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.7",
+  "schemaVersion": "1.8",
   "headerLinks": [
     "./index.html",
     "./features.html",
@@ -12,11 +12,13 @@
     "./index.html",
     "./guides.html",
     "./faq.html",
+    "./help.html",
     "./features.html",
     "./simulation.html",
     "./stats",
     "./status.html",
     "./about.html",
+    "./media.html",
     "./privacy.html",
     "./terms.html"
   ],
@@ -26,7 +28,8 @@
       "links": [
         "./index.html",
         "./guides.html",
-        "./faq.html"
+        "./faq.html",
+        "./help.html"
       ]
     },
     {
@@ -41,7 +44,8 @@
     {
       "label": "Studio",
       "links": [
-        "./about.html"
+        "./about.html",
+        "./media.html"
       ]
     },
     {
@@ -53,8 +57,10 @@
     }
   ],
   "footerOnly": [
+    "./help.html",
     "./simulation.html",
     "./about.html",
+    "./media.html",
     "./privacy.html",
     "./terms.html"
   ],
@@ -73,12 +79,14 @@
     "stats.html",
     "simulation.html",
     "guides.html",
-    "media.html"
+    "media.html",
+    "help.html"
   ],
   "labels": {
     "./index.html": "Play",
     "./features.html": "Features",
     "./faq.html": "FAQ",
+    "./help.html": "Help",
     "./about.html": "About & Press",
     "./simulation.html": "The Simulation",
     "./stats": "Gridiron Census",

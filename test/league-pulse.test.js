@@ -4,7 +4,7 @@ import http from "node:http";
 import { once } from "node:events";
 import os from "node:os";
 import path from "node:path";
-import { createCommunityStatsHandler } from "../src/community/server.js";
+import { createCommunityStatsHandler, createPulseBudget } from "../src/community/server.js";
 import { CommunityStore } from "../src/community/communityStore.js";
 import { aggregateCommunitySnapshot } from "../src/community/aggregateCommunitySnapshot.js";
 import { LEAGUE_PULSE_METRICS, normalizeLeaguePulse } from "../public/lib/leaguePulseContract.js";
@@ -202,6 +202,46 @@ test("the service adds a valid pulse to the totals, refuses anything else and se
     assert.equal(added.length, 1, "but only the live game is counted");
     const totals = await (await httpRequest(`${origin}/community/v1/pulse`)).json();
     assert.equal(totals.allTime.gamesPlayed, 9);
+  });
+});
+
+// S136: sixty maximal pulses an hour was 43,200 forged championships a day from
+// one address. The budget bounds the product of the two existing limits.
+test("NEGATIVE CONTROL: one address cannot move a Census total past its daily budget", () => {
+  let now = 0;
+  const budget = createPulseBudget({ clock: () => now });
+  const flood = { championships: 30, seasonsCompleted: 30, gamesPlayed: 400 };
+  let titles = 0;
+  for (let i = 0; i < 60 * 24; i += 1) titles += budget("attacker", flood)?.championships || 0;
+  assert.equal(titles, 120, "four maximal pulses' worth, not 43,200");
+  assert.equal(budget("attacker", flood), null, "an exhausted address adds nothing");
+  assert.deepEqual(budget("someone-else", { championships: 1 }), { championships: 1 }, "another address is unaffected");
+  now = 24 * 60 * 60 * 1000;
+  assert.deepEqual(budget("attacker", { championships: 1 }), { championships: 1 }, "the budget resets after a day");
+});
+
+test("an honest heavy day fits inside the budget, including many page loads", () => {
+  const budget = createPulseBudget({ clock: () => 0 });
+  for (let visit = 0; visit < 40; visit += 1) {
+    assert.deepEqual(budget("player", { gameLoaded: 1, returningLoad: 1 }), { gameLoaded: 1, returningLoad: 1 });
+  }
+  for (let season = 0; season < 60; season += 1) {
+    assert.deepEqual(budget("player", { gamesPlayed: 17, seasonsCompleted: 1 }), { gamesPlayed: 17, seasonsCompleted: 1 });
+  }
+});
+
+test("the service clips an over-budget pulse silently and keeps the reply shape", async () => {
+  const added = [];
+  const store = {
+    health: async () => ({ ok: true }), snapshot: async () => aggregateCommunitySnapshot([]), cache: null,
+    addPulse: async (counts) => { added.push(counts); return { added: Object.keys(counts).length }; },
+    pulseTotals: async () => ({ schemaVersion: "pulse-1", allTime: {}, last30Days: {} })
+  };
+  await withServer(store, async (origin) => {
+    const post = () => httpRequest(`${origin}/community/v1/pulse`, { method: "POST", headers: { Origin: ALLOWED_ORIGIN, "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify({ schemaVersion: "pulse-1", counts: { championships: 30 } }) });
+    for (let i = 0; i < 6; i += 1) assert.equal((await post()).status, 202, "the reply never reveals the limit");
+    assert.equal(added.reduce((sum, counts) => sum + (counts.championships || 0), 0), 120);
+    assert.equal(added.length, 4, "pulses past the budget never reach the store");
   });
 });
 

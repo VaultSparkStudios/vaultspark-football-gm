@@ -13,6 +13,20 @@ import path from "node:path";
 const REAL_FETCH = globalThis.fetch;
 after(() => { globalThis.fetch = REAL_FETCH; });
 
+// S136: the ID is concatenated into an API path that carries the player's token.
+test('NEGATIVE CONTROL: a Gist ID that is not one path segment never reaches the network', async () => {
+  const calls = [];
+  globalThis.fetch = async url => { calls.push(String(url)); return Response.json({ files: {} }); };
+  const gist = await import('../public/lib/gistSync.js');
+  for (const hostile of ['../user/emails', 'abc/../../user', 'abc?per_page=100', 'abc#x', 'a b', 'https://evil.example/abc123']) {
+    await assert.rejects(() => gist.importFromGist(hostile, 'token'), /not a valid Gist ID/, hostile);
+    await assert.rejects(() => gist.exportToGist({ league: {} }, 'token', hostile), /not a valid Gist ID/, hostile);
+  }
+  assert.deepEqual(calls, [], 'the token was sent nowhere');
+  assert.equal(gist.normalizeGistId(' https://gist.github.com/someone/abc123def456/ '), 'abc123def456');
+  assert.equal(gist.normalizeGistId('0123456789abcdef'), '0123456789abcdef');
+});
+
 test('truncated inline content is replaced by the complete raw file, never parsed as a save', async () => {
   const calls = [];
   globalThis.fetch = async url => {

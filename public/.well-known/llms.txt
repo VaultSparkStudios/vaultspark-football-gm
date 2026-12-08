@@ -11,6 +11,7 @@ Useful paths:
 - /features.html - feature tour with screenshots
 - /guides.html - how a season works from week one to the draft, a glossary of the game's own terms (with the scouting measurables at /guides.html#measurables: wingspan, hands, frame, RAS, Speed Score, catch radius), and how-to guides for the first season, the salary cap, the draft and trades
 - /faq.html - frequently asked questions: early access, saves, privacy, challenge codes, commissioner mode, how it compares with other football management games, system requirements
+- /help.html - troubleshooting for saves, speed and display, the keyboard shortcuts, the accessibility statement and credits
 - /simulation.html - what the football simulation is measured against, and the stated limits of that anchor
 - /about.html - About & Press: the game, the studio's principles, the press kit, media and contact routes
 - /about.html#press - press kit: fact sheet and boilerplate

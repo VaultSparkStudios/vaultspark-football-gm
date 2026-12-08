@@ -5,6 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { updateProjectStatus } from "./lib/write-project-status.mjs";
 import { STAGING_URL } from "./deploy-staging.mjs";
+import { compactArtifactFingerprint } from "./lib/artifact-fingerprint.mjs";
 
 function valueAfter(args, flag) {
   const index = args.indexOf(flag);
@@ -40,7 +41,12 @@ export function reconcileStagingAuthority({ root, receipt, expectedRevision = nu
     schemaVersion: "1.0",
     receiptSha256: validation.receiptSha256,
     sourceRevision: receipt.sourceRevision,
-    artifactFingerprint: receipt.artifactFingerprint,
+    // S136: the receipt lists every built file (466 entries, 59 KB), and this
+    // copied the whole list into PROJECT_STATUS.json, which every session reads.
+    // Every consumer of the checked-in record reads the digest alone, and
+    // receiptSha256 above already binds this record to the full receipt, so the
+    // record keeps the digest and the file count and the list stays in the receipt.
+    artifactFingerprint: compactArtifactFingerprint(receipt.artifactFingerprint),
     deploymentId: receipt.deploymentId,
     stableUrl: receipt.stableUrl,
     domainStatus: receipt.domainStatus,

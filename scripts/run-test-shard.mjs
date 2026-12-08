@@ -411,6 +411,8 @@ export const SHARDS = {
     "test/session94-context-budget.test.js",
     "test/session94-game-surfaces.test.js",
     "test/session94-public-surface.test.js",
+    "test/read-feedback.test.js",
+    "test/html-sink-ratchet.test.js",
     "test/session94-review-fixes.test.js",
     "test/edge-style-hash.test.js",
     "test/hosted-performance.test.js",

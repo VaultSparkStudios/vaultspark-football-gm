@@ -8,7 +8,7 @@ import { COMMUNITY_BATCH_LIMIT, normalizeCommunityEvent } from "./eventContract.
 import { DIAGNOSTIC_BATCH_LIMIT, normalizeDiagnosticReport, normalizeFeedback } from "./feedbackContract.js";
 import { isChallengeWeekKey, normalizeChallengeScore, openChallengeWeeks } from "./challengeContract.js";
 import { createTurnstileHumanCheck } from "./humanCheck.js";
-import { normalizeLeaguePulse } from "./pulseContract.js";
+import { LEAGUE_PULSE_METRICS, normalizeLeaguePulse } from "./pulseContract.js";
 
 const PORT = Number(process.env.PORT || 8082);
 const MAX_BODY_BYTES = 32 * 1024;
@@ -37,6 +37,10 @@ const CHALLENGE_SCORE_LIMIT_PER_HOUR = 20;
 // an honest browser sends a handful an hour; a whole household on one address
 // stays well under this.
 const PULSE_LIMIT_PER_HOUR = 60;
+// See createPulseBudget: per address group and per day, each counter may grow
+// by this many maximal pulses, and never by fewer than the floor.
+const PULSE_DAILY_MULTIPLE = 4;
+const PULSE_DAILY_FLOOR = 48;
 
 export function runtimeSourceRevision(value = process.env.SOURCE_REVISION) {
   const revision = String(value || "").trim();
@@ -82,6 +86,39 @@ export function createMemoryRateLimiter({ limit = 90, windowMs = 60_000, clock =
     bucket.count += 1;
     if (buckets.size > 10_000) for (const [entry, value] of buckets) if (now >= value.resetAt) buckets.delete(entry);
     return { ok: bucket.count <= limit, remaining: Math.max(0, limit - bucket.count), retryAfter: Math.ceil((bucket.resetAt - now) / 1000) };
+  };
+}
+
+/**
+ * A daily ceiling on what one address group can add to each Census counter.
+ *
+ * The per-pulse caps bound one request and the hourly limiter bounds how many
+ * requests arrive, but their product was still large: sixty maximal pulses an
+ * hour is 43,200 forged championships a day from one address, against a public
+ * total a whole community of honest players builds slowly. This bounds the
+ * product. An honest heavy day fits (four maximal pulses per counter, and at
+ * least 48 of the counters whose cap is 1, such as a page load); a script does
+ * not get further than that, whatever its request rate.
+ *
+ * Over-budget counters are clipped silently and the reply is unchanged, so the
+ * limit teaches nothing to whoever is probing it. Like every limiter here it
+ * keys on the HMAC of the address group and lives only in memory.
+ */
+export function createPulseBudget({ caps = LEAGUE_PULSE_METRICS, multiple = PULSE_DAILY_MULTIPLE, floor = PULSE_DAILY_FLOOR, windowMs = 24 * HOUR_MS, clock = () => Date.now() } = {}) {
+  const ledgers = new Map();
+  const ceiling = (metric) => Math.max(Number(caps[metric] || 0) * multiple, floor);
+  return (key, counts) => {
+    const now = clock();
+    let ledger = ledgers.get(key);
+    if (!ledger || now >= ledger.resetAt) { ledger = { spent: {}, resetAt: now + windowMs }; ledgers.set(key, ledger); }
+    if (ledgers.size > 10_000) for (const [entry, value] of ledgers) if (now >= value.resetAt) ledgers.delete(entry);
+    const allowed = {};
+    for (const [metric, value] of Object.entries(counts)) {
+      const room = ceiling(metric) - (ledger.spent[metric] || 0);
+      const grant = Math.max(0, Math.min(value, room));
+      if (grant > 0) { allowed[metric] = grant; ledger.spent[metric] = (ledger.spent[metric] || 0) + grant; }
+    }
+    return Object.keys(allowed).length ? allowed : null;
   };
 }
 
@@ -292,6 +329,7 @@ export function createCommunityStatsHandler({
   diagnosticsRateLimit = createMemoryRateLimiter({ limit: DIAGNOSTICS_LIMIT_PER_HOUR, windowMs: HOUR_MS }),
   challengeScoreRateLimit = createMemoryRateLimiter({ limit: CHALLENGE_SCORE_LIMIT_PER_HOUR, windowMs: HOUR_MS }),
   pulseRateLimit = createMemoryRateLimiter({ limit: PULSE_LIMIT_PER_HOUR, windowMs: HOUR_MS }),
+  pulseBudget = createPulseBudget(),
   pulseOrigins = new Set(String(process.env.COMMUNITY_PULSE_ORIGINS || "https://playfranchisearchitect.com").split(",").map((value) => value.trim().replace(/\/+$/, "")).filter(Boolean)),
   challengeClock = () => Date.now()
 } = {}) {
@@ -454,7 +492,9 @@ export function createCommunityStatsHandler({
         // Only the live game counts. Staging and local QA play the same pages,
         // so their pulses are accepted and dropped rather than refused.
         if (!pulseOrigins.has(origin)) { sendJson(res, 202, { ok: true, added: 0, counted: false }, { "Cache-Control": "no-store" }); return; }
-        const result = await store.addPulse(counts);
+        const budgeted = pulseBudget(privateAddressKey, counts);
+        if (!budgeted) { sendJson(res, 202, { ok: true, added: 0, counted: false }, { "Cache-Control": "no-store" }); return; }
+        const result = await store.addPulse(budgeted);
         sendJson(res, 202, { ok: true, ...result }, { "Cache-Control": "no-store" }); return;
       }
       if (req.method === "GET" && url.pathname === "/community/v1/pulse") {

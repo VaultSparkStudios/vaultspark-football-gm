@@ -2500,7 +2500,22 @@ async function init() {
   setStatus("Ready");
   document.addEventListener("vsfgm:run-opening-contract", () => launchOpeningContract({ auto: false }));
   document.addEventListener("vsfgm:sw-updated", () => {
-    showToast("A new version is cached — reload to play the latest build.");
+    // S136: this was a 2.6 s toast. Missed, it left the tab running old boot
+    // modules while every screen opened afterwards loaded from the new build.
+    // The notice now stays until the player reloads.
+    const stack = document.getElementById("toastStack");
+    if (!stack || stack.querySelector("[data-update-ready]")) return;
+    const item = document.createElement("div");
+    item.className = "toast";
+    item.dataset.updateReady = "1";
+    item.setAttribute("role", "status");
+    item.append("A new version of the game is ready. ");
+    const reload = document.createElement("button");
+    reload.type = "button";
+    reload.textContent = "Reload";
+    reload.addEventListener("click", () => location.reload());
+    item.append(reload);
+    stack.appendChild(item);
   });
   mountBetaFeedback();
   // League Pulse: anonymous totals, on by default with a one-click opt-out.

@@ -85,3 +85,18 @@ test("staging authority updates PROJECT_STATUS only from the exact verified rece
   assert.deepEqual(status.testingSurfaces.filter((entry) => entry.type === "staging").map((entry) => entry.url), [receipt.stableUrl]);
   assert.doesNotThrow(() => reconcileStagingAuthority({ root, receipt, expectedRevision: revision, checkOnly: true }));
 });
+
+// S136: the per-file list was 59 KB of a 100 KB status file every session reads.
+test("the checked-in record keeps the digest and drops the per-file list, and still verifies", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "franchise-staging-compact-"));
+  fs.mkdirSync(path.join(root, "context"));
+  fs.copyFileSync(new URL("../context/PROJECT_STATUS.schema.json", import.meta.url), path.join(root, "context", "PROJECT_STATUS.schema.json"));
+  fs.copyFileSync(new URL("../context/PROJECT_STATUS.json", import.meta.url), path.join(root, "context", "PROJECT_STATUS.json"));
+  const entries = Array.from({ length: 466 }, (_, index) => ({ path: `lib/module-${index}.js`, sha256: "c".repeat(64), bytes: 1000 + index }));
+  const heavy = { ...receipt, artifactFingerprint: { algorithm: "sha256", digest: "d".repeat(64), files: entries.length, exclusions: ["_health"], entries } };
+  reconcileStagingAuthority({ root, receipt: heavy, expectedRevision: revision });
+  const stored = JSON.parse(fs.readFileSync(path.join(root, "context", "PROJECT_STATUS.json"), "utf8")).stagingAuthority;
+  assert.deepEqual(stored.artifactFingerprint, { algorithm: "sha256", digest: "d".repeat(64), files: 466, exclusions: ["_health"] });
+  assert.ok(JSON.stringify(stored).length < 2000, "the record is small again");
+  assert.doesNotThrow(() => reconcileStagingAuthority({ root, receipt: heavy, expectedRevision: revision, checkOnly: true }), "the full receipt still verifies against the compact record");
+});

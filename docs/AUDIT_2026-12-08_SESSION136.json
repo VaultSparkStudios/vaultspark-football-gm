@@ -1,0 +1,1371 @@
+{
+  "schemaVersion": "2.1",
+  "date": "2026-12-08",
+  "session": 136,
+  "source": "d2989a492f32fc6214d3f797c962e4119e61c395",
+  "project": {
+    "slug": "franchise-architect-football",
+    "name": "Franchise Architect: Football",
+    "type": "game"
+  },
+  "scope": "Founder-directed full audit (site, game, security, delivery, competitors) with a 22-item ranked plan toward public beta; implementation in the recorded order, no lifecycle transition without founder-go.",
+  "lifecycleFocus": {
+    "stage": "FB",
+    "recordedStage": "FB",
+    "display": "FORGE · BETA",
+    "audience": "public-unlaunched",
+    "health": "yellow",
+    "releaseTarget": null,
+    "mode": "public-beta-hardening",
+    "readiness": true,
+    "areas": [
+      "core journeys and product correctness",
+      "onboarding and identity/access",
+      "accessibility, mobile parity and every supported theme",
+      "performance and capacity",
+      "security, privacy, data integrity and abuse controls",
+      "backup, recovery and rollback",
+      "email and notifications where used",
+      "observability and actionable analytics",
+      "feedback, support and issue triage",
+      "branding, legal, contact and rights/provenance",
+      "human and agent access where applicable",
+      "staging, release evidence and truthful beta/release communication"
+    ],
+    "stageConflict": null,
+    "statusSource": "project-status",
+    "stageSource": "project-status"
+  },
+  "readinessAssessment": [
+    {
+      "area": "core journeys and product correctness",
+      "status": "partial",
+      "evidence": "Deep simulation; screens are misplaced, game day is text-only and two career statistics are out of range.",
+      "sourceRevision": "d2989a492f32fc6214d3f797c962e4119e61c395",
+      "observedAt": "2026-12-08T07:55:58.813Z",
+      "owner": "project-agent",
+      "nextAcceptanceCheck": "Verify the S136 selected outcomes for this area on the exact release candidate."
+    },
+    {
+      "area": "onboarding and identity/access",
+      "status": "partial",
+      "evidence": "No accounts by design; seven start paths on the landing page and cross-device play needs a GitHub token.",
+      "sourceRevision": "d2989a492f32fc6214d3f797c962e4119e61c395",
+      "observedAt": "2026-12-08T07:55:58.813Z",
+      "owner": "project-agent",
+      "nextAcceptanceCheck": "Verify the S136 selected outcomes for this area on the exact release candidate."
+    },
+    {
+      "area": "accessibility, mobile parity and every supported theme",
+      "status": "stale",
+      "evidence": "Legacy shadow tokens can break light-theme contrast; mobile parity last attested S95.",
+      "sourceRevision": "d2989a492f32fc6214d3f797c962e4119e61c395",
+      "observedAt": "2026-12-08T07:55:58.813Z",
+      "owner": "project-agent",
+      "nextAcceptanceCheck": "Verify the S136 selected outcomes for this area on the exact release candidate."
+    },
+    {
+      "area": "performance and capacity",
+      "status": "partial",
+      "evidence": "Hosted LCP 0.9-2.6 s; boot graph 634,618 of 650,000 bytes; CI downloads 1.27 GB of images per job.",
+      "sourceRevision": "d2989a492f32fc6214d3f797c962e4119e61c395",
+      "observedAt": "2026-12-08T07:55:58.813Z",
+      "owner": "project-agent",
+      "nextAcceptanceCheck": "Verify the S136 selected outcomes for this area on the exact release candidate."
+    },
+    {
+      "area": "security, privacy, data integrity and abuse controls",
+      "status": "fail",
+      "evidence": "Census and challenge counters accept unauthenticated scripted updates with the bot check off by default.",
+      "sourceRevision": "d2989a492f32fc6214d3f797c962e4119e61c395",
+      "observedAt": "2026-12-08T07:55:58.813Z",
+      "owner": "project-agent",
+      "nextAcceptanceCheck": "Verify the S136 selected outcomes for this area on the exact release candidate."
+    },
+    {
+      "area": "backup, recovery and rollback",
+      "status": "partial",
+      "evidence": "Rewind and file export exist; a new service worker can take over a running session.",
+      "sourceRevision": "d2989a492f32fc6214d3f797c962e4119e61c395",
+      "observedAt": "2026-12-08T07:55:58.813Z",
+      "owner": "project-agent",
+      "nextAcceptanceCheck": "Verify the S136 selected outcomes for this area on the exact release candidate."
+    },
+    {
+      "area": "email and notifications where used",
+      "status": "unknown",
+      "evidence": "On-domain delivery and reply remain unverified; founder-run.",
+      "sourceRevision": "d2989a492f32fc6214d3f797c962e4119e61c395",
+      "observedAt": "2026-12-08T07:55:58.813Z",
+      "owner": "founder",
+      "nextAcceptanceCheck": "Verify the S136 selected outcomes for this area on the exact release candidate."
+    },
+    {
+      "area": "observability and actionable analytics",
+      "status": "partial",
+      "evidence": "Raw realism receipts are complete for 24 seasons; public counters are forgeable.",
+      "sourceRevision": "d2989a492f32fc6214d3f797c962e4119e61c395",
+      "observedAt": "2026-12-08T07:55:58.813Z",
+      "owner": "project-agent",
+      "nextAcceptanceCheck": "Verify the S136 selected outcomes for this area on the exact release candidate."
+    },
+    {
+      "area": "feedback, support and issue triage",
+      "status": "partial",
+      "evidence": "Feedback notes are stored and nothing in the repository reads them.",
+      "sourceRevision": "d2989a492f32fc6214d3f797c962e4119e61c395",
+      "observedAt": "2026-12-08T07:55:58.813Z",
+      "owner": "project-agent",
+      "nextAcceptanceCheck": "Verify the S136 selected outcomes for this area on the exact release candidate."
+    },
+    {
+      "area": "branding, legal, contact and rights/provenance",
+      "status": "partial",
+      "evidence": "Terms are thin, legal dates lag git history, no accessibility or credits page.",
+      "sourceRevision": "d2989a492f32fc6214d3f797c962e4119e61c395",
+      "observedAt": "2026-12-08T07:55:58.813Z",
+      "owner": "project-agent",
+      "nextAcceptanceCheck": "Verify the S136 selected outcomes for this area on the exact release candidate."
+    },
+    {
+      "area": "human and agent access where applicable",
+      "status": "partial",
+      "evidence": "agents.json, llms.txt and a briefing schema exist; no documented agent step loop.",
+      "sourceRevision": "d2989a492f32fc6214d3f797c962e4119e61c395",
+      "observedAt": "2026-12-08T07:55:58.813Z",
+      "owner": "project-agent",
+      "nextAcceptanceCheck": "Verify the S136 selected outcomes for this area on the exact release candidate."
+    },
+    {
+      "area": "staging, release evidence and truthful beta/release communication",
+      "status": "partial",
+      "evidence": "Public pages carry a shipped item on the roadmap, a wrong footer claim and internal launch-gate wording.",
+      "sourceRevision": "d2989a492f32fc6214d3f797c962e4119e61c395",
+      "observedAt": "2026-12-08T07:55:58.813Z",
+      "owner": "project-agent",
+      "nextAcceptanceCheck": "Verify the S136 selected outcomes for this area on the exact release candidate."
+    }
+  ],
+  "axes": {
+    "features-depth": 1.5,
+    "ui-ux-feedback": 3,
+    "gamification-immersion": 5,
+    "ai-intelligence": 1.5,
+    "security": 1,
+    "speed-organization-efficiency": 1,
+    "token-cost": 1,
+    "observability-honesty": 1,
+    "sil-debt": 1
+  },
+  "axisCoverage": {
+    "features-depth": {
+      "surviving": [
+        "career-calibration",
+        "tokenless-device-transfer",
+        "cpu-trade-market"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "accounts-and-login",
+          "premise": "The site has a login area and user panel to refine.",
+          "evidence": "No account, login or premium code exists; PROJECT_STATUS obeliskIdentity is not-integrated. Deferred until after beta."
+        },
+        {
+          "slug": "sandbox-player-editor",
+          "premise": "A god-mode editor is needed for beta.",
+          "evidence": "S63 deliberately closed free-number-box panels; needs its own design with challenge and legacy ineligibility."
+        }
+      ]
+    },
+    "ui-ux-feedback": {
+      "surviving": [
+        "one-home-each-screens",
+        "first-run-funnel",
+        "player-card-depth",
+        "visual-system-pass",
+        "beta-pages"
+      ],
+      "rejectedOnVerify": []
+    },
+    "gamification-immersion": {
+      "surviving": [
+        "game-day-field",
+        "daily-challenge-shared-boards",
+        "rival-memory-counterfactual-scout-map"
+      ],
+      "rejectedOnVerify": []
+    },
+    "ai-intelligence": {
+      "surviving": [
+        "deterministic-voice-layer",
+        "agent-play-protocol"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "runtime-llm",
+          "premise": "Recaps and the advisor need network inference.",
+          "evidence": "The game is free, account-free and serverless; an inference bill has no payer. A seeded voice layer and an agent protocol cost nothing at runtime."
+        }
+      ]
+    },
+    "security": {
+      "surviving": [
+        "community-endpoint-hardening"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "xss-sweep",
+          "premise": "innerHTML writes fed by names or imports are exploitable.",
+          "evidence": "Sampled team, player, challenge and import strings are escaped and the CSP is strict; only a regression guard is warranted."
+        }
+      ]
+    },
+    "speed-organization-efficiency": {
+      "surviving": [
+        "ci-repo-weight",
+        "service-worker-coherence",
+        "seo-clean-urls"
+      ],
+      "rejectedOnVerify": []
+    },
+    "token-cost": {
+      "surviving": [
+        "context-diet"
+      ],
+      "rejectedOnVerify": []
+    },
+    "observability-honesty": {
+      "surviving": [
+        "site-truth-dedupe",
+        "dev-panels-and-jargon",
+        "founder-launch-gate"
+      ],
+      "rejectedOnVerify": []
+    },
+    "sil-debt": {
+      "surviving": [
+        "feedback-inbox"
+      ],
+      "rejectedOnVerify": []
+    }
+  },
+  "items": [
+    {
+      "id": 1,
+      "rank": 1,
+      "slug": "site-truth-dedupe",
+      "axis": "observability-honesty",
+      "category": "observability-honesty",
+      "tier": "🔥",
+      "title": "Single-source public copy and remove stale or contradictory claims",
+      "impact": 8,
+      "innovation": 4,
+      "effortHours": 5,
+      "priority": 12.8,
+      "status": "pending",
+      "readinessArea": "staging, release evidence and truthful beta/release communication",
+      "stageRationale": "FORGE/FB public-beta preparation: founder-directed full audit and implementation order, S136.",
+      "premise": "Live public/content/claims.json is the inspected boundary.",
+      "premises": [
+        {
+          "claim": "public/content/claims.json exists in the working tree.",
+          "adapter": "file-exists",
+          "target": "public/content/claims.json",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "recipe": "Move the Census explanation, early-access meaning, feedback routes and roadmap pointers to one home each; fix the shipped-kit roadmap line, the footer claim, launch-gate wording and legal dates; repair the release-note check that no longer matches CURRENT_STATE headings and prove it red with a negative control.",
+      "acceptance": "Move the Census explanation, early-access meaning, feedback routes and roadmap pointers to one home each; fix the shipped-kit roadmap line, the footer claim, launch-gate wording and legal dates; repair the release-note check that no longer matches CURRENT_STATE headings and prove it red with a negative control.",
+      "ladder": {
+        "L1": {
+          "effortHours": 3,
+          "recipe": "Smallest verifiable slice of the same outcome."
+        },
+        "L2": {
+          "effortHours": 5,
+          "recipe": "Move the Census explanation, early-access meaning, feedback routes and roadmap pointers to one home each; fix the shipped-kit roadmap line, the footer claim, launch-gate wording and legal dates; repair the release-note check that no longer matches CURRENT_STATE headings and prove it red with a negative control."
+        },
+        "L3": {
+          "effortHours": 10,
+          "recipe": "Extend the same contract with broader evidence; no extra scope."
+        }
+      },
+      "executionLog": [
+        {
+          "at": "2026-12-08T08:41:57.554Z",
+          "status": "implementation-verified",
+          "note": "Fixed the shipped-kit roadmap line, launch-gate wording, legal dates and the source header; aligned the landing footer with the shared manifest; repaired the release-note freshness reader (heading ledger) with two negative controls. Not done: single-sourcing the Census, early-access and feedback copy into claims.json."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "rank": 2,
+      "slug": "community-endpoint-hardening",
+      "axis": "security",
+      "category": "security",
+      "tier": "🔥",
+      "title": "Make community counters hard to forge",
+      "impact": 9,
+      "innovation": 4,
+      "effortHours": 6,
+      "priority": 12,
+      "status": "pending",
+      "readinessArea": "security, privacy, data integrity and abuse controls",
+      "stageRationale": "FORGE/FB public-beta preparation: founder-directed full audit and implementation order, S136.",
+      "premise": "Live src/community/server.js is the inspected boundary.",
+      "premises": [
+        {
+          "claim": "src/community/server.js exists in the working tree.",
+          "adapter": "file-exists",
+          "target": "src/community/server.js",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "recipe": "Bound Census updates by plausibility and tighter per-address ceilings, enable the bot check by default in the compose file, apply the least-privilege database role, validate gist identifiers, and guard against new unescaped HTML writes.",
+      "acceptance": "Bound Census updates by plausibility and tighter per-address ceilings, enable the bot check by default in the compose file, apply the least-privilege database role, validate gist identifiers, and guard against new unescaped HTML writes.",
+      "ladder": {
+        "L1": {
+          "effortHours": 3,
+          "recipe": "Smallest verifiable slice of the same outcome."
+        },
+        "L2": {
+          "effortHours": 6,
+          "recipe": "Bound Census updates by plausibility and tighter per-address ceilings, enable the bot check by default in the compose file, apply the least-privilege database role, validate gist identifiers, and guard against new unescaped HTML writes."
+        },
+        "L3": {
+          "effortHours": 12,
+          "recipe": "Extend the same contract with broader evidence; no extra scope."
+        }
+      },
+      "executionLog": [
+        {
+          "at": "2026-12-08T08:41:57.554Z",
+          "status": "implementation-verified",
+          "note": "Per-address daily Census budget (43,200 to 120 forged titles a day, negative control), Gist ID path validation (negative control), HTML sink ratchet at 223. Not done: bot check stays off because the privacy notice states it is off and switching it on is a founder decision; the least-privilege database role still has to be applied on the backend host."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "rank": 3,
+      "slug": "one-home-each-screens",
+      "axis": "ui-ux-feedback",
+      "category": "ui-ux-feedback",
+      "tier": "🔥",
+      "title": "Give every in-game surface one home",
+      "impact": 8,
+      "innovation": 5,
+      "effortHours": 8,
+      "priority": 10,
+      "status": "skipped-premise-corrected",
+      "readinessArea": "core journeys and product correctness",
+      "stageRationale": "FORGE/FB public-beta preparation: founder-directed full audit and implementation order, S136.",
+      "premise": "Live public/game.html is the inspected boundary.",
+      "premises": [
+        {
+          "claim": "public/game.html exists in the working tree.",
+          "adapter": "file-exists",
+          "target": "public/game.html",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "recipe": "Depth chart gets its own entry, the trade block moves to Trades, news and Hall of Fame each get one home, and modes leave Settings. Island byte budgets keep 15% headroom.",
+      "acceptance": "Depth chart gets its own entry, the trade block moves to Trades, news and Hall of Fame each get one home, and modes leave Settings. Island byte budgets keep 15% headroom.",
+      "ladder": {
+        "L1": {
+          "effortHours": 4,
+          "recipe": "Smallest verifiable slice of the same outcome."
+        },
+        "L2": {
+          "effortHours": 8,
+          "recipe": "Depth chart gets its own entry, the trade block moves to Trades, news and Hall of Fame each get one home, and modes leave Settings. Island byte budgets keep 15% headroom."
+        },
+        "L3": {
+          "effortHours": 16,
+          "recipe": "Extend the same contract with broader evidence; no extra scope."
+        }
+      },
+      "executionLog": [
+        {
+          "at": "2026-12-08T08:41:57.554Z",
+          "status": "skipped-premise-corrected",
+          "note": "Depth chart is already a Team workspace mode pinned by test/tab-hydration.test.js; the trade block sits beside the Block action that feeds it and tests-ui/app.spec.js depends on that. News and Hall of Fame homes and moving modes out of Settings remain open and need the browser suite."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "rank": 4,
+      "slug": "first-run-funnel",
+      "axis": "ui-ux-feedback",
+      "category": "ui-ux-feedback",
+      "tier": "🔥",
+      "title": "One primary start and a saves-first landing for returning players",
+      "impact": 8,
+      "innovation": 5,
+      "effortHours": 6,
+      "priority": 13.3,
+      "status": "pending",
+      "readinessArea": "onboarding and identity/access",
+      "stageRationale": "FORGE/FB public-beta preparation: founder-directed full audit and implementation order, S136.",
+      "premise": "Live public/index.html is the inspected boundary.",
+      "premises": [
+        {
+          "claim": "public/index.html exists in the working tree.",
+          "adapter": "file-exists",
+          "target": "public/index.html",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "recipe": "One primary start with the team picker; other start paths behind a single disclosure; remove the duplicate picker, duplicate sharing prompt and one-option runtime picker; returning players see saves first.",
+      "acceptance": "One primary start with the team picker; other start paths behind a single disclosure; remove the duplicate picker, duplicate sharing prompt and one-option runtime picker; returning players see saves first.",
+      "ladder": {
+        "L1": {
+          "effortHours": 3,
+          "recipe": "Smallest verifiable slice of the same outcome."
+        },
+        "L2": {
+          "effortHours": 6,
+          "recipe": "One primary start with the team picker; other start paths behind a single disclosure; remove the duplicate picker, duplicate sharing prompt and one-option runtime picker; returning players see saves first."
+        },
+        "L3": {
+          "effortHours": 12,
+          "recipe": "Extend the same contract with broader evidence; no extra scope."
+        }
+      },
+      "executionLog": [
+        {
+          "at": "2026-12-08T08:41:57.554Z",
+          "status": "implementation-verified",
+          "note": "Returning players get Saved Leagues directly under the hero. Not done: collapsing the start paths, duplicate picker, duplicate sharing prompt."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "rank": 5,
+      "slug": "game-day-field",
+      "axis": "gamification-immersion",
+      "category": "gamification-immersion",
+      "tier": "🔥",
+      "title": "Animated 2D game-day field",
+      "impact": 9,
+      "innovation": 8,
+      "effortHours": 12,
+      "priority": 12,
+      "status": "skipped-premise-corrected",
+      "readinessArea": "core journeys and product correctness",
+      "stageRationale": "FORGE/FB public-beta preparation: founder-directed full audit and implementation order, S136.",
+      "premise": "Live public/lib/simWatchDriveChart.js is the inspected boundary.",
+      "premises": [
+        {
+          "claim": "public/lib/simWatchDriveChart.js exists in the working tree.",
+          "adapter": "file-exists",
+          "target": "public/lib/simWatchDriveChart.js",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "recipe": "A lazy field island driven by the existing watch director and playback: ball, line of scrimmage, first-down marker, play trails and scoring moments, with reduced-motion handling and no app-state import in the renderer.",
+      "acceptance": "A lazy field island driven by the existing watch director and playback: ball, line of scrimmage, first-down marker, play trails and scoring moments, with reduced-motion handling and no app-state import in the renderer.",
+      "ladder": {
+        "L1": {
+          "effortHours": 6,
+          "recipe": "Smallest verifiable slice of the same outcome."
+        },
+        "L2": {
+          "effortHours": 12,
+          "recipe": "A lazy field island driven by the existing watch director and playback: ball, line of scrimmage, first-down marker, play trails and scoring moments, with reduced-motion handling and no app-state import in the renderer."
+        },
+        "L3": {
+          "effortHours": 24,
+          "recipe": "Extend the same contract with broader evidence; no extra scope."
+        }
+      },
+      "executionLog": [
+        {
+          "at": "2026-12-08T08:41:57.554Z",
+          "status": "skipped-premise-corrected",
+          "note": "Sim-Watch already draws a live ball and every drive on a field (S133, simWatchDriveChart.js). Line of scrimmage, first-down marker and play trails remain a possible enhancement."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "rank": 6,
+      "slug": "career-calibration",
+      "axis": "features-depth",
+      "category": "features-depth",
+      "tier": "🔥",
+      "title": "Bring quarterback and defensive career totals into range",
+      "impact": 8,
+      "innovation": 3,
+      "effortHours": 10,
+      "priority": 4.8,
+      "status": "deferred",
+      "readinessArea": "core journeys and product correctness",
+      "stageRationale": "FORGE/FB public-beta preparation: founder-directed full audit and implementation order, S136.",
+      "premise": "Live src/stats/progressionParity.js is the inspected boundary.",
+      "premises": [
+        {
+          "claim": "src/stats/progressionParity.js exists in the working tree.",
+          "adapter": "file-exists",
+          "target": "src/stats/progressionParity.js",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "recipe": "Measure centres from the league, declare each gate population, change one lever at a time and re-measure the same 24-season window with dispersion and tail statistics.",
+      "acceptance": "Measure centres from the league, declare each gate population, change one lever at a time and re-measure the same 24-season window with dispersion and tail statistics.",
+      "ladder": {
+        "L1": {
+          "effortHours": 5,
+          "recipe": "Smallest verifiable slice of the same outcome."
+        },
+        "L2": {
+          "effortHours": 10,
+          "recipe": "Measure centres from the league, declare each gate population, change one lever at a time and re-measure the same 24-season window with dispersion and tail statistics."
+        },
+        "L3": {
+          "effortHours": 20,
+          "recipe": "Extend the same contract with broader evidence; no extra scope."
+        }
+      },
+      "executionLog": [
+        {
+          "at": "2026-12-08T08:41:57.554Z",
+          "status": "deferred",
+          "note": "Needs a quiet-CPU 24-season measurement before and after each lever; not run beside this release."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "rank": 7,
+      "slug": "tokenless-device-transfer",
+      "axis": "features-depth",
+      "category": "features-depth",
+      "tier": "🔥",
+      "title": "Move a save between devices without a GitHub token",
+      "impact": 7,
+      "innovation": 5,
+      "effortHours": 6,
+      "priority": 11.7,
+      "status": "pending",
+      "readinessArea": "backup, recovery and rollback",
+      "stageRationale": "FORGE/FB public-beta preparation: founder-directed full audit and implementation order, S136.",
+      "premise": "Live public/lib/gistSync.js is the inspected boundary.",
+      "premises": [
+        {
+          "claim": "public/lib/gistSync.js exists in the working tree.",
+          "adapter": "file-exists",
+          "target": "public/lib/gistSync.js",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "recipe": "Make file export and import the primary cross-device path with a verified checksum code; keep Gist sync as an advanced option.",
+      "acceptance": "Make file export and import the primary cross-device path with a verified checksum code; keep Gist sync as an advanced option.",
+      "ladder": {
+        "L1": {
+          "effortHours": 3,
+          "recipe": "Smallest verifiable slice of the same outcome."
+        },
+        "L2": {
+          "effortHours": 6,
+          "recipe": "Make file export and import the primary cross-device path with a verified checksum code; keep Gist sync as an advanced option."
+        },
+        "L3": {
+          "effortHours": 12,
+          "recipe": "Extend the same contract with broader evidence; no extra scope."
+        }
+      },
+      "executionLog": [
+        {
+          "at": "2026-12-08T08:41:57.554Z",
+          "status": "implementation-verified",
+          "note": "Help now makes Export Snapshot and Import Snapshot the stated way to move devices, with Gist sync as the optional alternative. No transfer code was built."
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "rank": 8,
+      "slug": "daily-challenge-shared-boards",
+      "axis": "gamification-immersion",
+      "category": "gamification-immersion",
+      "tier": "🔥",
+      "title": "Daily challenge on the weekly-challenge machinery",
+      "impact": 7,
+      "innovation": 6,
+      "effortHours": 8,
+      "priority": 10.5,
+      "status": "deferred",
+      "readinessArea": "core journeys and product correctness",
+      "stageRationale": "FORGE/FB public-beta preparation: founder-directed full audit and implementation order, S136.",
+      "premise": "Live public/lib/weeklyChallenge.js is the inspected boundary.",
+      "premises": [
+        {
+          "claim": "public/lib/weeklyChallenge.js exists in the working tree.",
+          "adapter": "file-exists",
+          "target": "public/lib/weeklyChallenge.js",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "recipe": "A date-seeded daily challenge reusing weekly seed, eligibility and scoring rules.",
+      "acceptance": "A date-seeded daily challenge reusing weekly seed, eligibility and scoring rules.",
+      "ladder": {
+        "L1": {
+          "effortHours": 4,
+          "recipe": "Smallest verifiable slice of the same outcome."
+        },
+        "L2": {
+          "effortHours": 8,
+          "recipe": "A date-seeded daily challenge reusing weekly seed, eligibility and scoring rules."
+        },
+        "L3": {
+          "effortHours": 16,
+          "recipe": "Extend the same contract with broader evidence; no extra scope."
+        }
+      },
+      "executionLog": [
+        {
+          "at": "2026-12-08T08:41:57.554Z",
+          "status": "deferred",
+          "note": "Not started."
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "rank": 9,
+      "slug": "rival-memory-counterfactual-scout-map",
+      "axis": "gamification-immersion",
+      "category": "gamification-immersion",
+      "tier": "⚡",
+      "title": "Rival memory, season counterfactual and scout-disagreement map",
+      "impact": 8,
+      "innovation": 9,
+      "effortHours": 14,
+      "priority": 10.3,
+      "status": "deferred",
+      "readinessArea": "core journeys and product correctness",
+      "stageRationale": "FORGE/FB public-beta preparation: founder-directed full audit and implementation order, S136.",
+      "premise": "Live context/GAME_LOOP.md is the inspected boundary.",
+      "premises": [
+        {
+          "claim": "context/GAME_LOOP.md exists in the working tree.",
+          "adapter": "file-exists",
+          "target": "context/GAME_LOOP.md",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "recipe": "Rivals remember past dealings and say so; a season counterfactual replays one decision from a checkpoint; scouts visibly disagree inside the existing fog.",
+      "acceptance": "Rivals remember past dealings and say so; a season counterfactual replays one decision from a checkpoint; scouts visibly disagree inside the existing fog.",
+      "ladder": {
+        "L1": {
+          "effortHours": 7,
+          "recipe": "Smallest verifiable slice of the same outcome."
+        },
+        "L2": {
+          "effortHours": 14,
+          "recipe": "Rivals remember past dealings and say so; a season counterfactual replays one decision from a checkpoint; scouts visibly disagree inside the existing fog."
+        },
+        "L3": {
+          "effortHours": 28,
+          "recipe": "Extend the same contract with broader evidence; no extra scope."
+        }
+      },
+      "executionLog": [
+        {
+          "at": "2026-12-08T08:41:57.554Z",
+          "status": "deferred",
+          "note": "Not started."
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "rank": 10,
+      "slug": "player-card-depth",
+      "axis": "ui-ux-feedback",
+      "category": "ui-ux-feedback",
+      "tier": "⚡",
+      "title": "Grouped ratings, scouting report and comparables on the player card",
+      "impact": 7,
+      "innovation": 5,
+      "effortHours": 7,
+      "priority": 10,
+      "status": "deferred",
+      "readinessArea": "core journeys and product correctness",
+      "stageRationale": "FORGE/FB public-beta preparation: founder-directed full audit and implementation order, S136.",
+      "premise": "Live public/lib/playerBody3d.js is the inspected boundary.",
+      "premises": [
+        {
+          "claim": "public/lib/playerBody3d.js exists in the working tree.",
+          "adapter": "file-exists",
+          "target": "public/lib/playerBody3d.js",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "recipe": "Group ratings, add a written scouting report and comparable players, fogged on every path that carries a number.",
+      "acceptance": "Group ratings, add a written scouting report and comparable players, fogged on every path that carries a number.",
+      "ladder": {
+        "L1": {
+          "effortHours": 4,
+          "recipe": "Smallest verifiable slice of the same outcome."
+        },
+        "L2": {
+          "effortHours": 7,
+          "recipe": "Group ratings, add a written scouting report and comparable players, fogged on every path that carries a number."
+        },
+        "L3": {
+          "effortHours": 14,
+          "recipe": "Extend the same contract with broader evidence; no extra scope."
+        }
+      },
+      "executionLog": [
+        {
+          "at": "2026-12-08T08:41:57.554Z",
+          "status": "deferred",
+          "note": "Not started."
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "rank": 11,
+      "slug": "visual-system-pass",
+      "axis": "ui-ux-feedback",
+      "category": "ui-ux-feedback",
+      "tier": "⚡",
+      "title": "Retire legacy tokens and define a breakpoint and motion scale",
+      "impact": 7,
+      "innovation": 4,
+      "effortHours": 8,
+      "priority": 7,
+      "status": "deferred",
+      "readinessArea": "accessibility, mobile parity and every supported theme",
+      "stageRationale": "FORGE/FB public-beta preparation: founder-directed full audit and implementation order, S136.",
+      "premise": "Live public/styles.css is the inspected boundary.",
+      "premises": [
+        {
+          "claim": "public/styles.css exists in the working tree.",
+          "adapter": "file-exists",
+          "target": "public/styles.css",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "recipe": "Remove the shadow token set, tokenise inline colours, cover every animation with reduced-motion, one theme control.",
+      "acceptance": "Remove the shadow token set, tokenise inline colours, cover every animation with reduced-motion, one theme control.",
+      "ladder": {
+        "L1": {
+          "effortHours": 4,
+          "recipe": "Smallest verifiable slice of the same outcome."
+        },
+        "L2": {
+          "effortHours": 8,
+          "recipe": "Remove the shadow token set, tokenise inline colours, cover every animation with reduced-motion, one theme control."
+        },
+        "L3": {
+          "effortHours": 16,
+          "recipe": "Extend the same contract with broader evidence; no extra scope."
+        }
+      },
+      "executionLog": [
+        {
+          "at": "2026-12-08T08:41:57.554Z",
+          "status": "deferred",
+          "note": "Not started; a token removal cannot be verified without visual evidence."
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "rank": 12,
+      "slug": "deterministic-voice-layer",
+      "axis": "ai-intelligence",
+      "category": "ai-intelligence",
+      "tier": "⚡",
+      "title": "A seeded voice for recaps, press and the advisor",
+      "impact": 7,
+      "innovation": 7,
+      "effortHours": 8,
+      "priority": 12.3,
+      "status": "deferred",
+      "readinessArea": "core journeys and product correctness",
+      "stageRationale": "FORGE/FB public-beta preparation: founder-directed full audit and implementation order, S136.",
+      "premise": "Live src/engine/beatReporter.js is the inspected boundary.",
+      "premises": [
+        {
+          "claim": "src/engine/beatReporter.js exists in the working tree.",
+          "adapter": "file-exists",
+          "target": "src/engine/beatReporter.js",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "recipe": "A seeded phrase grammar so the same event reads differently by context and persona, with no network inference.",
+      "acceptance": "A seeded phrase grammar so the same event reads differently by context and persona, with no network inference.",
+      "ladder": {
+        "L1": {
+          "effortHours": 4,
+          "recipe": "Smallest verifiable slice of the same outcome."
+        },
+        "L2": {
+          "effortHours": 8,
+          "recipe": "A seeded phrase grammar so the same event reads differently by context and persona, with no network inference."
+        },
+        "L3": {
+          "effortHours": 16,
+          "recipe": "Extend the same contract with broader evidence; no extra scope."
+        }
+      },
+      "executionLog": [
+        {
+          "at": "2026-12-08T08:41:57.554Z",
+          "status": "deferred",
+          "note": "Not started; touches seeded text that tests assert."
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "rank": 13,
+      "slug": "agent-play-protocol",
+      "axis": "ai-intelligence",
+      "category": "ai-intelligence",
+      "tier": "⚡",
+      "title": "A documented step loop for agent co-GMs",
+      "impact": 6,
+      "innovation": 8,
+      "effortHours": 8,
+      "priority": 12,
+      "status": "deferred",
+      "readinessArea": "human and agent access where applicable",
+      "stageRationale": "FORGE/FB public-beta preparation: founder-directed full audit and implementation order, S136.",
+      "premise": "Live public/agents.json is the inspected boundary.",
+      "premises": [
+        {
+          "claim": "public/agents.json exists in the working tree.",
+          "adapter": "file-exists",
+          "target": "public/agents.json",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "recipe": "Document the observe-decide-act loop over the existing routes and exports and publish it through agents.json and llms.txt.",
+      "acceptance": "Document the observe-decide-act loop over the existing routes and exports and publish it through agents.json and llms.txt.",
+      "ladder": {
+        "L1": {
+          "effortHours": 4,
+          "recipe": "Smallest verifiable slice of the same outcome."
+        },
+        "L2": {
+          "effortHours": 8,
+          "recipe": "Document the observe-decide-act loop over the existing routes and exports and publish it through agents.json and llms.txt."
+        },
+        "L3": {
+          "effortHours": 16,
+          "recipe": "Extend the same contract with broader evidence; no extra scope."
+        }
+      },
+      "executionLog": [
+        {
+          "at": "2026-12-08T08:41:57.554Z",
+          "status": "deferred",
+          "note": "Not started."
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "rank": 14,
+      "slug": "ci-repo-weight",
+      "axis": "speed-organization-efficiency",
+      "category": "speed-organization-efficiency",
+      "tier": "⚡",
+      "title": "Stop paying for screenshots and repeated shards on every push",
+      "impact": 6,
+      "innovation": 3,
+      "effortHours": 5,
+      "priority": 7.2,
+      "status": "pending",
+      "readinessArea": "performance and capacity",
+      "stageRationale": "FORGE/FB public-beta preparation: founder-directed full audit and implementation order, S136.",
+      "premise": "Live .github/workflows/ci.yml is the inspected boundary.",
+      "premises": [
+        {
+          "claim": ".github/workflows/ci.yml exists in the working tree.",
+          "adapter": "file-exists",
+          "target": ".github/workflows/ci.yml",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "recipe": "Sparse checkout that skips visual-QA images, shallow fetch where history is unused, one container build instead of two.",
+      "acceptance": "Sparse checkout that skips visual-QA images, shallow fetch where history is unused, one container build instead of two.",
+      "ladder": {
+        "L1": {
+          "effortHours": 3,
+          "recipe": "Smallest verifiable slice of the same outcome."
+        },
+        "L2": {
+          "effortHours": 5,
+          "recipe": "Sparse checkout that skips visual-QA images, shallow fetch where history is unused, one container build instead of two."
+        },
+        "L3": {
+          "effortHours": 10,
+          "recipe": "Extend the same contract with broader evidence; no extra scope."
+        }
+      },
+      "executionLog": [
+        {
+          "at": "2026-12-08T08:41:57.554Z",
+          "status": "implementation-verified",
+          "note": "Removed the unused play image from the backend build matrix. Rejected on verify: 50 test files read docs/visual-qa, so a sparse checkout would break the unit shards; the Dependabot files are studio canon (CANON-043) and are not edited here."
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "rank": 15,
+      "slug": "service-worker-coherence",
+      "axis": "speed-organization-efficiency",
+      "category": "speed-organization-efficiency",
+      "tier": "⚡",
+      "title": "Never mix old and new modules in one session",
+      "impact": 7,
+      "innovation": 4,
+      "effortHours": 4,
+      "priority": 14,
+      "status": "pending",
+      "readinessArea": "backup, recovery and rollback",
+      "stageRationale": "FORGE/FB public-beta preparation: founder-directed full audit and implementation order, S136.",
+      "premise": "Live scripts/lib/service-worker.mjs is the inspected boundary.",
+      "premises": [
+        {
+          "claim": "scripts/lib/service-worker.mjs exists in the working tree.",
+          "adapter": "file-exists",
+          "target": "scripts/lib/service-worker.mjs",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "recipe": "A new worker waits for the next navigation instead of taking over a running session; the module cache is versioned as a set.",
+      "acceptance": "A new worker waits for the next navigation instead of taking over a running session; the module cache is versioned as a set.",
+      "ladder": {
+        "L1": {
+          "effortHours": 2,
+          "recipe": "Smallest verifiable slice of the same outcome."
+        },
+        "L2": {
+          "effortHours": 4,
+          "recipe": "A new worker waits for the next navigation instead of taking over a running session; the module cache is versioned as a set."
+        },
+        "L3": {
+          "effortHours": 8,
+          "recipe": "Extend the same contract with broader evidence; no extra scope."
+        }
+      },
+      "executionLog": [
+        {
+          "at": "2026-12-08T08:41:57.554Z",
+          "status": "implementation-verified",
+          "note": "The update notice is persistent with a Reload button. The worker still activates immediately; holding old clients on the old cache was judged too risky to change in a generated worker without browser evidence."
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "rank": 16,
+      "slug": "beta-pages",
+      "axis": "ui-ux-feedback",
+      "category": "ui-ux-feedback",
+      "tier": "⚡",
+      "title": "Help, accessibility and credits pages; fuller terms and privacy",
+      "impact": 6,
+      "innovation": 3,
+      "effortHours": 5,
+      "priority": 7.2,
+      "status": "pending",
+      "readinessArea": "branding, legal, contact and rights/provenance",
+      "stageRationale": "FORGE/FB public-beta preparation: founder-directed full audit and implementation order, S136.",
+      "premise": "Live scripts/build-pages.mjs is the inspected boundary.",
+      "premises": [
+        {
+          "claim": "scripts/build-pages.mjs exists in the working tree.",
+          "adapter": "file-exists",
+          "target": "scripts/build-pages.mjs",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "recipe": "Add help, accessibility and credits pages, a shortcuts section in guides, a fuller terms page and an age section in privacy.",
+      "acceptance": "Add help, accessibility and credits pages, a shortcuts section in guides, a fuller terms page and an age section in privacy.",
+      "ladder": {
+        "L1": {
+          "effortHours": 3,
+          "recipe": "Smallest verifiable slice of the same outcome."
+        },
+        "L2": {
+          "effortHours": 5,
+          "recipe": "Add help, accessibility and credits pages, a shortcuts section in guides, a fuller terms page and an age section in privacy."
+        },
+        "L3": {
+          "effortHours": 10,
+          "recipe": "Extend the same contract with broader evidence; no extra scope."
+        }
+      },
+      "executionLog": [
+        {
+          "at": "2026-12-08T08:41:57.554Z",
+          "status": "implementation-verified",
+          "note": "One Help page (saves, speed and display, shortcuts, accessibility, credits) instead of three pages; terms gained saves, as-is, fair-use and changes sections; privacy gained a children section. Registered in the build, footer, sitemap, share cards, llms.txt and agents.json."
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "rank": 17,
+      "slug": "dev-panels-and-jargon",
+      "axis": "observability-honesty",
+      "category": "observability-honesty",
+      "tier": "🧊",
+      "title": "Keep developer panels and designer jargon out of the shipped game",
+      "impact": 6,
+      "innovation": 2,
+      "effortHours": 3,
+      "priority": 8,
+      "status": "pending",
+      "readinessArea": "staging, release evidence and truthful beta/release communication",
+      "stageRationale": "FORGE/FB public-beta preparation: founder-directed full audit and implementation order, S136.",
+      "premise": "Live public/game.html is the inspected boundary.",
+      "premises": [
+        {
+          "claim": "public/game.html exists in the working tree.",
+          "adapter": "file-exists",
+          "target": "public/game.html",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "recipe": "Strip developer diagnostics from the production build, give the game a real title and noindex, and replace designer wording with player wording.",
+      "acceptance": "Strip developer diagnostics from the production build, give the game a real title and noindex, and replace designer wording with player wording.",
+      "ladder": {
+        "L1": {
+          "effortHours": 2,
+          "recipe": "Smallest verifiable slice of the same outcome."
+        },
+        "L2": {
+          "effortHours": 3,
+          "recipe": "Strip developer diagnostics from the production build, give the game a real title and noindex, and replace designer wording with player wording."
+        },
+        "L3": {
+          "effortHours": 6,
+          "recipe": "Extend the same contract with broader evidence; no extra scope."
+        }
+      },
+      "executionLog": [
+        {
+          "at": "2026-12-08T08:41:57.554Z",
+          "status": "implementation-verified",
+          "note": "Game page has a real title and noindex; designer wording replaced in Settings, the top bar and the feedback form. The developer surface stays behind ?dev=1 as S94 designed and tests require."
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "rank": 18,
+      "slug": "cpu-trade-market",
+      "axis": "features-depth",
+      "category": "features-depth",
+      "tier": "🧊",
+      "title": "A livelier CPU trade market",
+      "impact": 6,
+      "innovation": 4,
+      "effortHours": 5,
+      "priority": 9.6,
+      "status": "deferred",
+      "readinessArea": "core journeys and product correctness",
+      "stageRationale": "FORGE/FB public-beta preparation: founder-directed full audit and implementation order, S136.",
+      "premise": "Live src/engine/cpuTradeMarket.js is the inspected boundary.",
+      "premises": [
+        {
+          "claim": "src/engine/cpuTradeMarket.js exists in the working tree.",
+          "adapter": "file-exists",
+          "target": "src/engine/cpuTradeMarket.js",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "recipe": "Wider window and a higher seasonal ceiling, proven by measured divergence over a multi-season run.",
+      "acceptance": "Wider window and a higher seasonal ceiling, proven by measured divergence over a multi-season run.",
+      "ladder": {
+        "L1": {
+          "effortHours": 3,
+          "recipe": "Smallest verifiable slice of the same outcome."
+        },
+        "L2": {
+          "effortHours": 5,
+          "recipe": "Wider window and a higher seasonal ceiling, proven by measured divergence over a multi-season run."
+        },
+        "L3": {
+          "effortHours": 10,
+          "recipe": "Extend the same contract with broader evidence; no extra scope."
+        }
+      },
+      "executionLog": [
+        {
+          "at": "2026-12-08T08:41:57.554Z",
+          "status": "deferred",
+          "note": "Needs a multi-season divergence measurement."
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "rank": 19,
+      "slug": "context-diet",
+      "axis": "token-cost",
+      "category": "token-cost",
+      "tier": "🧊",
+      "title": "Archive historical keys out of PROJECT_STATUS.json",
+      "impact": 6,
+      "innovation": 3,
+      "effortHours": 3,
+      "priority": 12,
+      "status": "pending",
+      "readinessArea": "human and agent access where applicable",
+      "stageRationale": "FORGE/FB public-beta preparation: founder-directed full audit and implementation order, S136.",
+      "premise": "Live context/PROJECT_STATUS.json is the inspected boundary.",
+      "premises": [
+        {
+          "claim": "context/PROJECT_STATUS.json exists in the working tree.",
+          "adapter": "file-exists",
+          "target": "context/PROJECT_STATUS.json",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "recipe": "Move superseded historical keys to an archive file that no startup path reads; keep every key a script consumes.",
+      "acceptance": "Move superseded historical keys to an archive file that no startup path reads; keep every key a script consumes.",
+      "ladder": {
+        "L1": {
+          "effortHours": 2,
+          "recipe": "Smallest verifiable slice of the same outcome."
+        },
+        "L2": {
+          "effortHours": 3,
+          "recipe": "Move superseded historical keys to an archive file that no startup path reads; keep every key a script consumes."
+        },
+        "L3": {
+          "effortHours": 6,
+          "recipe": "Extend the same contract with broader evidence; no extra scope."
+        }
+      },
+      "executionLog": [
+        {
+          "at": "2026-12-08T08:41:57.554Z",
+          "status": "implementation-verified",
+          "note": "The weight was not historical keys: 59 KB of the 100 KB status file is a 466-entry file list copied from the staging receipt. reconcile-staging-authority now stores the digest and file count; receiptSha256 still binds the record to the full receipt. Takes effect at the next staging reconcile."
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "rank": 20,
+      "slug": "feedback-inbox",
+      "axis": "sil-debt",
+      "category": "sil-debt",
+      "tier": "🧊",
+      "title": "A reader for stored feedback notes",
+      "impact": 5,
+      "innovation": 3,
+      "effortHours": 2,
+      "priority": 15,
+      "status": "pending",
+      "readinessArea": "feedback, support and issue triage",
+      "stageRationale": "FORGE/FB public-beta preparation: founder-directed full audit and implementation order, S136.",
+      "premise": "Live src/community/server.js is the inspected boundary.",
+      "premises": [
+        {
+          "claim": "src/community/server.js exists in the working tree.",
+          "adapter": "file-exists",
+          "target": "src/community/server.js",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "recipe": "A read-only operator script that lists stored feedback notes.",
+      "acceptance": "A read-only operator script that lists stored feedback notes.",
+      "ladder": {
+        "L1": {
+          "effortHours": 1,
+          "recipe": "Smallest verifiable slice of the same outcome."
+        },
+        "L2": {
+          "effortHours": 2,
+          "recipe": "A read-only operator script that lists stored feedback notes."
+        },
+        "L3": {
+          "effortHours": 4,
+          "recipe": "Extend the same contract with broader evidence; no extra scope."
+        }
+      },
+      "executionLog": [
+        {
+          "at": "2026-12-08T08:41:57.554Z",
+          "status": "implementation-verified",
+          "note": "ops/read-feedback.mjs lists stored notes read-only, with tests that it only selects and binds every value."
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "rank": 21,
+      "slug": "seo-clean-urls",
+      "axis": "speed-organization-efficiency",
+      "category": "speed-organization-efficiency",
+      "tier": "🧊",
+      "title": "Canonical tags that do not redirect",
+      "impact": 6,
+      "innovation": 2,
+      "effortHours": 3,
+      "priority": 8,
+      "status": "pending",
+      "readinessArea": "staging, release evidence and truthful beta/release communication",
+      "stageRationale": "FORGE/FB public-beta preparation: founder-directed full audit and implementation order, S136.",
+      "premise": "Live public/sitemap.xml is the inspected boundary.",
+      "premises": [
+        {
+          "claim": "public/sitemap.xml exists in the working tree.",
+          "adapter": "file-exists",
+          "target": "public/sitemap.xml",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "recipe": "Canonicals, og:url and the sitemap use the clean addresses the host serves; machine files leave the sitemap; the manifest gains an id.",
+      "acceptance": "Canonicals, og:url and the sitemap use the clean addresses the host serves; machine files leave the sitemap; the manifest gains an id.",
+      "ladder": {
+        "L1": {
+          "effortHours": 2,
+          "recipe": "Smallest verifiable slice of the same outcome."
+        },
+        "L2": {
+          "effortHours": 3,
+          "recipe": "Canonicals, og:url and the sitemap use the clean addresses the host serves; machine files leave the sitemap; the manifest gains an id."
+        },
+        "L3": {
+          "effortHours": 6,
+          "recipe": "Extend the same contract with broader evidence; no extra scope."
+        }
+      },
+      "executionLog": [
+        {
+          "at": "2026-12-08T08:41:57.554Z",
+          "status": "implementation-verified",
+          "note": "Canonical, og:url and breadcrumb data use the clean address the host serves. Not done: sitemap entries still end in .html (pinned by tests and the smoke check) and the manifest has no id."
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "rank": 22,
+      "slug": "founder-launch-gate",
+      "axis": "observability-honesty",
+      "category": "observability-honesty",
+      "tier": "🧊",
+      "title": "Hand the founder the launch gate as one-line commands",
+      "impact": 9,
+      "innovation": 1,
+      "effortHours": 1,
+      "priority": 18,
+      "status": "deferred",
+      "readinessArea": "email and notifications where used",
+      "stageRationale": "FORGE/FB public-beta preparation: founder-directed full audit and implementation order, S136.",
+      "premise": "Live context/TASK_BOARD.md is the inspected boundary.",
+      "premises": [
+        {
+          "claim": "context/TASK_BOARD.md exists in the working tree.",
+          "adapter": "file-exists",
+          "target": "context/TASK_BOARD.md",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "recipe": "Email delivery check, the consent decision for default-on counters, the monetization decision and founder-go are founder-run; prepare the commands.",
+      "acceptance": "Email delivery check, the consent decision for default-on counters, the monetization decision and founder-go are founder-run; prepare the commands.",
+      "ladder": {
+        "L1": {
+          "effortHours": 1,
+          "recipe": "Smallest verifiable slice of the same outcome."
+        },
+        "L2": {
+          "effortHours": 1,
+          "recipe": "Email delivery check, the consent decision for default-on counters, the monetization decision and founder-go are founder-run; prepare the commands."
+        },
+        "L3": {
+          "effortHours": 2,
+          "recipe": "Extend the same contract with broader evidence; no extra scope."
+        }
+      },
+      "executionLog": [
+        {
+          "at": "2026-12-08T08:41:57.554Z",
+          "status": "deferred",
+          "note": "Founder-run: on-domain email delivery, the consent decision for default-on counters, the monetization decision, founder-go."
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "count": 22,
+    "priority": 237.7,
+    "top3": [
+      "site-truth-dedupe",
+      "community-endpoint-hardening",
+      "one-home-each-screens"
+    ]
+  },
+  "innovationReserve": [
+    "online-async-leagues",
+    "sandbox-player-editor",
+    "first-party-accounts"
+  ],
+  "gameLoopReview": {
+    "loopTightness": 8,
+    "progression": 6,
+    "sessionEngagement": 7,
+    "retention": 6,
+    "soulFidelity": null,
+    "soulReason": "Public SOUL has no creative non-negotiables; GAME_LOOP contract inspected.",
+    "actions": [
+      "Animated game-day field.",
+      "Daily challenge beside the weekly seed.",
+      "Rivals that remember and a season counterfactual."
+    ],
+    "evidence": "Three independent read-only audits of source; judgments, no cohort or retention claim."
+  },
+  "generatedAt": "2026-12-08T07:55:58.813Z",
+  "premiseGate": {
+    "recordedAt": "2026-12-08T07:56:00.518Z",
+    "sourceRevision": "d2989a492f32fc6214d3f797c962e4119e61c395",
+    "premiseDigest": "421571d6fbf654c3c380bec9596a55af7dba55b952b9f3e64883797f74bff0d5",
+    "verified": 22,
+    "unverified": 0,
+    "openContradicted": 0,
+    "scope": "Native strict premise observation; timing proof is separate. Initial S134 pre-edit hashes are in reports/s134-premise-gate.json."
+  },
+  "executionUpdatedAt": "2026-12-08T08:41:57.554Z"
+}

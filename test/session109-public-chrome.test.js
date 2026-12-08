@@ -130,7 +130,10 @@ test("the footer renders the manifest's groups, and every destination sits in ex
   // S133: ten footer links. The press kit and Contact are sections of About &
   // Press (their old pages 301 there), and the screenshots and Discussions are
   // one click from it, so nothing is lost from the footer.
-  assert.equal(manifest.footerLinks.length, 10);
+  // S136: twelve. Help (troubleshooting, shortcuts, accessibility, credits) is
+  // new, and Screenshots was reachable only from About, so the press assets a
+  // visitor is most likely to want were two clicks deep.
+  assert.equal(manifest.footerLinks.length, 12);
   const about = fs.readFileSync(path.join(publicDir, "about.html"), "utf8");
   for (const id of ["press", "facts", "boilerplate", "rights-note", "contact", "report", "email"]) {
     assert.match(about, new RegExp(`id="${id}"`), `About & Press has the #${id} section`);

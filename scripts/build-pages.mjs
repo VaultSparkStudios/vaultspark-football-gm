@@ -108,6 +108,7 @@ const htmlPages = [
   "faq.html",
   "guides.html",
   "media.html",
+  "help.html",
   "404.html"
 ];
 // Generated at build from status.html; there is no source page to drift.
@@ -294,7 +295,11 @@ function shareImageUrlFor(pagePath) {
 }
 
 function injectHtmlDefaults(html, pagePath) {
-  const canonicalUrl = new URL(pagePath, canonicalBase).toString();
+  // S136: the host answers /features.html with a redirect to /features, so a
+  // canonical (and og:url, and the breadcrumb data read from it) that named the
+  // .html address pointed every page at a redirect. The canonical is now the
+  // address the page is actually served at. /stats already worked this way.
+  const canonicalUrl = new URL(pagePath.replace(/\.html$/, ""), canonicalBase).toString();
   // Served HTML carries no development comments (internal sprint annotations
   // are for the source tree, not view-source on the product), and is always
   // LF-normalized so Windows and Linux builds emit identical bytes.

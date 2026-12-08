@@ -246,7 +246,7 @@ export function mountBetaFeedback() {
         <summary>Record a private playtest note</summary>
         <p class="small">Nothing is sent automatically. Save a short anonymous note on this device, then choose whether to copy it or put it in your next feedback note.</p>
         <div class="playtest-rating-grid">
-          ${[["clarity", "Loop clarity"], ["agency", "Decision agency"], ["pace", "Pacing"], ["returnIntent", "Want another session"]].map(([id, label]) => `
+          ${[["clarity", "I knew what to do next"], ["agency", "My decisions mattered"], ["pace", "Pacing"], ["returnIntent", "Want another session"]].map(([id, label]) => `
             <label>${label}<select id="playtest-${id}"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option></select></label>`).join("")}
         </div>
         <label>One useful moment or friction<textarea id="playtest-note" maxlength="280" rows="3" placeholder="Optional; keep it public-safe."></textarea></label>

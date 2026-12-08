@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Help — Franchise Architect: Football</title>
+    <meta name="description" content="Fix a missing save, a slow simulation or a full browser, find the keyboard shortcuts, and read what the game does for accessibility." />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./site.css" />
+    <script src="./lib/themeBoot.js"></script>
+  </head>
+  <body class="setup-body">
+    <div class="bg-layer"></div>
+    <main class="site-page site-page--reading">
+      <header class="site-intro">
+        <h1>Help</h1>
+        <p>What to do when something goes wrong, the keyboard shortcuts, and what the game does for accessibility. Questions about the game itself are in the <a href="./faq.html">FAQ</a>; how to play is in the <a href="./guides.html">Guides</a>.</p>
+      </header>
+
+      <section class="site-section" id="saves">
+        <h2>Saves</h2>
+        <div class="site-faq">
+          <details id="save-missing">
+            <summary>My league is gone</summary>
+            <p>Your league lives in the browser you played in, on that device. Check these in order:</p>
+            <ol>
+              <li>Open the game in the same browser and the same profile you used before. A different browser, a different profile or a private window has its own empty storage.</li>
+              <li>On the start page, open <em>Saved Leagues</em>, then <em>Auto Backups</em>. The game keeps rolling backups, and one of them can be loaded even when the main save cannot.</li>
+              <li>If you exported a save file, start the game and import it with <em>Import Snapshot</em> in the Saves and Backups panel on GM Profile.</li>
+            </ol>
+            <p>If the browser's site data was cleared, the saves and backups stored there were cleared with it. An exported file is the only copy that survives that.</p>
+          </details>
+          <details id="private-window">
+            <summary>I played in a private window</summary>
+            <p>A private or incognito window deletes its storage when it closes, and that includes your league. Before you close it, use <em>Export Snapshot</em> in the Saves and Backups panel on GM Profile, then import the file in a normal window.</p>
+          </details>
+          <details id="storage-full">
+            <summary>The game says it cannot save, or storage is full</summary>
+            <p>Browsers limit how much a site may store. Export the leagues you care about, then delete save slots and backups you no longer need from <em>Saved Leagues</em> and <em>Auto Backups</em> on the start page. Long franchises take more room than new ones.</p>
+          </details>
+          <details id="move-device">
+            <summary>I want to keep playing on another device</summary>
+            <p>Use <em>Export Snapshot</em> on the first device and <em>Import Snapshot</em> on the second; both are in the Saves and Backups panel on GM Profile. Nothing else is needed. GitHub Gist sync is an optional alternative for people who already have a GitHub account; the <a href="./faq.html#other-device">FAQ</a> and the <a href="./privacy.html#cloud-save-privacy">privacy notice</a> explain it.</p>
+          </details>
+          <details id="after-update">
+            <summary>Something changed after an update</summary>
+            <p>Updates migrate your save in place. The <a href="./status-archive.html">changelog</a> dates every change and says when one affects a league already in progress. Open problems we know about are under <a href="./status.html#known-issues">Known issues</a>.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="site-section" id="performance">
+        <h2>Speed and display</h2>
+        <div class="site-faq">
+          <details id="slow-sim">
+            <summary>Simulating a season is slow</summary>
+            <p>Drive-by-drive simulation is the faster setting; play-by-play gives more detail and takes longer. Long simulations run faster on a computer than on a phone. Keep the tab in front while a season simulates: browsers slow down tabs in the background.</p>
+          </details>
+          <details id="stuck-loading">
+            <summary>The game is stuck on the loading screen</summary>
+            <p>Reload the page once. If it still does not start, check that JavaScript and site storage are allowed for this site, and that a content blocker is not stopping the game's own scripts. Then <a href="./about.html#contact">tell us</a> which browser and device you use.</p>
+          </details>
+          <details id="looks-wrong">
+            <summary>A screen looks wrong or is hard to read</summary>
+            <p>Try the other theme with the theme button at the top of the page. If a screen is still unreadable, that is a bug we want to hear about: <a href="./about.html#contact">send it to us</a> with the screen name and your device.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="site-section" id="shortcuts">
+        <h2>Keyboard shortcuts</h2>
+        <p>These work inside the game when you are not typing in a field. Press <kbd>?</kbd> in the game to see the same list.</p>
+        <dl class="site-facts">
+          <div class="site-fact"><dt><kbd>Ctrl</kbd>+<kbd>K</kbd> or <kbd>⌘</kbd><kbd>K</kbd></dt><dd>Open the command palette: jump to any screen or advance the week.</dd></div>
+          <div class="site-fact"><dt><kbd>W</kbd></dt><dd>Advance one week.</dd></div>
+          <div class="site-fact"><dt><kbd>1</kbd>–<kbd>9</kbd></dt><dd>Jump to one of the first nine screens in the side menu.</dd></div>
+          <div class="site-fact"><dt><kbd>N</kbd></dt><dd>Show or hide the news ticker.</dd></div>
+          <div class="site-fact"><dt><kbd>R</kbd></dt><dd>Refresh the overview.</dd></div>
+          <div class="site-fact"><dt><kbd>?</kbd></dt><dd>Open the shortcuts panel.</dd></div>
+          <div class="site-fact"><dt><kbd>Escape</kbd></dt><dd>Close the open dialog.</dd></div>
+        </dl>
+      </section>
+
+      <section class="site-section" id="accessibility">
+        <h2>Accessibility</h2>
+        <p>We want anyone to be able to run a franchise. This is what the game does today, and where it falls short.</p>
+        <ul>
+          <li><strong>Keyboard.</strong> Every screen is reachable from the command palette and the side menu, and the depth chart can be reordered with the keyboard as well as by dragging.</li>
+          <li><strong>Themes.</strong> Light and dark themes are available on every page and in the game.</li>
+          <li><strong>Motion.</strong> When your device asks for reduced motion, the game's animated views slow down or stop.</li>
+          <li><strong>Phones and tablets.</strong> The game has layouts for small screens, with a menu drawer that reaches every screen.</li>
+        </ul>
+        <p>The game has not had an independent accessibility audit, and it is dense with tables, which are harder to use with a screen reader than we would like. If something blocks you, <a href="./about.html#contact">tell us</a> what you were trying to do and what you use to browse. Those reports are fixed ahead of new features.</p>
+      </section>
+
+      <section class="site-section" id="credits">
+        <h2>Credits</h2>
+        <p>Franchise Architect: Football is designed and built by VaultSpark Studios LLC. The simulation, the screens and the artwork are the studio's own work; the <a href="./terms.html#rights">rights notice</a> covers them.</p>
+        <p>The site is set in Barlow and Barlow Semi Condensed, typefaces by Jeremy Tribby, used under the Open Font License 1.1.</p>
+      </section>
+
+      <section class="site-section" id="still-stuck">
+        <h2>Still stuck?</h2>
+        <p>The <a href="./about.html#contact">Contact section of About &amp; Press</a> lists the ways to reach us. Say what you did, what you expected and what happened instead, with your browser and device.</p>
+      </section>
+    </main>
+    <footer class="studio-legal-footer"><span class="studio-copyright" data-studio-copyright>© 2026 VaultSpark Studios LLC. All rights reserved.</span> · <a href="https://vaultsparkstudios.com/" rel="author">Studio home</a></footer>
+  </body>
+</html>

@@ -185,7 +185,13 @@ function updateHeroActions() {
   if (continueBtn) continueBtn.hidden = !hasActive;
   if (resumeBtn) resumeBtn.hidden = !hasSaves;
   const savedSection = document.getElementById("savedLeaguesSection");
-  if (savedSection && hasSaves) savedSection.open = true;
+  if (savedSection && hasSaves) {
+    savedSection.open = true;
+    // S136: a returning player's leagues sat below the feature tour, the
+    // presets and the Census. They come first now, directly under the hero.
+    const hero = document.querySelector(".setup-hero");
+    if (hero && hero.nextElementSibling !== savedSection) hero.after(savedSection);
+  }
   // A browser known to be new (saves loaded, none, no active league) sees no
   // saves panel; while saves are still loading it stays in place. Backups stay
   // visible for everyone: they load on demand, and they are the way back when

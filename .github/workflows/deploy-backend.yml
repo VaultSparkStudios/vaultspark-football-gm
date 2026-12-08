@@ -74,8 +74,12 @@ jobs:
     timeout-minutes: 30
     strategy:
       matrix:
+        # S136: this matrix also built and published a "play" image from the
+        # same Dockerfile. Nothing deploys it (ops/deploy-backend.docker-compose.yml
+        # runs only the api image), and it packages the developer server, which
+        # keeps one franchise for every visitor. It was a wasted build and a
+        # public image nobody should run.
         service:
-          - play
           - api
     env:
       GAME_SLUG: franchise-architect-football
