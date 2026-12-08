@@ -6,32 +6,6 @@ Public-safe decisions only. Detailed internal decision history is maintained pri
 
 > Older entries S112 live verbatim in `context/archive/DECISIONS_S112-S112.md`.
 
-## 2026-10-29 — Session 127 — Recovery authority and validated optional progress
-
-Apply the restored dashboard from the response state rather than passing its envelope into browser authority. Rewind retention belongs to the runtime storage writer, including acknowledged worker writes; preflight and bounded quota retry preserve a usable recent recovery point. Missing dates require a total ordering and newly written checkpoints must survive inherited future dates.
-
-Validate optional First Season Contract records, recognized boolean action marks and consistent five-row finalizations before rendering. Derive totals/verdicts from accepted rows while preserving legitimate legacy completion conventions and tab-only progress. No identity/trust/data-handling, rights/license, spending or lifecycle policy change is made.
-
-Technical release is accepted by reports/s127-release-acceptance.json; source398/398 is not closing-metadata acceptance. Baseline/runtime and selected pixel scopes retain their original boundaries and capture limitations. Final exact staged closing-metadata Studio acceptance, final staged security/supply-chain checks, containing metadata commit/push/readback, actual signed impact and owned process/worktree/lock cleanup remain required. This checkpoint does not prove final publication, full arc or native goal completion.
-
-
-### S127 closeout review corrections
-
-Independent final review found stale current deployment/truth labels inherited from older sessions; current projections now use the actual S127 accepted release while finalization stays pending. A working-tree public-path scan found a local path inside native renderer stdout; its original bytes and nonpassing scan are preserved privately, and the public render receipt retains stdout hashes instead. No detector rule, source test, release threshold or prior ledger entry was changed.
-
-
-### S127 metadata acceptance correction
-
-The first exact closing-metadata Studio run passed397/398 and failed the mandatory explicit SIL intent-disposition check. Its full report, log, patch and generated overlay remain preserved as attempt1. Append a truthful Partial checkpoint while finalization is pending; keep the existing score/history intact. Remove the generated impact brief extra EOF blank, then retest the corrected staged tree with the unchanged full native suite. No test or gate is relaxed.
-
-## 2026-10-29 — Session 127 — Verified finalization checkpoint
-
-Preserve the executed first397/398 metadata failure and its truthful Partial intent checkpoint. Record verified finalization as an additional append-only scored entry for the SAME S127; do not rewrite history, increment session identity, count two more outcomes or change the reviewed536assessment.
-
-The corrected closing metadata passed the unchanged native Studio suite398/398 at staged tree 150020108b8857ad084b5ac15661097c3d896225; the first397/398 failure remains preserved as reports/s127-final-metadata-attempt1.json. First containing metadata commit a533a31b32c7d8f7e463abceff7ef8d07270ba2a was pushed and read back. Signed impact 01K63134KU7A5F6CF32DD300EC was shipped and HMAC verified; recipient adoption is not asserted. The owned verification checkout was removed with evidence preserved, and actual owned-job census found zero running. This is verified finalization for the same S127, not a new session or additional product delivery. Before native goal completion verify the final containing receipt commit on remote main, exact ancestor receipt bytes and current canonical derived surfaces in a clean project worktree with zero owned transient jobs; then release ONLY the original goal-bound S127 lock (start 2026-10-29T02:12:39.579Z, startHead ba3a126cd2ceaa2a1f95c972fc4898ece55ffefd). This receipt cannot attest to its own containing publication or lock release.
-
-No new creative, licensing, security-policy, lifecycle or launch decision is made.
-
 ## 2026-10-29 — S128 selected player-data repairs
 
 Preserve valid Inbox history and local playtest notes while validating damaged optional data at admission. Copy packets enforce the existing disclosed fields; no privacy policy, identity contract or lifecycle change. The initial Studio attempt retained five failures: a repaired startup-byte regression, interim audit state, and ignored local tooling/private-file conflicts to be checked against the clean committed candidate. Reusing the note constructor schema restores the unchanged650000-byte startup target (649987 measured); headroom remains narrow. CANON-045 remains an existing independent launch gap; this release changes no authentication.
@@ -173,6 +147,16 @@ No runtime LLM calls, no accounts before beta, no sandbox player editor before b
 Census abuse is bounded per address per day and clips silently, so an honest device never sees an error and a forger learns nothing from the response. Bot checks stay off until the founder decides otherwise, because the privacy notice states they are off.
 
 An audit item whose premise fails on reading the code is recorded as skipped-premise-corrected with the reason, not implemented and not quietly dropped. A release candidate that fails CI is replaced by a new candidate through the whole staging, receipt and promotion chain; nothing is re-run until green.
+
+## 2026-12-08 — Session 137 — Uncertainty you can see, and one build per session
+
+A scouting read may show how sure it is only if the estimate obeys that band and the band is drawn without reference to the truth. The scout split is keyed on prospect id and draft year; a band keyed on anything derived from real potential would tell the player which way the read is wrong.
+
+A counterfactual shown to the player is arithmetic on recorded results and says so. The Luck Report takes its centre from the league (expected wins scaled to the wins played) because the textbook formula ran about a third of a win generous per club here and would have called every club lucky.
+
+A new build never replaces files under an open game. The service worker serves one build's files for the life of a session and changes build only on a reload the player asked for or a fresh page load. Because the browser decides when a waiting worker activates, the page falls back to unregister-and-reload rather than trusting the request.
+
+The daily league is unscored until there is a server board with the same abuse bounds as the Census.
 
 <!-- ledger-roll:pointer -->
 ---

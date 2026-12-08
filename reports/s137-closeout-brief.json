@@ -1,0 +1,210 @@
+{
+  "kind": "closeout",
+  "session": 137,
+  "date": "2026-12-08",
+  "agent": "claude-code",
+  "repo": "franchise-architect-football",
+  "headline": "Nine more plan items released at 2754047c on staging, production and backend; plan at 5 full, 13 reduced, 2 dropped, 2 deferred.",
+  "items": [
+    {
+      "id": 1,
+      "slug": "daily-league",
+      "title": "Today's League: one seed and club per day",
+      "axis": "gamification",
+      "leftScore": 6,
+      "rightScore": 2,
+      "projectImpact": 6,
+      "ecosystemImpact": 2,
+      "insight": "Everyone who opens the daily link gets the same league and club for that UTC day. Not scored; no shared board until there is a server table.",
+      "evidence": "CI 11/11 at 2754047c, staging and production provenance verified, focused tests for the change.",
+      "status": "verified-reduced-scope",
+      "scoreBasis": "Proposed engineering impact judgment; no measured player, financial or recipient-adoption outcome"
+    },
+    {
+      "id": 2,
+      "slug": "more-ways-to-start",
+      "title": "One primary start, the rest behind one disclosure",
+      "axis": "ui-ux",
+      "leftScore": 6,
+      "rightScore": 2,
+      "projectImpact": 6,
+      "ecosystemImpact": 2,
+      "insight": "Scenarios, the daily league, the weekly challenge and the friend code sit in one \"More ways to start\" section; a challenge link opens it.",
+      "evidence": "CI 11/11 at 2754047c, staging and production provenance verified, focused tests for the change.",
+      "status": "verified-reduced-scope",
+      "scoreBasis": "Proposed engineering impact judgment; no measured player, financial or recipient-adoption outcome"
+    },
+    {
+      "id": 3,
+      "slug": "player-comparables",
+      "title": "\"Plays Like\" comparables on the player card",
+      "axis": "features",
+      "leftScore": 5,
+      "rightScore": 2,
+      "projectImpact": 5,
+      "ecosystemImpact": 2,
+      "insight": "Up to three same-position players by overall, age, archetype and weight. Potential and scouting are never inputs (negative control).",
+      "evidence": "CI 11/11 at 2754047c, staging and production provenance verified, focused tests for the change.",
+      "status": "verified-reduced-scope",
+      "scoreBasis": "Proposed engineering impact judgment; no measured player, financial or recipient-adoption outcome"
+    },
+    {
+      "id": 4,
+      "slug": "scout-split",
+      "title": "A scout split the potential read obeys",
+      "axis": "features",
+      "leftScore": 6,
+      "rightScore": 2,
+      "projectImpact": 6,
+      "ecosystemImpact": 2,
+      "insight": "Each prospect has a 4, 6 or 8 point band drawn from id and year only, and the public read stays inside it.",
+      "evidence": "CI 11/11 at 2754047c, staging and production provenance verified, focused tests for the change.",
+      "status": "verified-reduced-scope",
+      "scoreBasis": "Proposed engineering impact judgment; no measured player, financial or recipient-adoption outcome"
+    },
+    {
+      "id": 5,
+      "slug": "season-luck",
+      "title": "Season Luck Report and a what-if card that works",
+      "axis": "features",
+      "leftScore": 6,
+      "rightScore": 2,
+      "projectImpact": 6,
+      "ecosystemImpact": 2,
+      "insight": "Expected wins from points, centred on the league, plus the one-score record. The what-if card had never appeared because nothing wrote the state it read.",
+      "evidence": "CI 11/11 at 2754047c, staging and production provenance verified, focused tests for the change.",
+      "status": "verified-reduced-scope",
+      "scoreBasis": "Proposed engineering impact judgment; no measured player, financial or recipient-adoption outcome"
+    },
+    {
+      "id": 6,
+      "slug": "cpu-trade-market",
+      "title": "A busier CPU trade market",
+      "axis": "features",
+      "leftScore": 7,
+      "rightScore": 2,
+      "projectImpact": 7,
+      "ecosystemImpact": 2,
+      "insight": "Weekly trades to the deadline and an offseason window: about 10 a season measured over three seeds, against an old ceiling of 4. Injured players are never moved.",
+      "evidence": "CI 11/11 at 2754047c, staging and production provenance verified, focused tests for the change.",
+      "status": "verified-selected-outcome",
+      "scoreBasis": "Proposed engineering impact judgment; no measured player, financial or recipient-adoption outcome"
+    },
+    {
+      "id": 7,
+      "slug": "news-voice",
+      "title": "Several seeded phrasings per league headline",
+      "axis": "immersion",
+      "leftScore": 4,
+      "rightScore": 2,
+      "projectImpact": 4,
+      "ecosystemImpact": 2,
+      "insight": "Four or more phrasings per story kind; an untrue \"division leader\" line removed. Press conference and Advisor not done.",
+      "evidence": "CI 11/11 at 2754047c, staging and production provenance verified, focused tests for the change.",
+      "status": "verified-reduced-scope",
+      "scoreBasis": "Proposed engineering impact judgment; no measured player, financial or recipient-adoption outcome"
+    },
+    {
+      "id": 8,
+      "slug": "service-worker-one-build",
+      "title": "One build per session",
+      "axis": "ui-ux",
+      "leftScore": 7,
+      "rightScore": 2,
+      "projectImpact": 7,
+      "ecosystemImpact": 2,
+      "insight": "A new build waits for a reload instead of replacing files under an open game. Chrome sometimes never activates the waiting worker, so the page unregisters and reloads as a fallback. Checked live in Chrome only.",
+      "evidence": "CI 11/11 at 2754047c, staging and production provenance verified, focused tests for the change.",
+      "status": "verified-selected-outcome",
+      "scoreBasis": "Proposed engineering impact judgment; no measured player, financial or recipient-adoption outcome"
+    },
+    {
+      "id": 9,
+      "slug": "theme-and-motion",
+      "title": "Readable light theme and a global reduce-motion rule",
+      "axis": "ui-ux",
+      "leftScore": 4,
+      "rightScore": 2,
+      "projectImpact": 4,
+      "ecosystemImpact": 2,
+      "insight": "Four fixed colours removed; motion switched off under the system setting. Breakpoint scale and inline-style tokens not done.",
+      "evidence": "CI 11/11 at 2754047c, staging and production provenance verified, focused tests for the change.",
+      "status": "verified-reduced-scope",
+      "scoreBasis": "Proposed engineering impact judgment; no measured player, financial or recipient-adoption outcome"
+    },
+    {
+      "id": 10,
+      "slug": "agent-play-server",
+      "title": "An MCP server so an agent can run a franchise",
+      "axis": "ai-integration",
+      "leftScore": 5,
+      "rightScore": 2,
+      "projectImpact": 5,
+      "ecosystemImpact": 2,
+      "insight": "npm run agent exposes the existing routes over stdio; documented in llms.txt and agents.json. Local only.",
+      "evidence": "CI 11/11 at 2754047c, staging and production provenance verified, focused tests for the change.",
+      "status": "verified-reduced-scope",
+      "scoreBasis": "Proposed engineering impact judgment; no measured player, financial or recipient-adoption outcome"
+    }
+  ],
+  "followUps": [
+    "Carried: career calibration on a quiet 24-season window; shared daily board; breakpoint scale; voice for press conference and Advisor; remaining single-sourced copy; week 1 box scores lost to the 272-game archive cap; the cause of the Chrome worker stall; least-privilege database role on the host.",
+    "Process: run the sim-contract and core shards locally before cutting a candidate that changes league behaviour."
+  ],
+  "blockers": [
+    "Launch remains on hold for founder-run items: read the Terms and Privacy wording; decide bot checks, default-on counter consent, monetization and server-side saves for device transfer; verify email delivery; founder-go."
+  ],
+  "honestyLedger": [
+    {
+      "title": "Plan still not complete",
+      "why": "13 of 22 items are reduced in scope and 2 are deferred (career calibration, founder items). The goal asked for the full plan."
+    },
+    {
+      "title": "Three rejected candidates",
+      "why": "516b7159, 8b888c63 and 1508f0ba failed hosted gates and were never promoted. One failure was a real defect in new code: the trade market moved an injured player."
+    },
+    {
+      "title": "Local test gaps",
+      "why": "Runtime, core, long and realism shards were not re-run locally on the released commit; hosted CI is the full receipt."
+    },
+    {
+      "title": "Balance unmeasured",
+      "why": "The busier trade market was measured for volume over three seasons only. An idle club in the default league was dismissed after two seasons in one browser test; long-run balance and the 24-season realism window are unmeasured."
+    },
+    {
+      "title": "Evidence gaps",
+      "why": "New screens (comparables, luck report, scout split column) are not in the visual fixture set. Worker hand-over checked in Chrome only. No independent review of the diff."
+    }
+  ],
+  "silDelta": {
+    "previous": 618,
+    "current": 638,
+    "kind": "numeric"
+  },
+  "diffStat": {
+    "files": 48,
+    "insertions": 4292,
+    "deletions": 120,
+    "suite": "CI 11/11 at 2754047c; Deploy Pages and Deploy Backend green; local studio 506/506 on an earlier candidate; doctor exit 0.",
+    "testsDelta": null,
+    "probesDelta": null
+  },
+  "amortization": {
+    "ratio": null,
+    "verdict": "unmeasured; no manufactured startup/work token attribution"
+  },
+  "extraMetrics": [
+    {
+      "label": "EXACT CHECKS",
+      "value": "CI 11/11; staging and production provenance verified; backend source match"
+    },
+    {
+      "label": "AUDIT",
+      "value": "22 items: 5 shipped, 13 reduced, 2 premise-corrected, 2 deferred"
+    },
+    {
+      "label": "SCOPE",
+      "value": "Proposed engineering ratings; player and financial outcomes unmeasured"
+    }
+  ]
+}

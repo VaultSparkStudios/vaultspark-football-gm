@@ -3,10 +3,10 @@
   "kind": "independent-staging-authority",
   "project": "franchise-architect-staging",
   "branch": "staging",
-  "sourceRevision": "516b7159d792ffa0d3cc2d341445194f3b579443",
+  "sourceRevision": "2754047c361308b7ffbf0e8c30ea2f516d78423b",
   "artifactFingerprint": {
     "algorithm": "sha256",
-    "digest": "27f95030fe16cafa6c4a09e8394c1c9f6e0d792a94e21e3656b017b375b83a5a",
+    "digest": "3d2e19b51fdb0399707586e2f3279ad0251412430bf2dc4e19e0a6aaa52f1d2a",
     "files": 471,
     "entries": [
       {
@@ -22,12 +22,12 @@
       {
         "path": "404.html",
         "bytes": 5836,
-        "sha256": "4cd191653f3d3bb203e3459c82e5dfd319b8d798d5291e8867677500aa404c53"
+        "sha256": "7b2f5c1ff4e0c00d370de752a600021b694b19f465249f68ffbc3de3e33e3835"
       },
       {
         "path": "_headers",
         "bytes": 2301,
-        "sha256": "3c5a89b75c7c0eebbfd05a77647031860fc7d263f72fb1bdbdce9e7d5f96379b"
+        "sha256": "b72990add226cd6b4987b4f8342082d427666cc953b4769051f56c813f61dc60"
       },
       {
         "path": "_redirects",
@@ -37,7 +37,7 @@
       {
         "path": "about.html",
         "bytes": 13940,
-        "sha256": "9ad2558e6b8074c9f13b3f01e98f1905b08dbd0d666d6fc090c32c28bcbe4963"
+        "sha256": "fc7005ae2471bcd97f2953f4c44bfe0991151bb44627a57e49a75f3cce205403"
       },
       {
         "path": "agents.json",
@@ -57,7 +57,7 @@
       {
         "path": "changelog.xml",
         "bytes": 47608,
-        "sha256": "7f3e34bc2a21d8073912dd9cac8b6cca2a9f9387c5177b7445cd65810dc138a7"
+        "sha256": "44c82b9f7de9d8fda36e12c31e937da97966f0dd70d8c11f774e9dbd2f796eae"
       },
       {
         "path": "community-stats.bb8e6dd346.js",
@@ -77,7 +77,7 @@
       {
         "path": "faq.html",
         "bytes": 19688,
-        "sha256": "2358f0185c13e129a1b136eec6eb632191209fee85fed9d5ca5508d70f20dde8"
+        "sha256": "7df2136924b95e7974173d95ca8ae47553b14235e802900383815e4946aa8d25"
       },
       {
         "path": "favicon.ico",
@@ -92,7 +92,7 @@
       {
         "path": "features.html",
         "bytes": 22623,
-        "sha256": "41e44a560de65ba3f6ab656680efc72eef7ab4ca39748493a143c843a17ecea1"
+        "sha256": "2ad1f9c41f395922b489ee3e5dd68180b8d66b61cf3b4f01b0a56774bd8769da"
       },
       {
         "path": "fonts/LICENSE",
@@ -127,17 +127,17 @@
       {
         "path": "game.html",
         "bytes": 124017,
-        "sha256": "08972695f0eb652ee70ec748b8495a1e40cd7651ef05632ad0c62c08970fd21f"
+        "sha256": "07b6f790bd88c5ab3c20a8c7ce3bee2ff8104f40d39bf6568192a2ba1a452748"
       },
       {
         "path": "guides.html",
         "bytes": 25721,
-        "sha256": "2ac6952569e513ba710457519fd13db7ac2027a28c5f048915f39b8416628966"
+        "sha256": "f6002967ee66bc58ce68e6a7f0024b4b0925338db102b8e9deea36d2b15ea7f1"
       },
       {
         "path": "help.html",
         "bytes": 16747,
-        "sha256": "3d3fd2e7dca6a22a388a50d076563db12838a6c0fa6946cf9df10febc64c8de7"
+        "sha256": "5e962556a6e3385ece67da9b4090761f21ed0b7ceb05deecea6d110a8557b54a"
       },
       {
         "path": "images/apple-touch-icon.png",
@@ -401,8 +401,8 @@
       },
       {
         "path": "index.html",
-        "bytes": 283740,
-        "sha256": "c363c7a4b20b8e912ccc0ca1e75ad691addb5adbd7b29cee357761fbcdd30a38"
+        "bytes": 283767,
+        "sha256": "b59f54b085fb6ed7f0117efb10268694171f170d2de7af66cd1a793f89b4e0bd"
       },
       {
         "path": "lib/achievements.js",
@@ -702,7 +702,7 @@
       {
         "path": "lib/gameFlow.js",
         "bytes": 40872,
-        "sha256": "a145dd7d806beb99088714ab2542c1aef5b8da806d73e5989945f888c797fa45"
+        "sha256": "a9e7cacf1276d37b2d96e2224a1c161fbe1d7ac6dd12837a3a2a1c91d90a3390"
       },
       {
         "path": "lib/gameOutcome.js",
@@ -1297,7 +1297,7 @@
       {
         "path": "media.html",
         "bytes": 27307,
-        "sha256": "3595f10e361a3de074a87967b94cc37c7d28088c9e92c4605c712470e60fd592"
+        "sha256": "61464e65332be5868e8591a3e9e8cdd2cedeed8546376e1d78ec3c33729b1730"
       },
       {
         "path": "og/about.png",
@@ -1367,12 +1367,12 @@
       {
         "path": "precache-manifest.json",
         "bytes": 30222,
-        "sha256": "dd65359616c883e5753fcc2e0d0785e91192d2bd6613bf138b3c018925d35edd"
+        "sha256": "ccaeb32d77da0aafcb3842476b9818c74c1c731b074f574f53fc4fecc72ae039"
       },
       {
         "path": "privacy.html",
         "bytes": 15166,
-        "sha256": "2ba708f744c7d5c8e8ea0e2b76b6e0b831a14406d070edc1a252874ecc1ea8a1"
+        "sha256": "f2b3d8ac1a799f6ec128319941edaccae7e0cd8813fb4b0da30a547a5c86c1e9"
       },
       {
         "path": "public-identity.json",
@@ -1452,7 +1452,7 @@
       {
         "path": "simulation.html",
         "bytes": 13203,
-        "sha256": "5faec9c9377439e3cf686a2a58e13ae57c5de91c309bca0e8e01250e6722e493"
+        "sha256": "873f95f0d8bfcff472b888267e659516740a836ff3eee31306f5d8556de0e4b6"
       },
       {
         "path": "site.2685f97830.css",
@@ -1866,8 +1866,8 @@
       },
       {
         "path": "src/engine/cpuTradeMarket.js",
-        "bytes": 3028,
-        "sha256": "7b54cfd9754c1d2f5cd26dddcc1ef5bdc52adf4e339c621a68ff4bee3a733ae1"
+        "bytes": 3039,
+        "sha256": "3c80c013295b8e2110b374ce5e19bbde624f82221efaa2fe0fc632de1bd9b93c"
       },
       {
         "path": "src/engine/depthChartUsage.js",
@@ -2327,42 +2327,42 @@
       {
         "path": "stats.html",
         "bytes": 12525,
-        "sha256": "b9c64fe6ef1c42b51f0c09594bdae92b97ff2afe8b8fc9ed9cc8d742229ee98d"
+        "sha256": "37d750486c9da9276e70bb0e9117b0da66602e1e6d2a407be98b9718d2bbc559"
       },
       {
         "path": "status-archive.html",
         "bytes": 45592,
-        "sha256": "219997a677972b6b10615561af4ba35591e7155a4cbfc7fb4e0b2f287eb9cd32"
+        "sha256": "95b072f36585f8c7a7f8e680636af9761025fb79ed95f7e648503d0d1e7391ab"
       },
       {
         "path": "status.html",
         "bytes": 14093,
-        "sha256": "68f529b28ba071dd0e5f6cd6693e155222ebe67d2b0f72aa098a353be8f0aebc"
+        "sha256": "1ea2223ac5602ca4330f0b49c1b74ed361cb1f35ea4d60b391b2be2511503b0e"
       },
       {
-        "path": "styles.154df8e0ab.css",
-        "bytes": 46555,
-        "sha256": "154df8e0ab82d47751042949721f79bfc3c68184086f2f14a0bdc3fc535b61de"
+        "path": "styles.277fa8ea02.css",
+        "bytes": 183552,
+        "sha256": "277fa8ea02afff900a3656d15f5a6285c2fe92523b7095b923895aebfc020303"
       },
       {
-        "path": "styles.66a0d5817b.css",
-        "bytes": 183525,
-        "sha256": "66a0d5817bc17e8cd8bc8ea24673a6a1955c8ab23decdad4fcc10582702aa36c"
+        "path": "styles.b9aa973d90.css",
+        "bytes": 46582,
+        "sha256": "b9aa973d90c549927792f60e4c3c9cf69a0ac0517b70066dbf566117b33b2ce5"
       },
       {
         "path": "styles.css",
-        "bytes": 183525,
-        "sha256": "66a0d5817bc17e8cd8bc8ea24673a6a1955c8ab23decdad4fcc10582702aa36c"
+        "bytes": 183552,
+        "sha256": "277fa8ea02afff900a3656d15f5a6285c2fe92523b7095b923895aebfc020303"
       },
       {
         "path": "sw.js",
         "bytes": 16050,
-        "sha256": "4ca7ffb6acba00835fc343574f907d8225b1b06e8d98cc02593c5f2c3be86d3d"
+        "sha256": "4b3ea2c3a8ef8f38989268b6be8bfe181937f47ef356e9d1cd8cad2e8eb7aa61"
       },
       {
         "path": "terms.html",
         "bytes": 9202,
-        "sha256": "e50acc4b249d2d3e377ee5c99e496cf4a45566f18f237ad748bead5a84aaa289"
+        "sha256": "b2f0b2909739e6116c1f40902a50190777cf835d5cf4ca9e8d5ec62c19b3fc35"
       }
     ],
     "exclusions": [
@@ -2371,9 +2371,9 @@
       "edge-policy-receipt.json"
     ]
   },
-  "promotionIdentity": "516b7159d792ffa0d3cc2d341445194f3b579443:27f95030fe16cafa6c4a09e8394c1c9f6e0d792a94e21e3656b017b375b83a5a",
-  "deploymentId": "61c0cd32-6dfc-46ee-803e-4f82132a1942",
-  "deploymentUrl": "https://61c0cd32.franchise-architect-staging.pages.dev",
+  "promotionIdentity": "2754047c361308b7ffbf0e8c30ea2f516d78423b:3d2e19b51fdb0399707586e2f3279ad0251412430bf2dc4e19e0a6aaa52f1d2a",
+  "deploymentId": "f06098f7-9cc1-453b-b750-46a05e59484b",
+  "deploymentUrl": "https://f06098f7.franchise-architect-staging.pages.dev",
   "stableUrl": "https://staging.playfranchisearchitect.com",
   "domainStatus": "active",
   "independent": true,
@@ -2383,12 +2383,12 @@
     "status": "verified",
     "checksPassed": 14,
     "checksTotal": 14,
-    "checkedAt": "2026-12-08T16:18:20.004Z"
+    "checkedAt": "2026-12-08T19:50:07.152Z"
   },
   "rollback": {
-    "previousDeploymentId": "553435d9-328c-454f-a0e4-9cb7d5be2e2d",
+    "previousDeploymentId": "b98f0d25-4bd9-4a0b-b902-66612f2ab871",
     "available": true
   },
   "verified": true,
-  "observedAt": "2026-12-08T16:18:20.005Z"
+  "observedAt": "2026-12-08T19:50:07.153Z"
 }

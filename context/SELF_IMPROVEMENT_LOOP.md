@@ -3,55 +3,14 @@
 
 
 <!-- rolling-status-start -->
-Last session: 136 (2026-12-08) | Total: 618/1000 | Velocity: 2 selected outcomes | Debt: ↑ net+1 scoped (1 closed,2 new)
-Avgs — 3: 615.7 | 5: 606.2 | 10: 571.3 | 25: 660.3 | all: 895.4
+Last session: 137 (2026-12-08) | Total: 638/1000 | Velocity: 2 selected outcomes | Debt: ↑ net+1 scoped (1 closed,2 new)
+Avgs — 3: 624.3 | 5: 617.8 | 10: 581.5 | 25: 653.6 | all: 892.5
 Sparkline: ▁▁▁▁▁
-Intent rate: 60% (3/5 last 5)
-SIL delta: 617 → 618 (+1). Engineering assessments, not user-outcome measurements. Derived by scripts/render-sil-rolling-status.mjs from 90 unique sessions scored /1000 in the live file and its archive (calibration sessions 1–3 excluded); Velocity and Debt are carried, not derived.
+Intent rate: 40% (2/5 last 5)
+SIL delta: 618 → 638 (+20). Engineering assessments, not user-outcome measurements. Derived by scripts/render-sil-rolling-status.mjs from 91 unique sessions scored /1000 in the live file and its archive (calibration sessions 1–3 excluded); Velocity and Debt are carried, not derived.
 <!-- rolling-status-end -->
 
 > Older entries S112 live verbatim in `context/archive/SELF_IMPROVEMENT_LOOP_S112-S112.md`.
-
-## 2026-10-29 — Session 127 — Trustworthy franchise recovery
-
-SIL v3.0: **536 / 1000** (Dev Health 93, Creative Alignment 70, Momentum 65, Engagement 45, Process Quality 62, Cross-Repo Coherence 60, Security Posture 60, Ecosystem Integration 20, Capital Efficiency 0, Automation Coverage 61). Classification: **Partial — finalization pending** at this ordered-record checkpoint. Selected product and technical release evidence is verified; final metadata/publication/impact/cleanup remain required. Scores are reviewed engineering judgment, not measured player or financial outcomes.
-
-Two selected outcomes independently reviewed. Exact committed source has native Studio398/398 and hosted CI7/7. Staging and production each have four desktop/mobile dark/light worker journeys,24 independently reviewed captures, native provenance14/14 and unchanged five-run performance checks on both profiles. Actual matching API image is running, database ready, existing database/routing preserved, prior source/image and frontend deployment retained for rollback. Final visual84 preserves baseline/local/hosted source boundaries and documented capture limits. Counts have separate scopes and are not summed. No real-player outcome, restore drill or public launch approval is claimed.
-
-Velocity: 2 selected product outcomes, excluding SIL/meta tasks. Debt trend remains unmeasured unless separately derived from the current task board.
-
-- Dev Health: Reviewed +1 for two reproduced player failures repaired, independent boundary review, meaningful regression coverage, exact-source Studio398, hosted CI7 and actual production worker journeys. No whole-product correctness guarantee.
-- Creative Alignment: Preserves the deterministic football management loop, existing first-season objectives and player-owned recovery. No new creative direction, mechanics expansion or lifecycle approval is inferred.
-- Momentum: Two selected outcomes reached the actual matching frontend/API release. Retain prior category score because engineering output is distinct from measured player adoption.
-- Engagement: Reliable rewind and progress continuity support repeat sessions, but no real-player comprehension, fun, engagement or retention outcome was measured. No increase is proposed.
-- Process Quality: Reviewed +2 for invocation-bound goal identity, admitted premise checks, independent review that caught actual retention boundaries and explicit capture limitations. Startup propagation/missing-helper limitations remain recorded; final closeout remains required.
-- Cross-Repo Coherence: Uses the existing canonical gateway and recipient-owned deployment/Ark boundaries. No direct sibling edits, verified recipient adoption or portfolio improvement is claimed.
-- Security Posture: Strict optional-state hydration avoids malformed summaries or coercible marks granting completion. Existing identity/data-handling policies remain unchanged; final staged security proof and independent launch holds remain separate.
-- Ecosystem Integration: No newly proven identity or email integration. Retain the prior score and existing launch gaps.
-- Capital Efficiency: No measured financial, revenue or unit-economics result. Retain zero rubric credit without implying a monetary loss; no paid recovery service was added.
-- Automation Coverage: Proposed +1 for registered meaningful malformed-contract and rewind-retention regressions, including acknowledged worker failure paths and real browser restore/next-action scenarios. Task-local adapters are not claimed as shipped reusable tooling.
-
-Brainstorm: A successful restore response can still corrupt the visible session when its envelope is passed where the dashboard is expected; verify Restore through the actual control and then perform another authoritative action. Storage cleanup belongs beside the runtime writer. Page-side localStorage pruning bypasses an acknowledged worker mirror and can create two incompatible views of checkpoint authority. A retention comparator must define a total order for missing dates, and the just-written checkpoint must survive inherited future dates. Quota recovery must run before a new payload write can fail. Optional saved summaries require container, recognized-key, boolean and cross-field validation. Preserve valid independent action marks, derive display totals/verdicts from accepted rows, and document legacy evidence conventions. Screenshots show rendered state, not thrown exceptions. Keep runtime repro evidence, source bindings, baseline scope, sticky-header limitations and actual inspected image hashes distinct. Source Studio, hosted CI, actual browser journeys, provenance and performance receipts are separate acceptance contracts; no narrow or historical green proves release completion.
-
-- [SIL:127] Future discipline — unselected: Future discipline: when changing a recovery runway, test mixed or future dates, inherited full storage and acknowledged worker failures together before declaring retention safe.
-- [SIL:127] Future discipline — unselected: Future discipline: verify each named mobile capture contains its target headings/actions before cutting a candidate, and preserve transient overlay and failed-fixture evidence instead of silently replacing it.
-
-Final exact staged closing-metadata Studio acceptance, final staged security/supply-chain checks, containing metadata commit/push/readback, actual signed impact and owned process/worktree/lock cleanup remain required. This checkpoint does not prove final publication, full arc or native goal completion.
-
-
-Intent outcome: Partial. This is the ordered S127 checkpoint: selected implementation and technical production are verified, while exact closing metadata, containing publication, signed impact and owned cleanup remain pending. A later verified finalization is an append-only checkpoint for this same session.
-
-## 2026-10-29 — Session 127 — Verified finalization checkpoint
-
-SIL v3.0: **536 / 1000** (Dev Health 93, Creative Alignment 70, Momentum 65, Engagement 45, Process Quality 62, Cross-Repo Coherence 60, Security Posture 60, Ecosystem Integration 20, Capital Efficiency 0, Automation Coverage 61). Intent outcome: Achieved for the two selected product outcomes, actual matching frontend/API deployment and full arc phase evidence; final containing receipt publication/readback and ONLY the original bound S127 lock release remain native completion guards.
-
-Same-session verified finalization, not a new session, score increment or additional delivery. The original Partial checkpoint remains verbatim above. Scores are the same reviewed engineering assessment, not measured player or financial outcomes. Velocity: 2 selected outcomes for S127, counted once by session.
-
-Two selected outcomes. Exact-source hosted CI7/7, source Studio398/398 and corrected closing-metadata Studio398/398 are separate checks, never an aggregate application case count. Staging and production each have four desktop/mobile dark/light actual worker journeys,24 independently reviewed captures, native provenance14/14 and five-run performance on both profiles. Matching API image/database readiness and existing database/routing preservation are accepted by reports/s127-release-acceptance.json. Final visual84 retains baseline12/local-C1 24/staging24/production24 scopes and capture limitations. No real-player outcome, restore drill, broad launch readiness or lifecycle transition is inferred.
-
-The corrected closing metadata passed the unchanged native Studio suite398/398 at staged tree 150020108b8857ad084b5ac15661097c3d896225; the first397/398 failure remains preserved as reports/s127-final-metadata-attempt1.json. First containing metadata commit a533a31b32c7d8f7e463abceff7ef8d07270ba2a was pushed and read back. Signed impact 01K63134KU7A5F6CF32DD300EC was shipped and HMAC verified; recipient adoption is not asserted. The owned verification checkout was removed with evidence preserved, and actual owned-job census found zero running. This is verified finalization for the same S127, not a new session or additional product delivery. Before native goal completion verify the final containing receipt commit on remote main, exact ancestor receipt bytes and current canonical derived surfaces in a clean project worktree with zero owned transient jobs; then release ONLY the original goal-bound S127 lock (start 2026-10-29T02:12:39.579Z, startHead ba3a126cd2ceaa2a1f95c972fc4898ece55ffefd). This receipt cannot attest to its own containing publication or lock release.
-
-Proof: reports/s127-closeout-completion.json. Existing two unselected future-discipline items remain unselected; no additional work is authorized by this record.
 
 ## 2026-10-29 — Session 128 — Reliable Inbox and trustworthy playtest notes
 
@@ -402,6 +361,44 @@ Velocity:11 audit items released; debt delta scoped+9 carried items and 2 new pr
 
 - [SIL:136] Future improvement: make the visual-receipt spawn test independent of machine load.
 - [SIL:136] Future improvement: capture a returning-player landing state in responsive evidence so ordering changes are seen before CI.
+
+## 2026-12-08 — Session 137 — The rest of the plan, and a dead card found
+
+SIL v3.0: **638 / 1000**.
+
+**Total:** 638/1000
+
+| Category | Score |
+|---|---|
+| Dev Health | 86/100 |
+| Creative Alignment | 90/100 |
+| Momentum | 88/100 |
+| Engagement | 72/100 |
+| Process Quality | 62/100 |
+| Cross-Repo Coherence | 60/100 |
+| Security Posture | 80/100 |
+| Ecosystem Integration | 24/100 |
+| Capital Efficiency | 0/100 |
+| Automation Coverage | 76/100 |
+
+ Prior618; delta+20. Intent outcome: Partial — nine more plan items finished or advanced; 2 deferred and 13 reduced in scope remain; closeout, push and full deployment done. Proposed engineering assessments, not measured player or financial outcomes.
+
+Velocity:9 audit items advanced; debt delta scoped-7 carried items, +3 new findings (archive cap, worker activation cause, calibration window).
+
+- Dev Health86: hosted gates on the released commit; local shards as recorded in the handoff.
+- Creative Alignment90: uncertainty, luck and resemblance are shown as the game's own evidence, with the arithmetic visible.
+- Momentum88: nine items and a release; calibration still waits for a quiet machine.
+- Engagement72: daily league, comparables, luck report and a livelier league; no player measurement.
+- Process Quality62: three shipped behaviours were caught only by running them (dead what-if card, archive cap, worker that never activated); three candidates were cut before the local suite had covered them and were stopped by hosted gates, not by me; no independent review round.
+- Cross-Repo Coherence60: canon-owned files left alone.
+- Security Posture80: unchanged; comparables and scout split each carry a no-leak negative control.
+- Ecosystem Integration24: an MCP server over the game's own routes; local only.
+- Capital Efficiency0 proof credit: token and runway attribution unmeasured.
+- Automation Coverage76: service-worker behaviour tests and a contrast test added; the live two-build check is a script, not yet a gate.
+
+- [SIL:137] Future improvement: run the sim-contract and core shards locally before cutting a candidate that changes league behaviour.
+- [SIL:137] Future improvement: turn the live two-build service-worker check into a tests-ui spec.
+- [SIL:137] Future improvement: assert in a test that every state field a renderer reads has a writer.
 
 <!-- ledger-roll:pointer -->
 ---

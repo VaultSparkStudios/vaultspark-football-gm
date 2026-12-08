@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "capturedAt": "2026-12-08T12:29:09.039Z",
-  "sourceRevision": "a232b7993b14b5be37acbd345c40f0bacc589ffe",
+  "capturedAt": "2026-12-08T20:01:02.954Z",
+  "sourceRevision": "2754047c361308b7ffbf0e8c30ea2f516d78423b",
   "artifactFingerprint": {
     "algorithm": "sha256",
-    "digest": "95003f7963daa6e9c445e273ae86c46437dff3a3528d0516985451ffc862d3f0",
-    "files": 468,
+    "digest": "3d2e19b51fdb0399707586e2f3279ad0251412430bf2dc4e19e0a6aaa52f1d2a",
+    "files": 471,
     "entries": [
       {
         "path": ".well-known/llms.txt",
-        "bytes": 4586,
-        "sha256": "14cce32449009d2df87965203d31bd6fee58acf3844773dbfaaa6808b998bfff"
+        "bytes": 5616,
+        "sha256": "b2c2899021dc3851270d14cfa18610f618f766001cd9cf8dd713edeab6018633"
       },
       {
         "path": ".well-known/security.txt",
@@ -20,12 +20,12 @@
       {
         "path": "404.html",
         "bytes": 5836,
-        "sha256": "903c722788d1a4d284ec96db955ef27e4bf4034a0a58476a4fea0912ce700087"
+        "sha256": "7b2f5c1ff4e0c00d370de752a600021b694b19f465249f68ffbc3de3e33e3835"
       },
       {
         "path": "_headers",
         "bytes": 2301,
-        "sha256": "d857de35c1ff5f503cd51e4bf4f307582821bdfe5f4ca2eb6d300b3ca2b8cd01"
+        "sha256": "b72990add226cd6b4987b4f8342082d427666cc953b4769051f56c813f61dc60"
       },
       {
         "path": "_redirects",
@@ -35,17 +35,17 @@
       {
         "path": "about.html",
         "bytes": 13940,
-        "sha256": "19e02d61eab98e0543efad1d695fbcf33e58ccb02a2a335a187e490096fe6e5d"
+        "sha256": "fc7005ae2471bcd97f2953f4c44bfe0991151bb44627a57e49a75f3cce205403"
       },
       {
         "path": "agents.json",
-        "bytes": 5209,
-        "sha256": "933a42dd569d0a4aa804c90d894ac73b3f4d250fe7f73f1b6a11337d8320552a"
+        "bytes": 5802,
+        "sha256": "2ab2b130e11c458877e43e8f6b977de1aab8db40832182defa17bfbcc114ee8e"
       },
       {
         "path": "app.js",
-        "bytes": 72375,
-        "sha256": "8f1d37d4002e1c1f1a9985ad0eb529084397c0b5edb9cfc6de3175bc52ff98d8"
+        "bytes": 72464,
+        "sha256": "c04b935736913d2720bc0a78d1b3dfcec402146094d2c2bafb825ef68d294ee7"
       },
       {
         "path": "boot-manifest.json",
@@ -54,8 +54,8 @@
       },
       {
         "path": "changelog.xml",
-        "bytes": 46030,
-        "sha256": "9be92ccd8c842bec916b19a75fa3b73830466491a6a2819a7d6c4fd4e716fd1d"
+        "bytes": 47608,
+        "sha256": "44c82b9f7de9d8fda36e12c31e937da97966f0dd70d8c11f774e9dbd2f796eae"
       },
       {
         "path": "community-stats.bb8e6dd346.js",
@@ -75,7 +75,7 @@
       {
         "path": "faq.html",
         "bytes": 19688,
-        "sha256": "8f63f3650bb04e08e5a5fe96d744d9322a24e5109111c0cdceaed60a4940ac7c"
+        "sha256": "7df2136924b95e7974173d95ca8ae47553b14235e802900383815e4946aa8d25"
       },
       {
         "path": "favicon.ico",
@@ -90,7 +90,7 @@
       {
         "path": "features.html",
         "bytes": 22623,
-        "sha256": "61bacba4c6cc1eb2e1c1a8ab4e37cb6e951451a50143b8ed0532c9e467c9ac76"
+        "sha256": "2ad1f9c41f395922b489ee3e5dd68180b8d66b61cf3b4f01b0a56774bd8769da"
       },
       {
         "path": "fonts/LICENSE",
@@ -124,18 +124,18 @@
       },
       {
         "path": "game.html",
-        "bytes": 122237,
-        "sha256": "9bb3a976aad98b772295d728ef317707d3498d3d8fa8078e89cb9e050fd50efc"
+        "bytes": 124017,
+        "sha256": "07b6f790bd88c5ab3c20a8c7ce3bee2ff8104f40d39bf6568192a2ba1a452748"
       },
       {
         "path": "guides.html",
         "bytes": 25721,
-        "sha256": "b6c01e9c2298a44b91954847ae0c98b8bcfab169d747ccfbf612fbfda9cf13bc"
+        "sha256": "f6002967ee66bc58ce68e6a7f0024b4b0925338db102b8e9deea36d2b15ea7f1"
       },
       {
         "path": "help.html",
         "bytes": 16747,
-        "sha256": "fbe0abbe2c2749701bfe62c80f6026c2919ab8b38b28e4fdcf632191fb84d8d1"
+        "sha256": "5e962556a6e3385ece67da9b4090761f21ed0b7ceb05deecea6d110a8557b54a"
       },
       {
         "path": "images/apple-touch-icon.png",
@@ -399,8 +399,8 @@
       },
       {
         "path": "index.html",
-        "bytes": 281195,
-        "sha256": "e427c9ff210652c973da386e8397521dad9deffd4e8729746487119bfb930de3"
+        "bytes": 283767,
+        "sha256": "b59f54b085fb6ed7f0117efb10268694171f170d2de7af66cd1a793f89b4e0bd"
       },
       {
         "path": "lib/achievements.js",
@@ -439,13 +439,13 @@
       },
       {
         "path": "lib/apiContract.js",
-        "bytes": 6894,
-        "sha256": "9b57ac42b3848e885efef20ec03e593e0057d2b62a8fd503c7dddc9ac695b044"
+        "bytes": 6916,
+        "sha256": "fed0368887cd91474ed3dcdbf17aaf02c8e459b2312a91e93b032701a7301249"
       },
       {
         "path": "lib/appCore.js",
-        "bytes": 38389,
-        "sha256": "baa22aebc42700af7ed1e05a325e11ef525975b99819409280f7d6fef42c7ad0"
+        "bytes": 38898,
+        "sha256": "c7aa0fa1b005f379a99bbbd0fd1587d07d9c1f6291800fd9e1ea0e597b131e1f"
       },
       {
         "path": "lib/appState.js",
@@ -699,8 +699,8 @@
       },
       {
         "path": "lib/gameFlow.js",
-        "bytes": 40143,
-        "sha256": "79a47a59cbf528fea96ac593ecbca526f234bda11b224b3294e07dfd04d470e2"
+        "bytes": 40872,
+        "sha256": "a9e7cacf1276d37b2d96e2224a1c161fbe1d7ac6dd12837a3a2a1c91d90a3390"
       },
       {
         "path": "lib/gameOutcome.js",
@@ -1164,8 +1164,8 @@
       },
       {
         "path": "lib/tabDraft.js",
-        "bytes": 15055,
-        "sha256": "dd2d8e545e160dd16926c96bb3aa86e2a42f2fc808075449da45512726730f00"
+        "bytes": 15179,
+        "sha256": "183daeda1b45882847648f065aa93a4eaef3308715d60fb5dea66ba0493f9afb"
       },
       {
         "path": "lib/tabHistory.js",
@@ -1259,8 +1259,8 @@
       },
       {
         "path": "lib/weeklyChallenge.js",
-        "bytes": 3022,
-        "sha256": "b8bf62bae221183d56db28ff21905d7d7624e7a5d9ca6f9bc9370960375335a2"
+        "bytes": 3720,
+        "sha256": "aa71a2837f109d7c8f235a83568ee1b5a9cc628268eabc3f02c99560309530e8"
       },
       {
         "path": "lib/weeklyChallengeBoard.js",
@@ -1284,8 +1284,8 @@
       },
       {
         "path": "llms.txt",
-        "bytes": 4586,
-        "sha256": "14cce32449009d2df87965203d31bd6fee58acf3844773dbfaaa6808b998bfff"
+        "bytes": 5616,
+        "sha256": "b2c2899021dc3851270d14cfa18610f618f766001cd9cf8dd713edeab6018633"
       },
       {
         "path": "manifest.webmanifest",
@@ -1295,7 +1295,7 @@
       {
         "path": "media.html",
         "bytes": 27307,
-        "sha256": "33707dcfcadceb07e55d79645dccc346743f6933ede46bcab79760b118539c5d"
+        "sha256": "61464e65332be5868e8591a3e9e8cdd2cedeed8546376e1d78ec3c33729b1730"
       },
       {
         "path": "og/about.png",
@@ -1364,13 +1364,13 @@
       },
       {
         "path": "precache-manifest.json",
-        "bytes": 29988,
-        "sha256": "a9621277857b5386d485308deae1fb6a53fde9ac85c73d058bacd11a2013e294"
+        "bytes": 30222,
+        "sha256": "ccaeb32d77da0aafcb3842476b9818c74c1c731b074f574f53fc4fecc72ae039"
       },
       {
         "path": "privacy.html",
         "bytes": 15166,
-        "sha256": "7d3c4fef153e8060ce000fe37f3999a3a83491cdfec4e7db3ecf39a20eb2606f"
+        "sha256": "f2b3d8ac1a799f6ec128319941edaccae7e0cd8813fb4b0da30a547a5c86c1e9"
       },
       {
         "path": "public-identity.json",
@@ -1439,8 +1439,8 @@
       },
       {
         "path": "setup.js",
-        "bytes": 23425,
-        "sha256": "d0b41a3d0c7c127cbddc80d59a99e35a2b98b80dd15d12c46f251936153d17c6"
+        "bytes": 23999,
+        "sha256": "e763a48bdc1bb398319d762ee23ba1668c74b2455148816719fe717ac9cec483"
       },
       {
         "path": "showcase-league.json",
@@ -1450,7 +1450,7 @@
       {
         "path": "simulation.html",
         "bytes": 13203,
-        "sha256": "c852fa5877f4591c25fad160802367154512d5d41e6153b73804b1876b585f0a"
+        "sha256": "873f95f0d8bfcff472b888267e659516740a836ff3eee31306f5d8556de0e4b6"
       },
       {
         "path": "site.2685f97830.css",
@@ -1499,8 +1499,8 @@
       },
       {
         "path": "src/app/api/localApiRuntime.js",
-        "bytes": 49203,
-        "sha256": "9da9f322b4aad7184c09e50755ad5538bf4d723fb7e99303398ac33add065d1c"
+        "bytes": 49242,
+        "sha256": "cdc8d4a058132ab4b9e265f2448b46342fa6a47af327dbdf03198c6d501dd123"
       },
       {
         "path": "src/config.js",
@@ -1824,8 +1824,8 @@
       },
       {
         "path": "src/engine/beatReporter.js",
-        "bytes": 7779,
-        "sha256": "d686fd3d1c90822506c52b674fd47ceffe254e44a7d6c86404f203904f0a7d39"
+        "bytes": 8201,
+        "sha256": "cee23bad95d6a572ab80114d46ad92abc887061e3b01ee71d954e56de7a7f76d"
       },
       {
         "path": "src/engine/capAlerts.js",
@@ -1864,8 +1864,8 @@
       },
       {
         "path": "src/engine/cpuTradeMarket.js",
-        "bytes": 2674,
-        "sha256": "31f248c3486bab61c9a80f70acd9213e871b4382f9d9b7226e22134d06b3b5e3"
+        "bytes": 3039,
+        "sha256": "3c80c013295b8e2110b374ce5e19bbde624f82221efaa2fe0fc632de1bd9b93c"
       },
       {
         "path": "src/engine/depthChartUsage.js",
@@ -1943,6 +1943,11 @@
         "sha256": "34be233156169883d7b2d25dfd1cc137cc0aed7fe2b05e0993ea0fad246e1d33"
       },
       {
+        "path": "src/engine/newsVoice.js",
+        "bytes": 2379,
+        "sha256": "63ecd3141a35da70611bc51d9670dff8348b8dccdb88c777bfc6586de3c4ff87"
+      },
+      {
         "path": "src/engine/offseasonDevelopmentReport.js",
         "bytes": 2105,
         "sha256": "d0dc4036bd370a625372bd098df237f2c97748c255b24980ea31bb7773fd9980"
@@ -1978,6 +1983,11 @@
         "sha256": "d188d9b951c4d85a03e6c789892cc65fb532233a17451312ce19e2d375ca4662"
       },
       {
+        "path": "src/engine/playerComparables.js",
+        "bytes": 1390,
+        "sha256": "e8e30cb1b57c32bc513ca3ed371f3987d3cb946ab6b137a691112079a8b21e19"
+      },
+      {
         "path": "src/engine/pressConference.js",
         "bytes": 7338,
         "sha256": "4212c554ed2429eb014bc4b65e4f990dc3795ae84777d1ae33169a70ed0cc4ad"
@@ -2011,6 +2021,11 @@
         "path": "src/engine/schedule.js",
         "bytes": 6317,
         "sha256": "044634d3f31da92b0b4b45993346d51334c513d318bdeeff8a6ef198a600e6fd"
+      },
+      {
+        "path": "src/engine/seasonLuck.js",
+        "bytes": 2326,
+        "sha256": "a17bd96faba4f9662dca22c73862a7b882ba077faf38a835976f11a85b784625"
       },
       {
         "path": "src/engine/seasonSimulator.js",
@@ -2059,8 +2074,8 @@
       },
       {
         "path": "src/runtime/GameSession.js",
-        "bytes": 219165,
-        "sha256": "11746dbe82b8ab1060a49eb91f7adc8761b39f534b30c69f0e847ee5c93b80b2"
+        "bytes": 220313,
+        "sha256": "cd4b23682ee9ee18df1ef8777ab78a03f185c2af5d2a01e03b730dde6c23844c"
       },
       {
         "path": "src/runtime/advanceWeekCommand.js",
@@ -2310,42 +2325,42 @@
       {
         "path": "stats.html",
         "bytes": 12525,
-        "sha256": "07c594f632462154bd55b321b6be8c65c88f27bdce01ef3772db9809b305bebc"
+        "sha256": "37d750486c9da9276e70bb0e9117b0da66602e1e6d2a407be98b9718d2bbc559"
       },
       {
         "path": "status-archive.html",
-        "bytes": 44249,
-        "sha256": "a4386be5a6257dc6e1fd7e723b9a2b53d1fc09ba1b533a86c25cbacc23cddd25"
+        "bytes": 45592,
+        "sha256": "95b072f36585f8c7a7f8e680636af9761025fb79ed95f7e648503d0d1e7391ab"
       },
       {
         "path": "status.html",
-        "bytes": 13303,
-        "sha256": "d58d9b4010935d4b5f29c6f209963b93d5179258abfdec12e72d7c1dd5f72c1b"
+        "bytes": 14093,
+        "sha256": "1ea2223ac5602ca4330f0b49c1b74ed361cb1f35ea4d60b391b2be2511503b0e"
       },
       {
-        "path": "styles.475d8bfb26.css",
-        "bytes": 183030,
-        "sha256": "475d8bfb2692e505bd42375e4d77a8f612b9eca01dac749163a7d0d28594d5e3"
+        "path": "styles.277fa8ea02.css",
+        "bytes": 183552,
+        "sha256": "277fa8ea02afff900a3656d15f5a6285c2fe92523b7095b923895aebfc020303"
       },
       {
-        "path": "styles.710a50cd37.css",
-        "bytes": 46318,
-        "sha256": "710a50cd3733b7ae60a340b8d2f39373eb49634d773936a69ce066dc4723a7db"
+        "path": "styles.b9aa973d90.css",
+        "bytes": 46582,
+        "sha256": "b9aa973d90c549927792f60e4c3c9cf69a0ac0517b70066dbf566117b33b2ce5"
       },
       {
         "path": "styles.css",
-        "bytes": 183030,
-        "sha256": "475d8bfb2692e505bd42375e4d77a8f612b9eca01dac749163a7d0d28594d5e3"
+        "bytes": 183552,
+        "sha256": "277fa8ea02afff900a3656d15f5a6285c2fe92523b7095b923895aebfc020303"
       },
       {
         "path": "sw.js",
-        "bytes": 14582,
-        "sha256": "a8bf7d50aded4d86849ca1adba89dddaca0e16ebe07e3586a3be24df2dfa2203"
+        "bytes": 16050,
+        "sha256": "4b3ea2c3a8ef8f38989268b6be8bfe181937f47ef356e9d1cd8cad2e8eb7aa61"
       },
       {
         "path": "terms.html",
         "bytes": 9202,
-        "sha256": "78766dd6ff74c4a572edb03e9fdf143448a54aad7174402d3864f26b1a4a5341"
+        "sha256": "b2f0b2909739e6116c1f40902a50190777cf835d5cf4ca9e8d5ec62c19b3fc35"
       }
     ],
     "exclusions": [
@@ -2354,15 +2369,15 @@
       "edge-policy-receipt.json"
     ]
   },
-  "artifact": "output/playwright/responsive-complete-s136b responsive-evidence:526f736284524b1cfa9e43174abf61532546231538d179a080c071b3db8ae8d2",
+  "artifact": "output/playwright/responsive-complete-2754047c responsive-evidence:1566aed3e61e87ddd3ed2fa42aae5f68e40b35313871c214ae4363e343f17a0b",
   "themes": [
     "dark",
     "light"
   ],
   "captures": [
     {
-      "file": "s136-desktop-game-overview-dark.png",
-      "sha256": "215bdeb29f27ec861b29b3c8b37e50befcf20da85591332d561aef2f6caa93ee",
+      "file": "s137-desktop-game-overview-dark.png",
+      "sha256": "0fc935272d1ed6cd78f73730650a147d8b9585a550dc5b22933e9aae444a27d5",
       "theme": "dark",
       "viewport": {
         "width": 1440,
@@ -2371,8 +2386,8 @@
       "page": "Franchise Desk, first-season contract, and Front Office Advisor"
     },
     {
-      "file": "s136-desktop-game-overview-light.png",
-      "sha256": "7ddedb305ec9db425664e1e7117e0f3913ae0e815a1109706bf0e9fa0551f2ee",
+      "file": "s137-desktop-game-overview-light.png",
+      "sha256": "3d8dfbc6887b428420ed17a23d969a5ab27fb5b883f7fd23132d8ca439542369",
       "theme": "light",
       "viewport": {
         "width": 1440,
@@ -2381,8 +2396,8 @@
       "page": "Franchise Desk, first-season contract, and Front Office Advisor"
     },
     {
-      "file": "s136-desktop-game-league-dark.png",
-      "sha256": "d475022cc79eff6a62be6af13cd135a9d2733f0c21a4dc47446b61cff718574b",
+      "file": "s137-desktop-game-league-dark.png",
+      "sha256": "a8de84a52251f27f0d8c6054b6f701151fd4c13ebc716b13a417c83e6e18491e",
       "theme": "dark",
       "viewport": {
         "width": 1440,
@@ -2391,8 +2406,8 @@
       "page": "League standings and season navigation"
     },
     {
-      "file": "s136-desktop-game-league-light.png",
-      "sha256": "6bffd419aba5ba910dd89c54349a2c84d46c973900e40e5362149a2956263ab6",
+      "file": "s137-desktop-game-league-light.png",
+      "sha256": "634ea35709c8daf72e8d4ccd18840a5e7f17e571f5b699b70c082dca1bc303eb",
       "theme": "light",
       "viewport": {
         "width": 1440,
@@ -2401,8 +2416,8 @@
       "page": "League standings and season navigation"
     },
     {
-      "file": "s136-desktop-game-roster-dark.png",
-      "sha256": "00e9b5e04ce2ef468259d16f8ad6f8e2e0fc52de00ba3bfe1bd101d482f58788",
+      "file": "s137-desktop-game-roster-dark.png",
+      "sha256": "0b6f6122e98fc312d08d816c4d383da9cd689ecc375f85a39d74b8de7e073fb2",
       "theme": "dark",
       "viewport": {
         "width": 1440,
@@ -2411,8 +2426,8 @@
       "page": "Team workspace roster mode"
     },
     {
-      "file": "s136-desktop-game-roster-light.png",
-      "sha256": "cdc2eeaff7ae53d79f4191e843fd1da113b3bf1b824cd4d1671073280fea1cf0",
+      "file": "s137-desktop-game-roster-light.png",
+      "sha256": "e4d389d9a876c9229a299d5d669e6e90439a74529cddf56b359a09fc5efb9d20",
       "theme": "light",
       "viewport": {
         "width": 1440,
@@ -2421,8 +2436,8 @@
       "page": "Team workspace roster mode"
     },
     {
-      "file": "s136-desktop-game-depth-dark.png",
-      "sha256": "0d11d60a80a2b480e2fa926c3e5337b914dbf3c1b97fa067e1e7eb345f78ab45",
+      "file": "s137-desktop-game-depth-dark.png",
+      "sha256": "311ac439795e22d3aa52436ea1a693b87284d711333df969e96c8dca5af3a139",
       "theme": "dark",
       "viewport": {
         "width": 1440,
@@ -2431,8 +2446,8 @@
       "page": "Team workspace depth mode"
     },
     {
-      "file": "s136-desktop-game-depth-light.png",
-      "sha256": "8b66ade871aa48f1fbe45de6dd2c93de1c4a1c258255540ccdca79b69e40815c",
+      "file": "s137-desktop-game-depth-light.png",
+      "sha256": "a21e178384ab3bb0d54a074fd6b1f1a25c0d02fa140e479f5f403d3d576aa110",
       "theme": "light",
       "viewport": {
         "width": 1440,
@@ -2441,8 +2456,8 @@
       "page": "Team workspace depth mode"
     },
     {
-      "file": "s136-desktop-game-trades-dark.png",
-      "sha256": "99377db656dabd02fae91fa9f0ea6120613083028e278ec16e880565dbe8f9c8",
+      "file": "s137-desktop-game-trades-dark.png",
+      "sha256": "9f2e45d02bd93c09b1b212929359d303598f2b76eaa21ad674f4c6e6ce706e3a",
       "theme": "dark",
       "viewport": {
         "width": 1440,
@@ -2451,8 +2466,8 @@
       "page": "Trade market and club identity"
     },
     {
-      "file": "s136-desktop-game-trades-light.png",
-      "sha256": "422ef91f2b5d7b77d8a07a6b0b0fa963b0e16cff6b9eeb67932c45da13644954",
+      "file": "s137-desktop-game-trades-light.png",
+      "sha256": "af8489b91b13f9a69d06941505c9811cceb83165bfeff8d082e10d575912bfe3",
       "theme": "light",
       "viewport": {
         "width": 1440,
@@ -2461,8 +2476,8 @@
       "page": "Trade market and club identity"
     },
     {
-      "file": "s136-desktop-game-dialog-dark.png",
-      "sha256": "6c1ede686591de742d85f94962f9048526881b6973f074e529971f92907cc544",
+      "file": "s137-desktop-game-dialog-dark.png",
+      "sha256": "7410eed1719db63a55d6e7d4ad8840b163194196d8a3bb0a32125ebb05870469",
       "theme": "dark",
       "viewport": {
         "width": 1440,
@@ -2471,8 +2486,8 @@
       "page": "First-run Opening Contract tutorial"
     },
     {
-      "file": "s136-desktop-game-dialog-light.png",
-      "sha256": "c2ee222451ceab341994416628a831e95b8337236e853ba8bd8ff56d58a2063d",
+      "file": "s137-desktop-game-dialog-light.png",
+      "sha256": "23f9381e704c5c73a4abb83587eb9dfa51e4363961b8cca6b9997805a6479406",
       "theme": "light",
       "viewport": {
         "width": 1440,
@@ -2481,8 +2496,8 @@
       "page": "First-run Opening Contract tutorial"
     },
     {
-      "file": "s136-desktop-tutorial-skip-dark.png",
-      "sha256": "ef648cdaf0461795a8a088ed0d438a035e6575960e048ef285628ba90b629583",
+      "file": "s137-desktop-tutorial-skip-dark.png",
+      "sha256": "f5bd1fab389a51610a2d0a6678be80682951fa837b4b7955c4fe55bd72cbedba",
       "theme": "dark",
       "viewport": {
         "width": 1440,
@@ -2491,8 +2506,8 @@
       "page": "Opening Contract above the mobile deck; ordinary Skip action"
     },
     {
-      "file": "s136-desktop-tutorial-skip-light.png",
-      "sha256": "84abfba037358bb3942dabea8555cdd82ae827dd755701450cd67188fd06115a",
+      "file": "s137-desktop-tutorial-skip-light.png",
+      "sha256": "f2da95f4664cb8dbcadf0d041f929f401ea5e4f474588c352a51308ad9cb0112",
       "theme": "light",
       "viewport": {
         "width": 1440,
@@ -2501,8 +2516,8 @@
       "page": "Opening Contract above the mobile deck; ordinary Skip action"
     },
     {
-      "file": "s136-desktop-tutorial-identity-dark.png",
-      "sha256": "1c1cd020187c9e8164393954b77253a900219e6e0e537c7d48f4ae0ee72480e4",
+      "file": "s137-desktop-tutorial-identity-dark.png",
+      "sha256": "a52a4066d0cab311ef33f08aa972e4317b425e2a61ab7b09a789f223421ba4b0",
       "theme": "dark",
       "viewport": {
         "width": 1440,
@@ -2511,8 +2526,8 @@
       "page": "Opening Contract identity choice under production policy"
     },
     {
-      "file": "s136-desktop-tutorial-identity-light.png",
-      "sha256": "512ad3e88c2e72ea5dc1cee61b01cc519f11e4f3abfe9c9974128fa764f40172",
+      "file": "s137-desktop-tutorial-identity-light.png",
+      "sha256": "9adceeb5f8b8c6736cd91f922bc759f4434830eeae56cd01be4da4b9b63ba2e5",
       "theme": "light",
       "viewport": {
         "width": 1440,
@@ -2521,8 +2536,8 @@
       "page": "Opening Contract identity choice under production policy"
     },
     {
-      "file": "s136-desktop-tutorial-pressure-dark.png",
-      "sha256": "718efa7660e363f63eef397fd1cf3846b277f7fc55723c87fbe6802eb7fbedb1",
+      "file": "s137-desktop-tutorial-pressure-dark.png",
+      "sha256": "566ccfc85148bd9b59c85f83849b4237d14942f2113ba4f0e9ecd74e3169ad96",
       "theme": "dark",
       "viewport": {
         "width": 1440,
@@ -2531,8 +2546,8 @@
       "page": "Opening Contract pressure choice under production policy"
     },
     {
-      "file": "s136-desktop-tutorial-pressure-light.png",
-      "sha256": "a015428d215053ec5f7d2483553056f39627a4570be6a2389671f72aa0027019",
+      "file": "s137-desktop-tutorial-pressure-light.png",
+      "sha256": "29a2ec87c301f60564849072629b7fc2c3da2243becea861235716826d25e661",
       "theme": "light",
       "viewport": {
         "width": 1440,
@@ -2541,8 +2556,8 @@
       "page": "Opening Contract pressure choice under production policy"
     },
     {
-      "file": "s136-desktop-tutorial-first-call-dark.png",
-      "sha256": "2a8c0d3052b9a7ebfe7263a2249260e832b95b27b8142e3269f775abd1581ccb",
+      "file": "s137-desktop-tutorial-first-call-dark.png",
+      "sha256": "df46e32eb8f7b5a6b84be182b00d86900bea4a5b364fbfe7c4229f44c1c1cf9b",
       "theme": "dark",
       "viewport": {
         "width": 1440,
@@ -2551,8 +2566,8 @@
       "page": "Opening Contract first call under production policy"
     },
     {
-      "file": "s136-desktop-tutorial-first-call-light.png",
-      "sha256": "285e2d254f017cf76e1452cd41c98a85787661763ec8fe1e30e723be532257fe",
+      "file": "s137-desktop-tutorial-first-call-light.png",
+      "sha256": "b4392a020a01d700b94584ce2b10e9ccecbc278d75ca74bcc0493832bac4cbbb",
       "theme": "light",
       "viewport": {
         "width": 1440,
@@ -2561,8 +2576,8 @@
       "page": "Opening Contract first call under production policy"
     },
     {
-      "file": "s136-desktop-tutorial-receipt-dark.png",
-      "sha256": "7f56fa94c04785e7f805354539280d91b6fc3d8851ad9930f5190e0f976e6a37",
+      "file": "s137-desktop-tutorial-receipt-dark.png",
+      "sha256": "649db8f8d9b6a97a83ce960a271b8f9885950f3b3ea922f04eb0d903a2cfed66",
       "theme": "dark",
       "viewport": {
         "width": 1440,
@@ -2571,8 +2586,8 @@
       "page": "Committed Opening Contract receipt under production policy"
     },
     {
-      "file": "s136-desktop-tutorial-receipt-light.png",
-      "sha256": "c067290b75ae67334dba2864a8bca54abc0e0a6e0f4789c8296c2ca5ca35948c",
+      "file": "s137-desktop-tutorial-receipt-light.png",
+      "sha256": "b53548a6347204093fa5b850e6a8f1294d44f62fac83c180a09e1b9995f2a93f",
       "theme": "light",
       "viewport": {
         "width": 1440,
@@ -2581,8 +2596,8 @@
       "page": "Committed Opening Contract receipt under production policy"
     },
     {
-      "file": "s136-desktop-advisor-dark.png",
-      "sha256": "da93550f36ffe8ae3c30de090f1007007aa71eecba22f31758b88ae82b064651",
+      "file": "s137-desktop-advisor-dark.png",
+      "sha256": "be42573a3416a5526fda6da8a175ad9d8252b945fb41ca62c3eabfd325e2939d",
       "theme": "dark",
       "viewport": {
         "width": 1440,
@@ -2591,8 +2606,8 @@
       "page": "Styled Front Office Advisor under production policy"
     },
     {
-      "file": "s136-desktop-advisor-light.png",
-      "sha256": "b9e5fda4e7e24cbc3f34248b9e1bfce40d9808b916e20c4d968326eb6b3c8f28",
+      "file": "s137-desktop-advisor-light.png",
+      "sha256": "6e81bf4d41088fa3c6468bffbeedfd247a223d0a91c566d361402e2b62d3c190",
       "theme": "light",
       "viewport": {
         "width": 1440,
@@ -2601,8 +2616,8 @@
       "page": "Styled Front Office Advisor under production policy"
     },
     {
-      "file": "s136-desktop-dynasty-timeline-dark.png",
-      "sha256": "2e194c5daeaceade4a2add8d9f838cfe5d495893e9b0fcfb7272cd4e68339de9",
+      "file": "s137-desktop-dynasty-timeline-dark.png",
+      "sha256": "d00e25db872020e89925ada30c3bcbcd8cf3088b1e622190a6b33eac01e200dd",
       "theme": "dark",
       "viewport": {
         "width": 1440,
@@ -2611,8 +2626,8 @@
       "page": "Theme-aware dynasty history fixture under production policy"
     },
     {
-      "file": "s136-desktop-dynasty-timeline-light.png",
-      "sha256": "501bb94a2c19ac4963ab5fd01faf5ad4e380e0c59d6bb3f5426ff398d83cd656",
+      "file": "s137-desktop-dynasty-timeline-light.png",
+      "sha256": "a65b06930c4fc4e024e15988dcfa9cf3957724090c3395d0b05b124c0fda2dc5",
       "theme": "light",
       "viewport": {
         "width": 1440,
@@ -2621,8 +2636,8 @@
       "page": "Theme-aware dynasty history fixture under production policy"
     },
     {
-      "file": "s136-desktop-first-debrief-dark.png",
-      "sha256": "83d455ae12ee09458dbd4e6e6d1e27e96a00df3b98f9a8c2d839dd0c2905edbd",
+      "file": "s137-desktop-first-debrief-dark.png",
+      "sha256": "be7ecaa9493326895d84984ba6c9f8a2eb1eb6780a3a247b4be676772aada103",
       "theme": "dark",
       "viewport": {
         "width": 1440,
@@ -2631,8 +2646,8 @@
       "page": "Optional first-debrief feedback under production policy"
     },
     {
-      "file": "s136-desktop-first-debrief-light.png",
-      "sha256": "135d29c604a29e22a3b382701d042a2b402b842fa010c6d83f2c111feae77a7d",
+      "file": "s137-desktop-first-debrief-light.png",
+      "sha256": "ca2135e5809236ca2fee1e2f92a8086c334c7f2cdc29762adba2ff13e28d93c0",
       "theme": "light",
       "viewport": {
         "width": 1440,
@@ -2641,8 +2656,8 @@
       "page": "Optional first-debrief feedback under production policy"
     },
     {
-      "file": "s136-desktop-moment-card-dark.png",
-      "sha256": "2e194c5daeaceade4a2add8d9f838cfe5d495893e9b0fcfb7272cd4e68339de9",
+      "file": "s137-desktop-moment-card-dark.png",
+      "sha256": "d00e25db872020e89925ada30c3bcbcd8cf3088b1e622190a6b33eac01e200dd",
       "theme": "dark",
       "viewport": {
         "width": 1440,
@@ -2651,8 +2666,8 @@
       "page": "Moment share control under production policy"
     },
     {
-      "file": "s136-desktop-moment-card-light.png",
-      "sha256": "501bb94a2c19ac4963ab5fd01faf5ad4e380e0c59d6bb3f5426ff398d83cd656",
+      "file": "s137-desktop-moment-card-light.png",
+      "sha256": "a65b06930c4fc4e024e15988dcfa9cf3957724090c3395d0b05b124c0fda2dc5",
       "theme": "light",
       "viewport": {
         "width": 1440,
@@ -2661,8 +2676,8 @@
       "page": "Moment share control under production policy"
     },
     {
-      "file": "s136-desktop-return-digest-dark.png",
-      "sha256": "6c1ffce131147cbbe5fa91091aaf27bb8e1956f0c7cb391f7011104db9a58ee6",
+      "file": "s137-desktop-return-digest-dark.png",
+      "sha256": "625e692e3ea6d6b35c3569a556940ea2eda1606de6ea211d3368034c551580de",
       "theme": "dark",
       "viewport": {
         "width": 1440,
@@ -2671,8 +2686,8 @@
       "page": "Return-session digest under production policy"
     },
     {
-      "file": "s136-desktop-return-digest-light.png",
-      "sha256": "d9b4e3a229a39817b55579a8fc9098532bb651ad0a38e7749fb3c13c827af230",
+      "file": "s137-desktop-return-digest-light.png",
+      "sha256": "c8dae9ea7a9ef7163bbe5aa05ff6318c07795a74b4d066a7371e2480614bdf2b",
       "theme": "light",
       "viewport": {
         "width": 1440,
@@ -2681,8 +2696,8 @@
       "page": "Return-session digest under production policy"
     },
     {
-      "file": "s136-desktop-cap-pressure-dark.png",
-      "sha256": "1010ca5fe78872ddf7c9d8431d47a887ab6e44ac37ca4c5068a8639e4598ff66",
+      "file": "s137-desktop-cap-pressure-dark.png",
+      "sha256": "2eb6ca01b5e543d39129f290b2ff05354311ec1354444b3f8b8dcdf9e6ae33c8",
       "theme": "dark",
       "viewport": {
         "width": 1440,
@@ -2691,8 +2706,8 @@
       "page": "Opening salary-cap pressure and General Manager legacy"
     },
     {
-      "file": "s136-desktop-cap-pressure-light.png",
-      "sha256": "eb44ee614a689478bffaf6c16edb5bcc4339b39f444c48896bcc4c07a16862b9",
+      "file": "s137-desktop-cap-pressure-light.png",
+      "sha256": "fceca27f2c1f714f64ba893f8506b07d6d2793d8ace92824e962c4bca377fded",
       "theme": "light",
       "viewport": {
         "width": 1440,
@@ -2701,8 +2716,8 @@
       "page": "Opening salary-cap pressure and General Manager legacy"
     },
     {
-      "file": "s136-desktop-waiver-identity-dark.png",
-      "sha256": "0a20787b396b6b86fdb52cff08db34ab008eecab852b3f0b73c307d9c859a4a9",
+      "file": "s137-desktop-waiver-identity-dark.png",
+      "sha256": "efda561be8021f4c1c7158d1de9109ea68159d2de694f47f5ea9efb72822395e",
       "theme": "dark",
       "viewport": {
         "width": 1440,
@@ -2711,8 +2726,8 @@
       "page": "Named and rated waiver-wire player identity"
     },
     {
-      "file": "s136-desktop-waiver-identity-light.png",
-      "sha256": "ac422e41b7f5af0286c832fb253f58cc14e1d0b5271f21dfd1e5f34f317aea2a",
+      "file": "s137-desktop-waiver-identity-light.png",
+      "sha256": "8f86d576b3a96baf4550c4e1c20f835b0b01fc85ead7fc79b840ee885871351f",
       "theme": "light",
       "viewport": {
         "width": 1440,
@@ -2721,8 +2736,8 @@
       "page": "Named and rated waiver-wire player identity"
     },
     {
-      "file": "s136-desktop-franchise-legends-dark.png",
-      "sha256": "897c0ac9b58743b168d7e5746307d7cbd33b323aa6c1cd4be865b4ae7c18460b",
+      "file": "s137-desktop-franchise-legends-dark.png",
+      "sha256": "061ab141cde3af0b33c9c6ae72580951e4d41df3adc5ad92eca4fb41939b37a6",
       "theme": "dark",
       "viewport": {
         "width": 1440,
@@ -2731,8 +2746,8 @@
       "page": "Franchise Legends dynasty memory"
     },
     {
-      "file": "s136-desktop-franchise-legends-light.png",
-      "sha256": "27b420bf3c0e60814550dbe79f78a34f605f7354f87f18dc85006b1972a854d9",
+      "file": "s137-desktop-franchise-legends-light.png",
+      "sha256": "3f8f898a1dbe87acf90214d719baddb18e027757177a3208df081d311fdb0fc5",
       "theme": "light",
       "viewport": {
         "width": 1440,
@@ -2741,8 +2756,8 @@
       "page": "Franchise Legends dynasty memory"
     },
     {
-      "file": "s136-desktop-gm-persona-dark.png",
-      "sha256": "61362251f08c3cd3ef9f5730153a3259903c5206e372c697b7e7fd80968af1b9",
+      "file": "s137-desktop-gm-persona-dark.png",
+      "sha256": "5aba7d84c1617198e2dbcc385106517c0ce5aa2f9730e554fdaeae5d4ad1083d",
       "theme": "dark",
       "viewport": {
         "width": 1440,
@@ -2751,8 +2766,8 @@
       "page": "General Manager market reputation"
     },
     {
-      "file": "s136-desktop-gm-persona-light.png",
-      "sha256": "ba8af48c3847c3975bc66bff540b2ca553cd89556ed206b031f12a2ffc5adb61",
+      "file": "s137-desktop-gm-persona-light.png",
+      "sha256": "9a193c7c319f1410c3cf6ba688d7938306be224e21029ca7069d18864194e83c",
       "theme": "light",
       "viewport": {
         "width": 1440,
@@ -2761,8 +2776,8 @@
       "page": "General Manager market reputation"
     },
     {
-      "file": "s136-desktop-trophy-road-dark.png",
-      "sha256": "f8eaa031b2469436733042382c65858e10844ea9b36849b7d212192300ecbcf3",
+      "file": "s137-desktop-trophy-road-dark.png",
+      "sha256": "e7dc17cd706edfaaddf641dc5aac06301e1123c34d4157763bb2f05143e7d33f",
       "theme": "dark",
       "viewport": {
         "width": 1440,
@@ -2771,8 +2786,8 @@
       "page": "Trophy Road progress and next unlock"
     },
     {
-      "file": "s136-desktop-trophy-road-light.png",
-      "sha256": "aa6a1e9a5429bc055c570aad3da2a226f0f272f39f864d2fcbc928d0e80dfe27",
+      "file": "s137-desktop-trophy-road-light.png",
+      "sha256": "87bd6bd2781fa0fa8f86b0df9bb22bc4daf729da0d45ecf71a53b6183d41d1f0",
       "theme": "light",
       "viewport": {
         "width": 1440,
@@ -2781,8 +2796,8 @@
       "page": "Trophy Road progress and next unlock"
     },
     {
-      "file": "s136-desktop-sim-watch-reel-dark.png",
-      "sha256": "b8c8c0bbea2d8062cd5fab036d68b4b46c3749df37f3bd33bd1d59f83e2b05ee",
+      "file": "s137-desktop-sim-watch-reel-dark.png",
+      "sha256": "8cc33cced9b583e43640e7064e834f5b2aa2c8c86b9949a1a70207e32dee13f0",
       "theme": "dark",
       "viewport": {
         "width": 1440,
@@ -2791,8 +2806,8 @@
       "page": "Broadcast Director Final Reel"
     },
     {
-      "file": "s136-desktop-sim-watch-reel-light.png",
-      "sha256": "d79b8a39d112cb4edfa1c7e94f554446fe0357416f6fb7370bd89cdd7610b615",
+      "file": "s137-desktop-sim-watch-reel-light.png",
+      "sha256": "c73e3d0785c57548ea9ab5e807f25415300fce18f4c102dacde1e9f9578bc4b3",
       "theme": "light",
       "viewport": {
         "width": 1440,
@@ -2801,8 +2816,8 @@
       "page": "Broadcast Director Final Reel"
     },
     {
-      "file": "s136-desktop-room-watch-dark.png",
-      "sha256": "299ded333d963fd890184bffcc1b461de41969ceaaa3eb991ded49a89c1bda90",
+      "file": "s137-desktop-room-watch-dark.png",
+      "sha256": "2580155dddb6ce4cd0808e1e33a8b0d5cc90e1841bae47baa7fa19f0795574d0",
       "theme": "dark",
       "viewport": {
         "width": 1440,
@@ -2811,8 +2826,8 @@
       "page": "Position Room Watch parity alerts"
     },
     {
-      "file": "s136-desktop-room-watch-light.png",
-      "sha256": "28ffdd4630356fe03a0998d1b2f60625fa5167911792b6f4bd2aa5dc9f9e4bd1",
+      "file": "s137-desktop-room-watch-light.png",
+      "sha256": "630ed4fb35915879a60209b3b40a0145eabffc8cbfddeb3ef60882b5c187874d",
       "theme": "light",
       "viewport": {
         "width": 1440,
@@ -2821,8 +2836,8 @@
       "page": "Position Room Watch parity alerts"
     },
     {
-      "file": "s136-desktop-architect-cut-dark.png",
-      "sha256": "d026bc62c492bb823c6fbe22ba531092b0968417773fae3cc91f4067f410b84b",
+      "file": "s137-desktop-architect-cut-dark.png",
+      "sha256": "f2c70be1c3da33831dfd68f9035e059148ad5fcba40a40dc5d7adcf47bcaf490",
       "theme": "dark",
       "viewport": {
         "width": 1440,
@@ -2831,8 +2846,8 @@
       "page": "Architect's Cut and Decision Anthology"
     },
     {
-      "file": "s136-desktop-architect-cut-light.png",
-      "sha256": "f852f649533f8d2b7682c0b18cb49962dbe0dc2e96aab895b1931a0e17ec13f7",
+      "file": "s137-desktop-architect-cut-light.png",
+      "sha256": "f5fe1efc3b294759c48adaabb303c11f45ac4f564e3fcb314bab6287aa83c2ec",
       "theme": "light",
       "viewport": {
         "width": 1440,
@@ -2841,7 +2856,7 @@
       "page": "Architect's Cut and Decision Anthology"
     },
     {
-      "file": "s136-desktop-guide-modal-dark.png",
+      "file": "s137-desktop-guide-modal-dark.png",
       "sha256": "83f91febed3aa7b41de2ba3fe7fdcb356e6c0e3b5dee0f486d25e10d4f960d60",
       "theme": "dark",
       "viewport": {
@@ -2851,7 +2866,7 @@
       "page": "Game Guide populated modal"
     },
     {
-      "file": "s136-desktop-guide-modal-light.png",
+      "file": "s137-desktop-guide-modal-light.png",
       "sha256": "a4452848343d4790fac49302b597160c8cfa5454ec54786159a009f946096e9c",
       "theme": "light",
       "viewport": {
@@ -2861,8 +2876,8 @@
       "page": "Game Guide populated modal"
     },
     {
-      "file": "s136-desktop-rival-coaching-dark.png",
-      "sha256": "a32c7f82c4bfc0b9d8bf571276441950920f9ce022d4308c04e3cdc82fded856",
+      "file": "s137-desktop-rival-coaching-dark.png",
+      "sha256": "018e10e43a4e15ce73e7397ba81347a6372753d1999c510528ea6fc65dfaf939",
       "theme": "dark",
       "viewport": {
         "width": 1440,
@@ -2871,8 +2886,8 @@
       "page": "Rival coaching ownership boundary"
     },
     {
-      "file": "s136-desktop-rival-coaching-light.png",
-      "sha256": "a361a57e34f6f60486f899db10df277725d02177bb4311c60d3413e7f7189139",
+      "file": "s137-desktop-rival-coaching-light.png",
+      "sha256": "4ad6fcceb9770e44f94f6643a57efcad1ba9159a0e7b11524e0a83e3ae3692ae",
       "theme": "light",
       "viewport": {
         "width": 1440,
@@ -2881,7 +2896,7 @@
       "page": "Rival coaching ownership boundary"
     },
     {
-      "file": "s136-desktop-decision-archive-dark.png",
+      "file": "s137-desktop-decision-archive-dark.png",
       "sha256": "ec4a2d6b4ebcb3c89cdc629e183ccafbda16c456253bb4f46c2ab45e3cd6d3d0",
       "theme": "dark",
       "viewport": {
@@ -2891,7 +2906,7 @@
       "page": "Permanent Decision Archive sparse state"
     },
     {
-      "file": "s136-desktop-decision-archive-light.png",
+      "file": "s137-desktop-decision-archive-light.png",
       "sha256": "94d79a59ea6acb7e7650970ac0dc8db3783adb28ffde5851767ff480e398a2ad",
       "theme": "light",
       "viewport": {
@@ -2901,8 +2916,8 @@
       "page": "Permanent Decision Archive sparse state"
     },
     {
-      "file": "s136-desktop-co-gm-brief-dark.png",
-      "sha256": "89c7cba7d9bcaa61b607bfc079602c6bbcd9607f6d6ecc45db042933dce81d3f",
+      "file": "s137-desktop-co-gm-brief-dark.png",
+      "sha256": "4b2a353a40bde84929f10a9eadd4fb41dafbec3004dc45a0448226886cf258b5",
       "theme": "dark",
       "viewport": {
         "width": 1440,
@@ -2911,8 +2926,8 @@
       "page": "Privacy-bounded Co-GM Brief"
     },
     {
-      "file": "s136-desktop-co-gm-brief-light.png",
-      "sha256": "125e41a2d7ee821579f879a0c8390f6c1196a423958ed9331cdc1fe4894f8c67",
+      "file": "s137-desktop-co-gm-brief-light.png",
+      "sha256": "769d2f0995776719fe2ab9511c1c58da3cb582ddedf687ba34a90f2ec71dc435",
       "theme": "light",
       "viewport": {
         "width": 1440,
@@ -2921,8 +2936,8 @@
       "page": "Privacy-bounded Co-GM Brief"
     },
     {
-      "file": "s136-desktop-prediction-receipt-dark.png",
-      "sha256": "122ca46da456641d1b1d4070db652205a0989d0a9de33fa3f728b127a01199c9",
+      "file": "s137-desktop-prediction-receipt-dark.png",
+      "sha256": "9a1039025dbaa3e37203af090f911fa2823aeff526e91c63222f7604180640ac",
       "theme": "dark",
       "viewport": {
         "width": 1440,
@@ -2931,8 +2946,8 @@
       "page": "Prediction winner and margin receipt"
     },
     {
-      "file": "s136-desktop-prediction-receipt-light.png",
-      "sha256": "d7720b0a9821b65d1dd5859ef19cd572ebe8c9cf49cb07e238645d1a6dc5d039",
+      "file": "s137-desktop-prediction-receipt-light.png",
+      "sha256": "b8dd5831beb68ed61514356897479be974d569dafeef8dc39f7b78fb2ec2a5ec",
       "theme": "light",
       "viewport": {
         "width": 1440,
@@ -2941,8 +2956,8 @@
       "page": "Prediction winner and margin receipt"
     },
     {
-      "file": "s136-desktop-agent-negotiation-dark.png",
-      "sha256": "51aaebf36634cabaf36038d474b2ce0d9ece896079945fe6e06f644d24e7956e",
+      "file": "s137-desktop-agent-negotiation-dark.png",
+      "sha256": "32b7c472c3271573de72198a6ffc0773e08d295b6d5fbed7cff4eb8020f5d526",
       "theme": "dark",
       "viewport": {
         "width": 1440,
@@ -2951,8 +2966,8 @@
       "page": "Canonical contract-year agent negotiation"
     },
     {
-      "file": "s136-desktop-agent-negotiation-light.png",
-      "sha256": "b8ca2e30ab319c23acac1afd1164c8e663848b8e57668a1dec6338dee0743351",
+      "file": "s137-desktop-agent-negotiation-light.png",
+      "sha256": "119cabd1e316a0deee15153fe99ec817dafc2b5fba71803909641b8070afc6c3",
       "theme": "light",
       "viewport": {
         "width": 1440,
@@ -2961,7 +2976,7 @@
       "page": "Canonical contract-year agent negotiation"
     },
     {
-      "file": "s136-desktop-draft-trade-review-dark.png",
+      "file": "s137-desktop-draft-trade-review-dark.png",
       "sha256": "9be4d415e93de24ddddff5d5b7e9ca04fce37b89ee744ebdf0ace4aac6b34a59",
       "theme": "dark",
       "viewport": {
@@ -2971,7 +2986,7 @@
       "page": "Irreversible live-pick trade confirmation"
     },
     {
-      "file": "s136-desktop-draft-trade-review-light.png",
+      "file": "s137-desktop-draft-trade-review-light.png",
       "sha256": "69deadd2c8e3a1b9bf6d4599fccc36cfecf593c02c2c1f4d5bce9acfee897459",
       "theme": "light",
       "viewport": {
@@ -2981,8 +2996,8 @@
       "page": "Irreversible live-pick trade confirmation"
     },
     {
-      "file": "s136-desktop-hof-ceremony-dark.png",
-      "sha256": "365b197a4abe9fd1f6467d0f02cd4b886d9b025982cd4406c94b046379c0d91c",
+      "file": "s137-desktop-hof-ceremony-dark.png",
+      "sha256": "bbf5e1bd5b854c16c3a66d7ce97e33cd3ba1be00967dbdaa5a4b889a269229a1",
       "theme": "dark",
       "viewport": {
         "width": 1440,
@@ -2991,8 +3006,8 @@
       "page": "Hall of Fame induction ceremony"
     },
     {
-      "file": "s136-desktop-hof-ceremony-light.png",
-      "sha256": "7fc2110fa77e022d233554b9a9885d7bcd017d8627ec4d010ff241fffcfdc9ad",
+      "file": "s137-desktop-hof-ceremony-light.png",
+      "sha256": "9c57dc214de48a7e5cbabd83a445a23750b1d58400351c16417d408d683d12db",
       "theme": "light",
       "viewport": {
         "width": 1440,
@@ -3001,8 +3016,8 @@
       "page": "Hall of Fame induction ceremony"
     },
     {
-      "file": "s136-desktop-architect-signature-dark.png",
-      "sha256": "19512aded3c4c8d8872c0a1b38152883770f9fccb9eb7ac1589459f80c68be53",
+      "file": "s137-desktop-architect-signature-dark.png",
+      "sha256": "8153bcf1381f4aff5dcd391cee11c15c894b50116863fde716713c3d004facad",
       "theme": "dark",
       "viewport": {
         "width": 1440,
@@ -3011,8 +3026,8 @@
       "page": "Architecture Review strongest mastery signature"
     },
     {
-      "file": "s136-desktop-architect-signature-light.png",
-      "sha256": "6e30396696727d987a9386b865af588d7c9c085220136d921043226e50a25c22",
+      "file": "s137-desktop-architect-signature-light.png",
+      "sha256": "a99b302635ae3c29fd90d5ea4e3305995c5391590f9b021b89580fc821e72795",
       "theme": "light",
       "viewport": {
         "width": 1440,
@@ -3021,8 +3036,8 @@
       "page": "Architecture Review strongest mastery signature"
     },
     {
-      "file": "s136-desktop-architect-objective-dark.png",
-      "sha256": "6416b4990f4f98819accb847992aa7d136d306c75e567fc0b809cb34f3583d44",
+      "file": "s137-desktop-architect-objective-dark.png",
+      "sha256": "c7aaa0e19f17bdb55ea7ca6e1b3d2933a3daa4b0fda4839c39c5347c130265db",
       "theme": "dark",
       "viewport": {
         "width": 1440,
@@ -3031,8 +3046,8 @@
       "page": "Player-authored Architect Objective hierarchy"
     },
     {
-      "file": "s136-desktop-architect-objective-light.png",
-      "sha256": "eec821d937f94946a1a896ecfeec57277f10d78d3b06c84941ca0e9da2e19d19",
+      "file": "s137-desktop-architect-objective-light.png",
+      "sha256": "0e7e62bc115a89f1761a8a4b65ba7e5e78bbd83b855a3a53919e056ba5ff60f3",
       "theme": "light",
       "viewport": {
         "width": 1440,
@@ -3041,8 +3056,8 @@
       "page": "Player-authored Architect Objective hierarchy"
     },
     {
-      "file": "s136-desktop-exact-command-center-dark.png",
-      "sha256": "c32a8bafe7e567e16293bd7df1649afbcc13dc0f9e1458bb27e3a43ba0938337",
+      "file": "s137-desktop-exact-command-center-dark.png",
+      "sha256": "1b11b6c75f37f4c49bd4f41c1a275a27ac5c4c9a32afab92f2e7da77e6dd2d3c",
       "theme": "dark",
       "viewport": {
         "width": 1440,
@@ -3051,8 +3066,8 @@
       "page": "Ranked General Manager command strip"
     },
     {
-      "file": "s136-desktop-exact-command-center-light.png",
-      "sha256": "214d6bd273f61968052b05aea6f17b0243a0664b7988277e5c23d14956b6fefe",
+      "file": "s137-desktop-exact-command-center-light.png",
+      "sha256": "85d54717207000d0b7417c7535f8143e202c5f002d1740bcb58209a49d334bd0",
       "theme": "light",
       "viewport": {
         "width": 1440,
@@ -3061,8 +3076,8 @@
       "page": "Ranked General Manager command strip"
     },
     {
-      "file": "s136-desktop-exact-command-target-dark.png",
-      "sha256": "391cb802f327a3a4eec48fa0ea76cfe2de1d923bf000999e941a26a3e780c472",
+      "file": "s137-desktop-exact-command-target-dark.png",
+      "sha256": "dd19c00c274cd7b72bcaaf9ee6fec5fcce2b4275b1bae7526cb04d97ba94f6ec",
       "theme": "dark",
       "viewport": {
         "width": 1440,
@@ -3071,8 +3086,8 @@
       "page": "Exact command destination and keyboard focus target"
     },
     {
-      "file": "s136-desktop-exact-command-target-light.png",
-      "sha256": "f640efe7bc13ea7d33703c190d5af382c06d127c124e8b9d83feb18b72f0b96c",
+      "file": "s137-desktop-exact-command-target-light.png",
+      "sha256": "c355801ce0300fe9009191dddd0487e40d771858dcaee113d20d482d28845068",
       "theme": "light",
       "viewport": {
         "width": 1440,
@@ -3081,8 +3096,8 @@
       "page": "Exact command destination and keyboard focus target"
     },
     {
-      "file": "s136-desktop-facility-capital-dark.png",
-      "sha256": "5ea5c8c284ca0018234547769874ca7ae8db0186fd667c25b2aa1fe0cc8a37ce",
+      "file": "s137-desktop-facility-capital-dark.png",
+      "sha256": "8ce5e91f81512ffaeef527f1c5eeb964724cf7793f02db73a80926223dd7228a",
       "theme": "dark",
       "viewport": {
         "width": 1440,
@@ -3091,8 +3106,8 @@
       "page": "Owner facility-capital liquidity, runway, and obligation receipt"
     },
     {
-      "file": "s136-desktop-facility-capital-light.png",
-      "sha256": "6a28a9f5b6c749ea7f39bcea0926650028bed54df56180b214bfcdb743294713",
+      "file": "s137-desktop-facility-capital-light.png",
+      "sha256": "6888ddef507e8bfa1f7de438710518e647d8c3bfe8a43433293db3657acc7ee1",
       "theme": "light",
       "viewport": {
         "width": 1440,
@@ -3101,7 +3116,7 @@
       "page": "Owner facility-capital liquidity, runway, and obligation receipt"
     },
     {
-      "file": "s136-desktop-gist-authentication-dark.png",
+      "file": "s137-desktop-gist-authentication-dark.png",
       "sha256": "3cfcbd4823b1d5cde5f8cc75f74589ce9a0b8745211085082140e65a4c364cb7",
       "theme": "dark",
       "viewport": {
@@ -3111,7 +3126,7 @@
       "page": "Cloud-save corruption and optional authentication boundary"
     },
     {
-      "file": "s136-desktop-gist-authentication-light.png",
+      "file": "s137-desktop-gist-authentication-light.png",
       "sha256": "dd6bbac9f8c3513f1744954e164be3d91e7eb8a036b76d800005f4232bd01831",
       "theme": "light",
       "viewport": {
@@ -3121,8 +3136,8 @@
       "page": "Cloud-save corruption and optional authentication boundary"
     },
     {
-      "file": "s136-mobile-game-overview-dark.png",
-      "sha256": "641baf57901011fdde2ef82b5ead7622b3d981343cece043a54fb561d876f7e1",
+      "file": "s137-mobile-game-overview-dark.png",
+      "sha256": "96ed03af74a94d8c5c0fb5e2d38f7131d45afc344b10abb873850c839760419f",
       "theme": "dark",
       "viewport": {
         "width": 390,
@@ -3131,8 +3146,8 @@
       "page": "Franchise Desk, first-season contract, and Front Office Advisor"
     },
     {
-      "file": "s136-mobile-game-overview-light.png",
-      "sha256": "d24409219f26259d4c5ba51e2f92c81caebc5574718c7d2f53446c1e4cf2b659",
+      "file": "s137-mobile-game-overview-light.png",
+      "sha256": "cd011005fab3b8dd8c02a0cf8273c6d0693228cd00bf4c43deb54ea560d12e35",
       "theme": "light",
       "viewport": {
         "width": 390,
@@ -3141,8 +3156,8 @@
       "page": "Franchise Desk, first-season contract, and Front Office Advisor"
     },
     {
-      "file": "s136-mobile-game-league-dark.png",
-      "sha256": "6d2e16f646084912ada62661234d191358e223136a426e998f13d308f4506652",
+      "file": "s137-mobile-game-league-dark.png",
+      "sha256": "b7af1bc0b647ca8085f826b9d7c1616d1889f6dedb875a07ef8af606e52d614e",
       "theme": "dark",
       "viewport": {
         "width": 390,
@@ -3151,8 +3166,8 @@
       "page": "League standings and season navigation"
     },
     {
-      "file": "s136-mobile-game-league-light.png",
-      "sha256": "c48e19a6c4510f9e03adf36c69218902437706550ff777d932689f14be2c50e0",
+      "file": "s137-mobile-game-league-light.png",
+      "sha256": "8d76e99eb348def9a6baff5a6a4cc0f0f12fc3358c92ec41c810ccaefa1a6265",
       "theme": "light",
       "viewport": {
         "width": 390,
@@ -3161,8 +3176,8 @@
       "page": "League standings and season navigation"
     },
     {
-      "file": "s136-mobile-game-roster-dark.png",
-      "sha256": "936b89eb0ae4221943b842d00be808d66194d94c6c5c7ae1edda70338a6c18ce",
+      "file": "s137-mobile-game-roster-dark.png",
+      "sha256": "3f71508ecf23441d5f621a4b525d82494ad3e2ca4293b4599a0406b2c7f35333",
       "theme": "dark",
       "viewport": {
         "width": 390,
@@ -3171,8 +3186,8 @@
       "page": "Team workspace roster mode"
     },
     {
-      "file": "s136-mobile-game-roster-light.png",
-      "sha256": "9a67ed3fac846c188520280c41da8fc358f5bd5e47c3d7a5d23d7cdab2948a52",
+      "file": "s137-mobile-game-roster-light.png",
+      "sha256": "057c8a700138b1063b6c1c26be939a5fdec2e7af64867bdf9070f14996f635c8",
       "theme": "light",
       "viewport": {
         "width": 390,
@@ -3181,8 +3196,8 @@
       "page": "Team workspace roster mode"
     },
     {
-      "file": "s136-mobile-game-depth-dark.png",
-      "sha256": "1e85628eb348304034a56af2b9f9d9c8e5de234b2dc553c1e49f6bf4a4f4d320",
+      "file": "s137-mobile-game-depth-dark.png",
+      "sha256": "5c7ec2d52e5271132228a8f34e3f05aedcf10ea5c382a4c586eeb61856600bec",
       "theme": "dark",
       "viewport": {
         "width": 390,
@@ -3191,8 +3206,8 @@
       "page": "Team workspace depth mode"
     },
     {
-      "file": "s136-mobile-game-depth-light.png",
-      "sha256": "880185b597d5f3b23157c89f5a0fc6be5dd82573ec57028f3b9b9a20b61aaeaf",
+      "file": "s137-mobile-game-depth-light.png",
+      "sha256": "66faccb910705e6048e93137e12d4833356829365749ec9488666afa2fee20cb",
       "theme": "light",
       "viewport": {
         "width": 390,
@@ -3201,8 +3216,8 @@
       "page": "Team workspace depth mode"
     },
     {
-      "file": "s136-mobile-game-trades-dark.png",
-      "sha256": "221c10e42a7ee7e4ec821f6c3572e69da01ef1b78f9a8246ee9686245f609ebd",
+      "file": "s137-mobile-game-trades-dark.png",
+      "sha256": "b1a283f8a9a2b58b2a906b1d66efd17412e2d9339ca2f0380e0a9f0e5d9fa9fb",
       "theme": "dark",
       "viewport": {
         "width": 390,
@@ -3211,8 +3226,8 @@
       "page": "Trade market and club identity"
     },
     {
-      "file": "s136-mobile-game-trades-light.png",
-      "sha256": "3ff015f6b20aa87d256e669f7b3aa8c3682dafddb58d2c101f144e97c3d447c6",
+      "file": "s137-mobile-game-trades-light.png",
+      "sha256": "5f4703bc9a91d33f1813cd16c3a4879ef9c0a69d678f917bd9572c32238de326",
       "theme": "light",
       "viewport": {
         "width": 390,
@@ -3221,8 +3236,8 @@
       "page": "Trade market and club identity"
     },
     {
-      "file": "s136-mobile-game-dialog-dark.png",
-      "sha256": "ce28b4c05d73cf249c788c0aaff5e7d44b5e56073c8fb60b177f17d9e831cb45",
+      "file": "s137-mobile-game-dialog-dark.png",
+      "sha256": "4977e6fcf9b1bbc0a680d3a68ca3b677dc9d95a1d7aa2ea760c72c7dd50f3707",
       "theme": "dark",
       "viewport": {
         "width": 390,
@@ -3231,8 +3246,8 @@
       "page": "First-run Opening Contract tutorial"
     },
     {
-      "file": "s136-mobile-game-dialog-light.png",
-      "sha256": "044f736678689bd581914b5ca8c39d8298d93de39ab39bd8af41692deb59a4fb",
+      "file": "s137-mobile-game-dialog-light.png",
+      "sha256": "db22c3d1202cb1da034c40c5c0df2cef4d8c4eb45ab4b4e472f5999a88d2c4e2",
       "theme": "light",
       "viewport": {
         "width": 390,
@@ -3241,8 +3256,8 @@
       "page": "First-run Opening Contract tutorial"
     },
     {
-      "file": "s136-mobile-tutorial-skip-dark.png",
-      "sha256": "f9520af62f628f76a7efb15121de095b8fffb882b4773522a3b2cfe98f761bb8",
+      "file": "s137-mobile-tutorial-skip-dark.png",
+      "sha256": "79e3df0142f9b36781680c4607d4f38313ef56f54262cacaf1c3402553697241",
       "theme": "dark",
       "viewport": {
         "width": 390,
@@ -3251,8 +3266,8 @@
       "page": "Opening Contract above the mobile deck; ordinary Skip action"
     },
     {
-      "file": "s136-mobile-tutorial-skip-light.png",
-      "sha256": "4cd30772072f34582c3b4430d41282ade0beaccbb8e7b0de422e9967adf2d49f",
+      "file": "s137-mobile-tutorial-skip-light.png",
+      "sha256": "a770126ebdc9d4c92c41110f16f3ea8cc78f27283ffdfe0d7823cb521c1485e9",
       "theme": "light",
       "viewport": {
         "width": 390,
@@ -3261,8 +3276,8 @@
       "page": "Opening Contract above the mobile deck; ordinary Skip action"
     },
     {
-      "file": "s136-mobile-tutorial-identity-dark.png",
-      "sha256": "94d509c1ef813b3a433b59be85330e66fd43a22d09cfec51bc04b7a8901f89cb",
+      "file": "s137-mobile-tutorial-identity-dark.png",
+      "sha256": "d49b9ae8565cbc489a0d7af34e63c0ab7bfb95141d62b594f7fc990a13e04e2e",
       "theme": "dark",
       "viewport": {
         "width": 390,
@@ -3271,8 +3286,8 @@
       "page": "Opening Contract identity choice under production policy"
     },
     {
-      "file": "s136-mobile-tutorial-identity-light.png",
-      "sha256": "4dbc43795ce710e4699c4a05d8da1e686833e985418de45292be99749b4f1424",
+      "file": "s137-mobile-tutorial-identity-light.png",
+      "sha256": "d61851f481381d147db0f538b8e6bf755b84c053d563a2b5743c29d01247e5d9",
       "theme": "light",
       "viewport": {
         "width": 390,
@@ -3281,8 +3296,8 @@
       "page": "Opening Contract identity choice under production policy"
     },
     {
-      "file": "s136-mobile-tutorial-pressure-dark.png",
-      "sha256": "3a7b5e2559fd48d5b6883caa4a098a6cd47925392f56bf2502ab8f115b74355f",
+      "file": "s137-mobile-tutorial-pressure-dark.png",
+      "sha256": "adabcb1d62ebc0a28ba4383b64036c3290ea12a333877a4c251c020cc7ae6e89",
       "theme": "dark",
       "viewport": {
         "width": 390,
@@ -3291,8 +3306,8 @@
       "page": "Opening Contract pressure choice under production policy"
     },
     {
-      "file": "s136-mobile-tutorial-pressure-light.png",
-      "sha256": "4c86bc7b2b90573170b65d7d40f50d3c261a8b69d30bf96dbc4fb82ce5e625c4",
+      "file": "s137-mobile-tutorial-pressure-light.png",
+      "sha256": "dddc658461f960fd80fb124bdf0f4f4746df5babdbaf098ba080dbe514a7c46d",
       "theme": "light",
       "viewport": {
         "width": 390,
@@ -3301,8 +3316,8 @@
       "page": "Opening Contract pressure choice under production policy"
     },
     {
-      "file": "s136-mobile-tutorial-first-call-dark.png",
-      "sha256": "1dbd503d36af8598d0e0cdaaab61c434e95fd3984f2b63806aa32eca25aae565",
+      "file": "s137-mobile-tutorial-first-call-dark.png",
+      "sha256": "22c8dea603aac54f45ab1a091ad44a981c8b64cfcb6368207c91a5d0a846e4f7",
       "theme": "dark",
       "viewport": {
         "width": 390,
@@ -3311,8 +3326,8 @@
       "page": "Opening Contract first call under production policy"
     },
     {
-      "file": "s136-mobile-tutorial-first-call-light.png",
-      "sha256": "0ec343e945c9b44e6facb40ece85afb299c80a8bdb5faec07618132a523ab052",
+      "file": "s137-mobile-tutorial-first-call-light.png",
+      "sha256": "20b0e1fc33dfa1f77e638f2c5afb44d24e4de44474d997d154f6f58ec5cd9c99",
       "theme": "light",
       "viewport": {
         "width": 390,
@@ -3321,8 +3336,8 @@
       "page": "Opening Contract first call under production policy"
     },
     {
-      "file": "s136-mobile-tutorial-receipt-dark.png",
-      "sha256": "fe37f3ca307cfccf782639498d12ef8bba99b2a2260df4eacc2e1dfbfb8dad18",
+      "file": "s137-mobile-tutorial-receipt-dark.png",
+      "sha256": "a8f7a76e517ab388b34924ea0227fb1e3c7eccb174800e6d8e39eb023fe7300d",
       "theme": "dark",
       "viewport": {
         "width": 390,
@@ -3331,8 +3346,8 @@
       "page": "Committed Opening Contract receipt under production policy"
     },
     {
-      "file": "s136-mobile-tutorial-receipt-light.png",
-      "sha256": "8027f8b634a727eb668f2feff8f900ed026b341663e2adff69a99ea23afe7da2",
+      "file": "s137-mobile-tutorial-receipt-light.png",
+      "sha256": "1079a1ddb0802f68a20c91f91e056e8881a167bbe18a78d6d65bda847477c2c6",
       "theme": "light",
       "viewport": {
         "width": 390,
@@ -3341,8 +3356,8 @@
       "page": "Committed Opening Contract receipt under production policy"
     },
     {
-      "file": "s136-mobile-advisor-dark.png",
-      "sha256": "2994cb85922e4d90aeb46d663770a430bc752edaab6806cc33dfaf9b9846e3c6",
+      "file": "s137-mobile-advisor-dark.png",
+      "sha256": "8963e2e23a54f0ac26f600fe07f4864c50c5d3cdeafd54ca51ce09bee380f301",
       "theme": "dark",
       "viewport": {
         "width": 390,
@@ -3351,8 +3366,8 @@
       "page": "Styled Front Office Advisor under production policy"
     },
     {
-      "file": "s136-mobile-advisor-light.png",
-      "sha256": "06bcc743f3caca3e3e5738975644606296ed2341e001eac16a98d533d395cdad",
+      "file": "s137-mobile-advisor-light.png",
+      "sha256": "e95abe66c109ca8ecc57a1adce61b2ce228dc1bd4b9eb0510010544fea48def4",
       "theme": "light",
       "viewport": {
         "width": 390,
@@ -3361,8 +3376,8 @@
       "page": "Styled Front Office Advisor under production policy"
     },
     {
-      "file": "s136-mobile-dynasty-timeline-dark.png",
-      "sha256": "e9ab2710cfb538a20cd7b1c4e547e8f206131f1fe88e8ad999ccad4edd33f062",
+      "file": "s137-mobile-dynasty-timeline-dark.png",
+      "sha256": "8815bb664f58c052cc508a4d56d81ce5c5a4ea424d29a289ba311ae76510e5a2",
       "theme": "dark",
       "viewport": {
         "width": 390,
@@ -3371,8 +3386,8 @@
       "page": "Theme-aware dynasty history fixture under production policy"
     },
     {
-      "file": "s136-mobile-dynasty-timeline-light.png",
-      "sha256": "9d2272a8d680fea6c7fb861f7c1d0e602b3e243ac3bc3c95ef0997b5d0d6690b",
+      "file": "s137-mobile-dynasty-timeline-light.png",
+      "sha256": "7010e0e0222303cc48e031175fc3e0b8ef75d72308703f892381510eafdf92c5",
       "theme": "light",
       "viewport": {
         "width": 390,
@@ -3381,8 +3396,8 @@
       "page": "Theme-aware dynasty history fixture under production policy"
     },
     {
-      "file": "s136-mobile-first-debrief-dark.png",
-      "sha256": "9a031131000c180ac0501421cab1a402750f37b8509c702400dae8580de18619",
+      "file": "s137-mobile-first-debrief-dark.png",
+      "sha256": "b7d3843cb2b12a1daec9d923b7ac448c62a5caa91834dfeced207d6721a17ab9",
       "theme": "dark",
       "viewport": {
         "width": 390,
@@ -3391,8 +3406,8 @@
       "page": "Optional first-debrief feedback under production policy"
     },
     {
-      "file": "s136-mobile-first-debrief-light.png",
-      "sha256": "191d19a2391c7fcfcd67e5776ce90c1c6454076adeb3a42c837add88d5b105ca",
+      "file": "s137-mobile-first-debrief-light.png",
+      "sha256": "4340f4f993ce045a20001f67ce11bf727577d4e3355ff26d0c5ff9f1504c1f88",
       "theme": "light",
       "viewport": {
         "width": 390,
@@ -3401,8 +3416,8 @@
       "page": "Optional first-debrief feedback under production policy"
     },
     {
-      "file": "s136-mobile-moment-card-dark.png",
-      "sha256": "fe316de63486fc8af294a54b0535b526403375e7bfd4b87a28aec3f04b75c31a",
+      "file": "s137-mobile-moment-card-dark.png",
+      "sha256": "a303688f38d0b17a984644eae816e330cdeb57ceb1931442bfe30429f51d573e",
       "theme": "dark",
       "viewport": {
         "width": 390,
@@ -3411,8 +3426,8 @@
       "page": "Moment share control under production policy"
     },
     {
-      "file": "s136-mobile-moment-card-light.png",
-      "sha256": "9d2272a8d680fea6c7fb861f7c1d0e602b3e243ac3bc3c95ef0997b5d0d6690b",
+      "file": "s137-mobile-moment-card-light.png",
+      "sha256": "7010e0e0222303cc48e031175fc3e0b8ef75d72308703f892381510eafdf92c5",
       "theme": "light",
       "viewport": {
         "width": 390,
@@ -3421,8 +3436,8 @@
       "page": "Moment share control under production policy"
     },
     {
-      "file": "s136-mobile-return-digest-dark.png",
-      "sha256": "c54f79ae15e574d0b4c87ec65b202198e5dcdcabefb8263f35340ebbb549a1e8",
+      "file": "s137-mobile-return-digest-dark.png",
+      "sha256": "f06ddbb9e4f285c5e9a0de50a376d59f2ca75c407cfeb85ae9544000307eea67",
       "theme": "dark",
       "viewport": {
         "width": 390,
@@ -3431,8 +3446,8 @@
       "page": "Return-session digest under production policy"
     },
     {
-      "file": "s136-mobile-return-digest-light.png",
-      "sha256": "ad3c15ff8347a743c2f1e432fba950892552045ee8b7e6b8173ff7e37ffd41d2",
+      "file": "s137-mobile-return-digest-light.png",
+      "sha256": "295c841f2bb033469372fe73c7e3f7a1e6e582d177a18b03c38392a7a7e92efd",
       "theme": "light",
       "viewport": {
         "width": 390,
@@ -3441,8 +3456,8 @@
       "page": "Return-session digest under production policy"
     },
     {
-      "file": "s136-mobile-cap-pressure-dark.png",
-      "sha256": "8a42c218d7de95bf7d2b2c7a0c1151fec9a6b05e3f0086240febb04e3ec94d67",
+      "file": "s137-mobile-cap-pressure-dark.png",
+      "sha256": "f758416ccdba43e3ad9b6c3f98db438ce035b680da11899da0ed7575d865dfd2",
       "theme": "dark",
       "viewport": {
         "width": 390,
@@ -3451,8 +3466,8 @@
       "page": "Opening salary-cap pressure and General Manager legacy"
     },
     {
-      "file": "s136-mobile-cap-pressure-light.png",
-      "sha256": "8b49d91a0a998597ed2cb991f4ec514241b0d42a2954c6ae7701ac76466fa680",
+      "file": "s137-mobile-cap-pressure-light.png",
+      "sha256": "c64053c237ed73f6e7c161a50a9acb95533fdce4e2e341ea5acd2889393e6b71",
       "theme": "light",
       "viewport": {
         "width": 390,
@@ -3461,8 +3476,8 @@
       "page": "Opening salary-cap pressure and General Manager legacy"
     },
     {
-      "file": "s136-mobile-waiver-identity-dark.png",
-      "sha256": "92c5c3c7f2b81db64d11ae43f0be722dd54ed7a35314797d550b7ccf47e2bb8a",
+      "file": "s137-mobile-waiver-identity-dark.png",
+      "sha256": "a08cfffeb0a451bdd827da65ea5bf074e58893d76fe16c9c042d27debf96ae14",
       "theme": "dark",
       "viewport": {
         "width": 390,
@@ -3471,8 +3486,8 @@
       "page": "Named and rated waiver-wire player identity"
     },
     {
-      "file": "s136-mobile-waiver-identity-light.png",
-      "sha256": "07020f1c8e9180c041334888b912a7051235b89ce6b9a8a6c07be26c5017a1b4",
+      "file": "s137-mobile-waiver-identity-light.png",
+      "sha256": "2330211be1356fe1297b238b32e850e1b67d11673abcd704c7dd3c9b6d835dc9",
       "theme": "light",
       "viewport": {
         "width": 390,
@@ -3481,8 +3496,8 @@
       "page": "Named and rated waiver-wire player identity"
     },
     {
-      "file": "s136-mobile-franchise-legends-dark.png",
-      "sha256": "a5214fad1f1257a23cfbe52a609b4052fc9fd2f8d7a7879b3ec401fdde88d3f6",
+      "file": "s137-mobile-franchise-legends-dark.png",
+      "sha256": "bff5ee4fc05578e43706290407779f6889e6627ac4f972fb5e18876fef7b3c40",
       "theme": "dark",
       "viewport": {
         "width": 390,
@@ -3491,8 +3506,8 @@
       "page": "Franchise Legends dynasty memory"
     },
     {
-      "file": "s136-mobile-franchise-legends-light.png",
-      "sha256": "af2db6004cce9cfbbba92a5747a897a8c770ea22c7f154b536c62e6808c17eaa",
+      "file": "s137-mobile-franchise-legends-light.png",
+      "sha256": "f3c2ce196becd94ed69245524eb3d7247319d0cf9e23d9ab8014a286fd0aacde",
       "theme": "light",
       "viewport": {
         "width": 390,
@@ -3501,8 +3516,8 @@
       "page": "Franchise Legends dynasty memory"
     },
     {
-      "file": "s136-mobile-gm-persona-dark.png",
-      "sha256": "dc9115c400dad5face87d6db07f76cc2f41f8634324a23984acf9028ad0c3c2e",
+      "file": "s137-mobile-gm-persona-dark.png",
+      "sha256": "065453aba12633e222f83a62f588da8a7a1ece3cb57152157fc112c6ea4d1e70",
       "theme": "dark",
       "viewport": {
         "width": 390,
@@ -3511,8 +3526,8 @@
       "page": "General Manager market reputation"
     },
     {
-      "file": "s136-mobile-gm-persona-light.png",
-      "sha256": "11c22069da1d8873a4de7bc2820b932caa3ea706b9ef801c8f6144259e351dee",
+      "file": "s137-mobile-gm-persona-light.png",
+      "sha256": "7ff35fc3d832009469caa4954000dc2b8597ad8566144951ca0d395281bbb579",
       "theme": "light",
       "viewport": {
         "width": 390,
@@ -3521,8 +3536,8 @@
       "page": "General Manager market reputation"
     },
     {
-      "file": "s136-mobile-trophy-road-dark.png",
-      "sha256": "8cbb362d215335f0444813a8038f9b25edf94d459124844686c339af2515d012",
+      "file": "s137-mobile-trophy-road-dark.png",
+      "sha256": "209afda9e00a681de0138930a4c9ef94d9d4043d9f260b83196b85937850951c",
       "theme": "dark",
       "viewport": {
         "width": 390,
@@ -3531,8 +3546,8 @@
       "page": "Trophy Road progress and next unlock"
     },
     {
-      "file": "s136-mobile-trophy-road-light.png",
-      "sha256": "88430ee3d32624bc8fc4cecaca71583d3b6903d6e4fd3312486380a360c9ddba",
+      "file": "s137-mobile-trophy-road-light.png",
+      "sha256": "4b9a94490d5e2242f6864247cd45ae11843ff29bc631842160939690eeb7c4d0",
       "theme": "light",
       "viewport": {
         "width": 390,
@@ -3541,8 +3556,8 @@
       "page": "Trophy Road progress and next unlock"
     },
     {
-      "file": "s136-mobile-sim-watch-reel-dark.png",
-      "sha256": "fd9285a749043d52df74f6cf5605797eafed4dbcf070be544320a2bd6b8baa8d",
+      "file": "s137-mobile-sim-watch-reel-dark.png",
+      "sha256": "371a93ad2c87dc7e07655c3f203e1e3097f33f3c84e5ff0abaa079e9af4d3abc",
       "theme": "dark",
       "viewport": {
         "width": 390,
@@ -3551,8 +3566,8 @@
       "page": "Broadcast Director Final Reel"
     },
     {
-      "file": "s136-mobile-sim-watch-reel-light.png",
-      "sha256": "5e30abc95f2b005499c9dff8eb3143d65e44251903444263d466b75204d2ff68",
+      "file": "s137-mobile-sim-watch-reel-light.png",
+      "sha256": "f981e6679aaf0b95158118cfca801cd04a0e829df22a9636515d975246ddf489",
       "theme": "light",
       "viewport": {
         "width": 390,
@@ -3561,8 +3576,8 @@
       "page": "Broadcast Director Final Reel"
     },
     {
-      "file": "s136-mobile-room-watch-dark.png",
-      "sha256": "c12ff3d14cffe51cd67e8b569951a2dae46cafff768d59ebb4aab38dbe712145",
+      "file": "s137-mobile-room-watch-dark.png",
+      "sha256": "ba2c523bbd720581845e2e6e9723fa85d5e0a99a0e6e732f6c8c6f67bc83cce9",
       "theme": "dark",
       "viewport": {
         "width": 390,
@@ -3571,8 +3586,8 @@
       "page": "Position Room Watch parity alerts"
     },
     {
-      "file": "s136-mobile-room-watch-light.png",
-      "sha256": "bdf4d96ed9b2ef65a868255b9677bd928717896d4ac47d425b37224e89d7d0d4",
+      "file": "s137-mobile-room-watch-light.png",
+      "sha256": "a78b1d2a80e3ed0a924e6d1bc40e08830e1c8899952e15738d806539c73bbbac",
       "theme": "light",
       "viewport": {
         "width": 390,
@@ -3581,8 +3596,8 @@
       "page": "Position Room Watch parity alerts"
     },
     {
-      "file": "s136-mobile-architect-cut-dark.png",
-      "sha256": "811df2bffadf8c55b8b0267d0d6b41069f17fbdb91adb2ac5b9e18b090822b40",
+      "file": "s137-mobile-architect-cut-dark.png",
+      "sha256": "7106d07418c2c3eae158011287a3e5876b832d215a798aca6ec875a9ccd7c5ba",
       "theme": "dark",
       "viewport": {
         "width": 390,
@@ -3591,8 +3606,8 @@
       "page": "Architect's Cut and Decision Anthology"
     },
     {
-      "file": "s136-mobile-architect-cut-light.png",
-      "sha256": "3d2004c6397e87862d625b6c4218bacab7f63d9726c6f692de9d3b7524b71eb7",
+      "file": "s137-mobile-architect-cut-light.png",
+      "sha256": "1970afa6f1a0fe7a5b337e6120c7727929eaf66805db5e749cada07d4f928923",
       "theme": "light",
       "viewport": {
         "width": 390,
@@ -3601,7 +3616,7 @@
       "page": "Architect's Cut and Decision Anthology"
     },
     {
-      "file": "s136-mobile-guide-modal-dark.png",
+      "file": "s137-mobile-guide-modal-dark.png",
       "sha256": "cef6bfb98a1775ef81a1b08b5113138ad168cd51cdc8477a72c3b6bd5559ae25",
       "theme": "dark",
       "viewport": {
@@ -3611,7 +3626,7 @@
       "page": "Game Guide populated modal"
     },
     {
-      "file": "s136-mobile-guide-modal-light.png",
+      "file": "s137-mobile-guide-modal-light.png",
       "sha256": "be9b13a488dcae498a901f9ccefe47e667a2815a04e308353a42486a661a76f4",
       "theme": "light",
       "viewport": {
@@ -3621,8 +3636,8 @@
       "page": "Game Guide populated modal"
     },
     {
-      "file": "s136-mobile-rival-coaching-dark.png",
-      "sha256": "7f8adb9119f90fdec4e6b53b40cbe126e58be1af49c6ae8ff6b1a39630419291",
+      "file": "s137-mobile-rival-coaching-dark.png",
+      "sha256": "861b7d8fcaa3de8c0d5f00ec6c12e61e04324dfdaacaecdb05b9326e2b3c36f3",
       "theme": "dark",
       "viewport": {
         "width": 390,
@@ -3631,8 +3646,8 @@
       "page": "Rival coaching ownership boundary"
     },
     {
-      "file": "s136-mobile-rival-coaching-light.png",
-      "sha256": "24b7c6e9471020b57c8c5ceb448dbc883f4184539d1c2d6f3aba7ce14e994bd2",
+      "file": "s137-mobile-rival-coaching-light.png",
+      "sha256": "56e28ff7ccc1fc6655b4b2b1f569f783fd44883812ea521d4edb39c306a2b0e9",
       "theme": "light",
       "viewport": {
         "width": 390,
@@ -3641,7 +3656,7 @@
       "page": "Rival coaching ownership boundary"
     },
     {
-      "file": "s136-mobile-decision-archive-dark.png",
+      "file": "s137-mobile-decision-archive-dark.png",
       "sha256": "45ff0c59cab6f3f174944e9b332139472e3be307a2cd7393edec21962f6b6e99",
       "theme": "dark",
       "viewport": {
@@ -3651,7 +3666,7 @@
       "page": "Permanent Decision Archive sparse state"
     },
     {
-      "file": "s136-mobile-decision-archive-light.png",
+      "file": "s137-mobile-decision-archive-light.png",
       "sha256": "894ea1ef6d793193f87781063be91a325edf599a2e5fed676c179933b474053f",
       "theme": "light",
       "viewport": {
@@ -3661,8 +3676,8 @@
       "page": "Permanent Decision Archive sparse state"
     },
     {
-      "file": "s136-mobile-co-gm-brief-dark.png",
-      "sha256": "589eac17abc772f4100ecbe0eda317487c3ce87db8bf6947d7100be03208a5c4",
+      "file": "s137-mobile-co-gm-brief-dark.png",
+      "sha256": "1345dac12b861fbd2638bfabfc2180d2804670b87451bfaf96659218a7a9b597",
       "theme": "dark",
       "viewport": {
         "width": 390,
@@ -3671,8 +3686,8 @@
       "page": "Privacy-bounded Co-GM Brief"
     },
     {
-      "file": "s136-mobile-co-gm-brief-light.png",
-      "sha256": "ba69d68345da7214be4f4c652ffed7f068642bc1fd467341ea20c84376dd6201",
+      "file": "s137-mobile-co-gm-brief-light.png",
+      "sha256": "a45f645f6d2fa8d5fbd3fc188853907fee8f49397b50b05f89c781da794d917a",
       "theme": "light",
       "viewport": {
         "width": 390,
@@ -3681,8 +3696,8 @@
       "page": "Privacy-bounded Co-GM Brief"
     },
     {
-      "file": "s136-mobile-prediction-receipt-dark.png",
-      "sha256": "90f28b372095cd83a442824f9ff5ff04db71322ef358997da3f5338d44d8042b",
+      "file": "s137-mobile-prediction-receipt-dark.png",
+      "sha256": "3f2c43f659ea27a44b1d601ef75ff2c5065c3e523de6d7ea39fb0987994dbce2",
       "theme": "dark",
       "viewport": {
         "width": 390,
@@ -3691,8 +3706,8 @@
       "page": "Prediction winner and margin receipt"
     },
     {
-      "file": "s136-mobile-prediction-receipt-light.png",
-      "sha256": "45c47c4e6a91655651a083d84491eef27c78d98d72f11572a8d51ecacdf7691c",
+      "file": "s137-mobile-prediction-receipt-light.png",
+      "sha256": "df8a1f902bac6f3311459caf5b5190131d78988aaae3701bcbc4fafa427f2199",
       "theme": "light",
       "viewport": {
         "width": 390,
@@ -3701,8 +3716,8 @@
       "page": "Prediction winner and margin receipt"
     },
     {
-      "file": "s136-mobile-agent-negotiation-dark.png",
-      "sha256": "e6b1a1de70da16b9f375a57484bd593c4dbf2acea46345096fbf094bb66e5314",
+      "file": "s137-mobile-agent-negotiation-dark.png",
+      "sha256": "54a9126398baad3333472c644a9c5ddded68fec96d5afa290bff80e941013daf",
       "theme": "dark",
       "viewport": {
         "width": 390,
@@ -3711,8 +3726,8 @@
       "page": "Canonical contract-year agent negotiation"
     },
     {
-      "file": "s136-mobile-agent-negotiation-light.png",
-      "sha256": "2cbc7203605adfe021d4a3c85cde90b8a067d7b5b4e933c4b05895bce6e4187c",
+      "file": "s137-mobile-agent-negotiation-light.png",
+      "sha256": "f53c277409242245876de494eb0288e7091e80eaf62e0592fa33881c8963758f",
       "theme": "light",
       "viewport": {
         "width": 390,
@@ -3721,7 +3736,7 @@
       "page": "Canonical contract-year agent negotiation"
     },
     {
-      "file": "s136-mobile-draft-trade-review-dark.png",
+      "file": "s137-mobile-draft-trade-review-dark.png",
       "sha256": "8bbe95cebb486e03c714b4b633145c9dbefe871252f8af5616afcc1ef1475e8e",
       "theme": "dark",
       "viewport": {
@@ -3731,7 +3746,7 @@
       "page": "Irreversible live-pick trade confirmation"
     },
     {
-      "file": "s136-mobile-draft-trade-review-light.png",
+      "file": "s137-mobile-draft-trade-review-light.png",
       "sha256": "1b6853fad389915db4db2182be08cf187a76f9ff42623b0379a91dd190f82ecd",
       "theme": "light",
       "viewport": {
@@ -3741,8 +3756,8 @@
       "page": "Irreversible live-pick trade confirmation"
     },
     {
-      "file": "s136-mobile-hof-ceremony-dark.png",
-      "sha256": "bc9afd395faf7cddfbb69d18c4a2e83883b1e0b18f7d29d221ae35edc9425c0a",
+      "file": "s137-mobile-hof-ceremony-dark.png",
+      "sha256": "3514e17a14ac0177e27345b567474a5cc9d3afa7319f0396a21ed5ad789a8678",
       "theme": "dark",
       "viewport": {
         "width": 390,
@@ -3751,8 +3766,8 @@
       "page": "Hall of Fame induction ceremony"
     },
     {
-      "file": "s136-mobile-hof-ceremony-light.png",
-      "sha256": "90db63179e5769369a67befbe36cccffce0192dc4ac3dc3a23690df69485729e",
+      "file": "s137-mobile-hof-ceremony-light.png",
+      "sha256": "1b57e4cb1bddfef93319c6b654e0e58238492f6330cbdf491e124d391bc01b79",
       "theme": "light",
       "viewport": {
         "width": 390,
@@ -3761,8 +3776,8 @@
       "page": "Hall of Fame induction ceremony"
     },
     {
-      "file": "s136-mobile-architect-signature-dark.png",
-      "sha256": "c80ca9b4fb683184947d008f9e2ca79a3fe5c2f2c84ba116109ca399c46b7e35",
+      "file": "s137-mobile-architect-signature-dark.png",
+      "sha256": "8a44738d3c311345171ba9e467ab96a843628bf84fa8a7c58f4a6af82ad03b28",
       "theme": "dark",
       "viewport": {
         "width": 390,
@@ -3771,8 +3786,8 @@
       "page": "Architecture Review strongest mastery signature"
     },
     {
-      "file": "s136-mobile-architect-signature-light.png",
-      "sha256": "b0256489c60d05d0b837973e271211bb70bcbdaa4fa1e8742fed5427d5c9086a",
+      "file": "s137-mobile-architect-signature-light.png",
+      "sha256": "b5b0dc1e9ddd521ef011dbfb1483ab4a35b70cc26e30155d8237cee7ddba6e72",
       "theme": "light",
       "viewport": {
         "width": 390,
@@ -3781,7 +3796,7 @@
       "page": "Architecture Review strongest mastery signature"
     },
     {
-      "file": "s136-mobile-architect-objective-dark.png",
+      "file": "s137-mobile-architect-objective-dark.png",
       "sha256": "5de691aa68b60d797b9ae51c13a034d6c878e405024aa25e316089a7a8041662",
       "theme": "dark",
       "viewport": {
@@ -3791,7 +3806,7 @@
       "page": "Player-authored Architect Objective hierarchy"
     },
     {
-      "file": "s136-mobile-architect-objective-light.png",
+      "file": "s137-mobile-architect-objective-light.png",
       "sha256": "60c3ffd5bf46073070295a2cc7641b0f79fe91ace69c75c6573fe5ba6b6a516a",
       "theme": "light",
       "viewport": {
@@ -3801,7 +3816,7 @@
       "page": "Player-authored Architect Objective hierarchy"
     },
     {
-      "file": "s136-mobile-exact-command-center-dark.png",
+      "file": "s137-mobile-exact-command-center-dark.png",
       "sha256": "8cb3764eeebb89a6757871e1f23e22ebf68463548dcfad67d9b60ce26a3fe26a",
       "theme": "dark",
       "viewport": {
@@ -3811,7 +3826,7 @@
       "page": "Ranked General Manager command strip"
     },
     {
-      "file": "s136-mobile-exact-command-center-light.png",
+      "file": "s137-mobile-exact-command-center-light.png",
       "sha256": "3023f45a7729169a0cd24e402d09a9cf264a11bb9a4dac43a49918b7cb3ff1a2",
       "theme": "light",
       "viewport": {
@@ -3821,8 +3836,8 @@
       "page": "Ranked General Manager command strip"
     },
     {
-      "file": "s136-mobile-exact-command-target-dark.png",
-      "sha256": "70583407cc49da8015432aebe8a3431605bb625fbec4f9b4acfa5ee664ec1cb4",
+      "file": "s137-mobile-exact-command-target-dark.png",
+      "sha256": "e65bbfabddcd2231467716adfbde61a07046473ca8cbdf8df588308f55df0725",
       "theme": "dark",
       "viewport": {
         "width": 390,
@@ -3831,8 +3846,8 @@
       "page": "Exact command destination and keyboard focus target"
     },
     {
-      "file": "s136-mobile-exact-command-target-light.png",
-      "sha256": "804683fe9626d1a5a9b2f6d23284af46cb9c0def2d98abe248ca15ce7c20ffc7",
+      "file": "s137-mobile-exact-command-target-light.png",
+      "sha256": "279f2984c96907b0f689be1df11e14de24fb92477d032adf828c203ab1086fa2",
       "theme": "light",
       "viewport": {
         "width": 390,
@@ -3841,8 +3856,8 @@
       "page": "Exact command destination and keyboard focus target"
     },
     {
-      "file": "s136-mobile-facility-capital-dark.png",
-      "sha256": "34a778e3dcddad82f14554367b514b04690a60afc2dfa4034344e3d2dcace2c6",
+      "file": "s137-mobile-facility-capital-dark.png",
+      "sha256": "b7bada4d311fe6b1e4d1cc9b8c677595bb4c9b7a122b3d9f718a4c1fc3346294",
       "theme": "dark",
       "viewport": {
         "width": 390,
@@ -3851,8 +3866,8 @@
       "page": "Owner facility-capital liquidity, runway, and obligation receipt"
     },
     {
-      "file": "s136-mobile-facility-capital-light.png",
-      "sha256": "807f0574cd9382aa508539ad9583985fc764d2f104a5a24ea1db06ffa24f7510",
+      "file": "s137-mobile-facility-capital-light.png",
+      "sha256": "c30128776adeb9d8eff9ab5fefaed1a7195693f7dc45e8196c341409ff08c43f",
       "theme": "light",
       "viewport": {
         "width": 390,
@@ -3861,7 +3876,7 @@
       "page": "Owner facility-capital liquidity, runway, and obligation receipt"
     },
     {
-      "file": "s136-mobile-gist-authentication-dark.png",
+      "file": "s137-mobile-gist-authentication-dark.png",
       "sha256": "2e48ac302997b95b8f711b5ad392c769f70d6f03de4592195cfc4dee046a0ed3",
       "theme": "dark",
       "viewport": {
@@ -3871,7 +3886,7 @@
       "page": "Cloud-save corruption and optional authentication boundary"
     },
     {
-      "file": "s136-mobile-gist-authentication-light.png",
+      "file": "s137-mobile-gist-authentication-light.png",
       "sha256": "b321d18a1301356d4d537423a42a730199cd944f4829f0879a86310bb4d9f0ac",
       "theme": "light",
       "viewport": {
@@ -3881,8 +3896,8 @@
       "page": "Cloud-save corruption and optional authentication boundary"
     },
     {
-      "file": "s136-tablet-nav-drawer-dark.png",
-      "sha256": "dbf6bf910076186f24bbab03062c2326c2b77768c4d733945abe9aa310799e2e",
+      "file": "s137-tablet-nav-drawer-dark.png",
+      "sha256": "8d52e66660444e73dd82c0ec42b5690c816c5df96205147c41d130baf10a9131",
       "theme": "dark",
       "viewport": {
         "width": 768,
@@ -3891,8 +3906,8 @@
       "page": "Notch-safe off-canvas section navigation"
     },
     {
-      "file": "s136-tablet-nav-drawer-light.png",
-      "sha256": "5fdccdc2ceb6825596693619246b7b3f919d87a31422dd6a54d85012cefa3eed",
+      "file": "s137-tablet-nav-drawer-light.png",
+      "sha256": "5366e24ee12cbfc3ba72a0efb79be021eda3dfecfb766f632b87b65324e0d712",
       "theme": "light",
       "viewport": {
         "width": 768,
@@ -3901,8 +3916,8 @@
       "page": "Notch-safe off-canvas section navigation"
     },
     {
-      "file": "s136-mobile-nav-drawer-dark.png",
-      "sha256": "7d35402abb63a58a6159ebe0f1a8d48e3d4173947497bb5d27563cdf496103e3",
+      "file": "s137-mobile-nav-drawer-dark.png",
+      "sha256": "ffa4e285bdbdf476d142b4424cc07fbb64faeb60f9d57e043bc8012b3a8438b6",
       "theme": "dark",
       "viewport": {
         "width": 390,
@@ -3911,8 +3926,8 @@
       "page": "Notch-safe off-canvas section navigation"
     },
     {
-      "file": "s136-mobile-nav-drawer-light.png",
-      "sha256": "2a1f756763c1ddfe04cb6d5d198200b7010ac5239aaee574d1cead91a3f95d10",
+      "file": "s137-mobile-nav-drawer-light.png",
+      "sha256": "4d896ddf923966a433a423799f3d70804d1260f7aea5a2555a3b353f0598d648",
       "theme": "light",
       "viewport": {
         "width": 390,
@@ -3921,8 +3936,8 @@
       "page": "Notch-safe off-canvas section navigation"
     },
     {
-      "file": "s136-mobile-game-loop-dark.png",
-      "sha256": "ecf69b89522a423986a93b6e12f2f43e754f95122252144d288ea267f1683f9c",
+      "file": "s137-mobile-game-loop-dark.png",
+      "sha256": "1a1bd8471396636eb4c26504267391720aaf4ef5a648c26a943b376cc0461f04",
       "theme": "dark",
       "viewport": {
         "width": 390,
@@ -3931,8 +3946,8 @@
       "page": "Mobile weekly decision deck and sticky command dock"
     },
     {
-      "file": "s136-mobile-game-loop-light.png",
-      "sha256": "d5ea6bd56d5796efcf74441005cc78829ad476d3ae5008899ad7efb73efb5f6c",
+      "file": "s137-mobile-game-loop-light.png",
+      "sha256": "878707b35216504b739cc84dd7cc63de5ff63eccb7cf3458b3065784fc7fae02",
       "theme": "light",
       "viewport": {
         "width": 390,
@@ -3941,8 +3956,8 @@
       "page": "Mobile weekly decision deck and sticky command dock"
     },
     {
-      "file": "s136-public-desktop-dark-index.png",
-      "sha256": "51c8c04963301cffe33f20ce43c2e7008c07e482b97288ce7b5c6e6a803cafbf",
+      "file": "s137-public-desktop-dark-index.png",
+      "sha256": "dce2b61338f6f8195338e3f3fe5bd86a073ccdc686aa3ab322dc33e0da66c6ad",
       "theme": "dark",
       "viewport": {
         "width": 1440,
@@ -3951,8 +3966,8 @@
       "page": "Public index.html"
     },
     {
-      "file": "s136-public-desktop-dark-features.png",
-      "sha256": "bca009fb96a0f981b8f88ebe199e4fc98f73da1378da3043efc57083bab9a5a5",
+      "file": "s137-public-desktop-dark-features.png",
+      "sha256": "367c81c96bc091e472ba87b629c62f232db5049734640affcc19e2fa33714501",
       "theme": "dark",
       "viewport": {
         "width": 1440,
@@ -3961,8 +3976,8 @@
       "page": "Public features.html"
     },
     {
-      "file": "s136-public-desktop-dark-guides.png",
-      "sha256": "944575c776555812669fea155055a2fafbf3dfbc55f84a9602830104271d3453",
+      "file": "s137-public-desktop-dark-guides.png",
+      "sha256": "fd81a74a2cb106f21d75e4920c121dd1e7d3ad21937cb513da29d0ba4c72c260",
       "theme": "dark",
       "viewport": {
         "width": 1440,
@@ -3971,7 +3986,7 @@
       "page": "Public guides.html"
     },
     {
-      "file": "s136-public-desktop-dark-faq.png",
+      "file": "s137-public-desktop-dark-faq.png",
       "sha256": "7308fb7a5723cf4ad5b3e9ee93af0c6da8396a09e68e2de026db3530ec6aee35",
       "theme": "dark",
       "viewport": {
@@ -3981,8 +3996,8 @@
       "page": "Public faq.html"
     },
     {
-      "file": "s136-public-desktop-dark-about.png",
-      "sha256": "cfa6fc5c3d1a1aa24eeb8ff4af23c7135276567dc00031c3d61426bbf1678111",
+      "file": "s137-public-desktop-dark-about.png",
+      "sha256": "3ab7006f7d09aaf3e55d628de7021e8ae332ff96125c5ffa6da98e4d27d957f0",
       "theme": "dark",
       "viewport": {
         "width": 1440,
@@ -3991,8 +4006,8 @@
       "page": "Public about.html"
     },
     {
-      "file": "s136-public-desktop-dark-media.png",
-      "sha256": "b6716e9b94f8041915d7ac5fa09d0a7509f2034d9a906a7d0b8baba036019aad",
+      "file": "s137-public-desktop-dark-media.png",
+      "sha256": "ad07cdbc1356c8ed9c57d67974bd55b3e402dce0ddb49d7843730a941dea617a",
       "theme": "dark",
       "viewport": {
         "width": 1440,
@@ -4001,8 +4016,8 @@
       "page": "Public media.html"
     },
     {
-      "file": "s136-public-desktop-dark-status.png",
-      "sha256": "692b80c4315f8671414c2346f4e7da7d4172536ff928c6d75f83ec9d3e515d13",
+      "file": "s137-public-desktop-dark-status.png",
+      "sha256": "2a523f79bf0dbe930c09fdc9c35a91c96f2b8279c603c2298cc7c57e7943d595",
       "theme": "dark",
       "viewport": {
         "width": 1440,
@@ -4011,8 +4026,8 @@
       "page": "Public status.html"
     },
     {
-      "file": "s136-public-desktop-dark-status-archive.png",
-      "sha256": "05a28285054d63ed8397ec82fd90d93161af6094299c8bc7aa0b6f3bc53cf114",
+      "file": "s137-public-desktop-dark-status-archive.png",
+      "sha256": "61b1e6c7a4f698ed041ca32928445269c8734bc331bfb56b710cdb66c4533d35",
       "theme": "dark",
       "viewport": {
         "width": 1440,
@@ -4021,7 +4036,7 @@
       "page": "Public status-archive.html"
     },
     {
-      "file": "s136-public-desktop-dark-stats.png",
+      "file": "s137-public-desktop-dark-stats.png",
       "sha256": "e4386cbbd4a44e0c1c5e85c882450310a2f4489e85a7675e1bd572e09c24bc58",
       "theme": "dark",
       "viewport": {
@@ -4031,7 +4046,7 @@
       "page": "Public stats.html"
     },
     {
-      "file": "s136-public-desktop-dark-simulation.png",
+      "file": "s137-public-desktop-dark-simulation.png",
       "sha256": "3258ca234d4917fda90da5f4fe87e5ff35a755750e4cf60d3b404d23f9ca2409",
       "theme": "dark",
       "viewport": {
@@ -4041,7 +4056,7 @@
       "page": "Public simulation.html"
     },
     {
-      "file": "s136-public-desktop-dark-privacy.png",
+      "file": "s137-public-desktop-dark-privacy.png",
       "sha256": "e71fdebadd20fdb9dc465fcba46b4ef8e9fe06720e3ac5ca588244865cf53232",
       "theme": "dark",
       "viewport": {
@@ -4051,7 +4066,7 @@
       "page": "Public privacy.html"
     },
     {
-      "file": "s136-public-desktop-dark-terms.png",
+      "file": "s137-public-desktop-dark-terms.png",
       "sha256": "56b43f06fd352c674d88eddeda863f2cae8abb38be68bb5c23a77344e1fddd93",
       "theme": "dark",
       "viewport": {
@@ -4061,7 +4076,7 @@
       "page": "Public terms.html"
     },
     {
-      "file": "s136-public-desktop-dark-help.png",
+      "file": "s137-public-desktop-dark-help.png",
       "sha256": "553fbfcf6a4c9c1ec50c4b77f3e4355fd9c630a2eff3d8db8ea39fa28f91c660",
       "theme": "dark",
       "viewport": {
@@ -4071,8 +4086,8 @@
       "page": "Public help.html"
     },
     {
-      "file": "s136-public-desktop-light-index.png",
-      "sha256": "95e6545b023efe6ec4bb33742077400754467561c0d680b3dd9dbe7bc299b820",
+      "file": "s137-public-desktop-light-index.png",
+      "sha256": "616f1c10cff197bd25ac7fe9d4f20f6927832e1b70928b5667008e0ff441f793",
       "theme": "light",
       "viewport": {
         "width": 1440,
@@ -4081,7 +4096,7 @@
       "page": "Public index.html"
     },
     {
-      "file": "s136-public-desktop-light-features.png",
+      "file": "s137-public-desktop-light-features.png",
       "sha256": "b0198865a10963c595a99e5ad862df7740a2a3b6832394603dc8909c0ae5ec59",
       "theme": "light",
       "viewport": {
@@ -4091,7 +4106,7 @@
       "page": "Public features.html"
     },
     {
-      "file": "s136-public-desktop-light-guides.png",
+      "file": "s137-public-desktop-light-guides.png",
       "sha256": "c7dcd1960778251a04a45eb3852ff118034b7a3dafd78b56cfa46d7a46d456b9",
       "theme": "light",
       "viewport": {
@@ -4101,7 +4116,7 @@
       "page": "Public guides.html"
     },
     {
-      "file": "s136-public-desktop-light-faq.png",
+      "file": "s137-public-desktop-light-faq.png",
       "sha256": "d7fac562d2e61e6d2fc0490b988ed69db9da1cfcd8892540515d718dfdac1b99",
       "theme": "light",
       "viewport": {
@@ -4111,7 +4126,7 @@
       "page": "Public faq.html"
     },
     {
-      "file": "s136-public-desktop-light-about.png",
+      "file": "s137-public-desktop-light-about.png",
       "sha256": "aa5263ce2b5d48dd3408c9eaaa7e7dc9d479bb069452ed0a2ae96f46c5add625",
       "theme": "light",
       "viewport": {
@@ -4121,7 +4136,7 @@
       "page": "Public about.html"
     },
     {
-      "file": "s136-public-desktop-light-media.png",
+      "file": "s137-public-desktop-light-media.png",
       "sha256": "bb31fdb5829e91ff5fb4f193b9f88de503695fe2997c89898032816e64896113",
       "theme": "light",
       "viewport": {
@@ -4131,8 +4146,8 @@
       "page": "Public media.html"
     },
     {
-      "file": "s136-public-desktop-light-status.png",
-      "sha256": "855f7f17c48c70f9084fdd175e9bd3d6447c4755753d0878bc9ec41e75209066",
+      "file": "s137-public-desktop-light-status.png",
+      "sha256": "835d78ff1760d42a8b3038ea46ebb5fc697ca8f4c40c73ea7790111693f7b30d",
       "theme": "light",
       "viewport": {
         "width": 1440,
@@ -4141,8 +4156,8 @@
       "page": "Public status.html"
     },
     {
-      "file": "s136-public-desktop-light-status-archive.png",
-      "sha256": "db5b86f285d1b15ab044b3e15dac0bf7053c9fa7c6638cdc5d48e3e681b1f1bb",
+      "file": "s137-public-desktop-light-status-archive.png",
+      "sha256": "f7972222c96170140944aa27608117c1827315a77a4d02725ecf3ca15ae5e6ea",
       "theme": "light",
       "viewport": {
         "width": 1440,
@@ -4151,7 +4166,7 @@
       "page": "Public status-archive.html"
     },
     {
-      "file": "s136-public-desktop-light-stats.png",
+      "file": "s137-public-desktop-light-stats.png",
       "sha256": "2fc5ef56d033c1289da36bd114177d40b05e0b3ac93931f985929edf76953ac3",
       "theme": "light",
       "viewport": {
@@ -4161,7 +4176,7 @@
       "page": "Public stats.html"
     },
     {
-      "file": "s136-public-desktop-light-simulation.png",
+      "file": "s137-public-desktop-light-simulation.png",
       "sha256": "2ba14a989fe19e5517fdf2cfb810b3493de42175606e341ebb06dd527e01aad5",
       "theme": "light",
       "viewport": {
@@ -4171,7 +4186,7 @@
       "page": "Public simulation.html"
     },
     {
-      "file": "s136-public-desktop-light-privacy.png",
+      "file": "s137-public-desktop-light-privacy.png",
       "sha256": "dd535e50f63da0bb369d9acbdabbfc5a8cb2f072f8c707f045051eed49001147",
       "theme": "light",
       "viewport": {
@@ -4181,7 +4196,7 @@
       "page": "Public privacy.html"
     },
     {
-      "file": "s136-public-desktop-light-terms.png",
+      "file": "s137-public-desktop-light-terms.png",
       "sha256": "70bf95005fe52057b1076a449c61590e8d8c38dfbb447411cd3f75e40ba8953d",
       "theme": "light",
       "viewport": {
@@ -4191,7 +4206,7 @@
       "page": "Public terms.html"
     },
     {
-      "file": "s136-public-desktop-light-help.png",
+      "file": "s137-public-desktop-light-help.png",
       "sha256": "9366538c95e8a65cd048b15b94c086614285c5c3db5852f20a45c0068f95a116",
       "theme": "light",
       "viewport": {
@@ -4201,8 +4216,8 @@
       "page": "Public help.html"
     },
     {
-      "file": "s136-public-mobile-dark-index.png",
-      "sha256": "38e65790e912487fec838caf60d95fef84b3ee21f71cc83c836df33a370b48b7",
+      "file": "s137-public-mobile-dark-index.png",
+      "sha256": "e15de2f550feb008e0de5f79736d78bae5d69e73dc8259867dd5522c1c99482a",
       "theme": "dark",
       "viewport": {
         "width": 390,
@@ -4211,8 +4226,8 @@
       "page": "Public index.html"
     },
     {
-      "file": "s136-public-mobile-dark-features.png",
-      "sha256": "e3a08fc78d354b471c3e14f41d1620fd77a3a9cb7a9cda1edef3c684b0c2fa89",
+      "file": "s137-public-mobile-dark-features.png",
+      "sha256": "3730ea8041abbe6b144beaf470144322e4eb4fa368a57ba17873a94ea1fb3f12",
       "theme": "dark",
       "viewport": {
         "width": 390,
@@ -4221,7 +4236,7 @@
       "page": "Public features.html"
     },
     {
-      "file": "s136-public-mobile-dark-guides.png",
+      "file": "s137-public-mobile-dark-guides.png",
       "sha256": "4f6ea20c0c984a6bf54c41989f81afd521ef45a7d8c07755fa5571bbd8e266e4",
       "theme": "dark",
       "viewport": {
@@ -4231,8 +4246,8 @@
       "page": "Public guides.html"
     },
     {
-      "file": "s136-public-mobile-dark-faq.png",
-      "sha256": "200c8b9c757b27836032efc95a520d9738fc16f302c86d31b8675da2b544a83d",
+      "file": "s137-public-mobile-dark-faq.png",
+      "sha256": "39eab64a666d7e20751b3c009a094a4fb93dd3f92d048f55c67fd688e8d139ae",
       "theme": "dark",
       "viewport": {
         "width": 390,
@@ -4241,7 +4256,7 @@
       "page": "Public faq.html"
     },
     {
-      "file": "s136-public-mobile-dark-about.png",
+      "file": "s137-public-mobile-dark-about.png",
       "sha256": "518c0e147120ca4b5d3e7b4020da7db4c57e37bc99ed53aa5eced7cf46537ba5",
       "theme": "dark",
       "viewport": {
@@ -4251,7 +4266,7 @@
       "page": "Public about.html"
     },
     {
-      "file": "s136-public-mobile-dark-media.png",
+      "file": "s137-public-mobile-dark-media.png",
       "sha256": "3c6f2f6ca8cf1048fa2b19e495395bc3de22d421f0b459165c98ad740cea5a12",
       "theme": "dark",
       "viewport": {
@@ -4261,8 +4276,8 @@
       "page": "Public media.html"
     },
     {
-      "file": "s136-public-mobile-dark-status.png",
-      "sha256": "69ce4ba87ec3cf2990238842961cc0704f52633b5bc4fcb7034045ea951ad042",
+      "file": "s137-public-mobile-dark-status.png",
+      "sha256": "938569b00ab92b09bd51d47d504a25be6870b9084f1e757a66dbe1b4b141ddea",
       "theme": "dark",
       "viewport": {
         "width": 390,
@@ -4271,8 +4286,8 @@
       "page": "Public status.html"
     },
     {
-      "file": "s136-public-mobile-dark-status-archive.png",
-      "sha256": "f5c87fbaca19d89bb98c8599d27d7c794dc95095a7fdd3296c4bcfae86c1b762",
+      "file": "s137-public-mobile-dark-status-archive.png",
+      "sha256": "349aac3bd70666d56d1d6601ed82d55980d2332dd6fd914db64b0ce4e236aa42",
       "theme": "dark",
       "viewport": {
         "width": 390,
@@ -4281,7 +4296,7 @@
       "page": "Public status-archive.html"
     },
     {
-      "file": "s136-public-mobile-dark-stats.png",
+      "file": "s137-public-mobile-dark-stats.png",
       "sha256": "42855a1a83fb2414a2266c004762e82e9563030d929344f81aa87aae676a689e",
       "theme": "dark",
       "viewport": {
@@ -4291,7 +4306,7 @@
       "page": "Public stats.html"
     },
     {
-      "file": "s136-public-mobile-dark-simulation.png",
+      "file": "s137-public-mobile-dark-simulation.png",
       "sha256": "79859bff05b48eaa0c0c1f8306c50eb063de77df8f4f570d7cb35840390c1d00",
       "theme": "dark",
       "viewport": {
@@ -4301,7 +4316,7 @@
       "page": "Public simulation.html"
     },
     {
-      "file": "s136-public-mobile-dark-privacy.png",
+      "file": "s137-public-mobile-dark-privacy.png",
       "sha256": "ebe975f0ca3661816c08c9563abbe06d8b36f5f0dcf8d13d1fbdeb5956d0af5a",
       "theme": "dark",
       "viewport": {
@@ -4311,7 +4326,7 @@
       "page": "Public privacy.html"
     },
     {
-      "file": "s136-public-mobile-dark-terms.png",
+      "file": "s137-public-mobile-dark-terms.png",
       "sha256": "db81512bcaeff51f6d10a486f030617b400307f46522310ba3800d5bc190419f",
       "theme": "dark",
       "viewport": {
@@ -4321,7 +4336,7 @@
       "page": "Public terms.html"
     },
     {
-      "file": "s136-public-mobile-dark-help.png",
+      "file": "s137-public-mobile-dark-help.png",
       "sha256": "f9534a099d5b2ca9494dbd5e4e0b875e3baac400af622fbd287694eaaa55b354",
       "theme": "dark",
       "viewport": {
@@ -4331,8 +4346,8 @@
       "page": "Public help.html"
     },
     {
-      "file": "s136-public-mobile-light-index.png",
-      "sha256": "165aaf843938b080b0a888c99447298644699a6efc65462929f727edd8b71596",
+      "file": "s137-public-mobile-light-index.png",
+      "sha256": "93979dd53352780d98423f1b7c9b544829fe426a420a432b92ffff00953d5d49",
       "theme": "light",
       "viewport": {
         "width": 390,
@@ -4341,7 +4356,7 @@
       "page": "Public index.html"
     },
     {
-      "file": "s136-public-mobile-light-features.png",
+      "file": "s137-public-mobile-light-features.png",
       "sha256": "073efdd13685d411643fe77bdf9bb07d9f4234f3434db3efc256bd16869419a8",
       "theme": "light",
       "viewport": {
@@ -4351,8 +4366,8 @@
       "page": "Public features.html"
     },
     {
-      "file": "s136-public-mobile-light-guides.png",
-      "sha256": "0512169bb7f1837ebea118f1e90fc3572b52120f46fc016f02ded98b217c545e",
+      "file": "s137-public-mobile-light-guides.png",
+      "sha256": "9c3126ab10150596cb5adfb5f52ac56fd6399a36057b6a40fb6cc84f035e8979",
       "theme": "light",
       "viewport": {
         "width": 390,
@@ -4361,7 +4376,7 @@
       "page": "Public guides.html"
     },
     {
-      "file": "s136-public-mobile-light-faq.png",
+      "file": "s137-public-mobile-light-faq.png",
       "sha256": "4348097cbe37e1f2f79eef67a53ccc003bfe116ca884d9c22b7de56f154f7bbd",
       "theme": "light",
       "viewport": {
@@ -4371,8 +4386,8 @@
       "page": "Public faq.html"
     },
     {
-      "file": "s136-public-mobile-light-about.png",
-      "sha256": "0dbbc3abcbffdca1f95f6562499ff4d3c4e3825daff3c06ec9abb7ea847b0aa9",
+      "file": "s137-public-mobile-light-about.png",
+      "sha256": "368aa436d699c93e337a8f9543ace97ee1a1ef5c525d19d013b058959298e086",
       "theme": "light",
       "viewport": {
         "width": 390,
@@ -4381,8 +4396,8 @@
       "page": "Public about.html"
     },
     {
-      "file": "s136-public-mobile-light-media.png",
-      "sha256": "fc6ab3036eec184badb308cb1c9149204bbad17e0a24ab815ab844eaa9350823",
+      "file": "s137-public-mobile-light-media.png",
+      "sha256": "c57e7a61167e3d370a48de9a72cce91b35c46fa67aec5dd5d4da9d56fe88e2ef",
       "theme": "light",
       "viewport": {
         "width": 390,
@@ -4391,8 +4406,8 @@
       "page": "Public media.html"
     },
     {
-      "file": "s136-public-mobile-light-status.png",
-      "sha256": "19a7a00beba48a3417f6451ef4cd30de0c269a95fecd5b6fae2d692f86376454",
+      "file": "s137-public-mobile-light-status.png",
+      "sha256": "b15bcb5a1f813289c8a792c78ae4688edacf47d2280b3a5ac00c41b616d58494",
       "theme": "light",
       "viewport": {
         "width": 390,
@@ -4401,8 +4416,8 @@
       "page": "Public status.html"
     },
     {
-      "file": "s136-public-mobile-light-status-archive.png",
-      "sha256": "e3365e1fb22212564feea1317f8857b92263fc0cdb68a3148f3ba045bbe93e58",
+      "file": "s137-public-mobile-light-status-archive.png",
+      "sha256": "75dc26806209c1dd42d10d483910dc00da3ea2811abc01caf7757881a77e8c36",
       "theme": "light",
       "viewport": {
         "width": 390,
@@ -4411,7 +4426,7 @@
       "page": "Public status-archive.html"
     },
     {
-      "file": "s136-public-mobile-light-stats.png",
+      "file": "s137-public-mobile-light-stats.png",
       "sha256": "c5e6085afc2454f9dd7d00f065466ea8c92b91d6897661a29db56db1ffc81a82",
       "theme": "light",
       "viewport": {
@@ -4421,7 +4436,7 @@
       "page": "Public stats.html"
     },
     {
-      "file": "s136-public-mobile-light-simulation.png",
+      "file": "s137-public-mobile-light-simulation.png",
       "sha256": "0df99be7e04788021894664bcbdff60e56ecf6539861bcb811245b1e30ced308",
       "theme": "light",
       "viewport": {
@@ -4431,7 +4446,7 @@
       "page": "Public simulation.html"
     },
     {
-      "file": "s136-public-mobile-light-privacy.png",
+      "file": "s137-public-mobile-light-privacy.png",
       "sha256": "4f992395dcbaff597fd17533c26fa67a1dfde9cb00786453f424967cd156b1e8",
       "theme": "light",
       "viewport": {
@@ -4441,7 +4456,7 @@
       "page": "Public privacy.html"
     },
     {
-      "file": "s136-public-mobile-light-terms.png",
+      "file": "s137-public-mobile-light-terms.png",
       "sha256": "a9a720955fe9186080d9e37c1219ddec4b3b078675e3afe14df9afb53dc08b05",
       "theme": "light",
       "viewport": {
@@ -4451,7 +4466,7 @@
       "page": "Public terms.html"
     },
     {
-      "file": "s136-public-mobile-light-help.png",
+      "file": "s137-public-mobile-light-help.png",
       "sha256": "d538439f643059f0effdcc325e565e2c9cd6a17b5c90ca517fd77289b9e2ee91",
       "theme": "light",
       "viewport": {
@@ -4465,20 +4480,21 @@
     "renderedPixelsReviewed": true,
     "reviewer": "session-agent",
     "findings": [
-      "All 210 captures inspected through 14 hash-bound contact sheets (15 per sheet, top 340 px of each at reduced scale). Three touched public pages inspected at full resolution: Help desktop light, Help mobile dark, Terms desktop light.",
-      "Contact-sheet scale establishes layout, theme parity and framing only. Small text outside the three full-resolution pages is not claimed individually legible, and no independent second reviewer took part this session.",
-      "New Help page, the added Terms sections, the dated Privacy and Terms headers and the twelve-link footer render without overflow or clipping in both themes at desktop and phone widths.",
-      "Nonblocking: the first-weeks check-in still titles itself \"Private playtest check-in\" with Clarity, Agency and Pace labels; only its option wording changed this session.",
-      "Nonblocking, unchanged from S135: the phone Architect Cut excerpt starts mid-panel and does not prove full modal framing."
+      "All 210 captures inspected through 14 hash-bound contact sheets (15 per sheet, top 340 px of each at reduced scale). The start page inspected at full length in desktop light and phone dark.",
+      "Start page: the three presets, the team picker with Create League, and one closed \"More ways to start\" row render without overflow at desktop and phone widths in both themes.",
+      "Contact-sheet scale establishes layout, theme parity and framing only. Small text is not claimed individually legible.",
+      "Not in the fixture set, so not reviewed as captured pixels: the Plays Like section of the player card, the opened More ways to start disclosure, the scout-read column on the draft board and the Luck Report card. The first two were exercised by passing browser tests; the last two by unit tests only.",
+      "Light-theme text fix (removed fixed colours) checked by a computed contrast test, not by a capture of each affected panel.",
+      "Nonblocking, unchanged: the first-weeks check-in still titles itself \"Private playtest check-in\" with Clarity, Agency and Pace labels."
     ],
     "fixesApplied": [
-      "No UI fix followed from this review. Session UI changes: Help page, Terms and Privacy sections, footer links, top-bar and Settings wording, saved leagues first for returning players."
+      "No UI fix followed from this review."
     ],
     "blockingDefectsOpen": 0,
-    "reviewedAt": "2026-12-08T13:58:14.236Z",
+    "reviewedAt": "2026-12-08T21:01:50.297Z",
     "evidence": [
-      ".cache/s136-review-sheets.json"
+      ".cache/s137-review-sheets.json"
     ],
-    "scope": "Rendered fixture and public-page review for the exact candidate. No numeric contrast, field performance, retention, keyboard or played-season inference. The returning-player landing order is not among the captured states."
+    "scope": "Rendered fixture and public-page review for the exact candidate. No field performance, retention, keyboard or played-season inference."
   }
 }

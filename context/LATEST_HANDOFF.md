@@ -1,36 +1,43 @@
-# Latest Handoff — Session 136 → Session 137
+# Latest Handoff — Session 137 → Session 138
 
 ## Where We Left Off
 
-Session Intent: audit the whole project, implement the approved 22-item plan in order, then close out, push main and fully deploy. Outcome: Partial — 11 of 22 items shipped (2 full, 9 reduced), 2 dropped on corrected premises, 9 deferred. Deploy: staging and production at a232b7993b14b5be37acbd345c40f0bacc589ffe / 95003f7963daa6e9c445e273ae86c46437dff3a3528d0516985451ffc862d3f0, backend at the same source.
+Session Intent: implement the full S136 plan in order, then close out, push main and fully deploy. Outcome: Partial — S137 finished or advanced nine more items; the plan stands at 5 full, 13 reduced, 2 dropped on corrected premises, 2 deferred. Deploy: staging and production at 2754047c361308b7ffbf0e8c30ea2f516d78423b / 3d2e19b51fdb0399707586e2f3279ad0251412430bf2dc4e19e0a6aaa52f1d2a, backend at the same source.
 
 ## What Shipped
 
-- Help page at /help: lost saves, private windows, full storage, moving devices, slow simulation, shortcuts, accessibility, credits. Registered in the build, footer manifest (12 links), sitemap, share cards, llms.txt and agents.json.
-- Terms: saves, as-is, fair-use and changes sections. Privacy: children section and the per-address Census ceiling. Both are new legal wording and need a founder read.
-- Community service: createPulseBudget gives each address a daily budget per Census metric (4x the per-update cap, floor 48), so one address can add at most 120 forged titles a day instead of 43,200. Exhausted budgets answer 202 and count nothing.
-- Gist sync accepts only a single path segment as a Gist ID (or a pasted gist URL) before any request carries the token.
-- test/html-sink-ratchet.test.js pins unescaped innerHTML writes at 223.
-- check-public-truth reads the release-note ledger in both formats again; an unreadable ledger now fails instead of skipping.
-- Canonical, og:url and breadcrumb addresses use clean URLs. Game page has a title and noindex. Designer wording replaced in Settings, the top bar and the feedback options.
-- Returning players see Saved Leagues directly under the hero. The update notice stays on screen with a Reload button.
-- ops/read-feedback.mjs lists stored feedback notes read-only.
-- reconcile-staging-authority stores the artifact digest and file count, not the 466-entry file list.
+- Today's League: public/lib/weeklyChallenge.js dailyChallenge(), own seed namespace, link ?challenge=daily, button on the start page. Not scored; no shared board.
+- Start page: scenarios, daily league, weekly challenge and friend code sit in one "More ways to start" disclosure (#moreWaysToStart). A challenge link or code opens it. Four browser specs open it first.
+- Player card: src/engine/playerComparables.js, up to three same-position players by overall, age, archetype and weight. Potential and scouting are never inputs (negative control). Prospects get none.
+- Draft board: scoutSplit() gives each prospect a 4, 6 or 8 point band from id and year only; scoutedPotential draws inside that band. SCOUTED_POTENTIAL_FOG is now ±8 with bands [4, 6, 8]; the average band is still 6.
+- Season review: src/engine/seasonLuck.js, expected wins from points (exponent 2.37) scaled so the league's expected wins sum to the wins played, plus the one-score record. Fed from team.season.weekResults because the game archive is capped at 272 games and loses week 1 once the playoffs are added. The what-if card now calls GET /api/what-if-replay; before this it read state nothing wrote.
+- CPU trades: weekly window weeks 2-10 (max 7), offseason window (max 4, each club once) after free agency. Measured 9.7-10.3 a season over three seeds and three seasons.
+- News: src/engine/newsVoice.js, four or more seeded phrasings per story kind; the untrue "division leader" wording is gone.
+- Service worker: no skipWaiting on install; SKIP_WAITING message from the Reload button or from a page load that finds a build waiting; precache is cache-only and never rewritten; other files network-first with an offline copy in a separate runtime cache. Chrome sometimes never activates the waiting worker, so the snippet unregisters and reloads if controllerchange is not seen in 2.5 s. Live two-build check: 4 of 4 runs end on the new build with one extra reload.
+- Styles: --text, --fg, --bg2, --bg3 removed (near-white text and near-black fills on light-theme panels); global prefers-reduced-motion rule.
+- Agents: ops/agent-play.mjs MCP stdio server (npm run agent), documented in llms.txt and agents.json.
+- Public release note added to status.html.
 
 ## Acceptance and Exact Release
 
-Local: public-truth gate OK (193 surfaces), boot budget 635,322/730,000, runtime shard 1,393/1,393, studio shard 495/495 before the audit record changed and 494/495 after (the one failure is a 15-second spawn timeout in test/responsive-evidence-shards.test.js on a loaded machine; hosted studio gate passed). The local core shard was cut off by a low-memory stop; hosted core passed.
+Local: studio shard 506/506 on 8b888c63; golden master 15/15, offseason-calendar 23/23, trade-market and injury-clock 10/10, theme-motion 3/3, four motion browser specs 16/16 on the released tree; the runtime, core, long and realism shards were not re-run locally on the released commit.
 
-Hosted at a232b7993b14b5be37acbd345c40f0bacc589ffe: CI run 48057649326 11/11, Deploy Pages 48057950018 14/14, Deploy Backend 48057956854 7/7. Staging provenance 14/14, production provenance 10/10, backend health reports the source and schema 4. 327 responsive records and 52 public captures; 210 bound captures reviewed on 14 contact sheets plus three pages at full size, no blocking defect. Release authority verified; doctor 0 failing.
+Hosted at 2754047c361308b7ffbf0e8c30ea2f516d78423b: CI run 48146419385, Deploy Pages 48160507207, Deploy Backend 48160515797. Staging and production provenance verified against static/deploy-manifest.json; release authority reconciled; doctor run.
 
-First candidate 8212218d: CI run 48042462059 failed 26 browser tests. Cause: eight specs clicked the first .setup-details-toggle, and with saves on the shared test server Saved Leagues is now first. Its backend deploy refused on the failed CI and its promotion was cancelled. Nothing from it reached production except through a232b799.
+Three earlier candidates were rejected by hosted gates and never promoted: 516b7159 (route contract session, unsafe spawn import, a retired word in player copy), 8b888c63 (the new trade market moved an injured player; the reduce-motion rule left a near-zero transition on every element; golden master not regenerated) and 1508f0ba (one expiry test skipped the medical step the game takes first). Each was fixed at the cause: injured players are excluded from CPU swaps, transitions are switched off outright under reduce-motion, the golden master is versioned as s137-v10 with v9 frozen.
 
 ## Operational Boundaries and Next Work
 
-Not done from the plan: single-sourcing repeated site copy, collapsing the seven start paths, a tokenless device transfer, service-worker takeover control, the least-privilege database role on the host, and items 5-6, 8-13, 18 and 22. Bot checks stay off because the privacy notice says they are off; turning them on is a founder decision.
+Not done from the plan: career calibration (item 6, needs a quiet 24-season window before and after); a shared daily board (needs a server table); the breakpoint scale and inline-style tokens (item 11); voice for the press conference and the Advisor (item 12); single-sourcing the remaining repeated site copy (item 1); a tokenless device transfer (item 7, storing saves on a server contradicts the privacy notice, founder decision); the least-privilege database role on the host.
 
-Dropped on corrected premises: the depth chart is already a Team workspace mode, the Trade Block sits beside its Block action on purpose, and Sim-Watch already draws a live field and drive chart.
+Known and unchanged: league.gameArchive keeps 272 games, so week 1 box scores drop out once the playoffs are stored.
 
-CDR reviewed — no new creative direction this session. No launch or lifecycle change. Founder-run: email delivery check, the consent decision for default-on counters, the monetization decision, founder-go.
+CDR reviewed — no new creative direction this session. No launch or lifecycle change.
 
-Prior session narrative retained verbatim in context/archive/LATEST_HANDOFF_BEFORE_S136.md.
+Founder-run, in order:
+1. Read the Terms and Privacy wording added in S136.
+2. Decide: bot checks on Census posts (privacy notice says off), consent for default-on counters in the EU, monetization.
+3. Verify email delivery end to end.
+4. node scripts/set-vault-status.mjs --apply --founder-go (only after 1-3).
+
+Prior session narrative retained verbatim in context/archive/LATEST_HANDOFF_BEFORE_S137.md.

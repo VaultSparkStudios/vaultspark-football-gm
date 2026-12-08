@@ -1,3 +1,8 @@
+Overall status: S137 plan at 5 full, 13 reduced, 2 dropped on corrected premises, 2 deferred; released at 2754047c/3d2e19b5 on staging, production and backend. docs/AUDIT_2026-12-08_SESSION136.json.
+Last reviewed: 2026-12-08
+
+<!-- Earlier summaries and entries below are retained verbatim as history. -->
+
 Overall status: S136 eleven of 22 audit items released at a232/9500 on staging, production and backend; nine deferred, two dropped on corrected premises. docs/AUDIT_2026-12-08_SESSION136.json.
 Last reviewed: 2026-12-08
 
@@ -19,20 +24,6 @@ Last reviewed: 2026-12-02
 Overall status: S133 audit outcomes (16 of 16 shipped), the independent-review fixes, the second and third waves, the measurables glossary and the third-wave review fixes, and the matching frontend/API release are verified at aa2eaffc; the About & Press fold, the pre-setup sharing offer and the injury-by-frame measurement are verified at f58cb3af. Census uptake, player response, launch and adoption outcomes remain unmeasured.
 Last reviewed: 2026-11-24
 Public-safe summary only. Sensitive verification notes are maintained privately.
-
-## 2026-10-29 — Session 127 — Separate accepted technical release from finalization
-
-Two selected outcomes independently reviewed. Exact committed source has native Studio398/398 and hosted CI7/7. Staging and production each have four desktop/mobile dark/light worker journeys,24 independently reviewed captures, native provenance14/14 and unchanged five-run performance checks on both profiles. Actual matching API image is running, database ready, existing database/routing preserved, prior source/image and frontend deployment retained for rollback. Final visual84 preserves baseline/local/hosted source boundaries and documented capture limits. Counts have separate scopes and are not summed. No real-player outcome, restore drill or public launch approval is claimed.
-
-Exact technical source `8ab05e49d658e512e03614bd5cc12f6f85a5a75f`; artifact `9cfe2f0b43148d5c4ba05fa80d92e6a6b3872428cd5290f639b801abf76f7cb2`; reports/s127-release-acceptance.json. The84 selected images preserve baseline12, local-C1 24, staging24 and production24 boundaries. Runtime exceptions are established by their repro report, not inferred from a stale screenshot. Sticky-header cropping and transient cache-notice overlap remain explicit limits. Aggregate application cases, real-player outcomes and broad launch readiness remain unmeasured. Final exact staged closing-metadata Studio acceptance, final staged security/supply-chain checks, containing metadata commit/push/readback, actual signed impact and owned process/worktree/lock cleanup remain required. This checkpoint does not prove final publication, full arc or native goal completion.
-
-## 2026-10-29 — Session 127 — Verified finalization checkpoint
-
-Two selected outcomes. Exact-source hosted CI7/7, source Studio398/398 and corrected closing-metadata Studio398/398 are separate checks, never an aggregate application case count. Staging and production each have four desktop/mobile dark/light actual worker journeys,24 independently reviewed captures, native provenance14/14 and five-run performance on both profiles. Matching API image/database readiness and existing database/routing preservation are accepted by reports/s127-release-acceptance.json. Final visual84 retains baseline12/local-C1 24/staging24/production24 scopes and capture limitations. No real-player outcome, restore drill, broad launch readiness or lifecycle transition is inferred.
-
-The corrected closing metadata passed the unchanged native Studio suite398/398 at staged tree 150020108b8857ad084b5ac15661097c3d896225; the first397/398 failure remains preserved as reports/s127-final-metadata-attempt1.json. First containing metadata commit a533a31b32c7d8f7e463abceff7ef8d07270ba2a was pushed and read back. Signed impact 01K63134KU7A5F6CF32DD300EC was shipped and HMAC verified; recipient adoption is not asserted. The owned verification checkout was removed with evidence preserved, and actual owned-job census found zero running. This is verified finalization for the same S127, not a new session or additional product delivery. Before native goal completion verify the final containing receipt commit on remote main, exact ancestor receipt bytes and current canonical derived surfaces in a clean project worktree with zero owned transient jobs; then release ONLY the original goal-bound S127 lock (start 2026-10-29T02:12:39.579Z, startHead ba3a126cd2ceaa2a1f95c972fc4898ece55ffefd). This receipt cannot attest to its own containing publication or lock release.
-
-The prior source398, failed metadata397/398 and corrected metadata398/398 remain separately attributed. Earlier pending statements are historical checkpoints. Completion: reports/s127-closeout-completion.json.
 
 ## 2026-10-29 — Session 128 — Candidate and evidence boundaries
 
@@ -129,6 +120,14 @@ Closing-record correction: the first closing Studio run was484/487 (three record
 Verified: exact a232b7993b14b5be37acbd345c40f0bacc589ffe / 95003f7963daa6e9c445e273ae86c46437dff3a3528d0516985451ffc862d3f0 on staging 14/14 and production 10/10, backend source match with schema 4, CI 11/11, Deploy Pages 14/14, Deploy Backend 7/7, release authority verified, doctor 0 failing. Local runtime 1,393/1,393 and studio 495/495 (pre-record) are separate scopes; the local core shard did not finish and is covered only by the hosted gate.
 
 Not verified: the full 22-item plan (11 shipped, 9 of those reduced); player-facing effect of any change; the returning-player landing order in captured evidence; small text on contact sheets; any independent second review of the visuals or the diff. The first candidate 8212218d failed CI and is recorded as such. The new Terms and Privacy wording has had no legal or founder review. Launch remains on hold for the three founder-run items.
+
+## 2026-12-08 — Session 137 — Remaining plan items and exact release
+
+Verified: exact 2754047c361308b7ffbf0e8c30ea2f516d78423b / 3d2e19b51fdb0399707586e2f3279ad0251412430bf2dc4e19e0a6aaa52f1d2a on staging and production, backend source match, CI run 48146419385, Deploy Pages 48160507207, Deploy Backend 48160515797. Local: studio shard 506/506 on 8b888c63; golden master 15/15, offseason-calendar 23/23, trade-market and injury-clock 10/10, theme-motion 3/3, four motion browser specs 16/16 on the released tree; the runtime, core, long and realism shards were not re-run locally on the released commit. CPU trade volume measured at 9.7-10.3 a season over three seeds and three seasons. Service-worker hand-over observed in Chrome with two builds, 4 of 4 runs.
+
+Three earlier candidates (516b7159, 8b888c63, 1508f0ba) failed hosted gates and were not promoted. The golden master was regenerated as s137-v10 for the intentional league change; v9 is frozen by hash.
+
+Not verified: a complete local run of every shard on the released commit (hosted CI is the full receipt); the full 22-item plan (13 items are reduced in scope and 2 deferred); any player-facing effect; the effect of the busier trade market on long-run league balance beyond three seasons; the 24-season realism window after the scout-split and trade changes; the service-worker hand-over in Firefox or Safari; the season review cards in a browser at season end (unit-tested and route-tested only); any independent review of the diff. No baseline trade count was re-measured this session: the old ceiling of four a season is the old code's own constant. Launch remains on hold for the founder-run items.
 
 <!-- ledger-roll:pointer -->
 ---

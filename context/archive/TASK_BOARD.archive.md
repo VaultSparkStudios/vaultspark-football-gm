@@ -2,6 +2,18 @@
 
 Append-only archive of entries rolled out of the live ledger. Verbatim; newest first. See `context/TASK_BOARD.md` for the working set.
 
+## S127 Wave status
+
+- [x] Wave 1 — Fresh native goal S127 binding, startup checks, nine-axis audit and pre-edit admission. Startup held-source-absent and missing-helper limits remain recorded.
+- [x] Wave 2 — Both selected recovery outcomes independently reviewed; scoped focused/local browser evidence remains distinct from exact release proof.
+- [x] Wave 3 — Exact source CI7, source Studio398, staging and production frontend/API technical release accepted at 8ab05e49d658e512e03614bd5cc12f6f85a5a75f; reports/s127-release-acceptance.json.
+- [x] Wave 4 — Ordered records, corrected exact metadata398, first containing publication/readback, signed impact and owned cleanup verified; reports/s127-closeout-completion.json. Final containing receipt publication/readback and ONLY original bound S127 lock release remain native completion guards.
+
+## S127 future discipline — unselected follow-ups
+
+- [ ] [SIL:127] Future discipline: when changing a recovery runway, test mixed or future dates, inherited full storage and acknowledged worker failures together before declaring retention safe.
+- [ ] [SIL:127] Future discipline: verify each named mobile capture contains its target headings/actions before cutting a candidate, and preserve transient overlay and failed-fixture evidence instead of silently replacing it.
+
 ## S126 Wave status
 
 - [x] Wave 1 — Fresh startup, goal/session binding, nine-axis audit, pending admission and pre-implementation premise timing.

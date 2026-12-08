@@ -1,14 +1,14 @@
 <!-- generated-by: scripts/render-startup-brief.mjs v3.1 -->
-<!-- generated-at: 2026-12-08 (Session 136 closeout) -->
+<!-- generated-at: 2026-12-08 (Session 137 closeout) -->
 <!-- fast-boot-valid-until: next session if within 24h -->
 <!-- brief-coherent: true -->
 <!-- lifecycle-authority-fingerprint: 06c3f662e849c4b7 -->
 <!-- genius-authority-fingerprint: 5573a550386571eb -->
-<!-- session-authority: committed=S136 · SIL=S136 · status=S136 · handoff=S136; divergent=false -->
+<!-- session-authority: committed=S137 · SIL=S137 · status=S137 · handoff=S137; divergent=false -->
 
 # Startup Brief — Franchise Architect: Football
 
-> **Fast-boot brief** — generated at Session 136 closeout · 2026-12-08.
+> **Fast-boot brief** — generated at Session 137 closeout · 2026-12-08.
 > Valid for next session if started within 24h. For sessions >24h later, load context files fresh (start.md §3).
 
 ---
@@ -17,14 +17,14 @@
 ╔════════════════════════════════════════════════════════════════╗
 ║  🎮 FRANCHISE ARCHITECT: FOOTBALL                                ║
 ║  game · deployed/public-unlaunched · FORGE                       ║
-║  Session 137 · 2026-12-08 · BUILDER MODE                         ║
+║  Session 138 · 2026-12-08 · BUILDER MODE                         ║
 ║  Owner: VaultSpark Studios                                       ║
 ╚════════════════════════════════════════════════════════════════╝
 
-╔══ LAST SESSION (S136) - WHAT SHIPPED ══════════════════════════╗
-║  S136: whole-project audit (22 items); 11 released, 9 deferred,  ║
+╔══ LAST SESSION (S137) - WHAT SHIPPED ══════════════════════════╗
+║  S137: nine more 22-item plan items finished or advanced (daily  ║
 ║  Tests Unverified for this session                               ║
-║  Deploy 10/10                                                    ║
+║  Deploy —                                                        ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ WHERE TO TEST · Franchise Architect: Football ═══════════════╗
@@ -34,53 +34,53 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ PROJECT PROFILE ═════════════════════════════════════════════╗
-║  Profile · game · cache stale 5d · refresh required              ║
+║  Profile · game · cache stale 6d · refresh required              ║
 ║  ✓ Lifecycle authority · local FORGE · registry FORGE            ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ SCORE ═══════════════════════════════════════════════════════╗
 ║                                                                  ║
-║    618/1000   ██████████████░░░░░░░░░░   62%                     ║
-║    SIL v3.0  ·  Avg3: 615.7  ·  Velocity 11→                     ║
+║    638/1000   ███████████████░░░░░░░░░   64%                     ║
+║    SIL v3.0  ·  Avg3: 624.3  ·  Velocity 9→                      ║
 ║    Active 0d · closeout 0d · source: newest SIL/status/handoff   ║
 ║    Trend  ▁▁▁▁▁  →  (last 5 sessions)                            ║
 ║                                                                  ║
 ║    Category         Score  Bar        Spark   Δ                  ║
 ║    ─────────────── ────── ────────── ──────── ─                  ║
-║    Dev Health        86    █████████░  ▇▇       →                ║
-║    Alignment         88    █████████░  ▇▇       →                ║
-║    Momentum          84    ████████░░  ▆▆       →                ║
-║    Engagement        68    ███████░░░  ▅▅       →                ║
-║    Process Qual      58    ██████░░░░  ▅▅       →                ║
+║    Dev Health        86    █████████░  ▇▇▇      →                ║
+║    Alignment         90    █████████░  ▇▇▇      →                ║
+║    Momentum          88    █████████░  ▆▆▇      →                ║
+║    Engagement        72    ███████░░░  ▅▅▆      →                ║
+║    Process Qual      62    ██████░░░░  ▅▅▅      →                ║
 ║    Coherence         60    ██████░░░░  ········ →                ║
 ║    Security          80    ████████░░  ········ →                ║
-║    Ecosystem         20    ██░░░░░░░░  ········ →                ║
+║    Ecosystem         24    ██░░░░░░░░  ········ →                ║
 ║    Capital            0    ░░░░░░░░░░  ········ →                ║
-║    Automation        74    ███████░░░  ········ →                ║
+║    Automation        76    ████████░░  ········ →                ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
-╔══ WHERE WE LEFT OFF  ·  Session 136 ═══════════════════════════╗
-║  Shipped:  S136: 11 of 22 audit items released at a232/9500 on   ║
+╔══ WHERE WE LEFT OFF  ·  Session 137 ═══════════════════════════╗
+║  Shipped:  S137: 22-item plan at 5 full, 13 reduced, 2 dropped,  ║
 ║  Tests: Unverified for this session                              ║
-║  Deploy: Exact a232/9500 staging, production and backend (schem  ║
+║  Deploy: Exact 2754047c/3d2e19b5 staging, production and backen  ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ CONTEXT METER ═══════════════════════════════════════════════╗
 ║  ✓  ░░░░░░░░░░░░░░░░░░░░░░░░    2% used                          ║
-║     3,073 / 200,000 tok  ·  unknown/default  ·  heuristic        ║
-║     ~1,537 tok/turn  ·  cache 50%  ·  117 turns to compact       ║
+║     3,076 / 200,000 tok  ·  unknown/default  ·  heuristic        ║
+║     ~1,538 tok/turn  ·  cache 50%  ·  117 turns to compact       ║
 ║     Verdict: CONTINUE                                            ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ SIGNALS ═════════════════════════════════════════════════════╗
 ║  ⚠ Tests STALE · current unverified; historical 441/441          ║
 ║  (2026-11-13)                                                    ║
-║  ✓  Velocity      11   ·  Debt: ↑                                ║
+║  ✓  Velocity      9   ·  Debt: ↑                                 ║
 ║  ⚠  Runway        not tracked                                    ║
 ║  ✓  Context age   0d                                             ║
 ║  ✓  IGNIS         42204 FORGE  ·  6d old                         ║
-║  ⛔  Truth         S136 eleven of 22 audit items released at a23  ║
+║  ⛔  Truth         S137 plan at 5 full, 13 reduced, 2 dropped on  ║
 ║  ✓  Compliance   37/37 (100%) · status source                    ║
 ║  ✓  Genome dims   all stable  (0/25)                             ║
 ║  ✓  Entropy       0.177  (healthy)                               ║
@@ -89,7 +89,7 @@
 ║  ✓  Templates     v3.3 aligned                                   ║
 ║  —  Revenue sig.  prelaunch · not applicable                     ║
 ║  ✓  Deploy gaps   no gaps (run: ops deploy-gaps)                 ║
-║  ⛔  Doctor        9/12 (75%)  ·  3 failing                       ║
+║  ✓  Doctor        12/12 (100%)  ·  2026-12-08  ✓                 ║
 ║  ✓  Cost          Max flat-rate · $0.14/7d notional · no alarm   ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -107,14 +107,14 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ MOMENTUM METER ══════════════════════════════════════════════╗
-║  Velocity:   ▁▁▁▁▁  11→  (last 5 sessions)                       ║
-║  Intent:     60% achieved last 5                                 ║
+║  Velocity:   ▁▁▁▁▁  9→  (last 5 sessions)                        ║
+║  Intent:     40% achieved last 5                                 ║
 ║  Streak:     — (last intent not achieved)                        ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ SIL FORECAST (next session) ═════════════════════════════════╗
-║  Projected:  617/1000  (↓1 vs current 618)                       ║
-║  At-risk:    Process Quality Δ-4                                 ║
+║  Projected:  647/1000  (↑9 vs current 638)                       ║
+║  All categories forecast stable or rising.                       ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ GENIUS HIT LIST ═════════════════════════════════════════════╗
@@ -141,5 +141,5 @@
 
 ---
 
-*Generated by `scripts/render-startup-brief.mjs v3.1` · Session 136 closeout · 2026-12-08*
+*Generated by `scripts/render-startup-brief.mjs v3.1` · Session 137 closeout · 2026-12-08*
 *Run `node scripts/ops.mjs doctor` for live health check · `node scripts/ops.mjs genius-list` to refresh hit list*

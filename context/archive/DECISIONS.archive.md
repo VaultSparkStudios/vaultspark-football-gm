@@ -1701,3 +1701,29 @@ Exact technical release is accepted by reports/s126-c2-release-acceptance.json; 
 Final closing metadata passed the full unchanged native Studio suite (398/398) on staged tree 5fffb3f7898640997bd3ef376d6c23a00d709376. First containing metadata commit 463f686e3db270435bc24a1f5f859ed7b5121a4b was pushed and read back. Signed impact 01K62HHV1K620ABDCA3702225A was persisted and verified; delivery is not adoption. The owned verification checkout was removed after preserving its evidence; owned native job census found zero running. Final containing receipt publication and original-lock release are enforced post-publication guards. Independent launch holds remain in force.
 
 Proof: reports/s126-c2-closeout-completion.json. SIL remains532/1000; selected outcome count remains3.
+
+## 2026-10-29 — Session 127 — Recovery authority and validated optional progress
+
+Apply the restored dashboard from the response state rather than passing its envelope into browser authority. Rewind retention belongs to the runtime storage writer, including acknowledged worker writes; preflight and bounded quota retry preserve a usable recent recovery point. Missing dates require a total ordering and newly written checkpoints must survive inherited future dates.
+
+Validate optional First Season Contract records, recognized boolean action marks and consistent five-row finalizations before rendering. Derive totals/verdicts from accepted rows while preserving legitimate legacy completion conventions and tab-only progress. No identity/trust/data-handling, rights/license, spending or lifecycle policy change is made.
+
+Technical release is accepted by reports/s127-release-acceptance.json; source398/398 is not closing-metadata acceptance. Baseline/runtime and selected pixel scopes retain their original boundaries and capture limitations. Final exact staged closing-metadata Studio acceptance, final staged security/supply-chain checks, containing metadata commit/push/readback, actual signed impact and owned process/worktree/lock cleanup remain required. This checkpoint does not prove final publication, full arc or native goal completion.
+
+
+### S127 closeout review corrections
+
+Independent final review found stale current deployment/truth labels inherited from older sessions; current projections now use the actual S127 accepted release while finalization stays pending. A working-tree public-path scan found a local path inside native renderer stdout; its original bytes and nonpassing scan are preserved privately, and the public render receipt retains stdout hashes instead. No detector rule, source test, release threshold or prior ledger entry was changed.
+
+
+### S127 metadata acceptance correction
+
+The first exact closing-metadata Studio run passed397/398 and failed the mandatory explicit SIL intent-disposition check. Its full report, log, patch and generated overlay remain preserved as attempt1. Append a truthful Partial checkpoint while finalization is pending; keep the existing score/history intact. Remove the generated impact brief extra EOF blank, then retest the corrected staged tree with the unchanged full native suite. No test or gate is relaxed.
+
+## 2026-10-29 — Session 127 — Verified finalization checkpoint
+
+Preserve the executed first397/398 metadata failure and its truthful Partial intent checkpoint. Record verified finalization as an additional append-only scored entry for the SAME S127; do not rewrite history, increment session identity, count two more outcomes or change the reviewed536assessment.
+
+The corrected closing metadata passed the unchanged native Studio suite398/398 at staged tree 150020108b8857ad084b5ac15661097c3d896225; the first397/398 failure remains preserved as reports/s127-final-metadata-attempt1.json. First containing metadata commit a533a31b32c7d8f7e463abceff7ef8d07270ba2a was pushed and read back. Signed impact 01K63134KU7A5F6CF32DD300EC was shipped and HMAC verified; recipient adoption is not asserted. The owned verification checkout was removed with evidence preserved, and actual owned-job census found zero running. This is verified finalization for the same S127, not a new session or additional product delivery. Before native goal completion verify the final containing receipt commit on remote main, exact ancestor receipt bytes and current canonical derived surfaces in a clean project worktree with zero owned transient jobs; then release ONLY the original goal-bound S127 lock (start 2026-10-29T02:12:39.579Z, startHead ba3a126cd2ceaa2a1f95c972fc4898ece55ffefd). This receipt cannot attest to its own containing publication or lock release.
+
+No new creative, licensing, security-policy, lifecycle or launch decision is made.

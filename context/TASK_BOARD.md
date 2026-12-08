@@ -1,3 +1,24 @@
+## S137 Wave status
+
+Session Intent: implement the rest of the S136 plan, close out, push main, fully deploy.
+
+- [x] Wave 1 — Start gates; daily league, agent-play server, news voice.
+- [x] Wave 2 — Comparables, scout split, luck report, trade market measured, start-page disclosure, service worker, theme and motion fixes.
+- [x] Wave 3 — Candidate 2754047c through CI, staging, production and backend; release authority reconciled.
+- [x] Wave 4 — Ordered write-back, audit dispositions, closeout commit and push.
+
+## S137 carried work — from docs/AUDIT_2026-12-08_SESSION136.json
+
+- [ ] [S137] Career calibration (QB interceptions and rushing, defensive tackles, 85+ inflation) with a quiet-CPU 24-season window before and after.
+- [ ] [S137] Shared daily board on the community service (new table, same abuse bounds as the Census).
+- [ ] [S137] Breakpoint scale (16 distinct widths today) and tokens for game.html inline styles.
+- [ ] [S137] Seeded voice for the press conference and the Advisor.
+- [ ] [S137] Single-source the remaining repeated site copy into public/content/claims.json.
+- [ ] [S137] Raise or page league.gameArchive so a season's week 1 box scores survive the playoffs.
+- [ ] [S137] Find what keeps Chrome from activating a waiting service worker; the unregister fallback covers it meanwhile.
+- [ ] [S137] Apply ops/sql/community-least-privilege.sql on the backend host.
+- [ ] [HUMAN] Read the Terms and Privacy wording; decide bot checks, default-on counter consent, monetization and whether saves may be stored server-side for a device transfer; verify email delivery; founder-go.
+
 ## S136 Wave status
 
 Session Intent: whole-project audit, implement the 22-item plan in order, close out, push main, fully deploy.
@@ -166,18 +187,6 @@ Session Intent: Complete five selected improvements, their authorized technical 
 
 - [ ] [SIL:128] Future discipline — unselected; current arc unauthorized: Future discipline: cache admission tests must prove identity-only or whitespace payloads cannot reserve a real source event ID; then verify the next authoritative action.
 - [ ] [SIL:128] Future discipline — unselected; current arc unauthorized: Future discipline: before cutting a candidate, reconcile selected code tests, visible mobile target states and every source/artifact-bound receipt; preserve failed candidates and cancelled jobs as historical.
-
-## S127 Wave status
-
-- [x] Wave 1 — Fresh native goal S127 binding, startup checks, nine-axis audit and pre-edit admission. Startup held-source-absent and missing-helper limits remain recorded.
-- [x] Wave 2 — Both selected recovery outcomes independently reviewed; scoped focused/local browser evidence remains distinct from exact release proof.
-- [x] Wave 3 — Exact source CI7, source Studio398, staging and production frontend/API technical release accepted at 8ab05e49d658e512e03614bd5cc12f6f85a5a75f; reports/s127-release-acceptance.json.
-- [x] Wave 4 — Ordered records, corrected exact metadata398, first containing publication/readback, signed impact and owned cleanup verified; reports/s127-closeout-completion.json. Final containing receipt publication/readback and ONLY original bound S127 lock release remain native completion guards.
-
-## S127 future discipline — unselected follow-ups
-
-- [ ] [SIL:127] Future discipline: when changing a recovery runway, test mixed or future dates, inherited full storage and acknowledged worker failures together before declaring retention safe.
-- [ ] [SIL:127] Future discipline: verify each named mobile capture contains its target headings/actions before cutting a candidate, and preserve transient overlay and failed-fixture evidence instead of silently replacing it.
 
 <!-- ledger-roll:pointer -->
 ---
