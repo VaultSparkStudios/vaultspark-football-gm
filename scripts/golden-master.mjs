@@ -50,7 +50,12 @@ export const S133_V8_GOLDEN_MASTER_FIXTURE = path.join(ROOT, "test", "fixtures",
 // S133 (second wave): aging by frame. A veteran heavy for his position whose
 // ratings fell moves one point of the fall from strength to speed (zero-sum,
 // no random draw). Only offseason progression and what follows it move.
-export const GOLDEN_MASTER_FIXTURE = path.join(ROOT, "test", "fixtures", "football-golden-master.s133-v9.json");
+export const S133_V9_GOLDEN_MASTER_FIXTURE = path.join(ROOT, "test", "fixtures", "football-golden-master.s133-v9.json");
+// S137: a livelier league. Rival clubs trade every week to the deadline and
+// again in the offseason (never an injured player), and each draft prospect's
+// public potential read is drawn inside his own scout-split band (4, 6 or 8),
+// which the rival draft boards read. Results move from the first trade on.
+export const GOLDEN_MASTER_FIXTURE = path.join(ROOT, "test", "fixtures", "football-golden-master.s137-v10.json");
 export const GOLDEN_MASTER_SCENARIOS = Object.freeze([
   Object.freeze({ id: "drive-20260306-BUF", seed: 20260306, mode: "drive", controlledTeamId: "BUF", seasons: 3 }),
   Object.freeze({ id: "play-4113-CHI", seed: 4113, mode: "play", controlledTeamId: "CHI", seasons: 3 })

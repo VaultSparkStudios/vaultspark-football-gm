@@ -138,3 +138,18 @@ test("the offseason window deals only in the offseason, at most four swaps, a cl
   assert.equal(session.league.newsFeed.filter((entry) => entry.details?.kind === "cpu-trade-market-offseason").length, swaps.length);
   assert.deepEqual(runCpuOffseasonTradeMarket(control).map((swap) => swap.players), swaps.map((swap) => swap.players), "matched seeds make the same deals");
 });
+
+test("S137: the market never moves a player who is injured", () => {
+  const session = create();
+  const control = create();
+  session.phase = control.phase = "regular-season";
+  session.currentWeek = control.currentWeek = 3;
+  const baseline = runCpuTradeMarket(control);
+  assert.ok(baseline, "the matched league makes a swap");
+  const moved = new Set(baseline.players);
+  // NEGATIVE CONTROL: injure exactly the players the healthy league would trade.
+  for (const player of session.league.players) if (moved.has(player.name)) player.injury = { type: "Out 2-3W", weeksRemaining: 2 };
+  const result = runCpuTradeMarket(session);
+  assert.equal(session.league.players.filter((player) => player.injury).length >= 2, true, "the control injured the players");
+  for (const name of result?.players || []) assert.equal(moved.has(name), false, `${name} was traded while injured`);
+});

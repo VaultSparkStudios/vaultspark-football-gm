@@ -44,7 +44,9 @@ function positionExchangeOptions(from, to) {
     // A one-for-one swap across positions must leave both active rooms fieldable.
     if (fromRoom.length <= band.min || toRoom.length >= band.max) continue;
     const players = fromRoom.slice(1, 5).filter((player) =>
-      player.overall >= 68 && player.age <= 32 && Number.isFinite(Number(player.contract?.capHit))
+      // S137: no club trades for a player who is hurt right now. With a weekly
+      // window the market was moving players in the middle of a recovery.
+      player.overall >= 68 && player.age <= 32 && !player.injury && Number.isFinite(Number(player.contract?.capHit))
     );
     if (players.length) options.push({ position, score: fromRead - toRead, players });
   }

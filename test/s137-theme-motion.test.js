@@ -17,7 +17,10 @@ test("S137: reduced motion is honoured for every animation, present and future",
   const block = css.slice(css.lastIndexOf("@media (prefers-reduced-motion: reduce)"));
   assert.match(block, /\*, \*::before, \*::after/);
   assert.match(block, /animation-duration: 0\.01ms !important/);
-  assert.match(block, /transition-duration: 0\.01ms !important/);
+  // Zero, not near-zero: a 0.01ms transition on * shows up in getAnimations()
+  // for every element after any style change (failed portrait-lifetime-motion).
+  assert.match(block, /transition-duration: 0s !important/);
+  assert.doesNotMatch(block, /transition-duration: 0\.01ms/);
   assert.ok((css.match(/@keyframes/g) || []).length >= 9);
 });
 

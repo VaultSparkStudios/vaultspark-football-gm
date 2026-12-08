@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { createHash } from "node:crypto";
-import { computeGoldenMaster, diffGoldenMaster, GOLDEN_MASTER_FIXTURE, HISTORICAL_GOLDEN_MASTER_FIXTURE, S118_GOLDEN_MASTER_FIXTURE, S119_GOLDEN_MASTER_FIXTURE, S131_GOLDEN_MASTER_FIXTURE, S132_V5_GOLDEN_MASTER_FIXTURE, S132_V6_GOLDEN_MASTER_FIXTURE, S132_V7_GOLDEN_MASTER_FIXTURE, S133_V8_GOLDEN_MASTER_FIXTURE, GOLDEN_MASTER_SCENARIOS } from "../scripts/golden-master.mjs";
+import { computeGoldenMaster, diffGoldenMaster, GOLDEN_MASTER_FIXTURE, HISTORICAL_GOLDEN_MASTER_FIXTURE, S118_GOLDEN_MASTER_FIXTURE, S119_GOLDEN_MASTER_FIXTURE, S131_GOLDEN_MASTER_FIXTURE, S132_V5_GOLDEN_MASTER_FIXTURE, S132_V6_GOLDEN_MASTER_FIXTURE, S132_V7_GOLDEN_MASTER_FIXTURE, S133_V8_GOLDEN_MASTER_FIXTURE, S133_V9_GOLDEN_MASTER_FIXTURE, GOLDEN_MASTER_SCENARIOS } from "../scripts/golden-master.mjs";
 
 // S116 Phase 0: every multi-sport extraction step must leave football byte-identical.
 // A mismatch names the drifted sections. Regenerate the fixture only for an
@@ -151,13 +151,31 @@ test("S133 Frame Matters baseline preserves v7 byte-identical and moves the simu
 test("S133 aging baseline preserves v8 byte-identical and moves only from the first offseason", () => {
   const v8Bytes = fs.readFileSync(S133_V8_GOLDEN_MASTER_FIXTURE);
   assert.equal(createHash('sha256').update(v8Bytes).digest('hex'), '0404689fe13411fddf1e4af3ee4a109853249f45e5fbd341b272df227a9f589d');
-  const v8 = JSON.parse(v8Bytes), current = JSON.parse(fs.readFileSync(GOLDEN_MASTER_FIXTURE));
+  const v8 = JSON.parse(v8Bytes), current = JSON.parse(fs.readFileSync(S133_V9_GOLDEN_MASTER_FIXTURE));
   const lines = diffGoldenMaster(v8, current);
   assert.notDeepEqual(lines, [], 'the aging rule records an actual behavior change');
   for (const line of lines) assert.doesNotMatch(line, /scenario missing|unexpected scenario/, line);
   for (const id of Object.keys(v8.scenarios)) {
     assert.ok(lines.includes(`${id}: league.players changed`), `${id}: rosters moved`);
     assert.deepEqual(current.scenarios[id].summary.champions[0], v8.scenarios[id].summary.champions[0], 'the first season, before any offseason, is untouched');
+  }
+});
+
+test("S137 livelier-league baseline preserves v9 byte-identical and moves rosters, transactions and results", () => {
+  const v9Bytes = fs.readFileSync(S133_V9_GOLDEN_MASTER_FIXTURE);
+  assert.equal(createHash('sha256').update(v9Bytes).digest('hex'), '9b386a9b531e2960cb0ffffa70e26e493829212390d7afd94aa8575757ecdf1d');
+  const v9 = JSON.parse(v9Bytes), current = JSON.parse(fs.readFileSync(GOLDEN_MASTER_FIXTURE));
+  const lines = diffGoldenMaster(v9, current);
+  // Weekly and offseason CPU trades and the scout-split potential read change
+  // who plays where from week 2 of the first season. Scenarios may not appear
+  // or go missing; league settings are untouched.
+  for (const line of lines) assert.doesNotMatch(line, /scenario missing|unexpected scenario/, line);
+  for (const id of Object.keys(v9.scenarios)) {
+    assert.ok(lines.includes(`${id}: league.players changed`), `${id}: rosters moved`);
+    assert.ok(lines.includes(`${id}: league.transactionLog changed`), `${id}: the trades are on record`);
+    assert.equal(current.scenarios[id].sections['league.settings'], v9.scenarios[id].sections['league.settings'], 'league settings are untouched');
+    assert.equal(current.scenarios[id].summary.year, 2029);
+    assert.equal(current.scenarios[id].summary.champions.length, 3);
   }
 });
 

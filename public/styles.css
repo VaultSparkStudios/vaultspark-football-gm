@@ -6644,14 +6644,16 @@ details.desk-group[open] > summary { margin-bottom: 12px; }
 .sw-drive text { font-size: 6px; font-weight: 700; fill: var(--ink-strong); }
 
 /* S137: every animation and transition honours "reduce motion", including any
-   added later. Nine animations existed and four had their own guard. Durations
-   drop to near zero rather than `none`, so code waiting on an end event still
-   gets one. */
+   added later. Nine animations existed and four had their own guard. Animations
+   run once at near-zero length so their end state still applies. Transitions
+   are switched off outright: a near-zero transition on every element made each
+   style change count as a running animation. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
     scroll-behavior: auto !important;
   }
 }
