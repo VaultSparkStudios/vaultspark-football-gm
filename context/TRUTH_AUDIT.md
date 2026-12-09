@@ -1,3 +1,8 @@
+Overall status: S139 plan at 13 full, 6 reduced, 2 dropped on corrected premises, 1 deferred; released at 90c6154f/d4bddd30 on staging, production and backend. docs/AUDIT_2026-12-08_SESSION136.json.
+Last reviewed: 2026-12-09
+
+<!-- Earlier summaries and entries below are retained verbatim as history. -->
+
 Overall status: S138 plan at 10 full, 8 reduced, 2 dropped on corrected premises, 2 deferred; released at d6df6dc4/15ef4b88 on staging, production and backend. docs/AUDIT_2026-12-08_SESSION136.json.
 Last reviewed: 2026-12-09
 
@@ -29,34 +34,6 @@ Last reviewed: 2026-12-02
 Overall status: S133 audit outcomes (16 of 16 shipped), the independent-review fixes, the second and third waves, the measurables glossary and the third-wave review fixes, and the matching frontend/API release are verified at aa2eaffc; the About & Press fold, the pre-setup sharing offer and the injury-by-frame measurement are verified at f58cb3af. Census uptake, player response, launch and adoption outcomes remain unmeasured.
 Last reviewed: 2026-11-24
 Public-safe summary only. Sensitive verification notes are maintained privately.
-
-## 2026-11-11 — S129 — Cut-off run recovered; main ahead of production
-
-A cut-off run left uncommitted work, a startup brief and an audit claiming S129, but no lock and no closeout. Every probe stayed green because the tree simply looked dirty. The recovery verified that work before editing, committed it alone (c2e5a5ca), and kept the same session number, so no number is skipped or reused. Main (51701878 and its closeout commit) is ahead of production, which still serves S128's 812fd52b; no S129 change is described as deployed. The canonical core shard timed out on a saturated host after 736 passed and 0 failed. That is recorded as partial, not as a green suite.
-
-## 2026-11-13 — S129 post-closeout recovery checkpoint
-
-Recovered source commits f4179d69 and 74683a57 repair the depth chart: text wraps within the desktop panel across fonts, phone player names retain readable width, and snap share 100 remains visible. The recovery browser spec now explicitly supplies the server-only runtime option stripped from the Pages build. These changes were committed after the prior S129 closeout and were missing from its write-back.
-
-Uncommitted S129 staging authority and visual captures are preserved as prior-session evidence, not accepted as a completed release. Historical screenshot deletions are also preserved pending reference-integrity review. The native full test runner is currently live; no passing suite, new production deployment or completed recovery closeout is claimed. Remote main has an additional dependency update b5341a2c, to reconcile after preserving the recovery boundary.
-
-New founder goal 01a1d30c-860b-7d22-8b59-9a47d7d5e5a1 (createdAt 1794542183) requires a full NEW arc after recovery; it cannot borrow S129 completion. Binding initially returned start-new-arc. New startup/session binding remains pending.
-
-
-### S129 live-state correction
-
-S129 recovery observed identical frontend source 74683a57 on staging and production: native same-origin provenance14/14 each; latest214 capture hashes match. This corrects the historical not-deployed note. Full suite, gameplay, performance, backend parity and full release acceptance remain unverified in this invocation.
-
-
-### S129 recovery validation boundary
-
-Hosted CI43149099119 is complete and successful at recovered application source74683a57: six native unit shards plus browser-gates, seven jobs. The duplicate local full run35768 was intentionally cancelled after this evidence was discovered, without a passing local result. Subsequent propagated tooling/metadata require separate Studio verification. Pages run43149099241 remains failed: responsive capture printed327 complete captures but exceeded its eight-minute Actions step (about8m9s), so upload/publish steps did not run. Existing live frontend provenance is separately verified14/14 per origin, not inferred from this failed run.
-
-
-### S129 recovery verified checkpoint
-
-S129 recovery: the two depth-chart fixes are written back; current Studio398/398 and recovered application hosted CI7/7 are separately verified. Frontend staging/production74683a57 provenance14/14 each is verified, while API health still reports812fd52b. Screenshot retention and local authority repairs are recorded. Full new arc and release parity remain pending. SIL remains532/1000; no new score or player-outcome measurement. Earlier failed runs remain historical; no new founder creative direction.
-
 
 ## 2026-11-13 — Session 130 — Exact technical release
 
@@ -123,6 +100,12 @@ Verified: exact d6df6dc473ae70c38bda1b57b4d7b16731676eb0 / 15ef4b88d8938d05ed0d8
 Correction to earlier records: "season realism 44/44 on target" in S134, S135 and S137 describes figures after a season-end step that rescales starters to the target average. It is not evidence that the play engine produces those rates.
 
 Not verified: a complete local run of every shard on the released commit (a local run of two shards was stopped by the host for low memory and was not restarted; hosted CI is the full receipt); the full 22-item plan; any player-facing effect; how often streak headlines and the crisis event fire over a long league, and their effect on morale and owner pressure beyond the three-season golden master; the snapped breakpoints at in-between widths; the interception lever (no before/after run); the first candidate 3512fa78 failed hosted CI and was replaced; any independent review of the diff. Launch remains on hold for the founder-run items.
+
+## 2026-12-09 — Session 139 — Interception change measured and released
+
+Verified: exact 90c6154fbdb625b7a1f912b3275ebc9880e38ff1 / d4bddd3006ca7818186412f3f47b4cd686e868e986ef1616ce09929b44a7b593 on staging and production, backend source match, CI run 48286217412, Deploy Pages 48294963597, Deploy Backend 48294970622. Local: monte-carlo-regression and session90-development-environment 16/16, public page tests 42/42, golden master v12 generated; no complete local shard run (hosted CI is the receipt). Same-window 24-season runs before (48185277576) and after (48257923697): long-career QB interceptions 54.7 to 75.8 against 90.
+
+Not verified: whether the RB career receiving move (+30%/+27% to +40%/+36%) is an effect of the change or run-to-run variation, since there is one run on each side; scoring and competitive balance beyond what the CI realism gates check; the effect on leagues already in progress; a complete local run of every shard on the released commit (hosted CI is the full receipt); the full 22-item plan; any player-facing effect; any independent review of the diff. Launch remains on hold for the founder-run items.
 
 <!-- ledger-roll:pointer -->
 ---

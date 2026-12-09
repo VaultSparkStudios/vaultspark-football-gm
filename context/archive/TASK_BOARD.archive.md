@@ -2,6 +2,17 @@
 
 Append-only archive of entries rolled out of the live ledger. Verbatim; newest first. See `context/TASK_BOARD.md` for the working set.
 
+## S129 Wave status
+<!-- s129-closeout -->
+
+- [x] Wave 0: recovery. Cut-off S129 reconstructed (audit written, depth-chart rebuild mid-flight, no lock); JSON integrity checked; recovered work verified, then committed alone as c2e5a5ca.
+- [x] Wave 1: audit refresh. Premises re-run against live code: 24 verified, 1 contradicted only by the recovered fix.
+- [x] Wave 2: weekly-challenge (implemented), agent-surface (implemented), site-truth-pass (reduced), player-identity L1 (reduced); committed as 51701878.
+- [x] Wave 3: closeout write-back, SIL, push to main. Staging/production release not attempted this session.
+- [x] [SIL:129] Boot budget headroom — resolved by S130: coaching loads on demand; isolated foundation headroom is 5,344 bytes under the unchanged 650,000-byte ceiling. The full candidate footprint is verified separately; reports/s130-release-acceptance.json.
+- [ ] [SIL:129] Checkpoint before you continue: commit a cut-off session's tree on its own before the first new edit. This session had to rebuild that boundary from -U0 hunks.
+- [ ] S129 audit follow-ups: release (staging then production) fulfilled by S130 — reports/s130-release-acceptance.json; remaining: site-truth releaseLabel + privacy single source, player-identity L2 (personality, college, hometown, roster/depth display), depth-chart menu entry, and the 14 pending items in docs/AUDIT_2026-11-10.json.
+
 ## S128 Wave status
 
 - [x] Wave 1: fresh startup, goal binding, live audit and pre-edit admission.

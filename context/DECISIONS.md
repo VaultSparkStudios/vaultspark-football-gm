@@ -6,39 +6,6 @@ Public-safe decisions only. Detailed internal decision history is maintained pri
 
 > Older entries S112 live verbatim in `context/archive/DECISIONS_S112-S112.md`.
 
-## 2026-11-11 — Session 129
-<!-- s129-closeout -->
-
-Session identity: the cut-off run had claimed S129 in its startup brief and audit but never closed out, and no S129 label was committed. This recovery invocation continues as S129 instead of opening S130, so the audit, records and score belong to one session. The audit was refreshed by re-running its premises against live code rather than regenerated.
-
-Recovery boundary: the cut-off work is committed alone (c2e5a5ca) even though this run had already edited four of the same files. Splitting by hunk, rather than one combined commit, keeps "what the dead session did" separable from "what the recovery did".
-
-Weekly challenge: the week's league is derived from the ISO week (UTC) alone and travels as an ordinary challenge code. No server, no stored state. Everyone in the same week agrees, and a link from any week still opens the exact league it names.
-
-Playing style lives in src/domain/playingStyle.js and is projected onto DTOs. The browser never declares the table. That keeps it single-source and off the boot bundle, which had 117 bytes of headroom.
-
-Release deferred: main carries the code, and production is unchanged (a main push never republishes production). Staging verification and promotion are left for a session that can run the full release protocol.
-
-## 2026-11-13 — S129 post-closeout recovery checkpoint
-
-Recovered source commits f4179d69 and 74683a57 repair the depth chart: text wraps within the desktop panel across fonts, phone player names retain readable width, and snap share 100 remains visible. The recovery browser spec now explicitly supplies the server-only runtime option stripped from the Pages build. These changes were committed after the prior S129 closeout and were missing from its write-back.
-
-Uncommitted S129 staging authority and visual captures are preserved as prior-session evidence, not accepted as a completed release. Historical screenshot deletions are also preserved pending reference-integrity review. The native full test runner is currently live; no passing suite, new production deployment or completed recovery closeout is claimed. Remote main has an additional dependency update b5341a2c, to reconcile after preserving the recovery boundary.
-
-New founder goal 01a1d30c-860b-7d22-8b59-9a47d7d5e5a1 (createdAt 1794542183) requires a full NEW arc after recovery; it cannot borrow S129 completion. Binding initially returned start-new-arc. New startup/session binding remains pending.
-
-
-### S129 recovery — canon posture
-
-Offline conformance found no ABSOLUTE gaps and an existing STRONG CANON-045 identity gap. This recovery changes records and shared tooling; it adds no account flow, identity configuration or public launch. Preserve the identity gap for the full readiness audit and keep routine deployment authorization separate. Manual, doctor-owned and portfolio checks are not claimed conformed. Adoption suggest/check completed against 55 current canons; three pending-review rows remain (045, 051, 052).
-
-
-
-### S129 recovery verified checkpoint
-
-S129 recovery: the two depth-chart fixes are written back; current Studio398/398 and recovered application hosted CI7/7 are separately verified. Frontend staging/production74683a57 provenance14/14 each is verified, while API health still reports812fd52b. Screenshot retention and local authority repairs are recorded. Full new arc and release parity remain pending. SIL remains532/1000; no new score or player-outcome measurement. Earlier failed runs remain historical; no new founder creative direction.
-
-
 ## 2026-11-13 — Session 130 — Truthful decisions and bounded evidence
 
 Defer coaching rendering until staff intent while retaining action authority and recovery. Display simultaneous availability restrictions, report export failure truthfully, keep sharing off when consent cannot persist, and require the full source-bound responsive inventory before promotion. Existing byte and timing limits are preserved.
@@ -133,6 +100,12 @@ A fact the results already determine is derived from them, not stored beside the
 A quote put in a character's mouth states only facts the game supplied for that game. Lines are selected by context and each is tested against every context that can select it.
 
 An engine lever is not landed on a reading of one population. The interception change waits for the same 24-season window run before and after.
+
+## 2026-12-09 — Session 139 — A lever lands on main to be measured, and reaches players only after the reading
+
+When a measurement needs the host and a side branch cannot reach it, the change may be committed to main with its golden master, because main does not publish production. It is promoted only after the before and after runs on the same window are read, and reverted if they do not support it.
+
+A result that helps the target and moves something else is reported as both. The interception change is kept; the running-back figures that crossed out of range in the same run are stated on the public page as not fixed.
 
 <!-- ledger-roll:pointer -->
 ---

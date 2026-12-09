@@ -3,56 +3,14 @@
 
 
 <!-- rolling-status-start -->
-Last session: 138 (2026-12-09) | Total: 638/1000 | Velocity: 2 selected outcomes | Debt: ↑ net+1 scoped (1 closed,2 new)
-Avgs — 3: 631.3 | 5: 624.6 | 10: 592.1 | 25: 646.4 | all: 889.8
+Last session: 139 (2026-12-09) | Total: 648/1000 | Velocity: 2 selected outcomes | Debt: ↑ net+1 scoped (1 closed,2 new)
+Avgs — 3: 641.3 | 5: 631.8 | 10: 603.7 | 25: 638.4 | all: 887.2
 Sparkline: ▁▁▁▁▁
-Intent rate: 40% (2/5 last 5)
-SIL delta: 638 → 638 (+0). Engineering assessments, not user-outcome measurements. Derived by scripts/render-sil-rolling-status.mjs from 92 unique sessions scored /1000 in the live file and its archive (calibration sessions 1–3 excluded); Velocity and Debt are carried, not derived.
+Intent rate: 20% (1/5 last 5)
+SIL delta: 638 → 648 (+10). Engineering assessments, not user-outcome measurements. Derived by scripts/render-sil-rolling-status.mjs from 93 unique sessions scored /1000 in the live file and its archive (calibration sessions 1–3 excluded); Velocity and Debt are carried, not derived.
 <!-- rolling-status-end -->
 
 > Older entries S112 live verbatim in `context/archive/SELF_IMPROVEMENT_LOOP_S112-S112.md`.
-
-## 2026-11-11 — Session 129
-<!-- s129-closeout -->
-
-SIL v3.0: **532 / 1000** (Dev Health 88, Creative Alignment 72, Momentum 65, Engagement 47, Process Quality 55, Cross-Repo Coherence 60, Security Posture 62, Ecosystem Integration 20, Capital Efficiency 0, Automation Coverage 63).
-
-- Dev Health: 88, down 5. Focused suites green, but the canonical suite did not complete;  canonical core shard timed out at 90 min on a host saturated by other projects (736 passed, 0 failed before termination, partial and not a receipt); focused 17-file run 128/129 after a stale-build preload red was cleared by rebuilding; the remaining red is local-only (gitignored private file)
-- Creative Alignment: 72, up 2. Football language replaces abstract archetype nouns. The weekly challenge deepens the deterministic-seed promise.
-- Momentum: 65, up 2. Four audit items reached main (two full, two reduced) plus the recovered rebuild. Nothing was released.
-- Engagement: 47, up 2. A weekly shared league and one-click challenge links are retention hooks; player return is unmeasured.
-- Process Quality: 55, down 3. The prior run died without committing or locking, and it left a new test outside every shard. The boundary was rebuilt cleanly, but it should not have been needed.
-- Cross-Repo Coherence: 60, unchanged.
-- Security Posture: 62, up 1. Rival depth merit no longer carries true potential, and the production HTML ships no developer runtime controls.
-- Ecosystem Integration: 20, unchanged.
-- Capital Efficiency: 0, unchanged. Nothing measured.
-- Automation Coverage: 63, up 1. Static smoke now asserts zero developer controls and a root llms.txt; shard coverage is restored.
-
-Brainstorm: A dead session's tree is evidence. Commit it alone before the first new edit, because rebuilding that boundary afterward costs a temporary index and hunk surgery. A boot budget with 117 bytes left will reject the next small feature, and the remedy is structural (projection or lazy import), never raising the target. A derived value whose table the browser needs only for display belongs in the domain and on the DTO.
-
-- [SIL:129] Boot budget headroom: move a static island behind a dynamic import before the next boot-path change.
-- [SIL:129] Checkpoint before you continue: commit a cut-off session's tree on its own before the first new edit.
-
-Intent outcome: Partial. The selected outcomes reached main with their tests. Release was deferred, and three items shipped at reduced scope as recorded in the audit execution log. Velocity: 4 audit outcomes + 1 recovered outcome.
-
-## 2026-11-13 — S129 post-closeout recovery checkpoint
-
-Recovered source commits f4179d69 and 74683a57 repair the depth chart: text wraps within the desktop panel across fonts, phone player names retain readable width, and snap share 100 remains visible. The recovery browser spec now explicitly supplies the server-only runtime option stripped from the Pages build. These changes were committed after the prior S129 closeout and were missing from its write-back.
-
-Uncommitted S129 staging authority and visual captures are preserved as prior-session evidence, not accepted as a completed release. Historical screenshot deletions are also preserved pending reference-integrity review. The native full test runner is currently live; no passing suite, new production deployment or completed recovery closeout is claimed. Remote main has an additional dependency update b5341a2c, to reconcile after preserving the recovery boundary.
-
-New founder goal 01a1d30c-860b-7d22-8b59-9a47d7d5e5a1 (createdAt 1794542183) requires a full NEW arc after recovery; it cannot borrow S129 completion. Binding initially returned start-new-arc. New startup/session binding remains pending.
-
-
-### S129 recovery validation boundary
-
-Hosted CI43149099119 is complete and successful at recovered application source74683a57: six native unit shards plus browser-gates, seven jobs. The duplicate local full run35768 was intentionally cancelled after this evidence was discovered, without a passing local result. Subsequent propagated tooling/metadata require separate Studio verification. Pages run43149099241 remains failed: responsive capture printed327 complete captures but exceeded its eight-minute Actions step (about8m9s), so upload/publish steps did not run. Existing live frontend provenance is separately verified14/14 per origin, not inferred from this failed run.
-
-
-### S129 recovery verified checkpoint
-
-S129 recovery: the two depth-chart fixes are written back; current Studio398/398 and recovered application hosted CI7/7 are separately verified. Frontend staging/production74683a57 provenance14/14 each is verified, while API health still reports812fd52b. Screenshot retention and local authority repairs are recorded. Full new arc and release parity remain pending. SIL remains532/1000; no new score or player-outcome measurement. Earlier failed runs remain historical; no new founder creative direction.
-
 
 ## 2026-11-13 — Session 130 — Beta hardening
 
@@ -397,6 +355,44 @@ Velocity:5 audit items finished; debt delta scoped-4 carried items, +3 new findi
 - [SIL:138] Future improvement: print the season-end multipliers in the realism report so an on-target figure cannot hide a 2x rescale.
 - [SIL:138] Future improvement: make the push hook scan a new branch from its merge-base with main, so measurement branches can reach the host.
 - [SIL:138] Future improvement: when a field or a CSS width is retired, grep test/ and tests-ui/ for it before the candidate is cut.
+
+## 2026-12-09 — Session 139 — Measured before and after, then kept
+
+SIL v3.0: **648 / 1000**.
+
+**Total:** 648/1000
+
+| Category | Score |
+|---|---|
+| Dev Health | 87/100 |
+| Creative Alignment | 91/100 |
+| Momentum | 85/100 |
+| Engagement | 74/100 |
+| Process Quality | 70/100 |
+| Cross-Repo Coherence | 60/100 |
+| Security Posture | 80/100 |
+| Ecosystem Integration | 24/100 |
+| Capital Efficiency | 0/100 |
+| Automation Coverage | 77/100 |
+
+ Prior638; delta+10. Intent outcome: Partial — calibration's interception defect fixed on evidence and three items closed on re-check; 1 deferred and 6 reduced in scope remain; closeout, push and full deployment done. Proposed engineering assessments, not measured player or financial outcomes.
+
+Velocity:4 audit items advanced; debt delta scoped-2 carried items, +3 new findings (RB career length, unscaled non-starter seasons, hook scans new branches from the root).
+
+- Dev Health87: hosted gates on the released commit, first candidate accepted.
+- Creative Alignment91: unchanged.
+- Momentum85: the deferred engine item moved on evidence.
+- Engagement74: interceptions in play are closer to the real game; no player measurement.
+- Process Quality70: one lever, same window before and after, promoted only after the reading, and the adverse movement in the same run published; tests that assert on the changed rate were found and run before the candidate was cut; no independent review round.
+- Cross-Repo Coherence60: canon-owned files left alone; two owed Ark requests still unanswered.
+- Security Posture80: unchanged; the push hook was not bypassed.
+- Ecosystem Integration24: unchanged.
+- Capital Efficiency0 proof credit: token and runway attribution unmeasured.
+- Automation Coverage77: unchanged.
+
+- [SIL:139] Future improvement: run two seeds on each side of a lever so a boundary crossing can be told from variation.
+- [SIL:139] Future improvement: print the season-end multipliers in the realism report.
+- [SIL:139] Future improvement: let the realism sweep take a seed input.
 
 <!-- ledger-roll:pointer -->
 ---

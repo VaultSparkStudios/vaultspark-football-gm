@@ -1,3 +1,22 @@
+## S139 Wave status
+
+Session Intent: finish what remains of the 22-item plan, close out, push main, fully deploy.
+
+- [x] Wave 1 — Interception bounds, golden master v12, hosted 24-season run on main, result read.
+- [x] Wave 2 — Items 9, 10, 19 re-checked and closed; status history archived.
+- [x] Wave 3 — Candidate 90c6154f through CI, staging, production and backend; release authority reconciled.
+- [x] Wave 4 — Ordered write-back, audit dispositions, closeout commit and push.
+
+## S139 carried work — from docs/AUDIT_2026-12-08_SESSION136.json
+
+- [x] [S138] Run the interception trial and land it only on evidence. Done in S139 on main; kept.
+- [ ] [S139] RB career length: 7.96 seasons against 6.2; drives RB career receiving out of range. Read the retirement policy against the survivor-population warning before touching it.
+- [ ] [S139] Defensive career tackles 22-30% low: non-starter seasons are not rescaled at season end.
+- [ ] [S139] Re-source the QB career rushing target from data in the season target's era.
+- [ ] [S139] Print the season-end multipliers in the realism report, so an on-target season figure cannot hide a rescale.
+- [ ] [S139] Make the push hook scan a new branch from its merge-base with main.
+- [ ] [S139] Delete local branch trial/int-base.
+
 ## S138 Wave status
 
 Session Intent: finish the reduced items of the 22-item plan, close out, push main, fully deploy.
@@ -186,17 +205,6 @@ Session Intent: Complete five selected improvements, their authorized technical 
 - [x] Closing records: accepted technical evidence and ordered records are prepared; their containing commit must pass final checks and remote readback.
 
 # Task Board — Franchise Architect: Football
-
-## S129 Wave status
-<!-- s129-closeout -->
-
-- [x] Wave 0: recovery. Cut-off S129 reconstructed (audit written, depth-chart rebuild mid-flight, no lock); JSON integrity checked; recovered work verified, then committed alone as c2e5a5ca.
-- [x] Wave 1: audit refresh. Premises re-run against live code: 24 verified, 1 contradicted only by the recovered fix.
-- [x] Wave 2: weekly-challenge (implemented), agent-surface (implemented), site-truth-pass (reduced), player-identity L1 (reduced); committed as 51701878.
-- [x] Wave 3: closeout write-back, SIL, push to main. Staging/production release not attempted this session.
-- [x] [SIL:129] Boot budget headroom — resolved by S130: coaching loads on demand; isolated foundation headroom is 5,344 bytes under the unchanged 650,000-byte ceiling. The full candidate footprint is verified separately; reports/s130-release-acceptance.json.
-- [ ] [SIL:129] Checkpoint before you continue: commit a cut-off session's tree on its own before the first new edit. This session had to rebuild that boundary from -U0 hunks.
-- [ ] S129 audit follow-ups: release (staging then production) fulfilled by S130 — reports/s130-release-acceptance.json; remaining: site-truth releaseLabel + privacy single source, player-identity L2 (personality, college, hometown, roster/depth display), depth-chart menu entry, and the 14 pending items in docs/AUDIT_2026-11-10.json.
 
 <!-- ledger-roll:pointer -->
 ---

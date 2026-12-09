@@ -1,0 +1,122 @@
+{
+  "kind": "closeout",
+  "session": 139,
+  "date": "2026-12-09",
+  "agent": "claude-code",
+  "repo": "franchise-architect-football",
+  "headline": "Interception change measured on the same 24 seasons before and after, kept, and released at 90c6154f; plan at 13 full, 6 reduced, 2 dropped, 1 deferred.",
+  "items": [
+    {
+      "id": 1,
+      "slug": "interception-bounds",
+      "title": "Interceptions follow passer quality the way the real league does",
+      "axis": "features",
+      "leftScore": 7,
+      "rightScore": 2,
+      "projectImpact": 7,
+      "ecosystemImpact": 2,
+      "insight": "Per-play interception chance bounded 0.03 to 0.06 (was 0.01 to 0.07). Long-career QB interceptions 54.7 to 75.8 against 90, out of range to on target; season-end interception multiplier 2.05 to 1.21. Golden master v12.",
+      "evidence": "CI 11/11 at 90c6154f, staging and production provenance verified, Realism Sweep 48185277576 (before) and 48257923697 (after).",
+      "status": "verified-reduced-scope",
+      "scoreBasis": "Proposed engineering impact judgment; no measured player, financial or recipient-adoption outcome"
+    },
+    {
+      "id": 2,
+      "slug": "measured-on-main",
+      "title": "A lever measured on main before it reached players",
+      "axis": "speed-organization",
+      "leftScore": 5,
+      "rightScore": 2,
+      "projectImpact": 5,
+      "ecosystemImpact": 2,
+      "insight": "A side branch cannot pass the push hook, so the change landed on main (which does not publish production), ran the hosted 24-season sweep, and was promoted only after the reading.",
+      "evidence": "CI 11/11 at 90c6154f, staging and production provenance verified, Realism Sweep 48185277576 (before) and 48257923697 (after).",
+      "status": "verified-selected-outcome",
+      "scoreBasis": "Proposed engineering impact judgment; no measured player, financial or recipient-adoption outcome"
+    },
+    {
+      "id": 3,
+      "slug": "public-result",
+      "title": "The public pages state the result and what is still off",
+      "axis": "ui-ux",
+      "leftScore": 4,
+      "rightScore": 2,
+      "projectImpact": 4,
+      "ecosystemImpact": 2,
+      "insight": "A release note and the simulation page give the before and after figures and name RB career length and career tackles as not fixed.",
+      "evidence": "CI 11/11 at 90c6154f, staging and production provenance verified, Realism Sweep 48185277576 (before) and 48257923697 (after).",
+      "status": "verified-selected-outcome",
+      "scoreBasis": "Proposed engineering impact judgment; no measured player, financial or recipient-adoption outcome"
+    },
+    {
+      "id": 4,
+      "slug": "items-closed-on-recheck",
+      "title": "Three plan items closed on re-check",
+      "axis": "speed-organization",
+      "leftScore": 3,
+      "rightScore": 2,
+      "projectImpact": 3,
+      "ecosystemImpact": 2,
+      "insight": "Items 9, 10 and 19 verified complete; PROJECT_STATUS.json history archived, 51.8 KB to 41.1 KB.",
+      "evidence": "CI 11/11 at 90c6154f, staging and production provenance verified, Realism Sweep 48185277576 (before) and 48257923697 (after).",
+      "status": "verified-selected-outcome",
+      "scoreBasis": "Proposed engineering impact judgment; no measured player, financial or recipient-adoption outcome"
+    }
+  ],
+  "followUps": [
+    "Carried: RB career length (7.96 seasons against 6.2) and RB career receiving; defensive career tackles 22-30% low; QB career rushing target; season-end multipliers in the realism report; push hook scanning new branches from the root.",
+    "Process: run two seeds on each side of a lever so a boundary crossing can be told from variation."
+  ],
+  "blockers": [
+    "Launch remains on hold for founder-run items: read the Terms and Privacy wording; decide bot checks, default-on counter consent, monetization and server-side saves; verify email delivery; founder-go."
+  ],
+  "honestyLedger": [
+    {
+      "title": "Plan still not complete",
+      "why": "6 of 22 items are reduced in scope and 1 is deferred. Items 2, 7, 8 and 22 wait on founder decisions; 14 and 17 were narrowed on verification; 6 has three parts open."
+    },
+    {
+      "title": "One run on each side",
+      "why": "RB career receptions and receiving yards crossed from watch to out of range in the after run. With one run each this cannot be told from variation. Career summary went 44/17/2 to 45/15/3."
+    },
+    {
+      "title": "Leagues in progress",
+      "why": "The engine change alters results from here on in existing saves. That effect was not measured."
+    },
+    {
+      "title": "Evidence gaps",
+      "why": "Visual review covered 3 of 14 sheets, scoped to a three-file change. No complete local run of every shard on the released commit; hosted CI is the receipt. No independent review of the diff."
+    }
+  ],
+  "silDelta": {
+    "previous": 638,
+    "current": 648,
+    "kind": "numeric"
+  },
+  "diffStat": {
+    "files": 11,
+    "insertions": 2850,
+    "deletions": 207,
+    "suite": "CI 11/11 at 90c6154f; Deploy Pages and Deploy Backend green; local focused files only; doctor as recorded.",
+    "testsDelta": null,
+    "probesDelta": null
+  },
+  "amortization": {
+    "ratio": null,
+    "verdict": "unmeasured; no manufactured startup/work token attribution"
+  },
+  "extraMetrics": [
+    {
+      "label": "EXACT CHECKS",
+      "value": "CI 11/11; staging and production provenance verified; backend source match"
+    },
+    {
+      "label": "AUDIT",
+      "value": "22 items: 13 shipped, 6 reduced, 2 premise-corrected, 1 deferred"
+    },
+    {
+      "label": "SCOPE",
+      "value": "Proposed engineering ratings; player and financial outcomes unmeasured"
+    }
+  ]
+}

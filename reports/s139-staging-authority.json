@@ -3,10 +3,10 @@
   "kind": "independent-staging-authority",
   "project": "franchise-architect-staging",
   "branch": "staging",
-  "sourceRevision": "c5c878ec6784dae05f7de684af993200a9b58ce5",
+  "sourceRevision": "90c6154fbdb625b7a1f912b3275ebc9880e38ff1",
   "artifactFingerprint": {
     "algorithm": "sha256",
-    "digest": "31c1a8af4d983b4dd30c98f8b549309d61240f03353c89fe6ad4b9e85a6c78ff",
+    "digest": "d4bddd3006ca7818186412f3f47b4cd686e868e986ef1616ce09929b44a7b593",
     "files": 472,
     "entries": [
       {
@@ -56,8 +56,8 @@
       },
       {
         "path": "changelog.xml",
-        "bytes": 48765,
-        "sha256": "ccb79098a9d464dd66e45f27855f7cb93b7e7154eddeb7ed12f7e44f19c7ae83"
+        "bytes": 49964,
+        "sha256": "42065eb4d077d1d5840c1e7fa08cfc6c945866a816a4561351db917003acdffb"
       },
       {
         "path": "community-stats.bb8e6dd346.js",
@@ -1451,8 +1451,8 @@
       },
       {
         "path": "simulation.html",
-        "bytes": 13810,
-        "sha256": "0b7b89ea79b9ee0c1af10ff3f4763a7bae04fc728311b0c314e1fda88c1a3799"
+        "bytes": 14205,
+        "sha256": "53fa1146aa1e5a75118c30ce93b49b957f379b26c0ca35cc9d8da8ae404c4541"
       },
       {
         "path": "site.2685f97830.css",
@@ -1467,7 +1467,7 @@
       {
         "path": "sitemap.xml",
         "bytes": 1251,
-        "sha256": "a251ff5404dc2c4573a6171df1d009b39ab85cb6b00b9b5b7fbc22f40cc87088"
+        "sha256": "f22ef657ba9ce540cd95f22e44be6d594054bfa430d91f83ed6ef595551ff986"
       },
       {
         "path": "src/adapters/persistence/browserSaveStore.js",
@@ -2336,13 +2336,13 @@
       },
       {
         "path": "status-archive.html",
-        "bytes": 46480,
-        "sha256": "a1948db18d9ededc21ccec1a92370d34da70ebc94a009c4bb6f24b5350549acc"
+        "bytes": 47445,
+        "sha256": "9091bb90baf10142922ba017dbad99c1a785e7c746e06c5e55a5ddb5d0404651"
       },
       {
         "path": "status.html",
-        "bytes": 14463,
-        "sha256": "ad3e2b0304f15073c1fcb18e6fbf8d9f9c9060fdb9787a71c533c92613fc7c40"
+        "bytes": 14601,
+        "sha256": "f847d069a15edb0eb5fe4d1793615fec03ab12582eaa7f658a3a1230a644a2e6"
       },
       {
         "path": "styles.0ed793e69a.css",
@@ -2376,9 +2376,9 @@
       "edge-policy-receipt.json"
     ]
   },
-  "promotionIdentity": "c5c878ec6784dae05f7de684af993200a9b58ce5:31c1a8af4d983b4dd30c98f8b549309d61240f03353c89fe6ad4b9e85a6c78ff",
-  "deploymentId": "3e4bf5df-3e35-4741-99e4-88bfd1aae369",
-  "deploymentUrl": "https://3e4bf5df.franchise-architect-staging.pages.dev",
+  "promotionIdentity": "90c6154fbdb625b7a1f912b3275ebc9880e38ff1:d4bddd3006ca7818186412f3f47b4cd686e868e986ef1616ce09929b44a7b593",
+  "deploymentId": "50b14c42-1037-4acd-bf05-531972c87da0",
+  "deploymentUrl": "https://50b14c42.franchise-architect-staging.pages.dev",
   "stableUrl": "https://staging.playfranchisearchitect.com",
   "domainStatus": "active",
   "independent": true,
@@ -2388,12 +2388,12 @@
     "status": "verified",
     "checksPassed": 14,
     "checksTotal": 14,
-    "checkedAt": "2026-12-09T08:09:09.228Z"
+    "checkedAt": "2026-12-09T10:57:24.303Z"
   },
   "rollback": {
-    "previousDeploymentId": "d9f0b099-79d7-4e5e-b03e-03caf623df4e",
+    "previousDeploymentId": "3e4bf5df-3e35-4741-99e4-88bfd1aae369",
     "available": true
   },
   "verified": true,
-  "observedAt": "2026-12-09T08:09:09.228Z"
+  "observedAt": "2026-12-09T10:57:24.303Z"
 }
