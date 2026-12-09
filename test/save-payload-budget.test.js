@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 
 import { createSession } from "../src/runtime/bootstrap.js";
 import { createBrowserSaveStore } from "../src/adapters/persistence/browserSaveStore.js";
+import { ARCHIVE_RETAINED_GAMES, applyArchiveRetention } from "../src/runtime/weekResultProjection.js";
 
 /**
  * Save-payload budget guard.
@@ -90,7 +91,7 @@ test("the archive is bounded and only recent games keep a drive log", () => {
   const session = sessionAfterWeeks(6);
   const archive = session.league.gameArchive;
   assert.ok(archive.length > 0);
-  assert.ok(archive.length <= 272, `archive grew to ${archive.length} entries`);
+  assert.ok(archive.length <= ARCHIVE_RETAINED_GAMES, `archive grew to ${archive.length} entries`);
 
   const trimmed = archive.filter((entry) => entry.boxScore?.playByPlayTrimmed);
   for (const entry of trimmed) {
@@ -137,4 +138,20 @@ test("a full season of realistic play fits a 5 MB browser origin", async () => {
   const loaded = await store.loadSessionFromSlot("dynasty");
   assert.equal(loaded.currentYear, session.currentYear);
   assert.equal(loaded.league.players.length, session.league.players.length);
+});
+
+test("a whole season fits in the archive, Week 1 and the Super Bowl together", () => {
+  const game = (year, week, index, seasonType = "regular") => ({ gameId: `${year}-${seasonType}-${week}-${index}`, year, week, seasonType, boxScore: { playerStats: {} } });
+  const league = { settings: {}, gameArchive: [] };
+  for (let index = 0; index < 40; index += 1) league.gameArchive.push(game(2025, 18, index));
+  for (let index = 0; index < 272; index += 1) league.gameArchive.push(game(2026, 1 + Math.floor(index / 16), index));
+  for (let index = 0; index < 13; index += 1) league.gameArchive.push(game(2026, 19 + Math.floor(index / 4), index, "playoffs"));
+  applyArchiveRetention(league);
+  const season = league.gameArchive.filter((entry) => entry.year === 2026);
+  assert.equal(ARCHIVE_RETAINED_GAMES, 285);
+  assert.equal(league.gameArchive.length, 285, "the archive is still capped");
+  assert.equal(season.length, 285, "and the cap is exactly one season with its playoffs");
+  assert.equal(season.filter((entry) => entry.week === 1).length, 16, "every Week 1 game survives the playoffs");
+  // Negative control: at the old cap the same season loses its first 13 games.
+  assert.equal(league.gameArchive.slice(-272).filter((entry) => entry.week === 1).length, 3);
 });

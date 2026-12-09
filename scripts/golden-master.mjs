@@ -55,7 +55,12 @@ export const S133_V9_GOLDEN_MASTER_FIXTURE = path.join(ROOT, "test", "fixtures",
 // again in the offseason (never an injured player), and each draft prospect's
 // public potential read is drawn inside his own scout-split band (4, 6 or 8),
 // which the rival draft boards read. Results move from the first trade on.
-export const GOLDEN_MASTER_FIXTURE = path.join(ROOT, "test", "fixtures", "football-golden-master.s137-v10.json");
+export const S137_V10_GOLDEN_MASTER_FIXTURE = path.join(ROOT, "test", "fixtures", "football-golden-master.s137-v10.json");
+// S138: the game archive holds one whole season, 272 regular-season games and
+// the 13 playoff games. At 272 the playoffs pushed out the season's first 13
+// games. Nothing simulated moves; only the archive section does. (The streak
+// fix of the same session moves nothing here: the news log is not a section.)
+export const GOLDEN_MASTER_FIXTURE = path.join(ROOT, "test", "fixtures", "football-golden-master.s138-v11.json");
 export const GOLDEN_MASTER_SCENARIOS = Object.freeze([
   Object.freeze({ id: "drive-20260306-BUF", seed: 20260306, mode: "drive", controlledTeamId: "BUF", seasons: 3 }),
   Object.freeze({ id: "play-4113-CHI", seed: 4113, mode: "play", controlledTeamId: "CHI", seasons: 3 })

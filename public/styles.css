@@ -875,7 +875,7 @@ body[data-theme="light"] .btn-primary:not(:disabled) {
 }
 
 /* Responsive */
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .quickstart-grid {
     grid-template-columns: 1fr;
   }
@@ -3847,7 +3847,7 @@ body.mobile-loop-active .mobile-loop-overlay {
 .architect-rehearsal-disclaimer { color: var(--muted); font-size: 11px; line-height: 1.5; }
 .architect-rehearsal-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .architect-rehearsal-actions #commitArchitectPlanBtn { flex: 1 1 230px; }
-@media (max-width: 620px) {
+@media (max-width: 640px) {
   .architect-rehearsal-grid { grid-template-columns: 1fr; }
   .architect-rehearsal-actions > * { flex: 1 1 100%; min-height: 44px; }
 }
@@ -5258,7 +5258,7 @@ html[data-theme="light"] .bg-layer {
 .gm-commitment-receipt { border-radius: .65rem; padding: .8rem; }
 .gm-commitment-receipt.receipt-success { background: color-mix(in srgb, var(--panel) 80%, var(--success)); }
 .gm-commitment-receipt.receipt-failure { background: color-mix(in srgb, var(--panel) 80%, var(--danger)); }
-@media (max-width: 700px) { .gm-commitment-row { align-items: flex-start; flex-direction: column; } }
+@media (max-width: 720px) { .gm-commitment-row { align-items: flex-start; flex-direction: column; } }
 
 .sim-checkpoint-panel {
   align-items: center;
@@ -5278,7 +5278,7 @@ html[data-theme="light"] .bg-layer {
 .sim-checkpoint-panel ul { color: var(--muted); display: grid; font-size: .78rem; gap: .15rem; list-style: none; margin: .35rem 0 0; padding: 0; }
 .sim-checkpoint-actions { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: flex-end; }
 
-@media (max-width: 700px) {
+@media (max-width: 720px) {
   .sim-checkpoint-panel {
     align-items: stretch;
     flex-direction: column;
@@ -5365,7 +5365,7 @@ html[data-theme="light"] .bg-layer {
   background: color-mix(in srgb, var(--positive) 10%, transparent);
 }
 
-@media (max-width: 700px) {
+@media (max-width: 720px) {
   .rehab-plan-grid { grid-template-columns: 1fr; }
   .rehab-plan-btn { min-height: 52px; }
 }
@@ -5578,7 +5578,7 @@ html[data-theme="light"] .bg-layer {
   .franchise-horizon-card { min-height: 0; }
   .architect-ledger-row { grid-template-columns: 1fr 1fr; }
 }
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .franchise-architecture-head,
   .architect-ledger-head { align-items: start; flex-direction: column; gap: 4px; }
   .architect-ledger-row { grid-template-columns: 1fr; }
@@ -6125,7 +6125,7 @@ html[data-theme="light"] .bg-layer {
   .community-atlas-hero { min-height:auto; }
   .community-live-orbit { display:none; }
 }
-@media (max-width:520px) {
+@media (max-width:560px) {
   .community-pulse { border-radius:16px; padding:18px 14px; }
   .community-pulse-head, .community-consent, .community-command-bar { flex-direction:column; align-items:stretch; }
   .community-live-mark { align-self:flex-start; }
@@ -6586,7 +6586,7 @@ details.desk-group[open] > summary { margin-bottom: 12px; }
 .gm-career-actions button { min-height: 44px; }
 .gm-career-link { color: var(--accent); font-size: 0.9rem; padding: 10px 0; }
 .gm-career-warning { margin-top: 8px; }
-@media (max-width: 520px) {
+@media (max-width: 560px) {
   .gm-career-card { padding: 20px 16px; border-radius: 14px; }
   .gm-career-card h2 { font-size: 1.25rem; }
   .gm-career-offers { grid-template-columns: 1fr; }
@@ -6610,7 +6610,7 @@ details.desk-group[open] > summary { margin-bottom: 12px; }
 .gm-profile-tier-name { color: var(--accent-strong); font-size: 1.1rem; }
 .gm-profile-trophy-progress { display: grid; gap: 2px; margin-top: 2px; }
 .gm-profile-trophy-progress progress { width: 100%; height: 6px; accent-color: var(--accent); }
-@media (max-width: 520px) {
+@media (max-width: 560px) {
   #gmProfileTab .row > button { flex: 1 1 100%; min-height: 44px; }
   #gmProfileTab .row > label { flex: 1 1 100%; }
   #gmProfileTab .row > label > input { width: 100%; }
@@ -6657,3 +6657,24 @@ details.desk-group[open] > summary { margin-bottom: 12px; }
     scroll-behavior: auto !important;
   }
 }
+
+/* Spacing and layout helpers. These replace the style attributes that used to
+   sit on game.html (34 of them, one with a fixed grey that ignored the theme).
+   They carry !important so they keep the precedence a style attribute had. */
+.u-mt-6 { margin-top: 6px !important; }
+.u-mt-8 { margin-top: 8px !important; }
+.u-mt-10 { margin-top: 10px !important; }
+.u-mt-12 { margin-top: 12px !important; }
+.u-mt-14 { margin-top: 14px !important; }
+.u-mt-16 { margin-top: 16px !important; }
+.u-mt-05r { margin-top: .5rem !important; }
+.u-mt-075r { margin-top: .75rem !important; }
+.u-mt-1r { margin-top: 1rem !important; }
+.u-my-6-12 { margin: 6px 0 12px !important; }
+.u-w-full { width: 100% !important; }
+.u-flex-1 { flex: 1 !important; }
+.u-between { justify-content: space-between !important; }
+.u-wrap-gap { flex-wrap: wrap !important; gap: 1rem !important; }
+.u-muted { color: var(--muted) !important; }
+.u-plain-link { color: inherit !important; text-decoration: none !important; }
+.u-footnote { text-align: center !important; padding: 8px 0 !important; font-size: 11px !important; color: var(--muted) !important; }

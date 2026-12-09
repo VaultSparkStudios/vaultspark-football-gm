@@ -1,3 +1,4 @@
+import { cleanSitemap } from "./lib/sitemap-clean.mjs";
 import fs from "node:fs/promises";
 import fsSync from "node:fs";
 import path from "node:path";
@@ -512,7 +513,8 @@ async function stampSitemapLastmod() {
     stamped += 1;
     return `<loc>${loc}</loc><lastmod>${committed}</lastmod>`;
   });
-  if (stamped) await fs.writeFile(sitemapPath, next, "utf8");
+  const cleaned = cleanSitemap(next);
+  if (cleaned !== xml) await fs.writeFile(sitemapPath, cleaned, "utf8");
   return { stamped };
 }
 

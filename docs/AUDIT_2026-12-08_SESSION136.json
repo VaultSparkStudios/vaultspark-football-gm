@@ -262,7 +262,7 @@
       "innovation": 4,
       "effortHours": 5,
       "priority": 12.8,
-      "status": "shipped-reduced",
+      "status": "shipped",
       "readinessArea": "staging, release evidence and truthful beta/release communication",
       "stageRationale": "FORGE/FB public-beta preparation: founder-directed full audit and implementation order, S136.",
       "premise": "Live public/content/claims.json is the inspected boundary.",
@@ -301,6 +301,11 @@
           "at": "2026-12-08T14:00:56.695Z",
           "status": "shipped-reduced",
           "note": "Released and verified on the hosted origins. Fixed the shipped-kit roadmap line, launch-gate wording, legal dates and the source header; aligned the landing footer with the shared manifest; repaired the release-note freshness reader (heading ledger) with two negative controls. Not done: single-sourcing the Census, early-access and feedback copy into claims.json."
+        },
+        {
+          "at": "2026-12-09T02:02:47.443Z",
+          "status": "shipped",
+          "note": "S138: checked every public page for the copy the audit called duplicated. The early-access line, the privacy line and the no-AI line are claim blocks rendered from claims.json on every page that states them; the long Census text exists only in privacy.html; the stats page carries one clause in context. Nothing was left to single-source."
         }
       ]
     },
@@ -419,7 +424,7 @@
       "innovation": 5,
       "effortHours": 6,
       "priority": 13.3,
-      "status": "shipped-reduced",
+      "status": "shipped",
       "readinessArea": "onboarding and identity/access",
       "stageRationale": "FORGE/FB public-beta preparation: founder-directed full audit and implementation order, S136.",
       "premise": "Live public/index.html is the inspected boundary.",
@@ -463,6 +468,11 @@
           "at": "2026-12-08T15:19:49.694Z",
           "status": "shipped-reduced",
           "note": "S137: scenarios, the daily league, the weekly challenge and the friend code moved behind one \"More ways to start\" disclosure, leaving the three presets and Create League as the start. Four browser specs updated; 20 of 20 pass. The second team picker stays because Create League needs it."
+        },
+        {
+          "at": "2026-12-09T02:02:47.443Z",
+          "status": "shipped",
+          "note": "S138: the start page has one sharing prompt (the audit counted two; one remains in the hero) and one primary start. The second team picker stays because Create League needs it."
         }
       ]
     },
@@ -566,6 +576,11 @@
           "at": "2026-12-08T15:19:49.694Z",
           "status": "deferred",
           "note": "S137: not attempted. A calibration change here needs the same 24-season raw measurement before and after on a quiet CPU; this machine took 7.8 minutes for three seasons under load."
+        },
+        {
+          "at": "2026-12-09T02:22:42.626Z",
+          "status": "deferred",
+          "note": "S138: measured, not changed. Hosted 24-season run on the released engine (Realism Sweep 48185277576): season 44/44 on target, career 44 on target, 17 on watch, 2 out of range (QB interceptions 54.7 against 90, QB rushing yards 2,423 against 1,750). Three findings from the saved league. (1) The season figures are on target by construction: a season-end step rescales each starter to the target average (final-season multipliers: QB interceptions x2.05, QB passing yards x0.62, RB carries x2.75, LB tackles x1.85), so the season gate measures that step and career shape comes from the engine underneath. (2) Interceptions fall off a cliff with quality: 2.0% league-wide, about 4% for passers under 78 overall, 1.5% at 84-89, 1.2% at 90+; the 51 long-career passers the gate reads sit at 1.34%. The per-play chance has a 0.01 floor that average-and-better passers sit on. (3) QB rushing is a target mismatch, not an engine fault: the career target (1,750 over 8.4 seasons, 208 a season) is older-era data while the season target is 292, and the game is consistent with the season target. Proposed lever, untested: interception floor 0.01 to 0.03 and cap 0.07 to 0.06, held as local branch trial/int-base. It could not be measured: the 24-season run needs the branch on the host, and the push hook scans a new branch from the first commit and stops on a 2026-03 README path that is already public. Not landed on main without a before/after run."
         }
       ]
     },
@@ -797,7 +812,7 @@
       "innovation": 4,
       "effortHours": 8,
       "priority": 7,
-      "status": "shipped-reduced",
+      "status": "shipped",
       "readinessArea": "accessibility, mobile parity and every supported theme",
       "stageRationale": "FORGE/FB public-beta preparation: founder-directed full audit and implementation order, S136.",
       "premise": "Live public/styles.css is the inspected boundary.",
@@ -836,6 +851,11 @@
           "at": "2026-12-08T15:19:49.694Z",
           "status": "shipped-reduced",
           "note": "S137: four fixed dark-console colours removed; they made six text rules near-white and eight fills near-black on light-theme surfaces. A global reduced-motion rule now covers every animation. The breakpoint scale and inline-style tokenising are not done."
+        },
+        {
+          "at": "2026-12-09T02:02:47.443Z",
+          "status": "shipped",
+          "note": "S138: breakpoints cut from 16 widths to 12 by snapping four stack-into-one-column widths to their neighbour (600 and 620 to 640, 700 to 720, 520 to 560), with a test that keeps new rules on the scale. The 34 style attributes on the game page became helper classes with the same precedence; one carried a fixed grey that ignored the theme. Not captured at the in-between widths the snap affects."
         }
       ]
     },
@@ -851,7 +871,7 @@
       "innovation": 7,
       "effortHours": 8,
       "priority": 12.3,
-      "status": "shipped-reduced",
+      "status": "shipped",
       "readinessArea": "core journeys and product correctness",
       "stageRationale": "FORGE/FB public-beta preparation: founder-directed full audit and implementation order, S136.",
       "premise": "Live src/engine/beatReporter.js is the inspected boundary.",
@@ -890,6 +910,11 @@
           "at": "2026-12-08T15:19:49.694Z",
           "status": "shipped-reduced",
           "note": "S137: newsVoice.js gives the beat reporter several seeded phrasings per story kind and removed an untrue \"division leader\" claim. Press conference and Advisor text are unchanged."
+        },
+        {
+          "at": "2026-12-09T02:02:47.443Z",
+          "status": "shipped",
+          "note": "S138: the podium has five lines per mood and four front-office lines, each checked by test to be true for every game that can reach it (margin, streak, top performer). The streak those lines and the streak headlines read was never written; it is now derived from played results, so streak headlines, the angry podium and the locker-room crisis event can fire for the first time. The Advisor is unchanged on purpose: its lines are exact evidence statements pinned by tests."
         }
       ]
     },
@@ -1342,7 +1367,7 @@
       "innovation": 2,
       "effortHours": 3,
       "priority": 8,
-      "status": "shipped-reduced",
+      "status": "shipped",
       "readinessArea": "staging, release evidence and truthful beta/release communication",
       "stageRationale": "FORGE/FB public-beta preparation: founder-directed full audit and implementation order, S136.",
       "premise": "Live public/sitemap.xml is the inspected boundary.",
@@ -1381,6 +1406,11 @@
           "at": "2026-12-08T14:00:56.695Z",
           "status": "shipped-reduced",
           "note": "Released and verified on the hosted origins. Canonical, og:url and breadcrumb data use the clean address the host serves. Not done: sitemap entries still end in .html (pinned by tests and the smoke check) and the manifest has no id."
+        },
+        {
+          "at": "2026-12-09T02:02:47.443Z",
+          "status": "shipped",
+          "note": "S138: the built sitemap lists the extensionless addresses the host serves and leaves out JSON and text files; the source keeps .html because lastmod is derived from each file. The web manifest declares its id (equal to start_url, so installed copies keep their identity)."
         }
       ]
     },
@@ -1477,5 +1507,5 @@
     "openContradicted": 0,
     "scope": "Native strict premise observation; timing proof is separate. Initial S134 pre-edit hashes are in reports/s134-premise-gate.json."
   },
-  "executionUpdatedAt": "2026-12-08T15:19:49.694Z"
+  "executionUpdatedAt": "2026-12-09T02:22:42.626Z"
 }

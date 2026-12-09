@@ -258,7 +258,7 @@ async function main() {
     await assertStaticPath(`/agents.json`, /Proprietary - All Rights Reserved/);
     await assertStaticPath(`/.well-known/llms.txt`, /Franchise Architect: Football/);
     await assertStaticPath(`/llms.txt`, /\?challenge=weekly/);
-    await assertStaticPath(`/sitemap.xml`, /about\.html/);
+    await assertStaticPath(`/sitemap.xml`, /\/about<\/loc>/);
     await assertStaticPath(`/_health`, /"launchReady": false/);
     await assertStaticPath(`/deploy-manifest.json`, /"repository": "VaultSparkStudios\/vaultspark-football-gm"/);
     await assertStaticPath(`/_headers`, /Strict-Transport-Security:[^\n]*includeSubDomains/);

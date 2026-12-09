@@ -29,8 +29,8 @@ test("press conference ids are deterministic for the same game", () => {
       }
     ]
   };
-  const leagueA = { teams: [{ id: "BUF", season: { streak: 2 } }], newsLog: [] };
-  const leagueB = { teams: [{ id: "BUF", season: { streak: 2 } }], newsLog: [] };
+  const leagueA = { teams: [{ id: "BUF", season: { weekResults: [{ result: "W" }, { result: "W" }] } }], newsLog: [] };
+  const leagueB = { teams: [{ id: "BUF", season: { weekResults: [{ result: "W" }, { result: "W" }] } }], newsLog: [] };
 
   generatePressConference(leagueA, weekResult, "BUF", 2026);
   generatePressConference(leagueB, weekResult, "BUF", 2026);

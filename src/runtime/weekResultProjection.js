@@ -199,8 +199,17 @@ export const PLAY_BY_PLAY_RETAINED_GAMES = 48;
  * standings, champions and season history live in `league.history`. One full
  * season keeps every team's recent box scores well inside reach of
  * `getRecentBoxScores`, which never looks past a team's last 20.
+ *
+ * A full season is the 272 regular-season games and the 13 playoff games. The
+ * cap used to be 272 alone, so storing the playoffs pushed out the first 13
+ * games of the same season: by the Super Bowl, most of Week 1 could no longer
+ * be opened, and anything that rebuilt a season from the archive started in
+ * Week 2. Entries outside the drive-log window are about 600 bytes each, so
+ * the 13 extra cost under 8 KB before compression.
  */
-export const ARCHIVE_RETAINED_GAMES = 272;
+export const REGULAR_SEASON_GAMES = 272;
+export const POSTSEASON_GAMES = 13;
+export const ARCHIVE_RETAINED_GAMES = REGULAR_SEASON_GAMES + POSTSEASON_GAMES;
 
 /**
  * Trim the archive in place: cap its length, then drop play-by-play from every

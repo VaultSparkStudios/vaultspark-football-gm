@@ -10,6 +10,7 @@ import { teamLabel } from "../domain/teamLabel.js";
 import { getRivalGmPersona, recordRivalGmMemory } from "./rivalGmPersona.js";
 import { formatRecord } from "../stats/teamRecord.js";
 import { newsLine } from "./newsVoice.js";
+import { seasonStreak } from "../domain/seasonStreak.js";
 
 const MAX_NEWS_LOG = 50;
 
@@ -315,7 +316,7 @@ export function reportStreaks(league, year, week) {
     const wins = team.season?.wins || 0;
     const losses = team.season?.losses || 0;
     const record = formatRecord(team.season);
-    const streak = team.season?.streak || 0; // positive = win streak
+    const streak = seasonStreak(team.season); // positive = win streak
     if (streak >= 5) {
       push(league, {
         type: "streak",

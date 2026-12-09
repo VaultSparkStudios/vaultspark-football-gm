@@ -2,6 +2,7 @@
   "name": "Franchise Architect: Football",
   "short_name": "Franchise Architect",
   "description": "A football franchise management game that runs in your browser. Free early access.",
+  "id": "./index.html",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

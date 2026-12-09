@@ -3,13 +3,14 @@ import assert from "node:assert/strict";
 import { NEWS_VOICE, newsLine } from "../src/engine/newsVoice.js";
 import { reportStreaks, reportTrade, reportWeeklyResults } from "../src/engine/beatReporter.js";
 
+const played = (results) => [...results].map((result) => ({ result }));
 const league = () => ({
   newsLog: [],
   teams: [
-    { id: "BUF", abbrev: "BUF", season: { wins: 1, losses: 6, ties: 0, streak: -5 } },
-    { id: "KC", abbrev: "KC", season: { wins: 7, losses: 0, ties: 0, streak: 7 } },
-    { id: "MIA", abbrev: "MIA", season: { wins: 4, losses: 3, ties: 0, streak: 1 } },
-    { id: "NE", abbrev: "NE", season: { wins: 4, losses: 3, ties: 0, streak: -1 } }
+    { id: "BUF", abbrev: "BUF", season: { wins: 1, losses: 6, ties: 0, weekResults: played("WLLLLL") } },
+    { id: "KC", abbrev: "KC", season: { wins: 7, losses: 0, ties: 0, weekResults: played("WWWWWWW") } },
+    { id: "MIA", abbrev: "MIA", season: { wins: 4, losses: 3, ties: 0, weekResults: played("WLWLWLW") } },
+    { id: "NE", abbrev: "NE", season: { wins: 4, losses: 3, ties: 0, weekResults: played("WWLWLWL") } }
   ]
 });
 const week = (number, games) => ({ week: number, games });

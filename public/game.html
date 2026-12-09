@@ -302,7 +302,7 @@
               <article class="gm-legacy-card" id="gmLegacyCardWrap" title="Career arc across all seasons">
                 <h3>GM Legacy <span id="gmLegacyGradeVal" class="gm-grade-badge"></span></h3>
                 <p id="gmLegacyCard">-</p>
-                <span id="gmLegacyLabel" class="small" style="color:var(--muted)"></span>
+                <span id="gmLegacyLabel" class="small u-muted"></span>
                 <div id="gmMasteryPortfolio" class="gm-mastery-portfolio" aria-label="Architect mastery portfolio"></div>
                 <div id="gmPersonaTier" class="gm-persona-tier"></div>
                 <p id="gmReputationLabel" class="small" aria-live="polite" hidden></p>
@@ -1243,7 +1243,7 @@
                   <input id="brandSecondaryInput" type="color" value="#7c5cbf" />
                 </label>
               </div>
-              <div class="row compact" style="margin-top:10px">
+              <div class="row compact u-mt-10">
                 <button id="applyBrandBtn">Apply Brand Override</button>
                 <span class="small muted">Changes apply to your controlled team's display name and color theme.</span>
               </div>
@@ -1303,8 +1303,8 @@
               <span class="narrative-panel-kicker">Win the Championship Game in the fewest seasons possible</span>
             </div>
             <div id="speedrunStatus"></div>
-            <div id="speedrunActions" class="row compact" style="margin-top:10px"></div>
-            <div id="speedrunLeaderboard" style="margin-top:14px"></div>
+            <div id="speedrunActions" class="row compact u-mt-10"></div>
+            <div class="u-mt-14" id="speedrunLeaderboard"></div>
           </div>
 
           <!-- The Trophy Case, the share buttons, saves and backups live in the
@@ -1386,7 +1386,7 @@
           <!-- ── Mobile & Community Links ──────────────────────────────────── -->
           <div class="panel">
             <h2>Mobile &amp; Community</h2>
-            <div class="row compact" style="flex-wrap:wrap;gap:1rem;">
+            <div class="row compact u-wrap-gap">
               <label>
                 <input type="checkbox" id="mobileLoopToggle" />
                 Use the simplified phone view
@@ -1397,19 +1397,19 @@
               </a>
               <button type="button" id="installAppBtn" hidden>Install the app</button>
             </div>
-            <div class="small" style="color:var(--muted);margin-top:.5rem;">
+            <div class="small u-muted u-mt-05r">
               The simplified view shows one decision at a time, for narrow screens.
             </div>
-            <div class="row compact" style="margin-top:12px">
+            <div class="row compact u-mt-12">
               <label><input id="soundEnabledInput" type="checkbox" checked /> Sound effects</label>
               <label><input id="hapticsEnabledInput" type="checkbox" checked /> Haptics (mobile)</label>
               <span class="small muted">All audio is synthesized in-browser — nothing downloads, nothing tracks.</span>
             </div>
-            <div class="row compact" style="margin-top:12px">
+            <div class="row compact u-mt-12">
               <label><input id="autoHighlightsInput" type="checkbox" /> Play highlights automatically after my game</label>
               <span class="small muted">Off by default. Stays off while your device asks for reduced motion.</span>
             </div>
-            <div class="row compact" style="margin-top:12px">
+            <div class="row compact u-mt-12">
               <label><input id="leaguePulseInput" type="checkbox" /> Count my games in the Gridiron Census</label>
               <span class="small muted">Anonymous league totals with no ID and nothing stored in your browser. <a href="./privacy.html#gridiron-census">What is counted</a></span>
             </div>          </div>
@@ -1505,13 +1505,13 @@
               <button id="leagueStoryCardBtn">🗞️ League Story Card</button>
               <button id="franchiseNewsletterBtn">📰 Season Newsletter</button>
             </div>
-            <div class="small" style="color:var(--muted);margin-top:.5rem;">
+            <div class="small u-muted u-mt-05r">
               Dynasty Timeline opens your club's history as a page you can share.
               League Story Card downloads this season's champion, leaders, cap and how your predictions held up.
               Season Newsletter makes a season-end card with headlines and quotes.
               Every trophy you have earned has its own Share button in the Trophy Case.
             </div>
-            <div id="dynastyTimelineContainer" style="margin-top:1rem;" aria-live="polite"></div>
+            <div class="u-mt-1r" id="dynastyTimelineContainer" aria-live="polite"></div>
           </div>
 
           <div class="panel" id="gmProfileSavesPanel">
@@ -1530,7 +1530,7 @@
             </div>
             <div class="row small" id="saveListText"></div>
 
-            <div class="panel" id="rewindPanel" style="margin-top:16px;">
+            <div class="panel u-mt-16" id="rewindPanel">
               <div class="narrative-panel-header">
                 <h3>Rewind Timeline</h3>
                 <span class="narrative-panel-kicker">Automatic backups taken before big decisions</span>
@@ -1538,16 +1538,16 @@
               <div id="rewindTimelineList" class="rewind-timeline-list">
                 <div class="narrative-empty">Open this tab to load your snapshot history.</div>
               </div>
-              <div class="row" style="margin-top:.75rem;">
+              <div class="row u-mt-075r">
                 <button id="refreshRewindBtn">Refresh Snapshots</button>
                 <button id="manualRewindSnapshotBtn" class="secondary">Take Manual Snapshot</button>
               </div>
             </div>
 
             <!-- ── GitHub Gist Cloud Sync ──────────────────────────────────── -->
-            <div class="panel cloud-sync-panel" style="margin-top:16px;">
+            <div class="panel cloud-sync-panel u-mt-16">
               <h3>Cloud Save Sync <span class="small muted">(GitHub Gist)</span></h3>
-              <p class="small muted" style="margin:6px 0 12px;">
+              <p class="small muted u-my-6-12">
                 Sync saves to a private GitHub Gist — play from any device.
                 Requires a GitHub Personal Access Token with <code>gist</code> scope.
                 Your token is kept only for this tab session and is removed from persistent browser storage.
@@ -1555,30 +1555,30 @@
                 Cloud saves are compressed automatically (up to 64 MiB before compression and 10 MB stored). For larger leagues, use Export Save to move the file between devices.
               </p>
               <div class="row compact">
-                <label style="flex:1">
+                <label class="u-flex-1">
                   GitHub Token
-                  <input id="gistTokenInput" type="password" placeholder="Paste token for this tab" autocomplete="off" style="width:100%" />
+                  <input class="u-w-full" id="gistTokenInput" type="password" placeholder="Paste token for this tab" autocomplete="off" />
                 </label>
                 <button id="gistSyncSaveTokenBtn">Use Token This Tab</button>
               </div>
-              <div class="row compact" style="margin-top:8px;">
-                <label style="flex:1">
+              <div class="row compact u-mt-8">
+                <label class="u-flex-1">
                   Optional Save Passphrase
-                  <input id="gistPassphraseInput" type="password" minlength="12" placeholder="12+ characters; never stored or sent" autocomplete="new-password" style="width:100%" />
+                  <input class="u-w-full" id="gistPassphraseInput" type="password" minlength="12" placeholder="12+ characters; never stored or sent" autocomplete="new-password" />
                 </label>
               </div>
-              <div class="row compact" style="margin-top:8px;">
+              <div class="row compact u-mt-8">
                 <button id="gistExportBtn">Export to Gist</button>
-                <label style="flex:1">
-                  <input id="gistIdInput" placeholder="Gist ID (auto-filled after first export)" style="width:100%" />
+                <label class="u-flex-1">
+                  <input class="u-w-full" id="gistIdInput" placeholder="Gist ID (auto-filled after first export)" />
                 </label>
                 <button id="gistImportBtn">Import from Gist</button>
               </div>
-              <div id="gistSyncStatus" class="small" style="margin-top:6px;color:var(--muted)"></div>
-              <div class="row compact" style="margin-top:8px;">
+              <div id="gistSyncStatus" class="small u-mt-6 u-muted"></div>
+              <div class="row compact u-mt-8">
                 <button id="gistListBtn">List My Cloud Saves</button>
               </div>
-              <div id="gistSaveList" style="margin-top:8px;"></div>
+              <div class="u-mt-8" id="gistSaveList"></div>
             </div>
           </div>
         </section>
@@ -1593,7 +1593,7 @@
         </div>
         <button id="openGuideBtn" data-testid="open-guide-btn">Open Game Guide</button>
       </div>
-      <div style="text-align:center;padding:8px 0;font-size:11px;color:#7a8299">A <a href="https://vaultsparkstudios.com/" rel="author" target="_blank" style="color:inherit;text-decoration:none">VaultSpark Studios</a> Game · <a href="./about.html">About</a> · <a href="./status.html">Updates</a> · <a href="./about.html#contact">Contact</a> · <a href="./privacy.html">Privacy</a> · <a href="./terms.html">Terms</a></div>
+      <div class="u-footnote">A <a class="u-plain-link" href="https://vaultsparkstudios.com/" rel="author" target="_blank">VaultSpark Studios</a> Game · <a href="./about.html">About</a> · <a href="./status.html">Updates</a> · <a href="./about.html#contact">Contact</a> · <a href="./privacy.html">Privacy</a> · <a href="./terms.html">Terms</a></div>
           <span class="studio-copyright" data-studio-copyright>© 2026 VaultSpark Studios LLC. All rights reserved.</span>
 </footer>
 
@@ -1647,7 +1647,7 @@
 
     <div id="boxScoreModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="boxScoreModalTitle">
       <div class="modal-card boxscore-modal-card">
-        <div class="row" style="justify-content: space-between">
+        <div class="row u-between">
           <div>
             <h2 id="boxScoreModalTitle">Box Score</h2>
             <p id="boxScoreModalMeta" class="small"></p>
@@ -1711,7 +1711,7 @@
 
     <div id="guideModal" class="modal hidden" data-testid="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
       <div class="modal-card guide-card">
-        <div class="row" style="justify-content: space-between">
+        <div class="row u-between">
           <div>
             <h2 id="guideModalTitle">Game Guide</h2>
             <p class="small">Core loop, league tools, and the fastest path through a full franchise season.</p>
@@ -1764,7 +1764,7 @@
     <!-- ── Agent Negotiation Drama Modal ─────────────────────────────────── -->
     <div id="agentNegotiationModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="agentNegotiationTitle">
       <div class="modal-card agent-modal-card">
-        <div class="row compact" style="justify-content:space-between">
+        <div class="row compact u-between">
           <h2 id="agentNegotiationTitle">Agent Negotiation</h2>
           <button id="closeAgentModalBtn" class="warn">Close</button>
         </div>
@@ -1785,7 +1785,7 @@
           </div>
           <div id="agentResponseBox" class="agent-response-box hidden"></div>
           <div id="agentHistoryBox" class="agent-history-box">
-            <div class="small" style="color:var(--muted)">Offer history will appear here.</div>
+            <div class="small u-muted">Offer history will appear here.</div>
           </div>
         </div>
       </div>
@@ -1794,7 +1794,7 @@
     <!-- ── Keyboard Shortcuts Modal ──────────────────────────────────────── -->
     <div id="shortcutsModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
       <div class="modal-card shortcuts-card">
-        <div class="row" style="justify-content:space-between">
+        <div class="row u-between">
           <h2>Keyboard Shortcuts</h2>
           <button id="closeShortcutsModalBtn" class="warn">Close</button>
         </div>
@@ -1999,7 +1999,7 @@
 
     <div id="hofCeremonyOverlay" class="hof-ceremony-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="hofCeremonyTitle" aria-describedby="hofCeremonyCopy">
       <div class="hof-ceremony-card">
-        <div class="row" style="justify-content:space-between">
+        <div class="row u-between">
           <div>
             <div class="brand-kicker franchise-kicker">Franchise Architect Hall of Fame</div>
             <h2 id="hofCeremonyTitle">Induction Ceremony</h2>

@@ -52,8 +52,8 @@ test("beatReporter: reportWeeklyResults handles missing games gracefully", () =>
 test("beatReporter: reportStreaks adds win-streak headline for 5+ wins", () => {
   const league = {
     teams: [
-      { id: "BUF", season: { wins: 10, losses: 1, streak: 6 } },
-      { id: "MIA", season: { wins: 3, losses: 8, streak: 2 } }
+      { id: "BUF", season: { wins: 10, losses: 1, weekResults: [{ result: "W" }, { result: "W" }, { result: "W" }, { result: "W" }, { result: "W" }, { result: "W" }] } },
+      { id: "MIA", season: { wins: 3, losses: 8, weekResults: [{ result: "W" }, { result: "W" }] } }
     ]
   };
   reportStreaks(league, 2026, 12);

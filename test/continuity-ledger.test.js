@@ -16,11 +16,11 @@ function miniLeague() {
     teams: [
       {
         id: "AAA",
-        season: { wins: 2, losses: 8, streak: -5 },
+        season: { wins: 2, losses: 8, weekResults: [{ result: "L" }, { result: "L" }, { result: "L" }, { result: "L" }, { result: "L" }] },
         culture: { chemistry: 30 },
         owner: { hotSeat: 85, mandate: { targetWins: 10 } }
       },
-      { id: "BBB", season: { wins: 9, losses: 1, streak: 4 }, culture: { chemistry: 70 }, owner: { hotSeat: 10 } }
+      { id: "BBB", season: { wins: 9, losses: 1, weekResults: [{ result: "W" }, { result: "W" }, { result: "W" }, { result: "W" }] }, culture: { chemistry: 70 }, owner: { hotSeat: 10 } }
     ],
     players: [
       { id: "P1", name: "Star Man", position: "WR", teamId: "AAA", morale: 40, overall: 85 },
@@ -77,7 +77,7 @@ test("threads from a previous season are pruned silently", () => {
 
 test("press memory: a fiery loss followed by a win produces a promise-kept follow-up", () => {
   const league = {
-    teams: [{ id: "BUF", season: { streak: 1 } }, { id: "MIA", season: { streak: -1 } }],
+    teams: [{ id: "BUF", season: { weekResults: [{ result: "W" }] } }, { id: "MIA", season: { weekResults: [{ result: "L" }] } }],
     players: []
   };
   // Last week: fiery after a blowout loss.
@@ -104,7 +104,7 @@ test("press memory: a fiery loss followed by a win produces a promise-kept follo
 
 test("a tied game stays a tie across headlines, memory, and the interactive podium", () => {
   const league = {
-    teams: [{ id: "BUF", season: { streak: 0 } }, { id: "MIA", season: { streak: 0 } }],
+    teams: [{ id: "BUF", season: { weekResults: [] } }, { id: "MIA", season: { weekResults: [] } }],
     players: []
   };
   const weekResult = {

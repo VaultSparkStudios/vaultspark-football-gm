@@ -14,6 +14,7 @@ import { getLastPress, recordPress } from "./continuityLedger.js";
 import { topGamePerformer } from "../stats/gameImpact.js";
 import { openPressQuestion, getLastPressResponse } from "./pressRoom.js";
 import { GAME_RESULTS, gameResultFromScores, gameResultLabel } from "../../public/lib/gameOutcome.js";
+import { seasonStreak } from "../domain/seasonStreak.js";
 
 // ── Tone assignment ────────────────────────────────────────────────────────────
 
@@ -31,35 +32,58 @@ function getTone(margin, result, streak) {
 
 // ── Quote banks ────────────────────────────────────────────────────────────────
 
-const QUOTES = {
+// Every line below may only restate what the game supplied: the opponent, the
+// score, the margin, the week, the top performer from the box score and the
+// current streak. A tone is reached by more than one kind of game (a "humble"
+// win can be by 3 or by 20; a "confident" one can be a one-point win on a
+// streak), so a line that depends on the margin or the streak checks it rather
+// than assuming it. The earlier banks said "Four in a row" on any slide of
+// three or more, "Close game" after a 17-point loss, "found a way in the
+// fourth" without knowing the quarter and "Division teams know who we are"
+// without knowing the division.
+const ONE_SCORE = 8;
+const star = (ctx, withStar, without) => (ctx.topPerformer ? withStar(ctx.topPerformer) : without);
+const closeOr = (ctx, close, wide) => (ctx.margin <= ONE_SCORE ? close : wide);
+
+export const QUOTES = {
   confident: [
-    (ctx) => `"We came to play football and we did exactly that. ${ctx.topPerformer ? `${ctx.topPerformer} was the difference — that's an elite performance.` : "The whole unit showed up."} This is what we've been building toward."`,
-    (ctx) => `"${ctx.score} — that's a statement. Division teams know who we are now. We're not surprised. We expected to win."`,
-    (ctx) => `"Credit to the guys. I said before the week that we'd control the line of scrimmage and we did. ${ctx.topPerformer ? `${ctx.topPerformer} is playing at a different level right now.` : ""} Onto next week."`
+    (ctx) => `"We came to play football and we did exactly that. ${star(ctx, (name) => `${name} was the difference.`, "The whole group showed up.")} This is what we have been building toward."`,
+    (ctx) => `"${ctx.score}. ${ctx.margin >= 21 ? "That is a statement, and the league can read a scoreboard." : "We expected to win and we did."} Nobody in that room is surprised."`,
+    (ctx) => `"Credit to the players. ${star(ctx, (name) => `${name} is playing at a different level right now.`, "Nobody took a snap off.")} On to the next one."`,
+    (ctx) => `"${ctx.winStreak >= 2 ? `That is ${ctx.winStreak} straight. ` : ""}I am not going to talk us down. We beat ${ctx.opponent} ${ctx.score} and we earned it."`,
+    (ctx) => `"Week ${ctx.week} is banked. ${closeOr(ctx, "It was tighter than I wanted, and we still closed it.", `A ${ctx.margin}-point win tells you where this group is.`)} We are not done."`
   ],
   disappointed: [
-    (ctx) => `"There's no way to sugarcoat a loss like this. ${ctx.opponent} was the better team today. We'll watch the film, find out why, and fix it. That's the only response that matters."`,
-    (ctx) => `"We let this one slip. Our execution wasn't where it needs to be. I take responsibility for the preparation — this won't happen again."`,
-    (ctx) => `"${ctx.score}. That doesn't reflect who we want to be. We have the players. Something went wrong at the scheme level and I own that."`
+    (ctx) => `"There is no way to dress up a loss like this. ${ctx.opponent} was the better team today. We will watch the film, find out why, and fix it."`,
+    (ctx) => `"We were beaten by ${ctx.margin}. Our execution was nowhere near where it needs to be. I take responsibility for the preparation."`,
+    (ctx) => `"${ctx.score}. That does not reflect who we want to be. We have the players. The plan did not hold up and I own that."`,
+    (ctx) => `"${ctx.opponent} deserved every point of that. I am not going to stand here and find positives in a ${ctx.margin}-point loss."`,
+    (ctx) => `"You can read the score as well as I can. ${star(ctx, (name) => `${name} kept competing and deserved better from the rest of us.`, "Nobody in our building played to the standard.")} That is on me first."`
   ],
   analytical: [
-    (ctx) => `"Close game. There were three or four plays that swung it. That's the margin in this league. ${ctx.topPerformer ? `${ctx.topPerformer} gave us a chance` : "We gave ourselves a chance"} — we just didn't finish."`,
-    (ctx) => `"Honestly, both teams played well. The scoreboard is what it is. I look at the underlying execution — there are areas to be proud of and areas to fix."`,
-    (ctx) => `"One possession game. This league comes down to situational football. We have to be better in the red zone and on third downs. That's fixable."`
+    (ctx) => `"${closeOr(ctx, "One score. There were three or four plays that swung it, and that is the margin in this league.", `We lost by ${ctx.margin}, and I am not going to call that close.`)} ${star(ctx, (name) => `${name} gave us a chance.`, "We gave ourselves chances.")} We did not finish."`,
+    (ctx) => `"The scoreboard is what it is: ${ctx.score}. I look at the execution underneath it. There are areas to be proud of and areas to fix."`,
+    (ctx) => `"${closeOr(ctx, "A game like that comes down to situations, and we lost too many of them.", `${ctx.opponent} was better over sixty minutes, and the film will show us where.`)} That is fixable."`,
+    (ctx) => `"We lost to ${ctx.opponent} in Week ${ctx.week}. I am going to be precise about why before I say anything else, and that starts with the tape."`,
+    (ctx) => `"${star(ctx, (name) => `${name} played well enough to win.`, "Parts of that were good enough to win.")} The whole of it was not. ${ctx.score} is a fair result."`
   ],
   fiery: [
-    (ctx) => `"This is unacceptable. ${ctx.opponent} wanted it more than us today. I'll say it plainly: that can not happen again. I expect more. This organisation demands more."`,
-    (ctx) => `"Four in a row. That's a pattern. We need to look in the mirror — players, coaches, everyone. I'm not going to accept this. Something has to change and it starts Monday."`,
-    (ctx) => `"I'll be in film review until midnight. There are answers in that tape. We'll find them and we'll be back. This group is better than a ${ctx.score} scoreline."`
+    (ctx) => `"This is unacceptable. ${ctx.opponent} wanted it more than us today. I will say it plainly: that cannot happen again. This organisation demands more."`,
+    (ctx) => `"${ctx.lossStreak >= 2 ? `${ctx.lossStreak} in a row. That is a pattern.` : "I am not going to wait for this to become a pattern."} Players, coaches, everyone looks in the mirror. Something has to change and it starts Monday."`,
+    (ctx) => `"I will be in the film room tonight. There are answers in that tape. We will find them. This group is better than ${ctx.score}."`,
+    (ctx) => `"${ctx.lossStreak >= 2 ? `We have not won in ${ctx.lossStreak} weeks` : "We lost"} and I am done explaining it. The next answer comes on the field."`,
+    (ctx) => `"Ask me about ${ctx.opponent} and I will tell you they earned it. Ask me about us and I will tell you I am angry. Both are true."`
   ],
   humble: [
-    (ctx) => `"A win is a win in this league. ${ctx.opponent} is a well-coached team — they made it tough. We found a way in the fourth and that's a mark of a resilient locker room."`,
-    (ctx) => `"We'll take it. It wasn't our cleanest performance but we showed some heart. ${ctx.topPerformer ? `${ctx.topPerformer} made the key play when we needed it.` : "Somebody stepped up when it mattered."}"`,
-    (ctx) => `"No moral victories in this sport, but I'll give our guys credit — they competed for sixty minutes. We'll clean up the film and keep stacking wins."`
+    (ctx) => `"A win is a win in this league. ${ctx.opponent} is a well-coached team and they made it hard. We found a way, and that says something about this locker room."`,
+    (ctx) => `"We will take it. It was not our cleanest performance. ${star(ctx, (name) => `${name} made the plays when we needed them.`, "Somebody stepped up when it mattered.")}"`,
+    (ctx) => `"I will give our players credit: they competed for sixty minutes. We will clean up the film and keep stacking wins."`,
+    (ctx) => `"${ctx.score}. ${closeOr(ctx, "That could have gone either way and we know it.", "The margin flatters a few stretches of that game.")} We are happy to be on the right side of it."`,
+    (ctx) => `"Week ${ctx.week} goes in the win column. ${star(ctx, (name) => `${name} carried a lot of that.`, "It took all three phases.")} There is plenty to fix before the next one."`
   ]
 };
 
-const TIE_QUOTES = [
+export const TIE_QUOTES = [
   (ctx) => `"${ctx.score} says exactly what happened: neither side finished the job. We earned parts of that result and left parts of it on the field."`,
   (ctx) => `"A tie is its own kind of film. We were good enough not to lose to ${ctx.opponent}, and not sharp enough to beat them. Both truths matter."`,
   () => `"Nobody gets to call that a win or a loss. We move forward with the record we earned and a clear list of what has to improve."`
@@ -108,9 +132,14 @@ function followupKey(lastPress, result, lastResponse = null) {
   return null;
 }
 
-const ANALYST_QUOTES = [
-  (ctx) => `"Looking at the numbers: ${ctx.topPerformer ? `${ctx.topPerformer} was our most efficient player` : "the unit held its own"}. The matchup advantage we identified pre-game played out. Film tells you what the score doesn't."`,
-  (ctx) => `"Tactically, we wanted to attack their secondary early. ${ctx.result === GAME_RESULTS.WIN ? "It worked." : ctx.result === GAME_RESULTS.TIE ? "It created chances, but not a winning edge." : "We did not execute it cleanly."} The adjustments at halftime ${ctx.result === GAME_RESULTS.WIN ? "were the difference" : ctx.result === GAME_RESULTS.TIE ? "kept the game level" : "came too late"}."`
+// The front-office read. These used to claim a pre-game plan ("the matchup
+// advantage we identified", "we wanted to attack their secondary early") that
+// the game never recorded. They now speak only to the result they can see.
+export const ANALYST_QUOTES = [
+  (ctx) => `"Looking at the numbers: ${star(ctx, (name) => `${name} was our most productive player`, "no one player decided it")}. ${ctx.result === GAME_RESULTS.WIN ? `We won by ${ctx.margin}.` : ctx.result === GAME_RESULTS.TIE ? "We finished level." : `We lost by ${ctx.margin}.`} The film tells you more than the score does."`,
+  (ctx) => `"${ctx.score} against ${ctx.opponent}. ${ctx.result === GAME_RESULTS.WIN ? "The roster we built did its job this week." : ctx.result === GAME_RESULTS.TIE ? "The roster was good enough not to lose and not good enough to win." : "The roster did not have an answer this week, and that is my department."}"`,
+  (ctx) => `"One week does not change the plan. ${star(ctx, (name) => `${name} gave us what we pay for.`, "We need more from the top of the roster.")} I judge this over a season, and Week ${ctx.week} is one data point."`,
+  (ctx) => `"${ctx.result === GAME_RESULTS.WIN ? "A win buys patience" : ctx.result === GAME_RESULTS.TIE ? "A tie buys nothing" : "A loss costs patience"}, and I know that. My job is to look at ${ctx.opponent} and ask what they had that we did not. I will have that answer before the next game."`
 ];
 
 // ── Pick a deterministic quote using game seed ─────────────────────────────────
@@ -178,7 +207,7 @@ export function generatePressConference(league, weekResult, controlledTeamId, ye
 
   // Streak from team season state
   const team   = league.teams?.find((t) => t.id === controlledTeamId);
-  const streak = team?.season?.streak || 0;
+  const streak = seasonStreak(team?.season);
 
   // Find the top performer from the game's real box score.
   //
@@ -194,7 +223,11 @@ export function generatePressConference(league, weekResult, controlledTeamId, ye
     topGamePerformer(game.boxScore, { teamId: controlledTeamId })?.player || null;
 
   const tone = getTone(margin, result, streak);
-  const ctx  = { opponent, score, result, isWin, isTie, margin, topPerformer, week };
+  // The streak is read after this game is in the standings, so a count of two
+  // or more includes today. Below that there is no streak to speak of.
+  const winStreak = streak > 0 ? streak : 0;
+  const lossStreak = streak < 0 ? -streak : 0;
+  const ctx  = { opponent, score, result, isWin, isTie, margin, topPerformer, week, winStreak, lossStreak };
   const gameId = `${game.homeTeamId}-${game.awayTeamId}-${week}`;
   // The quote key carries every dimension that should vary the room: which game,
   // which season, which week, and what mood the coach is in.

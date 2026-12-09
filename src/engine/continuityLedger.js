@@ -19,6 +19,9 @@
  * league.continuityLedger and serializes with saves.
  */
 
+import { seasonStreak } from "../domain/seasonStreak.js";
+
+
 const THREAD_MAX = 12;
 
 export function ensureLedger(league) {
@@ -158,7 +161,7 @@ function threadResolution(league, thread) {
   }
   if (thread.type === "CULTURE_CRISIS" && team) {
     const chemistry = team.worldState?.culture?.chemistry ?? team.culture?.chemistry ?? 60;
-    const streak = team.season?.streak || 0;
+    const streak = seasonStreak(team.season);
     if (chemistry >= 48 || streak >= 2) {
       return `The ${thread.teamId} locker room has stabilized — the culture crisis has passed.`;
     }

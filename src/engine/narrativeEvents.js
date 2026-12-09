@@ -19,6 +19,7 @@
 import { teamLabel } from "../domain/teamLabel.js";
 import { applyEventFeedback, openThreadForEvent } from "./continuityLedger.js";
 import { recordWinPct } from "../stats/teamRecord.js";
+import { seasonStreak } from "../domain/seasonStreak.js";
 
 const MAX_LOG = 30;
 
@@ -180,7 +181,7 @@ export function checkRivalOffers(league, year, week, rng) {
 export function checkCultureCrises(league, year, week, rng) {
   for (const team of league.teams) {
     const chemistry = cultureChemistryFor(team);
-    const streak = team.season?.streak || 0; // negative = losing streak
+    const streak = seasonStreak(team.season); // negative = losing streak
     if (chemistry >= 38) continue;
     if (streak > -5) continue;
 
