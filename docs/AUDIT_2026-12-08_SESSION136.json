@@ -596,6 +596,11 @@
           "at": "2026-12-09T15:16:28.592Z",
           "status": "shipped-reduced",
           "note": "Running backs, tabulated from run 48257923697 and not changed: long-career backs average 8.36 seasons when retired; 100+ carry seasons peak at age 25 and fall to 35 at age 30, so usage by age is sound, but backs stay as reserves and retire at 31-33 rated 71-75. A retirement lever limited to aging reserves is the candidate for career length. Career receiving is a separate cause: starter seasons at 2.54 catches a game against a career-implied 1.73, i.e. the season target (32 catches for each of the top two backs) and the career target (152 over 6.2 seasons) disagree. Three of the open career metrics (tackles, RB receiving, QB rushing) are disagreements between the two target profiles, which no engine change can satisfy; they need the source rows."
+        },
+        {
+          "at": "2026-12-09T19:38:24.627Z",
+          "status": "shipped-reduced",
+          "note": "S140: running backs aged 28 or more with 3 or fewer starts and under 60 carries the season before now retire at a floor of 28% (age 28), 40% (29) or 50% (30+) (offseasonSimulator.retirementChance; commit c2923489; golden master v13). Measured on the same hosted 24-season window before (Realism Sweep 48257923697) and after (48353128258). Long-career RB games 117.19 to 106.95 against 88 (out of range to watch, +33% to +22%); career receptions 213.45 to 204.92 against 152 (+40% to +35%); receiving yards 1714.57 to 1661.91 against 1260 (+36% to +32%); rushing touchdowns 44.46 to 42.76 against 34. Median retirement age of qualified backs 30 (25th to 75th percentile 29 to 31). Long-career QB interceptions 75.83 to 74.10, still on target. Career summary 45 on target, 15 watch, 3 out to 47, 15, 1; season 44 of 44 on target. One run each. Still open on this item: RB career games remain 22% high and RB career receiving about a third high (starter seasons run 2.57 receptions a game against a career-implied 1.73, so the season and career target tables disagree); defensive career tackles 25-31% low (same disagreement between tables); QB career rushing yards +40% (target era mismatch). Those three need source rows or a founder ruling on which table is right, not another engine lever."
         }
       ]
     },
@@ -1537,5 +1542,5 @@
     "openContradicted": 0,
     "scope": "Native strict premise observation; timing proof is separate. Initial S134 pre-edit hashes are in reports/s134-premise-gate.json."
   },
-  "executionUpdatedAt": "2026-12-09T15:16:28.592Z"
+  "executionUpdatedAt": "2026-12-09T19:38:24.627Z"
 }
