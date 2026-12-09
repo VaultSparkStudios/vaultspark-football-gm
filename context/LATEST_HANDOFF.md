@@ -25,7 +25,7 @@ Hosted at 90c6154fbdb625b7a1f912b3275ebc9880e38ff1: CI run 48286217412, Deploy P
 
 Still open in the plan: bot checks and the least-privilege database role (item 2), a tokenless device transfer (item 7), a shared daily board (item 8), CI weight (item 14; a sparse checkout was rejected because 50 tests read the screenshots), the developer surface behind ?dev=1 (item 17, kept by design), the rest of calibration (item 6) and the founder-run launch items (item 22).
 
-Calibration left: RB career length (7.96 seasons against 6.2) and with it RB career receiving (+40% and +36%, out of range in the second run); defensive career tackles 22-30% low because non-starter seasons are not rescaled; QB career rushing target is older-era data and needs re-sourcing from data; the season realism gate still reads the season-end rescale.
+Calibration left: RB career length (7.96 seasons against 6.2) and with it RB career receiving (+40% and +36%, out of range in the second run); defensive career tackles 22-30% low because the season starter targets (DL 30, LB 64, DB 60) sit below what the career targets imply per 17 games (47, 88, 70); the two profiles disagree and the source rows are not in the repo (an earlier note here blamed unscaled non-starter seasons; tabulating run 48257923697 showed that moves careers about 1%); QB career rushing target is older-era data and needs re-sourcing from data; the season realism gate still reads the season-end rescale.
 
 CDR reviewed — no new creative direction this session. No launch or lifecycle change.
 

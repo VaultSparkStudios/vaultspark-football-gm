@@ -68,8 +68,8 @@
 
 ╔══ CONTEXT METER ═══════════════════════════════════════════════╗
 ║  ✓  ░░░░░░░░░░░░░░░░░░░░░░░░    2% used                          ║
-║     3,062 / 200,000 tok  ·  unknown/default  ·  heuristic        ║
-║     ~1,531 tok/turn  ·  cache 50%  ·  118 turns to compact       ║
+║     3,081 / 200,000 tok  ·  unknown/default  ·  heuristic        ║
+║     ~1,541 tok/turn  ·  cache 50%  ·  117 turns to compact       ║
 ║     Verdict: CONTINUE                                            ║
 ╚════════════════════════════════════════════════════════════════╝
 

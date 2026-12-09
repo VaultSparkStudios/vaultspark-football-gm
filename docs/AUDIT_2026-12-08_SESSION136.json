@@ -586,6 +586,11 @@
           "at": "2026-12-09T10:55:35.515Z",
           "status": "shipped-reduced",
           "note": "S139: interception bounds changed from 0.01-0.07 to 0.03-0.06 per incompletion and measured on the same hosted 24-season window before (Realism Sweep 48185277576) and after (48257923697). Long-career QB interceptions 54.7 to 75.8 against 90, out of range to on target (-39% to -16%). Rate by passer quality in the final season: 2.6-3.1% under 72 overall, 2.3% at 72-84, 1.9% at 84-89, 1.6% at 90+ (before: about 4% under 78, 1.2% at 90+). Season-end interception multiplier 2.05 to 1.21. CI realism gates pass; golden master v12. Career summary moved from 44 on target, 17 watch, 2 out to 45, 15, 3: RB career receptions and receiving yards, already at the edge of the watch band (+30% and +27%), read +40% and +36% in the second run. One run each cannot separate that from run-to-run variation; the root is RB career length (7.96 seasons against 6.2), untouched here. Not done: QB career rushing target (era mismatch, needs re-sourcing from data, not reasoning), defensive career tackles (22-30% low; non-starter seasons are not rescaled), RB career length, 85+ inflation (progression still on watch)."
+        },
+        {
+          "at": "2026-12-09T14:26:00.893Z",
+          "status": "shipped-reduced",
+          "note": "Post-closeout correction, from tabulating the after run (48257923697). The S139 note that defensive career tackles are low because non-starter seasons are not rescaled is wrong: applying the season multiplier to those seasons moves long-career totals by about 1% (DL 226 to 205, LB 454 to 459, DB 371 to 392 against 324, 612, 486). In starter seasons long-career defenders average 2.04, 4.50 and 3.97 tackles a game where the career targets imply 2.79, 5.19 and 4.15; starters are rescaled to season targets of 30, 64 and 60, and the career targets imply 47, 88 and 70 per 17 games. The season and career profiles disagree with each other, so no engine change can satisfy both. Running backs: 5.69 starter seasons at 2.54 receptions a game against a career-implied 1.73, median retirement age 31. Not changed: choosing between the two profiles needs the source rows, which are not in the repo, and was not settled by reasoning."
         }
       ]
     },
@@ -1527,5 +1532,5 @@
     "openContradicted": 0,
     "scope": "Native strict premise observation; timing proof is separate. Initial S134 pre-edit hashes are in reports/s134-premise-gate.json."
   },
-  "executionUpdatedAt": "2026-12-09T10:55:35.515Z"
+  "executionUpdatedAt": "2026-12-09T14:26:00.893Z"
 }

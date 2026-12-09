@@ -11,7 +11,7 @@ Session Intent: finish what remains of the 22-item plan, close out, push main, f
 
 - [x] [S138] Run the interception trial and land it only on evidence. Done in S139 on main; kept.
 - [ ] [S139] RB career length: 7.96 seasons against 6.2; drives RB career receiving out of range. Read the retirement policy against the survivor-population warning before touching it.
-- [ ] [S139] Defensive career tackles 22-30% low: non-starter seasons are not rescaled at season end.
+- [ ] [S139] Defensive career tackles 22-30% low. Cause corrected after closeout by tabulating run 48257923697: scaling non-starter seasons would move careers by about 1% (LB 454 to 459). The season starter targets (DL 30, LB 64, DB 60 tackles) are below what the career targets imply per 17 games (47, 88, 70), and starters are rescaled to the season targets. The two profiles disagree; fixing it needs the starter-room source rows (src/data/pfrAdapter.js builds both profiles from them), which are not in the repo.
 - [ ] [S139] Re-source the QB career rushing target from data in the season target's era.
 - [ ] [S139] Print the season-end multipliers in the realism report, so an on-target season figure cannot hide a rescale.
 - [ ] [S139] Make the push hook scan a new branch from its merge-base with main.
