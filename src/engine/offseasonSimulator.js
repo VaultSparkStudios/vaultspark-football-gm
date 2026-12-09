@@ -183,6 +183,13 @@ function retirementChance(player, team = null, { winningRetention = true, season
 
   // Position-level attrition adjustments to keep career length in NFL-like bands.
   if (player.position === "RB" && player.age >= 27) chance *= 1.34;
+  // Aging reserve backs leave. Measured over 24 seasons (S139): carries by age
+  // were sound, but backs lingered as reserves and retired at 31-33, so a
+  // long-career back played 8 seasons where a real one plays about 6. Starters
+  // and committee backs (60+ carries) are untouched.
+  if (player.position === "RB" && player.age >= 28 && priorStarts <= 3 && Number(priorSeason?.rushing?.att || 0) < 60) {
+    chance = Math.max(chance, player.age >= 30 ? 0.5 : player.age === 29 ? 0.4 : 0.28);
+  }
   if ((player.position === "WR" || player.position === "TE") && player.age >= 29) chance *= 1.22;
   if (player.position === "OL" && player.age >= 30) chance *= 1.16;
   if ((player.position === "LB" || player.position === "DB" || player.position === "DL") && player.age >= 30) {
