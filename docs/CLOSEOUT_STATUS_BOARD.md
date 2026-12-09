@@ -1,36 +1,36 @@
 <!-- generated-by: scripts/render-closeout-board.mjs v1.0 -->
-<!-- generated-at: 2026-12-08 (Session 137 closeout) -->
+<!-- generated-at: 2026-12-09 (Session 138 closeout) -->
 
 # Closeout Status Board — Franchise Architect: Football
 
 ```
-╔══ SESSION CLOSEOUT · Franchise Architect: Football · S137 ═════╗
-║  Date: 2026-12-08  ·  SIL: 638/1000  ·  Velocity: 9 ↓ scoped -7  ║
+╔══ SESSION CLOSEOUT · Franchise Architect: Football · S138 ═════╗
+║  Date: 2026-12-09  ·  SIL: 638/1000  ·  Velocity: 5 ↓ scoped -4  ║
 ║  Mode: BUILDER  ·  Agent: claude-code                            ║
 ║  Live:  preview  →  https://playfranchisearchitect.com/          ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ WHAT SHIPPED · last 5 commits ═══════════════════════════════╗
+║  ✓ [SIL] S138 closeout: plan at 10 full, 8 reduced, 2 dropped,   ║
+║  ✓ fix: S138 candidate - tests follow the streak and breakpoint  ║
+║  ✓ feat: S138 candidate - streaks reach the news, truthful podi  ║
+║  ✓ [SIL] S137: publish closeout board and Ark delivery receipt   ║
 ║  ✓ [SIL] S137 closeout: plan at 5 full, 13 reduced, 2 dropped,   ║
-║  ✓ test: expiry test takes the game's medical step before contr  ║
-║  ✓ fix: S137 candidate - no injured players in CPU trades, moti  ║
-║  ✓ fix: S137 candidate gates - retired word, route contract, sa  ║
-║  ✓ feat: S137 depth pass - daily league, comparables, scout spl  ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ SCORES · SIL 638/1000 ═══════════════════════════════════════╗
 ║    Dev Health         86   █████████░                            ║
-║    Alignment          90   █████████░                            ║
-║    Momentum           88   █████████░                            ║
-║    Engagement         72   ███████░░░                            ║
+║    Alignment          91   █████████░                            ║
+║    Momentum           84   ████████░░                            ║
+║    Engagement         74   ███████░░░                            ║
 ║    Process Qual       62   ██████░░░░                            ║
 ║    Coherence          60   ██████░░░░                            ║
 ║    Security           80   ████████░░                            ║
 ║    Ecosystem          24   ██░░░░░░░░                            ║
 ║    Capital            0    ░░░░░░░░░░                            ║
-║    Automation         76   ████████░░                            ║
+║    Automation         77   ████████░░                            ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ WRITE-BACK STATUS ═══════════════════════════════════════════╗
 ║  · context/CURRENT_STATE.md                                      ║
-║  ✓ context/TASK_BOARD.md                                         ║
+║  · context/TASK_BOARD.md                                         ║
 ║  · context/LATEST_HANDOFF.md                                     ║
 ║  · logs/WORK_LOG.md                                              ║
 ║  · context/DECISIONS.md                                          ║
@@ -41,7 +41,7 @@
 ║  ✓ agent memory (~/.codex or ~/.claude project memory)           ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ GIT STATUS ══════════════════════════════════════════════════╗
-║  Changes: 1 files  ·  M:1 A:0 D:0 ?:0                            ║
+║  Changes: 0 files  ·  M:0 A:0 D:0 ?:0                            ║
 ║  Ahead: 0  ·  Behind: 0                                          ║
 ║  Branch: main                                                    ║
 ╚════════════════════════════════════════════════════════════════╝
@@ -54,12 +54,12 @@
 ║  Compliance:    37/37                                            ║
 ║  Tests:         441/441 · STALE                                  ║
 ║  IGNIS:         7d ago                                           ║
-║  Truth:         S137 partial plan and exact 2754047c/3d2e19b5 r  ║
+║  Truth:         S138 partial plan and exact d6df6dc4/15ef4b88 r  ║
 ║  Sanitization:  7d ago                                           ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ NEXT SESSION ════════════════════════════════════════════════╗
-║  #1: site-truth-dedupe — Move the Census explanation, early-acc  ║
-║      observability-honesty                                       ║
+║  #1: community-endpoint-hardening — Bound Census updates by pla  ║
+║      security                                                    ║
 ╚════════════════════════════════════════════════════════════════╝
 ```
 
