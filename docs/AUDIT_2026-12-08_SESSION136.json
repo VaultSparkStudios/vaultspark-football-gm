@@ -591,6 +591,11 @@
           "at": "2026-12-09T14:26:00.893Z",
           "status": "shipped-reduced",
           "note": "Post-closeout correction, from tabulating the after run (48257923697). The S139 note that defensive career tackles are low because non-starter seasons are not rescaled is wrong: applying the season multiplier to those seasons moves long-career totals by about 1% (DL 226 to 205, LB 454 to 459, DB 371 to 392 against 324, 612, 486). In starter seasons long-career defenders average 2.04, 4.50 and 3.97 tackles a game where the career targets imply 2.79, 5.19 and 4.15; starters are rescaled to season targets of 30, 64 and 60, and the career targets imply 47, 88 and 70 per 17 games. The season and career profiles disagree with each other, so no engine change can satisfy both. Running backs: 5.69 starter seasons at 2.54 receptions a game against a career-implied 1.73, median retirement age 31. Not changed: choosing between the two profiles needs the source rows, which are not in the repo, and was not settled by reasoning."
+        },
+        {
+          "at": "2026-12-09T15:16:28.592Z",
+          "status": "shipped-reduced",
+          "note": "Running backs, tabulated from run 48257923697 and not changed: long-career backs average 8.36 seasons when retired; 100+ carry seasons peak at age 25 and fall to 35 at age 30, so usage by age is sound, but backs stay as reserves and retire at 31-33 rated 71-75. A retirement lever limited to aging reserves is the candidate for career length. Career receiving is a separate cause: starter seasons at 2.54 catches a game against a career-implied 1.73, i.e. the season target (32 catches for each of the top two backs) and the career target (152 over 6.2 seasons) disagree. Three of the open career metrics (tackles, RB receiving, QB rushing) are disagreements between the two target profiles, which no engine change can satisfy; they need the source rows."
         }
       ]
     },
@@ -1532,5 +1537,5 @@
     "openContradicted": 0,
     "scope": "Native strict premise observation; timing proof is separate. Initial S134 pre-edit hashes are in reports/s134-premise-gate.json."
   },
-  "executionUpdatedAt": "2026-12-09T14:26:00.893Z"
+  "executionUpdatedAt": "2026-12-09T15:16:28.592Z"
 }
