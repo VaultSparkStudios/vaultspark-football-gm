@@ -1,20 +1,20 @@
 <!-- generated-by: scripts/render-closeout-board.mjs v1.0 -->
-<!-- generated-at: 2026-12-09 (Session 139 closeout) -->
+<!-- generated-at: 2026-12-09 (Session 140 closeout) -->
 
 # Closeout Status Board — Franchise Architect: Football
 
 ```
-╔══ SESSION CLOSEOUT · Franchise Architect: Football · S139 ═════╗
-║  Date: 2026-12-09  ·  SIL: 648/1000  ·  Velocity: 4 ↓ scoped -2  ║
+╔══ SESSION CLOSEOUT · Franchise Architect: Football · S140 ═════╗
+║  Date: 2026-12-09  ·  SIL: 648/1000  ·  Velocity: 1 ↓ scoped -1  ║
 ║  Mode: BUILDER  ·  Agent: claude-code                            ║
 ║  Live:  preview  →  https://playfranchisearchitect.com/          ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ WHAT SHIPPED · last 5 commits ═══════════════════════════════╗
-║  ✓ [SIL] S139 closeout: plan at 13 full, 6 reduced, 2 dropped,   ║
-║  ✓ feat: S139 candidate - interception change measured and kept  ║
-║  ✓ feat: S139 measurement candidate - interception bounds 0.03   ║
-║  ✓ [SIL] S138: publish closeout board and Ark delivery receipt   ║
-║  ✓ [SIL] S138 closeout: plan at 10 full, 8 reduced, 2 dropped,   ║
+║  ✓ [SIL] S140 closeout: reserve-back retirement measured and re  ║
+║  ✓ docs: S140 release note - older reserve running backs retire  ║
+║  ✓ feat: S140 measurement candidate - aging reserve running bac  ║
+║  ✓ [SIL] S139: record the running-back career findings from the  ║
+║  ✓ [SIL] S139: correct the recorded cause of low career tackles  ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ SCORES · SIL 648/1000 ═══════════════════════════════════════╗
 ║    Dev Health         87   █████████░                            ║
@@ -54,7 +54,7 @@
 ║  Compliance:    37/37                                            ║
 ║  Tests:         441/441 · STALE                                  ║
 ║  IGNIS:         8d ago                                           ║
-║  Truth:         S139 partial plan and exact 90c6154f/d4bddd30 r  ║
+║  Truth:         S140 partial plan and exact 31d573b4/3e9d0c1b r  ║
 ║  Sanitization:  8d ago                                           ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ NEXT SESSION ════════════════════════════════════════════════╗
