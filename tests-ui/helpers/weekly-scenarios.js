@@ -24,9 +24,19 @@ export async function createPlayScenario(page, scenario = WEEKLY_SCENARIOS[0]) {
 }
 
 export async function readDashboard(page) {
-  const response = await page.request.get("/api/state");
-  expect(response.ok()).toBe(true);
-  return response.json();
+  // A reload can leave the request context holding a keep-alive socket the
+  // server has just closed; the next read then fails with ECONNRESET before
+  // reaching the server. This GET changes nothing, so it is retried on that
+  // error alone. Any other failure, or a server that is really down, still fails.
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      const response = await page.request.get("/api/state");
+      expect(response.ok()).toBe(true);
+      return await response.json();
+    } catch (error) {
+      if (attempt >= 3 || !/ECONNRESET/.test(String(error?.message))) throw error;
+    }
+  }
 }
 
 export async function reachScenarioWeek(page, scenario) {
