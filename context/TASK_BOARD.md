@@ -1,3 +1,18 @@
+## S140 Wave status
+
+Session Intent: finish what remains of the 22-item plan, close out, push main, fully deploy.
+
+- [x] Wave 1 — Reserve-back retirement floor, golden master v13, hosted 24-season run on main, result read.
+- [x] Wave 2 — Candidate 31d573b4 through CI, staging, production and backend; release authority reconciled.
+- [x] Wave 3 — Ordered write-back, audit log, closeout commit and push.
+
+## S140 carried work — from docs/AUDIT_2026-12-08_SESSION136.json
+
+- [x] [S139] RB career length. Reduced in S140: games 117 to 107 against 88. Remaining gap carried below.
+- [ ] [S140] Season and career target tables disagree for RB receiving, defensive tackles and QB rushing. Obtain the source rows or a founder ruling before any further lever.
+- [ ] [S140] RB career games still 22% high after the reserve-back rule; starters retire at a median age of 30.
+- [ ] [S140] tests-ui/play-mode-smoke.spec.js failed once in CI on read ECONNRESET; watch for a repeat before treating it as a defect.
+
 ## S139 Wave status
 
 Session Intent: finish what remains of the 22-item plan, close out, push main, fully deploy.
@@ -188,23 +203,6 @@ Session Intent: /arc, then the authorized direct main push and full staging and 
 - [ ] [SIL:131] Assign a new test file to a shard in the same edit that creates it; shard-coverage only caught it in the full suite.
 - [ ] [SIL:131] The startup canon sync drops gitignored scripts/run-tests.mjs and scripts/check-last-session-summary.mjs into this repo, which redden two studio gates locally; remove them before the suite (or fix the sync's exclusions in studio-ops).
 - [ ] Unselected S131 candidates: axe accessibility tests, minifying shipped modules, a faster first week, community API fog hardening.
-
-## S130 Wave status
-
-Session Intent: Complete five selected improvements, their authorized technical release and full closing records.
-
-- [x] Wave 0: S129 recovery published and read back at c5290c3d; scoped Studio 398/398, application hosted CI 7/7 and frontend provenance are separate evidence.
-- [x] Wave 1: Full S130 startup and native goal binding; canon reconciliation, offline conformance, adoption, radar, credentials discovery and validated startup brief. Beacon unconfigured; owner propagation exclusions remain unverified.
-- [x] Wave 2: Fresh nine-axis audit, readiness matrix, five strict premises, pre-implementation timing and fixture/real admission verified.
-- [x] Wave 3: All five selected S130 improvements and the complete 327-record responsive inventory are verified; reports/s130-c4-release-acceptance.json.
-- [x] S130 — Coaching boot headroom: defer staff-management rendering until needed; preserve club authority, retry and failure recovery.
-- [x] S130 — Community participation: failed consent persistence keeps sharing off; pending deletion remains off and retry-first.
-- [x] S130 — Player availability: show simultaneous suspension, reserve, roster and medical facts without inventing eligibility.
-- [x] S130 — Co-GM exports: visible failure, truthful clipboard download fallback, valid retry and temporary download cleanup.
-- [x] S130 — Responsive capture inventory: source-bound mobile/tablet/desktop evidence in dark/light, complete coverage and omission guards.
-- [x] Closing records: accepted technical evidence and ordered records are prepared; their containing commit must pass final checks and remote readback.
-
-# Task Board — Franchise Architect: Football
 
 <!-- ledger-roll:pointer -->
 ---

@@ -6,16 +6,6 @@ Public-safe decisions only. Detailed internal decision history is maintained pri
 
 > Older entries S112 live verbatim in `context/archive/DECISIONS_S112-S112.md`.
 
-## 2026-11-13 — Session 130 — Truthful decisions and bounded evidence
-
-Defer coaching rendering until staff intent while retaining action authority and recovery. Display simultaneous availability restrictions, report export failure truthfully, keep sharing off when consent cannot persist, and require the full source-bound responsive inventory before promotion. Existing byte and timing limits are preserved.
-
-Five selected improvements and the exact technical release are verified. Final containing-commit publication and readback remain pending; no public launch approval is claimed.
-
-
-Current C4 follow-through accepted (same S130): source 67ab750b40bad7751a5374b6f5ce382f5d4a7548, matching staging/production frontend and API verified by reports/s130-c4-release-acceptance.json; CI7/7, browser344 passed/3 exclusions and327 responsive records. Current C4 images88; mixed collection260. C2 evidence remains historical. No new scored session or selected outcome. These closing records are valid after their containing commit passes final checks and is confirmed on remote main.
-
-
 ## 2026-11-16 — Session 131 — The injury clock counts games served
 
 Regular-season recovery ticks once per elapsed week after that week's games, after both injury sources (generateWeekEvents and rollGameInjuries) have rolled; between weeks, weeksRemaining is the number of team games still to miss under the standard plan, and a bye counts as a served week. Kickoff readiness reads live injury state, with no pre-healed preview. The headless test-only simulator keeps its pre-game tick; the postseason clock is unchanged and is a recorded follow-up. A live Questionable tag (weeksRemaining 0) is a game-time status that does not by itself keep a player out, labelled once in public/lib/injuryStatus.js; other zero-week injuries still read as recovered. Consequences accepted: an elevated player's last injured week now earns an elevation-injury-continuation pension game, and league-wide results drift (golden master s131-v4, S119/S118/S116 byte-identical). Frontend and API source 0c6fa04ca73fe6da1c0415d3a09de686826e245e, artifact d45e55a7; hosted CI 7/7 (run 43801823248); staging 14/14 and 10/10 provenance; production promotion run 43801879516 with 327/327 responsive records; API database ready; release authority verified; doctor 12/12; reports/s131-release-acceptance.json. Technical release only.
@@ -106,6 +96,10 @@ An engine lever is not landed on a reading of one population. The interception c
 When a measurement needs the host and a side branch cannot reach it, the change may be committed to main with its golden master, because main does not publish production. It is promoted only after the before and after runs on the same window are read, and reverted if they do not support it.
 
 A result that helps the target and moves something else is reported as both. The interception change is kept; the running-back figures that crossed out of range in the same run are stated on the public page as not fixed.
+
+## 2026-12-09 — Session 140 — A target disagreement is not fixed with an engine lever
+
+Where a season target and a career target for the same statistic imply different per-game rates, the engine cannot satisfy both. Such a finding is recorded with both implied rates and left for source data or a founder ruling. Only findings with a mechanism in the engine (here, reserve backs staying on rosters) are changed, and then measured on the same window before and after.
 
 <!-- ledger-roll:pointer -->
 ---

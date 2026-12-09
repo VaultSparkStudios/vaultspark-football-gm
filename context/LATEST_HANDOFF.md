@@ -1,31 +1,30 @@
-# Latest Handoff — Session 139 → Session 140
+# Latest Handoff — Session 140 → Session 141
 
 ## Where We Left Off
 
-Session Intent: implement the full 22-item plan in order, then close out, push main and fully deploy. Outcome: Partial — plan at 13 full, 6 reduced, 2 dropped on corrected premises, 1 deferred. Deploy: staging and production at 90c6154fbdb625b7a1f912b3275ebc9880e38ff1 / d4bddd3006ca7818186412f3f47b4cd686e868e986ef1616ce09929b44a7b593, backend at the same source.
+Session Intent: implement the full 22-item plan in order, then close out, push main and fully deploy. Outcome: Partial — plan at 13 full, 6 reduced, 2 dropped on corrected premises, 1 deferred. Deploy: staging and production at 31d573b47cfe85424f9a623f217ff9c9d3c1e4e2 / 3e9d0c1bf49c730fd967d283d69982a860baae68e4bf015f707ce0db637b694a, backend at the same source.
 
 ## What Shipped
 
-- Interceptions: src/engine/gameSimulator.js intChance clamp is 0.03 to 0.06 (was 0.01 to 0.07). Golden master s139-v12; v11 frozen by hash.
-- Measured on the same hosted 24-season window, before (Realism Sweep 48185277576) and after (48257923697): long-career QB interceptions 54.7 to 75.8 against 90; final-season rate 2.6-3.1% under 72 overall, 2.3% at 72-84, 1.9% at 84-89, 1.6% at 90+; season-end interception multiplier 2.05 to 1.21. Career summary 44 on target / 17 watch / 2 out became 45 / 15 / 3.
+- Running backs: src/engine/offseasonSimulator.js retirementChance has a floor for backs aged 28 or more with 3 or fewer starts and under 60 carries the season before (28% at 28, 40% at 29, 50% at 30 and over). Golden master s140-v13; v12 frozen by hash.
+- Measured on the same hosted 24-season window, before (Realism Sweep 48257923697) and after (48353128258): long-career RB games 117.19 to 106.95 against 88; receptions 213.45 to 204.92 against 152; receiving yards 1714.57 to 1661.91 against 1260; rushing touchdowns 44.46 to 42.76 against 34. Median retirement age of qualified backs 30. Long-career QB interceptions 75.83 to 74.10 against 90. Career summary 45 / 15 / 3 became 47 / 15 / 1; season 44 of 44.
 - The public simulation page and a release note state the result and what is still off.
-- Audit re-check: items 9, 10 and 19 are complete. PROJECT_STATUS.json is 41 KB (138 KB at the audit).
 
 ## How the measurement was made
 
-The push hook scans a new branch from the first commit and stops on a README path in the 2026-03 initial commit, so a trial branch could not reach the host. The change was committed to main as c5c878ec, which does not publish production, with the golden master regenerated; CI passed 11/11 and the Realism Sweep was dispatched on main. Production was promoted only after the run was read. The local branch trial/int-base is now redundant and can be deleted.
+Same method as S139: the rule was committed to main as c2923489 with its golden master, which does not publish production; the Realism Sweep was dispatched on main; production was promoted only after the run was read. CI on c2923489 failed once in one browser test on a dropped connection (read ECONNRESET in tests-ui/play-mode-smoke.spec.js); the release candidate 31d573b4 is the commit that carries the hosted gate.
 
 ## Acceptance and Exact Release
 
-Local: monte-carlo-regression and session90-development-environment 16/16, public page tests 42/42, golden master v12 generated; no complete local shard run (hosted CI is the receipt).
+Local: focused engine files 37/37 at c2923489 (golden master, session108, session90, monte-carlo); studio shard at closeout. Not run locally: the other shards and the browser suite on this commit.
 
-Hosted at 90c6154fbdb625b7a1f912b3275ebc9880e38ff1: CI run 48286217412, Deploy Pages 48294963597, Deploy Backend 48294970622. Staging and production provenance verified against static/deploy-manifest.json; release authority reconciled; doctor run.
+Hosted at 31d573b47cfe85424f9a623f217ff9c9d3c1e4e2: CI run 48389366901, Deploy Pages 48403900210, Deploy Backend 48403908555. Staging and production provenance verified against static/deploy-manifest.json; release authority reconciled; doctor run.
 
 ## Operational Boundaries and Next Work
 
 Still open in the plan: bot checks and the least-privilege database role (item 2), a tokenless device transfer (item 7), a shared daily board (item 8), CI weight (item 14; a sparse checkout was rejected because 50 tests read the screenshots), the developer surface behind ?dev=1 (item 17, kept by design), the rest of calibration (item 6) and the founder-run launch items (item 22).
 
-Calibration left: RB career length (7.96 seasons against 6.2) and with it RB career receiving (+40% and +36%, out of range in the second run); defensive career tackles 22-30% low because the season starter targets (DL 30, LB 64, DB 60) sit below what the career targets imply per 17 games (47, 88, 70); the two profiles disagree and the source rows are not in the repo (an earlier note here blamed unscaled non-starter seasons; tabulating run 48257923697 showed that moves careers about 1%); QB career rushing target is older-era data and needs re-sourcing from data; the season realism gate still reads the season-end rescale.
+Calibration left, none of it an engine lever: RB career games 22% high and RB career receiving about a third high (starter seasons run 2.57 receptions a game against a career-implied 1.73); defensive career tackles 25-31% low (starter seasons run DL 2.04, LB 4.54, DB 3.93 tackles a game against career-implied 2.79, 5.19, 4.15); QB career rushing yards 40% high (target from an older era). In each case the season target table (src/stats/profiles/pfrRecentWeightedProfile.js) and the career target table (pfrCareerWeightedProfile.js) disagree. The source rows are not in the repo. Next step is to obtain them, or a founder ruling on which table is right.
 
 CDR reviewed — no new creative direction this session. No launch or lifecycle change.
 
@@ -35,5 +34,6 @@ Founder-run, in order:
 3. Verify email delivery end to end.
 4. node scripts/set-vault-status.mjs --apply --founder-go (only after 1-3).
 5. Answer two owed Ark requests: 01K8A6N3B4AB07BFD27E283C69 (deploy path) and 01K7M0GRVA057334E9DCD2F0F3 (CANON-057).
+6. Rule on the calibration targets above, or supply the source rows.
 
-Prior session narrative retained verbatim in context/archive/LATEST_HANDOFF_BEFORE_S139.md.
+Prior session narrative retained verbatim in context/archive/LATEST_HANDOFF_BEFORE_S140.md.

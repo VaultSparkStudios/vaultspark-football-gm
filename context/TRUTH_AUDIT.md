@@ -1,3 +1,8 @@
+Overall status: S140 plan at 13 full, 6 reduced, 2 dropped on corrected premises, 1 deferred; released at 31d573b4/3e9d0c1b on staging, production and backend. docs/AUDIT_2026-12-08_SESSION136.json.
+Last reviewed: 2026-12-09
+
+<!-- Earlier summaries and entries below are retained verbatim as history. -->
+
 Overall status: S139 plan at 13 full, 6 reduced, 2 dropped on corrected premises, 1 deferred; released at 90c6154f/d4bddd30 on staging, production and backend. docs/AUDIT_2026-12-08_SESSION136.json.
 Last reviewed: 2026-12-09
 
@@ -34,13 +39,6 @@ Last reviewed: 2026-12-02
 Overall status: S133 audit outcomes (16 of 16 shipped), the independent-review fixes, the second and third waves, the measurables glossary and the third-wave review fixes, and the matching frontend/API release are verified at aa2eaffc; the About & Press fold, the pre-setup sharing offer and the injury-by-frame measurement are verified at f58cb3af. Census uptake, player response, launch and adoption outcomes remain unmeasured.
 Last reviewed: 2026-11-24
 Public-safe summary only. Sensitive verification notes are maintained privately.
-
-## 2026-11-13 — Session 130 — Exact technical release
-
-Exact C2 required CI7/7 passed. Its browser run passed344 with3 declared pre-existing exclusions. The separate hosted responsive inventory verified327 required records across mobile, tablet and desktop in both themes. Staging and production frontend checks passed14/14 per origin, with the same C2 API running and database ready. Selected worker journeys, image reviews and five-run performance evidence are recorded in reports/s130-release-acceptance.json. These scopes are not summed.
-
-Source 7a54ba295296c751114b0b0a144bdb8adade2dd5, artifact 0a058bf0f49f9441e70cdad0b50cb7fabba2a103baa3c8d9e516c433a29429a7, release report reports/s130-release-acceptance.json. C1 failed runtime1196/1197 and the superseding C2 test-only correction remain historical; no failure is relabeled passing. Five selected improvements and the exact technical release are verified. Final containing-commit publication and readback remain pending; no public launch approval is claimed.
-
 
 ## 2026-11-16 — Session 131 — Injury clock released
 
@@ -106,6 +104,12 @@ Not verified: a complete local run of every shard on the released commit (a loca
 Verified: exact 90c6154fbdb625b7a1f912b3275ebc9880e38ff1 / d4bddd3006ca7818186412f3f47b4cd686e868e986ef1616ce09929b44a7b593 on staging and production, backend source match, CI run 48286217412, Deploy Pages 48294963597, Deploy Backend 48294970622. Local: monte-carlo-regression and session90-development-environment 16/16, public page tests 42/42, golden master v12 generated; no complete local shard run (hosted CI is the receipt). Same-window 24-season runs before (48185277576) and after (48257923697): long-career QB interceptions 54.7 to 75.8 against 90.
 
 Not verified: whether the RB career receiving move (+30%/+27% to +40%/+36%) is an effect of the change or run-to-run variation, since there is one run on each side; scoring and competitive balance beyond what the CI realism gates check; the effect on leagues already in progress; a complete local run of every shard on the released commit (hosted CI is the full receipt); the full 22-item plan; any player-facing effect; any independent review of the diff. Launch remains on hold for the founder-run items.
+
+## 2026-12-09 — Session 140 — Reserve-back retirement measured and released
+
+Verified: exact 31d573b47cfe85424f9a623f217ff9c9d3c1e4e2 / 3e9d0c1bf49c730fd967d283d69982a860baae68e4bf015f707ce0db637b694a on staging and production, backend source match, CI run 48389366901, Deploy Pages 48403900210, Deploy Backend 48403908555. Local: focused engine files 37/37 at c2923489 (golden master, session108, session90, monte-carlo); studio shard at closeout. Not run locally: the other shards and the browser suite on this commit. Same-window 24-season runs before (48257923697) and after (48353128258): long-career RB games 117.19 to 106.95 against 88; career summary 45/15/3 to 47/15/1.
+
+Not verified: how much of the movement is the rule and how much is run-to-run variation, since there is one run on each side; that reserve backs were the main cause of long careers (the rule closed about a third of the gap); the effect on leagues already in progress; a complete local run of every shard on the released commit (hosted CI is the full receipt); the full 22-item plan; any player-facing effect; any independent review of the diff. Launch remains on hold for the founder-run items.
 
 <!-- ledger-roll:pointer -->
 ---

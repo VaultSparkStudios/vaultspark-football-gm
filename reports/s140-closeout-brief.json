@@ -1,0 +1,108 @@
+{
+  "kind": "closeout",
+  "session": 140,
+  "date": "2026-12-09",
+  "agent": "claude-code",
+  "repo": "franchise-architect-football",
+  "headline": "Older reserve running backs retire sooner: measured on the same 24 seasons before and after, kept, and released at 31d573b4; plan counts unchanged at 13 full, 6 reduced, 2 dropped, 1 deferred.",
+  "items": [
+    {
+      "id": 1,
+      "slug": "reserve-back-retirement",
+      "title": "Older reserve running backs retire sooner",
+      "axis": "features",
+      "leftScore": 5,
+      "rightScore": 2,
+      "projectImpact": 5,
+      "ecosystemImpact": 2,
+      "insight": "Backs aged 28 or more with 3 or fewer starts and under 60 carries the season before retire at a floor of 28%, 40% or 50% by age. Long-career RB games 117.19 to 106.95 against 88; career summary 45/15/3 to 47/15/1. Golden master v13.",
+      "evidence": "CI 11/11 at 31d573b4, staging and production provenance verified, Realism Sweep 48257923697 (before) and 48353128258 (after).",
+      "status": "verified-reduced-scope",
+      "scoreBasis": "Proposed engineering impact judgment; no measured player, financial or recipient-adoption outcome"
+    },
+    {
+      "id": 2,
+      "slug": "target-disagreement",
+      "title": "The rest of calibration shown to be a target question",
+      "axis": "speed-organization",
+      "leftScore": 4,
+      "rightScore": 2,
+      "projectImpact": 4,
+      "ecosystemImpact": 2,
+      "insight": "For RB receiving and defensive tackles the season and career target tables imply different per-game rates, and the QB career rushing target is from another era. No engine lever can satisfy both; recorded for source rows or a founder ruling.",
+      "evidence": "CI 11/11 at 31d573b4, staging and production provenance verified, Realism Sweep 48257923697 (before) and 48353128258 (after).",
+      "status": "verified-selected-outcome",
+      "scoreBasis": "Proposed engineering impact judgment; no measured player, financial or recipient-adoption outcome"
+    },
+    {
+      "id": 3,
+      "slug": "public-result",
+      "title": "The public pages state the result and what is still off",
+      "axis": "ui-ux",
+      "leftScore": 3,
+      "rightScore": 2,
+      "projectImpact": 3,
+      "ecosystemImpact": 2,
+      "insight": "A release note and the simulation page give the before and after figures and say backs still last about a season too long, receiving runs a third high and tackles a quarter low.",
+      "evidence": "CI 11/11 at 31d573b4, staging and production provenance verified, Realism Sweep 48257923697 (before) and 48353128258 (after).",
+      "status": "verified-selected-outcome",
+      "scoreBasis": "Proposed engineering impact judgment; no measured player, financial or recipient-adoption outcome"
+    }
+  ],
+  "followUps": [
+    "Carried: source rows or a founder ruling for RB receiving, defensive tackle and QB rushing targets; RB career games still 22% high.",
+    "Watch: tests-ui/play-mode-smoke.spec.js dropped a connection once in CI on c2923489."
+  ],
+  "blockers": [
+    "Launch remains on hold for founder-run items: read the Terms and Privacy wording; decide bot checks, default-on counter consent, monetization and server-side saves; verify email delivery; founder-go."
+  ],
+  "honestyLedger": [
+    {
+      "title": "Plan still not complete",
+      "why": "6 of 22 items are reduced in scope and 1 is deferred. Items 2, 7, 8 and 22 wait on founder decisions; 14 and 17 were narrowed on verification; 6 has three parts open that need data or a ruling."
+    },
+    {
+      "title": "One run on each side",
+      "why": "The before and after figures come from one 24-season run each. The rule closed about a third of the gap in RB career games; the cause of the rest is not established."
+    },
+    {
+      "title": "Leagues in progress",
+      "why": "The engine change alters results from here on in existing saves. That effect was not measured."
+    },
+    {
+      "title": "Evidence gaps",
+      "why": "Visual review covered 2 of 14 sheets, scoped to a three-file change. No complete local run of every shard on the released commit; hosted CI is the receipt. No independent review of the diff."
+    }
+  ],
+  "silDelta": {
+    "previous": 648,
+    "current": 648,
+    "kind": "numeric"
+  },
+  "diffStat": {
+    "files": 226,
+    "insertions": 3118,
+    "deletions": 1592,
+    "suite": "CI 11/11 at 31d573b4; Deploy Pages and Deploy Backend green; local focused files only; doctor as recorded.",
+    "testsDelta": null,
+    "probesDelta": null
+  },
+  "amortization": {
+    "ratio": null,
+    "verdict": "unmeasured; no manufactured startup/work token attribution"
+  },
+  "extraMetrics": [
+    {
+      "label": "EXACT CHECKS",
+      "value": "CI 11/11; staging and production provenance verified; backend source match"
+    },
+    {
+      "label": "AUDIT",
+      "value": "22 items: 13 shipped, 6 reduced, 2 premise-corrected, 1 deferred"
+    },
+    {
+      "label": "SCOPE",
+      "value": "Proposed engineering ratings; player and financial outcomes unmeasured"
+    }
+  ]
+}

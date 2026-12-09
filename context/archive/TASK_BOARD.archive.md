@@ -2,6 +2,23 @@
 
 Append-only archive of entries rolled out of the live ledger. Verbatim; newest first. See `context/TASK_BOARD.md` for the working set.
 
+## S130 Wave status
+
+Session Intent: Complete five selected improvements, their authorized technical release and full closing records.
+
+- [x] Wave 0: S129 recovery published and read back at c5290c3d; scoped Studio 398/398, application hosted CI 7/7 and frontend provenance are separate evidence.
+- [x] Wave 1: Full S130 startup and native goal binding; canon reconciliation, offline conformance, adoption, radar, credentials discovery and validated startup brief. Beacon unconfigured; owner propagation exclusions remain unverified.
+- [x] Wave 2: Fresh nine-axis audit, readiness matrix, five strict premises, pre-implementation timing and fixture/real admission verified.
+- [x] Wave 3: All five selected S130 improvements and the complete 327-record responsive inventory are verified; reports/s130-c4-release-acceptance.json.
+- [x] S130 — Coaching boot headroom: defer staff-management rendering until needed; preserve club authority, retry and failure recovery.
+- [x] S130 — Community participation: failed consent persistence keeps sharing off; pending deletion remains off and retry-first.
+- [x] S130 — Player availability: show simultaneous suspension, reserve, roster and medical facts without inventing eligibility.
+- [x] S130 — Co-GM exports: visible failure, truthful clipboard download fallback, valid retry and temporary download cleanup.
+- [x] S130 — Responsive capture inventory: source-bound mobile/tablet/desktop evidence in dark/light, complete coverage and omission guards.
+- [x] Closing records: accepted technical evidence and ordered records are prepared; their containing commit must pass final checks and remote readback.
+
+# Task Board — Franchise Architect: Football
+
 ## S129 Wave status
 <!-- s129-closeout -->
 

@@ -4,8 +4,8 @@
   "name": "Franchise Architect: Football",
   "status": "active",
   "health": "yellow",
-  "currentFocus": "S139: 22-item plan at 13 full, 6 reduced, 2 dropped, 1 deferred; released at 90c6154f/d4bddd30 on staging, production and backend. Launch hold unchanged.",
-  "nextMilestone": "RB career length and defensive career tackles; founder decisions on bot checks, server-side saves and a shared board; founder-run launch items unchanged.",
+  "currentFocus": "S140: 22-item plan at 13 full, 6 reduced, 2 dropped, 1 deferred; released at 31d573b4/3e9d0c1b on staging, production and backend. Launch hold unchanged.",
+  "nextMilestone": "Source rows or a founder ruling for the calibration targets; founder decisions on bot checks, server-side saves and a shared board; founder-run launch items unchanged.",
   "blockers": [
     "Launch HOLD — email-delivery-unverified, founder-approval-unverified, lifecycle-authority-unverified."
   ],
@@ -22,12 +22,12 @@
     "protocol": "oidc-authorization-code-s256-pkce",
     "migrationPosture": "passport-v1-artifacts-removed; relying-party registration and end-to-end verification still required"
   },
-  "truthAuditStatus": "S139 partial plan and exact 90c6154f/d4bddd30 release verified; one item deferred, six reduced.",
+  "truthAuditStatus": "S140 partial plan and exact 31d573b4/3e9d0c1b release verified; one item deferred, six reduced.",
   "truthAuditLastRun": "2026-12-09",
   "ignisScore": 42204,
   "ignisGrade": "FORGE",
   "ignisLastComputed": "2026-12-02",
-  "testSuiteStatus": "S139 candidate 90c6154f: CI 48286217412. Local: monte-carlo-regression and session90-development-environment 16/16, public page tests 42/42, golden master v12 generated; no complete local shard run (hosted CI is the receipt).",
+  "testSuiteStatus": "S140 candidate 31d573b4: CI 48389366901. Local: focused engine files 37/37 at c2923489 (golden master, session108, session90, monte-carlo); studio shard at closeout. Not run locally: the other shards and the browser suite on this commit.",
   "testsPassing": null,
   "testsTotal": null,
   "session8Summary": {
@@ -81,17 +81,17 @@
     "capitalEfficiency": 0,
     "automationCoverage": 77
   },
-  "currentSession": 139,
+  "currentSession": 140,
   "lastAgent": "claude-code",
   "sessionMode": "builder",
   "lastVerification": {
-    "session": 139,
-    "sourceRevision": "90c6154fbdb625b7a1f912b3275ebc9880e38ff1",
-    "artifactDigest": "d4bddd3006ca7818186412f3f47b4cd686e868e986ef1616ce09929b44a7b593",
-    "ci": "run 48286217412",
-    "pages": "run 48294963597",
-    "backend": "run 48294970622",
-    "verifiedAt": "2026-12-09T13:15:16.991Z"
+    "session": 140,
+    "sourceRevision": "31d573b47cfe85424f9a623f217ff9c9d3c1e4e2",
+    "artifactDigest": "3e9d0c1bf49c730fd967d283d69982a860baae68e4bf015f707ce0db637b694a",
+    "ci": "run 48389366901",
+    "pages": "run 48403900210",
+    "backend": "run 48403908555",
+    "verifiedAt": "2026-12-09T22:28:47.131Z"
   },
   "silScoreV3MigratedAt": "2026-04-21",
   "modelTier": "codex-1m",
@@ -139,7 +139,7 @@
   "runtimeUrl": "https://playfranchisearchitect.com/",
   "entropyScore": 0.177,
   "entropyLastComputed": "2026-12-02",
-  "lastSessionSummary": "S139: interception bounds changed and measured on the same 24-season window (long-career QB interceptions 54.7 to 75.8 against 90); items 9, 10, 19 closed on re-check; released at 90c6154f; launch hold unchanged.",
+  "lastSessionSummary": "S140: reserve running backs aged 28 or more retire sooner, measured on the same 24-season window (long-career RB games 117.19 to 106.95 against 88; career summary 45/15/3 to 47/15/1); released at 31d573b4; launch hold unchanged.",
   "testingSurfaces": [
     {
       "type": "local",
@@ -160,8 +160,8 @@
       "lastChecked": "2026-12-09"
     }
   ],
-  "lastSession": 139,
-  "silLastSession": 139,
+  "lastSession": 140,
+  "silLastSession": 140,
   "bootAmortization": {
     "ratio": 6.78,
     "verdict": "excellent",
@@ -195,12 +195,12 @@
     }
   ],
   "backendDeployment": {
-    "sourceRevision": "90c6154fbdb625b7a1f912b3275ebc9880e38ff1",
+    "sourceRevision": "31d573b47cfe85424f9a623f217ff9c9d3c1e4e2",
     "verified": true,
-    "verifiedAt": "2026-12-09T13:15:16.992Z",
-    "health": "reports/s139-backend-health.json",
+    "verifiedAt": "2026-12-09T22:28:47.132Z",
+    "health": "reports/s140-backend-health.json",
     "schemaVersion": 4,
-    "workflowRun": 48294970622
+    "workflowRun": 48403908555
   },
   "releaseEvidence": {
     "schemaVersion": "1.1",
@@ -257,11 +257,11 @@
   },
   "stagingAuthority": {
     "schemaVersion": "1.0",
-    "receiptSha256": "388d6c1fcde6d5d9d909f47476028da157e61baec893632880cf5e400f272f25",
-    "sourceRevision": "90c6154fbdb625b7a1f912b3275ebc9880e38ff1",
+    "receiptSha256": "bab3b8490492ebe3a5102082baf3e74865310d06c36bb51d0b2af8db1161a5c6",
+    "sourceRevision": "31d573b47cfe85424f9a623f217ff9c9d3c1e4e2",
     "artifactFingerprint": {
       "algorithm": "sha256",
-      "digest": "d4bddd3006ca7818186412f3f47b4cd686e868e986ef1616ce09929b44a7b593",
+      "digest": "3e9d0c1bf49c730fd967d283d69982a860baae68e4bf015f707ce0db637b694a",
       "files": 472,
       "exclusions": [
         "_health",
@@ -269,21 +269,21 @@
         "edge-policy-receipt.json"
       ]
     },
-    "deploymentId": "50b14c42-1037-4acd-bf05-531972c87da0",
+    "deploymentId": "5625a94b-6aa3-443a-b1fd-924d008ba2ac",
     "stableUrl": "https://staging.playfranchisearchitect.com",
     "domainStatus": "active",
     "provenance": {
       "status": "verified",
       "checksPassed": 14,
       "checksTotal": 14,
-      "checkedAt": "2026-12-09T10:57:24.303Z"
+      "checkedAt": "2026-12-09T19:45:44.159Z"
     },
     "rollback": {
-      "previousDeploymentId": "3e4bf5df-3e35-4741-99e4-88bfd1aae369",
+      "previousDeploymentId": "50b14c42-1037-4acd-bf05-531972c87da0",
       "available": true
     },
     "verified": true,
-    "observedAt": "2026-12-09T10:57:24.303Z"
+    "observedAt": "2026-12-09T19:45:44.159Z"
   },
   "lastCloseoutAt": "2026-10-27T01:27:00.881Z",
   "performanceAuthority": {
@@ -317,31 +317,31 @@
   "releaseAuthority": {
     "schemaVersion": "1.0",
     "kind": "unified-release-authority",
-    "observedAt": "2026-12-09T13:15:02.499Z",
+    "observedAt": "2026-12-09T22:28:11.081Z",
     "status": "verified",
-    "sourceRevision": "90c6154fbdb625b7a1f912b3275ebc9880e38ff1",
-    "publicationRevision": "90c6154fbdb625b7a1f912b3275ebc9880e38ff1",
+    "sourceRevision": "31d573b47cfe85424f9a623f217ff9c9d3c1e4e2",
+    "publicationRevision": "31d573b47cfe85424f9a623f217ff9c9d3c1e4e2",
     "publicationDelta": null,
     "artifactFingerprint": {
       "algorithm": "sha256",
-      "digest": "d4bddd3006ca7818186412f3f47b4cd686e868e986ef1616ce09929b44a7b593"
+      "digest": "3e9d0c1bf49c730fd967d283d69982a860baae68e4bf015f707ce0db637b694a"
     },
     "identities": {
       "staging": {
-        "sourceRevision": "90c6154fbdb625b7a1f912b3275ebc9880e38ff1",
-        "artifactDigest": "d4bddd3006ca7818186412f3f47b4cd686e868e986ef1616ce09929b44a7b593"
+        "sourceRevision": "31d573b47cfe85424f9a623f217ff9c9d3c1e4e2",
+        "artifactDigest": "3e9d0c1bf49c730fd967d283d69982a860baae68e4bf015f707ce0db637b694a"
       },
       "production": {
-        "sourceRevision": "90c6154fbdb625b7a1f912b3275ebc9880e38ff1",
-        "artifactDigest": "d4bddd3006ca7818186412f3f47b4cd686e868e986ef1616ce09929b44a7b593"
+        "sourceRevision": "31d573b47cfe85424f9a623f217ff9c9d3c1e4e2",
+        "artifactDigest": "3e9d0c1bf49c730fd967d283d69982a860baae68e4bf015f707ce0db637b694a"
       },
       "visual": {
-        "sourceRevision": "90c6154fbdb625b7a1f912b3275ebc9880e38ff1",
-        "artifactDigest": "d4bddd3006ca7818186412f3f47b4cd686e868e986ef1616ce09929b44a7b593"
+        "sourceRevision": "31d573b47cfe85424f9a623f217ff9c9d3c1e4e2",
+        "artifactDigest": "3e9d0c1bf49c730fd967d283d69982a860baae68e4bf015f707ce0db637b694a"
       },
       "performance": {
-        "sourceRevision": "90c6154fbdb625b7a1f912b3275ebc9880e38ff1",
-        "artifactDigest": "d4bddd3006ca7818186412f3f47b4cd686e868e986ef1616ce09929b44a7b593"
+        "sourceRevision": "31d573b47cfe85424f9a623f217ff9c9d3c1e4e2",
+        "artifactDigest": "3e9d0c1bf49c730fd967d283d69982a860baae68e4bf015f707ce0db637b694a"
       }
     },
     "checks": [
@@ -382,22 +382,22 @@
       "lifecycle-authority-unverified"
     ],
     "backendAuthority": {
-      "sourceRevision": "d6df6dc473ae70c38bda1b57b4d7b16731676eb0",
-      "verifiedAt": "2026-12-09T06:10:11.466Z",
+      "sourceRevision": "90c6154fbdb625b7a1f912b3275ebc9880e38ff1",
+      "verifiedAt": "2026-12-09T13:15:16.992Z",
       "note": "Backend runtime is independently attested and is not collapsed into the static artifact identity."
     },
     "receipts": {
-      "stagingSha256": "cba1fc2dfbcc4f4c3188bb4c5ce2f4a4c6fbbe5306508ee32e694cb710881ddd",
-      "productionSha256": "53c976dce6d3ff76121fc2e5b842e42c08ab2e406a59f59ecd7333d2e8724799",
-      "visualSha256": "31f344cda151a28380d41f56a712d2b4fe7cb53c6dcdac7b8ef196279fccf1a6",
-      "performanceSha256": "00c3c2c9be7e74cc1919a69bb8a26a01ddbe45893241d785c15d12b208cd3489"
+      "stagingSha256": "6a35af55d3346b1c5066017a578836b458d3418b9e449921d50f8842a0e37d26",
+      "productionSha256": "f1a592a678fb1bba8e5a1a41e4dc6ccb2d092824da387e8c26aa1211ff65d83a",
+      "visualSha256": "d2a4a2451f3504b9d6603170bbe4559f57c6776f26d3a9c5d2146f95b9fd873e",
+      "performanceSha256": "36e875d7366da6ba6db9d07387599e550a2f135db893551d5e18ac72e54bed40"
     },
-    "receiptSha256": "a4f1a21b54ab0cc8c7fc1796f25b900de96f014038955c49104fb94f2a22b655"
+    "receiptSha256": "f090746a72611aa8db0114eb83df3414a61776c2cd42f4ab625371f8f379f6c3"
   },
   "launchReady": false,
   "sil": {
     "version": "3.0",
-    "session": 139,
+    "session": 140,
     "silScore": 648,
     "categories": {
       "devHealth": 87,
@@ -423,10 +423,10 @@
   "session112Summary": "S112 completed ten audit items and five second-order outcomes. Correction source f8b640b3774390f0dc74692b7bc7f71e7563f1e9, artifact dc8f15e50f56f251a0d26b3075fdec6248c0dc4555d27a0796b440ad6f18191a: fresh six-shard suite 1702/1702, CI https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/36896631492 success (89 browser passes, 1 intentional skip), 222 reviewed images (147 fresh, 75 exact-byte inherited), staging 14/14, production 10/10 via https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/36903401555; Doctor 0 blocking and 1 warning. The October1 release note is verified on both origins. Public launch remains HOLD.",
   "sessionState": {
     "version": 1,
-    "durableSession": 139,
-    "currentFocus": "S139: 22-item plan at 13 full, 6 reduced, 2 dropped, 1 deferred; released at 90c6154f/d4bddd30 on staging, production and backend. Launch hold unchanged.",
-    "nextMilestone": "RB career length and defensive career tackles; founder decisions on bot checks, server-side saves and a shared board; founder-run launch items unchanged.",
-    "lastSessionSummary": "S139: interception bounds changed and measured on the same 24-season window (long-career QB interceptions 54.7 to 75.8 against 90); items 9, 10, 19 closed on re-check; released at 90c6154f; launch hold unchanged."
+    "durableSession": 140,
+    "currentFocus": "S140: 22-item plan at 13 full, 6 reduced, 2 dropped, 1 deferred; released at 31d573b4/3e9d0c1b on staging, production and backend. Launch hold unchanged.",
+    "nextMilestone": "Source rows or a founder ruling for the calibration targets; founder decisions on bot checks, server-side saves and a shared board; founder-run launch items unchanged.",
+    "lastSessionSummary": "S140: reserve running backs aged 28 or more retire sooner, measured on the same 24-season window (long-career RB games 117.19 to 106.95 against 88; career summary 45/15/3 to 47/15/1); released at 31d573b4; launch hold unchanged."
   },
   "partialCloseout": {
     "session": 117,
@@ -786,7 +786,7 @@
       "One week is advanced in each isolated local browser franchise; no analytics consent is granted, account created or share transmitted."
     ]
   },
-  "velocity": 4,
+  "velocity": 1,
   "technicalDebtTrend": "decreasing",
   "closeoutExecution": {
     "session": 128,
@@ -814,7 +814,7 @@
     "finalContainingReceiptPublicationVerified": false,
     "nativeCompletionGuard": "Before native goal completion verify the final containing receipt commit on remote main, exact ancestor receipt bytes and current canonical derived surfaces in a clean project worktree with a fresh zero-owned-jobs observation; then release ONLY the original goal-bound S128 lock (start 2026-10-29T05:57:59.205Z, startHead a8220ea9736da857b0d1d558f70e52d769fef090). This receipt cannot attest to its own containing publication or lock release."
   },
-  "silVelocity": 4,
+  "silVelocity": 1,
   "currentTestEvidence": {
     "sourceRevision": "67ab750b40bad7751a5374b6f5ce382f5d4a7548",
     "requiredJobs": 7,
@@ -865,7 +865,7 @@
     "proof": "reports/s130-c4-release-acceptance.json"
   },
   "testsDeferredNote": "Exact C3 CI7/7, source Studio398/398 and corrected closing-metadata398/398 separately passed. Focused49, hosted journeys, provenance and pixels retain separate scopes; aggregate application cases and actual-player outcomes remain unmeasured.",
-  "truthAuditNote": "S139 partial plan and exact 90c6154f/d4bddd30 release verified; one item deferred, six reduced.",
+  "truthAuditNote": "S140 partial plan and exact 31d573b4/3e9d0c1b release verified; one item deferred, six reduced.",
   "closeoutSecurity": {
     "session": 123,
     "status": "passed",
@@ -962,7 +962,7 @@
     "receiptSha256": "9d22b69f8ab81adc0e355ff661a193350750cda24bf71ff067338a3743606476"
   },
   "silScoreBasis": "Root-reviewed engineering judgment; player and financial outcomes remain unmeasured.",
-  "silDebt": "↓ scoped -2 carried audit items, +3 findings",
+  "silDebt": "↓ scoped -1 carried audit item, +2 findings",
   "testsLastRun": "2026-11-11",
   "ignisProof": {
     "session": 135,
@@ -1005,14 +1005,14 @@
   },
   "silDebtTrend": "→",
   "silLastUpdated": "2026-11-24",
-  "lastDeployStatus": "Exact 90c6154f/d4bddd30 staging, production and backend verified; public launch separate.",
+  "lastDeployStatus": "Exact 31d573b4/3e9d0c1b staging, production and backend verified; public launch separate.",
   "previousBackendDeployment": {
-    "sourceRevision": "d6df6dc473ae70c38bda1b57b4d7b16731676eb0",
+    "sourceRevision": "90c6154fbdb625b7a1f912b3275ebc9880e38ff1",
     "verified": true,
-    "verifiedAt": "2026-12-09T06:10:11.466Z",
-    "health": "reports/s138-backend-health.json",
+    "verifiedAt": "2026-12-09T13:15:16.992Z",
+    "health": "reports/s139-backend-health.json",
     "schemaVersion": 4,
-    "workflowRun": 48228142743
+    "workflowRun": 48294970622
   },
   "sessionIntentAchieved": false,
   "sessionIntentDisposition": "plan-at-nineteen-of-twenty-two-shipped-or-reduced-and-technical-release-verified",
@@ -1037,11 +1037,11 @@
   },
   "currentImplementationProgress": "reports/s130-implementation-progress.json",
   "lastCloseout": {
-    "session": 139,
+    "session": 140,
     "date": "2026-12-09",
     "intent": "Partial: plan at 13 full, 6 reduced, 2 dropped on corrected premises, 1 deferred",
-    "sourceRevision": "90c6154fbdb625b7a1f912b3275ebc9880e38ff1",
-    "artifactDigest": "d4bddd3006ca7818186412f3f47b4cd686e868e986ef1616ce09929b44a7b593",
+    "sourceRevision": "31d573b47cfe85424f9a623f217ff9c9d3c1e4e2",
+    "artifactDigest": "3e9d0c1bf49c730fd967d283d69982a860baae68e4bf015f707ce0db637b694a",
     "audit": "docs/AUDIT_2026-12-08_SESSION136.json"
   },
   "testsAssertionsPassing": 3001,
@@ -1063,7 +1063,7 @@
     },
     "fullLocalReceipt": "Historical cache unchanged; no all-green raw-suite claim"
   },
-  "lastDeployedCommit": "90c6154fbdb625b7a1f912b3275ebc9880e38ff1",
+  "lastDeployedCommit": "31d573b47cfe85424f9a623f217ff9c9d3c1e4e2",
   "closeoutRecordPreparedAt": "2026-12-02T21:19:12.314Z",
   "silRollingAveragesSource": "Native rendered unique-session SIL live/archive, calibration1-3excluded",
   "sessionShellHygiene": {

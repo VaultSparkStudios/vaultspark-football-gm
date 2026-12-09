@@ -3,42 +3,14 @@
 
 
 <!-- rolling-status-start -->
-Last session: 139 (2026-12-09) | Total: 648/1000 | Velocity: 2 selected outcomes | Debt: ↑ net+1 scoped (1 closed,2 new)
-Avgs — 3: 641.3 | 5: 631.8 | 10: 603.7 | 25: 638.4 | all: 887.2
+Last session: 140 (2026-12-09) | Total: 648/1000 | Velocity: 2 selected outcomes | Debt: ↑ net+1 scoped (1 closed,2 new)
+Avgs — 3: 644.7 | 5: 638 | 10: 614 | 25: 630 | all: 884.6
 Sparkline: ▁▁▁▁▁
-Intent rate: 20% (1/5 last 5)
-SIL delta: 638 → 648 (+10). Engineering assessments, not user-outcome measurements. Derived by scripts/render-sil-rolling-status.mjs from 93 unique sessions scored /1000 in the live file and its archive (calibration sessions 1–3 excluded); Velocity and Debt are carried, not derived.
+Intent rate: 0% (0/5 last 5)
+SIL delta: 648 → 648 (+0). Engineering assessments, not user-outcome measurements. Derived by scripts/render-sil-rolling-status.mjs from 94 unique sessions scored /1000 in the live file and its archive (calibration sessions 1–3 excluded); Velocity and Debt are carried, not derived.
 <!-- rolling-status-end -->
 
 > Older entries S112 live verbatim in `context/archive/SELF_IMPROVEMENT_LOOP_S112-S112.md`.
-
-## 2026-11-13 — Session 130 — Beta hardening
-
-SIL v3.0: **545 / 1000** (Dev Health 89, Creative Alignment 72, Momentum 68, Engagement 47, Process Quality 57, Cross-Repo Coherence 60, Security Posture 66, Ecosystem Integration 20, Capital Efficiency 0, Automation Coverage 66). Intent outcome: Achieved for the five selected improvements and exact technical release. Final containing-commit publication and readback remain pending. Prior532; delta+13. Engineering judgment, not measured player, financial, recipient-adoption or public-launch outcomes.
-
-Exact C2 required CI7/7 passed. Its browser run passed344 with3 declared pre-existing exclusions. The separate hosted responsive inventory verified327 required records across mobile, tablet and desktop in both themes. Staging and production frontend checks passed14/14 per origin, with the same C2 API running and database ready. Selected worker journeys, image reviews and five-run performance evidence are recorded in reports/s130-release-acceptance.json. These scopes are not summed.
-
-Velocity:5 selected product outcomes, excluding SIL/meta tasks. Debt:→. Carried from the prior durable record; no new whole-board debt census or net debt measurement is claimed.
-
-- Dev Health: 89: exact-source checks, worker recovery and responsive coverage support the repairs; coverage targets and broader debt remain unmeasured.
-- Creative Alignment: 72: clearer availability, club authority and truthful feedback reinforce the existing General Manager experience; audience response is unmeasured.
-- Momentum: 68: five selected improvements reached the same-source technical release; repeated test runs are not additional product outcomes.
-- Engagement: 47: actionable feedback and recovery improved; growth, activation, retention and community response remain unmeasured.
-- Process Quality: 57: independent review and retained rejected observations support confidence; late corrections and repeated capture attempts limit improvement.
-- Cross-Repo Coherence: 60: local schema and public-content checks support continuity; portfolio-wide drift and recipient adoption remain unmeasured.
-- Security Posture: 66: club authority, failed-consent and deletion behavior are verified; key rotation and broad access anomalies are unmeasured.
-- Ecosystem Integration: 20: current project reporting only; no Hub, feed, identity adoption or announcement credit.
-- Capital Efficiency: 0 proof credit: cache hit rate, comparable token-per-outcome trend and runway are unmeasured; this is not a finding of poor finances.
-- Automation Coverage: 66: scoped regression checks and release verification were agent-operated; whole-workflow and blocker-resolution ratios remain unmeasured.
-
-- [SIL:130] Future improvement — unselected: Validate relocated shared contracts through their actual caller before cutting the release candidate.
-- [SIL:130] Future improvement — unselected: Check failure-panel containment and named screenshot headings on both phone themes before the first candidate.
-
-Five selected improvements and the exact technical release are verified. Final containing-commit publication and readback remain pending; no public launch approval is claimed.
-
-
-Current C4 follow-through accepted (same S130): source 67ab750b40bad7751a5374b6f5ce382f5d4a7548, matching staging/production frontend and API verified by reports/s130-c4-release-acceptance.json; CI7/7, browser344 passed/3 exclusions and327 responsive records. Current C4 images88; mixed collection260. C2 evidence remains historical. No new scored session or selected outcome. These closing records are valid after their containing commit passes final checks and is confirmed on remote main.
-
 
 ## 2026-11-16 — Session 131 — Injury clock truth
 
@@ -393,6 +365,43 @@ Velocity:4 audit items advanced; debt delta scoped-2 carried items, +3 new findi
 - [SIL:139] Future improvement: run two seeds on each side of a lever so a boundary crossing can be told from variation.
 - [SIL:139] Future improvement: print the season-end multipliers in the realism report.
 - [SIL:139] Future improvement: let the realism sweep take a seed input.
+
+## 2026-12-09 — Session 140 — One more lever measured; the rest is a target question
+
+SIL v3.0: **648 / 1000**.
+
+**Total:** 648/1000
+
+| Category | Score |
+|---|---|
+| Dev Health | 87/100 |
+| Creative Alignment | 91/100 |
+| Momentum | 85/100 |
+| Engagement | 74/100 |
+| Process Quality | 70/100 |
+| Cross-Repo Coherence | 60/100 |
+| Security Posture | 80/100 |
+| Ecosystem Integration | 24/100 |
+| Capital Efficiency | 0/100 |
+| Automation Coverage | 77/100 |
+
+ Prior648; delta+0. Intent outcome: Partial — one calibration finding reduced on evidence; plan counts unchanged at 13 full, 6 reduced, 2 dropped, 1 deferred; closeout, push and full deployment done. Proposed engineering assessments, not measured player or financial outcomes.
+
+Velocity:1 audit item advanced; debt delta scoped-1 carried item, +2 findings (target tables disagree; one browser test dropped a connection once).
+
+- Dev Health87: hosted gates on the released commit.
+- Creative Alignment91: unchanged.
+- Momentum85: one engine finding moved; three others shown to need data, not code.
+- Engagement74: no player measurement.
+- Process Quality70: same window before and after, promoted only after the reading; a cause claim in the public note was softened to what the run supports; no independent review round.
+- Cross-Repo Coherence60: unchanged; two owed Ark requests still unanswered.
+- Security Posture80: unchanged; the push hook was not bypassed.
+- Ecosystem Integration24: unchanged.
+- Capital Efficiency0 proof credit: token and runway attribution unmeasured.
+- Automation Coverage77: unchanged.
+
+- [SIL:140] Future improvement: add a check that each statistic's season target and career target imply compatible per-game rates.
+- [SIL:140] Future improvement: keep the source rows for every target table in the repo.
 
 <!-- ledger-roll:pointer -->
 ---
