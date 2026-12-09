@@ -1,0 +1,154 @@
+{
+  "kind": "closeout",
+  "session": 138,
+  "date": "2026-12-09",
+  "agent": "claude-code",
+  "repo": "franchise-architect-football",
+  "headline": "Five reduced plan items finished and released at d6df6dc4 on staging, production and backend; plan at 10 full, 8 reduced, 2 dropped, 2 deferred.",
+  "items": [
+    {
+      "id": 1,
+      "slug": "streaks-from-results",
+      "title": "Winning and losing runs reach the game",
+      "axis": "features",
+      "leftScore": 8,
+      "rightScore": 2,
+      "projectImpact": 8,
+      "ecosystemImpact": 2,
+      "insight": "Four systems read a streak nothing wrote, so streak headlines, the angry or confident podium and the locker-room crisis event had never fired. The run is now derived from played results; no stored field, no save migration.",
+      "evidence": "CI 11/11 at d6df6dc4, staging and production provenance verified, focused tests for the change.",
+      "status": "verified-selected-outcome",
+      "scoreBasis": "Proposed engineering impact judgment; no measured player, financial or recipient-adoption outcome"
+    },
+    {
+      "id": 2,
+      "slug": "truthful-podium",
+      "title": "Podium quotes that state only what happened",
+      "axis": "immersion",
+      "leftScore": 6,
+      "rightScore": 2,
+      "projectImpact": 6,
+      "ecosystemImpact": 2,
+      "insight": "Five lines per mood and four front-office lines, each tested against every game that can reach it. The Advisor is unchanged on purpose.",
+      "evidence": "CI 11/11 at d6df6dc4, staging and production provenance verified, focused tests for the change.",
+      "status": "verified-selected-outcome",
+      "scoreBasis": "Proposed engineering impact judgment; no measured player, financial or recipient-adoption outcome"
+    },
+    {
+      "id": 3,
+      "slug": "full-season-archive",
+      "title": "Week 1 box scores survive to the Super Bowl",
+      "axis": "features",
+      "leftScore": 5,
+      "rightScore": 2,
+      "projectImpact": 5,
+      "ecosystemImpact": 2,
+      "insight": "The game archive keeps 285 games (a whole season) instead of 272. Golden master v11 differs from v10 only in the archive.",
+      "evidence": "CI 11/11 at d6df6dc4, staging and production provenance verified, focused tests for the change.",
+      "status": "verified-selected-outcome",
+      "scoreBasis": "Proposed engineering impact judgment; no measured player, financial or recipient-adoption outcome"
+    },
+    {
+      "id": 4,
+      "slug": "breakpoint-scale",
+      "title": "A 12-step breakpoint scale and no style attributes on the game page",
+      "axis": "ui-ux",
+      "leftScore": 4,
+      "rightScore": 2,
+      "projectImpact": 4,
+      "ecosystemImpact": 2,
+      "insight": "Four in-between widths snapped to their neighbours with a test that keeps new rules on the scale. Not captured at the in-between widths.",
+      "evidence": "CI 11/11 at d6df6dc4, staging and production provenance verified, focused tests for the change.",
+      "status": "verified-reduced-scope",
+      "scoreBasis": "Proposed engineering impact judgment; no measured player, financial or recipient-adoption outcome"
+    },
+    {
+      "id": 5,
+      "slug": "clean-sitemap",
+      "title": "Sitemap lists the addresses the site serves",
+      "axis": "speed-organization",
+      "leftScore": 3,
+      "rightScore": 2,
+      "projectImpact": 3,
+      "ecosystemImpact": 2,
+      "insight": "Extensionless addresses, no data files, and a manifest id.",
+      "evidence": "CI 11/11 at d6df6dc4, staging and production provenance verified, focused tests for the change.",
+      "status": "verified-selected-outcome",
+      "scoreBasis": "Proposed engineering impact judgment; no measured player, financial or recipient-adoption outcome"
+    },
+    {
+      "id": 6,
+      "slug": "calibration-measured",
+      "title": "What the season realism numbers really measure",
+      "axis": "intelligence",
+      "leftScore": 6,
+      "rightScore": 2,
+      "projectImpact": 6,
+      "ecosystemImpact": 2,
+      "insight": "A hosted 24-season run showed season totals are scaled to target at season end, and that interceptions fall off a cliff with passer quality. Recorded on the public simulation page. The fix is written and not landed: its before/after run could not be made.",
+      "evidence": "CI 11/11 at d6df6dc4, staging and production provenance verified, focused tests for the change.",
+      "status": "verified-reduced-scope",
+      "scoreBasis": "Proposed engineering impact judgment; no measured player, financial or recipient-adoption outcome"
+    }
+  ],
+  "followUps": [
+    "Carried: run the interception trial (push trial/int-base, dispatch Realism Sweep on it, compare with run 48185277576); decide what the season realism gate measures; re-source the QB career rushing target; shared daily board; the cause of the Chrome worker stall; least-privilege database role on the host.",
+    "Process: when a field or a CSS width is retired, grep test/ and tests-ui/ for it before the candidate is cut."
+  ],
+  "blockers": [
+    "Launch remains on hold for founder-run items: read the Terms and Privacy wording; decide bot checks, default-on counter consent, monetization and server-side saves for device transfer; verify email delivery; founder-go."
+  ],
+  "honestyLedger": [
+    {
+      "title": "Plan still not complete",
+      "why": "8 of 22 items are reduced in scope and 2 are deferred (career calibration, founder items). The goal asked for the full plan."
+    },
+    {
+      "title": "One rejected candidate",
+      "why": "3512fa78 failed hosted CI on three tests the local run never reached and was never promoted. The host stopped the local shards for low memory and they were not restarted."
+    },
+    {
+      "title": "Calibration not fixed",
+      "why": "Career interceptions and rushing are still out of range. Earlier records of \"season realism on target\" described figures after a season-end rescale, not the play engine."
+    },
+    {
+      "title": "New behaviour unmeasured at length",
+      "why": "How often streak stories and the crisis event fire, and what they do to morale and owner pressure, is measured only by the three-season golden master and one simulated season."
+    },
+    {
+      "title": "Evidence gaps",
+      "why": "Visual review covered all 14 sheets of the rejected candidate and 4 of 14 for the released one, which differs by one paragraph. Snapped breakpoints not captured in between. No independent review of the diff."
+    }
+  ],
+  "silDelta": {
+    "previous": 638,
+    "current": 638,
+    "kind": "numeric"
+  },
+  "diffStat": {
+    "files": 32,
+    "insertions": 654,
+    "deletions": 102,
+    "suite": "CI 11/11 at d6df6dc4; Deploy Pages and Deploy Backend green; local focused files only; doctor as recorded.",
+    "testsDelta": null,
+    "probesDelta": null
+  },
+  "amortization": {
+    "ratio": null,
+    "verdict": "unmeasured; no manufactured startup/work token attribution"
+  },
+  "extraMetrics": [
+    {
+      "label": "EXACT CHECKS",
+      "value": "CI 11/11; staging and production provenance verified; backend source match"
+    },
+    {
+      "label": "AUDIT",
+      "value": "22 items: 10 shipped, 8 reduced, 2 premise-corrected, 2 deferred"
+    },
+    {
+      "label": "SCOPE",
+      "value": "Proposed engineering ratings; player and financial outcomes unmeasured"
+    }
+  ]
+}

@@ -1,3 +1,8 @@
+Overall status: S138 plan at 10 full, 8 reduced, 2 dropped on corrected premises, 2 deferred; released at d6df6dc4/15ef4b88 on staging, production and backend. docs/AUDIT_2026-12-08_SESSION136.json.
+Last reviewed: 2026-12-09
+
+<!-- Earlier summaries and entries below are retained verbatim as history. -->
+
 Overall status: S137 plan at 5 full, 13 reduced, 2 dropped on corrected premises, 2 deferred; released at 2754047c/3d2e19b5 on staging, production and backend. docs/AUDIT_2026-12-08_SESSION136.json.
 Last reviewed: 2026-12-08
 
@@ -24,24 +29,6 @@ Last reviewed: 2026-12-02
 Overall status: S133 audit outcomes (16 of 16 shipped), the independent-review fixes, the second and third waves, the measurables glossary and the third-wave review fixes, and the matching frontend/API release are verified at aa2eaffc; the About & Press fold, the pre-setup sharing offer and the injury-by-frame measurement are verified at f58cb3af. Census uptake, player response, launch and adoption outcomes remain unmeasured.
 Last reviewed: 2026-11-24
 Public-safe summary only. Sensitive verification notes are maintained privately.
-
-## 2026-10-29 — Session 128 — Candidate and evidence boundaries
-
-Two selected outcomes. Focused49/49, exact-source Studio398/398 and hosted CI7/7 are separate evidence scopes. Staging and production each passed four actual worker journeys, native provenance14/14, eighteen independently inspected captures and unchanged five-run performance checks per desktop/mobile profile. Final visual62 preserves baseline8, local-C3 18, staging18 and production18 boundaries. API database ready; database/routing preserved and rollback source/image retained. C1/C2 failures and supersession remain historical. No actual-player, financial, recipient-adoption or public-launch outcome is claimed.
-
-Technical source `812fd52b5ea01d1e0ef3d4037d383f311998aaa5`; artifact `86cd6cb638fdc81174725f4b9263807bf22403932a55e5731ddfaedb1c1a1553`; reports/s128-release-acceptance.json. Final visual62 retains baseline8/local-C3 18/staging18/production18 with actual inspected bytes and capture limits. C1/C2 tests, cancelled runs and superseded receipts retain their original identity. Focused49, native source398, CI7, hosted4-per-origin, provenance14-per-origin and performance5-runs-per-profile are separate scopes, never an aggregate application case count. No actual-player/cohort, financial, physical-device, restore-drill or public-launch outcome is inferred. Final exact staged closing-metadata Studio acceptance, final staged security/supply-chain checks, containing metadata commit/push/readback, actual signed impact and owned process/worktree/lock cleanup remain required. This ordered checkpoint does not prove full closeout, final publication or native goal completion.
-
-## 2026-10-29 — S128 closing-record correction
-
-S128 first closing-metadata attempt returned395/398, preserved in reports/s128-final-metadata-attempt1.json. The native freshness checker resolves the already-deployed dated Inbox/playtest release note through a dated CURRENT_STATE session bullet, which was missing; the new SIL entry also lacked the explicit Intent outcome field. Independent review confirmed these are record-format defects. Correct only those records, retain the Partial checkpoint and failed native evidence, and require an unchanged complete native retry. Product source/artifact and frozen release acceptance remain unchanged.
-
-## 2026-10-29 — Session 128 — Verified finalization checkpoint
-
-Two selected outcomes. C3 focused49/49, exact-source CI7/7, source Studio398/398 and corrected closing-metadata Studio398/398 are separate checks, never an aggregate application count. Staging and production each have four desktop/mobile dark/light actual worker journeys,18 independently reviewed captures, native provenance14/14 and five-run performance on both profiles. Matching API source/database readiness and preservation are accepted by reports/s128-release-acceptance.json. Final visual62 preserves baseline8/local-C3 18/staging18/production18 and capture limits. No actual-player, financial, restore-drill, broad launch readiness or lifecycle outcome is inferred.
-
-The unchanged native Studio suite passed398/398 at ordered-checkpoint staged tree 5a2a137c89deb5bc20dea32130a4e113576cf647. First containing metadata commit 8ef2050062a4c2c8c89e1c331d25da8e18c934e3 was pushed and read back. Signed impact 01K64MNHEAF6081E99DCEF4F13 was shipped and HMAC verified; recipient adoption is not asserted. The owned C3 checkout was removed with raw/patch evidence preserved, and the recorded post-cleanup census found zero owned jobs/listeners. This is same-session finalization, no new session, score increment or additional product outcome. Before native goal completion verify the final containing receipt commit on remote main, exact ancestor receipt bytes and current canonical derived surfaces in a clean project worktree with a fresh zero-owned-jobs observation; then release ONLY the original goal-bound S128 lock (start 2026-10-29T05:57:59.205Z, startHead a8220ea9736da857b0d1d558f70e52d769fef090). This receipt cannot attest to its own containing publication or lock release.
-
-Completion: reports/s128-closeout-completion.json. No self-attestation of the final containing publication or lock release.
 
 ## 2026-11-11 — S129 — Cut-off run recovered; main ahead of production
 
@@ -128,6 +115,14 @@ Verified: exact 2754047c361308b7ffbf0e8c30ea2f516d78423b / 3d2e19b51fdb039970758
 Three earlier candidates (516b7159, 8b888c63, 1508f0ba) failed hosted gates and were not promoted. The golden master was regenerated as s137-v10 for the intentional league change; v9 is frozen by hash.
 
 Not verified: a complete local run of every shard on the released commit (hosted CI is the full receipt); the full 22-item plan (13 items are reduced in scope and 2 deferred); any player-facing effect; the effect of the busier trade market on long-run league balance beyond three seasons; the 24-season realism window after the scout-split and trade changes; the service-worker hand-over in Firefox or Safari; the season review cards in a browser at season end (unit-tested and route-tested only); any independent review of the diff. No baseline trade count was re-measured this session: the old ceiling of four a season is the old code's own constant. Launch remains on hold for the founder-run items.
+
+## 2026-12-09 — Session 138 — Reduced items finished, calibration measured, exact release
+
+Verified: exact d6df6dc473ae70c38bda1b57b4d7b16731676eb0 / 15ef4b88d8938d05ed0d8176d4c7b54793f159004b5db02fe5a25ac614d2a990 on staging and production, backend source match, CI run 48219048976, Deploy Pages 48228135874, Deploy Backend 48228142743. Local: S138 test files 32/32 including the golden master v10-to-v11 check; streak, news, continuity, press and public-page files run directly and passing; boot budget, public-truth gate and build green. The local sim-contract and studio shard run was stopped by the host for low memory and was not restarted; the runtime shard was not run locally. Golden master v11 differs from v10 only in league.gameArchive in two scenarios. Hosted 24-season baseline on the S137 engine: Realism Sweep 48185277576.
+
+Correction to earlier records: "season realism 44/44 on target" in S134, S135 and S137 describes figures after a season-end step that rescales starters to the target average. It is not evidence that the play engine produces those rates.
+
+Not verified: a complete local run of every shard on the released commit (a local run of two shards was stopped by the host for low memory and was not restarted; hosted CI is the full receipt); the full 22-item plan; any player-facing effect; how often streak headlines and the crisis event fire over a long league, and their effect on morale and owner pressure beyond the three-season golden master; the snapped breakpoints at in-between widths; the interception lever (no before/after run); the first candidate 3512fa78 failed hosted CI and was replaced; any independent review of the diff. Launch remains on hold for the founder-run items.
 
 <!-- ledger-roll:pointer -->
 ---

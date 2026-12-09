@@ -2,14 +2,14 @@
   "schemaVersion": "1.0",
   "kind": "hosted-performance-evidence",
   "generatedBy": "scripts/measure-hosted-performance.mjs",
-  "observedAt": "2026-12-08T22:41:53.518Z",
+  "observedAt": "2026-12-09T06:09:13.924Z",
   "baseUrl": "https://playfranchisearchitect.com",
   "route": "/",
-  "sourceRevision": "2754047c361308b7ffbf0e8c30ea2f516d78423b",
+  "sourceRevision": "d6df6dc473ae70c38bda1b57b4d7b16731676eb0",
   "artifactFingerprint": {
     "algorithm": "sha256",
-    "digest": "3d2e19b51fdb0399707586e2f3279ad0251412430bf2dc4e19e0a6aaa52f1d2a",
-    "files": 471,
+    "digest": "15ef4b88d8938d05ed0d8176d4c7b54793f159004b5db02fe5a25ac614d2a990",
+    "files": 472,
     "entries": [
       {
         "path": ".well-known/llms.txt",
@@ -24,12 +24,12 @@
       {
         "path": "404.html",
         "bytes": 5836,
-        "sha256": "7b2f5c1ff4e0c00d370de752a600021b694b19f465249f68ffbc3de3e33e3835"
+        "sha256": "6794b3e90991a05c611919d05e92e5f0c74da67a6dea2097402bc467f457ae3f"
       },
       {
         "path": "_headers",
         "bytes": 2301,
-        "sha256": "b72990add226cd6b4987b4f8342082d427666cc953b4769051f56c813f61dc60"
+        "sha256": "7bb618fac06ced215daa5106ccc2a70c75fb1b9ed53130ff871d556888c271fc"
       },
       {
         "path": "_redirects",
@@ -39,7 +39,7 @@
       {
         "path": "about.html",
         "bytes": 13940,
-        "sha256": "fc7005ae2471bcd97f2953f4c44bfe0991151bb44627a57e49a75f3cce205403"
+        "sha256": "c23bc7fa67145671596f564d40615b8adb9b3a168a28ac2e9689a3157b7ef389"
       },
       {
         "path": "agents.json",
@@ -58,8 +58,8 @@
       },
       {
         "path": "changelog.xml",
-        "bytes": 47608,
-        "sha256": "44c82b9f7de9d8fda36e12c31e937da97966f0dd70d8c11f774e9dbd2f796eae"
+        "bytes": 48765,
+        "sha256": "ccb79098a9d464dd66e45f27855f7cb93b7e7154eddeb7ed12f7e44f19c7ae83"
       },
       {
         "path": "community-stats.bb8e6dd346.js",
@@ -79,7 +79,7 @@
       {
         "path": "faq.html",
         "bytes": 19688,
-        "sha256": "7df2136924b95e7974173d95ca8ae47553b14235e802900383815e4946aa8d25"
+        "sha256": "b612f534495f93cc9136a89e5845b43b0d74ec5d9e088844b21b16b695861064"
       },
       {
         "path": "favicon.ico",
@@ -94,7 +94,7 @@
       {
         "path": "features.html",
         "bytes": 22623,
-        "sha256": "2ad1f9c41f395922b489ee3e5dd68180b8d66b61cf3b4f01b0a56774bd8769da"
+        "sha256": "3e683ea696c183f1a220a251b38947191ac8941673ea4efc1c97877f8740ca1b"
       },
       {
         "path": "fonts/LICENSE",
@@ -128,18 +128,18 @@
       },
       {
         "path": "game.html",
-        "bytes": 124017,
-        "sha256": "07b6f790bd88c5ab3c20a8c7ce3bee2ff8104f40d39bf6568192a2ba1a452748"
+        "bytes": 123435,
+        "sha256": "c43ffe1b69fdd3a44a9700f0348d6e68fedc468bc561a6ab8b8d9f696b9dd079"
       },
       {
         "path": "guides.html",
         "bytes": 25721,
-        "sha256": "f6002967ee66bc58ce68e6a7f0024b4b0925338db102b8e9deea36d2b15ea7f1"
+        "sha256": "0a6f47eb8e6dd74617be8ee2317541303ed646f229d72d08610de663c3a19aee"
       },
       {
         "path": "help.html",
         "bytes": 16747,
-        "sha256": "5e962556a6e3385ece67da9b4090761f21ed0b7ceb05deecea6d110a8557b54a"
+        "sha256": "2c25478641c39918134b0b1d399d66ecee4ac1d00cc86640252c3fc122d13d65"
       },
       {
         "path": "images/apple-touch-icon.png",
@@ -404,7 +404,7 @@
       {
         "path": "index.html",
         "bytes": 283767,
-        "sha256": "b59f54b085fb6ed7f0117efb10268694171f170d2de7af66cd1a793f89b4e0bd"
+        "sha256": "8adc23596de0ba33a52643a2d352ab4e3eaa258204b0d322eac29bfb9348715a"
       },
       {
         "path": "lib/achievements.js",
@@ -1293,13 +1293,13 @@
       },
       {
         "path": "manifest.webmanifest",
-        "bytes": 600,
-        "sha256": "07e5426cdaf6094a5c9de2e141b27521ef1e1c64fff95fbfc5991362d439cc64"
+        "bytes": 624,
+        "sha256": "8cc5776d3e707e9f83c86b0ea31ec55d19ce47259b8d2da5467b640d0594b223"
       },
       {
         "path": "media.html",
         "bytes": 27307,
-        "sha256": "61464e65332be5868e8591a3e9e8cdd2cedeed8546376e1d78ec3c33729b1730"
+        "sha256": "7057e6309afc93e030b95a3fb1070d484ed91646c9dd052d34f0dbf80d30c280"
       },
       {
         "path": "og/about.png",
@@ -1368,13 +1368,13 @@
       },
       {
         "path": "precache-manifest.json",
-        "bytes": 30222,
-        "sha256": "ccaeb32d77da0aafcb3842476b9818c74c1c731b074f574f53fc4fecc72ae039"
+        "bytes": 30299,
+        "sha256": "812a36b3da05bf1608d957572b35d9f7fcee7fd9d29181d3263c5aec97dbc612"
       },
       {
         "path": "privacy.html",
         "bytes": 15166,
-        "sha256": "f2b3d8ac1a799f6ec128319941edaccae7e0cd8813fb4b0da30a547a5c86c1e9"
+        "sha256": "7db45f8a9587c216646d045da58febcc0681396e7ea73efe38184ff99fd002ce"
       },
       {
         "path": "public-identity.json",
@@ -1453,8 +1453,8 @@
       },
       {
         "path": "simulation.html",
-        "bytes": 13203,
-        "sha256": "873f95f0d8bfcff472b888267e659516740a836ff3eee31306f5d8556de0e4b6"
+        "bytes": 13810,
+        "sha256": "0b7b89ea79b9ee0c1af10ff3f4763a7bae04fc728311b0c314e1fda88c1a3799"
       },
       {
         "path": "site.2685f97830.css",
@@ -1468,8 +1468,8 @@
       },
       {
         "path": "sitemap.xml",
-        "bytes": 1735,
-        "sha256": "353505c5f4187457c867c868665a97682b71567becd4b374f1f46693bf2898e8"
+        "bytes": 1251,
+        "sha256": "a251ff5404dc2c4573a6171df1d009b39ab85cb6b00b9b5b7fbc22f40cc87088"
       },
       {
         "path": "src/adapters/persistence/browserSaveStore.js",
@@ -1772,6 +1772,11 @@
         "sha256": "4738838be99be2747e6cc54ebff2e3959f2ed2b07be3e29a73605ed1a2615329"
       },
       {
+        "path": "src/domain/seasonStreak.js",
+        "bytes": 243,
+        "sha256": "165e75fd809a2362d7292f3541608331527d9246742276f36a9c533f3ed95b46"
+      },
+      {
         "path": "src/domain/standardElevations.js",
         "bytes": 14291,
         "sha256": "758749fcf87c5d414369f21bce53d6658a20759f5b46015d1fceadb27a57749b"
@@ -1828,8 +1833,8 @@
       },
       {
         "path": "src/engine/beatReporter.js",
-        "bytes": 8201,
-        "sha256": "cee23bad95d6a572ab80114d46ad92abc887061e3b01ee71d954e56de7a7f76d"
+        "bytes": 8250,
+        "sha256": "d3ba4d79745a6014a921eb71bfd1b4264d3c556459b71000bf6e76cd2b90f415"
       },
       {
         "path": "src/engine/capAlerts.js",
@@ -1853,8 +1858,8 @@
       },
       {
         "path": "src/engine/continuityLedger.js",
-        "bytes": 3809,
-        "sha256": "1f74132d6368cc9bc0513c5a64adaf1e50a705ffd1d51b939d739fd6a3fb39e8"
+        "bytes": 3856,
+        "sha256": "4fb07f5e43f72f8189ea91f0f7aced64531735b614e61a6230ce5b79adbccd77"
       },
       {
         "path": "src/engine/cpuDraftScouting.js",
@@ -1943,8 +1948,8 @@
       },
       {
         "path": "src/engine/narrativeEvents.js",
-        "bytes": 6558,
-        "sha256": "34be233156169883d7b2d25dfd1cc137cc0aed7fe2b05e0993ea0fad246e1d33"
+        "bytes": 6607,
+        "sha256": "42e2f8ab66f1051bea7e2234f981bbf3fc900b9ef52ae28cee6a7bb8aaf4ee85"
       },
       {
         "path": "src/engine/newsVoice.js",
@@ -1993,8 +1998,8 @@
       },
       {
         "path": "src/engine/pressConference.js",
-        "bytes": 7338,
-        "sha256": "4212c554ed2429eb014bc4b65e4f990dc3795ae84777d1ae33169a70ed0cc4ad"
+        "bytes": 9413,
+        "sha256": "e3eb00cdc6439a83ff6a8ea4382f47280026e28eea4c6b5908c807de88ce0fc9"
       },
       {
         "path": "src/engine/pressRoom.js",
@@ -2188,8 +2193,8 @@
       },
       {
         "path": "src/runtime/weekResultProjection.js",
-        "bytes": 2561,
-        "sha256": "538bf75eaa2a2b01b10a80dd4cafe7be5fa3232dd844149b1ad986a2931c5b34"
+        "bytes": 2640,
+        "sha256": "fb221e8c260d6bdbfbc83ef05d5656ee292a0e2e64f5f701c5dec411c160484a"
       },
       {
         "path": "src/runtime/weeklyTactic.js",
@@ -2329,42 +2334,42 @@
       {
         "path": "stats.html",
         "bytes": 12525,
-        "sha256": "37d750486c9da9276e70bb0e9117b0da66602e1e6d2a407be98b9718d2bbc559"
+        "sha256": "19d12546a9629133fa36f7fc65cc863c7a60e378f50109d60bf3b61bbf95ea31"
       },
       {
         "path": "status-archive.html",
-        "bytes": 45592,
-        "sha256": "95b072f36585f8c7a7f8e680636af9761025fb79ed95f7e648503d0d1e7391ab"
+        "bytes": 46480,
+        "sha256": "a1948db18d9ededc21ccec1a92370d34da70ebc94a009c4bb6f24b5350549acc"
       },
       {
         "path": "status.html",
-        "bytes": 14093,
-        "sha256": "1ea2223ac5602ca4330f0b49c1b74ed361cb1f35ea4d60b391b2be2511503b0e"
+        "bytes": 14463,
+        "sha256": "ad3e2b0304f15073c1fcb18e6fbf8d9f9c9060fdb9787a71c533c92613fc7c40"
       },
       {
-        "path": "styles.277fa8ea02.css",
-        "bytes": 183552,
-        "sha256": "277fa8ea02afff900a3656d15f5a6285c2fe92523b7095b923895aebfc020303"
-      },
-      {
-        "path": "styles.b9aa973d90.css",
-        "bytes": 46582,
-        "sha256": "b9aa973d90c549927792f60e4c3c9cf69a0ac0517b70066dbf566117b33b2ce5"
+        "path": "styles.0ed793e69a.css",
+        "bytes": 184298,
+        "sha256": "0ed793e69a39860dc9805a11f2c662c3d60f355bf4689d15556c042263ac6718"
       },
       {
         "path": "styles.css",
-        "bytes": 183552,
-        "sha256": "277fa8ea02afff900a3656d15f5a6285c2fe92523b7095b923895aebfc020303"
+        "bytes": 184298,
+        "sha256": "0ed793e69a39860dc9805a11f2c662c3d60f355bf4689d15556c042263ac6718"
+      },
+      {
+        "path": "styles.f58d83a73e.css",
+        "bytes": 46582,
+        "sha256": "f58d83a73e7e747d786c16558ce6857c0aa74c9b3257f78d37155cc41983cc92"
       },
       {
         "path": "sw.js",
-        "bytes": 16050,
-        "sha256": "4b3ea2c3a8ef8f38989268b6be8bfe181937f47ef356e9d1cd8cad2e8eb7aa61"
+        "bytes": 16081,
+        "sha256": "a999cebf19bc947d93d8fde06178e101b825d7bfde979f6470919996d97df786"
       },
       {
         "path": "terms.html",
         "bytes": 9202,
-        "sha256": "b2f0b2909739e6116c1f40902a50190777cf835d5cf4ca9e8d5ec62c19b3fc35"
+        "sha256": "5e44983c96e7979ba79b4d53adb247f0195a22bc81aaa70841b86ba855fe3c5e"
       }
     ],
     "exclusions": [
@@ -2378,17 +2383,17 @@
     "alt-svc": "h3=\":443\"; ma=86400",
     "cache-control": "public, max-age=0, must-revalidate",
     "cf-cache-status": "DYNAMIC",
-    "cf-ray": "a66f47b129e63448-EWR",
+    "cf-ray": "a671d6f73836c607-IAD",
     "connection": "keep-alive",
     "content-encoding": "br",
-    "content-security-policy": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self' mailto:; script-src 'self' 'sha256-5xtFfSx9Fq1X93Duw1OP1UEDCnB47VIUzMCkUNWnmwA=' 'sha256-HONiLnVUE6Y2HJ9eVyBQBrQrBkHMtrAm6m25hqIYHx0=' 'sha256-JZQ1Q7O8HDVve6P4IVBZDccSj77XVjAV+FtL9cGCkkk=' 'sha256-PU9ll+JsdlBtbEomNkqkqLzwpvknJNU8vTtGh8xDl9Q=' 'sha256-Xju43KcIYsslKso6LHnxA2BDPlFk0BvuEIjoo/xztiU=' 'sha256-Y918rNbz9elb8iDrOX/e11nLFIcYnI2Ivl6FTo9lLCc=' 'sha256-YUlUs/6lq+zQocqOwTI7je5bIMwkHQ7v4v0ukftcNno=' 'sha256-ZaEmII90i17Ne5ODomCdqu3Va8miXsTkP6U+qs4x8Tg=' 'sha256-amMnE900G3z4iRp3QnU9lyYp/gnvpNth6d3NWCybGqk=' 'sha256-dFWcK080+1DWrqGkzWZqzshzpjrPbB0CYtMtSzZtBqk=' 'sha256-kI/fkpmnQ4b1rGRW3tE4MS5dRx5hz9UsGkRc3r+hCPM=' 'sha256-mRLjEILdiEtsSKhSIwMo/mC4H2AlQMyOEKB801IBELk=' 'sha256-nM3ByQ8aY7wMaEbJntfPbmhSciwsByXQhjcY/J+oyJY=' 'sha256-nSKQ4eS+j/idmVpGSrZ7x3aezwKHbEyg4b5tm0nmGps=' 'sha256-wKASTbMOWLPkT8PrFYBXDc6zoOnpCZaL6wAw9Mo/Zfk=' 'sha256-xK5nzGrFqeF32QmiuXyh+ybs4y5cOmzbOW3LLiDx20I=' https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src-elem 'self' 'sha256-JoX5eDDkDs7jBU/wNqFrEgCUGCaqOZoLT2lHQlgGHZg=' 'sha256-qyZDccJ1LPEcJoATh0CyYtt/Mh3GczC9PfJxR2c1CpE=' 'sha256-uaqXPZDFSZJ3kvYOTDyc9poKwFF7cAZtv1ZhF7M7LOU='; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://api-franchise-architect-football.vaultsparkstudios.com https://cloudflareinsights.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests",
+    "content-security-policy": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self' mailto:; script-src 'self' 'sha256-5xtFfSx9Fq1X93Duw1OP1UEDCnB47VIUzMCkUNWnmwA=' 'sha256-HONiLnVUE6Y2HJ9eVyBQBrQrBkHMtrAm6m25hqIYHx0=' 'sha256-JZQ1Q7O8HDVve6P4IVBZDccSj77XVjAV+FtL9cGCkkk=' 'sha256-PU9ll+JsdlBtbEomNkqkqLzwpvknJNU8vTtGh8xDl9Q=' 'sha256-Xju43KcIYsslKso6LHnxA2BDPlFk0BvuEIjoo/xztiU=' 'sha256-Y918rNbz9elb8iDrOX/e11nLFIcYnI2Ivl6FTo9lLCc=' 'sha256-YUlUs/6lq+zQocqOwTI7je5bIMwkHQ7v4v0ukftcNno=' 'sha256-ZaEmII90i17Ne5ODomCdqu3Va8miXsTkP6U+qs4x8Tg=' 'sha256-amMnE900G3z4iRp3QnU9lyYp/gnvpNth6d3NWCybGqk=' 'sha256-dFWcK080+1DWrqGkzWZqzshzpjrPbB0CYtMtSzZtBqk=' 'sha256-kI/fkpmnQ4b1rGRW3tE4MS5dRx5hz9UsGkRc3r+hCPM=' 'sha256-mRLjEILdiEtsSKhSIwMo/mC4H2AlQMyOEKB801IBELk=' 'sha256-nM3ByQ8aY7wMaEbJntfPbmhSciwsByXQhjcY/J+oyJY=' 'sha256-nSKQ4eS+j/idmVpGSrZ7x3aezwKHbEyg4b5tm0nmGps=' 'sha256-wKASTbMOWLPkT8PrFYBXDc6zoOnpCZaL6wAw9Mo/Zfk=' 'sha256-xK5nzGrFqeF32QmiuXyh+ybs4y5cOmzbOW3LLiDx20I=' https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src-elem 'self' 'sha256-9Y2Dpz5+dH14bBZVjOaFfAqnTJsyV/eNNxVcxBmDzJI=' 'sha256-JoX5eDDkDs7jBU/wNqFrEgCUGCaqOZoLT2lHQlgGHZg=' 'sha256-qyZDccJ1LPEcJoATh0CyYtt/Mh3GczC9PfJxR2c1CpE='; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://api-franchise-architect-football.vaultsparkstudios.com https://cloudflareinsights.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests",
     "content-type": "text/html; charset=utf-8",
-    "date": "Tue, 08 Dec 2026 22:41:53 GMT",
+    "date": "Wed, 09 Dec 2026 06:09:12 GMT",
     "link": "<./lib/api/createApiClient.js>; rel=\"modulepreload\", <./lib/apiContract.js>; rel=\"modulepreload\", <./lib/challengeCodes.js>; rel=\"modulepreload\", <./lib/clientDiagnostics.js>; rel=\"modulepreload\", <./lib/clientRecoveryUi.js>; rel=\"modulepreload\", <./lib/setupTeamChoice.js>; rel=\"modulepreload\", <./lib/themeCustomizer.js>; rel=\"modulepreload\"",
     "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
     "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
     "referrer-policy": "strict-origin-when-cross-origin",
-    "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=ksSdwWkaORJL2KDGnhdplfOJ5prnUl%2Bm6y9sdCAO2cqUiEJk7LNhqDsofGA5Xi3ODowN8hlNU%2Bw4DoWe0YK6aV9Hqgbe5v%2F3mP4k8SQJ7hFUG%2Bo6uE7FvVXkYQqcdY8cMbjV%2BBs6x%2FGND%2BBmJA%3D%3D\"}]}",
+    "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=ze1aM2YV30TLlKQtQVfbgI5A03tNeRsTymDVujocg8u5cexmuzagNomDTIO7tyQyKROP3NwSdjFfL8quIzlew1LiFQohGuNDJ8ASQMEBEdDAnUWGmQQpBDE%2BioC5ng0m8BMwhPc8Znu73lqlRw%3D%3D\"}]}",
     "server": "cloudflare",
     "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
     "transfer-encoding": "chunked",
@@ -2404,23 +2409,23 @@
         "height": 1000
       },
       "runs": 3,
-      "lcpMs": 692,
+      "lcpMs": 344,
       "inpMs": 48,
-      "cls": 0.0113,
+      "cls": 0.011,
       "interactionObserved": true,
       "samples": [
         {
-          "lcpMs": 836,
+          "lcpMs": 3360,
           "lcpElement": {
             "tag": "IMG",
             "id": null,
             "className": "",
             "text": ""
           },
-          "cls": 0.0119,
+          "cls": 0.0113,
           "shifts": [
             {
-              "startTimeMs": 850,
+              "startTimeMs": 3437,
               "scrollY": 0,
               "value": 0.0003,
               "sources": [
@@ -2539,20 +2544,20 @@
                     "left": 438.578125
                   },
                   "currentRect": {
-                    "x": 449.8125,
+                    "x": 444.96875,
                     "y": 488.953125,
                     "width": 30,
                     "height": 23,
                     "top": 488.953125,
-                    "right": 479.8125,
+                    "right": 474.96875,
                     "bottom": 511.953125,
-                    "left": 449.8125
+                    "left": 444.96875
                   }
                 }
               ]
             },
             {
-              "startTimeMs": 861,
+              "startTimeMs": 3468,
               "scrollY": 0,
               "value": 0,
               "sources": [
@@ -2561,64 +2566,32 @@
                   "id": null,
                   "className": "hero-field-ball",
                   "previousRect": {
-                    "x": 449.8125,
+                    "x": 444.96875,
                     "y": 488.953125,
                     "width": 30,
                     "height": 23,
                     "top": 488.953125,
-                    "right": 479.8125,
+                    "right": 474.96875,
                     "bottom": 511.953125,
-                    "left": 449.8125
+                    "left": 444.96875
                   },
                   "currentRect": {
-                    "x": 456.578125,
+                    "x": 458.578125,
                     "y": 488.953125,
                     "width": 30,
                     "height": 23,
                     "top": 488.953125,
-                    "right": 486.578125,
+                    "right": 488.578125,
                     "bottom": 511.953125,
-                    "left": 456.578125
+                    "left": 458.578125
                   }
                 }
               ]
             },
             {
-              "startTimeMs": 880,
+              "startTimeMs": 3541,
               "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 456.578125,
-                    "y": 488.953125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 488.953125,
-                    "right": 486.578125,
-                    "bottom": 511.953125,
-                    "left": 456.578125
-                  },
-                  "currentRect": {
-                    "x": 460.71875,
-                    "y": 488.953125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 488.953125,
-                    "right": 490.71875,
-                    "bottom": 511.953125,
-                    "left": 460.71875
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 994,
-              "scrollY": 0,
-              "value": 0.011,
+              "value": 0.0103,
               "sources": [
                 {
                   "tag": "FIGURE",
@@ -2696,6 +2669,63 @@
                   }
                 },
                 {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-drive",
+                  "previousRect": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 0,
+                    "height": 0,
+                    "top": 0,
+                    "right": 0,
+                    "bottom": 0,
+                    "left": 0
+                  },
+                  "currentRect": {
+                    "x": 432.578125,
+                    "y": 537.28125,
+                    "width": 50.703125,
+                    "height": 27,
+                    "top": 537.28125,
+                    "right": 483.28125,
+                    "bottom": 564.28125,
+                    "left": 432.578125
+                  }
+                },
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-ball",
+                  "previousRect": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 0,
+                    "height": 0,
+                    "top": 0,
+                    "right": 0,
+                    "bottom": 0,
+                    "left": 0
+                  },
+                  "currentRect": {
+                    "x": 465.28125,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 495.28125,
+                    "bottom": 563.28125,
+                    "left": 465.28125
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 3562,
+              "scrollY": 0,
+              "value": 0.0002,
+              "sources": [
+                {
                   "tag": "NAV",
                   "id": null,
                   "className": "site-nav",
@@ -2723,40 +2753,18 @@
                 {
                   "tag": "SPAN",
                   "id": null,
-                  "className": "hero-field-drive",
-                  "previousRect": {
-                    "x": 0,
-                    "y": 0,
-                    "width": 0,
-                    "height": 0,
-                    "top": 0,
-                    "right": 0,
-                    "bottom": 0,
-                    "left": 0
-                  },
-                  "currentRect": {
-                    "x": 432.578125,
-                    "y": 537.28125,
-                    "width": 55.5625,
-                    "height": 27,
-                    "top": 537.28125,
-                    "right": 488.140625,
-                    "bottom": 564.28125,
-                    "left": 432.578125
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 1003,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
                   "className": "hero-field-ball",
                   "previousRect": {
+                    "x": 465.28125,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 495.28125,
+                    "bottom": 563.28125,
+                    "left": 465.28125
+                  },
+                  "currentRect": {
                     "x": 470.140625,
                     "y": 540.28125,
                     "width": 30,
@@ -2765,22 +2773,44 @@
                     "right": 500.140625,
                     "bottom": 563.28125,
                     "left": 470.140625
-                  },
-                  "currentRect": {
-                    "x": 477.515625,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 507.515625,
-                    "bottom": 563.28125,
-                    "left": 477.515625
                   }
                 }
               ]
             },
             {
-              "startTimeMs": 3309,
+              "startTimeMs": 3741,
+              "scrollY": 0,
+              "value": 0,
+              "sources": [
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-ball",
+                  "previousRect": {
+                    "x": 492.5,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 522.5,
+                    "bottom": 563.28125,
+                    "left": 492.5
+                  },
+                  "currentRect": {
+                    "x": 495.90625,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 525.90625,
+                    "bottom": 563.28125,
+                    "left": 495.90625
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 4501,
               "scrollY": 0,
               "value": 0.0005,
               "sources": [
@@ -2887,7 +2917,772 @@
               ]
             },
             {
-              "startTimeMs": 3529,
+              "startTimeMs": 6122,
+              "scrollY": 0,
+              "value": 0,
+              "sources": [
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-ball",
+                  "previousRect": {
+                    "x": 595.875,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 625.875,
+                    "bottom": 563.28125,
+                    "left": 595.875
+                  },
+                  "currentRect": {
+                    "x": 598.890625,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 628.890625,
+                    "bottom": 563.28125,
+                    "left": 598.890625
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 6139,
+              "scrollY": 0,
+              "value": 0,
+              "sources": [
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-ball",
+                  "previousRect": {
+                    "x": 598.890625,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 628.890625,
+                    "bottom": 563.28125,
+                    "left": 598.890625
+                  },
+                  "currentRect": {
+                    "x": 601.96875,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 631.96875,
+                    "bottom": 563.28125,
+                    "left": 601.96875
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 6155,
+              "scrollY": 0,
+              "value": 0,
+              "sources": [
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-ball",
+                  "previousRect": {
+                    "x": 601.96875,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 631.96875,
+                    "bottom": 563.28125,
+                    "left": 601.96875
+                  },
+                  "currentRect": {
+                    "x": 605.140625,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 635.140625,
+                    "bottom": 563.28125,
+                    "left": 605.140625
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 6172,
+              "scrollY": 0,
+              "value": 0,
+              "sources": [
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-ball",
+                  "previousRect": {
+                    "x": 605.140625,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 635.140625,
+                    "bottom": 563.28125,
+                    "left": 605.140625
+                  },
+                  "currentRect": {
+                    "x": 608.3125,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 638.3125,
+                    "bottom": 563.28125,
+                    "left": 608.3125
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 6188,
+              "scrollY": 0,
+              "value": 0,
+              "sources": [
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-ball",
+                  "previousRect": {
+                    "x": 608.3125,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 638.3125,
+                    "bottom": 563.28125,
+                    "left": 608.3125
+                  },
+                  "currentRect": {
+                    "x": 611.5,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 641.5,
+                    "bottom": 563.28125,
+                    "left": 611.5
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 6206,
+              "scrollY": 0,
+              "value": 0,
+              "sources": [
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-ball",
+                  "previousRect": {
+                    "x": 611.5,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 641.5,
+                    "bottom": 563.28125,
+                    "left": 611.5
+                  },
+                  "currentRect": {
+                    "x": 614.640625,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 644.640625,
+                    "bottom": 563.28125,
+                    "left": 614.640625
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 6221,
+              "scrollY": 0,
+              "value": 0,
+              "sources": [
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-ball",
+                  "previousRect": {
+                    "x": 614.640625,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 644.640625,
+                    "bottom": 563.28125,
+                    "left": 614.640625
+                  },
+                  "currentRect": {
+                    "x": 617.78125,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 647.78125,
+                    "bottom": 563.28125,
+                    "left": 617.78125
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 6238,
+              "scrollY": 0,
+              "value": 0,
+              "sources": [
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-ball",
+                  "previousRect": {
+                    "x": 617.78125,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 647.78125,
+                    "bottom": 563.28125,
+                    "left": 617.78125
+                  },
+                  "currentRect": {
+                    "x": 620.859375,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 650.859375,
+                    "bottom": 563.28125,
+                    "left": 620.859375
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 6254,
+              "scrollY": 0,
+              "value": 0,
+              "sources": [
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-ball",
+                  "previousRect": {
+                    "x": 620.859375,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 650.859375,
+                    "bottom": 563.28125,
+                    "left": 620.859375
+                  },
+                  "currentRect": {
+                    "x": 623.875,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 653.875,
+                    "bottom": 563.28125,
+                    "left": 623.875
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 7521,
+              "scrollY": 0,
+              "value": 0,
+              "sources": [
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-ball",
+                  "previousRect": {
+                    "x": 707.921875,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 737.921875,
+                    "bottom": 563.28125,
+                    "left": 707.921875
+                  },
+                  "currentRect": {
+                    "x": 711.015625,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 741.015625,
+                    "bottom": 563.28125,
+                    "left": 711.015625
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 7539,
+              "scrollY": 0,
+              "value": 0,
+              "sources": [
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-ball",
+                  "previousRect": {
+                    "x": 711.015625,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 741.015625,
+                    "bottom": 563.28125,
+                    "left": 711.015625
+                  },
+                  "currentRect": {
+                    "x": 714.3125,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 744.3125,
+                    "bottom": 563.28125,
+                    "left": 714.3125
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 7554,
+              "scrollY": 0,
+              "value": 0,
+              "sources": [
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-ball",
+                  "previousRect": {
+                    "x": 714.3125,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 744.3125,
+                    "bottom": 563.28125,
+                    "left": 714.3125
+                  },
+                  "currentRect": {
+                    "x": 717.8125,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 747.8125,
+                    "bottom": 563.28125,
+                    "left": 717.8125
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 7571,
+              "scrollY": 0,
+              "value": 0,
+              "sources": [
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-ball",
+                  "previousRect": {
+                    "x": 717.8125,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 747.8125,
+                    "bottom": 563.28125,
+                    "left": 717.8125
+                  },
+                  "currentRect": {
+                    "x": 721.5,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 751.5,
+                    "bottom": 563.28125,
+                    "left": 721.5
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 7589,
+              "scrollY": 0,
+              "value": 0,
+              "sources": [
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-ball",
+                  "previousRect": {
+                    "x": 721.5,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 751.5,
+                    "bottom": 563.28125,
+                    "left": 721.5
+                  },
+                  "currentRect": {
+                    "x": 725.34375,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 755.34375,
+                    "bottom": 563.28125,
+                    "left": 725.34375
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 7605,
+              "scrollY": 0,
+              "value": 0,
+              "sources": [
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-ball",
+                  "previousRect": {
+                    "x": 725.34375,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 755.34375,
+                    "bottom": 563.28125,
+                    "left": 725.34375
+                  },
+                  "currentRect": {
+                    "x": 729.34375,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 759.34375,
+                    "bottom": 563.28125,
+                    "left": 729.34375
+                  }
+                }
+              ]
+            }
+          ],
+          "inpMs": 48,
+          "interactionObserved": true
+        },
+        {
+          "lcpMs": 328,
+          "lcpElement": {
+            "tag": "IMG",
+            "id": null,
+            "className": "",
+            "text": ""
+          },
+          "cls": 0.011,
+          "shifts": [
+            {
+              "startTimeMs": 322,
+              "scrollY": 0,
+              "value": 0.0103,
+              "sources": [
+                {
+                  "tag": "FIGURE",
+                  "id": null,
+                  "className": "hero-shot",
+                  "previousRect": {
+                    "x": 310.1875,
+                    "y": 544.734375,
+                    "width": 819.625,
+                    "height": 455.265625,
+                    "top": 544.734375,
+                    "right": 1129.8125,
+                    "bottom": 1000,
+                    "left": 310.1875
+                  },
+                  "currentRect": {
+                    "x": 310.1875,
+                    "y": 596.0625,
+                    "width": 819.625,
+                    "height": 403.9375,
+                    "top": 596.0625,
+                    "right": 1129.8125,
+                    "bottom": 1000,
+                    "left": 310.1875
+                  }
+                },
+                {
+                  "tag": "DIV",
+                  "id": null,
+                  "className": "hero-field",
+                  "previousRect": {
+                    "x": 332.578125,
+                    "y": 471.953125,
+                    "width": 560,
+                    "height": 54,
+                    "top": 471.953125,
+                    "right": 892.578125,
+                    "bottom": 525.953125,
+                    "left": 332.578125
+                  },
+                  "currentRect": {
+                    "x": 332.578125,
+                    "y": 523.28125,
+                    "width": 560,
+                    "height": 54,
+                    "top": 523.28125,
+                    "right": 892.578125,
+                    "bottom": 577.28125,
+                    "left": 332.578125
+                  }
+                },
+                {
+                  "tag": "DIV",
+                  "id": null,
+                  "className": "hero-meta",
+                  "previousRect": {
+                    "x": 332.578125,
+                    "y": 540.34375,
+                    "width": 774.84375,
+                    "height": 24,
+                    "top": 540.34375,
+                    "right": 1107.421875,
+                    "bottom": 564.34375,
+                    "left": 332.578125
+                  },
+                  "currentRect": {
+                    "x": 332.578125,
+                    "y": 591.671875,
+                    "width": 774.84375,
+                    "height": 24,
+                    "top": 591.671875,
+                    "right": 1107.421875,
+                    "bottom": 615.671875,
+                    "left": 332.578125
+                  }
+                },
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-drive",
+                  "previousRect": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 0,
+                    "height": 0,
+                    "top": 0,
+                    "right": 0,
+                    "bottom": 0,
+                    "left": 0
+                  },
+                  "currentRect": {
+                    "x": 432.578125,
+                    "y": 537.28125,
+                    "width": 26.5625,
+                    "height": 27,
+                    "top": 537.28125,
+                    "right": 459.140625,
+                    "bottom": 564.28125,
+                    "left": 432.578125
+                  }
+                },
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-ball",
+                  "previousRect": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 0,
+                    "height": 0,
+                    "top": 0,
+                    "right": 0,
+                    "bottom": 0,
+                    "left": 0
+                  },
+                  "currentRect": {
+                    "x": 441.140625,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 471.140625,
+                    "bottom": 563.28125,
+                    "left": 441.140625
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 389,
+              "scrollY": 0,
+              "value": 0.0002,
+              "sources": [
+                {
+                  "tag": "NAV",
+                  "id": null,
+                  "className": "site-nav",
+                  "previousRect": {
+                    "x": 363.28125,
+                    "y": 15,
+                    "width": 838.71875,
+                    "height": 34,
+                    "top": 15,
+                    "right": 1202,
+                    "bottom": 49,
+                    "left": 363.28125
+                  },
+                  "currentRect": {
+                    "x": 375.578125,
+                    "y": 15,
+                    "width": 826.421875,
+                    "height": 34,
+                    "top": 15,
+                    "right": 1202,
+                    "bottom": 49,
+                    "left": 375.578125
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 1001,
+              "scrollY": 0,
+              "value": 0.0005,
+              "sources": [
+                {
+                  "tag": "BUTTON",
+                  "id": "instantStartBtn",
+                  "className": "btn-primary btn-lg",
+                  "previousRect": {
+                    "x": 693.265625,
+                    "y": 412.921875,
+                    "width": 220.390625,
+                    "height": 45.03125,
+                    "top": 412.921875,
+                    "right": 913.65625,
+                    "bottom": 457.953125,
+                    "left": 693.265625
+                  },
+                  "currentRect": {
+                    "x": 724.265625,
+                    "y": 412.921875,
+                    "width": 220.390625,
+                    "height": 45.03125,
+                    "top": 412.921875,
+                    "right": 944.65625,
+                    "bottom": 457.953125,
+                    "left": 724.265625
+                  }
+                },
+                {
+                  "tag": "SELECT",
+                  "id": "heroTeamSelect",
+                  "className": "hero-team-select",
+                  "previousRect": {
+                    "x": 526.328125,
+                    "y": 412.921875,
+                    "width": 155.75,
+                    "height": 45.03125,
+                    "top": 412.921875,
+                    "right": 682.078125,
+                    "bottom": 457.953125,
+                    "left": 526.328125
+                  },
+                  "currentRect": {
+                    "x": 495.328125,
+                    "y": 412.921875,
+                    "width": 217.75,
+                    "height": 45.03125,
+                    "top": 412.921875,
+                    "right": 713.078125,
+                    "bottom": 457.953125,
+                    "left": 495.328125
+                  }
+                },
+                {
+                  "tag": "SPAN",
+                  "id": "activeLeagueText",
+                  "className": "setup-session-status",
+                  "previousRect": {
+                    "x": 679.3125,
+                    "y": 596.671875,
+                    "width": 243.015625,
+                    "height": 14,
+                    "top": 596.671875,
+                    "right": 922.328125,
+                    "bottom": 610.671875,
+                    "left": 679.3125
+                  },
+                  "currentRect": {
+                    "x": 641.59375,
+                    "y": 596.671875,
+                    "width": 318.46875,
+                    "height": 14,
+                    "top": 596.671875,
+                    "right": 960.0625,
+                    "bottom": 610.671875,
+                    "left": 641.59375
+                  }
+                },
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "site-status-chip",
+                  "previousRect": {
+                    "x": 517.65625,
+                    "y": 591.671875,
+                    "width": 147.65625,
+                    "height": 24,
+                    "top": 591.671875,
+                    "right": 665.3125,
+                    "bottom": 615.671875,
+                    "left": 517.65625
+                  },
+                  "currentRect": {
+                    "x": 479.9375,
+                    "y": 591.671875,
+                    "width": 147.65625,
+                    "height": 24,
+                    "top": 591.671875,
+                    "right": 627.59375,
+                    "bottom": 615.671875,
+                    "left": 479.9375
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 3212,
               "scrollY": 0,
               "value": 0,
               "sources": [
@@ -2919,7 +3714,7 @@
               ]
             },
             {
-              "startTimeMs": 3546,
+              "startTimeMs": 3229,
               "scrollY": 0,
               "value": 0,
               "sources": [
@@ -2951,7 +3746,7 @@
               ]
             },
             {
-              "startTimeMs": 3562,
+              "startTimeMs": 3246,
               "scrollY": 0,
               "value": 0,
               "sources": [
@@ -2970,878 +3765,14 @@
                     "left": 602
                   },
                   "currentRect": {
-                    "x": 605.140625,
+                    "x": 605.125,
                     "y": 540.28125,
                     "width": 30,
                     "height": 23,
                     "top": 540.28125,
-                    "right": 635.140625,
+                    "right": 635.125,
                     "bottom": 563.28125,
-                    "left": 605.140625
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 3579,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 605.140625,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 635.140625,
-                    "bottom": 563.28125,
-                    "left": 605.140625
-                  },
-                  "currentRect": {
-                    "x": 608.3125,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 638.3125,
-                    "bottom": 563.28125,
-                    "left": 608.3125
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 3596,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 608.3125,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 638.3125,
-                    "bottom": 563.28125,
-                    "left": 608.3125
-                  },
-                  "currentRect": {
-                    "x": 611.5,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 641.5,
-                    "bottom": 563.28125,
-                    "left": 611.5
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 3612,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 611.5,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 641.5,
-                    "bottom": 563.28125,
-                    "left": 611.5
-                  },
-                  "currentRect": {
-                    "x": 614.640625,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 644.640625,
-                    "bottom": 563.28125,
-                    "left": 614.640625
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 3629,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 614.640625,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 644.640625,
-                    "bottom": 563.28125,
-                    "left": 614.640625
-                  },
-                  "currentRect": {
-                    "x": 617.78125,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 647.78125,
-                    "bottom": 563.28125,
-                    "left": 617.78125
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 3646,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 617.78125,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 647.78125,
-                    "bottom": 563.28125,
-                    "left": 617.78125
-                  },
-                  "currentRect": {
-                    "x": 620.859375,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 650.859375,
-                    "bottom": 563.28125,
-                    "left": 620.859375
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 3663,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 620.859375,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 650.859375,
-                    "bottom": 563.28125,
-                    "left": 620.859375
-                  },
-                  "currentRect": {
-                    "x": 623.859375,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 653.859375,
-                    "bottom": 563.28125,
-                    "left": 623.859375
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 4929,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 707.90625,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 737.90625,
-                    "bottom": 563.28125,
-                    "left": 707.90625
-                  },
-                  "currentRect": {
-                    "x": 711.015625,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 741.015625,
-                    "bottom": 563.28125,
-                    "left": 711.015625
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 4945,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 711.015625,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 741.015625,
-                    "bottom": 563.28125,
-                    "left": 711.015625
-                  },
-                  "currentRect": {
-                    "x": 714.296875,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 744.296875,
-                    "bottom": 563.28125,
-                    "left": 714.296875
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 4962,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 714.296875,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 744.296875,
-                    "bottom": 563.28125,
-                    "left": 714.296875
-                  },
-                  "currentRect": {
-                    "x": 717.765625,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 747.765625,
-                    "bottom": 563.28125,
-                    "left": 717.765625
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 4979,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 717.765625,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 747.765625,
-                    "bottom": 563.28125,
-                    "left": 717.765625
-                  },
-                  "currentRect": {
-                    "x": 721.484375,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 751.484375,
-                    "bottom": 563.28125,
-                    "left": 721.484375
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 4996,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 721.484375,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 751.484375,
-                    "bottom": 563.28125,
-                    "left": 721.484375
-                  },
-                  "currentRect": {
-                    "x": 725.3125,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 755.3125,
-                    "bottom": 563.28125,
-                    "left": 725.3125
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 5013,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 725.3125,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 755.3125,
-                    "bottom": 563.28125,
-                    "left": 725.3125
-                  },
-                  "currentRect": {
-                    "x": 729.296875,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 759.296875,
-                    "bottom": 563.28125,
-                    "left": 729.296875
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 5029,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 729.296875,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 759.296875,
-                    "bottom": 563.28125,
-                    "left": 729.296875
-                  },
-                  "currentRect": {
-                    "x": 733.4375,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 763.4375,
-                    "bottom": 563.28125,
-                    "left": 733.4375
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 5045,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 733.4375,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 763.4375,
-                    "bottom": 563.28125,
-                    "left": 733.4375
-                  },
-                  "currentRect": {
-                    "x": 737.65625,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 767.65625,
-                    "bottom": 563.28125,
-                    "left": 737.65625
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 5062,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 737.65625,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 767.65625,
-                    "bottom": 563.28125,
-                    "left": 737.65625
-                  },
-                  "currentRect": {
-                    "x": 741.9375,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 771.9375,
-                    "bottom": 563.28125,
-                    "left": 741.9375
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 5079,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 741.9375,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 771.9375,
-                    "bottom": 563.28125,
-                    "left": 741.9375
-                  },
-                  "currentRect": {
-                    "x": 746.21875,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 776.21875,
-                    "bottom": 563.28125,
-                    "left": 746.21875
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 5095,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 746.21875,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 776.21875,
-                    "bottom": 563.28125,
-                    "left": 746.21875
-                  },
-                  "currentRect": {
-                    "x": 750.5,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 780.5,
-                    "bottom": 563.28125,
-                    "left": 750.5
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 5113,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 750.5,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 780.5,
-                    "bottom": 563.28125,
-                    "left": 750.5
-                  },
-                  "currentRect": {
-                    "x": 754.71875,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 784.71875,
-                    "bottom": 563.28125,
-                    "left": 754.71875
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 5129,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 754.71875,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 784.71875,
-                    "bottom": 563.28125,
-                    "left": 754.71875
-                  },
-                  "currentRect": {
-                    "x": 758.875,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 788.875,
-                    "bottom": 563.28125,
-                    "left": 758.875
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 5145,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 758.875,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 788.875,
-                    "bottom": 563.28125,
-                    "left": 758.875
-                  },
-                  "currentRect": {
-                    "x": 762.9375,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 792.9375,
-                    "bottom": 563.28125,
-                    "left": 762.9375
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 5161,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 762.9375,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 792.9375,
-                    "bottom": 563.28125,
-                    "left": 762.9375
-                  },
-                  "currentRect": {
-                    "x": 766.84375,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 796.84375,
-                    "bottom": 563.28125,
-                    "left": 766.84375
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 5178,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 766.84375,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 796.84375,
-                    "bottom": 563.28125,
-                    "left": 766.84375
-                  },
-                  "currentRect": {
-                    "x": 770.65625,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 800.65625,
-                    "bottom": 563.28125,
-                    "left": 770.65625
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 5195,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 770.65625,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 800.65625,
-                    "bottom": 563.28125,
-                    "left": 770.65625
-                  },
-                  "currentRect": {
-                    "x": 774.265625,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 804.265625,
-                    "bottom": 563.28125,
-                    "left": 774.265625
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 5212,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 774.265625,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 804.265625,
-                    "bottom": 563.28125,
-                    "left": 774.265625
-                  },
-                  "currentRect": {
-                    "x": 777.734375,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 807.734375,
-                    "bottom": 563.28125,
-                    "left": 777.734375
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 5228,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 777.734375,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 807.734375,
-                    "bottom": 563.28125,
-                    "left": 777.734375
-                  },
-                  "currentRect": {
-                    "x": 781.0625,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 811.0625,
-                    "bottom": 563.28125,
-                    "left": 781.0625
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 5246,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 781.0625,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 811.0625,
-                    "bottom": 563.28125,
-                    "left": 781.0625
-                  },
-                  "currentRect": {
-                    "x": 784.234375,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 814.234375,
-                    "bottom": 563.28125,
-                    "left": 784.234375
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 5262,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 784.234375,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 814.234375,
-                    "bottom": 563.28125,
-                    "left": 784.234375
-                  },
-                  "currentRect": {
-                    "x": 787.234375,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 817.234375,
-                    "bottom": 563.28125,
-                    "left": 787.234375
+                    "left": 605.125
                   }
                 }
               ]
@@ -3851,149 +3782,17 @@
           "interactionObserved": true
         },
         {
-          "lcpMs": 692,
+          "lcpMs": 344,
           "lcpElement": {
             "tag": "IMG",
             "id": null,
             "className": "",
             "text": ""
           },
-          "cls": 0.0113,
+          "cls": 0.0007,
           "shifts": [
             {
-              "startTimeMs": 732,
-              "scrollY": 0,
-              "value": 0.0103,
-              "sources": [
-                {
-                  "tag": "FIGURE",
-                  "id": null,
-                  "className": "hero-shot",
-                  "previousRect": {
-                    "x": 310.1875,
-                    "y": 544.734375,
-                    "width": 819.625,
-                    "height": 455.265625,
-                    "top": 544.734375,
-                    "right": 1129.8125,
-                    "bottom": 1000,
-                    "left": 310.1875
-                  },
-                  "currentRect": {
-                    "x": 310.1875,
-                    "y": 596.0625,
-                    "width": 819.625,
-                    "height": 403.9375,
-                    "top": 596.0625,
-                    "right": 1129.8125,
-                    "bottom": 1000,
-                    "left": 310.1875
-                  }
-                },
-                {
-                  "tag": "DIV",
-                  "id": null,
-                  "className": "hero-field",
-                  "previousRect": {
-                    "x": 332.578125,
-                    "y": 471.953125,
-                    "width": 560,
-                    "height": 54,
-                    "top": 471.953125,
-                    "right": 892.578125,
-                    "bottom": 525.953125,
-                    "left": 332.578125
-                  },
-                  "currentRect": {
-                    "x": 332.578125,
-                    "y": 523.28125,
-                    "width": 560,
-                    "height": 54,
-                    "top": 523.28125,
-                    "right": 892.578125,
-                    "bottom": 577.28125,
-                    "left": 332.578125
-                  }
-                },
-                {
-                  "tag": "DIV",
-                  "id": null,
-                  "className": "hero-meta",
-                  "previousRect": {
-                    "x": 332.578125,
-                    "y": 540.34375,
-                    "width": 774.84375,
-                    "height": 24,
-                    "top": 540.34375,
-                    "right": 1107.421875,
-                    "bottom": 564.34375,
-                    "left": 332.578125
-                  },
-                  "currentRect": {
-                    "x": 332.578125,
-                    "y": 591.671875,
-                    "width": 774.84375,
-                    "height": 24,
-                    "top": 591.671875,
-                    "right": 1107.421875,
-                    "bottom": 615.671875,
-                    "left": 332.578125
-                  }
-                },
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-drive",
-                  "previousRect": {
-                    "x": 0,
-                    "y": 0,
-                    "width": 0,
-                    "height": 0,
-                    "top": 0,
-                    "right": 0,
-                    "bottom": 0,
-                    "left": 0
-                  },
-                  "currentRect": {
-                    "x": 432.578125,
-                    "y": 537.28125,
-                    "width": 28.609375,
-                    "height": 27,
-                    "top": 537.28125,
-                    "right": 461.1875,
-                    "bottom": 564.28125,
-                    "left": 432.578125
-                  }
-                },
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 0,
-                    "y": 0,
-                    "width": 0,
-                    "height": 0,
-                    "top": 0,
-                    "right": 0,
-                    "bottom": 0,
-                    "left": 0
-                  },
-                  "currentRect": {
-                    "x": 443.1875,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 473.1875,
-                    "bottom": 563.28125,
-                    "left": 443.1875
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 817,
+              "startTimeMs": 365,
               "scrollY": 0,
               "value": 0.0002,
               "sources": [
@@ -4025,7 +3824,7 @@
               ]
             },
             {
-              "startTimeMs": 3575,
+              "startTimeMs": 554,
               "scrollY": 0,
               "value": 0,
               "sources": [
@@ -4034,286 +3833,30 @@
                   "id": null,
                   "className": "hero-field-ball",
                   "previousRect": {
-                    "x": 595.875,
+                    "x": 456.578125,
                     "y": 540.28125,
                     "width": 30,
                     "height": 23,
                     "top": 540.28125,
-                    "right": 625.875,
+                    "right": 486.578125,
                     "bottom": 563.28125,
-                    "left": 595.875
+                    "left": 456.578125
                   },
                   "currentRect": {
-                    "x": 598.890625,
+                    "x": 460.734375,
                     "y": 540.28125,
                     "width": 30,
                     "height": 23,
                     "top": 540.28125,
-                    "right": 628.890625,
+                    "right": 490.734375,
                     "bottom": 563.28125,
-                    "left": 598.890625
+                    "left": 460.734375
                   }
                 }
               ]
             },
             {
-              "startTimeMs": 3593,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 598.890625,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 628.890625,
-                    "bottom": 563.28125,
-                    "left": 598.890625
-                  },
-                  "currentRect": {
-                    "x": 602,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 632,
-                    "bottom": 563.28125,
-                    "left": 602
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 3610,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 602,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 632,
-                    "bottom": 563.28125,
-                    "left": 602
-                  },
-                  "currentRect": {
-                    "x": 605.140625,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 635.140625,
-                    "bottom": 563.28125,
-                    "left": 605.140625
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 3626,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 605.140625,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 635.140625,
-                    "bottom": 563.28125,
-                    "left": 605.140625
-                  },
-                  "currentRect": {
-                    "x": 608.328125,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 638.328125,
-                    "bottom": 563.28125,
-                    "left": 608.328125
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 3643,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 608.328125,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 638.328125,
-                    "bottom": 563.28125,
-                    "left": 608.328125
-                  },
-                  "currentRect": {
-                    "x": 611.515625,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 641.515625,
-                    "bottom": 563.28125,
-                    "left": 611.515625
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 3659,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 611.515625,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 641.515625,
-                    "bottom": 563.28125,
-                    "left": 611.515625
-                  },
-                  "currentRect": {
-                    "x": 614.671875,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 644.671875,
-                    "bottom": 563.28125,
-                    "left": 614.671875
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 3676,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 614.671875,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 644.671875,
-                    "bottom": 563.28125,
-                    "left": 614.671875
-                  },
-                  "currentRect": {
-                    "x": 617.796875,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 647.796875,
-                    "bottom": 563.28125,
-                    "left": 617.796875
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 3692,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 617.796875,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 647.796875,
-                    "bottom": 563.28125,
-                    "left": 617.796875
-                  },
-                  "currentRect": {
-                    "x": 620.859375,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 650.859375,
-                    "bottom": 563.28125,
-                    "left": 620.859375
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 3709,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 620.859375,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 650.859375,
-                    "bottom": 563.28125,
-                    "left": 620.859375
-                  },
-                  "currentRect": {
-                    "x": 623.875,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 653.875,
-                    "bottom": 563.28125,
-                    "left": 623.875
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 4504,
+              "startTimeMs": 947,
               "scrollY": 0,
               "value": 0.0005,
               "sources": [
@@ -4415,1449 +3958,12 @@
                     "right": 627.59375,
                     "bottom": 615.671875,
                     "left": 479.9375
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 4976,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 707.921875,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 737.921875,
-                    "bottom": 563.28125,
-                    "left": 707.921875
-                  },
-                  "currentRect": {
-                    "x": 711.015625,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 741.015625,
-                    "bottom": 563.28125,
-                    "left": 711.015625
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 4992,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 711.015625,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 741.015625,
-                    "bottom": 563.28125,
-                    "left": 711.015625
-                  },
-                  "currentRect": {
-                    "x": 714.3125,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 744.3125,
-                    "bottom": 563.28125,
-                    "left": 714.3125
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 5009,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 714.3125,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 744.3125,
-                    "bottom": 563.28125,
-                    "left": 714.3125
-                  },
-                  "currentRect": {
-                    "x": 717.796875,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 747.796875,
-                    "bottom": 563.28125,
-                    "left": 717.796875
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 5027,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 717.796875,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 747.796875,
-                    "bottom": 563.28125,
-                    "left": 717.796875
-                  },
-                  "currentRect": {
-                    "x": 721.484375,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 751.484375,
-                    "bottom": 563.28125,
-                    "left": 721.484375
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 5042,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 721.484375,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 751.484375,
-                    "bottom": 563.28125,
-                    "left": 721.484375
-                  },
-                  "currentRect": {
-                    "x": 725.34375,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 755.34375,
-                    "bottom": 563.28125,
-                    "left": 725.34375
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 5060,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 725.34375,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 755.34375,
-                    "bottom": 563.28125,
-                    "left": 725.34375
-                  },
-                  "currentRect": {
-                    "x": 729.328125,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 759.328125,
-                    "bottom": 563.28125,
-                    "left": 729.328125
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 5076,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 729.328125,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 759.328125,
-                    "bottom": 563.28125,
-                    "left": 729.328125
-                  },
-                  "currentRect": {
-                    "x": 733.453125,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 763.453125,
-                    "bottom": 563.28125,
-                    "left": 733.453125
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 5093,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 733.453125,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 763.453125,
-                    "bottom": 563.28125,
-                    "left": 733.453125
-                  },
-                  "currentRect": {
-                    "x": 737.6875,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 767.6875,
-                    "bottom": 563.28125,
-                    "left": 737.6875
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 5109,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 737.6875,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 767.6875,
-                    "bottom": 563.28125,
-                    "left": 737.6875
-                  },
-                  "currentRect": {
-                    "x": 741.96875,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 771.96875,
-                    "bottom": 563.28125,
-                    "left": 741.96875
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 5126,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 741.96875,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 771.96875,
-                    "bottom": 563.28125,
-                    "left": 741.96875
-                  },
-                  "currentRect": {
-                    "x": 746.25,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 776.25,
-                    "bottom": 563.28125,
-                    "left": 746.25
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 5143,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 746.25,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 776.25,
-                    "bottom": 563.28125,
-                    "left": 746.25
-                  },
-                  "currentRect": {
-                    "x": 750.53125,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 780.53125,
-                    "bottom": 563.28125,
-                    "left": 750.53125
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 5159,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 750.53125,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 780.53125,
-                    "bottom": 563.28125,
-                    "left": 750.53125
-                  },
-                  "currentRect": {
-                    "x": 754.75,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 784.75,
-                    "bottom": 563.28125,
-                    "left": 754.75
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 5186,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 754.75,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 784.75,
-                    "bottom": 563.28125,
-                    "left": 754.75
-                  },
-                  "currentRect": {
-                    "x": 758.90625,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 788.90625,
-                    "bottom": 563.28125,
-                    "left": 758.90625
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 5195,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 758.90625,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 788.90625,
-                    "bottom": 563.28125,
-                    "left": 758.90625
-                  },
-                  "currentRect": {
-                    "x": 762.953125,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 792.953125,
-                    "bottom": 563.28125,
-                    "left": 762.953125
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 5216,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 762.953125,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 792.953125,
-                    "bottom": 563.28125,
-                    "left": 762.953125
-                  },
-                  "currentRect": {
-                    "x": 766.859375,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 796.859375,
-                    "bottom": 563.28125,
-                    "left": 766.859375
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 5226,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 766.859375,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 796.859375,
-                    "bottom": 563.28125,
-                    "left": 766.859375
-                  },
-                  "currentRect": {
-                    "x": 770.65625,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 800.65625,
-                    "bottom": 563.28125,
-                    "left": 770.65625
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 5242,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 770.65625,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 800.65625,
-                    "bottom": 563.28125,
-                    "left": 770.65625
-                  },
-                  "currentRect": {
-                    "x": 774.265625,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 804.265625,
-                    "bottom": 563.28125,
-                    "left": 774.265625
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 5259,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 774.265625,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 804.265625,
-                    "bottom": 563.28125,
-                    "left": 774.265625
-                  },
-                  "currentRect": {
-                    "x": 777.75,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 807.75,
-                    "bottom": 563.28125,
-                    "left": 777.75
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 5276,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 777.75,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 807.75,
-                    "bottom": 563.28125,
-                    "left": 777.75
-                  },
-                  "currentRect": {
-                    "x": 781.078125,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 811.078125,
-                    "bottom": 563.28125,
-                    "left": 781.078125
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 5293,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 781.078125,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 811.078125,
-                    "bottom": 563.28125,
-                    "left": 781.078125
-                  },
-                  "currentRect": {
-                    "x": 784.234375,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 814.234375,
-                    "bottom": 563.28125,
-                    "left": 784.234375
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 5311,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 784.234375,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 814.234375,
-                    "bottom": 563.28125,
-                    "left": 784.234375
-                  },
-                  "currentRect": {
-                    "x": 787.234375,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 817.234375,
-                    "bottom": 563.28125,
-                    "left": 787.234375
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 7561,
-              "scrollY": 0,
-              "value": 0.0003,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 830.578125,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 860.578125,
-                    "bottom": 563.28125,
-                    "left": 830.578125
-                  },
-                  "currentRect": {
-                    "x": 438.703125,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 468.703125,
-                    "bottom": 563.28125,
-                    "left": 438.703125
                   }
                 }
               ]
             }
           ],
           "inpMs": 32,
-          "interactionObserved": true
-        },
-        {
-          "lcpMs": 500,
-          "lcpElement": {
-            "tag": "IMG",
-            "id": null,
-            "className": "",
-            "text": ""
-          },
-          "cls": 0.011,
-          "shifts": [
-            {
-              "startTimeMs": 491,
-              "scrollY": 0,
-              "value": 0.0103,
-              "sources": [
-                {
-                  "tag": "FIGURE",
-                  "id": null,
-                  "className": "hero-shot",
-                  "previousRect": {
-                    "x": 310.1875,
-                    "y": 544.734375,
-                    "width": 819.625,
-                    "height": 455.265625,
-                    "top": 544.734375,
-                    "right": 1129.8125,
-                    "bottom": 1000,
-                    "left": 310.1875
-                  },
-                  "currentRect": {
-                    "x": 310.1875,
-                    "y": 596.0625,
-                    "width": 819.625,
-                    "height": 403.9375,
-                    "top": 596.0625,
-                    "right": 1129.8125,
-                    "bottom": 1000,
-                    "left": 310.1875
-                  }
-                },
-                {
-                  "tag": "DIV",
-                  "id": null,
-                  "className": "hero-field",
-                  "previousRect": {
-                    "x": 332.578125,
-                    "y": 471.953125,
-                    "width": 560,
-                    "height": 54,
-                    "top": 471.953125,
-                    "right": 892.578125,
-                    "bottom": 525.953125,
-                    "left": 332.578125
-                  },
-                  "currentRect": {
-                    "x": 332.578125,
-                    "y": 523.28125,
-                    "width": 560,
-                    "height": 54,
-                    "top": 523.28125,
-                    "right": 892.578125,
-                    "bottom": 577.28125,
-                    "left": 332.578125
-                  }
-                },
-                {
-                  "tag": "DIV",
-                  "id": null,
-                  "className": "hero-meta",
-                  "previousRect": {
-                    "x": 332.578125,
-                    "y": 540.34375,
-                    "width": 774.84375,
-                    "height": 24,
-                    "top": 540.34375,
-                    "right": 1107.421875,
-                    "bottom": 564.34375,
-                    "left": 332.578125
-                  },
-                  "currentRect": {
-                    "x": 332.578125,
-                    "y": 591.671875,
-                    "width": 774.84375,
-                    "height": 24,
-                    "top": 591.671875,
-                    "right": 1107.421875,
-                    "bottom": 615.671875,
-                    "left": 332.578125
-                  }
-                },
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-drive",
-                  "previousRect": {
-                    "x": 0,
-                    "y": 0,
-                    "width": 0,
-                    "height": 0,
-                    "top": 0,
-                    "right": 0,
-                    "bottom": 0,
-                    "left": 0
-                  },
-                  "currentRect": {
-                    "x": 432.578125,
-                    "y": 537.28125,
-                    "width": 26.03125,
-                    "height": 27,
-                    "top": 537.28125,
-                    "right": 458.609375,
-                    "bottom": 564.28125,
-                    "left": 432.578125
-                  }
-                },
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 0,
-                    "y": 0,
-                    "width": 0,
-                    "height": 0,
-                    "top": 0,
-                    "right": 0,
-                    "bottom": 0,
-                    "left": 0
-                  },
-                  "currentRect": {
-                    "x": 440.609375,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 470.609375,
-                    "bottom": 563.28125,
-                    "left": 440.609375
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 568,
-              "scrollY": 0,
-              "value": 0.0002,
-              "sources": [
-                {
-                  "tag": "NAV",
-                  "id": null,
-                  "className": "site-nav",
-                  "previousRect": {
-                    "x": 363.28125,
-                    "y": 15,
-                    "width": 838.71875,
-                    "height": 34,
-                    "top": 15,
-                    "right": 1202,
-                    "bottom": 49,
-                    "left": 363.28125
-                  },
-                  "currentRect": {
-                    "x": 375.578125,
-                    "y": 15,
-                    "width": 826.421875,
-                    "height": 34,
-                    "top": 15,
-                    "right": 1202,
-                    "bottom": 49,
-                    "left": 375.578125
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 1737,
-              "scrollY": 0,
-              "value": 0.0005,
-              "sources": [
-                {
-                  "tag": "BUTTON",
-                  "id": "instantStartBtn",
-                  "className": "btn-primary btn-lg",
-                  "previousRect": {
-                    "x": 693.265625,
-                    "y": 412.921875,
-                    "width": 220.390625,
-                    "height": 45.03125,
-                    "top": 412.921875,
-                    "right": 913.65625,
-                    "bottom": 457.953125,
-                    "left": 693.265625
-                  },
-                  "currentRect": {
-                    "x": 724.265625,
-                    "y": 412.921875,
-                    "width": 220.390625,
-                    "height": 45.03125,
-                    "top": 412.921875,
-                    "right": 944.65625,
-                    "bottom": 457.953125,
-                    "left": 724.265625
-                  }
-                },
-                {
-                  "tag": "SELECT",
-                  "id": "heroTeamSelect",
-                  "className": "hero-team-select",
-                  "previousRect": {
-                    "x": 526.328125,
-                    "y": 412.921875,
-                    "width": 155.75,
-                    "height": 45.03125,
-                    "top": 412.921875,
-                    "right": 682.078125,
-                    "bottom": 457.953125,
-                    "left": 526.328125
-                  },
-                  "currentRect": {
-                    "x": 495.328125,
-                    "y": 412.921875,
-                    "width": 217.75,
-                    "height": 45.03125,
-                    "top": 412.921875,
-                    "right": 713.078125,
-                    "bottom": 457.953125,
-                    "left": 495.328125
-                  }
-                },
-                {
-                  "tag": "SPAN",
-                  "id": "activeLeagueText",
-                  "className": "setup-session-status",
-                  "previousRect": {
-                    "x": 679.3125,
-                    "y": 596.671875,
-                    "width": 243.015625,
-                    "height": 14,
-                    "top": 596.671875,
-                    "right": 922.328125,
-                    "bottom": 610.671875,
-                    "left": 679.3125
-                  },
-                  "currentRect": {
-                    "x": 641.59375,
-                    "y": 596.671875,
-                    "width": 318.46875,
-                    "height": 14,
-                    "top": 596.671875,
-                    "right": 960.0625,
-                    "bottom": 610.671875,
-                    "left": 641.59375
-                  }
-                },
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "site-status-chip",
-                  "previousRect": {
-                    "x": 517.65625,
-                    "y": 591.671875,
-                    "width": 147.65625,
-                    "height": 24,
-                    "top": 591.671875,
-                    "right": 665.3125,
-                    "bottom": 615.671875,
-                    "left": 517.65625
-                  },
-                  "currentRect": {
-                    "x": 479.9375,
-                    "y": 591.671875,
-                    "width": 147.65625,
-                    "height": 24,
-                    "top": 591.671875,
-                    "right": 627.59375,
-                    "bottom": 615.671875,
-                    "left": 479.9375
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 3392,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 595.875,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 625.875,
-                    "bottom": 563.28125,
-                    "left": 595.875
-                  },
-                  "currentRect": {
-                    "x": 598.890625,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 628.890625,
-                    "bottom": 563.28125,
-                    "left": 598.890625
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 3408,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 598.890625,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 628.890625,
-                    "bottom": 563.28125,
-                    "left": 598.890625
-                  },
-                  "currentRect": {
-                    "x": 602,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 632,
-                    "bottom": 563.28125,
-                    "left": 602
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 3426,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 602,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 632,
-                    "bottom": 563.28125,
-                    "left": 602
-                  },
-                  "currentRect": {
-                    "x": 605.140625,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 635.140625,
-                    "bottom": 563.28125,
-                    "left": 605.140625
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 3442,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 605.140625,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 635.140625,
-                    "bottom": 563.28125,
-                    "left": 605.140625
-                  },
-                  "currentRect": {
-                    "x": 608.328125,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 638.328125,
-                    "bottom": 563.28125,
-                    "left": 608.328125
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 3459,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 608.328125,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 638.328125,
-                    "bottom": 563.28125,
-                    "left": 608.328125
-                  },
-                  "currentRect": {
-                    "x": 611.515625,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 641.515625,
-                    "bottom": 563.28125,
-                    "left": 611.515625
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 3475,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 611.515625,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 641.515625,
-                    "bottom": 563.28125,
-                    "left": 611.515625
-                  },
-                  "currentRect": {
-                    "x": 614.671875,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 644.671875,
-                    "bottom": 563.28125,
-                    "left": 614.671875
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 3492,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 614.671875,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 644.671875,
-                    "bottom": 563.28125,
-                    "left": 614.671875
-                  },
-                  "currentRect": {
-                    "x": 617.796875,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 647.796875,
-                    "bottom": 563.28125,
-                    "left": 617.796875
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 3509,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 617.796875,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 647.796875,
-                    "bottom": 563.28125,
-                    "left": 617.796875
-                  },
-                  "currentRect": {
-                    "x": 620.875,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 650.875,
-                    "bottom": 563.28125,
-                    "left": 620.875
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 3525,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 620.875,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 650.875,
-                    "bottom": 563.28125,
-                    "left": 620.875
-                  },
-                  "currentRect": {
-                    "x": 623.875,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 653.875,
-                    "bottom": 563.28125,
-                    "left": 623.875
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 4792,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 707.921875,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 737.921875,
-                    "bottom": 563.28125,
-                    "left": 707.921875
-                  },
-                  "currentRect": {
-                    "x": 711.03125,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 741.03125,
-                    "bottom": 563.28125,
-                    "left": 711.03125
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 4808,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 711.03125,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 741.03125,
-                    "bottom": 563.28125,
-                    "left": 711.03125
-                  },
-                  "currentRect": {
-                    "x": 714.328125,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 744.328125,
-                    "bottom": 563.28125,
-                    "left": 714.328125
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 4826,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 714.328125,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 744.328125,
-                    "bottom": 563.28125,
-                    "left": 714.328125
-                  },
-                  "currentRect": {
-                    "x": 717.8125,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 747.8125,
-                    "bottom": 563.28125,
-                    "left": 717.8125
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 4843,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 717.8125,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 747.8125,
-                    "bottom": 563.28125,
-                    "left": 717.8125
-                  },
-                  "currentRect": {
-                    "x": 721.5,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 751.5,
-                    "bottom": 563.28125,
-                    "left": 721.5
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 4859,
-              "scrollY": 0,
-              "value": 0,
-              "sources": [
-                {
-                  "tag": "SPAN",
-                  "id": null,
-                  "className": "hero-field-ball",
-                  "previousRect": {
-                    "x": 721.5,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 751.5,
-                    "bottom": 563.28125,
-                    "left": 721.5
-                  },
-                  "currentRect": {
-                    "x": 725.359375,
-                    "y": 540.28125,
-                    "width": 30,
-                    "height": 23,
-                    "top": 540.28125,
-                    "right": 755.359375,
-                    "bottom": 563.28125,
-                    "left": 725.359375
-                  }
-                }
-              ]
-            }
-          ],
-          "inpMs": 48,
           "interactionObserved": true
         }
       ]
@@ -5869,13 +3975,13 @@
         "height": 844
       },
       "runs": 3,
-      "lcpMs": 812,
-      "inpMs": 40,
-      "cls": 0.034,
+      "lcpMs": 404,
+      "inpMs": 32,
+      "cls": 0.0339,
       "interactionObserved": true,
       "samples": [
         {
-          "lcpMs": 812,
+          "lcpMs": 3348,
           "lcpElement": {
             "tag": "IMG",
             "id": null,
@@ -5885,9 +3991,9 @@
           "cls": 0.0341,
           "shifts": [
             {
-              "startTimeMs": 833,
+              "startTimeMs": 3438,
               "scrollY": 0,
-              "value": 0.0002,
+              "value": 0.0001,
               "sources": [
                 {
                   "tag": null,
@@ -5954,20 +4060,20 @@
                     "left": 93.703125
                   },
                   "currentRect": {
-                    "x": 100.078125,
+                    "x": 97.34375,
                     "y": 580,
                     "width": 30,
                     "height": 23,
                     "top": 580,
-                    "right": 130.078125,
+                    "right": 127.34375,
                     "bottom": 603,
-                    "left": 100.078125
+                    "left": 97.34375
                   }
                 }
               ]
             },
             {
-              "startTimeMs": 846,
+              "startTimeMs": 3469,
               "scrollY": 0,
               "value": 0,
               "sources": [
@@ -5976,30 +4082,30 @@
                   "id": null,
                   "className": "hero-field-ball",
                   "previousRect": {
-                    "x": 100.078125,
+                    "x": 97.34375,
                     "y": 580,
                     "width": 30,
                     "height": 23,
                     "top": 580,
-                    "right": 130.078125,
+                    "right": 127.34375,
                     "bottom": 603,
-                    "left": 100.078125
+                    "left": 97.34375
                   },
                   "currentRect": {
-                    "x": 103.921875,
+                    "x": 105.0625,
                     "y": 580,
                     "width": 30,
                     "height": 23,
                     "top": 580,
-                    "right": 133.921875,
+                    "right": 135.0625,
                     "bottom": 603,
-                    "left": 103.921875
+                    "left": 105.0625
                   }
                 }
               ]
             },
             {
-              "startTimeMs": 988,
+              "startTimeMs": 3542,
               "scrollY": 0,
               "value": 0.0294,
               "sources": [
@@ -6106,7 +4212,7 @@
               ]
             },
             {
-              "startTimeMs": 2802,
+              "startTimeMs": 4531,
               "scrollY": 0,
               "value": 0.0045,
               "sources": [
@@ -6163,246 +4269,11 @@
               ]
             }
           ],
-          "inpMs": 40,
+          "inpMs": 48,
           "interactionObserved": true
         },
         {
-          "lcpMs": 1640,
-          "lcpElement": {
-            "tag": "IMG",
-            "id": null,
-            "className": "",
-            "text": ""
-          },
-          "cls": 0.034,
-          "shifts": [
-            {
-              "startTimeMs": 1675,
-              "scrollY": 0,
-              "value": 0.0001,
-              "sources": [
-                {
-                  "tag": null,
-                  "id": null,
-                  "className": "",
-                  "previousRect": {
-                    "x": 36.1875,
-                    "y": 206.984375,
-                    "width": 317.625,
-                    "height": 12,
-                    "top": 206.984375,
-                    "right": 353.8125,
-                    "bottom": 218.984375,
-                    "left": 36.1875
-                  },
-                  "currentRect": {
-                    "x": 36.1875,
-                    "y": 206.984375,
-                    "width": 317.625,
-                    "height": 12,
-                    "top": 206.984375,
-                    "right": 353.8125,
-                    "bottom": 218.984375,
-                    "left": 36.1875
-                  }
-                },
-                {
-                  "tag": "SPAN",
-                  "id": "activeLeagueText",
-                  "className": "setup-session-status",
-                  "previousRect": {
-                    "x": 76.578125,
-                    "y": 663.390625,
-                    "width": 236.828125,
-                    "height": 14,
-                    "top": 663.390625,
-                    "right": 313.40625,
-                    "bottom": 677.390625,
-                    "left": 76.578125
-                  },
-                  "currentRect": {
-                    "x": 73.484375,
-                    "y": 663.390625,
-                    "width": 243.015625,
-                    "height": 14,
-                    "top": 663.390625,
-                    "right": 316.5,
-                    "bottom": 677.390625,
-                    "left": 73.484375
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 1757,
-              "scrollY": 0,
-              "value": 0.0294,
-              "sources": [
-                {
-                  "tag": "FIGURE",
-                  "id": null,
-                  "className": "hero-shot",
-                  "previousRect": {
-                    "x": 20.1875,
-                    "y": 657.78125,
-                    "width": 349.625,
-                    "height": 186.21875,
-                    "top": 657.78125,
-                    "right": 369.8125,
-                    "bottom": 844,
-                    "left": 20.1875
-                  },
-                  "currentRect": {
-                    "x": 20.1875,
-                    "y": 747.640625,
-                    "width": 349.625,
-                    "height": 96.359375,
-                    "top": 747.640625,
-                    "right": 369.8125,
-                    "bottom": 844,
-                    "left": 20.1875
-                  }
-                },
-                {
-                  "tag": "DIV",
-                  "id": null,
-                  "className": "hero-field",
-                  "previousRect": {
-                    "x": 36.1875,
-                    "y": 563,
-                    "width": 317.625,
-                    "height": 54,
-                    "top": 563,
-                    "right": 353.8125,
-                    "bottom": 617,
-                    "left": 36.1875
-                  },
-                  "currentRect": {
-                    "x": 36.1875,
-                    "y": 652.859375,
-                    "width": 317.625,
-                    "height": 54,
-                    "top": 652.859375,
-                    "right": 353.8125,
-                    "bottom": 706.859375,
-                    "left": 36.1875
-                  }
-                },
-                {
-                  "tag": "DIV",
-                  "id": null,
-                  "className": "hero-meta",
-                  "previousRect": {
-                    "x": 36.1875,
-                    "y": 631.390625,
-                    "width": 317.625,
-                    "height": 46,
-                    "top": 631.390625,
-                    "right": 353.8125,
-                    "bottom": 677.390625,
-                    "left": 36.1875
-                  },
-                  "currentRect": {
-                    "x": 36.1875,
-                    "y": 721.25,
-                    "width": 317.625,
-                    "height": 46,
-                    "top": 721.25,
-                    "right": 353.8125,
-                    "bottom": 767.25,
-                    "left": 36.1875
-                  }
-                },
-                {
-                  "tag": "DIV",
-                  "id": null,
-                  "className": "hero-field-lines",
-                  "previousRect": {
-                    "x": 0,
-                    "y": 0,
-                    "width": 0,
-                    "height": 0,
-                    "top": 0,
-                    "right": 0,
-                    "bottom": 0,
-                    "left": 0
-                  },
-                  "currentRect": {
-                    "x": 61.59375,
-                    "y": 652.859375,
-                    "width": 266.8125,
-                    "height": 54,
-                    "top": 652.859375,
-                    "right": 328.40625,
-                    "bottom": 706.859375,
-                    "left": 61.59375
-                  }
-                }
-              ]
-            },
-            {
-              "startTimeMs": 4516,
-              "scrollY": 0,
-              "value": 0.0045,
-              "sources": [
-                {
-                  "tag": "FIGURE",
-                  "id": null,
-                  "className": "hero-shot",
-                  "previousRect": {
-                    "x": 20.1875,
-                    "y": 747.640625,
-                    "width": 349.625,
-                    "height": 96.359375,
-                    "top": 747.640625,
-                    "right": 369.8125,
-                    "bottom": 844,
-                    "left": 20.1875
-                  },
-                  "currentRect": {
-                    "x": 20.1875,
-                    "y": 761.640625,
-                    "width": 349.625,
-                    "height": 82.359375,
-                    "top": 761.640625,
-                    "right": 369.8125,
-                    "bottom": 844,
-                    "left": 20.1875
-                  }
-                },
-                {
-                  "tag": "SPAN",
-                  "id": "activeLeagueText",
-                  "className": "setup-session-status",
-                  "previousRect": {
-                    "x": 73.484375,
-                    "y": 753.25,
-                    "width": 243.015625,
-                    "height": 14,
-                    "top": 753.25,
-                    "right": 316.5,
-                    "bottom": 767.25,
-                    "left": 73.484375
-                  },
-                  "currentRect": {
-                    "x": 36.1875,
-                    "y": 753.25,
-                    "width": 317.625,
-                    "height": 28,
-                    "top": 753.25,
-                    "right": 353.8125,
-                    "bottom": 781.25,
-                    "left": 36.1875
-                  }
-                }
-              ]
-            }
-          ],
-          "inpMs": 40,
-          "interactionObserved": true
-        },
-        {
-          "lcpMs": 680,
+          "lcpMs": 404,
           "lcpElement": {
             "tag": "IMG",
             "id": null,
@@ -6412,7 +4283,7 @@
           "cls": 0.0339,
           "shifts": [
             {
-              "startTimeMs": 689,
+              "startTimeMs": 402,
               "scrollY": 0,
               "value": 0.0294,
               "sources": [
@@ -6519,7 +4390,7 @@
               ]
             },
             {
-              "startTimeMs": 2165,
+              "startTimeMs": 1202,
               "scrollY": 0,
               "value": 0.0045,
               "sources": [
@@ -6576,7 +4447,185 @@
               ]
             }
           ],
-          "inpMs": 16,
+          "inpMs": 32,
+          "interactionObserved": true
+        },
+        {
+          "lcpMs": 392,
+          "lcpElement": {
+            "tag": "IMG",
+            "id": null,
+            "className": "",
+            "text": ""
+          },
+          "cls": 0.0339,
+          "shifts": [
+            {
+              "startTimeMs": 400,
+              "scrollY": 0,
+              "value": 0.0294,
+              "sources": [
+                {
+                  "tag": "FIGURE",
+                  "id": null,
+                  "className": "hero-shot",
+                  "previousRect": {
+                    "x": 20.1875,
+                    "y": 657.78125,
+                    "width": 349.625,
+                    "height": 186.21875,
+                    "top": 657.78125,
+                    "right": 369.8125,
+                    "bottom": 844,
+                    "left": 20.1875
+                  },
+                  "currentRect": {
+                    "x": 20.1875,
+                    "y": 747.640625,
+                    "width": 349.625,
+                    "height": 96.359375,
+                    "top": 747.640625,
+                    "right": 369.8125,
+                    "bottom": 844,
+                    "left": 20.1875
+                  }
+                },
+                {
+                  "tag": "DIV",
+                  "id": null,
+                  "className": "hero-field",
+                  "previousRect": {
+                    "x": 36.1875,
+                    "y": 563,
+                    "width": 317.625,
+                    "height": 54,
+                    "top": 563,
+                    "right": 353.8125,
+                    "bottom": 617,
+                    "left": 36.1875
+                  },
+                  "currentRect": {
+                    "x": 36.1875,
+                    "y": 652.859375,
+                    "width": 317.625,
+                    "height": 54,
+                    "top": 652.859375,
+                    "right": 353.8125,
+                    "bottom": 706.859375,
+                    "left": 36.1875
+                  }
+                },
+                {
+                  "tag": "DIV",
+                  "id": null,
+                  "className": "hero-meta",
+                  "previousRect": {
+                    "x": 36.1875,
+                    "y": 631.390625,
+                    "width": 317.625,
+                    "height": 46,
+                    "top": 631.390625,
+                    "right": 353.8125,
+                    "bottom": 677.390625,
+                    "left": 36.1875
+                  },
+                  "currentRect": {
+                    "x": 36.1875,
+                    "y": 721.25,
+                    "width": 317.625,
+                    "height": 46,
+                    "top": 721.25,
+                    "right": 353.8125,
+                    "bottom": 767.25,
+                    "left": 36.1875
+                  }
+                },
+                {
+                  "tag": "DIV",
+                  "id": null,
+                  "className": "hero-field-lines",
+                  "previousRect": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 0,
+                    "height": 0,
+                    "top": 0,
+                    "right": 0,
+                    "bottom": 0,
+                    "left": 0
+                  },
+                  "currentRect": {
+                    "x": 61.59375,
+                    "y": 652.859375,
+                    "width": 266.8125,
+                    "height": 54,
+                    "top": 652.859375,
+                    "right": 328.40625,
+                    "bottom": 706.859375,
+                    "left": 61.59375
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 1092,
+              "scrollY": 0,
+              "value": 0.0045,
+              "sources": [
+                {
+                  "tag": "FIGURE",
+                  "id": null,
+                  "className": "hero-shot",
+                  "previousRect": {
+                    "x": 20.1875,
+                    "y": 747.640625,
+                    "width": 349.625,
+                    "height": 96.359375,
+                    "top": 747.640625,
+                    "right": 369.8125,
+                    "bottom": 844,
+                    "left": 20.1875
+                  },
+                  "currentRect": {
+                    "x": 20.1875,
+                    "y": 761.640625,
+                    "width": 349.625,
+                    "height": 82.359375,
+                    "top": 761.640625,
+                    "right": 369.8125,
+                    "bottom": 844,
+                    "left": 20.1875
+                  }
+                },
+                {
+                  "tag": "SPAN",
+                  "id": "activeLeagueText",
+                  "className": "setup-session-status",
+                  "previousRect": {
+                    "x": 73.484375,
+                    "y": 753.25,
+                    "width": 243.015625,
+                    "height": 14,
+                    "top": 753.25,
+                    "right": 316.5,
+                    "bottom": 767.25,
+                    "left": 73.484375
+                  },
+                  "currentRect": {
+                    "x": 36.1875,
+                    "y": 753.25,
+                    "width": 317.625,
+                    "height": 28,
+                    "top": 753.25,
+                    "right": 353.8125,
+                    "bottom": 781.25,
+                    "left": 36.1875
+                  }
+                }
+              ]
+            }
+          ],
+          "inpMs": 32,
           "interactionObserved": true
         }
       ]
@@ -6588,13 +4637,13 @@
       {
         "name": "source revision is immutable",
         "ok": true,
-        "observed": "2754047c361308b7ffbf0e8c30ea2f516d78423b",
+        "observed": "d6df6dc473ae70c38bda1b57b4d7b16731676eb0",
         "expected": "40-character git SHA"
       },
       {
         "name": "artifact fingerprint is immutable",
         "ok": true,
-        "observed": "3d2e19b51fdb0399707586e2f3279ad0251412430bf2dc4e19e0a6aaa52f1d2a",
+        "observed": "15ef4b88d8938d05ed0d8176d4c7b54793f159004b5db02fe5a25ac614d2a990",
         "expected": "sha256"
       },
       {
@@ -6606,7 +4655,7 @@
       {
         "name": "hosted Content-Security-Policy observed",
         "ok": true,
-        "observed": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self' mailto:; script-src 'self' 'sha256-5xtFfSx9Fq1X93Duw1OP1UEDCnB47VIUzMCkUNWnmwA=' 'sha256-HONiLnVUE6Y2HJ9eVyBQBrQrBkHMtrAm6m25hqIYHx0=' 'sha256-JZQ1Q7O8HDVve6P4IVBZDccSj77XVjAV+FtL9cGCkkk=' 'sha256-PU9ll+JsdlBtbEomNkqkqLzwpvknJNU8vTtGh8xDl9Q=' 'sha256-Xju43KcIYsslKso6LHnxA2BDPlFk0BvuEIjoo/xztiU=' 'sha256-Y918rNbz9elb8iDrOX/e11nLFIcYnI2Ivl6FTo9lLCc=' 'sha256-YUlUs/6lq+zQocqOwTI7je5bIMwkHQ7v4v0ukftcNno=' 'sha256-ZaEmII90i17Ne5ODomCdqu3Va8miXsTkP6U+qs4x8Tg=' 'sha256-amMnE900G3z4iRp3QnU9lyYp/gnvpNth6d3NWCybGqk=' 'sha256-dFWcK080+1DWrqGkzWZqzshzpjrPbB0CYtMtSzZtBqk=' 'sha256-kI/fkpmnQ4b1rGRW3tE4MS5dRx5hz9UsGkRc3r+hCPM=' 'sha256-mRLjEILdiEtsSKhSIwMo/mC4H2AlQMyOEKB801IBELk=' 'sha256-nM3ByQ8aY7wMaEbJntfPbmhSciwsByXQhjcY/J+oyJY=' 'sha256-nSKQ4eS+j/idmVpGSrZ7x3aezwKHbEyg4b5tm0nmGps=' 'sha256-wKASTbMOWLPkT8PrFYBXDc6zoOnpCZaL6wAw9Mo/Zfk=' 'sha256-xK5nzGrFqeF32QmiuXyh+ybs4y5cOmzbOW3LLiDx20I=' https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src-elem 'self' 'sha256-JoX5eDDkDs7jBU/wNqFrEgCUGCaqOZoLT2lHQlgGHZg=' 'sha256-qyZDccJ1LPEcJoATh0CyYtt/Mh3GczC9PfJxR2c1CpE=' 'sha256-uaqXPZDFSZJ3kvYOTDyc9poKwFF7cAZtv1ZhF7M7LOU='; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://api-franchise-architect-football.vaultsparkstudios.com https://cloudflareinsights.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests",
+        "observed": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self' mailto:; script-src 'self' 'sha256-5xtFfSx9Fq1X93Duw1OP1UEDCnB47VIUzMCkUNWnmwA=' 'sha256-HONiLnVUE6Y2HJ9eVyBQBrQrBkHMtrAm6m25hqIYHx0=' 'sha256-JZQ1Q7O8HDVve6P4IVBZDccSj77XVjAV+FtL9cGCkkk=' 'sha256-PU9ll+JsdlBtbEomNkqkqLzwpvknJNU8vTtGh8xDl9Q=' 'sha256-Xju43KcIYsslKso6LHnxA2BDPlFk0BvuEIjoo/xztiU=' 'sha256-Y918rNbz9elb8iDrOX/e11nLFIcYnI2Ivl6FTo9lLCc=' 'sha256-YUlUs/6lq+zQocqOwTI7je5bIMwkHQ7v4v0ukftcNno=' 'sha256-ZaEmII90i17Ne5ODomCdqu3Va8miXsTkP6U+qs4x8Tg=' 'sha256-amMnE900G3z4iRp3QnU9lyYp/gnvpNth6d3NWCybGqk=' 'sha256-dFWcK080+1DWrqGkzWZqzshzpjrPbB0CYtMtSzZtBqk=' 'sha256-kI/fkpmnQ4b1rGRW3tE4MS5dRx5hz9UsGkRc3r+hCPM=' 'sha256-mRLjEILdiEtsSKhSIwMo/mC4H2AlQMyOEKB801IBELk=' 'sha256-nM3ByQ8aY7wMaEbJntfPbmhSciwsByXQhjcY/J+oyJY=' 'sha256-nSKQ4eS+j/idmVpGSrZ7x3aezwKHbEyg4b5tm0nmGps=' 'sha256-wKASTbMOWLPkT8PrFYBXDc6zoOnpCZaL6wAw9Mo/Zfk=' 'sha256-xK5nzGrFqeF32QmiuXyh+ybs4y5cOmzbOW3LLiDx20I=' https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src-elem 'self' 'sha256-9Y2Dpz5+dH14bBZVjOaFfAqnTJsyV/eNNxVcxBmDzJI=' 'sha256-JoX5eDDkDs7jBU/wNqFrEgCUGCaqOZoLT2lHQlgGHZg=' 'sha256-qyZDccJ1LPEcJoATh0CyYtt/Mh3GczC9PfJxR2c1CpE='; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://api-franchise-architect-football.vaultsparkstudios.com https://cloudflareinsights.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests",
         "expected": "present"
       },
       {
@@ -6618,7 +4667,7 @@
       {
         "name": "desktop LCP",
         "ok": true,
-        "observed": 692,
+        "observed": 344,
         "expected": "< 1800ms"
       },
       {
@@ -6630,7 +4679,7 @@
       {
         "name": "desktop CLS",
         "ok": true,
-        "observed": 0.0113,
+        "observed": 0.011,
         "expected": "<= 0.1"
       },
       {
@@ -6642,19 +4691,19 @@
       {
         "name": "mobile LCP",
         "ok": true,
-        "observed": 812,
+        "observed": 404,
         "expected": "< 1800ms"
       },
       {
         "name": "mobile INP",
         "ok": true,
-        "observed": 40,
+        "observed": 32,
         "expected": "<= 200ms"
       },
       {
         "name": "mobile CLS",
         "ok": true,
-        "observed": 0.034,
+        "observed": 0.0339,
         "expected": "<= 0.1"
       },
       {
@@ -6684,5 +4733,5 @@
     }
   },
   "boundary": "Lab evidence for the canonical public entry route from a real hosted browser interaction; it is not field cohort data. Direct game-shell hydration is retained as a separate diagnostic and is not silently collapsed into this route.",
-  "receiptSha256": "0c1d50c2c9307e4d0b13a8850a8b4667ad40b98859f4b1f4d4c0127daeb911d0"
+  "receiptSha256": "05b93c072aa82c8710ea1114cb0fcaa7830cd42b8ca47e75926363902fa1be51"
 }

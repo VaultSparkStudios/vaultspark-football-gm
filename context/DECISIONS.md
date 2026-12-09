@@ -6,38 +6,6 @@ Public-safe decisions only. Detailed internal decision history is maintained pri
 
 > Older entries S112 live verbatim in `context/archive/DECISIONS_S112-S112.md`.
 
-## 2026-10-29 — S128 selected player-data repairs
-
-Preserve valid Inbox history and local playtest notes while validating damaged optional data at admission. Copy packets enforce the existing disclosed fields; no privacy policy, identity contract or lifecycle change. The initial Studio attempt retained five failures: a repaired startup-byte regression, interim audit state, and ignored local tooling/private-file conflicts to be checked against the clean committed candidate. Reusing the note constructor schema restores the unchanged650000-byte startup target (649987 measured); headroom remains narrow. CANON-045 remains an existing independent launch gap; this release changes no authentication.
-
-The local premise checker verified both original problem markers before edits but lacks canonical --record support. A supplemental pre-edit source snapshot is preserved; a later canonical recorder cannot retroactively prove gate timing and will be recorded as a deviation.
-
-## 2026-10-29 — S128 candidate record correction
-
-C1 source0059051c passed focused48/48, staging native14/14, actual staging browser4/4 and hosted performance, but its isolated Studio suite passed397/398: the newly appended decision session exposed overdue ledger retention. Canonical ledger-roll moved older entries verbatim into archives; the focused retention suite then passed10/10. C1 was never pushed or promoted to production. Its evidence remains separately named; the corrected candidate must pass fresh exact-source checks and staging.
-
-## 2026-10-29 — S128 C3 Inbox admission correction
-
-Final independent review reproduced an ID-only cache row reserving the key of later critical source news. Require meaningful message content even when an ID exists; the new regression verifies admission, unread count and persistent resolution. C3 focused49/49 and local browser4/4 pass, with18 inspected captures and explicit clipboard/week/reload evidence. C2 passed its native Studio398/398 but was superseded before production; its three obsolete push workflows received cancellation requests. Preserve their actual dispositions and all earlier evidence. Local reports before the hosted worker-kind assertion are browser evidence, not proof of runtime kind.
-
-## 2026-10-29 — Session 128 — Usable cache messages and disclosed playtest evidence
-
-Admit usable message content before deduplication/global Inbox state. IDs alone, malformed shapes or whitespace payloads must not reserve a later authoritative source event. Preserve valid history, resolution and scope; derive safe priority/timestamps and verify fresh critical news plus the next authoritative action.
-
-Normalize stored and caller-supplied playtest notes to disclosed fields before rendering, export and trend math. Invalid ratings cannot contribute trend evidence; unknown nested fields do not enter copied packets. This implements existing disclosures without changing identity, data-handling, trust, rights/licensing, spending or lifecycle policy.
-
-C1/C2 candidate failures, revised tests, cancelled jobs and capture limitations remain historical. Only exact C3 receipt bytes prove current technical acceptance. Source398/398 does not accept later closing metadata. Final exact staged closing-metadata Studio acceptance, final staged security/supply-chain checks, containing metadata commit/push/readback, actual signed impact and owned process/worktree/lock cleanup remain required. This ordered checkpoint does not prove full closeout, final publication or native goal completion.
-
-## 2026-10-29 — S128 closing-record correction
-
-S128 first closing-metadata attempt returned395/398, preserved in reports/s128-final-metadata-attempt1.json. The native freshness checker resolves the already-deployed dated Inbox/playtest release note through a dated CURRENT_STATE session bullet, which was missing; the new SIL entry also lacked the explicit Intent outcome field. Independent review confirmed these are record-format defects. Correct only those records, retain the Partial checkpoint and failed native evidence, and require an unchanged complete native retry. Product source/artifact and frozen release acceptance remain unchanged.
-
-## 2026-10-29 — Session 128 — Verified finalization checkpoint
-
-Preserve the truthful ordered Partial checkpoint verbatim. Append same-session verified finalization only after actual corrected closing-metadata398, containing publication/readback, signed transport, owned cleanup and independent review. Keep the same approved score and two outcomes; no new session, lifecycle change, actual-player measurement or recipient adoption is inferred.
-
-The unchanged native Studio suite passed398/398 at ordered-checkpoint staged tree 5a2a137c89deb5bc20dea32130a4e113576cf647. First containing metadata commit 8ef2050062a4c2c8c89e1c331d25da8e18c934e3 was pushed and read back. Signed impact 01K64MNHEAF6081E99DCEF4F13 was shipped and HMAC verified; recipient adoption is not asserted. The owned C3 checkout was removed with raw/patch evidence preserved, and the recorded post-cleanup census found zero owned jobs/listeners. This is same-session finalization, no new session, score increment or additional product outcome. Before native goal completion verify the final containing receipt commit on remote main, exact ancestor receipt bytes and current canonical derived surfaces in a clean project worktree with a fresh zero-owned-jobs observation; then release ONLY the original goal-bound S128 lock (start 2026-10-29T05:57:59.205Z, startHead a8220ea9736da857b0d1d558f70e52d769fef090). This receipt cannot attest to its own containing publication or lock release.
-
 ## 2026-11-11 — Session 129
 <!-- s129-closeout -->
 
@@ -157,6 +125,14 @@ A counterfactual shown to the player is arithmetic on recorded results and says 
 A new build never replaces files under an open game. The service worker serves one build's files for the life of a session and changes build only on a reload the player asked for or a fresh page load. Because the browser decides when a waiting worker activates, the page falls back to unregister-and-reload rather than trusting the request.
 
 The daily league is unscored until there is a server board with the same abuse bounds as the Census.
+
+## 2026-12-09 — Session 138 — Derive what the results already say; say only what the game knows
+
+A fact the results already determine is derived from them, not stored beside them. The streak is read from played results on demand; a second stored number would be one more field that can go unwritten, which is exactly how it died.
+
+A quote put in a character's mouth states only facts the game supplied for that game. Lines are selected by context and each is tested against every context that can select it.
+
+An engine lever is not landed on a reading of one population. The interception change waits for the same 24-season window run before and after.
 
 <!-- ledger-roll:pointer -->
 ---

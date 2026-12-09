@@ -2,6 +2,17 @@
 
 Append-only archive of entries rolled out of the live ledger. Verbatim; newest first. See `context/TASK_BOARD.md` for the working set.
 
+## S128 Wave status
+
+- [x] Wave 1: fresh startup, goal binding, live audit and pre-edit admission.
+- [x] Wave 2: both selected L2 repairs, C3 focused49/49, local browser4/4 and18 reviewed captures; rejected candidates retained.
+- [x] Wave 3: exact C3 technical release, ordered records, accepted metadata398/publication/readback, signed impact and owned cleanup verified; reports/s128-closeout-completion.json. Final containing receipt publication/readback and only original bound S128 lock release remain native guards.
+
+## S128 future discipline — explicitly unselected
+
+- [ ] [SIL:128] Future discipline — unselected; current arc unauthorized: Future discipline: cache admission tests must prove identity-only or whitespace payloads cannot reserve a real source event ID; then verify the next authoritative action.
+- [ ] [SIL:128] Future discipline — unselected; current arc unauthorized: Future discipline: before cutting a candidate, reconcile selected code tests, visible mobile target states and every source/artifact-bound receipt; preserve failed candidates and cancelled jobs as historical.
+
 ## S127 Wave status
 
 - [x] Wave 1 — Fresh native goal S127 binding, startup checks, nine-axis audit and pre-edit admission. Startup held-source-absent and missing-helper limits remain recorded.

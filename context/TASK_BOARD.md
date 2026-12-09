@@ -1,3 +1,24 @@
+## S138 Wave status
+
+Session Intent: finish the reduced items of the 22-item plan, close out, push main, fully deploy.
+
+- [x] Wave 1 — Streak derivation, truthful podium, sitemap and manifest, breakpoint scale, style attributes, full-season archive, golden master v11.
+- [x] Wave 2 — Hosted 24-season baseline read; calibration mechanism recorded.
+- [x] Wave 3 — Candidate d6df6dc4 through CI, staging, production and backend; release authority reconciled.
+- [x] Wave 4 — Ordered write-back, audit dispositions, closeout commit and push.
+
+## S138 carried work — from docs/AUDIT_2026-12-08_SESSION136.json
+
+- [ ] [S138] Run the interception trial: push trial/int-base, dispatch Realism Sweep on it, compare with run 48185277576, land only if careers improve and scoring holds.
+- [ ] [S138] Decide what the season realism gate should measure now that it is known to read the season-end rescale; report the multipliers beside it.
+- [ ] [S138] Re-source the QB career rushing target so it agrees with the season target's era.
+- [ ] [S138] Capture the four snapped breakpoints at their in-between widths.
+- [ ] [S138] Shared daily board on the community service (new table, same abuse bounds as the Census).
+- [ ] [S138] Find what keeps Chrome from activating a waiting service worker; the unregister fallback covers it meanwhile.
+- [ ] [S138] Apply ops/sql/community-least-privilege.sql on the backend host.
+- [ ] [S138] Answer two owed Ark requests (node ../vaultspark-studio-ops/scripts/ark.mjs inbox --project franchise-architect-football): "Stop deploying through GitHub Actions where another deploy path exists" (01K8A6N3B4AB07BFD27E283C69) and "Adopt CANON-057 security baseline" (01K7M0GRVA057334E9DCD2F0F3). Neither was accepted or declined in S138; both change how this repo deploys or what its workflows may do.
+- [ ] [HUMAN] Read the Terms and Privacy wording; decide bot checks, default-on counter consent, monetization and whether saves may be stored server-side for a device transfer; verify email delivery; founder-go.
+
 ## S137 Wave status
 
 Session Intent: implement the rest of the S136 plan, close out, push main, fully deploy.
@@ -176,18 +197,6 @@ Session Intent: Complete five selected improvements, their authorized technical 
 - [x] [SIL:129] Boot budget headroom — resolved by S130: coaching loads on demand; isolated foundation headroom is 5,344 bytes under the unchanged 650,000-byte ceiling. The full candidate footprint is verified separately; reports/s130-release-acceptance.json.
 - [ ] [SIL:129] Checkpoint before you continue: commit a cut-off session's tree on its own before the first new edit. This session had to rebuild that boundary from -U0 hunks.
 - [ ] S129 audit follow-ups: release (staging then production) fulfilled by S130 — reports/s130-release-acceptance.json; remaining: site-truth releaseLabel + privacy single source, player-identity L2 (personality, college, hometown, roster/depth display), depth-chart menu entry, and the 14 pending items in docs/AUDIT_2026-11-10.json.
-
-
-## S128 Wave status
-
-- [x] Wave 1: fresh startup, goal binding, live audit and pre-edit admission.
-- [x] Wave 2: both selected L2 repairs, C3 focused49/49, local browser4/4 and18 reviewed captures; rejected candidates retained.
-- [x] Wave 3: exact C3 technical release, ordered records, accepted metadata398/publication/readback, signed impact and owned cleanup verified; reports/s128-closeout-completion.json. Final containing receipt publication/readback and only original bound S128 lock release remain native guards.
-
-## S128 future discipline — explicitly unselected
-
-- [ ] [SIL:128] Future discipline — unselected; current arc unauthorized: Future discipline: cache admission tests must prove identity-only or whitespace payloads cannot reserve a real source event ID; then verify the next authoritative action.
-- [ ] [SIL:128] Future discipline — unselected; current arc unauthorized: Future discipline: before cutting a candidate, reconcile selected code tests, visible mobile target states and every source/artifact-bound receipt; preserve failed candidates and cancelled jobs as historical.
 
 <!-- ledger-roll:pointer -->
 ---

@@ -1,11 +1,13 @@
 # Current State
 
-## 2026-12-08 — Session 137 — The rest of the S136 plan: depth, a busier league, one build per session
+## 2026-12-09 — Session 138 — Streaks reach the news, a truthful podium, and what the season numbers really measure
 
-Session 137 continued the 22-item plan in docs/AUDIT_2026-12-08_SESSION136.json. The plan now stands at 5 shipped in full, 13 shipped reduced in scope, 2 dropped on corrected premises and 2 deferred (career calibration, and the founder-run launch items). It is still not complete: each reduced item's record states what was left out.
+Session 138 went back over the reduced items of the 22-item plan in docs/AUDIT_2026-12-08_SESSION136.json. The plan now stands at 10 shipped in full, 8 shipped reduced in scope, 2 dropped on corrected premises and 2 deferred (career calibration, and the founder-run launch items). It is still not complete.
 
-Shipped this session: Today's League (one seed and club per UTC day, unscored); a "More ways to start" disclosure holding scenarios, the daily league, the weekly challenge and the friend code; "Plays Like" comparables on the player card; a scout split on the draft board that the potential read really obeys (within 4, 6 or 8); a season Luck Report and the revival of the what-if card, which had never appeared because nothing wrote the state it read; a weekly and offseason CPU trade market (about 10 trades a season, measured, against an old ceiling of 4); several seeded phrasings per league headline; a service worker that keeps one build per session; four fixed colours removed that were unreadable in the light theme; a global reduce-motion rule; and an MCP server (npm run agent) that lets an agent run a franchise through the existing routes.
+Shipped this session: a club's winning or losing run is now derived from the results it has played, which brings four systems to life that read a streak nothing ever wrote (streak headlines, the angry or confident podium, the locker-room crisis event and its resolution); podium and front-office quotes that state only facts the game supplies; a game archive that keeps a whole season so Week 1 box scores survive to the Super Bowl; a built sitemap with clean addresses and no data files; a manifest id; a 12-step breakpoint scale; and a game page with no style attributes.
 
-Exact application 2754047c361308b7ffbf0e8c30ea2f516d78423b, artifact 3d2e19b51fdb0399707586e2f3279ad0251412430bf2dc4e19e0a6aaa52f1d2a, is verified on independent staging and production; the backend reports the same source. Health remains yellow and public-unlaunched: email delivery, founder approval and the lifecycle step are founder-run and unchanged.
+Measured and not changed: career calibration. A hosted 24-season run showed the season figures are on target by construction (a season-end step rescales each starter to the target average) and that interceptions fall off a cliff with passer quality. A one-line lever is held on local branch trial/int-base; it was not landed because its before/after run could not be made.
 
-Prior session narrative retained verbatim in context/archive/CURRENT_STATE_BEFORE_S137.md.
+Exact application d6df6dc473ae70c38bda1b57b4d7b16731676eb0, artifact 15ef4b88d8938d05ed0d8176d4c7b54793f159004b5db02fe5a25ac614d2a990, is verified on independent staging and production; the backend reports the same source. Health remains yellow and public-unlaunched: email delivery, founder approval and the lifecycle step are founder-run and unchanged.
+
+Prior session narrative retained verbatim in context/archive/CURRENT_STATE_BEFORE_S138.md.

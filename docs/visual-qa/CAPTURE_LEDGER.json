@@ -38775,6 +38775,1056 @@
       "bytes": 173493,
       "session": 137
     },
+    "s138-desktop-advisor-dark.png": {
+      "sha256": "dca6c426984add309b67595a88c2e10f92a3cfd174bb83522ca117acd939711f",
+      "bytes": 687509,
+      "session": 138
+    },
+    "s138-desktop-advisor-light.png": {
+      "sha256": "3d85096a44c33057b3ddddd27d20368e1727b37e00fdb9aaae9b3ebbc7888c71",
+      "bytes": 578825,
+      "session": 138
+    },
+    "s138-desktop-agent-negotiation-dark.png": {
+      "sha256": "03fd2055983752f85d37511bdd63c592f290b00058aa20aca83d0b5266a85e1e",
+      "bytes": 281227,
+      "session": 138
+    },
+    "s138-desktop-agent-negotiation-light.png": {
+      "sha256": "b8543cc01c46c9ea2db0683a42cd9c1721a549892dc5b599d4dc4abb727772b1",
+      "bytes": 302950,
+      "session": 138
+    },
+    "s138-desktop-architect-cut-dark.png": {
+      "sha256": "c0d3dab9ed665b9d2c1b9aa0f38d4daa9f277050eb30c2195d4439391d956ecf",
+      "bytes": 200014,
+      "session": 138
+    },
+    "s138-desktop-architect-cut-light.png": {
+      "sha256": "aec42938476228e5494d4f92ecf297a9bc60f95128a8bc429c304e5f4c1381cf",
+      "bytes": 256260,
+      "session": 138
+    },
+    "s138-desktop-architect-objective-dark.png": {
+      "sha256": "c7aaa0e19f17bdb55ea7ca6e1b3d2933a3daa4b0fda4839c39c5347c130265db",
+      "bytes": 15851,
+      "session": 138
+    },
+    "s138-desktop-architect-objective-light.png": {
+      "sha256": "0e7e62bc115a89f1761a8a4b65ba7e5e78bbd83b855a3a53919e056ba5ff60f3",
+      "bytes": 15692,
+      "session": 138
+    },
+    "s138-desktop-architect-signature-dark.png": {
+      "sha256": "8153bcf1381f4aff5dcd391cee11c15c894b50116863fde716713c3d004facad",
+      "bytes": 179163,
+      "session": 138
+    },
+    "s138-desktop-architect-signature-light.png": {
+      "sha256": "a99b302635ae3c29fd90d5ea4e3305995c5391590f9b021b89580fc821e72795",
+      "bytes": 168053,
+      "session": 138
+    },
+    "s138-desktop-cap-pressure-dark.png": {
+      "sha256": "2eb6ca01b5e543d39129f290b2ff05354311ec1354444b3f8b8dcdf9e6ae33c8",
+      "bytes": 27209,
+      "session": 138
+    },
+    "s138-desktop-cap-pressure-light.png": {
+      "sha256": "fceca27f2c1f714f64ba893f8506b07d6d2793d8ace92824e962c4bca377fded",
+      "bytes": 24353,
+      "session": 138
+    },
+    "s138-desktop-co-gm-brief-dark.png": {
+      "sha256": "4b2a353a40bde84929f10a9eadd4fb41dafbec3004dc45a0448226886cf258b5",
+      "bytes": 38388,
+      "session": 138
+    },
+    "s138-desktop-co-gm-brief-light.png": {
+      "sha256": "769d2f0995776719fe2ab9511c1c58da3cb582ddedf687ba34a90f2ec71dc435",
+      "bytes": 35878,
+      "session": 138
+    },
+    "s138-desktop-decision-archive-dark.png": {
+      "sha256": "ec4a2d6b4ebcb3c89cdc629e183ccafbda16c456253bb4f46c2ab45e3cd6d3d0",
+      "bytes": 32263,
+      "session": 138
+    },
+    "s138-desktop-decision-archive-light.png": {
+      "sha256": "94d79a59ea6acb7e7650970ac0dc8db3783adb28ffde5851767ff480e398a2ad",
+      "bytes": 32140,
+      "session": 138
+    },
+    "s138-desktop-draft-trade-review-dark.png": {
+      "sha256": "9be4d415e93de24ddddff5d5b7e9ca04fce37b89ee744ebdf0ace4aac6b34a59",
+      "bytes": 63419,
+      "session": 138
+    },
+    "s138-desktop-draft-trade-review-light.png": {
+      "sha256": "69deadd2c8e3a1b9bf6d4599fccc36cfecf593c02c2c1f4d5bce9acfee897459",
+      "bytes": 55112,
+      "session": 138
+    },
+    "s138-desktop-dynasty-timeline-dark.png": {
+      "sha256": "d00e25db872020e89925ada30c3bcbcd8cf3088b1e622190a6b33eac01e200dd",
+      "bytes": 353990,
+      "session": 138
+    },
+    "s138-desktop-dynasty-timeline-light.png": {
+      "sha256": "a65b06930c4fc4e024e15988dcfa9cf3957724090c3395d0b05b124c0fda2dc5",
+      "bytes": 277060,
+      "session": 138
+    },
+    "s138-desktop-exact-command-center-dark.png": {
+      "sha256": "1b11b6c75f37f4c49bd4f41c1a275a27ac5c4c9a32afab92f2e7da77e6dd2d3c",
+      "bytes": 70796,
+      "session": 138
+    },
+    "s138-desktop-exact-command-center-light.png": {
+      "sha256": "85d54717207000d0b7417c7535f8143e202c5f002d1740bcb58209a49d334bd0",
+      "bytes": 78785,
+      "session": 138
+    },
+    "s138-desktop-exact-command-target-dark.png": {
+      "sha256": "dd19c00c274cd7b72bcaaf9ee6fec5fcce2b4275b1bae7526cb04d97ba94f6ec",
+      "bytes": 62734,
+      "session": 138
+    },
+    "s138-desktop-exact-command-target-light.png": {
+      "sha256": "c355801ce0300fe9009191dddd0487e40d771858dcaee113d20d482d28845068",
+      "bytes": 47214,
+      "session": 138
+    },
+    "s138-desktop-facility-capital-dark.png": {
+      "sha256": "8ce5e91f81512ffaeef527f1c5eeb964724cf7793f02db73a80926223dd7228a",
+      "bytes": 61960,
+      "session": 138
+    },
+    "s138-desktop-facility-capital-light.png": {
+      "sha256": "6888ddef507e8bfa1f7de438710518e647d8c3bfe8a43433293db3657acc7ee1",
+      "bytes": 52154,
+      "session": 138
+    },
+    "s138-desktop-first-debrief-dark.png": {
+      "sha256": "19f0828c6afb8d36ece3ec0074030704fccb62a51b1b2d133927bcc37f681b74",
+      "bytes": 230961,
+      "session": 138
+    },
+    "s138-desktop-first-debrief-light.png": {
+      "sha256": "c06214b1d5a98f18df2ab68ad1bd70fd6996a1f5b94636dd7a15b9a2faf028b3",
+      "bytes": 296865,
+      "session": 138
+    },
+    "s138-desktop-franchise-legends-dark.png": {
+      "sha256": "061ab141cde3af0b33c9c6ae72580951e4d41df3adc5ad92eca4fb41939b37a6",
+      "bytes": 40062,
+      "session": 138
+    },
+    "s138-desktop-franchise-legends-light.png": {
+      "sha256": "3f8f898a1dbe87acf90214d719baddb18e027757177a3208df081d311fdb0fc5",
+      "bytes": 32282,
+      "session": 138
+    },
+    "s138-desktop-game-depth-dark.png": {
+      "sha256": "c6207c3e70bbc193d8577d2ae5d3b916e77d7ae8e4e45aa67f44074e0012d20e",
+      "bytes": 733814,
+      "session": 138
+    },
+    "s138-desktop-game-depth-light.png": {
+      "sha256": "d4e3fb194022081b1be0cc4eea719500ce901cba0c8960dfc57b1f5cfbf79cbd",
+      "bytes": 611730,
+      "session": 138
+    },
+    "s138-desktop-game-dialog-dark.png": {
+      "sha256": "9c5539a3c729d932fa649897c2c394cc14de5142cd043dcf9de312d402821cac",
+      "bytes": 647644,
+      "session": 138
+    },
+    "s138-desktop-game-dialog-light.png": {
+      "sha256": "610bf08ceacf8946afbb257090b5c6fd1449514b9bce210c530a74a6f8f52fe8",
+      "bytes": 691752,
+      "session": 138
+    },
+    "s138-desktop-game-league-dark.png": {
+      "sha256": "4d1479bafb7c8c5fc92e315e1d55c41154400cacdae86add69127e06d45aa43c",
+      "bytes": 844535,
+      "session": 138
+    },
+    "s138-desktop-game-league-light.png": {
+      "sha256": "2f1019789a4440d56cbcedb3c9966a912374dcdc7f9b6cd3b69ab8dbc79051a3",
+      "bytes": 760516,
+      "session": 138
+    },
+    "s138-desktop-game-overview-dark.png": {
+      "sha256": "a45f05995c60158d19f1228a303ad490aba189c1f4c23769247e059c21795d55",
+      "bytes": 1569289,
+      "session": 138
+    },
+    "s138-desktop-game-overview-light.png": {
+      "sha256": "4a15aa9fa90be1f4a58ba01b3859abe2b09d2f2ab3344d41167ed0d2ce72a280",
+      "bytes": 1308842,
+      "session": 138
+    },
+    "s138-desktop-game-roster-dark.png": {
+      "sha256": "2c689fb2ac507e9396ddb2683ba253a3a1e1e70887dd868b8d8c59af7b375ebd",
+      "bytes": 1560575,
+      "session": 138
+    },
+    "s138-desktop-game-roster-light.png": {
+      "sha256": "2e43de47afb8033657fe277ab53045578d01a4f3ae7a271fae45df02ebf077af",
+      "bytes": 1342782,
+      "session": 138
+    },
+    "s138-desktop-game-trades-dark.png": {
+      "sha256": "3a74e04a163d88152d5511a508fdb22905d50d07e077e91e1412b9c5bae93451",
+      "bytes": 1557317,
+      "session": 138
+    },
+    "s138-desktop-game-trades-light.png": {
+      "sha256": "92283d1c11103a84291395123f9ea5763fd55185a6980f4812840ac0a2a1ffdb",
+      "bytes": 1309473,
+      "session": 138
+    },
+    "s138-desktop-gist-authentication-dark.png": {
+      "sha256": "3cfcbd4823b1d5cde5f8cc75f74589ce9a0b8745211085082140e65a4c364cb7",
+      "bytes": 69323,
+      "session": 138
+    },
+    "s138-desktop-gist-authentication-light.png": {
+      "sha256": "dd6bbac9f8c3513f1744954e164be3d91e7eb8a036b76d800005f4232bd01831",
+      "bytes": 60352,
+      "session": 138
+    },
+    "s138-desktop-gm-persona-dark.png": {
+      "sha256": "5aba7d84c1617198e2dbcc385106517c0ce5aa2f9730e554fdaeae5d4ad1083d",
+      "bytes": 36164,
+      "session": 138
+    },
+    "s138-desktop-gm-persona-light.png": {
+      "sha256": "9a193c7c319f1410c3cf6ba688d7938306be224e21029ca7069d18864194e83c",
+      "bytes": 37277,
+      "session": 138
+    },
+    "s138-desktop-guide-modal-dark.png": {
+      "sha256": "83f91febed3aa7b41de2ba3fe7fdcb356e6c0e3b5dee0f486d25e10d4f960d60",
+      "bytes": 144243,
+      "session": 138
+    },
+    "s138-desktop-guide-modal-light.png": {
+      "sha256": "a4452848343d4790fac49302b597160c8cfa5454ec54786159a009f946096e9c",
+      "bytes": 101084,
+      "session": 138
+    },
+    "s138-desktop-hof-ceremony-dark.png": {
+      "sha256": "db1edaed9ed143bce0a8b6e49e7afab63f67880faf6c99990277e4ad400742c9",
+      "bytes": 363483,
+      "session": 138
+    },
+    "s138-desktop-hof-ceremony-light.png": {
+      "sha256": "867a27342bc30f563def4a9718219e0064f29012ab5016ba1c2dbce6536f6092",
+      "bytes": 445636,
+      "session": 138
+    },
+    "s138-desktop-moment-card-dark.png": {
+      "sha256": "d00e25db872020e89925ada30c3bcbcd8cf3088b1e622190a6b33eac01e200dd",
+      "bytes": 353990,
+      "session": 138
+    },
+    "s138-desktop-moment-card-light.png": {
+      "sha256": "a65b06930c4fc4e024e15988dcfa9cf3957724090c3395d0b05b124c0fda2dc5",
+      "bytes": 277060,
+      "session": 138
+    },
+    "s138-desktop-prediction-receipt-dark.png": {
+      "sha256": "9a1039025dbaa3e37203af090f911fa2823aeff526e91c63222f7604180640ac",
+      "bytes": 18040,
+      "session": 138
+    },
+    "s138-desktop-prediction-receipt-light.png": {
+      "sha256": "b8dd5831beb68ed61514356897479be974d569dafeef8dc39f7b78fb2ec2a5ec",
+      "bytes": 18639,
+      "session": 138
+    },
+    "s138-desktop-return-digest-dark.png": {
+      "sha256": "698cd3363700e1877ded7362fec99f279d75458e7954acd4321199d7e2f5b776",
+      "bytes": 404433,
+      "session": 138
+    },
+    "s138-desktop-return-digest-light.png": {
+      "sha256": "401024655d22eb54a147dea9f368cfc8858ddc5fd0c9e5f2449b09bcb0d3dbb3",
+      "bytes": 519050,
+      "session": 138
+    },
+    "s138-desktop-rival-coaching-dark.png": {
+      "sha256": "018e10e43a4e15ce73e7397ba81347a6372753d1999c510528ea6fc65dfaf939",
+      "bytes": 5909,
+      "session": 138
+    },
+    "s138-desktop-rival-coaching-light.png": {
+      "sha256": "4ad6fcceb9770e44f94f6643a57efcad1ba9159a0e7b11524e0a83e3ae3692ae",
+      "bytes": 5175,
+      "session": 138
+    },
+    "s138-desktop-room-watch-dark.png": {
+      "sha256": "2580155dddb6ce4cd0808e1e33a8b0d5cc90e1841bae47baa7fa19f0795574d0",
+      "bytes": 43308,
+      "session": 138
+    },
+    "s138-desktop-room-watch-light.png": {
+      "sha256": "630ed4fb35915879a60209b3b40a0145eabffc8cbfddeb3ef60882b5c187874d",
+      "bytes": 42165,
+      "session": 138
+    },
+    "s138-desktop-sim-watch-reel-dark.png": {
+      "sha256": "8cc33cced9b583e43640e7064e834f5b2aa2c8c86b9949a1a70207e32dee13f0",
+      "bytes": 48763,
+      "session": 138
+    },
+    "s138-desktop-sim-watch-reel-light.png": {
+      "sha256": "e4ddcd151bf22bec4a21fd0e5211ba77d695230772e29c753dad5d343840dc65",
+      "bytes": 51937,
+      "session": 138
+    },
+    "s138-desktop-trophy-road-dark.png": {
+      "sha256": "e7dc17cd706edfaaddf641dc5aac06301e1123c34d4157763bb2f05143e7d33f",
+      "bytes": 28781,
+      "session": 138
+    },
+    "s138-desktop-trophy-road-light.png": {
+      "sha256": "87bd6bd2781fa0fa8f86b0df9bb22bc4daf729da0d45ecf71a53b6183d41d1f0",
+      "bytes": 27669,
+      "session": 138
+    },
+    "s138-desktop-tutorial-first-call-dark.png": {
+      "sha256": "37287850c97c069fcd00370489661a4e225202f13bc141d541f166e041d63df2",
+      "bytes": 331927,
+      "session": 138
+    },
+    "s138-desktop-tutorial-first-call-light.png": {
+      "sha256": "e1b0d816c207b9501510442d399f252119c5796689ad9debfedd3490c5a46f06",
+      "bytes": 390935,
+      "session": 138
+    },
+    "s138-desktop-tutorial-identity-dark.png": {
+      "sha256": "405a3f71633cdd63d84bbeb08cf1b8b37906a37f29092b43a8d6c4981b4eb00f",
+      "bytes": 331604,
+      "session": 138
+    },
+    "s138-desktop-tutorial-identity-light.png": {
+      "sha256": "d702ca48132fd9d7e4132c4053b6d5484bd3abbad732b8e0f61edb568a87f400",
+      "bytes": 389777,
+      "session": 138
+    },
+    "s138-desktop-tutorial-pressure-dark.png": {
+      "sha256": "b32c58aab059bcb083f30cf2e19cbb1e328ba6a4b4a28aaff2c8a16477dfa1eb",
+      "bytes": 331799,
+      "session": 138
+    },
+    "s138-desktop-tutorial-pressure-light.png": {
+      "sha256": "0761b9aa99d4f8455562a380d36ce64c8d717d68c84c585c5e13498fd93e46bd",
+      "bytes": 390059,
+      "session": 138
+    },
+    "s138-desktop-tutorial-receipt-dark.png": {
+      "sha256": "5862227758f55a07ee195f3bf6276f9335aade354c12b816bfc1c5c83d321f74",
+      "bytes": 376579,
+      "session": 138
+    },
+    "s138-desktop-tutorial-receipt-light.png": {
+      "sha256": "8a1416cfd61c5e5cef63cf1763bb6247bef7a1cd8ade23e2c3b777778a0a7eb9",
+      "bytes": 327285,
+      "session": 138
+    },
+    "s138-desktop-tutorial-skip-dark.png": {
+      "sha256": "f5bd1fab389a51610a2d0a6678be80682951fa837b4b7955c4fe55bd72cbedba",
+      "bytes": 332589,
+      "session": 138
+    },
+    "s138-desktop-tutorial-skip-light.png": {
+      "sha256": "f2da95f4664cb8dbcadf0d041f929f401ea5e4f474588c352a51308ad9cb0112",
+      "bytes": 389334,
+      "session": 138
+    },
+    "s138-desktop-waiver-identity-dark.png": {
+      "sha256": "efda561be8021f4c1c7158d1de9109ea68159d2de694f47f5ea9efb72822395e",
+      "bytes": 8643,
+      "session": 138
+    },
+    "s138-desktop-waiver-identity-light.png": {
+      "sha256": "8f86d576b3a96baf4550c4e1c20f835b0b01fc85ead7fc79b840ee885871351f",
+      "bytes": 7489,
+      "session": 138
+    },
+    "s138-mobile-advisor-dark.png": {
+      "sha256": "a6ed14182dbae41037f1500926a38c95da50fd97282f806e489975944e66c65f",
+      "bytes": 145738,
+      "session": 138
+    },
+    "s138-mobile-advisor-light.png": {
+      "sha256": "82b5891d88aeb91eea0bd9299ff7332337ce9a90060231fc3aad5aad98604e3e",
+      "bytes": 138745,
+      "session": 138
+    },
+    "s138-mobile-agent-negotiation-dark.png": {
+      "sha256": "c2ea25a0daff29d0b5ca1a9e96dc773f332ebdd52d38d4652b844bde5616890b",
+      "bytes": 117043,
+      "session": 138
+    },
+    "s138-mobile-agent-negotiation-light.png": {
+      "sha256": "a6ebb792d93db763a77ca7d05d0f5a7d8a2e56ba6aa4bf767eb1877d79154d38",
+      "bytes": 121428,
+      "session": 138
+    },
+    "s138-mobile-architect-cut-dark.png": {
+      "sha256": "b37d3e22c525105832309032a6342d2da75090e1f551644732392bd0127da095",
+      "bytes": 171578,
+      "session": 138
+    },
+    "s138-mobile-architect-cut-light.png": {
+      "sha256": "ebd276a861c6138f91f7f05a9f14b876d72dedd8d435bec25ca88ded26b14bc0",
+      "bytes": 205711,
+      "session": 138
+    },
+    "s138-mobile-architect-objective-dark.png": {
+      "sha256": "5de691aa68b60d797b9ae51c13a034d6c878e405024aa25e316089a7a8041662",
+      "bytes": 29763,
+      "session": 138
+    },
+    "s138-mobile-architect-objective-light.png": {
+      "sha256": "60c3ffd5bf46073070295a2cc7641b0f79fe91ace69c75c6573fe5ba6b6a516a",
+      "bytes": 30921,
+      "session": 138
+    },
+    "s138-mobile-architect-signature-dark.png": {
+      "sha256": "8a44738d3c311345171ba9e467ab96a843628bf84fa8a7c58f4a6af82ad03b28",
+      "bytes": 116703,
+      "session": 138
+    },
+    "s138-mobile-architect-signature-light.png": {
+      "sha256": "b5b0dc1e9ddd521ef011dbfb1483ab4a35b70cc26e30155d8237cee7ddba6e72",
+      "bytes": 109527,
+      "session": 138
+    },
+    "s138-mobile-cap-pressure-dark.png": {
+      "sha256": "5d6cef194396356f36b947c2dd46d9f9ad0d62f00b5db2045bbb66136ccf4f0b",
+      "bytes": 34899,
+      "session": 138
+    },
+    "s138-mobile-cap-pressure-light.png": {
+      "sha256": "d7eac85067e59a7af9c35f837a29393d53118bc37890942c21a3540f028f0791",
+      "bytes": 28291,
+      "session": 138
+    },
+    "s138-mobile-co-gm-brief-dark.png": {
+      "sha256": "7f74ecc5288a8ddf1355876d7983b0c4d177daf6a67860a14cb4190caf81ea09",
+      "bytes": 43061,
+      "session": 138
+    },
+    "s138-mobile-co-gm-brief-light.png": {
+      "sha256": "572ccd6fcd2d4c37fad55e0ea1d2824b404cb63e8bae4c6585d7274b9f092516",
+      "bytes": 41265,
+      "session": 138
+    },
+    "s138-mobile-decision-archive-dark.png": {
+      "sha256": "45ff0c59cab6f3f174944e9b332139472e3be307a2cd7393edec21962f6b6e99",
+      "bytes": 37126,
+      "session": 138
+    },
+    "s138-mobile-decision-archive-light.png": {
+      "sha256": "894ea1ef6d793193f87781063be91a325edf599a2e5fed676c179933b474053f",
+      "bytes": 35556,
+      "session": 138
+    },
+    "s138-mobile-draft-trade-review-dark.png": {
+      "sha256": "8bbe95cebb486e03c714b4b633145c9dbefe871252f8af5616afcc1ef1475e8e",
+      "bytes": 75837,
+      "session": 138
+    },
+    "s138-mobile-draft-trade-review-light.png": {
+      "sha256": "1b6853fad389915db4db2182be08cf187a76f9ff42623b0379a91dd190f82ecd",
+      "bytes": 71501,
+      "session": 138
+    },
+    "s138-mobile-dynasty-timeline-dark.png": {
+      "sha256": "e4fc600a40f5552b5c7d9825f6a538057df139a1954a15588f919b4311b98efd",
+      "bytes": 124573,
+      "session": 138
+    },
+    "s138-mobile-dynasty-timeline-light.png": {
+      "sha256": "ab7526d36423231fa44d5682b20e08707bb11bab28f7538b57082da81221f7e3",
+      "bytes": 117780,
+      "session": 138
+    },
+    "s138-mobile-exact-command-center-dark.png": {
+      "sha256": "8cb3764eeebb89a6757871e1f23e22ebf68463548dcfad67d9b60ce26a3fe26a",
+      "bytes": 75466,
+      "session": 138
+    },
+    "s138-mobile-exact-command-center-light.png": {
+      "sha256": "3023f45a7729169a0cd24e402d09a9cf264a11bb9a4dac43a49918b7cb3ff1a2",
+      "bytes": 82631,
+      "session": 138
+    },
+    "s138-mobile-exact-command-target-dark.png": {
+      "sha256": "782c46fced4214b80eb57b6307ec1dc1c1c2c3c46d6aef87dac983ddae4bf39a",
+      "bytes": 64818,
+      "session": 138
+    },
+    "s138-mobile-exact-command-target-light.png": {
+      "sha256": "1188394974582ab13f3ed96b00b5a3bb634025e44f377da8a8ae5592dc692f5d",
+      "bytes": 50893,
+      "session": 138
+    },
+    "s138-mobile-facility-capital-dark.png": {
+      "sha256": "21daf2586991fe6371b8d455cde57ddb13b31e19ffaf2a7cdfe3cd82ca1700a0",
+      "bytes": 61099,
+      "session": 138
+    },
+    "s138-mobile-facility-capital-light.png": {
+      "sha256": "24440c126696f2b89472a529fbf861216ece2ff13748134239e26fc71e755a06",
+      "bytes": 55724,
+      "session": 138
+    },
+    "s138-mobile-first-debrief-dark.png": {
+      "sha256": "88d5b6292ed3d39302a03e4c2e64b9d814c17cd2a83249507713e950a6ec577d",
+      "bytes": 86791,
+      "session": 138
+    },
+    "s138-mobile-first-debrief-light.png": {
+      "sha256": "70d66022e15eacf1a0f89d00649f0a58be098778a49a397fd2aaa2bda10a7589",
+      "bytes": 86319,
+      "session": 138
+    },
+    "s138-mobile-franchise-legends-dark.png": {
+      "sha256": "5e50e86456874afe2a1e9417a352f0b17ec73d078b2a64fc9c908987c9117e12",
+      "bytes": 30501,
+      "session": 138
+    },
+    "s138-mobile-franchise-legends-light.png": {
+      "sha256": "4d0f629fac9358cfb69733ed64d91172fa6a73c8c41c770374750894c80ca2f2",
+      "bytes": 26348,
+      "session": 138
+    },
+    "s138-mobile-game-depth-dark.png": {
+      "sha256": "2f5b819d1731895a52b106623548c0c2c824964d53d9cdda3ea390cc855e4177",
+      "bytes": 283529,
+      "session": 138
+    },
+    "s138-mobile-game-depth-light.png": {
+      "sha256": "850e44712a73b500b8938f356d5ebe278c6321b2e42e2903d3c4e6b7622271ec",
+      "bytes": 262809,
+      "session": 138
+    },
+    "s138-mobile-game-dialog-dark.png": {
+      "sha256": "4350b9ddaba60b5520f281185f6eb84a8c06e36bdfb9091adfac7a06a321d680",
+      "bytes": 429830,
+      "session": 138
+    },
+    "s138-mobile-game-dialog-light.png": {
+      "sha256": "ef3704aea35380e03ac3b6ccc3ef2739e533edff686ef344687af514715bbd9d",
+      "bytes": 427942,
+      "session": 138
+    },
+    "s138-mobile-game-league-dark.png": {
+      "sha256": "0c7a53acf26af7ee756eee7513d7d356bd148b3406e792fdf69e5587385c8a13",
+      "bytes": 498503,
+      "session": 138
+    },
+    "s138-mobile-game-league-light.png": {
+      "sha256": "7f5f9e3497de72b95a7b81542c23a1e992583b83b736a1049e7bc0a6821aa176",
+      "bytes": 469342,
+      "session": 138
+    },
+    "s138-mobile-game-loop-dark.png": {
+      "sha256": "f9b4caf562e3ca7b4db9038a9a3c0c77df0e5415bd2f8ed40b6b56fbccb6830e",
+      "bytes": 413003,
+      "session": 138
+    },
+    "s138-mobile-game-loop-light.png": {
+      "sha256": "ba4fcc66360d98e112eea32088a65729c984ed63adc3b2ce8068c480adfad5c6",
+      "bytes": 418726,
+      "session": 138
+    },
+    "s138-mobile-game-overview-dark.png": {
+      "sha256": "eb009cdef3b2ea68e7b19f215f55aa14782c8aaf5c9d2eee8ce11cb34771da2e",
+      "bytes": 942766,
+      "session": 138
+    },
+    "s138-mobile-game-overview-light.png": {
+      "sha256": "008ee78d25e539c38827142e2d08a62c1ec5789dd710578bc5a9f5756dd4ddd3",
+      "bytes": 790621,
+      "session": 138
+    },
+    "s138-mobile-game-roster-dark.png": {
+      "sha256": "4c921d49ca8bd12d02cfbefa5817b140b4229af0a9fad16a3cdca5910b4ca3e5",
+      "bytes": 550004,
+      "session": 138
+    },
+    "s138-mobile-game-roster-light.png": {
+      "sha256": "ceb208b89c6aa63ce343a1b8defb6b5b875a3ba0b1e43c11f22e541b0e99f389",
+      "bytes": 505284,
+      "session": 138
+    },
+    "s138-mobile-game-trades-dark.png": {
+      "sha256": "3fc8ad68e4794a49929f874a7ba093f5b198a11196abd9b2635e7ed6fbed229a",
+      "bytes": 953142,
+      "session": 138
+    },
+    "s138-mobile-game-trades-light.png": {
+      "sha256": "a685ffeb42ebee539a23af6112f271ca5da135017382f369a57c9ac85f7317d9",
+      "bytes": 865138,
+      "session": 138
+    },
+    "s138-mobile-gist-authentication-dark.png": {
+      "sha256": "2e48ac302997b95b8f711b5ad392c769f70d6f03de4592195cfc4dee046a0ed3",
+      "bytes": 86476,
+      "session": 138
+    },
+    "s138-mobile-gist-authentication-light.png": {
+      "sha256": "b321d18a1301356d4d537423a42a730199cd944f4829f0879a86310bb4d9f0ac",
+      "bytes": 68829,
+      "session": 138
+    },
+    "s138-mobile-gm-persona-dark.png": {
+      "sha256": "065453aba12633e222f83a62f588da8a7a1ece3cb57152157fc112c6ea4d1e70",
+      "bytes": 33804,
+      "session": 138
+    },
+    "s138-mobile-gm-persona-light.png": {
+      "sha256": "7ff35fc3d832009469caa4954000dc2b8597ad8566144951ca0d395281bbb579",
+      "bytes": 34418,
+      "session": 138
+    },
+    "s138-mobile-guide-modal-dark.png": {
+      "sha256": "b81ee13f0aa9e949d6547e0599b376b837eaf231a356e3995c46a9544fe9c812",
+      "bytes": 129013,
+      "session": 138
+    },
+    "s138-mobile-guide-modal-light.png": {
+      "sha256": "be9b13a488dcae498a901f9ccefe47e667a2815a04e308353a42486a661a76f4",
+      "bytes": 87951,
+      "session": 138
+    },
+    "s138-mobile-hof-ceremony-dark.png": {
+      "sha256": "3cb289eb46b00463a0996571a01ba832e3c3351e47df3d6fbc1614bc5c19c726",
+      "bytes": 108837,
+      "session": 138
+    },
+    "s138-mobile-hof-ceremony-light.png": {
+      "sha256": "7341971c33d8a90d156364ad94d8c86bcbd598aaad5de3765d9e8f5474578e19",
+      "bytes": 126790,
+      "session": 138
+    },
+    "s138-mobile-moment-card-dark.png": {
+      "sha256": "0b6cfb766bac173829ed986e46890b82b1703542f04077c39fe0b2723942706b",
+      "bytes": 145817,
+      "session": 138
+    },
+    "s138-mobile-moment-card-light.png": {
+      "sha256": "ab7526d36423231fa44d5682b20e08707bb11bab28f7538b57082da81221f7e3",
+      "bytes": 117780,
+      "session": 138
+    },
+    "s138-mobile-nav-drawer-dark.png": {
+      "sha256": "99589f63ead51c3c0c7639199eac5e00e6e5f2495897f79331ab9bc3fa50bed7",
+      "bytes": 110276,
+      "session": 138
+    },
+    "s138-mobile-nav-drawer-light.png": {
+      "sha256": "845b6aa59ffa42a3cfc56f65519fcf857aadf962bd92ad0d7726ad3897f5febb",
+      "bytes": 68936,
+      "session": 138
+    },
+    "s138-mobile-prediction-receipt-dark.png": {
+      "sha256": "3f2c43f659ea27a44b1d601ef75ff2c5065c3e523de6d7ea39fb0987994dbce2",
+      "bytes": 18317,
+      "session": 138
+    },
+    "s138-mobile-prediction-receipt-light.png": {
+      "sha256": "df8a1f902bac6f3311459caf5b5190131d78988aaae3701bcbc4fafa427f2199",
+      "bytes": 18763,
+      "session": 138
+    },
+    "s138-mobile-return-digest-dark.png": {
+      "sha256": "3e438bc318ffb06ed4552f0b330794a36aff361e64c4193c15bba9bc6a98c1db",
+      "bytes": 103291,
+      "session": 138
+    },
+    "s138-mobile-return-digest-light.png": {
+      "sha256": "5c39982a62ab10537b353a2a6a6ca873fb5c72d111752103de58d3458340bd8b",
+      "bytes": 136335,
+      "session": 138
+    },
+    "s138-mobile-rival-coaching-dark.png": {
+      "sha256": "a21244bfb76c272c2ad4632e5e37c8b81e0502f6aa0e31700b34193570b1af4e",
+      "bytes": 6436,
+      "session": 138
+    },
+    "s138-mobile-rival-coaching-light.png": {
+      "sha256": "b05ea4463e2ed23752136b1a270eafa6d9e484e815367c24113219926384fa50",
+      "bytes": 5151,
+      "session": 138
+    },
+    "s138-mobile-room-watch-dark.png": {
+      "sha256": "f77ab1ec5fe74902a8a44266ac7e822b9b6f94f6db1fd24bb73d510fb53e399c",
+      "bytes": 61584,
+      "session": 138
+    },
+    "s138-mobile-room-watch-light.png": {
+      "sha256": "5df72568e0eac79957fd7ae80fdf5feefeddb92e29265ee9dd9ad890ef16ad42",
+      "bytes": 58252,
+      "session": 138
+    },
+    "s138-mobile-sim-watch-reel-dark.png": {
+      "sha256": "fe8060201efe3d35989b8a72be379293c7090b991e9245207fbb05253c5b9673",
+      "bytes": 50246,
+      "session": 138
+    },
+    "s138-mobile-sim-watch-reel-light.png": {
+      "sha256": "526cc464a39ac67e1fba3521127121a2f32c44a15d9732ae8a41ddb0799ed1a3",
+      "bytes": 53459,
+      "session": 138
+    },
+    "s138-mobile-trophy-road-dark.png": {
+      "sha256": "209afda9e00a681de0138930a4c9ef94d9d4043d9f260b83196b85937850951c",
+      "bytes": 32218,
+      "session": 138
+    },
+    "s138-mobile-trophy-road-light.png": {
+      "sha256": "4b9a94490d5e2242f6864247cd45ae11843ff29bc631842160939690eeb7c4d0",
+      "bytes": 31763,
+      "session": 138
+    },
+    "s138-mobile-tutorial-first-call-dark.png": {
+      "sha256": "08bdda63902c1800d5330cbe5b4907008e5f96fc1732cd34a120b32c83cc46f1",
+      "bytes": 117408,
+      "session": 138
+    },
+    "s138-mobile-tutorial-first-call-light.png": {
+      "sha256": "fd5e38ba2419c60f4ef7d370d680bd97d6b10adf3c2a9a182d6fb3fd36d41540",
+      "bytes": 109942,
+      "session": 138
+    },
+    "s138-mobile-tutorial-identity-dark.png": {
+      "sha256": "dac5783c1c1a19eb8645edd848824f0d6d341b27cea27f7ef51f2d6cc45dfba6",
+      "bytes": 116346,
+      "session": 138
+    },
+    "s138-mobile-tutorial-identity-light.png": {
+      "sha256": "ef7c495dff2f23d3dd56c09102483c71b674f82c59b735d6ca5a407feed01afc",
+      "bytes": 108773,
+      "session": 138
+    },
+    "s138-mobile-tutorial-pressure-dark.png": {
+      "sha256": "b85f16b8a41aecf83b34591db8cd3281c685edd0d6cf3c03bafa2a161accf9c2",
+      "bytes": 113879,
+      "session": 138
+    },
+    "s138-mobile-tutorial-pressure-light.png": {
+      "sha256": "ebc4a62a903d59a3365633d328edbf5248a3bbd68f9e64ffa311dfe775c0634c",
+      "bytes": 110120,
+      "session": 138
+    },
+    "s138-mobile-tutorial-receipt-dark.png": {
+      "sha256": "70cc86d44d5c37db55485921112f4dd8a88169d7fa8e80de9ed2bd7e210c8ad1",
+      "bytes": 183049,
+      "session": 138
+    },
+    "s138-mobile-tutorial-receipt-light.png": {
+      "sha256": "62e2f3a6fc7e4bb73f676d38833cee04ea4094fff91bd6bba8bdb9409b79679e",
+      "bytes": 194678,
+      "session": 138
+    },
+    "s138-mobile-tutorial-skip-dark.png": {
+      "sha256": "0e035625d94b2b1777241d4777658cb6c70d6a6854fc5eaa8681c056adea24c8",
+      "bytes": 111010,
+      "session": 138
+    },
+    "s138-mobile-tutorial-skip-light.png": {
+      "sha256": "1d8e05d4e5b274e897bf96d84b5b26fb80d8c0ce440db0d7318a464dc0bdadaf",
+      "bytes": 106404,
+      "session": 138
+    },
+    "s138-mobile-waiver-identity-dark.png": {
+      "sha256": "0fbd9cd4fe003d6228b4e389170cc6fbb37b897e682f3ca2108935904d8ce0f2",
+      "bytes": 7680,
+      "session": 138
+    },
+    "s138-mobile-waiver-identity-light.png": {
+      "sha256": "c086b5fca209e62ca9dd85e4f780a53e30d18ac3252cdf81ebf9fa00b33ba54f",
+      "bytes": 7061,
+      "session": 138
+    },
+    "s138-public-desktop-dark-about.png": {
+      "sha256": "65e0e7f9e583d57fe0323ad37159cf2c14241db0581f061ea9c4f52a0c0aa539",
+      "bytes": 1069178,
+      "session": 138
+    },
+    "s138-public-desktop-dark-faq.png": {
+      "sha256": "521fabc7c6502380f7976a1ca1aeaac0b7966ccfbb22c5efaa567f162f1d4d44",
+      "bytes": 656815,
+      "session": 138
+    },
+    "s138-public-desktop-dark-features.png": {
+      "sha256": "299aacfd6e3d53c99e7dc4c0e7a7fbf0f6a9cfc4c5ec55a88297e5c8c6828b91",
+      "bytes": 3014332,
+      "session": 138
+    },
+    "s138-public-desktop-dark-guides.png": {
+      "sha256": "847f662cbf5d4b2f43f63840ab329621c9c962a8a88bdf9a81297261b57c3627",
+      "bytes": 1874126,
+      "session": 138
+    },
+    "s138-public-desktop-dark-help.png": {
+      "sha256": "c034f7734761c3b3ac55c63799090ed42ea5f0cc9cc71af6c7422753ec2a17a1",
+      "bytes": 752809,
+      "session": 138
+    },
+    "s138-public-desktop-dark-index.png": {
+      "sha256": "2e9b60a7141b3e20b78558e975134710f9acffd7ed7ada1c28c4f0df9db80a1b",
+      "bytes": 2231647,
+      "session": 138
+    },
+    "s138-public-desktop-dark-media.png": {
+      "sha256": "3f042bf971bccef836f133eb2ad9edb8f18c01aab37b081b3361a140b81f2bcd",
+      "bytes": 3352984,
+      "session": 138
+    },
+    "s138-public-desktop-dark-privacy.png": {
+      "sha256": "73248e12841a8b6f5a1c11732bcdcbdabd4692373e69bfdd50505b418337da19",
+      "bytes": 1279881,
+      "session": 138
+    },
+    "s138-public-desktop-dark-simulation.png": {
+      "sha256": "f05bbb5abf654df921e0ebff4f4aa3b20055047458107b257ceed81a015e67b4",
+      "bytes": 1219382,
+      "session": 138
+    },
+    "s138-public-desktop-dark-stats.png": {
+      "sha256": "e9189ed9bcf8f7e52c05eef3450781f195537b93ee0a51c6485c73e2145a10da",
+      "bytes": 1023391,
+      "session": 138
+    },
+    "s138-public-desktop-dark-status-archive.png": {
+      "sha256": "90cf522ffbdc994bb25f7a89987ca4b3785c4c1ca75d410fb95bf508ec9bb494",
+      "bytes": 4069679,
+      "session": 138
+    },
+    "s138-public-desktop-dark-status.png": {
+      "sha256": "30ac06d2de3d67fd2833b3391b9b446382abb54d191a8481569cf2da82fc64db",
+      "bytes": 1202064,
+      "session": 138
+    },
+    "s138-public-desktop-dark-terms.png": {
+      "sha256": "dedba1ed2fd00fda06497bb33d00fba3bc8148d6e459adaf138098f7f7175cc0",
+      "bytes": 778901,
+      "session": 138
+    },
+    "s138-public-desktop-light-about.png": {
+      "sha256": "21c3058e7b6e7a80a3dd96da9a21c41bb762299fef316589ab7bc94576e856d2",
+      "bytes": 1012088,
+      "session": 138
+    },
+    "s138-public-desktop-light-faq.png": {
+      "sha256": "e8eb8090a2b0d156da635b758bd17b3faee942138730f9e38ffadfc501366b85",
+      "bytes": 579272,
+      "session": 138
+    },
+    "s138-public-desktop-light-features.png": {
+      "sha256": "40406a6051beb069834fe20f71156ac3a575b293e49d4332b5f449c87a157acb",
+      "bytes": 2909755,
+      "session": 138
+    },
+    "s138-public-desktop-light-guides.png": {
+      "sha256": "7e3c26206d5a5e8f54defe3d3473b2268ee07a68153ab080dc1c62aab0304ed8",
+      "bytes": 1854003,
+      "session": 138
+    },
+    "s138-public-desktop-light-help.png": {
+      "sha256": "8ea6d351a812eff078d243b3044f4a4908121067f540f907c96d6a5c9ee03160",
+      "bytes": 729772,
+      "session": 138
+    },
+    "s138-public-desktop-light-index.png": {
+      "sha256": "70dabcade5481f0e4017e09ba049d940a6214a148f5e7c7252f8dd4caacec9d7",
+      "bytes": 2094888,
+      "session": 138
+    },
+    "s138-public-desktop-light-media.png": {
+      "sha256": "6b9c61f79035821fb36ec86ab64556ca71925105514fb0811f7b05e407477faf",
+      "bytes": 3118810,
+      "session": 138
+    },
+    "s138-public-desktop-light-privacy.png": {
+      "sha256": "8a1968c1202802294a14e68a91c5fcad216a6f9e0fe4b406bf4291ca60cef04c",
+      "bytes": 1202729,
+      "session": 138
+    },
+    "s138-public-desktop-light-simulation.png": {
+      "sha256": "34858df6f109492d3fe0a737cc31d369bc88cca08ee832f06163636dae0d5cd4",
+      "bytes": 1214225,
+      "session": 138
+    },
+    "s138-public-desktop-light-stats.png": {
+      "sha256": "baa6fd401fe89f16294ab371eee64002c703a68673d5e857ac0a3474d03b0348",
+      "bytes": 974198,
+      "session": 138
+    },
+    "s138-public-desktop-light-status-archive.png": {
+      "sha256": "8467e7267d1c9b9ec2b9f5939a424c715c362d5c83acc24b551909eb21f7b0a4",
+      "bytes": 4033812,
+      "session": 138
+    },
+    "s138-public-desktop-light-status.png": {
+      "sha256": "b0c7ca17b41d8995a03993ab15ea4ddc5fcc1cba27d1e4fdb3620a382b568267",
+      "bytes": 1119460,
+      "session": 138
+    },
+    "s138-public-desktop-light-terms.png": {
+      "sha256": "6a82d85424cc325d8887019754c25f595aca0480afc39d56da4bdbeacb11bec6",
+      "bytes": 703302,
+      "session": 138
+    },
+    "s138-public-mobile-dark-about.png": {
+      "sha256": "a5c4aca5a17b0b40866b63c23e33a2cd17a6a3eef5f01239edb655634ccf6274",
+      "bytes": 695712,
+      "session": 138
+    },
+    "s138-public-mobile-dark-faq.png": {
+      "sha256": "67e67f99059b3a568276fc1a7d2ed102e86e3742b20885c4df0732e10939bd8f",
+      "bytes": 261959,
+      "session": 138
+    },
+    "s138-public-mobile-dark-features.png": {
+      "sha256": "5f38e258855a7baf65ba4641aeb48f34b7d38524b7e85e4b78e222f7524827a4",
+      "bytes": 1964412,
+      "session": 138
+    },
+    "s138-public-mobile-dark-guides.png": {
+      "sha256": "95c780158baf84043c225095dc14276f03ee6d282769f665f68438656e806942",
+      "bytes": 1718441,
+      "session": 138
+    },
+    "s138-public-mobile-dark-help.png": {
+      "sha256": "17eefcf633b6c618169c75a47fcdaa1e5b8ab7ff644dc41fcd3ba4dabd8d2580",
+      "bytes": 402291,
+      "session": 138
+    },
+    "s138-public-mobile-dark-index.png": {
+      "sha256": "dd2df6a824fbe716ad3c111ce0e0458a912ae34fa964ba23dc21f254e4dadd1a",
+      "bytes": 1291138,
+      "session": 138
+    },
+    "s138-public-mobile-dark-media.png": {
+      "sha256": "4cfaeb08e0af3bc162d172a1fd301eacb498f44759500726dacc5c5725cb4171",
+      "bytes": 2958811,
+      "session": 138
+    },
+    "s138-public-mobile-dark-privacy.png": {
+      "sha256": "0bc6e404765d4d2ecc082c35253519d8f75da3d9aa153b8291d92a18e9a8f25f",
+      "bytes": 923632,
+      "session": 138
+    },
+    "s138-public-mobile-dark-simulation.png": {
+      "sha256": "1448b3d2866d74a9f6e56348c0ea5fab049bb3b5f8209b01ca1a41cc8234f2e0",
+      "bytes": 589446,
+      "session": 138
+    },
+    "s138-public-mobile-dark-stats.png": {
+      "sha256": "cfc7442db4fb089df90f747ee2482e00f3cadc05189e0604594404b838a89348",
+      "bytes": 589673,
+      "session": 138
+    },
+    "s138-public-mobile-dark-status-archive.png": {
+      "sha256": "af6b3b9a7fe0b5f2fe486934e705de00428c26785fa00d7ecb177fdae61da5f1",
+      "bytes": 3737954,
+      "session": 138
+    },
+    "s138-public-mobile-dark-status.png": {
+      "sha256": "51b1d2e1c72294442aadf4768d423c8bce405bbbaba828eff6074edb048953a0",
+      "bytes": 818558,
+      "session": 138
+    },
+    "s138-public-mobile-dark-terms.png": {
+      "sha256": "c72a29337ee67054a674ec1be406f1c20581e320d8e740cbcfebb3786cb6956a",
+      "bytes": 401899,
+      "session": 138
+    },
+    "s138-public-mobile-light-about.png": {
+      "sha256": "9daa945f52eee32814a1111a2ed74930698e0207fecf05322a9b68cf7e0ef6a4",
+      "bytes": 676655,
+      "session": 138
+    },
+    "s138-public-mobile-light-faq.png": {
+      "sha256": "709c2ea03064068800319c772121652f6971fc54b11720ce6008958f8f926b11",
+      "bytes": 231283,
+      "session": 138
+    },
+    "s138-public-mobile-light-features.png": {
+      "sha256": "bf8e8fd625e95bc1502b2b87dcef0f0ca1c9a0830d9ba0a29990b550bc8248d6",
+      "bytes": 1857511,
+      "session": 138
+    },
+    "s138-public-mobile-light-guides.png": {
+      "sha256": "f07c26df5b2cc20512235d26071ce465ecef7784b6acc80a0541ebf92e52fbbc",
+      "bytes": 1733946,
+      "session": 138
+    },
+    "s138-public-mobile-light-help.png": {
+      "sha256": "7eb4e6f9af7dfb8a7b19887cf450dedf5be30a47da0ed94c4b48d3ce6c89d3da",
+      "bytes": 381416,
+      "session": 138
+    },
+    "s138-public-mobile-light-index.png": {
+      "sha256": "f5a6d8e797338adfcfa2245e2b64b1ca1d1698a3b066ad0d462d9f565f547103",
+      "bytes": 1209507,
+      "session": 138
+    },
+    "s138-public-mobile-light-media.png": {
+      "sha256": "49976d6c8b452fc86f3203a1661902ac6b9ed843092564b0a85239b5f8fcc99f",
+      "bytes": 3040477,
+      "session": 138
+    },
+    "s138-public-mobile-light-privacy.png": {
+      "sha256": "d7dd45a290e8eff1fb05a2594527de12256d9989bced159a9d41a5814bc51e59",
+      "bytes": 915557,
+      "session": 138
+    },
+    "s138-public-mobile-light-simulation.png": {
+      "sha256": "9e6e02d776e67a643cd23d3c8c2f44a1702d6042e9c5a9a9b08cb3a9600baaf8",
+      "bytes": 571977,
+      "session": 138
+    },
+    "s138-public-mobile-light-stats.png": {
+      "sha256": "858649b6eb40dfefc86a1c38af4cba2aa55226c7ded66bd3cb4176fe6e06fecf",
+      "bytes": 573228,
+      "session": 138
+    },
+    "s138-public-mobile-light-status-archive.png": {
+      "sha256": "8b3eaec662a5cd35df8bb7be6ce35de059413f6a7db74d81b157140ac73b0cc9",
+      "bytes": 3774795,
+      "session": 138
+    },
+    "s138-public-mobile-light-status.png": {
+      "sha256": "857fb9d4a7bc8eabd26a993ef819ad39ba48a39d13dbfcd78dd8fc29ba3883d2",
+      "bytes": 798573,
+      "session": 138
+    },
+    "s138-public-mobile-light-terms.png": {
+      "sha256": "f68a9775c78cb43c302258eb0ec989fee85d0aa8d446ae60b25b3f6e36621c31",
+      "bytes": 359071,
+      "session": 138
+    },
+    "s138-tablet-nav-drawer-dark.png": {
+      "sha256": "5b2c7f037ec3d0c3e53f40e6cf9b9b41e5e2e9047dbe214870fecc2b84a1e9bd",
+      "bytes": 197870,
+      "session": 138
+    },
+    "s138-tablet-nav-drawer-light.png": {
+      "sha256": "c9ade67a0c3d72b8578a79b4d0ab811d1282a9e7579c29ef4b257676f866f5db",
+      "bytes": 174360,
+      "session": 138
+    },
     "s69-desktop-gm-persona-dark.png": {
       "sha256": "6fceb8a7121d7c6ebe4d5bb955fd2be60b49d247dc97b43bcc00860a909a5bc5",
       "bytes": 52906,

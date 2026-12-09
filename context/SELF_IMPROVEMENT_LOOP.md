@@ -3,54 +3,14 @@
 
 
 <!-- rolling-status-start -->
-Last session: 137 (2026-12-08) | Total: 638/1000 | Velocity: 2 selected outcomes | Debt: ↑ net+1 scoped (1 closed,2 new)
-Avgs — 3: 624.3 | 5: 617.8 | 10: 581.5 | 25: 653.6 | all: 892.5
+Last session: 138 (2026-12-09) | Total: 638/1000 | Velocity: 2 selected outcomes | Debt: ↑ net+1 scoped (1 closed,2 new)
+Avgs — 3: 631.3 | 5: 624.6 | 10: 592.1 | 25: 646.4 | all: 889.8
 Sparkline: ▁▁▁▁▁
 Intent rate: 40% (2/5 last 5)
-SIL delta: 618 → 638 (+20). Engineering assessments, not user-outcome measurements. Derived by scripts/render-sil-rolling-status.mjs from 91 unique sessions scored /1000 in the live file and its archive (calibration sessions 1–3 excluded); Velocity and Debt are carried, not derived.
+SIL delta: 638 → 638 (+0). Engineering assessments, not user-outcome measurements. Derived by scripts/render-sil-rolling-status.mjs from 92 unique sessions scored /1000 in the live file and its archive (calibration sessions 1–3 excluded); Velocity and Debt are carried, not derived.
 <!-- rolling-status-end -->
 
 > Older entries S112 live verbatim in `context/archive/SELF_IMPROVEMENT_LOOP_S112-S112.md`.
-
-## 2026-10-29 — Session 128 — Reliable Inbox and trustworthy playtest notes
-
-SIL v3.0: **532 / 1000** (Dev Health 93, Creative Alignment 70, Momentum 63, Engagement 45, Process Quality 58, Cross-Repo Coherence 60, Security Posture 61, Ecosystem Integration 20, Capital Efficiency 0, Automation Coverage 62). Classification: **Partial — finalization pending** at this ordered checkpoint. Prior536; delta-4. Scores are root-reviewed engineering judgment, not measured player or financial outcomes.
-
-Two selected outcomes. Focused49/49, exact-source Studio398/398 and hosted CI7/7 are separate evidence scopes. Staging and production each passed four actual worker journeys, native provenance14/14, eighteen independently inspected captures and unchanged five-run performance checks per desktop/mobile profile. Final visual62 preserves baseline8, local-C3 18, staging18 and production18 boundaries. API database ready; database/routing preserved and rollback source/image retained. C1/C2 failures and supersession remain historical. No actual-player, financial, recipient-adoption or public-launch outcome is claimed.
-
-Velocity:2 selected product outcomes, counted once and excluding SIL/meta tasks. Debt trend remains unmeasured unless derived from the current board.
-
-- Dev Health: 93 retained: both selected failures repaired; exact source Studio398, CI7 and hosted worker matrices pass. These checks do not establish whole-product or actual-player outcomes.
-- Creative Alignment: 70 retained: deterministic football management and existing disclosed note fields preserved; no new creative direction.
-- Momentum: 63, down2: two selected repairs reached verified matching frontend/API production; repeated candidate rework and a long delivery cycle limit momentum credit.
-- Engagement: 45 retained: continuity and feedback reliability are implementation changes; real-player comprehension, fun, return intent and retention remain unmeasured.
-- Process Quality: 58 proposed, down4: pre-edit admission and independent review are strengths, but id-only/whitespace cache admission defects survived earlier checks and cost repeated candidate cycles. Preserved failures are not erased by later green.
-- Cross-Repo Coherence: 60 retained: existing control-plane, credential gateway and recipient-owned boundaries used; no recipient adoption proven.
-- Security Posture: 61 proposed, up1: known-field receipt admission/export removes undisclosed nested fields and invalid rating evidence without changing data policy; independent identity/email holds remain.
-- Ecosystem Integration: 20 retained: no newly verified Obelisk identity or reply-as email integration.
-- Capital Efficiency: 0 retained: no measured financial outcome or unit economics, without implying a financial loss.
-- Automation Coverage: 62 proposed, up1: meaningful malformed-shape, identity-collision and export regression coverage; task-local adapters are not reusable shipped automation.
-
-Brainstorm: An ID is a deduplication key, not proof that an optional cache row contains usable message content. Valid JSON can contain malformed nested data; admit disclosed fields and bounded types before exports, trend math or global UI state. A test-only source change can create a new exact candidate even if hosted artifact bytes match; do not borrow source-specific acceptance. Keep focused tests, source Studio, hosted CI jobs, actual worker journeys, provenance checks, performance samples and inspected pixels separately scoped. Preserve source-bound rejected/superseded receipts and explicit capture limits; task-local evidence does not prove player outcomes.
-
-- [SIL:128] Future discipline — unselected; current arc unauthorized: Future discipline: cache admission tests must prove identity-only or whitespace payloads cannot reserve a real source event ID; then verify the next authoritative action.
-- [SIL:128] Future discipline — unselected; current arc unauthorized: Future discipline: before cutting a candidate, reconcile selected code tests, visible mobile target states and every source/artifact-bound receipt; preserve failed candidates and cancelled jobs as historical.
-
-Final exact staged closing-metadata Studio acceptance, final staged security/supply-chain checks, containing metadata commit/push/readback, actual signed impact and owned process/worktree/lock cleanup remain required. This ordered checkpoint does not prove full closeout, final publication or native goal completion.
-
-Intent outcome: Partial. S128 selected repairs and actual matching frontend/API production are verified; closing-metadata acceptance, containing publication/readback, signed impact and owned cleanup remain pending. The first closing-metadata run measured395/398 and remains part of this session's evidence. A corrected retry is not passing evidence until verified; no full closeout or native goal completion is claimed.
-
-## 2026-10-29 — Session 128 — Verified finalization checkpoint
-
-SIL v3.0: **532 / 1000** (Dev Health 93, Creative Alignment 70, Momentum 63, Engagement 45, Process Quality 58, Cross-Repo Coherence 60, Security Posture 61, Ecosystem Integration 20, Capital Efficiency 0, Automation Coverage 62). Intent outcome: Achieved for the two selected product outcomes, actual matching frontend/API deployment and verified closeout phase evidence; final containing receipt publication/readback and only original bound S128 lock release remain native guards.
-
-Same-session finalization, not another session, score increment or delivery. The original Partial checkpoint above remains verbatim. Scores remain root-reviewed engineering judgment; player and financial outcomes are unmeasured. Velocity:2 selected outcomes for S128, counted once.
-
-Two selected outcomes. C3 focused49/49, exact-source CI7/7, source Studio398/398 and corrected closing-metadata Studio398/398 are separate checks, never an aggregate application count. Staging and production each have four desktop/mobile dark/light actual worker journeys,18 independently reviewed captures, native provenance14/14 and five-run performance on both profiles. Matching API source/database readiness and preservation are accepted by reports/s128-release-acceptance.json. Final visual62 preserves baseline8/local-C3 18/staging18/production18 and capture limits. No actual-player, financial, restore-drill, broad launch readiness or lifecycle outcome is inferred.
-
-The unchanged native Studio suite passed398/398 at ordered-checkpoint staged tree 5a2a137c89deb5bc20dea32130a4e113576cf647. First containing metadata commit 8ef2050062a4c2c8c89e1c331d25da8e18c934e3 was pushed and read back. Signed impact 01K64MNHEAF6081E99DCEF4F13 was shipped and HMAC verified; recipient adoption is not asserted. The owned C3 checkout was removed with raw/patch evidence preserved, and the recorded post-cleanup census found zero owned jobs/listeners. This is same-session finalization, no new session, score increment or additional product outcome. Before native goal completion verify the final containing receipt commit on remote main, exact ancestor receipt bytes and current canonical derived surfaces in a clean project worktree with a fresh zero-owned-jobs observation; then release ONLY the original goal-bound S128 lock (start 2026-10-29T05:57:59.205Z, startHead a8220ea9736da857b0d1d558f70e52d769fef090). This receipt cannot attest to its own containing publication or lock release.
-
-Proof: reports/s128-closeout-completion.json. Both future SIL discipline items remain unselected and current-arc unauthorized.
 
 ## 2026-11-11 — Session 129
 <!-- s129-closeout -->
@@ -399,6 +359,44 @@ Velocity:9 audit items advanced; debt delta scoped-7 carried items, +3 new findi
 - [SIL:137] Future improvement: run the sim-contract and core shards locally before cutting a candidate that changes league behaviour.
 - [SIL:137] Future improvement: turn the live two-build service-worker check into a tests-ui spec.
 - [SIL:137] Future improvement: assert in a test that every state field a renderer reads has a writer.
+
+## 2026-12-09 — Session 138 — A field nobody wrote, and a gate that measured its own fix
+
+SIL v3.0: **638 / 1000**.
+
+**Total:** 638/1000
+
+| Category | Score |
+|---|---|
+| Dev Health | 86/100 |
+| Creative Alignment | 91/100 |
+| Momentum | 84/100 |
+| Engagement | 74/100 |
+| Process Quality | 62/100 |
+| Cross-Repo Coherence | 60/100 |
+| Security Posture | 80/100 |
+| Ecosystem Integration | 24/100 |
+| Capital Efficiency | 0/100 |
+| Automation Coverage | 77/100 |
+
+ Prior638; delta+0. Intent outcome: Partial — five reduced plan items finished and calibration measured; 2 deferred and 8 reduced in scope remain; closeout, push and full deployment done. Proposed engineering assessments, not measured player or financial outcomes.
+
+Velocity:5 audit items finished; debt delta scoped-4 carried items, +3 new findings (season gate reads the rescale, interception floor, career rushing target era).
+
+- Dev Health86: hosted gates on the released commit; focused local files as recorded in the handoff.
+- Creative Alignment91: characters now say only what happened, and a hot or cold run is finally news.
+- Momentum84: five items and a release; the calibration lever is written and waiting on one run.
+- Engagement74: streak stories, crisis events and Week 1 box scores reach players for the first time; no player measurement.
+- Process Quality62: one candidate was rejected by hosted CI on three tests the local run never reached, after the host stopped the local shards for low memory; a grep for the old field and the old widths would have found two of them and was only run afterwards; the lever was held back for evidence instead of landed; no independent review round.
+- Cross-Repo Coherence60: canon-owned files left alone.
+- Security Posture80: unchanged.
+- Ecosystem Integration24: unchanged.
+- Capital Efficiency0 proof credit: token and runway attribution unmeasured.
+- Automation Coverage77: breakpoint-scale, sitemap and quote-truth tests added.
+
+- [SIL:138] Future improvement: print the season-end multipliers in the realism report so an on-target figure cannot hide a 2x rescale.
+- [SIL:138] Future improvement: make the push hook scan a new branch from its merge-base with main, so measurement branches can reach the host.
+- [SIL:138] Future improvement: when a field or a CSS width is retired, grep test/ and tests-ui/ for it before the candidate is cut.
 
 <!-- ledger-roll:pointer -->
 ---
