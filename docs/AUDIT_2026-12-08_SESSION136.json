@@ -704,7 +704,7 @@
       "innovation": 9,
       "effortHours": 14,
       "priority": 10.3,
-      "status": "shipped-reduced",
+      "status": "shipped",
       "readinessArea": "core journeys and product correctness",
       "stageRationale": "FORGE/FB public-beta preparation: founder-directed full audit and implementation order, S136.",
       "premise": "Live context/GAME_LOOP.md is the inspected boundary.",
@@ -743,6 +743,11 @@
           "at": "2026-12-08T15:19:49.694Z",
           "status": "shipped-reduced",
           "note": "S137: scout split shipped (each prospect has a real 4, 6 or 8 point band the potential read obeys, keyed off id and year only). Season luck report shipped (record against the record its points usually make, centred on the league). The existing what-if card was dead: nothing wrote the state it read; it now calls its route. Rival memory already existed (rivalGmPersona.js, S70), premise corrected."
+        },
+        {
+          "at": "2026-12-09T07:58:41.937Z",
+          "status": "shipped",
+          "note": "S139 re-check: all three parts are in the game. Rival memory predates the plan (rivalGmPersona.js, and the pre-game brief shows the last meeting). The season counterfactual is the Luck Report plus the what-if card, which S137 brought back to life. The scout-disagreement view is the scout-split column on the draft board, backed by a band the potential read obeys. Nothing from the item is left out; the forms differ from the sketch in the plan."
         }
       ]
     },
@@ -758,7 +763,7 @@
       "innovation": 5,
       "effortHours": 7,
       "priority": 10,
-      "status": "shipped-reduced",
+      "status": "shipped",
       "readinessArea": "core journeys and product correctness",
       "stageRationale": "FORGE/FB public-beta preparation: founder-directed full audit and implementation order, S136.",
       "premise": "Live public/lib/playerBody3d.js is the inspected boundary.",
@@ -797,6 +802,11 @@
           "at": "2026-12-08T15:19:49.694Z",
           "status": "shipped-reduced",
           "note": "S137: \"Plays Like\" comparables shipped on the player card from public facts only, with a negative control that potential cannot change them. Grouped ratings and playing style already existed on the card, premise corrected."
+        },
+        {
+          "at": "2026-12-09T07:58:41.937Z",
+          "status": "shipped",
+          "note": "S139 re-check: the card has grouped ratings and playing style (pre-existing), a written scouting narrative (playerProfileNarrative.js: identity, signature traits, development runway in points and seasons; prospects get estimates with a stated limit) and the Plays Like comparables from S137. Nothing from the item is left out."
         }
       ]
     },
@@ -1259,7 +1269,7 @@
       "innovation": 3,
       "effortHours": 3,
       "priority": 12,
-      "status": "shipped-reduced",
+      "status": "shipped",
       "readinessArea": "human and agent access where applicable",
       "stageRationale": "FORGE/FB public-beta preparation: founder-directed full audit and implementation order, S136.",
       "premise": "Live context/PROJECT_STATUS.json is the inspected boundary.",
@@ -1298,6 +1308,11 @@
           "at": "2026-12-08T14:00:56.695Z",
           "status": "shipped-reduced",
           "note": "Released and verified on the hosted origins. The weight was not historical keys: 59 KB of the 100 KB status file is a 466-entry file list copied from the staging receipt. reconcile-staging-authority now stores the digest and file count; receiptSha256 still binds the record to the full receipt. Takes effect at the next staging reconcile."
+        },
+        {
+          "at": "2026-12-09T07:58:41.937Z",
+          "status": "shipped",
+          "note": "S139: the 16 historical, s129 and three previous-prefixed keys moved verbatim to context/archive/PROJECT_STATUS_HISTORY_THROUGH_S138.json after confirming no script or test reads them. With the S137 file-list change the status file went from 138 KB at the audit to 41 KB. Status check and doctor pass."
         }
       ]
     },
@@ -1507,5 +1522,5 @@
     "openContradicted": 0,
     "scope": "Native strict premise observation; timing proof is separate. Initial S134 pre-edit hashes are in reports/s134-premise-gate.json."
   },
-  "executionUpdatedAt": "2026-12-09T02:22:42.626Z"
+  "executionUpdatedAt": "2026-12-09T07:58:41.937Z"
 }

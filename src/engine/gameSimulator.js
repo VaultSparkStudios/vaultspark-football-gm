@@ -1041,8 +1041,12 @@ function simulateDrive(offenseContext, defenseContext, rng, mode, situational = 
             completionChance * 0.015 +
             depthProfile.intDelta -
             (offenseContext.weeklyPlan?.disciplineBoost || 0) * 0.003,
-          0.01,
-          0.07
+          // The floor was 0.01 and every passer at or above league
+          // average sat on it, so interceptions fell off a cliff with quality
+          // (4% under 78 overall, 1.2% at 90+) and long careers threw 54 against
+          // a real 90. Completion rate already carries the passer's quality.
+          0.03,
+          0.06
         ) * offensePlan.giveawayScale * coveragePlan.interceptionScale;
         if (rng.chance(intChance)) {
           turnover = true;

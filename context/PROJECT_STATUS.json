@@ -815,32 +815,6 @@
     "nativeCompletionGuard": "Before native goal completion verify the final containing receipt commit on remote main, exact ancestor receipt bytes and current canonical derived surfaces in a clean project worktree with a fresh zero-owned-jobs observation; then release ONLY the original goal-bound S128 lock (start 2026-10-29T05:57:59.205Z, startHead a8220ea9736da857b0d1d558f70e52d769fef090). This receipt cannot attest to its own containing publication or lock release."
   },
   "silVelocity": 5,
-  "historicalTestShardReceipt": {
-    "canonicalCommand": "npm test",
-    "shards": [
-      "core",
-      "runtime",
-      "sim-contract",
-      "sim-realism",
-      "long",
-      "studio"
-    ],
-    "counts": {
-      "core": 290,
-      "runtime": 1013,
-      "sim-contract": 122,
-      "sim-realism": 9,
-      "long": 3,
-      "studio": 365
-    },
-    "total": 1802,
-    "generatedAt": "2026-10-02T07:56:00.000Z",
-    "sourceRevision": "d913b9f9c0043d00131506c0d4271034a15fc169",
-    "sourceBinding": "Clean tested paths at the exact correction Git revision before launching the unchanged canonical all-shard runner. Completion must retain that source revision and test-surface digest, and match a fresh direct native receipt for all six shards.",
-    "testSurfaceDigest": "be86d2249b7b9e5ebb8786d48f9369c20548499a08b97f4826012dc6c9881bcd",
-    "receipt": "reports/test-suite-s112-followthrough.json",
-    "note": "Native receipt sourceRevision remains unchanged; this sourceRevision is the separate run-start binding."
-  },
   "currentTestEvidence": {
     "sourceRevision": "67ab750b40bad7751a5374b6f5ce382f5d4a7548",
     "requiredJobs": 7,
@@ -891,27 +865,6 @@
     "proof": "reports/s130-c4-release-acceptance.json"
   },
   "testsDeferredNote": "Exact C3 CI7/7, source Studio398/398 and corrected closing-metadata398/398 separately passed. Focused49, hosted journeys, provenance and pixels retain separate scopes; aggregate application cases and actual-player outcomes remain unmeasured.",
-  "historicalCloseoutPublication": {
-    "commit": "eb0ed0a6dfb018c2fd21aef090bb4f4325572186",
-    "pushed": true,
-    "applicationSourceRevision": "863ea60e61398fa149d0e5715f15341a57337df5",
-    "receiptOnly": true,
-    "independentReview": "passed-after-fix",
-    "arkCargoId": "01K5IB7Q1U348173B7DFE7C352",
-    "arkState": "shipped",
-    "sessionBeacon": "unconfigured",
-    "completionCondition": "The containing receipt commit must be verified on origin/main after an ordinary push; native goal completion is withheld until that readback."
-  },
-  "historicalCloseoutSecurity": {
-    "status": "passed",
-    "receipt": "reports/s118-closeout-security.json",
-    "observedAt": "2026-10-22T17:34:01.966Z"
-  },
-  "historicalCloseoutProtocol": {
-    "status": "passed",
-    "receipt": "reports/s118-closeout-protocol.json",
-    "tests": 44
-  },
   "truthAuditNote": "S138 partial plan and exact d6df6dc4/15ef4b88 release verified; two items deferred, eight reduced.",
   "closeoutSecurity": {
     "session": 123,
@@ -1061,51 +1014,6 @@
     "schemaVersion": 4,
     "workflowRun": 48160515797
   },
-  "previousCurrentTestEvidence": {
-    "sourceRevision": "1f001008deb1c3e8b7faaff1ae5680678f81dc9f",
-    "runId": 40153452502,
-    "requiredJobs": 7,
-    "passedJobs": 7,
-    "aggregateUnitCaseCount": null,
-    "browser": {
-      "passed": 275,
-      "skipped": 3,
-      "failed": 0,
-      "receipt": {
-        "path": "reports/s122-status-1f001008deb1c3e8b7faaff1ae5680678f81dc9f-ci-browser-summary.json",
-        "sha256": "84898c6ba6b0ccb39df6c82a049816941db63764869a7864bbebc50364e232ef"
-      }
-    },
-    "localStudio": {
-      "passed": 388,
-      "total": 388,
-      "testedStagedTree": "295cff1fdf116f3aaa0336331a1e2ee19103fb32",
-      "receipt": {
-        "path": "reports/s122-status-candidate-local.json",
-        "sha256": "2c1f4828542fb3134973d5c42d2af2434677d6035a4af338d0250a7da8828637"
-      },
-      "scope": "Staged snapshot; exact C1 hosted CI is independently complete."
-    },
-    "proof": "reports/s122-status-1f001008deb1c3e8b7faaff1ae5680678f81dc9f-release-acceptance.json"
-  },
-  "previousCloseoutPublication": {
-    "session": 123,
-    "commit": "647e59964995fe8db4cb1d0f5ef7298587bed1a5",
-    "pushed": true,
-    "applicationSourceRevision": "49035219b7511bb5a54c438eba73f62798f0e072",
-    "receiptOnly": true,
-    "independentReview": "passed-after-fix",
-    "arkCargoId": "01K5QA9ORG6B2B702FA5817A21",
-    "completion": "reports/s123-closeout-completion.json",
-    "nativeCompletionGuard": "Verify this final containing receipt commit on remote main, reconfirm live490 staging/frontend/API, zero owned running jobs and release only the original S123 lock before native goal completion."
-  },
-  "previousFinalCloseoutFollowThrough": {
-    "session": 123,
-    "status": "selected-outcomes-release-receipt-metadata-and-impact-verified",
-    "applicationSource": "49035219b7511bb5a54c438eba73f62798f0e072",
-    "completion": "reports/s123-closeout-completion.json",
-    "nativeCompletionGuard": "Verify this final containing receipt commit on remote main, reconfirm live490 staging/frontend/API, zero owned running jobs and release only the original S123 lock before native goal completion."
-  },
   "sessionIntentAchieved": false,
   "sessionIntentDisposition": "plan-at-eighteen-of-twenty-two-shipped-or-reduced-and-technical-release-verified",
   "silSparkline": [
@@ -1115,86 +1023,10 @@
     545,
     592
   ],
-  "historicalCloseoutRecords": [
-    {
-      "field": "closeoutProtocol",
-      "historicalSession": 124,
-      "record": {
-        "session": 124,
-        "status": "artifacts-verified",
-        "receipt": "reports/s124-closeout-completion.json",
-        "nativeCompletionGuard": "Before native goal completion verify the final containing receipt commit on remote main, exact f39 staging/frontend/API identity, terminal receipt-only CI with no observed executed failure, zero owned transient jobs/processes, and release only the original S124 lock."
-      },
-      "scope": "Historical prior-session record; never S127 completion evidence."
-    },
-    {
-      "field": "closeoutPublication",
-      "historicalSession": 126,
-      "record": {
-        "session": 126,
-        "commit": "463f686e3db270435bc24a1f5f859ed7b5121a4b",
-        "pushed": true,
-        "applicationSourceRevision": "309bb0fa11f89b4fb643f1dd554dbcf860c3aff5",
-        "receiptOnly": true,
-        "independentReview": "passed-round-two-after-two-display-fixes",
-        "arkCargoId": "01K62HHV1K620ABDCA3702225A",
-        "completion": "reports/s126-c2-closeout-completion.json",
-        "nativeCompletionGuard": "Before native goal completion require the final containing receipt commit on remote main, exact ancestor receipt bytes, clean project worktree, zero owned transient jobs and release only the original bound S126 lock. This receipt does not attest to its own containing push."
-      },
-      "scope": "Historical prior-session record; never S127 completion evidence."
-    },
-    {
-      "field": "closeoutProtocol",
-      "historicalSession": 127,
-      "record": {
-        "session": 127,
-        "status": "verified-phases-final-native-guards-pending",
-        "sourceRevision": "8ab05e49d658e512e03614bd5cc12f6f85a5a75f",
-        "artifactDigest": "9cfe2f0b43148d5c4ba05fa80d92e6a6b3872428cd5290f639b801abf76f7cb2",
-        "receipt": "reports/s127-closeout-completion.json",
-        "orderedSteps": 11,
-        "nativeCompletionGuard": "Before native goal completion verify the final containing receipt commit on remote main, exact ancestor receipt bytes and current canonical derived surfaces in a clean project worktree with zero owned transient jobs; then release ONLY the original goal-bound S127 lock (start 2026-10-29T02:12:39.579Z, startHead ba3a126cd2ceaa2a1f95c972fc4898ece55ffefd). This receipt cannot attest to its own containing publication or lock release."
-      },
-      "scope": "Historical prior-session evidence, never S128 completion."
-    },
-    {
-      "field": "closeoutPublication",
-      "historicalSession": 127,
-      "record": {
-        "session": 127,
-        "commit": "a533a31b32c7d8f7e463abceff7ef8d07270ba2a",
-        "pushed": true,
-        "applicationSourceRevision": "8ab05e49d658e512e03614bd5cc12f6f85a5a75f",
-        "artifactDigest": "9cfe2f0b43148d5c4ba05fa80d92e6a6b3872428cd5290f639b801abf76f7cb2",
-        "receiptOnly": true,
-        "independentReview": "reports/s127-independent-final-review.json",
-        "arkCargoId": "01K63134KU7A5F6CF32DD300EC",
-        "completion": "reports/s127-closeout-completion.json",
-        "finalContainingReceiptPublicationVerified": false,
-        "nativeCompletionGuard": "Before native goal completion verify the final containing receipt commit on remote main, exact ancestor receipt bytes and current canonical derived surfaces in a clean project worktree with zero owned transient jobs; then release ONLY the original goal-bound S127 lock (start 2026-10-29T02:12:39.579Z, startHead ba3a126cd2ceaa2a1f95c972fc4898ece55ffefd). This receipt cannot attest to its own containing publication or lock release."
-      },
-      "scope": "Historical prior-session evidence, never S128 completion."
-    }
-  ],
   "sanitizationEvidence": {
     "session": 135,
     "receipt": "reports/s135-staged-security.json",
     "scope": "Actual staged blobs clean; local settings0findings; first containing outgoing commit native3/3security checks passed. Final receipt descendant scanned again."
-  },
-  "s129Closeout": {
-    "session": 129,
-    "recoveryCommit": "c2e5a5ca",
-    "implementationCommit": "51701878",
-    "audit": "docs/AUDIT_2026-11-10.json",
-    "suite": "canonical core shard timed out at 90 min on a host saturated by other projects (736 passed, 0 failed before termination, partial and not a receipt); focused 17-file run 128/129 after a stale-build preload red was cleared by rebuilding; the remaining red is local-only (gitignored private file)",
-    "deployed": false,
-    "note": "Main carries the code; staging and production were not deployed this session."
-  },
-  "s129RecoveryObservation": {
-    "sourceRevision": "74683a5746ce384518aff84977243e8728799f09",
-    "frontendDeployed": true,
-    "fullReleaseVerified": false,
-    "summary": "S129 recovery observed identical frontend source 74683a57 on staging and production: native same-origin provenance14/14 each; latest214 capture hashes match. This corrects the historical not-deployed note. Full suite, gameplay, performance, backend parity and full release acceptance remain unverified in this invocation."
   },
   "currentTestRun": {
     "status": "passed",
@@ -1203,29 +1035,6 @@
     "total": 7,
     "receipt": "reports/s132-release-acceptance.json"
   },
-  "historicalTestVerification": {
-    "session": 128,
-    "sourceRevision": "812fd52b5ea01d1e0ef3d4037d383f311998aaa5",
-    "artifactDigest": "86cd6cb638fdc81174725f4b9263807bf22403932a55e5731ddfaedb1c1a1553",
-    "acceptance": "reports/s128-release-acceptance.json",
-    "sourceStudioReceipt": "reports/s128-isolated-studio.json",
-    "tests": "Two selected outcomes. Focused49/49, exact-source Studio398/398 and hosted CI7/7 are separate evidence scopes. Staging and production each passed four actual worker journeys, native provenance14/14, eighteen independently inspected captures and unchanged five-run performance checks per desktop/mobile profile. Final visual62 preserves baseline8, local-C3 18, staging18 and production18 boundaries. API database ready; database/routing preserved and rollback source/image retained. C1/C2 failures and supersession remain historical. No actual-player, financial, recipient-adoption or public-launch outcome is claimed.",
-    "scope": "Source/release and first staged closing-metadata checkpoint separately verified; subsequent formal attestation publication and original-lock release remain guarded.",
-    "finalMetadataReceipt": "reports/s128-final-metadata.json",
-    "completion": "reports/s128-closeout-completion.json"
-  },
-  "s129RecoveryHostedCi": {
-    "report": "reports/s129-recovery-hosted-ci.json",
-    "runId": 43149099119,
-    "sourceRevision": "74683a5746ce384518aff84977243e8728799f09",
-    "status": "passed",
-    "jobs": 7,
-    "scope": "Six complete native unit shards plus browser-gates at recovered application source; does not cover subsequent metadata/propagation."
-  },
-  "s129StudioRepair": "reports/s129-recovery-studio-repair.json",
-  "s129RecoveryBackendObservation": "reports/s129-recovery-backend-observation.json",
-  "s129PropagationFeedback": "reports/s129-propagation-feedback.json",
-  "s129RecoveryCheckpoint": "reports/s129-recovery-checkpoint.json",
   "currentImplementationProgress": "reports/s130-implementation-progress.json",
   "lastCloseout": {
     "session": 138,
@@ -1267,5 +1076,6 @@
     "receipt": "reports/s135-shell-hygiene.json"
   },
   "testsLastRunMode": "changed-current-studio",
-  "closeoutCompletion": "reports/s135-closeout-completion.json"
+  "closeoutCompletion": "reports/s135-closeout-completion.json",
+  "statusHistoryArchive": "context/archive/PROJECT_STATUS_HISTORY_THROUGH_S138.json"
 }

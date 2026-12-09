@@ -60,7 +60,11 @@ export const S137_V10_GOLDEN_MASTER_FIXTURE = path.join(ROOT, "test", "fixtures"
 // the 13 playoff games. At 272 the playoffs pushed out the season's first 13
 // games. Nothing simulated moves; only the archive section does. (The streak
 // fix of the same session moves nothing here: the news log is not a section.)
-export const GOLDEN_MASTER_FIXTURE = path.join(ROOT, "test", "fixtures", "football-golden-master.s138-v11.json");
+export const S138_V11_GOLDEN_MASTER_FIXTURE = path.join(ROOT, "test", "fixtures", "football-golden-master.s138-v11.json");
+// S139: the per-play interception chance is bounded 0.03 to 0.06 (was 0.01 to
+// 0.07). Average-and-better passers no longer sit on a floor far below the
+// rest, so more passes are intercepted in play and results move from Week 1.
+export const GOLDEN_MASTER_FIXTURE = path.join(ROOT, "test", "fixtures", "football-golden-master.s139-v12.json");
 export const GOLDEN_MASTER_SCENARIOS = Object.freeze([
   Object.freeze({ id: "drive-20260306-BUF", seed: 20260306, mode: "drive", controlledTeamId: "BUF", seasons: 3 }),
   Object.freeze({ id: "play-4113-CHI", seed: 4113, mode: "play", controlledTeamId: "CHI", seasons: 3 })

@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { createHash } from "node:crypto";
-import { computeGoldenMaster, diffGoldenMaster, GOLDEN_MASTER_FIXTURE, HISTORICAL_GOLDEN_MASTER_FIXTURE, S118_GOLDEN_MASTER_FIXTURE, S119_GOLDEN_MASTER_FIXTURE, S131_GOLDEN_MASTER_FIXTURE, S132_V5_GOLDEN_MASTER_FIXTURE, S132_V6_GOLDEN_MASTER_FIXTURE, S132_V7_GOLDEN_MASTER_FIXTURE, S133_V8_GOLDEN_MASTER_FIXTURE, S133_V9_GOLDEN_MASTER_FIXTURE, S137_V10_GOLDEN_MASTER_FIXTURE, GOLDEN_MASTER_SCENARIOS } from "../scripts/golden-master.mjs";
+import { computeGoldenMaster, diffGoldenMaster, GOLDEN_MASTER_FIXTURE, HISTORICAL_GOLDEN_MASTER_FIXTURE, S118_GOLDEN_MASTER_FIXTURE, S119_GOLDEN_MASTER_FIXTURE, S131_GOLDEN_MASTER_FIXTURE, S132_V5_GOLDEN_MASTER_FIXTURE, S132_V6_GOLDEN_MASTER_FIXTURE, S132_V7_GOLDEN_MASTER_FIXTURE, S133_V8_GOLDEN_MASTER_FIXTURE, S133_V9_GOLDEN_MASTER_FIXTURE, S137_V10_GOLDEN_MASTER_FIXTURE, S138_V11_GOLDEN_MASTER_FIXTURE, GOLDEN_MASTER_SCENARIOS } from "../scripts/golden-master.mjs";
 
 // S116 Phase 0: every multi-sport extraction step must leave football byte-identical.
 // A mismatch names the drifted sections. Regenerate the fixture only for an
@@ -182,7 +182,7 @@ test("S137 livelier-league baseline preserves v9 byte-identical and moves roster
 test("S138 full-season archive baseline preserves v10 byte-identical and moves only the game archive", () => {
   const v10Bytes = fs.readFileSync(S137_V10_GOLDEN_MASTER_FIXTURE);
   assert.equal(createHash('sha256').update(v10Bytes).digest('hex'), '5a0278b120bdc7daa0bde816076e00e88b19af53ec76be44ff20313c9a7691f5');
-  const v10 = JSON.parse(v10Bytes), current = JSON.parse(fs.readFileSync(GOLDEN_MASTER_FIXTURE));
+  const v10 = JSON.parse(v10Bytes), current = JSON.parse(fs.readFileSync(S138_V11_GOLDEN_MASTER_FIXTURE));
   // The archive keeps the 13 playoff games beside the 272 regular-season
   // games instead of letting them push Week 1 out. Nothing that is simulated
   // may move: results, rosters, awards, the random stream and champions are
@@ -194,6 +194,18 @@ test("S138 full-season archive baseline preserves v10 byte-identical and moves o
   for (const id of Object.keys(v10.scenarios)) {
     assert.deepEqual(current.scenarios[id].summary, v10.scenarios[id].summary);
     assert.equal(current.scenarios[id].sections['session.position'], v10.scenarios[id].sections['session.position'], 'the random stream is at the same draw');
+  }
+});
+
+test("S139 interception-bounds baseline preserves v11 byte-identical and moves play results", () => {
+  const v11Bytes = fs.readFileSync(S138_V11_GOLDEN_MASTER_FIXTURE);
+  assert.equal(createHash('sha256').update(v11Bytes).digest('hex'), '9889e862ca892503ff9d49fa633d5128566b1b8743a2659457d05489b17079b9');
+  const v11 = JSON.parse(v11Bytes), current = JSON.parse(fs.readFileSync(GOLDEN_MASTER_FIXTURE));
+  // More passes are intercepted in play, so every scenario's results move.
+  // The scenario set itself is unchanged.
+  assert.deepEqual(Object.keys(current.scenarios).sort(), Object.keys(v11.scenarios).sort());
+  for (const id of Object.keys(v11.scenarios)) {
+    assert.notEqual(current.scenarios[id].sections['league.players'], v11.scenarios[id].sections['league.players'], id + ': player stats move');
   }
 });
 
