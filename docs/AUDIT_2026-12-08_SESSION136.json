@@ -537,7 +537,7 @@
       "innovation": 3,
       "effortHours": 10,
       "priority": 4.8,
-      "status": "deferred",
+      "status": "shipped-reduced",
       "readinessArea": "core journeys and product correctness",
       "stageRationale": "FORGE/FB public-beta preparation: founder-directed full audit and implementation order, S136.",
       "premise": "Live src/stats/progressionParity.js is the inspected boundary.",
@@ -581,6 +581,11 @@
           "at": "2026-12-09T02:22:42.626Z",
           "status": "deferred",
           "note": "S138: measured, not changed. Hosted 24-season run on the released engine (Realism Sweep 48185277576): season 44/44 on target, career 44 on target, 17 on watch, 2 out of range (QB interceptions 54.7 against 90, QB rushing yards 2,423 against 1,750). Three findings from the saved league. (1) The season figures are on target by construction: a season-end step rescales each starter to the target average (final-season multipliers: QB interceptions x2.05, QB passing yards x0.62, RB carries x2.75, LB tackles x1.85), so the season gate measures that step and career shape comes from the engine underneath. (2) Interceptions fall off a cliff with quality: 2.0% league-wide, about 4% for passers under 78 overall, 1.5% at 84-89, 1.2% at 90+; the 51 long-career passers the gate reads sit at 1.34%. The per-play chance has a 0.01 floor that average-and-better passers sit on. (3) QB rushing is a target mismatch, not an engine fault: the career target (1,750 over 8.4 seasons, 208 a season) is older-era data while the season target is 292, and the game is consistent with the season target. Proposed lever, untested: interception floor 0.01 to 0.03 and cap 0.07 to 0.06, held as local branch trial/int-base. It could not be measured: the 24-season run needs the branch on the host, and the push hook scans a new branch from the first commit and stops on a 2026-03 README path that is already public. Not landed on main without a before/after run."
+        },
+        {
+          "at": "2026-12-09T10:55:35.515Z",
+          "status": "shipped-reduced",
+          "note": "S139: interception bounds changed from 0.01-0.07 to 0.03-0.06 per incompletion and measured on the same hosted 24-season window before (Realism Sweep 48185277576) and after (48257923697). Long-career QB interceptions 54.7 to 75.8 against 90, out of range to on target (-39% to -16%). Rate by passer quality in the final season: 2.6-3.1% under 72 overall, 2.3% at 72-84, 1.9% at 84-89, 1.6% at 90+ (before: about 4% under 78, 1.2% at 90+). Season-end interception multiplier 2.05 to 1.21. CI realism gates pass; golden master v12. Career summary moved from 44 on target, 17 watch, 2 out to 45, 15, 3: RB career receptions and receiving yards, already at the edge of the watch band (+30% and +27%), read +40% and +36% in the second run. One run each cannot separate that from run-to-run variation; the root is RB career length (7.96 seasons against 6.2), untouched here. Not done: QB career rushing target (era mismatch, needs re-sourcing from data, not reasoning), defensive career tackles (22-30% low; non-starter seasons are not rescaled), RB career length, 85+ inflation (progression still on watch)."
         }
       ]
     },
@@ -1522,5 +1527,5 @@
     "openContradicted": 0,
     "scope": "Native strict premise observation; timing proof is separate. Initial S134 pre-edit hashes are in reports/s134-premise-gate.json."
   },
-  "executionUpdatedAt": "2026-12-09T07:58:41.937Z"
+  "executionUpdatedAt": "2026-12-09T10:55:35.515Z"
 }
