@@ -16,5 +16,5 @@ test("Architecture Review renders declaration/current/delta and an exact action 
 
 test("Architect checkpoint cards collapse to one column on narrow screens", () => {
   assert.match(styles, /\.architect-focus-review-grid/);
-  assert.match(styles, /@media \(max-width: 600px\)[\s\S]*\.architect-focus-review-grid\s*\{\s*grid-template-columns:\s*1fr/);
+  assert.match(styles, /@media \(max-width: 640px\)[\s\S]*\.architect-focus-review-grid\s*\{\s*grid-template-columns:\s*1fr/);
 });

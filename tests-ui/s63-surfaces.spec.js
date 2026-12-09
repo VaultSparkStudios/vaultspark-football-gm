@@ -225,7 +225,11 @@ test("the pre-game brief states the opponent read the engine acts on", async ({ 
     return;
   }
   await expect(brief).toBeVisible({ timeout: 30_000 });
-  const headline = (await brief.locator("strong").textContent()) || "";
+  // The headline is the brief's own first line. A rematch (the same opponent
+  // met earlier, which a random schedule can produce by Week 2) adds a second
+  // bold line inside its own span, so the headline is addressed directly.
+  const headlineLine = brief.locator(":scope > strong");
+  const headline = (await headlineLine.textContent()) || "";
   const edge = brief.locator(".tactical-matchup-edge");
   if (/has no game this week/i.test(headline)) {
     // Retained for a postseason plan, which can still open the modal with no
@@ -233,7 +237,7 @@ test("the pre-game brief states the opponent read the engine acts on", async ({ 
     await expect(brief).toContainText("A tactical override would have no matchup to affect.");
     await expect(edge).toHaveCount(0);
   } else {
-    await expect(brief.locator("strong")).toContainText("Week");
+    await expect(headlineLine).toContainText("Week");
     // The S63 edge line is source-derived; it either names a soft side or says
     // plainly that there is none. An absent line would mean the read never
     // reached the player.

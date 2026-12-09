@@ -111,7 +111,8 @@ test("live numeric chemistry reaches the culture-crisis event and controlled-GM 
   const session = createSession({ seed: 8707, startYear: 2026, controlledTeamId: "BUF", mode: "stat" });
   for (const team of session.league.teams) {
     team.chemistry = team.id === "BUF" ? 24 : 70;
-    team.season.streak = team.id === "BUF" ? -5 : 0;
+    // The run is read from played results; five straight losses is the trigger.
+    team.season.weekResults = team.id === "BUF" ? Array.from({ length: 5 }, () => ({ result: "L" })) : [];
   }
   const controlled = session.league.teams.find((team) => team.id === "BUF");
   assert.equal(cultureChemistryFor(controlled), 24);
