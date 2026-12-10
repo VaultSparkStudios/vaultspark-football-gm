@@ -1800,6 +1800,10 @@ function bindEvents() {
   document.getElementById("exportSnapshotBtn").addEventListener("click", () =>
     runAction(exportSnapshot, "Exporting snapshot...")
   );
+  document.getElementById("saveTransferBtn")?.addEventListener("click", () => runAction(async () => {
+    const [transfer, telemetry] = await Promise.all([import("./lib/saveTransfer.js"), import("./lib/communityTelemetry.js")]);
+    transfer.openSaveTransfer({ api, runAction, endpoint: telemetry.statsEndpoint(""), afterImport: async (payload) => { applyDashboard(payload.state); await refreshEverything(); } });
+  }, "Opening transfer..."));
   document.getElementById("importSnapshotBtn").addEventListener("click", () =>
     document.getElementById("snapshotImportInput").click()
   );

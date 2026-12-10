@@ -18,7 +18,9 @@
       "maxBytes": 22000
     },
     "injuryClaims": {
-      "roots": ["lib/injurySalaryClaimsPanel.js"],
+      "roots": [
+        "lib/injurySalaryClaimsPanel.js"
+      ],
       "maxBytes": 6000
     },
     "contracts": {
@@ -93,6 +95,8 @@
     "lib/gmProfile.js",
     "lib/weeklyChallengePanel.js",
     "lib/gamePlanDials.js",
-    "lib/gamePlanDepth.js"
+    "lib/gamePlanDepth.js",
+    "lib/saveTransfer.js",
+    "lib/dailyChallengePanel.js"
   ]
 }

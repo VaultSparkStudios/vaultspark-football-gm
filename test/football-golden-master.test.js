@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { createHash } from "node:crypto";
-import { computeGoldenMaster, diffGoldenMaster, GOLDEN_MASTER_FIXTURE, HISTORICAL_GOLDEN_MASTER_FIXTURE, S118_GOLDEN_MASTER_FIXTURE, S119_GOLDEN_MASTER_FIXTURE, S131_GOLDEN_MASTER_FIXTURE, S132_V5_GOLDEN_MASTER_FIXTURE, S132_V6_GOLDEN_MASTER_FIXTURE, S132_V7_GOLDEN_MASTER_FIXTURE, S133_V8_GOLDEN_MASTER_FIXTURE, S133_V9_GOLDEN_MASTER_FIXTURE, S137_V10_GOLDEN_MASTER_FIXTURE, S138_V11_GOLDEN_MASTER_FIXTURE, S139_V12_GOLDEN_MASTER_FIXTURE, GOLDEN_MASTER_SCENARIOS } from "../scripts/golden-master.mjs";
+import { computeGoldenMaster, diffGoldenMaster, GOLDEN_MASTER_FIXTURE, HISTORICAL_GOLDEN_MASTER_FIXTURE, S118_GOLDEN_MASTER_FIXTURE, S119_GOLDEN_MASTER_FIXTURE, S131_GOLDEN_MASTER_FIXTURE, S132_V5_GOLDEN_MASTER_FIXTURE, S132_V6_GOLDEN_MASTER_FIXTURE, S132_V7_GOLDEN_MASTER_FIXTURE, S133_V8_GOLDEN_MASTER_FIXTURE, S133_V9_GOLDEN_MASTER_FIXTURE, S137_V10_GOLDEN_MASTER_FIXTURE, S138_V11_GOLDEN_MASTER_FIXTURE, S139_V12_GOLDEN_MASTER_FIXTURE, S140_V13_GOLDEN_MASTER_FIXTURE, GOLDEN_MASTER_SCENARIOS } from "../scripts/golden-master.mjs";
 
 // S116 Phase 0: every multi-sport extraction step must leave football byte-identical.
 // A mismatch names the drifted sections. Regenerate the fixture only for an
@@ -212,11 +212,21 @@ test("S139 interception-bounds baseline preserves v11 byte-identical and moves p
 test("S140 reserve-back retirement baseline preserves v12 byte-identical and moves at least one scenario", () => {
   const v12Bytes = fs.readFileSync(S139_V12_GOLDEN_MASTER_FIXTURE);
   assert.equal(createHash('sha256').update(v12Bytes).digest('hex'), '8e2a8e6b8c56256debc8d50bce24bff9a88a35278672169aef37aa5086112755');
-  const v12 = JSON.parse(v12Bytes), current = JSON.parse(fs.readFileSync(GOLDEN_MASTER_FIXTURE));
+  const v12 = JSON.parse(v12Bytes), current = JSON.parse(fs.readFileSync(S140_V13_GOLDEN_MASTER_FIXTURE));
   assert.deepEqual(Object.keys(current.scenarios).sort(), Object.keys(v12.scenarios).sort());
   // The change acts in the offseason, so a scenario that crosses one moves.
   const moved = Object.keys(v12.scenarios).filter((id) => current.scenarios[id].sections['league.players'] !== v12.scenarios[id].sections['league.players']);
   assert.ok(moved.length >= 1, 'at least one scenario crosses an offseason and moves');
+});
+
+test("S141 calibration baseline preserves v13 byte-identical and moves at least one scenario", () => {
+  const v13Bytes = fs.readFileSync(S140_V13_GOLDEN_MASTER_FIXTURE);
+  assert.equal(createHash('sha256').update(v13Bytes).digest('hex'), 'd3e1e34b8eac668824742793e8a45fc53528cbda833c0296bfa658d4a0142f1b');
+  const v13 = JSON.parse(v13Bytes), current = JSON.parse(fs.readFileSync(GOLDEN_MASTER_FIXTURE));
+  assert.deepEqual(Object.keys(current.scenarios).sort(), Object.keys(v13.scenarios).sort());
+  // Scrambling changes inside games, so at least one scenario's players move.
+  const moved = Object.keys(v13.scenarios).filter((id) => current.scenarios[id].sections['league.players'] !== v13.scenarios[id].sections['league.players']);
+  assert.ok(moved.length >= 1, 'at least one scenario moves');
 });
 
 test("the diff names changed, added and missing sections", () => {

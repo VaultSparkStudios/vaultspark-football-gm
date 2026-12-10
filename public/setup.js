@@ -893,8 +893,9 @@ async function applyWeeklyChallenge() {
   applyChallenge(challenge, `Week ${challenge.week} challenge loaded: the ${weeklyClubLabel(challenge)}. Create the league to begin.`, { weekly: true });
 }
 
-// Today's league: same seed and club for everyone on the same UTC day. It is a
-// shared starting point to compare with friends, not a scored board entry.
+// Today's league: same seed and club for everyone on the same UTC day, from the
+// same complete preset as the weekly league so scores compare. The first
+// season is scored for the day's board (public/lib/dailyChallengeContract.js).
 async function applyDailyChallenge() {
   const { dailyChallenge } = await loadWeeklyChallenge();
   const challenge = dailyChallenge(state.teams.map((team) => team.id));
@@ -902,7 +903,8 @@ async function applyDailyChallenge() {
     setStatus("League data is still loading. Try again in a moment.");
     return;
   }
-  applyChallenge(challenge, `Today's league loaded: the ${weeklyClubLabel(challenge)}. Everyone who starts today gets the same league. Create the league to begin.`, { weekly: false });
+  const { dailyObjective } = await import("./lib/dailyChallengeContract.js");
+  applyChallenge(challenge, `Today's league loaded: the ${weeklyClubLabel(challenge)}. Today's goal: ${dailyObjective(challenge.key)?.goal || ""} Your first season is scored. Create the league to begin.`, { weekly: true });
 }
 
 // A shared link (?challenge=weekly or ?challenge=<code>) sets up its league as

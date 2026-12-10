@@ -236,6 +236,7 @@ export const SHARDS = {
     "test/draft-retrospective.test.js",
     "test/community-store.test.js",
     "test/community-resilience.test.js",
+    "test/daily-board-save-transfer.test.js",
     "test/html-escape-helpers.test.js",
     "test/save-import-size-cap.test.js",
     "test/deterministic-ids.test.js",

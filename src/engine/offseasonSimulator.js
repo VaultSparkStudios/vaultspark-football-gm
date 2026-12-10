@@ -187,6 +187,13 @@ function retirementChance(player, team = null, { winningRetention = true, season
   // were sound, but backs lingered as reserves and retired at 31-33, so a
   // long-career back played 8 seasons where a real one plays about 6. Starters
   // and committee backs (60+ carries) are untouched.
+  // Lead backs leave too: after the reserve rule a long-career back still
+  // played about 107 games against a real 88. Every back from 29 has a floor,
+  // halved for one who carried a full load (200 or more carries) last season.
+  if (player.position === "RB" && player.age >= 29) {
+    const floor = player.age >= 32 ? 0.5 : player.age === 31 ? 0.38 : player.age === 30 ? 0.25 : 0.15;
+    chance = Math.max(chance, Number(priorSeason?.rushing?.att || 0) >= 200 ? floor / 2 : floor);
+  }
   if (player.position === "RB" && player.age >= 28 && priorStarts <= 3 && Number(priorSeason?.rushing?.att || 0) < 60) {
     chance = Math.max(chance, player.age >= 30 ? 0.5 : player.age === 29 ? 0.4 : 0.28);
   }

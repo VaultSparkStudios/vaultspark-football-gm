@@ -4,7 +4,7 @@
   "statusLabel": "Free early access",
   "statusLine": "Franchise Architect: Football is free to play in early access. It is complete enough to run a franchise for decades, and it changes often; every change is dated in the changelog.",
   "heroSubline": "No account and no install. Your league runs and saves in your browser.",
-  "privacyLine": "Your league is saved in this browser. By default the game sends only the Gridiron Census, anonymous counters with no ID that you can turn off; nothing else leaves unless you turn on Community Stats or choose GitHub Gist sync.",
+  "privacyLine": "Your league is saved in this browser. By default the game sends only the Gridiron Census, anonymous counters with no ID that you can turn off; nothing else leaves unless you turn on Community Stats, send a league to another device, or choose GitHub Gist sync.",
   "intelligenceLine": "No AI services and no paid APIs. Every rival, every Advisor call and every headline is worked out by the game's own rules from your league's data.",
   "heroImage": {
     "src": "./images/screens/hero.jpg",

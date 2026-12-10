@@ -68,7 +68,11 @@ export const S139_V12_GOLDEN_MASTER_FIXTURE = path.join(ROOT, "test", "fixtures"
 // S140: aging reserve running backs (28+, three or fewer starts, under 60
 // carries) retire sooner. The first offseason differs, so multi-season
 // scenarios move; a single season before any offseason does not.
-export const GOLDEN_MASTER_FIXTURE = path.join(ROOT, "test", "fixtures", "football-golden-master.s140-v13.json");
+export const S140_V13_GOLDEN_MASTER_FIXTURE = path.join(ROOT, "test", "fixtures", "football-golden-master.s140-v13.json");
+// S141: tackle season targets moved to the combined-tackle scale, quarterback
+// scrambling falls with age from 29, and every running back from 29 has a
+// retirement floor. Season-end totals and in-game scrambles both move.
+export const GOLDEN_MASTER_FIXTURE = path.join(ROOT, "test", "fixtures", "football-golden-master.s141-v14.json");
 export const GOLDEN_MASTER_SCENARIOS = Object.freeze([
   Object.freeze({ id: "drive-20260306-BUF", seed: 20260306, mode: "drive", controlledTeamId: "BUF", seasons: 3 }),
   Object.freeze({ id: "play-4113-CHI", seed: 4113, mode: "play", controlledTeamId: "CHI", seasons: 3 })

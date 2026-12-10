@@ -1,0 +1,157 @@
+/**
+ * saveTransfer.js — move a league to another device with a one-time code.
+ *
+ * Loaded on demand from the Saves panel, never at boot. The league is
+ * compressed and encrypted in this browser with a key made from the code, then
+ * the encrypted bytes are sent to the community service, which holds them for
+ * up to an hour and deletes them when they are fetched. The service is sent
+ * an identifier derived from the code, never the code or the key, so it cannot
+ * read the save. No account and no browser identifier is involved.
+ *
+ * The pure parts (code, identifier, encrypt, decrypt) take their inputs as
+ * arguments so they can be tested without a page.
+ */
+const CODE_ALPHABET = "23456789ABCDEFGHJKMNPQRSTVWXYZ"; // no 0/O, 1/I/L or U
+const CODE_LENGTH = 12;
+const FORMAT = new Uint8Array([0x46, 0x41, 0x54, 0x31]); // "FAT1"
+const KDF_ITERATIONS = 150_000;
+export const SAVE_TRANSFER_MAX_BYTES = 12 * 1024 * 1024;
+const encoder = new TextEncoder();
+
+/** A new code such as "K7QM-2XHD-9RTB". `random` fills a Uint8Array. */
+export function newTransferCode(random = (bytes) => crypto.getRandomValues(bytes)) {
+  let code = "";
+  // Rejection sampling: 240 is the largest multiple of 30 below 256.
+  while (code.length < CODE_LENGTH) {
+    const bytes = random(new Uint8Array(16));
+    for (const byte of bytes) if (byte < 240 && code.length < CODE_LENGTH) code += CODE_ALPHABET[byte % CODE_ALPHABET.length];
+  }
+  return code.match(/.{4}/g).join("-");
+}
+
+/** The 12 code characters from whatever a person typed, or null. */
+export function normalizeTransferCode(input) {
+  const text = String(input || "").toUpperCase().replace(/[^0-9A-Z]/g, "");
+  if (text.length !== CODE_LENGTH || [...text].some((char) => !CODE_ALPHABET.includes(char))) return null;
+  return text;
+}
+
+async function sha256Hex(text) {
+  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", encoder.encode(text)));
+  return [...digest].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+/** What the service is told: 32 hex characters that do not reveal the code. */
+export async function transferIdFor(code) {
+  return (await sha256Hex(`fa-transfer-id:v1:${code}`)).slice(0, 32);
+}
+
+async function transferKey(code) {
+  const material = await crypto.subtle.importKey("raw", encoder.encode(code), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey(
+    { name: "PBKDF2", hash: "SHA-256", salt: encoder.encode("fa-transfer-key:v1"), iterations: KDF_ITERATIONS },
+    material, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]
+  );
+}
+
+async function pipeBytes(bytes, stream) {
+  const piped = new Blob([bytes]).stream().pipeThrough(stream);
+  return new Uint8Array(await new Response(piped).arrayBuffer());
+}
+
+/** Compress and encrypt a snapshot object under a normalized code. */
+export async function sealSnapshot(snapshot, code) {
+  const packed = await pipeBytes(encoder.encode(JSON.stringify(snapshot)), new CompressionStream("gzip"));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const sealed = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await transferKey(code), packed));
+  const out = new Uint8Array(FORMAT.length + iv.length + sealed.length);
+  out.set(FORMAT, 0); out.set(iv, FORMAT.length); out.set(sealed, FORMAT.length + iv.length);
+  return out;
+}
+
+/** The reverse. Throws a plain-language error when the bytes do not open. */
+export async function openSnapshot(bytes, code) {
+  const data = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+  if (data.length < FORMAT.length + 12 + 16 || FORMAT.some((byte, index) => data[index] !== byte)) throw new Error("That transfer is not a save from this game.");
+  let packed;
+  try {
+    packed = await crypto.subtle.decrypt({ name: "AES-GCM", iv: data.slice(FORMAT.length, FORMAT.length + 12) }, await transferKey(code), data.slice(FORMAT.length + 12));
+  } catch { throw new Error("The save could not be opened with that code."); }
+  const text = new TextDecoder().decode(await pipeBytes(packed, new DecompressionStream("gzip")));
+  return JSON.parse(text);
+}
+
+function transferUrl(endpoint, id) {
+  return `${String(endpoint).replace(/\/+$/, "")}/transfer/${id}`;
+}
+
+async function failure(response, fallback) {
+  try { return new Error((await response.json())?.error || fallback); } catch { return new Error(fallback); }
+}
+
+/** Upload a snapshot. Returns { code, expiresAt }. */
+export async function sendSnapshot(snapshot, { endpoint, fetchImpl = fetch } = {}) {
+  const code = normalizeTransferCode(newTransferCode());
+  const sealed = await sealSnapshot(snapshot, code);
+  if (sealed.length > SAVE_TRANSFER_MAX_BYTES) throw new Error(`This league is too large to transfer (${Math.ceil(sealed.length / (1024 * 1024))} MB; the limit is ${SAVE_TRANSFER_MAX_BYTES / (1024 * 1024)} MB). Use Export Snapshot and move the file instead.`);
+  const response = await fetchImpl(transferUrl(endpoint, await transferIdFor(code)), { method: "POST", mode: "cors", credentials: "omit", headers: { "Content-Type": "application/octet-stream" }, body: sealed });
+  if (!response.ok) throw await failure(response, "The transfer service could not be reached. Nothing was sent; use Export Snapshot instead.");
+  const result = await response.json();
+  return { code: code.match(/.{4}/g).join("-"), expiresAt: result.expiresAt || null };
+}
+
+/** Download and open the snapshot waiting under a typed code. */
+export async function receiveSnapshot(input, { endpoint, fetchImpl = fetch } = {}) {
+  const code = normalizeTransferCode(input);
+  if (!code) throw new Error("A transfer code is 12 letters and numbers, such as K7QM-2XHD-9RTB.");
+  const response = await fetchImpl(transferUrl(endpoint, await transferIdFor(code)), { mode: "cors", credentials: "omit" });
+  if (!response.ok) throw await failure(response, "The transfer service could not be reached.");
+  return openSnapshot(new Uint8Array(await response.arrayBuffer()), code);
+}
+
+function el(tag, props = {}, children = []) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(props)) {
+    if (key === "text") node.textContent = value;
+    else if (key === "dataset") Object.assign(node.dataset, value);
+    else node.setAttribute(key, value);
+  }
+  node.append(...children);
+  return node;
+}
+
+/**
+ * Draw the transfer panel under the save list. `deps` supplies the game's own
+ * calls: { api, runAction, afterImport, endpoint }.
+ */
+export function openSaveTransfer({ api, runAction, afterImport, endpoint }) {
+  const existing = document.getElementById("saveTransferPanel");
+  if (existing) { existing.remove(); return; }
+  const status = el("p", { class: "small", id: "saveTransferStatus", role: "status", "aria-live": "polite" });
+  const codeOut = el("output", { id: "saveTransferCode", dataset: { testid: "save-transfer-code" }, class: "speedrun-stat" });
+  const sendBtn = el("button", { id: "saveTransferSendBtn", type: "button", dataset: { testid: "save-transfer-send" }, text: "Send This League" });
+  const input = el("input", { id: "saveTransferCodeInput", type: "text", autocomplete: "off", autocapitalize: "characters", spellcheck: "false", maxlength: "20", placeholder: "K7QM-2XHD-9RTB", "aria-label": "Transfer code" });
+  const receiveBtn = el("button", { id: "saveTransferReceiveBtn", type: "button", dataset: { testid: "save-transfer-receive" }, text: "Receive a League" });
+  const panel = el("div", { class: "panel u-mt-16", id: "saveTransferPanel" }, [
+    el("h3", { text: "Move to Another Device" }),
+    el("p", { class: "small", text: "Send this league from here, then type the code on the other device within an hour. The league is encrypted in your browser before it leaves; the code is the only key, it works once, and the copy is deleted when it is collected. No account is needed." }),
+    el("div", { class: "row" }, [sendBtn, codeOut]),
+    el("div", { class: "row" }, [el("label", { text: "Code from the other device " }, [input]), receiveBtn]),
+    status
+  ]);
+  sendBtn.addEventListener("click", () => runAction(async () => {
+    const payload = await api("/api/snapshot/export");
+    const sent = await sendSnapshot(payload.snapshot, { endpoint });
+    codeOut.textContent = sent.code;
+    status.textContent = "Type this code on the other device: GM Profile, Saves and Backups, Move to Another Device. It works once and lasts an hour.";
+  }, "Encrypting and sending this league..."));
+  receiveBtn.addEventListener("click", () => runAction(async () => {
+    const snapshot = await receiveSnapshot(input.value, { endpoint });
+    await api("/api/snapshot/inspect", { method: "POST", body: { snapshot } });
+    const imported = await api("/api/snapshot/import", { method: "POST", body: { snapshot } });
+    await afterImport(imported);
+    input.value = "";
+    status.textContent = "League received. It replaced the league that was open here.";
+  }, "Collecting the league..."));
+  document.getElementById("saveListText")?.insertAdjacentElement("afterend", panel);
+}

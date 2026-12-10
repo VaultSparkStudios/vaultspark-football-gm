@@ -175,7 +175,7 @@ class ScorePool {
       this.scores = this.scores.filter((row) => row.received_at.getTime() >= cutoff);
       return { rowCount: before - this.scores.length };
     }
-    if (/^DELETE FROM community_stats\.(receipts|feedback|diagnostics) WHERE /.test(sql)) return { rowCount: 0 };
+    if (/^DELETE FROM community_stats\.(receipts|feedback|diagnostics|daily_scores|save_transfers) WHERE /.test(sql)) return { rowCount: 0 };
     throw new Error(`ScorePool: unhandled query: ${sql}`);
   }
   async end() {}

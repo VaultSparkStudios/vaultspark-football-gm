@@ -9,6 +9,7 @@ import { DIAGNOSTIC_BATCH_LIMIT, normalizeDiagnosticReport, normalizeFeedback } 
 import { isChallengeWeekKey, normalizeChallengeScore, openChallengeWeeks } from "./challengeContract.js";
 import { createTurnstileHumanCheck } from "./humanCheck.js";
 import { LEAGUE_PULSE_METRICS, normalizeLeaguePulse } from "./pulseContract.js";
+import { isDayKey, normalizeDailyScore, openChallengeDays } from "./dailyContract.js";
 
 const PORT = Number(process.env.PORT || 8082);
 const MAX_BODY_BYTES = 32 * 1024;
@@ -33,6 +34,14 @@ const FEEDBACK_SERVICE_LIMIT_PER_HOUR = 120;
 const FEEDBACK_SERVICE_KEY = "feedback-service";
 const DIAGNOSTICS_LIMIT_PER_HOUR = 30;
 const CHALLENGE_SCORE_LIMIT_PER_HOUR = 20;
+// A save transfer is one upload on one device and one download on another.
+// The payload is an encrypted save: opaque bytes this service cannot read.
+// Downloads are limited harder than a person needs, because each wrong guess
+// at an identifier is a request too.
+export const SAVE_TRANSFER_MAX_BYTES = 12 * 1024 * 1024;
+const SAVE_TRANSFER_UPLOADS_PER_HOUR = 4;
+const SAVE_TRANSFER_DOWNLOADS_PER_HOUR = 12;
+const SAVE_TRANSFER_PATH_RE = /^\/community\/v1\/transfer\/([0-9a-f]{32})$/;
 // A pulse is sent when the game is hidden or closed and after each season, so
 // an honest browser sends a handful an hour; a whole household on one address
 // stays well under this.
@@ -70,6 +79,20 @@ async function readJson(req) {
   }
   const body = Buffer.concat(chunks).toString("utf8");
   try { return body ? JSON.parse(body) : {}; } catch { const error = new Error("Invalid JSON body."); error.status = 400; throw error; }
+}
+
+async function readBytes(req, maxBytes) {
+  const declared = Number(req.headers["content-length"]);
+  if (Number.isFinite(declared) && declared > maxBytes) { const error = new Error("That save is too large to transfer; use Export Snapshot instead."); error.status = 413; throw error; }
+  const chunks = [];
+  let received = 0;
+  for await (const chunk of req) {
+    const buffer = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+    received += buffer.length;
+    if (received > maxBytes) { const error = new Error("That save is too large to transfer; use Export Snapshot instead."); error.status = 413; throw error; }
+    chunks.push(buffer);
+  }
+  return Buffer.concat(chunks);
 }
 
 function participantId(value) {
@@ -329,6 +352,9 @@ export function createCommunityStatsHandler({
   diagnosticsRateLimit = createMemoryRateLimiter({ limit: DIAGNOSTICS_LIMIT_PER_HOUR, windowMs: HOUR_MS }),
   challengeScoreRateLimit = createMemoryRateLimiter({ limit: CHALLENGE_SCORE_LIMIT_PER_HOUR, windowMs: HOUR_MS }),
   pulseRateLimit = createMemoryRateLimiter({ limit: PULSE_LIMIT_PER_HOUR, windowMs: HOUR_MS }),
+  dailyScoreRateLimit = createMemoryRateLimiter({ limit: CHALLENGE_SCORE_LIMIT_PER_HOUR, windowMs: HOUR_MS }),
+  transferUploadRateLimit = createMemoryRateLimiter({ limit: SAVE_TRANSFER_UPLOADS_PER_HOUR, windowMs: HOUR_MS }),
+  transferDownloadRateLimit = createMemoryRateLimiter({ limit: SAVE_TRANSFER_DOWNLOADS_PER_HOUR, windowMs: HOUR_MS }),
   pulseBudget = createPulseBudget(),
   pulseOrigins = new Set(String(process.env.COMMUNITY_PULSE_ORIGINS || "https://playfranchisearchitect.com").split(",").map((value) => value.trim().replace(/\/+$/, "")).filter(Boolean)),
   challengeClock = () => Date.now()
@@ -463,6 +489,51 @@ export function createCommunityStatsHandler({
         }
         const board = await store.challengeBoard(week);
         sendJson(res, 200, board, { "Cache-Control": "public, max-age=30, s-maxage=60" }); return;
+      }
+      // The daily board. Posting needs Community Stats sharing, like the
+      // weekly score; the entry is { day, objective, score, handle } and the
+      // handle must be a callsign from the shared word lists.
+      if (req.method === "POST" && url.pathname === "/community/v1/daily/score") {
+        const allowance = dailyScoreRateLimit(privateAddressKey);
+        if (!allowance.ok) { sendJson(res, 429, { ok: false, error: "Daily score limit reached; try again later." }, { "Retry-After": String(allowance.retryAfter) }); return; }
+        const body = await readJson(req);
+        const id = participantId(body.participantId);
+        if (body.schemaVersion !== "1.0" || !id || !body.entry || typeof body.entry !== "object") {
+          sendJson(res, 400, { ok: false, error: "Expected schemaVersion 1.0, an anonymous browser identifier, and one daily score." }); return;
+        }
+        capabilities.consume(body.capability, id);
+        const entry = normalizeDailyScore(body.entry, { now: challengeClock() });
+        if (!entry) { sendJson(res, 400, { ok: false, error: "That score does not fit an open day's goal, or its callsign is not one the game offers." }); return; }
+        const result = await store.saveDailyScore(id, entry);
+        sendJson(res, 202, { ok: true, ...result }, { "Cache-Control": "no-store" }); return;
+      }
+      if (req.method === "GET" && url.pathname === "/community/v1/daily/board") {
+        const day = url.searchParams.get("day");
+        if (!isDayKey(day) || !openChallengeDays(challengeClock()).includes(day)) {
+          sendJson(res, 400, { ok: false, error: "Expected an open day such as 2026-12-09." }, { "Cache-Control": "no-store" }); return;
+        }
+        const board = await store.dailyBoard(day);
+        sendJson(res, 200, board, { "Cache-Control": "public, max-age=30, s-maxage=60" }); return;
+      }
+      // Save transfer: an encrypted save held for an hour under an identifier
+      // derived from a one-time code. No browser identifier is involved. The
+      // key never reaches this service, so the bytes cannot be read here.
+      const transfer = SAVE_TRANSFER_PATH_RE.exec(url.pathname);
+      if (transfer && req.method === "POST") {
+        const allowance = transferUploadRateLimit(privateAddressKey);
+        if (!allowance.ok) { sendJson(res, 429, { ok: false, error: "Transfer limit reached; try again later or use Export Snapshot." }, { "Retry-After": String(allowance.retryAfter) }); return; }
+        const payload = await readBytes(req, SAVE_TRANSFER_MAX_BYTES);
+        if (payload.length < 64) { sendJson(res, 400, { ok: false, error: "Expected an encrypted save." }, { "Cache-Control": "no-store" }); return; }
+        const result = await store.putSaveTransfer(transfer[1], payload);
+        sendJson(res, 201, { ok: true, ...result }, { "Cache-Control": "no-store" }); return;
+      }
+      if (transfer && req.method === "GET") {
+        const allowance = transferDownloadRateLimit(privateAddressKey);
+        if (!allowance.ok) { sendJson(res, 429, { ok: false, error: "Too many transfer attempts; try again later." }, { "Retry-After": String(allowance.retryAfter) }); return; }
+        const payload = await store.takeSaveTransfer(transfer[1]);
+        if (!payload) { sendJson(res, 404, { ok: false, error: "No save is waiting under that code. Codes work once and last an hour." }, { "Cache-Control": "no-store" }); return; }
+        res.writeHead(200, { "Content-Type": "application/octet-stream", "Content-Length": payload.length, "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer" });
+        res.end(payload); return;
       }
       // First steps: how many participating browsers reached each early
       // milestone, and how long people were away before coming back. The same

@@ -78,6 +78,8 @@ class FakePool {
       const sorted = [...this.rows].sort((a, b) => b.occurred_at - a.occurred_at);
       return { rows: sorted.slice(0, limit) };
     }
+    // S141 tables (daily board, save transfers) are covered in daily-board-save-transfer.test.js.
+    if (/^DELETE FROM community_stats\.(daily_scores|save_transfers) WHERE /.test(sql)) return { rowCount: 0 };
     throw new Error(`FakePool: unhandled query: ${sql}`);
   }
 
@@ -227,7 +229,7 @@ test("health reports ok after initialize succeeds", async () => {
   const health = await store.health();
   assert.equal(health.ok, true);
   assert.equal(health.database, "ready");
-  assert.equal(health.schemaVersion, 4);
+  assert.equal(health.schemaVersion, 5);
 });
 
 test("schema setup only ever adds: the new tables are created if missing and nothing existing is altered or dropped", async () => {

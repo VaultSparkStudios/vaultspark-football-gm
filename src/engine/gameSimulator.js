@@ -897,7 +897,13 @@ function simulateDrive(offenseContext, defenseContext, rng, mode, situational = 
     if (playType === "pass") {
       passPlays += 1;
       const qbSpeed = rating(qb, "speed");
-      const scrambleChance = clamp(0.055 + (qbSpeed - 70) / 520, 0.03, 0.12);
+      // Quarterbacks run less as they age. Without this term the fastest
+      // passers also lasted longest and ran more every year (17 yards a start
+      // as rookies, 23 by year seven over 24 measured seasons), the reverse of
+      // the real league. From 29 the chance falls 8% a year, to a floor of 40%.
+      const qbAge = Number(qb?.age) || 0;
+      const scrambleAgeFactor = qbAge >= 29 ? Math.max(0.4, 1 - (qbAge - 28) * 0.08) : 1;
+      const scrambleChance = clamp((0.055 + (qbSpeed - 70) / 520) * scrambleAgeFactor, 0.012, 0.12);
       if (rng.chance(scrambleChance)) {
         const scrambleYards = clamp(
           rng.int(-1, 12) + Math.round((qbSpeed - defenseContext.team.defenseRating) / 18),

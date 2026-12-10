@@ -7,6 +7,7 @@ import { COMMUNITY_RAW_RETENTION_DAYS } from "./eventContract.js";
 import { diagnosticSignatureSource } from "./feedbackContract.js";
 import { CHALLENGE_BOARD_MIN_GMS, summarizeChallengeBoard, weeklyObjective } from "./challengeContract.js";
 import { emptyLeaguePulseTotals, LEAGUE_PULSE_SCHEMA_VERSION } from "./pulseContract.js";
+import { DAILY_BOARD_SIZE, dailyObjective, summarizeDailyBoard } from "./dailyContract.js";
 
 const { Pool } = pg;
 const MAX_SNAPSHOT_ROWS = 500_000;
@@ -14,6 +15,11 @@ const MAX_BOARD_ROWS = 200_000;
 const FEEDBACK_DAILY_CEILING = 2000;
 const DIAGNOSTICS_DAILY_PER_PARTICIPANT = 40;
 const RETENTION_INTERVAL_MS = 6 * 60 * 60 * 1000;
+// A save waits an hour at most. The service holds a bounded number and a
+// bounded total, whoever is uploading.
+export const SAVE_TRANSFER_TTL_SECONDS = 60 * 60;
+const SAVE_TRANSFER_MAX_HELD = 64;
+const SAVE_TRANSFER_MAX_HELD_BYTES = 256 * 1024 * 1024;
 
 async function loadPepper(filePath) {
   try { return (await fs.readFile(filePath, "utf8")).trim(); } catch (error) {
@@ -55,6 +61,7 @@ export class CommunityStore {
     this.ready = null;
     this.lastCleanupAt = 0;
     this.boardCache = new Map();
+    this.dailyBoardCache = new Map();
     this.pulseCache = null;
     this.pulseCacheAt = 0;
   }
@@ -130,6 +137,30 @@ export class CommunityStore {
           PRIMARY KEY (day, metric)
         );
         INSERT INTO community_stats.schema_migrations(version) VALUES (4) ON CONFLICT DO NOTHING;
+        -- Version 5: the daily challenge board and save transfers. Additive.
+        -- daily_scores keeps one best score per anonymous browser code per
+        -- day, with the callsign it is listed under (two listed words and a
+        -- number; never typed text). save_transfers holds one encrypted save
+        -- for at most an hour under an identifier derived from a one-time
+        -- code; the service has no key and deletes the row when it is fetched.
+        CREATE TABLE IF NOT EXISTS community_stats.daily_scores (
+          participant_hash char(64) NOT NULL,
+          day_key date NOT NULL,
+          objective varchar(24) NOT NULL,
+          score integer NOT NULL,
+          handle varchar(32) NOT NULL,
+          received_at timestamptz NOT NULL DEFAULT now(),
+          PRIMARY KEY (participant_hash, day_key)
+        );
+        CREATE INDEX IF NOT EXISTS community_daily_scores_day_idx ON community_stats.daily_scores (day_key);
+        CREATE TABLE IF NOT EXISTS community_stats.save_transfers (
+          transfer_id char(32) PRIMARY KEY,
+          payload bytea NOT NULL,
+          created_at timestamptz NOT NULL DEFAULT now(),
+          expires_at timestamptz NOT NULL
+        );
+        CREATE INDEX IF NOT EXISTS community_save_transfers_expiry_idx ON community_stats.save_transfers (expires_at);
+        INSERT INTO community_stats.schema_migrations(version) VALUES (5) ON CONFLICT DO NOTHING;
       `);
       return true;
     })().catch((error) => { this.ready = null; throw error; });
@@ -174,10 +205,13 @@ export class CommunityStore {
     const reports = await this.pool.query("DELETE FROM community_stats.diagnostics WHERE participant_hash=$1", [participantHash]);
     // So do its weekly challenge scores.
     const scores = await this.pool.query("DELETE FROM community_stats.challenge_scores WHERE participant_hash=$1", [participantHash]);
+    // And its daily board entries, callsign included.
+    const daily = await this.pool.query("DELETE FROM community_stats.daily_scores WHERE participant_hash=$1", [participantHash]);
+    this.dailyBoardCache.clear();
     this.cacheAt = 0;
     // Read the scores again on the next request. A board still moves only in steps of five browsers.
     for (const entry of this.boardCache.values()) entry.at = 0;
-    return { deleted: (result.rowCount || 0) + (reports.rowCount || 0) + (scores.rowCount || 0) };
+    return { deleted: (result.rowCount || 0) + (reports.rowCount || 0) + (scores.rowCount || 0) + (daily.rowCount || 0) };
   }
 
   /**
@@ -196,6 +230,69 @@ export class CommunityStore {
     if (cachedBoard) cachedBoard.at = 0;
     await this.cleanupIfDue();
     return { accepted: 1, best: Number(result.rows?.[0]?.score ?? entry.score) };
+  }
+
+  /**
+   * Keeps one daily score per browser code per day: the best one, under the
+   * callsign sent with it. The entry has already passed the shared contract.
+   */
+  async saveDailyScore(participantId, entry) {
+    await this.initialize();
+    const result = await this.pool.query(
+      "INSERT INTO community_stats.daily_scores(participant_hash,day_key,objective,score,handle) VALUES($1,$2::date,$3,$4,$5) ON CONFLICT (participant_hash,day_key) DO UPDATE SET score=GREATEST(community_stats.daily_scores.score, EXCLUDED.score), handle=EXCLUDED.handle RETURNING score",
+      [this.digest(participantId), entry.day, entry.objective, entry.score, entry.handle]
+    );
+    this.dailyBoardCache.delete(entry.day);
+    await this.cleanupIfDue();
+    return { accepted: 1, best: Number(result.rows?.[0]?.score ?? entry.score) };
+  }
+
+  /** The day's board: callsigns and scores, best first. No browser code is read. */
+  async dailyBoard(dayKey) {
+    await this.initialize();
+    const now = this.clock().getTime();
+    const cached = this.dailyBoardCache.get(dayKey);
+    if (cached && now - cached.at < 30_000) return cached.board;
+    const objective = dailyObjective(dayKey)?.id ?? "";
+    const [top, total] = await Promise.all([
+      this.pool.query(
+        "SELECT handle, score FROM community_stats.daily_scores WHERE day_key=$1::date AND objective=$2 ORDER BY score DESC, received_at ASC LIMIT $3",
+        [dayKey, objective, DAILY_BOARD_SIZE]
+      ),
+      this.pool.query("SELECT count(*)::int AS count FROM community_stats.daily_scores WHERE day_key=$1::date AND objective=$2", [dayKey, objective])
+    ]);
+    const board = summarizeDailyBoard(dayKey, top.rows.map((row) => ({ handle: String(row.handle), score: Number(row.score) })));
+    if (board) board.gms = Math.max(board.gms, Number(total.rows?.[0]?.count || 0));
+    if (this.dailyBoardCache.size > 8) this.dailyBoardCache.clear();
+    this.dailyBoardCache.set(dayKey, { at: now, board });
+    return board;
+  }
+
+  /**
+   * Holds one encrypted save for an hour. Refuses when the identifier is in
+   * use, and when the service is already holding its limit, so a burst of
+   * uploads cannot fill the disk.
+   */
+  async putSaveTransfer(transferId, payload) {
+    await this.initialize();
+    await this.pool.query("DELETE FROM community_stats.save_transfers WHERE expires_at < now()");
+    const held = await this.pool.query("SELECT count(*)::int AS count, coalesce(sum(octet_length(payload)),0)::bigint AS bytes FROM community_stats.save_transfers");
+    if (Number(held.rows?.[0]?.count || 0) >= SAVE_TRANSFER_MAX_HELD || Number(held.rows?.[0]?.bytes || 0) + payload.length > SAVE_TRANSFER_MAX_HELD_BYTES) {
+      const error = new Error("Save transfer is busy; try again in a few minutes or use Export Snapshot."); error.status = 503; throw error;
+    }
+    const result = await this.pool.query(
+      "INSERT INTO community_stats.save_transfers(transfer_id,payload,expires_at) VALUES($1,$2,now() + ($3::int * interval '1 second')) ON CONFLICT (transfer_id) DO NOTHING RETURNING expires_at",
+      [transferId, payload, SAVE_TRANSFER_TTL_SECONDS]
+    );
+    if (!result.rowCount) { const error = new Error("That transfer code is already in use; make a new one."); error.status = 409; throw error; }
+    return { expiresAt: new Date(result.rows[0].expires_at).toISOString(), ttlSeconds: SAVE_TRANSFER_TTL_SECONDS };
+  }
+
+  /** Hands the encrypted save back once and deletes it in the same statement. */
+  async takeSaveTransfer(transferId) {
+    await this.initialize();
+    const result = await this.pool.query("DELETE FROM community_stats.save_transfers WHERE transfer_id=$1 AND expires_at >= now() RETURNING payload", [transferId]);
+    return result.rowCount ? Buffer.from(result.rows[0].payload) : null;
   }
 
   /** The shared board for one week. Scores only; no browser code is read. */
@@ -316,6 +413,11 @@ export class CommunityStore {
       "DELETE FROM community_stats.challenge_scores WHERE received_at < now() - ($1::int * interval '1 day')",
       [COMMUNITY_RAW_RETENTION_DAYS]
     );
+    await this.pool.query(
+      "DELETE FROM community_stats.daily_scores WHERE received_at < now() - ($1::int * interval '1 day')",
+      [COMMUNITY_RAW_RETENTION_DAYS]
+    );
+    await this.pool.query("DELETE FROM community_stats.save_transfers WHERE expires_at < now()");
     this.lastCleanupAt = now;
   }
 
@@ -374,7 +476,7 @@ export class CommunityStore {
     const started = this.clock().getTime();
     await this.initialize();
     await this.pool.query("SELECT 1");
-    return { ok: true, database: "ready", latencyMs: Math.max(0, this.clock().getTime() - started), schemaVersion: 4 };
+    return { ok: true, database: "ready", latencyMs: Math.max(0, this.clock().getTime() - started), schemaVersion: 5 };
   }
 
   async close() { this.stopRetentionTimer(); await this.pool.end(); }

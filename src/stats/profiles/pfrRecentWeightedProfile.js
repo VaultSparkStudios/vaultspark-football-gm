@@ -3,7 +3,7 @@ export const PFR_RECENT_WEIGHTED_PROFILE = {
     source: "Smoothed 2025 starter baseline",
     weighting: "2025 StatMuse/NFL starter-room sample, smoothed against modern multi-season outputs",
     note:
-      "Defaults are used when no generated profile is supplied. This baseline blends 2025 starter-room samples with modern-era stability so one injury-heavy season does not overcorrect the live simulation."
+      "Defaults are used when no generated profile is supplied. This baseline blends 2025 starter-room samples with modern-era stability so one injury-heavy season does not overcorrect the live simulation. Tackles are combined tackles (solo plus assisted), the figure the league and reference sites publish as a player's tackles. Until S141 the three tackle rows sat on a solo-tackle scale (a team made about 673 a season; real teams make about 645 solo and 1,071 combined, docs/calibration/nfl-team-tackles-2023-2024.csv) while the career table was combined. Both tables now use the same per-game rate."
   },
   positions: {
     QB: {
@@ -59,7 +59,7 @@ export const PFR_RECENT_WEIGHTED_PROFILE = {
     DL: {
       depthPerTeam: 4,
       metrics: {
-        "defense.tackles": 30,
+        "defense.tackles": 47,
         "defense.sacks": 5.1,
         "defense.passDefended": 1.9,
         "defense.int": 0.1
@@ -68,7 +68,7 @@ export const PFR_RECENT_WEIGHTED_PROFILE = {
     LB: {
       depthPerTeam: 3,
       metrics: {
-        "defense.tackles": 64,
+        "defense.tackles": 88,
         "defense.sacks": 2.8,
         "defense.passDefended": 4.0,
         "defense.int": 0.8
@@ -77,7 +77,7 @@ export const PFR_RECENT_WEIGHTED_PROFILE = {
     DB: {
       depthPerTeam: 4,
       metrics: {
-        "defense.tackles": 60,
+        "defense.tackles": 70,
         "defense.sacks": 0.8,
         "defense.passDefended": 8.9,
         "defense.int": 1.9

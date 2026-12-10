@@ -78,7 +78,14 @@ async function render(meta) {
   const element = host();
   if (!element) return;
   const weekly = meta?.seed != null && weeklyChallengeWeekForSeed(meta.seed);
-  if (!weekly) { element.replaceChildren(); return; }
+  if (!weekly) {
+    // Not a weekly league: it may be Today's League, which has its own board.
+    const daily = meta?.seed != null ? await import("./dailyChallengePanel.js") : null;
+    if (!current()) return;
+    const drawn = daily ? await daily.renderDailyChallenge(meta, element, { teamIds: (state.dashboard?.teams || []).map((team) => team.id), current }) : false;
+    if (!drawn && current()) element.replaceChildren();
+    return;
+  }
 
   const contract = await import("./weeklyChallengeScoreContract.js");
   const standing = contract.weeklyChallengeStanding(meta, (state.dashboard?.teams || []).map((team) => team.id));
