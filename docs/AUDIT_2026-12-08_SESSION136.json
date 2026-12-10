@@ -616,6 +616,11 @@
           "at": "2026-12-10T05:44:22.026Z",
           "status": "shipped-reduced",
           "note": "S141 (founder direction 2026-12-09: research and reconcile). Finding: the season tackle target was on the solo scale and the career target on the combined scale; real team rows for 2023-2024 are recorded in docs/calibration/nfl-team-tackles-2023-2024.csv. Three levers, measured on the same 24 seasons (runs 48353128258 before, 48458663611 after): career tackles DL 223.48 to 301 (target 324), LB 446.23 to 569 (612), DB 365.68 to 409 (486), all now on target; RB games 106.95 to 104.59 (88); QB rushing yards 2448.65 to 2385.73 (1750), still out of range; career summary 47/15/1 to 49/12/2, season 44/44. Worse within sample spread: QB passing TD +19.8% to +24.3%, DL interceptions 0.77 to 0.63 (target 1, now out of range). Not done: QB rushing yards (season target 292 times a 118-game career is about 2,030, so the two targets disagree), RB career length and receiving, team tackles 850 against 1,071, 85+ inflation."
+        },
+        {
+          "at": "2026-12-10T12:30:14.074Z",
+          "status": "shipped-reduced",
+          "note": "S141 research, no code change. The quarterback rushing conflict is an era difference, not an engine fault. Football Perspective's league measure of quarterback rushing (each passer's rushing yards weighted by his share of league passing yards, per 16 games; footballperspective.com/quarterback-rushing-data-since-1950-updated) rose from 93.2 in 2009 to 159.7 in 2014, and scrambling has kept rising since. The career row (1,750 yards over 118 games, 14.8 a game) describes passers whose careers ran through the earlier period; the season row (292 over 17 games, 17.2 a game) describes current starters. On the season row's rate a 118-game career is 2,027 yards and 20.8 rushing touchdowns; run 48458663611 measured 2,385.73 and 20.73, which is 17.7% over and on the mark. Proposed for the next engine candidate, not applied now because src/stats/profiles/pfrCareerWeightedProfile.js ships in the runtime and a release for one verification row is not worth its cost: set the two quarterback career rushing rows to the season rate times 118 games, labelled in the profile note as derived from the season table, not from career rows. The measured value would then sit close to the on-target boundary, so the row must be reported with its drift and not as solved. Still open after that: defensive-line interceptions 0.63 against 1, passing touchdowns 24% high, running-back career length and receiving, team tackles 850 against 1,071, 85+ inflation."
         }
       ]
     },
@@ -1577,5 +1582,5 @@
     "openContradicted": 0,
     "scope": "Native strict premise observation; timing proof is separate. Initial S134 pre-edit hashes are in reports/s134-premise-gate.json."
   },
-  "executionUpdatedAt": "2026-12-10T10:18:24.819Z"
+  "executionUpdatedAt": "2026-12-10T12:30:14.074Z"
 }
