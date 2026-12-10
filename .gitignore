@@ -33,6 +33,9 @@ CODEX_HANDOFF_2026-03-11.md
 CODEX_HANDOFF_2026-03-12.md
 context/.session-lock
 
+# Local community-service runtime data (the stats pepper it creates on first run) never enters git.
+/data/
+
 # Local secrets and gateway logs never enter git (keep only a placeholder).
 secrets/*
 !secrets/.gitkeep

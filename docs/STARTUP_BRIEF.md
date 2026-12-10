@@ -3,7 +3,7 @@
 <!-- fast-boot-valid-until: next session if within 24h -->
 <!-- brief-coherent: true -->
 <!-- lifecycle-authority-fingerprint: 06c3f662e849c4b7 -->
-<!-- genius-authority-fingerprint: 7dc5bcf8cc08d07b -->
+<!-- genius-authority-fingerprint: 40f22690f36377ed -->
 <!-- session-authority: committed=S140 · SIL=S140 · status=S140 · handoff=S140; divergent=false -->
 
 # Startup Brief — Franchise Architect: Football
@@ -132,8 +132,8 @@
 ║  #6 · 🔥 · career-calibration                                    ║
 ║  Bring quarterback and defensive career totals into range        ║
 ║                                                                  ║
-║  #7 · 🔥 · tokenless-device-transfer                             ║
-║  Move a save between devices without a GitHub token              ║
+║  #14 · ⚡ · ci-repo-weight                                        ║
+║  Stop paying for screenshots and repeated shards on every push   ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
