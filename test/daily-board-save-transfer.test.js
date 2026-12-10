@@ -27,6 +27,36 @@ async function withServer(store, run, options = {}) {
   await once(server, "listening");
   try { await run(`http://127.0.0.1:${server.address().port}`); } finally { server.close(); await once(server, "close"); }
 }
+/**
+ * A small HTTP client for these tests. The runtime shard runs every file in one
+ * process, and other files replace or remove `globalThis.fetch` while they run,
+ * so a test that talks to a real local server must not depend on that global.
+ */
+function fetch(url, { method = "GET", headers = {}, body, declaredLength } = {}) {
+  return new Promise((resolve, reject) => {
+    let answered = false;
+    const request = http.request(url, { method, agent: false, headers: { ...headers, ...(declaredLength != null ? { "Content-Length": declaredLength } : body != null ? { "Content-Length": Buffer.byteLength(body) } : {}) } }, (response) => {
+      answered = true;
+      const chunks = [];
+      response.on("data", (chunk) => chunks.push(chunk));
+      response.on("error", reject);
+      response.on("end", () => {
+        const bytes = Buffer.concat(chunks);
+        if (declaredLength != null) request.destroy();
+        resolve({
+          status: response.statusCode,
+          ok: response.statusCode >= 200 && response.statusCode < 300,
+          headers: { get: (name) => response.headers[String(name).toLowerCase()] ?? null },
+          json: async () => JSON.parse(bytes.toString("utf8")),
+          arrayBuffer: async () => bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.length)
+        });
+      });
+    });
+    request.on("error", (error) => { if (!answered) reject(error); });
+    // `declaredLength` announces a body size and sends none: the service must refuse on the header alone.
+    if (declaredLength != null) request.flushHeaders(); else request.end(body ?? undefined);
+  });
+}
 const baseStore = (extra = {}) => ({ health: async () => ({ ok: true }), snapshot: async () => ({}), cache: null, ...extra });
 
 // ---------------------------------------------------------------- contract
@@ -142,7 +172,7 @@ test("a save transfer is handed back once, byte for byte, and bounded in size an
     assert.equal(first.headers.get("cache-control"), "no-store");
     assert.deepEqual(Buffer.from(await first.arrayBuffer()), bytes);
     assert.equal((await fetch(url)).status, 404, "a second collection finds nothing");
-    const big = await put(Buffer.alloc(SAVE_TRANSFER_MAX_BYTES + 1));
+    const big = await fetch(url, { method: "POST", headers: { "Content-Type": "application/octet-stream", Origin: ORIGIN }, declaredLength: SAVE_TRANSFER_MAX_BYTES + 1 });
     assert.equal(big.status, 413);
   });
   // Guessing identifiers is rate-limited per address.
