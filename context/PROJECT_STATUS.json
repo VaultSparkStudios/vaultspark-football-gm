@@ -124,11 +124,30 @@
     "blockingFailing": 0,
     "total": 12,
     "failing": 0,
-    "score": 100,
+    "score": 75,
     "date": "2026-12-10",
-    "passing": 12,
-    "warning": 0,
-    "checks": []
+    "passing": 9,
+    "warning": 3,
+    "checks": [
+      {
+        "id": "release-authority-live-production-observed",
+        "status": "warning",
+        "blocking": false,
+        "detail": "production unknown: The operation was aborted due to timeout"
+      },
+      {
+        "id": "release-authority-checked-publication-current",
+        "status": "warning",
+        "blocking": false,
+        "detail": "checked 85572c72c6f06efd7a71e369fe1df145ab88f670 · live unknown"
+      },
+      {
+        "id": "release-authority-git-head-covered-by-publication",
+        "status": "warning",
+        "blocking": false,
+        "detail": "HEAD fc72e3f2099d76cd0652877419bd9eae9db4778f is not covered by live production unknown"
+      }
+    ]
   },
   "complianceScore": 37,
   "complianceTotal": 37,

@@ -22,6 +22,10 @@ Local: studio shard 506/506; test/daily-board-save-transfer.test.js with test/cr
 
 Hosted at 85572c72c6f06efd7a71e369fe1df145ab88f670: CI run 48483549793, Deploy Pages 48493709747, Deploy Backend 48494054490. Staging and production provenance verified against static/deploy-manifest.json; release authority reconciled; doctor run.
 
+## After the closeout
+
+fc72e3f2 (CI run 48524590259, 11/11) adds tests-ui/save-transfer.spec.js and tests-ui/daily-board.spec.js, grants for pulse_daily, daily_scores and save_transfers in ops/sql/community-least-privilege.sql, and a store test that fails when a table or statement is not covered by the grants. Not redeployed: git diff 85572c72 fc72e3f2 over public, src, server.js, package files, Dockerfile, the backend compose file and scripts/build-pages.mjs is empty, so the hosted site and backend at 85572c72 are what this commit would build. Plan count unchanged at 15 full, 4 reduced, 2 dropped, 1 deferred: item 2 waits on the founder applying the database role on the host, item 22 is founder-run, items 14 and 17 were narrowed because the wider version would break tests that read docs/visual-qa or the ?dev=1 surface S94 designed, and item 6 has two career figures out of range (quarterback rushing yards, where the season and career targets disagree and source rows are needed; defensive-line interceptions 0.63 against 1).
+
 ## Operational Boundaries and Next Work
 
 Not covered: no browser (tests-ui) test exercises the transfer panel or the daily board panel; both are covered by node tests through the real routes. ops/sql/community-least-privilege.sql does not grant on pulse_daily, daily_scores or save_transfers, so it must be extended before the founder applies that role on the host.
