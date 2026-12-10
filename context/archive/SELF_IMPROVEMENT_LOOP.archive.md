@@ -2336,3 +2336,25 @@ Five selected improvements and the exact technical release are verified. Final c
 
 
 Current C4 follow-through accepted (same S130): source 67ab750b40bad7751a5374b6f5ce382f5d4a7548, matching staging/production frontend and API verified by reports/s130-c4-release-acceptance.json; CI7/7, browser344 passed/3 exclusions and327 responsive records. Current C4 images88; mixed collection260. C2 evidence remains historical. No new scored session or selected outcome. These closing records are valid after their containing commit passes final checks and is confirmed on remote main.
+
+## 2026-11-16 — Session 131 — Injury clock truth
+
+SIL v3.0: **537 / 1000** (Dev Health 88, Creative Alignment 74, Momentum 62, Engagement 47, Process Quality 58, Cross-Repo Coherence 58, Security Posture 64, Ecosystem Integration 20, Capital Efficiency 0, Automation Coverage 66). Intent outcome: Achieved — /arc with both selected outcomes and the authorized staging and production release. Prior 545; delta -8. Engineering judgment, not measured player, financial or launch outcomes.
+
+Frontend and API source 0c6fa04ca73fe6da1c0415d3a09de686826e245e, artifact d45e55a7; hosted CI 7/7 (run 43801823248); staging 14/14 and 10/10 provenance; production promotion run 43801879516 with 327/327 responsive records; API database ready; release authority verified; doctor 12/12; reports/s131-release-acceptance.json. Technical release only.
+
+Velocity: 2 selected product outcomes, excluding SIL/meta tasks. Debt: →, carried; no new whole-board debt census.
+
+- Dev Health: 88: exact-SHA CI and per-shard local runs support the change; the local canonical suite could not complete on this host.
+- Creative Alignment: 74: injuries now matter for exactly as long as they say, which makes depth and roster decisions real; player response is unmeasured.
+- Momentum: 62: two focused outcomes released end to end; fewer outcomes than S130.
+- Engagement: 47: clearer injury status on three surfaces; activation and retention unmeasured.
+- Process Quality: 58: engine probe before ranking, premise gate before edits, negative control red on the old engine, independent review fixed; the new test file was not assigned to a shard until the full suite caught it.
+- Cross-Repo Coherence: 58: sibling-drift scripts from the startup sync reddened two local gates and were removed; the sync itself is not fixed here.
+- Security Posture: 64: secret scan clean; no security work selected.
+- Ecosystem Integration: 20: project reporting only.
+- Capital Efficiency: 0 proof credit: token and runway efficiency unmeasured; not a finding of poor finances.
+- Automation Coverage: 66: deployment, provenance, responsive inventory and authority reconciliation agent-operated; whole-workflow ratios unmeasured.
+
+- [SIL:131] Future improvement — unselected: Assign a new test file to a shard in the same edit that creates it.
+- [SIL:131] Future improvement — unselected: Remove (or stop the sync from dropping) gitignored studio-ops scripts that redden local gates before running the suite.

@@ -3,36 +3,14 @@
 
 
 <!-- rolling-status-start -->
-Last session: 140 (2026-12-09) | Total: 648/1000 | Velocity: 2 selected outcomes | Debt: ↑ net+1 scoped (1 closed,2 new)
-Avgs — 3: 644.7 | 5: 638 | 10: 614 | 25: 630 | all: 884.6
+Last session: 141 (2026-12-10) | Total: 652/1000 | Velocity: 2 selected outcomes | Debt: ↑ net+1 scoped (1 closed,2 new)
+Avgs — 3: 649.3 | 5: 644.8 | 10: 625.5 | 25: 621.8 | all: 882.2
 Sparkline: ▁▁▁▁▁
 Intent rate: 0% (0/5 last 5)
-SIL delta: 648 → 648 (+0). Engineering assessments, not user-outcome measurements. Derived by scripts/render-sil-rolling-status.mjs from 94 unique sessions scored /1000 in the live file and its archive (calibration sessions 1–3 excluded); Velocity and Debt are carried, not derived.
+SIL delta: 648 → 652 (+4). Engineering assessments, not user-outcome measurements. Derived by scripts/render-sil-rolling-status.mjs from 95 unique sessions scored /1000 in the live file and its archive (calibration sessions 1–3 excluded); Velocity and Debt are carried, not derived.
 <!-- rolling-status-end -->
 
 > Older entries S112 live verbatim in `context/archive/SELF_IMPROVEMENT_LOOP_S112-S112.md`.
-
-## 2026-11-16 — Session 131 — Injury clock truth
-
-SIL v3.0: **537 / 1000** (Dev Health 88, Creative Alignment 74, Momentum 62, Engagement 47, Process Quality 58, Cross-Repo Coherence 58, Security Posture 64, Ecosystem Integration 20, Capital Efficiency 0, Automation Coverage 66). Intent outcome: Achieved — /arc with both selected outcomes and the authorized staging and production release. Prior 545; delta -8. Engineering judgment, not measured player, financial or launch outcomes.
-
-Frontend and API source 0c6fa04ca73fe6da1c0415d3a09de686826e245e, artifact d45e55a7; hosted CI 7/7 (run 43801823248); staging 14/14 and 10/10 provenance; production promotion run 43801879516 with 327/327 responsive records; API database ready; release authority verified; doctor 12/12; reports/s131-release-acceptance.json. Technical release only.
-
-Velocity: 2 selected product outcomes, excluding SIL/meta tasks. Debt: →, carried; no new whole-board debt census.
-
-- Dev Health: 88: exact-SHA CI and per-shard local runs support the change; the local canonical suite could not complete on this host.
-- Creative Alignment: 74: injuries now matter for exactly as long as they say, which makes depth and roster decisions real; player response is unmeasured.
-- Momentum: 62: two focused outcomes released end to end; fewer outcomes than S130.
-- Engagement: 47: clearer injury status on three surfaces; activation and retention unmeasured.
-- Process Quality: 58: engine probe before ranking, premise gate before edits, negative control red on the old engine, independent review fixed; the new test file was not assigned to a shard until the full suite caught it.
-- Cross-Repo Coherence: 58: sibling-drift scripts from the startup sync reddened two local gates and were removed; the sync itself is not fixed here.
-- Security Posture: 64: secret scan clean; no security work selected.
-- Ecosystem Integration: 20: project reporting only.
-- Capital Efficiency: 0 proof credit: token and runway efficiency unmeasured; not a finding of poor finances.
-- Automation Coverage: 66: deployment, provenance, responsive inventory and authority reconciliation agent-operated; whole-workflow ratios unmeasured.
-
-- [SIL:131] Future improvement — unselected: Assign a new test file to a shard in the same edit that creates it.
-- [SIL:131] Future improvement — unselected: Remove (or stop the sync from dropping) gitignored studio-ops scripts that redden local gates before running the suite.
 
 ## 2026-11-18 — Session 132 — Public-beta audit and thirteen outcomes
 
@@ -402,6 +380,43 @@ Velocity:1 audit item advanced; debt delta scoped-1 carried item, +2 findings (t
 
 - [SIL:140] Future improvement: add a check that each statistic's season target and career target imply compatible per-game rates.
 - [SIL:140] Future improvement: keep the source rows for every target table in the repo.
+
+## 2026-12-10 — Session 141 — Two founder-approved features and a unit mismatch found in the targets
+
+SIL v3.0: **652 / 1000**.
+
+**Total:** 652/1000
+
+| Category | Score |
+|---|---|
+| Dev Health | 86/100 |
+| Creative Alignment | 91/100 |
+| Momentum | 88/100 |
+| Engagement | 76/100 |
+| Process Quality | 70/100 |
+| Cross-Repo Coherence | 60/100 |
+| Security Posture | 80/100 |
+| Ecosystem Integration | 24/100 |
+| Capital Efficiency | 0/100 |
+| Automation Coverage | 77/100 |
+
+ Prior648; delta+4. Intent outcome: Partial — two audit items moved from reduced to shipped and calibration advanced; plan at 15 full, 4 reduced, 2 dropped, 1 deferred; closeout, push and full deployment done. Proposed engineering assessments, not measured player or financial outcomes.
+
+Velocity:3 audit items advanced; debt delta +4 carried items (browser tests for two panels, SQL grants, QB rushing target, shared-global test hazard).
+
+- Dev Health86: hosted gates on the released commit; the first candidate went red in CI on a shared-global test hazard that a local single-file run could not show.
+- Creative Alignment91: unchanged.
+- Momentum88: two features shipped end to end and three defensive career totals brought on target.
+- Engagement76: a shared daily board and a device transfer exist; no player measurement.
+- Process Quality70: same window before and after, promoted only after the reading, worse figures published; no independent review round; new tests were not run in the shard arrangement before the first push.
+- Cross-Repo Coherence60: unchanged; two owed Ark requests still unanswered.
+- Security Posture80: the transfer is end-to-end encrypted and bounded; the least-privilege role is still unapplied and its SQL lacks the new tables.
+- Ecosystem Integration24: unchanged.
+- Capital Efficiency0 proof credit: token and runway attribution unmeasured.
+- Automation Coverage77: unchanged.
+
+- [SIL:141] Future improvement: run a new test file together with the rest of its shard before the first push, since the shard shares one process.
+- [SIL:141] Future improvement: add a check that each statistic's season target and career target imply compatible per-game rates.
 
 <!-- ledger-roll:pointer -->
 ---

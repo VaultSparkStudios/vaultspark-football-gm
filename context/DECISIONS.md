@@ -6,10 +6,6 @@ Public-safe decisions only. Detailed internal decision history is maintained pri
 
 > Older entries S112 live verbatim in `context/archive/DECISIONS_S112-S112.md`.
 
-## 2026-11-16 — Session 131 — The injury clock counts games served
-
-Regular-season recovery ticks once per elapsed week after that week's games, after both injury sources (generateWeekEvents and rollGameInjuries) have rolled; between weeks, weeksRemaining is the number of team games still to miss under the standard plan, and a bye counts as a served week. Kickoff readiness reads live injury state, with no pre-healed preview. The headless test-only simulator keeps its pre-game tick; the postseason clock is unchanged and is a recorded follow-up. A live Questionable tag (weeksRemaining 0) is a game-time status that does not by itself keep a player out, labelled once in public/lib/injuryStatus.js; other zero-week injuries still read as recovered. Consequences accepted: an elevated player's last injured week now earns an elevation-injury-continuation pension game, and league-wide results drift (golden master s131-v4, S119/S118/S116 byte-identical). Frontend and API source 0c6fa04ca73fe6da1c0415d3a09de686826e245e, artifact d45e55a7; hosted CI 7/7 (run 43801823248); staging 14/14 and 10/10 provenance; production promotion run 43801879516 with 327/327 responsive records; API database ready; release authority verified; doctor 12/12; reports/s131-release-acceptance.json. Technical release only.
-
 ## 2026-11-18 — Session 132 — A job on the line, and rivals who can be wrong
 
 A general manager can be dismissed when owner patience reaches the dismissal line at the season review, and then chooses a club from a job market or starts a new league. Sandbox rules and a lobby that two or more general managers share are exempt; Relaxed difficulty warns but never dismisses. Free club switching is a Sandbox capability. The rules live at the command boundary so CPU code paths are unaffected. A league that has used Sandbox rules stays a Sandbox league, a lobby of one is a single-player league, and a general manager without a club cannot simulate, change rules or open a lobby.
@@ -100,6 +96,10 @@ A result that helps the target and moves something else is reported as both. The
 ## 2026-12-09 — Session 140 — A target disagreement is not fixed with an engine lever
 
 Where a season target and a career target for the same statistic imply different per-game rates, the engine cannot satisfy both. Such a finding is recorded with both implied rates and left for source data or a founder ruling. Only findings with a mechanism in the engine (here, reserve backs staying on rosters) are changed, and then measured on the same window before and after.
+
+## 2026-12-10 — Session 141 — Founder decisions of 2026-12-09 and how they were applied
+
+Bot checks on community posts stay off for now. A short-lived server save transfer and a shared daily board were both built without accounts: the service never sees a transfer code or a readable save, and a board name is a generated callsign, never typed text. Calibration targets are reconciled from source rows kept in the repo; where a season target and a career target still disagree after that (quarterback rushing), the finding is recorded and not forced with a lever.
 
 <!-- ledger-roll:pointer -->
 ---

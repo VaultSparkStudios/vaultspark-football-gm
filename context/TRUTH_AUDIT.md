@@ -1,3 +1,8 @@
+Overall status: S141 plan at 15 full, 4 reduced, 2 dropped, 1 deferred; released at 85572c72/c685540f on staging, production and backend. docs/AUDIT_2026-12-08_SESSION136.json.
+Last reviewed: 2026-12-10
+
+<!-- Earlier summaries and entries below are retained verbatim as history. -->
+
 Overall status: S140 plan at 13 full, 6 reduced, 2 dropped on corrected premises, 1 deferred; released at 31d573b4/3e9d0c1b on staging, production and backend. docs/AUDIT_2026-12-08_SESSION136.json.
 Last reviewed: 2026-12-09
 
@@ -39,10 +44,6 @@ Last reviewed: 2026-12-02
 Overall status: S133 audit outcomes (16 of 16 shipped), the independent-review fixes, the second and third waves, the measurables glossary and the third-wave review fixes, and the matching frontend/API release are verified at aa2eaffc; the About & Press fold, the pre-setup sharing offer and the injury-by-frame measurement are verified at f58cb3af. Census uptake, player response, launch and adoption outcomes remain unmeasured.
 Last reviewed: 2026-11-24
 Public-safe summary only. Sensitive verification notes are maintained privately.
-
-## 2026-11-16 — Session 131 — Injury clock released
-
-Claims are bound to evidence: the before/after games-missed histogram is an engine probe on seed 131, not a player measurement; the negative control proves both clock tests fail on the pre-fix engine. The local canonical npm test did not complete (CPU contention, then host sleep) and is not claimed; hosted exact-SHA CI 7/7 and per-shard local runs are the suite evidence, with every local red classified (self, intended baseline change, sibling drift) in reports/s131-release-acceptance.json. Frontend and API source 0c6fa04ca73fe6da1c0415d3a09de686826e245e, artifact d45e55a7; hosted CI 7/7 (run 43801823248); staging 14/14 and 10/10 provenance; production promotion run 43801879516 with 327/327 responsive records; API database ready; release authority verified; doctor 12/12; reports/s131-release-acceptance.json. Technical release only.
 
 ## 2026-11-18 — Session 132 — Committed, release recorded separately
 
@@ -110,6 +111,14 @@ Not verified: whether the RB career receiving move (+30%/+27% to +40%/+36%) is a
 Verified: exact 31d573b47cfe85424f9a623f217ff9c9d3c1e4e2 / 3e9d0c1bf49c730fd967d283d69982a860baae68e4bf015f707ce0db637b694a on staging and production, backend source match, CI run 48389366901, Deploy Pages 48403900210, Deploy Backend 48403908555. Local: focused engine files 37/37 at c2923489 (golden master, session108, session90, monte-carlo); studio shard at closeout. Not run locally: the other shards and the browser suite on this commit. Same-window 24-season runs before (48257923697) and after (48353128258): long-career RB games 117.19 to 106.95 against 88; career summary 45/15/3 to 47/15/1.
 
 Not verified: how much of the movement is the rule and how much is run-to-run variation, since there is one run on each side; that reserve backs were the main cause of long careers (the rule closed about a third of the gap); the effect on leagues already in progress; a complete local run of every shard on the released commit (hosted CI is the full receipt); the full 22-item plan; any player-facing effect; any independent review of the diff. Launch remains on hold for the founder-run items.
+
+## 2026-12-10 — Session 141 — Save transfer, daily board and tackle scale released
+
+Verified: exact 85572c72c6f06efd7a71e369fe1df145ab88f670 / c685540f74fdc834e59d814f628a47f014c2e5241b05deb41331a038ed05e85c on staging and production, backend source match and schema version 5, CI run 48483549793, Deploy Pages 48493709747, Deploy Backend 48494054490. Local: studio shard 506/506; test/daily-board-save-transfer.test.js with test/create-api-client.test.js in one process 18/18; golden master 15/15 at c1a98887; full suite not run locally. Same-window 24-season runs before (48353128258) and after (48458663611): career tackles on target for DL, LB and DB; career summary 47/15/1 to 49/12/2; season 44/44.
+
+A synthetic save went through the production transfer route and came back equal, a second collection was refused, and the day's board answered 200 (reports/s141-live-feature-check.json).
+
+Not verified: a save transfer or a daily score made from a real browser (the live check ran from node; no tests-ui spec); a daily score post against production; how much of each calibration movement is the lever and how much is run-to-run variation, with one run on each side; which of the three levers caused the two figures that got worse; the effect on leagues already in progress; a complete local run of every shard on the released commit (hosted CI is the full receipt); any player-facing effect; any independent review of the diff. Launch remains on hold for the founder-run items.
 
 <!-- ledger-roll:pointer -->
 ---

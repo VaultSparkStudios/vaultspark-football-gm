@@ -1,0 +1,20 @@
+{
+  "checkedAt": "2026-12-10T08:41:06.419Z",
+  "endpoint": "https://api-franchise-architect-football.vaultsparkstudios.com/community/v1",
+  "transfer": {
+    "uploaded": true,
+    "expiresAt": "2026-12-10T09:41:07.563Z",
+    "roundTripEqual": true,
+    "secondCollection": "refused: No save is waiting under that code. Codes work once and last an hour."
+  },
+  "board": {
+    "status": 200,
+    "body": {
+      "schemaVersion": "1.0",
+      "day": "2026-12-10",
+      "objective": "cap-room",
+      "gms": 0,
+      "top": []
+    }
+  }
+}

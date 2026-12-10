@@ -1,3 +1,21 @@
+## S141 Wave status
+
+Session Intent: finish what remains of the 22-item plan, close out, push main, fully deploy.
+
+- [x] Wave 1 — Calibration research, three levers, golden master v14, hosted 24-season run on main, result read.
+- [x] Wave 2 — Save transfer by one-time code and the shared daily board, with schema version 5.
+- [x] Wave 3 — Candidate 85572c72 through CI, staging, production and backend; release authority reconciled.
+- [x] Wave 4 — Ordered write-back, audit log, closeout commit and push.
+
+## S141 carried work — from docs/AUDIT_2026-12-08_SESSION136.json
+
+- [x] [S140] Season and career tackle targets disagreed. Resolved in S141 with source rows; career tackles on target for DL, LB and DB.
+- [ ] [S141] QB career rushing yards still out of range; the season and career rushing targets disagree (292 a season against 1,750 a career).
+- [ ] [S141] RB career games 19% high and receiving about 30% high after the second retirement rule.
+- [ ] [S141] Browser tests for the save-transfer panel and the daily board panel.
+- [ ] [S141] Extend ops/sql/community-least-privilege.sql with grants for pulse_daily, daily_scores and save_transfers.
+- [ ] [S141] A route test that depends on globalThis.fetch fails only in the one-process shard; consider a studio check for it.
+
 ## S140 Wave status
 
 Session Intent: finish what remains of the 22-item plan, close out, push main, fully deploy.
@@ -185,24 +203,6 @@ Session Intent: audit toward public beta, implement the plan in efficiency order
 - [ ] [S132 carried] Launch hold: email-delivery check and founder approval packet (founder-run).
 - [ ] [SIL:132] Run a new browser spec before reporting it; three GM-career tests had never passed.
 - [ ] [SIL:132] Any test or fixture that patches shipped script text must match minified output.
-
-## S131 Wave status
-
-Session Intent: /arc, then the authorized direct main push and full staging and production deployment.
-
-- [x] Wave 1: S131 startup and fresh nine-axis audit (docs/AUDIT_2026-11-13_SESSION131.json); premise gate 4 verified, 0 contradicted; plan admission ok.
-- [x] Wave 2: injury-clock-truth — recovery ticks after the week's games; labelled injuries cost that many team games; negative control red on the old engine.
-- [x] Wave 3: questionable-status-visible — shared injuryStatus label on roster, depth chart and dossier; browser spec 4/4 desktop+mobile, dark+light.
-- [x] Wave 4: released at 0c6fa04c — hosted CI 7/7, staging 14/14, production promotion 327/327 responsive, API ready, release authority verified; reports/s131-release-acceptance.json.
-- [x] Wave 5: closeout write-back, SIL, commit and push.
-- [x] Wave 6: final release of the closeout commit 86291dc4 — CI 7/7 (attempt 2), staging and production 10/10, promotion run 44030178849, API run 44030182664 ready, release authority verified, doctor 0 blocking (finalRelease in the acceptance report).
-- [ ] [S131 follow-up] Flaky browser gate: tests-ui/player-acceleration-study.spec.js failed CI 44013420568 attempt 1 — after reduced motion was emulated, the movement caption kept animating for 10s instead of resetting to "Ready (0%)". Find why the loop in public/lib/playerMotion.js mountPlayerMovement survives the reduced-motion change (a remounted dossier is one candidate) and fix the cause, not the wait.
-- [ ] [S131 follow-up] Postseason medical clock (src/domain/postseasonMedicalClock.js) still ticks before each playoff game; align it with the regular-season order and test it against box-score game-day rosters.
-- [ ] [S131 follow-up] Questionable game-day odds (audit L3 rung): a Questionable tag currently never costs a game; decide whether it should carry a measured chance to sit.
-- [ ] [S131 note] An elevated player's last injured week now earns an elevation-injury-continuation pension game (first ledger entry in the play-4113-CHI golden scenario); confirm the pay rule intends this.
-- [ ] [SIL:131] Assign a new test file to a shard in the same edit that creates it; shard-coverage only caught it in the full suite.
-- [ ] [SIL:131] The startup canon sync drops gitignored scripts/run-tests.mjs and scripts/check-last-session-summary.mjs into this repo, which redden two studio gates locally; remove them before the suite (or fix the sync's exclusions in studio-ops).
-- [ ] Unselected S131 candidates: axe accessibility tests, minifying shipped modules, a faster first week, community API fog hardening.
 
 <!-- ledger-roll:pointer -->
 ---

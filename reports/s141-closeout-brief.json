@@ -1,0 +1,122 @@
+{
+  "kind": "closeout",
+  "session": 141,
+  "date": "2026-12-10",
+  "agent": "claude-code",
+  "repo": "franchise-architect-football",
+  "headline": "Save transfer by one-time code and a shared daily board shipped; career tackle totals brought on target by fixing a unit mismatch in the targets; released at 85572c72; plan at 15 full, 4 reduced, 2 dropped, 1 deferred.",
+  "items": [
+    {
+      "id": 1,
+      "slug": "save-transfer-by-code",
+      "title": "Move a league to another device with a one-time code",
+      "axis": "features",
+      "leftScore": 7,
+      "rightScore": 2,
+      "projectImpact": 7,
+      "ecosystemImpact": 2,
+      "insight": "The league is compressed and encrypted in the browser under a 12-character code; the service holds only ciphertext under a hash of the code, for one hour, and hands it over once. No account. Audit item 7 moved from reduced to shipped.",
+      "evidence": "CI 11/11 at 85572c72, staging and production provenance verified, Realism Sweep 48353128258 (before) and 48458663611 (after), reports/s141-live-feature-check.json.",
+      "status": "verified-selected-outcome",
+      "scoreBasis": "Proposed engineering impact judgment; no measured player, financial or recipient-adoption outcome"
+    },
+    {
+      "id": 2,
+      "slug": "shared-daily-board",
+      "title": "Today's League is scored and has a shared board",
+      "axis": "features",
+      "leftScore": 7,
+      "rightScore": 2,
+      "projectImpact": 7,
+      "ecosystemImpact": 2,
+      "insight": "The first season is scored on the weekly objective machinery and posted under a generated callsign; typed names are refused. Posting needs Community Stats on. Audit item 8 moved from reduced to shipped.",
+      "evidence": "CI 11/11 at 85572c72, staging and production provenance verified, Realism Sweep 48353128258 (before) and 48458663611 (after), reports/s141-live-feature-check.json.",
+      "status": "verified-selected-outcome",
+      "scoreBasis": "Proposed engineering impact judgment; no measured player, financial or recipient-adoption outcome"
+    },
+    {
+      "id": 3,
+      "slug": "tackle-scale",
+      "title": "Career tackle totals on target",
+      "axis": "features",
+      "leftScore": 6,
+      "rightScore": 2,
+      "projectImpact": 6,
+      "ecosystemImpact": 2,
+      "insight": "The season tackle target counted solo tackles and the career target counted solo and assisted. Real team rows for 2023-2024 are now in the repo and the season target uses the combined scale: DL 223 to 301 (324), LB 446 to 569 (612), DB 366 to 409 (486). Career summary 47/15/1 to 49/12/2.",
+      "evidence": "CI 11/11 at 85572c72, staging and production provenance verified, Realism Sweep 48353128258 (before) and 48458663611 (after), reports/s141-live-feature-check.json.",
+      "status": "verified-reduced-scope",
+      "scoreBasis": "Proposed engineering impact judgment; no measured player, financial or recipient-adoption outcome"
+    },
+    {
+      "id": 4,
+      "slug": "public-result",
+      "title": "The public pages state the result, including what got worse",
+      "axis": "ui-ux",
+      "leftScore": 3,
+      "rightScore": 2,
+      "projectImpact": 3,
+      "ecosystemImpact": 2,
+      "insight": "Release notes, privacy, help, FAQ and the simulation page describe both features and give the before and after figures. Quarterback rushing is stated as still too high.",
+      "evidence": "CI 11/11 at 85572c72, staging and production provenance verified, Realism Sweep 48353128258 (before) and 48458663611 (after), reports/s141-live-feature-check.json.",
+      "status": "verified-selected-outcome",
+      "scoreBasis": "Proposed engineering impact judgment; no measured player, financial or recipient-adoption outcome"
+    }
+  ],
+  "followUps": [
+    "Carried: browser tests for the transfer panel and the daily board panel; SQL grants for pulse_daily, daily_scores and save_transfers in the least-privilege script.",
+    "Carried: QB career rushing yards 36% high (season and career targets disagree); RB career games 19% high; QB career passing touchdowns 24% high; team tackles 850 against 1,071."
+  ],
+  "blockers": [
+    "Launch remains on hold for founder-run items: read the Terms and Privacy wording; decide default-on counter consent and monetization; verify email delivery; founder-go."
+  ],
+  "honestyLedger": [
+    {
+      "title": "Plan still not complete",
+      "why": "4 of 22 items are reduced in scope and 1 is deferred. Item 22 is founder-run; item 2 waits on the founder applying the database role; 6 has parts open; 14 and 17 were narrowed on verification."
+    },
+    {
+      "title": "First candidate was red in CI",
+      "why": "Three new route tests passed alone and failed in the one-process shard because another file removes the global fetch. Fixed before release; the released commit is green."
+    },
+    {
+      "title": "One run on each side, three levers together",
+      "why": "The before and after figures come from one 24-season run each, and three levers changed at once, so the two figures that got worse (QB passing touchdowns, DL interceptions) cannot be attributed."
+    },
+    {
+      "title": "Evidence gaps",
+      "why": "Thirty public-page captures on two of fourteen contact sheets were inspected; the other twelve sheets were not. No browser test or screenshot shows the two new panels. No complete local run of every shard on the released commit; hosted CI is the receipt. No independent review of the diff."
+    }
+  ],
+  "silDelta": {
+    "previous": 648,
+    "current": 652,
+    "kind": "numeric"
+  },
+  "diffStat": {
+    "files": 36,
+    "insertions": 1380,
+    "deletions": 53,
+    "suite": "CI 11/11 at 85572c72; Deploy Pages and Deploy Backend as recorded; local focused files and the studio shard; doctor as recorded.",
+    "testsDelta": null,
+    "probesDelta": null
+  },
+  "amortization": {
+    "ratio": null,
+    "verdict": "unmeasured; no manufactured startup/work token attribution"
+  },
+  "extraMetrics": [
+    {
+      "label": "EXACT CHECKS",
+      "value": "CI 11/11; staging and production provenance verified; backend source match, schema 5"
+    },
+    {
+      "label": "AUDIT",
+      "value": "22 items: 15 full, 4 reduced, 2 dropped, 1 deferred"
+    },
+    {
+      "label": "SCOPE",
+      "value": "Proposed engineering ratings; player and financial outcomes unmeasured"
+    }
+  ]
+}
