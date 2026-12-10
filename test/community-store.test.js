@@ -1,4 +1,5 @@
 import test from "node:test";
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import os from "node:os";
@@ -317,4 +318,20 @@ test("feedback notes and error reports expire with the same 30-day sweep as game
   await store.cleanupIfDue();
   assert.deepEqual(pool.feedback.map((row) => row.message), ["fresh note"]);
   assert.equal(pool.diagnostics.length, 0);
+});
+
+test("every table the store creates and every statement it runs is covered by the least-privilege grants", () => {
+  const store = readFileSync(new URL("../src/community/communityStore.js", import.meta.url), "utf8");
+  const sql = readFileSync(new URL("../ops/sql/community-least-privilege.sql", import.meta.url), "utf8");
+  const grants = new Map();
+  for (const match of sql.matchAll(/GRANT ([A-Z, ]+) ON community_stats\.(\w+) TO community_stats_runtime/g)) grants.set(match[2], new Set(match[1].split(",").map((word) => word.trim())));
+  const tables = [...store.matchAll(/CREATE TABLE IF NOT EXISTS community_stats\.(\w+)/g)].map((match) => match[1]);
+  assert.ok(tables.length >= 8, "the store's tables were found");
+  for (const table of tables) assert.ok(grants.has(table), `${table} is created by the store but not named in the grants`);
+  // The runtime statements, outside the owner-run schema setup, need a matching privilege.
+  const runtime = store.slice(store.indexOf("schema_migrations(version) VALUES (5)"));
+  const needs = [["INSERT", /INSERT INTO community_stats\.(\w+)/g], ["DELETE", /DELETE FROM community_stats\.(\w+)/g], ["UPDATE", /INSERT INTO community_stats\.(\w+)[^"`]*DO UPDATE/g], ["SELECT", /FROM community_stats\.(\w+)/g]];
+  for (const [privilege, pattern] of needs) for (const match of runtime.matchAll(pattern)) {
+    assert.ok(grants.get(match[1])?.has(privilege), `${privilege} on ${match[1]} is used by the store but not granted`);
+  }
 });

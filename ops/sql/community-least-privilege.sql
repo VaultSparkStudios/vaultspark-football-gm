@@ -118,6 +118,29 @@ BEGIN
 END
 $$;
 
+-- Tables added by later schema versions. Each is granted only if it exists, so
+-- this file also runs against a database on an earlier version.
+DO $
+BEGIN
+  -- Gridiron Census day counters (schema version 4): read for the totals and
+  -- added to in place (an INSERT ... ON CONFLICT DO UPDATE). Never deleted.
+  IF to_regclass('community_stats.pulse_daily') IS NOT NULL THEN
+    GRANT SELECT, INSERT, UPDATE ON community_stats.pulse_daily TO community_stats_runtime;
+  END IF;
+  -- Daily-board scores (schema version 5): a better score replaces the stored
+  -- one; rows are deleted on request and by retention.
+  IF to_regclass('community_stats.daily_scores') IS NOT NULL THEN
+    GRANT SELECT, INSERT, UPDATE, DELETE ON community_stats.daily_scores TO community_stats_runtime;
+  END IF;
+  -- Save transfers (schema version 5): encrypted payloads, inserted once,
+  -- counted for the holding limit, and deleted on collection or expiry.
+  -- Never updated.
+  IF to_regclass('community_stats.save_transfers') IS NOT NULL THEN
+    GRANT SELECT, INSERT, DELETE ON community_stats.save_transfers TO community_stats_runtime;
+  END IF;
+END
+$;
+
 -- Deliberately absent: ALTER DEFAULT PRIVILEGES. Future tables get no runtime
 -- access until this file names them.
 

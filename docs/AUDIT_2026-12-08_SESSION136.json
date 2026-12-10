@@ -365,6 +365,11 @@
           "at": "2026-12-10T05:44:22.026Z",
           "status": "shipped-reduced",
           "note": "S141: founder ruled on 2026-12-09 that the bot check stays off for now, so that part is closed by decision, not by build. Still open: the least-privilege database role has to be applied on the backend host by the founder, and ops/sql/community-least-privilege.sql does not yet grant on pulse_daily, daily_scores or save_transfers."
+        },
+        {
+          "at": "2026-12-10T10:18:24.819Z",
+          "status": "shipped-reduced",
+          "note": "S141 follow-up: ops/sql/community-least-privilege.sql now grants on pulse_daily, daily_scores and save_transfers, and test/community-store.test.js fails when the store creates a table or runs a statement the grants do not cover (negative control: removing DELETE on save_transfers turns it red). The agent side of this item is done; applying the role on the backend host, and moving schema setup to an owner-run step first, remain founder-run."
         }
       ]
     },
@@ -670,6 +675,11 @@
           "at": "2026-12-10T05:44:22.026Z",
           "status": "shipped",
           "note": "S141 (founder decision 2026-12-09: build both): Move to Another Device in the Saves panel. The league is gzip-compressed and AES-GCM encrypted in the browser under a one-time 12-character code; the service stores only ciphertext under a hash of the code, for one hour, hands it over once and deletes it; 12 MiB limit, rate limits on upload and collection. File export and Gist sync remain. 14 node tests including a real-route round trip; no browser (tests-ui) test covers it yet."
+        },
+        {
+          "at": "2026-12-10T10:18:24.819Z",
+          "status": "shipped",
+          "note": "S141 follow-up: tests-ui/save-transfer.spec.js drives the panel in a real browser: on-demand load, send, a code in the expected form, a sealed upload, receive with the code typed in lower case, and the code used up. The transfer service is a route fixture in that test; the production route was exercised separately (reports/s141-live-feature-check.json)."
         }
       ]
     },
@@ -729,6 +739,11 @@
           "at": "2026-12-10T05:44:22.026Z",
           "status": "shipped",
           "note": "S141 (founder decision 2026-12-09: build both): Today's League is scored on the weekly objective machinery and posts the first-season result to a shared board for that UTC day under a generated callsign (two word lists and a number; typed names are refused). Posting requires Community Stats to be on; the board is readable without it. Community schema version 5. No browser (tests-ui) test covers the panel yet."
+        },
+        {
+          "at": "2026-12-10T10:18:24.819Z",
+          "status": "shipped",
+          "note": "S141 follow-up: tests-ui/daily-board.spec.js plays Today's League through its first season in a real browser: with Community Stats on the score is posted in the fixed four-field shape under a generated callsign and placed on the board, and a new callsign replaces it; with it off the score is shown and no daily or capability request is made."
         }
       ]
     },
@@ -1562,5 +1577,5 @@
     "openContradicted": 0,
     "scope": "Native strict premise observation; timing proof is separate. Initial S134 pre-edit hashes are in reports/s134-premise-gate.json."
   },
-  "executionUpdatedAt": "2026-12-10T05:44:22.026Z"
+  "executionUpdatedAt": "2026-12-10T10:18:24.819Z"
 }

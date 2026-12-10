@@ -12,8 +12,8 @@ Session Intent: finish what remains of the 22-item plan, close out, push main, f
 - [x] [S140] Season and career tackle targets disagreed. Resolved in S141 with source rows; career tackles on target for DL, LB and DB.
 - [ ] [S141] QB career rushing yards still out of range; the season and career rushing targets disagree (292 a season against 1,750 a career).
 - [ ] [S141] RB career games 19% high and receiving about 30% high after the second retirement rule.
-- [ ] [S141] Browser tests for the save-transfer panel and the daily board panel.
-- [ ] [S141] Extend ops/sql/community-least-privilege.sql with grants for pulse_daily, daily_scores and save_transfers.
+- [x] [S141] Browser tests for the save-transfer panel and the daily board panel. Done after closeout: tests-ui/save-transfer.spec.js, tests-ui/daily-board.spec.js.
+- [x] [S141] Extend ops/sql/community-least-privilege.sql with grants for pulse_daily, daily_scores and save_transfers. Done after closeout, with a guard test in test/community-store.test.js.
 - [ ] [S141] A route test that depends on globalThis.fetch fails only in the one-process shard; consider a studio check for it.
 
 ## S140 Wave status
