@@ -360,6 +360,11 @@
           "at": "2026-12-08T14:00:56.695Z",
           "status": "shipped-reduced",
           "note": "Released and verified on the hosted origins. Per-address daily Census budget (43,200 to 120 forged titles a day, negative control), Gist ID path validation (negative control), HTML sink ratchet at 223. Not done: bot check stays off because the privacy notice states it is off and switching it on is a founder decision; the least-privilege database role still has to be applied on the backend host."
+        },
+        {
+          "at": "2026-12-10T05:44:22.026Z",
+          "status": "shipped-reduced",
+          "note": "S141: founder ruled on 2026-12-09 that the bot check stays off for now, so that part is closed by decision, not by build. Still open: the least-privilege database role has to be applied on the backend host by the founder, and ops/sql/community-least-privilege.sql does not yet grant on pulse_daily, daily_scores or save_transfers."
         }
       ]
     },
@@ -601,6 +606,11 @@
           "at": "2026-12-09T19:38:24.627Z",
           "status": "shipped-reduced",
           "note": "S140: running backs aged 28 or more with 3 or fewer starts and under 60 carries the season before now retire at a floor of 28% (age 28), 40% (29) or 50% (30+) (offseasonSimulator.retirementChance; commit c2923489; golden master v13). Measured on the same hosted 24-season window before (Realism Sweep 48257923697) and after (48353128258). Long-career RB games 117.19 to 106.95 against 88 (out of range to watch, +33% to +22%); career receptions 213.45 to 204.92 against 152 (+40% to +35%); receiving yards 1714.57 to 1661.91 against 1260 (+36% to +32%); rushing touchdowns 44.46 to 42.76 against 34. Median retirement age of qualified backs 30 (25th to 75th percentile 29 to 31). Long-career QB interceptions 75.83 to 74.10, still on target. Career summary 45 on target, 15 watch, 3 out to 47, 15, 1; season 44 of 44 on target. One run each. Still open on this item: RB career games remain 22% high and RB career receiving about a third high (starter seasons run 2.57 receptions a game against a career-implied 1.73, so the season and career target tables disagree); defensive career tackles 25-31% low (same disagreement between tables); QB career rushing yards +40% (target era mismatch). Those three need source rows or a founder ruling on which table is right, not another engine lever."
+        },
+        {
+          "at": "2026-12-10T05:44:22.026Z",
+          "status": "shipped-reduced",
+          "note": "S141 (founder direction 2026-12-09: research and reconcile). Finding: the season tackle target was on the solo scale and the career target on the combined scale; real team rows for 2023-2024 are recorded in docs/calibration/nfl-team-tackles-2023-2024.csv. Three levers, measured on the same 24 seasons (runs 48353128258 before, 48458663611 after): career tackles DL 223.48 to 301 (target 324), LB 446.23 to 569 (612), DB 365.68 to 409 (486), all now on target; RB games 106.95 to 104.59 (88); QB rushing yards 2448.65 to 2385.73 (1750), still out of range; career summary 47/15/1 to 49/12/2, season 44/44. Worse within sample spread: QB passing TD +19.8% to +24.3%, DL interceptions 0.77 to 0.63 (target 1, now out of range). Not done: QB rushing yards (season target 292 times a 118-game career is about 2,030, so the two targets disagree), RB career length and receiving, team tackles 850 against 1,071, 85+ inflation."
         }
       ]
     },
@@ -616,7 +626,7 @@
       "innovation": 5,
       "effortHours": 6,
       "priority": 11.7,
-      "status": "shipped-reduced",
+      "status": "shipped",
       "readinessArea": "backup, recovery and rollback",
       "stageRationale": "FORGE/FB public-beta preparation: founder-directed full audit and implementation order, S136.",
       "premise": "Live public/lib/gistSync.js is the inspected boundary.",
@@ -655,6 +665,11 @@
           "at": "2026-12-08T14:00:56.695Z",
           "status": "shipped-reduced",
           "note": "Released and verified on the hosted origins. Help now makes Export Snapshot and Import Snapshot the stated way to move devices, with Gist sync as the optional alternative. No transfer code was built."
+        },
+        {
+          "at": "2026-12-10T05:44:22.026Z",
+          "status": "shipped",
+          "note": "S141 (founder decision 2026-12-09: build both): Move to Another Device in the Saves panel. The league is gzip-compressed and AES-GCM encrypted in the browser under a one-time 12-character code; the service stores only ciphertext under a hash of the code, for one hour, hands it over once and deletes it; 12 MiB limit, rate limits on upload and collection. File export and Gist sync remain. 14 node tests including a real-route round trip; no browser (tests-ui) test covers it yet."
         }
       ]
     },
@@ -670,7 +685,7 @@
       "innovation": 6,
       "effortHours": 8,
       "priority": 10.5,
-      "status": "shipped-reduced",
+      "status": "shipped",
       "readinessArea": "core journeys and product correctness",
       "stageRationale": "FORGE/FB public-beta preparation: founder-directed full audit and implementation order, S136.",
       "premise": "Live public/lib/weeklyChallenge.js is the inspected boundary.",
@@ -709,6 +724,11 @@
           "at": "2026-12-08T15:19:49.694Z",
           "status": "shipped-reduced",
           "note": "S137: \"Today's League\" shipped: one seed and club per UTC day from the weekly machinery, its own seed namespace, link form ?challenge=daily. It is not scored. A shared daily board needs a server table and is not built."
+        },
+        {
+          "at": "2026-12-10T05:44:22.026Z",
+          "status": "shipped",
+          "note": "S141 (founder decision 2026-12-09: build both): Today's League is scored on the weekly objective machinery and posts the first-season result to a shared board for that UTC day under a generated callsign (two word lists and a number; typed names are refused). Posting requires Community Stats to be on; the board is readable without it. Community schema version 5. No browser (tests-ui) test covers the panel yet."
         }
       ]
     },
@@ -1542,5 +1562,5 @@
     "openContradicted": 0,
     "scope": "Native strict premise observation; timing proof is separate. Initial S134 pre-edit hashes are in reports/s134-premise-gate.json."
   },
-  "executionUpdatedAt": "2026-12-09T19:38:24.627Z"
+  "executionUpdatedAt": "2026-12-10T05:44:22.026Z"
 }
