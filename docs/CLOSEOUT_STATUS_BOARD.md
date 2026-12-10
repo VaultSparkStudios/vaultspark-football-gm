@@ -1,26 +1,26 @@
 <!-- generated-by: scripts/render-closeout-board.mjs v1.0 -->
-<!-- generated-at: 2026-12-09 (Session 140 closeout) -->
+<!-- generated-at: 2026-12-10 (Session 141 closeout) -->
 
 # Closeout Status Board — Franchise Architect: Football
 
 ```
-╔══ SESSION CLOSEOUT · Franchise Architect: Football · S140 ═════╗
-║  Date: 2026-12-09  ·  SIL: 648/1000  ·  Velocity: 1 ↓ scoped -1  ║
+╔══ SESSION CLOSEOUT · Franchise Architect: Football · S141 ═════╗
+║  Date: 2026-12-10  ·  SIL: 652/1000  ·  Velocity: 3 ↑ +4 carrie  ║
 ║  Mode: BUILDER  ·  Agent: claude-code                            ║
 ║  Live:  preview  →  https://playfranchisearchitect.com/          ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ WHAT SHIPPED · last 5 commits ═══════════════════════════════╗
-║  ✓ [SIL] S140 closeout: reserve-back retirement measured and re  ║
-║  ✓ docs: S140 release note - older reserve running backs retire  ║
-║  ✓ feat: S140 measurement candidate - aging reserve running bac  ║
-║  ✓ [SIL] S139: record the running-back career findings from the  ║
-║  ✓ [SIL] S139: correct the recorded cause of low career tackles  ║
+║  ✓ [SIL] S141 closeout: save transfer and daily board shipped,   ║
+║  ✓ chore: ignore local community-service runtime data; refresh   ║
+║  ✓ docs: S141 release notes - tackle scale, save transfer by co  ║
+║  ✓ test: save-transfer and daily-board route tests use their ow  ║
+║  ✓ feat: S141 candidate - save transfer by one-time code, share  ║
 ╚════════════════════════════════════════════════════════════════╝
-╔══ SCORES · SIL 648/1000 ═══════════════════════════════════════╗
-║    Dev Health         87   █████████░                            ║
+╔══ SCORES · SIL 652/1000 ═══════════════════════════════════════╗
+║    Dev Health         86   █████████░                            ║
 ║    Alignment          91   █████████░                            ║
-║    Momentum           85   █████████░                            ║
-║    Engagement         74   ███████░░░                            ║
+║    Momentum           88   █████████░                            ║
+║    Engagement         76   ████████░░                            ║
 ║    Process Qual       70   ███████░░░                            ║
 ║    Coherence          60   ██████░░░░                            ║
 ║    Security           80   ████████░░                            ║
@@ -54,7 +54,7 @@
 ║  Compliance:    37/37                                            ║
 ║  Tests:         441/441 · STALE                                  ║
 ║  IGNIS:         8d ago                                           ║
-║  Truth:         S140 partial plan and exact 31d573b4/3e9d0c1b r  ║
+║  Truth:         S141 partial plan and exact 85572c72/c685540f r  ║
 ║  Sanitization:  8d ago                                           ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ NEXT SESSION ════════════════════════════════════════════════╗
