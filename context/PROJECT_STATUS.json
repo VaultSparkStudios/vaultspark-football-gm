@@ -4,12 +4,12 @@
   "name": "Franchise Architect: Football",
   "status": "active",
   "health": "yellow",
-  "currentFocus": "S141: 22-item plan at 15 full, 4 reduced, 2 dropped, 1 deferred; released at 85572c72/c685540f on staging, production and backend. Launch hold unchanged.",
-  "nextMilestone": "Browser tests for the transfer and daily-board panels; SQL grants for the new tables; quarterback rushing and running-back career calibration; founder-run launch items unchanged.",
+  "currentFocus": "S142 recovered the post-closeout follow-up. Browser tests and SQL grant coverage are verified in Git; exact current deployment remains open.",
+  "nextMilestone": "Fresh beta hardening audit, staging verification, and promotion. Production SQL role application and launch hold carry forward.",
   "blockers": [
     "Launch HOLD — email-delivery-unverified, founder-approval-unverified, lifecycle-authority-unverified."
   ],
-  "lastUpdated": "2026-12-10",
+  "lastUpdated": "2026-12-11",
   "lifecycle": "deployed",
   "audience": "public-unlaunched",
   "type": "game",
@@ -22,12 +22,12 @@
     "protocol": "oidc-authorization-code-s256-pkce",
     "migrationPosture": "passport-v1-artifacts-removed; relying-party registration and end-to-end verification still required"
   },
-  "truthAuditStatus": "S141 partial plan and exact 85572c72/c685540f release verified; one item deferred, 4 reduced.",
-  "truthAuditLastRun": "2026-12-10",
+  "truthAuditStatus": "S142 recovery: follow-up CI verified at fc72e3f2; live deployment remains at 85572c72.",
+  "truthAuditLastRun": "2026-12-11",
   "ignisScore": 42204,
   "ignisGrade": "FORGE",
   "ignisLastComputed": "2026-12-02",
-  "testSuiteStatus": "S141 candidate 85572c72: CI 48483549793. Local: studio shard 506/506; test/daily-board-save-transfer.test.js with test/create-api-client.test.js in one process 18/18; golden master 15/15 at c1a98887; full suite not run locally.",
+  "testSuiteStatus": "S142 recovery: hosted CI 48524590259 passed 11/11 at fc72e3f2; local community-store tests 19/19.",
   "testsPassing": null,
   "testsTotal": null,
   "session8Summary": {
@@ -81,8 +81,8 @@
     "capitalEfficiency": 0,
     "automationCoverage": 77
   },
-  "currentSession": 141,
-  "lastAgent": "claude-code",
+  "currentSession": 142,
+  "lastAgent": "codex",
   "sessionMode": "builder",
   "lastVerification": {
     "session": 141,
@@ -176,7 +176,7 @@
   "runtimeUrl": "https://playfranchisearchitect.com/",
   "entropyScore": 0.177,
   "entropyLastComputed": "2026-12-02",
-  "lastSessionSummary": "S141: save transfer by one-time code and a shared daily board shipped (community schema 5); season tackle targets moved to the combined scale, career tackles now on target for DL, LB and DB (career summary 47/15/1 to 49/12/2); released at 85572c72; launch hold unchanged.",
+  "lastSessionSummary": "S142 recovered the prior follow-up: hosted CI and local community-store coverage verified; current deployment held for the next exact candidate.",
   "testingSurfaces": [
     {
       "type": "local",
@@ -197,8 +197,8 @@
       "lastChecked": "2026-12-10"
     }
   ],
-  "lastSession": 141,
-  "silLastSession": 141,
+  "lastSession": 142,
+  "silLastSession": 142,
   "bootAmortization": {
     "ratio": 6.78,
     "verdict": "excellent",
@@ -460,10 +460,10 @@
   "session112Summary": "S112 completed ten audit items and five second-order outcomes. Correction source f8b640b3774390f0dc74692b7bc7f71e7563f1e9, artifact dc8f15e50f56f251a0d26b3075fdec6248c0dc4555d27a0796b440ad6f18191a: fresh six-shard suite 1702/1702, CI https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/36896631492 success (89 browser passes, 1 intentional skip), 222 reviewed images (147 fresh, 75 exact-byte inherited), staging 14/14, production 10/10 via https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/36903401555; Doctor 0 blocking and 1 warning. The October1 release note is verified on both origins. Public launch remains HOLD.",
   "sessionState": {
     "version": 1,
-    "durableSession": 141,
-    "currentFocus": "S141: 22-item plan at 15 full, 4 reduced, 2 dropped, 1 deferred; released at 85572c72/c685540f on staging, production and backend. Launch hold unchanged.",
-    "nextMilestone": "Browser tests for the transfer and daily-board panels; SQL grants for the new tables; quarterback rushing and running-back career calibration; founder-run launch items unchanged.",
-    "lastSessionSummary": "S141: save transfer by one-time code and a shared daily board shipped (community schema 5); season tackle targets moved to the combined scale, career tackles now on target for DL, LB and DB (career summary 47/15/1 to 49/12/2); released at 85572c72; launch hold unchanged."
+    "durableSession": 142,
+    "currentFocus": "S142 recovered the post-closeout follow-up. Browser tests and SQL grant coverage are verified in Git; exact current deployment remains open.",
+    "nextMilestone": "Fresh beta hardening audit, staging verification, and promotion. Production SQL role application and launch hold carry forward.",
+    "lastSessionSummary": "S142 recovered the prior follow-up: hosted CI and local community-store coverage verified; current deployment held for the next exact candidate."
   },
   "partialCloseout": {
     "session": 117,

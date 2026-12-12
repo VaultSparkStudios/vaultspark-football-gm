@@ -1,3 +1,6 @@
+Overall status: S142 recovery verified fc72e3f2 test and grant coverage. Production role application remains unverified. Doctor found live 85572c72 behind current head.
+Last reviewed: 2026-12-11
+
 Overall status: S141 plan at 15 full, 4 reduced, 2 dropped, 1 deferred; released at 85572c72/c685540f on staging, production and backend. docs/AUDIT_2026-12-08_SESSION136.json.
 Last reviewed: 2026-12-10
 

@@ -106,6 +106,10 @@ Six selected L2 outcomes accepted in a fresh arc; exact f8/d144 staging/producti
 
 Fresh full arc accepted2/2 L2 raw-integrity outcomes. Exact715/e303 staging/production/backend verified, required CI11/11, actual24-season raw coverage complete; calibration retained. Hosted3001pass5historicalskip0fail, currentStudio487/487,218reviewed images and3-run lab performance. Closing publication/readback and signed impact are recorded separately.
 
+## 2026-12-11 — Session 142 — Recovered S141 closeout follow-up
+
+Verified hosted CI 48524590259 (11/11) at fc72e3f2 and local community-store coverage (19/19). Reconciled the browser tests, least-privilege SQL and quarterback target research with the project records. The doctor found one blocking release-currency item, to be resolved by the next candidate deployment.
+
 <!-- ledger-roll:pointer -->
 ---
 

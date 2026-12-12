@@ -1,4 +1,10 @@
-# Latest Handoff — Session 141 → Session 142
+# Latest Handoff — Session 142 → Session 143
+
+## Recovery checkpoint
+
+Session Intent: recover the post-closeout S141 follow-up already committed on main. Hosted CI 48524590259 passed 11/11 at fc72e3f2; local community-store tests passed 19/19. The status board and Ark receipt at 24ded19e were already recorded. Browser tests and SQL grants landed at fc72e3f2, and quarterback target research landed at 55e534da. The live site remains on 85572c72 and the doctor flags release currency. The existing launch hold, unverified role application and unfinished calibration carry forward to Session 143.
+
+## Session 141 history
 
 ## Where We Left Off
 

@@ -1,3 +1,9 @@
+## S142 recovery
+
+- [x] Recover the S141 follow-up record for browser coverage, SQL grants and the quarterback rushing targets.
+- [x] Verify the follow-up with hosted CI 48524590259 and the local community-store suite.
+- [ ] Deploy a current candidate through independent staging and production; tracked in the next authorized arc.
+
 ## S141 Wave status
 
 Session Intent: finish what remains of the 22-item plan, close out, push main, fully deploy.

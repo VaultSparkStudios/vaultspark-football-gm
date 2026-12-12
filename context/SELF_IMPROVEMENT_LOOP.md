@@ -3,11 +3,11 @@
 
 
 <!-- rolling-status-start -->
-Last session: 141 (2026-12-10) | Total: 652/1000 | Velocity: 2 selected outcomes | Debt: ↑ net+1 scoped (1 closed,2 new)
-Avgs — 3: 649.3 | 5: 644.8 | 10: 625.5 | 25: 621.8 | all: 882.2
+Last session: 142 (2026-12-11) | Total: 652/1000 | Velocity: 2 selected outcomes | Debt: ↑ net+1 scoped (1 closed,2 new)
+Avgs — 3: 650.7 | 5: 647.6 | 10: 632.7 | 25: 621.7 | all: 879.8
 Sparkline: ▁▁▁▁▁
-Intent rate: 0% (0/5 last 5)
-SIL delta: 648 → 652 (+4). Engineering assessments, not user-outcome measurements. Derived by scripts/render-sil-rolling-status.mjs from 95 unique sessions scored /1000 in the live file and its archive (calibration sessions 1–3 excluded); Velocity and Debt are carried, not derived.
+Intent rate: 20% (1/5 last 5)
+SIL delta: 652 → 652 (+0). Engineering assessments, not user-outcome measurements. Derived by scripts/render-sil-rolling-status.mjs from 96 unique sessions scored /1000 in the live file and its archive (calibration sessions 1–3 excluded); Velocity and Debt are carried, not derived.
 <!-- rolling-status-end -->
 
 > Older entries S112 live verbatim in `context/archive/SELF_IMPROVEMENT_LOOP_S112-S112.md`.
@@ -417,6 +417,12 @@ Velocity:3 audit items advanced; debt delta +4 carried items (browser tests for 
 
 - [SIL:141] Future improvement: run a new test file together with the rest of its shard before the first push, since the shard shares one process.
 - [SIL:141] Future improvement: add a check that each statistic's season target and career target imply compatible per-game rates.
+
+## 2026-12-11 — Session 142 — Recovered the S141 follow-up
+
+SIL v3.0: **652 / 1000** (Dev Health 86, Creative Alignment 91, Momentum 88, Engagement 76, Process Quality 70, Cross-Repo Coherence 60, Security Posture 80, Ecosystem Integration 24, Capital Efficiency 0, Automation Coverage 77). Intent outcome: Achieved for recovery. Prior 652; delta 0. No new product outcome, score change or public release claimed.
+
+- [SIL:142] Future improvement: distinguish checked-in database grants, configured role and verified live role in release evidence.
 
 <!-- ledger-roll:pointer -->
 ---

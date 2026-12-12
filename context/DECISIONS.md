@@ -101,6 +101,10 @@ Where a season target and a career target for the same statistic imply different
 
 Bot checks on community posts stay off for now. A short-lived server save transfer and a shared daily board were both built without accounts: the service never sees a transfer code or a readable save, and a board name is a generated callsign, never typed text. Calibration targets are reconciled from source rows kept in the repo; where a season target and a career target still disagree after that (quarterback rushing), the finding is recorded and not forced with a lever.
 
+## 2026-12-11 — Session 142 — Keep grant coverage and deployment evidence distinct
+
+Statement-coverage tests prove that the checked-in SQL includes the community tables and operations. Production role application requires separate operator evidence. Hosted CI at the follow-up revision and hosted application provenance are also separate receipts.
+
 <!-- ledger-roll:pointer -->
 ---
 

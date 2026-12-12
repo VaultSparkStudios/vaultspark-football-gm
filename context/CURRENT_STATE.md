@@ -1,5 +1,9 @@
 # Current State
 
+## 2026-12-11 — Session 142 — Recovered S141 follow-up
+
+Git includes browser coverage for save transfer and the daily board, plus SQL grants for pulse_daily, daily_scores and save_transfers with a statement-coverage test. The SQL was prepared for the operator; its production application is unverified. S141's last verified deployment remains 85572c72. The doctor now flags that release as behind repository HEAD. The quarterback rushing era finding is recorded in audit item 6; no change was made to simulation behavior.
+
 ## 2026-12-10 — Session 141 — Save transfer by code, a shared daily board, and calibration on one tackle scale
 
 Session 141 acted on three founder decisions of 2026-12-09: bot checks stay off; build both a short-lived server save transfer and a shared daily board; research the calibration targets and reconcile them. The 22-item plan in docs/AUDIT_2026-12-08_SESSION136.json now stands at 15 shipped in full, 4 shipped reduced in scope, 2 dropped on corrected premises and 1 deferred (the founder-run launch items). It is still not complete.
