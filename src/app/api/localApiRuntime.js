@@ -1,6 +1,6 @@
 import { deriveSessionGmArchetype } from "../../engine/gmArchetype.js";
 import { createHybridBrowserSaveStore } from "../../adapters/persistence/hybridSaveStore.js";
-import { buildIntegrityStamp, createPersistenceDescriptor, verifyIntegrityStamp } from "../../adapters/persistence/saveStoreShared.js";
+import { buildIntegrityStamp, createPersistenceDescriptor, snapshotDownloadFileName, verifyIntegrityStamp } from "../../adapters/persistence/saveStoreShared.js";
 import { decodeSnapshot, encodeSnapshot } from "../../adapters/persistence/snapshotCodec.js";
 import { retainRewindCheckpoints } from "../../adapters/persistence/rewindRetention.js";
 import { getLeagueConfigCatalog, getLeagueConfigSummary, resolveLeagueSettings } from "../../config/leagueSetup.js";
@@ -1467,11 +1467,12 @@ export function createLocalApiRuntime({
       }
 
       if (method === "GET" && pathname === "/api/snapshot/export") {
+        const snapshot = session.toSnapshot();
         return finish(
           jsonResponse(200, {
             ok: true,
-            snapshot: session.toSnapshot(),
-            fileName: `vsfgm-${session.currentYear}-w${session.currentWeek}-${session.controlledTeamId}.json`
+            snapshot,
+            fileName: snapshotDownloadFileName(snapshot)
           })
         );
       }

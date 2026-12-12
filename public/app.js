@@ -1804,15 +1804,33 @@ function bindEvents() {
     const [transfer, telemetry] = await Promise.all([import("./lib/saveTransfer.js"), import("./lib/communityTelemetry.js")]);
     transfer.openSaveTransfer({ api, runAction, endpoint: telemetry.statsEndpoint(""), afterImport: async (payload) => { applyDashboard(payload.state); await refreshEverything(); } });
   }, "Opening transfer..."));
-  document.getElementById("importSnapshotBtn").addEventListener("click", () =>
-    document.getElementById("snapshotImportInput").click()
-  );
-  document.getElementById("snapshotImportInput").addEventListener("change", (event) => {
-    const [file] = event.target.files || [];
-    runAction(async () => {
-      await importSnapshot(file);
-      event.target.value = "";
-    }, "Importing snapshot...");
+  const snapshotInput = document.getElementById("snapshotImportInput");
+  const snapshotConfirm = document.getElementById("snapshotImportConfirm");
+  let snapshotFile = null;
+  const closeSnapshotConfirm = () => {
+    snapshotFile = null;
+    snapshotConfirm.classList.add("hidden");
+    closeModal(snapshotConfirm);
+  };
+  document.getElementById("importSnapshotBtn").addEventListener("click", () => snapshotInput.click());
+  snapshotInput.addEventListener("change", () => {
+    const [file] = snapshotInput.files || [];
+    snapshotInput.value = "";
+    if (!file) return;
+    snapshotFile = file;
+    document.getElementById("snapshotImportFileName").textContent = file.name;
+    snapshotConfirm.classList.remove("hidden");
+    openModal(snapshotConfirm, { onClose: closeSnapshotConfirm });
+  });
+  document.getElementById("snapshotImportCancel").addEventListener("click", closeSnapshotConfirm);
+  document.getElementById("snapshotImportReplace").addEventListener("click", () => {
+    const file = snapshotFile;
+    closeSnapshotConfirm();
+    if (!file) return;
+    runAction(() => importSnapshot(file), "Importing snapshot...", {
+      key: "snapshot-import",
+      controls: ["importSnapshotBtn", "snapshotImportInput", "loadBtn", "gistImportBtn", "saveTransferReceiveBtn", "saveTransferConfirmBtn"]
+    });
   });
 
   document.getElementById("loadQaBtn").addEventListener("click", () => runAction(loadQa, "Loading QA report..."));

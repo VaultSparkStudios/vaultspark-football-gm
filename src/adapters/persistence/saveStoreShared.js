@@ -35,6 +35,21 @@ export function safeSlotName(slot) {
   return String(slot || "").toLowerCase().replace(/[^a-z0-9-_]/g, "").slice(0, 64);
 }
 
+export function snapshotDownloadFileName(snapshot) {
+  const team = (safeSlotName(snapshot.controlledTeamAbbrev) || safeSlotName(snapshot.controlledTeamId) || "league").toUpperCase();
+  return `vsfgm-${snapshot.currentYear}-w${snapshot.currentWeek}-${team}.json`;
+}
+
+export function rollingBackupSlotName({ backupPrefix, reason, year, week, phase, timestamp }) {
+  const stamp = safeSlotName(timestamp.replace(/[:.]/g, "-"));
+  const nonce = globalThis.crypto?.randomUUID?.().replaceAll("-", "").slice(0, 12)
+    || Math.random().toString(36).slice(2);
+  const suffix = `-${stamp}-${nonce}`;
+  const label = safeSlotName(`${backupPrefix}${reason}-y${year}-w${week}-${phase}`);
+  // Trim the descriptive part before adding the stamp so fast consecutive backups keep separate slots.
+  return `${label.slice(0, 64 - suffix.length)}${suffix}`;
+}
+
 export function isBackupSlot(slot, backupPrefix = DEFAULT_BACKUP_PREFIX) {
   return String(slot || "").startsWith(backupPrefix);
 }

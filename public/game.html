@@ -2030,6 +2030,16 @@
         </div>
       </div>
     </div>
+    <div id="snapshotImportConfirm" class="first-debrief-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="snapshotImportTitle" aria-describedby="snapshotImportWarning">
+      <div class="first-debrief-card">
+        <h2 id="snapshotImportTitle">Replace the open league?</h2>
+        <p id="snapshotImportWarning">We'll back up your open league before opening <strong id="snapshotImportFileName" class="snapshot-import-file"></strong>.</p>
+        <div class="first-debrief-actions">
+          <button type="button" class="btn" id="snapshotImportCancel">Cancel</button>
+          <button type="button" class="btn btn-primary" id="snapshotImportReplace">Replace League</button>
+        </div>
+      </div>
+    </div>
     <script type="module" src="./app.js"></script>
   </body>
 </html>

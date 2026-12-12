@@ -1,6 +1,6 @@
 import { createSessionFromSnapshot } from "../../runtime/bootstrap.js";
 import { deleteSaveSlot, listBackupSlots, listSaveSlots, loadSessionFromSlot, saveSessionToSlot } from "../../runtime/saveStore.js";
-import { buildIntegrityStamp, verifyIntegrityStamp } from "../../adapters/persistence/saveStoreShared.js";
+import { buildIntegrityStamp, snapshotDownloadFileName, verifyIntegrityStamp } from "../../adapters/persistence/saveStoreShared.js";
 import { inspectSnapshotCompatibility, snapshotErrorPayload } from "../../runtime/snapshotMigration.js";
 import { readRequestBody, MAX_SNAPSHOT_BODY_BYTES } from "../httpHardening.js";
 
@@ -17,10 +17,11 @@ export async function handleSavesRoutes(req, res, url, ctx) {
   }
 
   if (req.method === "GET" && url.pathname === "/api/snapshot/export") {
+    const snapshot = ctx.session.toSnapshot();
     sendJson(res, 200, {
       ok: true,
-      snapshot: ctx.session.toSnapshot(),
-      fileName: `vsfgm-${ctx.session.currentYear}-w${ctx.session.currentWeek}-${ctx.session.controlledTeamId}.json`
+      snapshot,
+      fileName: snapshotDownloadFileName(snapshot)
     });
     return true;
   }

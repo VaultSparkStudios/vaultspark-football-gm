@@ -185,9 +185,12 @@ test("a bare packet degrades to fewer reasons and never throws", () => {
 });
 
 test("scoreAgreement: gm-decision matches on the committed choice id, deferral never agrees", () => {
-  const advice = buildAdvice(realPacket());
+  const packet = clone(realPacket());
+  packet.pressure.capSpace = 40_000_000;
+  const advice = buildAdvice(packet);
   assert.equal(advice.call.kind, "gm-decision");
   const advised = advice.call.choiceId;
+  assert.ok(advised, "the capped decision fixture yields a concrete recommendation");
   const other = ["buy", "sell", "hold"].find((id) => id !== advised);
   assert.equal(scoreAgreement(advice, receipt({ choiceId: advised })).agreed, true);
   assert.equal(scoreAgreement(advice, receipt({ choiceId: other })).agreed, false);
@@ -207,9 +210,11 @@ test("scoreAgreement: gm-decision matches on the committed choice id, deferral n
 });
 
 test("the counterfactual reports both branches and describes what the player actually committed", () => {
-  const packet = realPacket();
+  const packet = clone(realPacket());
+  packet.pressure.capSpace = 40_000_000;
   const lastWeekAdvice = buildAdvice(packet);
   const advised = lastWeekAdvice.call.choiceId;
+  assert.ok(advised, "the capped decision fixture yields a concrete recommendation");
   const other = ["buy", "sell", "hold"].find((id) => id !== advised);
 
   const agreed = buildAdvice(packet, { lastWeekAdvice, lastWeekReceipt: receipt({ choiceId: advised, tacticId: "air-raid" }) });

@@ -156,7 +156,7 @@ export const GUIDE_SECTIONS = [
   },
   {
     title: "Stats, History, And Saves",
-    body: "Statistics covers season, career and team views with regular-season and playoff filters. Dynasty keeps records, champions, awards, the Hall of Fame and player timelines. Open GM Profile → Saves and Backups to manage named saves, rolling backups, exports and device transfers."
+    body: "Statistics covers season, career and team views with regular-season and playoff filters. Dynasty keeps records, champions, awards, the Hall of Fame and player timelines. Use GM Profile → Saves and Backups for named saves, exports and transfers. Restore a rolling backup from Auto Backups on the start page."
   }
 ];
 export const STATS_BENCHMARK_HINTS = {

@@ -142,6 +142,6 @@ test("the public measurables glossary names every frame the engine can assign an
   for (const label of labels) assert.match(frameTerm, new RegExp(`\\b${label}\\b`), `guides names the ${label} frame`);
   assert.match(source, /weight \* 200\) \/ forty \*\* 4/);
   assert.match(guides, /id="measurables"/);
-  assert.equal(agents.measurablesGlossary.url, "https://playfranchisearchitect.com/guides.html#measurables");
+  assert.equal(agents.measurablesGlossary.url, "https://playfranchisearchitect.com/guides#measurables");
   assert.match(agents.measurablesGlossary.terms.speedScore, /weight \* 200 \/ forty\^4/);
 });

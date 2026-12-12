@@ -6426,6 +6426,7 @@ html[data-theme="light"] .bg-layer {
     .first-debrief-error{color:var(--danger);font-size:.82rem;min-height:1.2em}
     .first-debrief-actions{display:flex;flex-wrap:wrap;gap:9px;justify-content:flex-end;margin-top:8px}
     .first-debrief-actions .btn{min-height:44px}
+    .snapshot-import-file{overflow-wrap:anywhere}
     .first-debrief-confirmation{max-width:520px}
     @media(max-width:560px){.first-debrief-overlay{align-items:flex-end;padding:10px}.first-debrief-card{border-radius:16px;max-height:calc(100dvh - 20px);padding:18px}.first-debrief-rating-grid{grid-template-columns:1fr}.first-debrief-actions{flex-direction:column}.first-debrief-actions .btn{min-height:44px;width:100%}}
 

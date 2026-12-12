@@ -4,6 +4,7 @@ import {
   extractSnapshotMeta,
   getDefaultBackupPrefix,
   isBackupSlot,
+  rollingBackupSlotName,
   safeSlotName,
   verifyIntegrityStamp
 } from "./saveStoreShared.js";
@@ -244,16 +245,11 @@ export function createBrowserSaveStore({
       maxBackupBytes = DEFAULT_MAX_BACKUP_BYTES
     } = {}
   ) {
-    const stamp = now().replace(/[:.]/g, "-");
-    const slot = safeSlotName(`${backupPrefix}${reason}-y${year}-w${week}-${phase}-${stamp}`);
+    const slot = rollingBackupSlotName({ backupPrefix, reason, year, week, phase, timestamp: now() });
     const saved = await saveSessionToSlot(slot, snapshot);
 
-    const backups = listBackupSlots();
-    if (backups.length > maxBackups) {
-      for (const old of backups.slice(maxBackups)) {
-        await deleteSaveSlot(old.slot);
-      }
-    }
+    const excess = listBackupSlots().length - Math.max(1, maxBackups);
+    if (excess > 0) await clearOldestBackups(excess, { exclude: [slot] });
 
     // A count-based cap alone cannot bound storage, because a backup's size
     // grows with the franchise. Evict oldest until the backups fit their byte

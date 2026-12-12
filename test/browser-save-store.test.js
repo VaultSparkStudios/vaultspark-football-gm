@@ -98,6 +98,25 @@ test("browser save store supports save, list, load, backup pruning, and delete",
   assert.equal(await store.loadSessionFromSlot("primary"), null);
 });
 
+test("backups taken at the same timestamp keep both restore points", async () => {
+  const store = createBrowserSaveStore({ storage: createMemoryStorage(), now: () => "2026-12-12T12:50:19.100Z" });
+  const context = { reason: "before-transfer", year: 2026, week: 4, phase: "regular-season" };
+  const snapshot = { rngSeed: 42, currentYear: 2026, currentWeek: 4, phase: "regular-season", league: { teams: [], players: [] } };
+  const first = await store.saveRollingBackup(snapshot, context);
+  const second = await store.saveRollingBackup({ ...snapshot, rngSeed: 43 }, context);
+
+  assert.notEqual(first.slot, second.slot);
+  assert.equal(store.listBackupSlots().length, 2);
+  assert.match(first.slot, /^auto-before-transfer-/);
+  assert.match(first.slot, /2026-12-12t12-50-19-100z/);
+  assert.equal((await store.loadSessionFromSlot(first.slot)).rngSeed, 42);
+  assert.equal((await store.loadSessionFromSlot(second.slot)).rngSeed, 43);
+
+  const latest = await store.saveRollingBackup({ ...snapshot, rngSeed: 44 }, { ...context, maxBackups: 1 });
+  assert.deepEqual(store.listBackupSlots().map(({ slot }) => slot), [latest.slot]);
+  assert.equal((await store.loadSessionFromSlot(latest.slot)).rngSeed, 44);
+});
+
 test("browser save store prunes old backups before failing on quota", async () => {
   // Budget fits two slot records including the S14 integrity stamp (~65 bytes each).
   const storage = createQuotaStorage(1400);
@@ -230,7 +249,7 @@ test("unrecoverable overwrite quota leaves the old save loadable", async () => {
   assert.equal((await store.loadSessionFromSlot("primary")).currentWeek, 3);
 });
 
-test("failed rolling-backup overwrite does not prune its previous copy", async () => {
+test("a failed rolling backup leaves the prior copy available", async () => {
   const storage = createMemoryStorage();
   const store = createBrowserSaveStore({ storage, now: () => "2026-09-30T00:00:00Z" });
   const saved = await store.saveRollingBackup(DURABLE_SNAPSHOT, { maxBackups: 1 });

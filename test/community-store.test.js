@@ -7,7 +7,7 @@ import path from "node:path";
 import { CommunityStore, hashParticipant } from "../src/community/communityStore.js";
 
 class FakePool {
-  constructor() { this.rows = []; this.feedback = []; this.diagnostics = []; this.challenge_scores = []; this.schemaSql = ""; }
+  constructor() { this.rows = []; this.feedback = []; this.feedbackId = 0; this.diagnostics = []; this.challenge_scores = []; this.schemaSql = ""; }
 
   async query(sql, params = []) {
     if (/CREATE SCHEMA/.test(sql)) { this.schemaSql = sql; return {}; }
@@ -17,8 +17,10 @@ class FakePool {
     }
     if (/^INSERT INTO community_stats\.feedback\(category,message,rating,context\)/.test(sql)) {
       const [category, message, rating, context] = params;
-      this.feedback.push({ category, message, rating, context: JSON.parse(context), received_at: new Date() });
-      return { rowCount: 1 };
+      assert.match(sql, /RETURNING feedback_id$/);
+      const feedback_id = String(++this.feedbackId);
+      this.feedback.push({ feedback_id, category, message, rating, context: JSON.parse(context), received_at: new Date() });
+      return { rowCount: 1, rows: [{ feedback_id }] };
     }
     if (/SELECT count\(\*\)::int AS count FROM community_stats\.diagnostics WHERE participant_hash=\$1 AND report_day=\$2/.test(sql)) {
       const [participantHash, day] = params;
@@ -252,9 +254,9 @@ test("a feedback note is stored with its fixed context and nothing that identifi
   const pool = new FakePool();
   const store = makeStore({ pool });
   const result = await store.saveFeedback({ category: "idea", message: "More trade logic please.", rating: 4, context: { screen: "overviewTab", season: 2027, week: 3 } });
-  assert.deepEqual(result, { accepted: 1 });
+  assert.deepEqual(result, { accepted: 1, reference: pool.feedback[0].feedback_id });
   assert.equal(pool.feedback.length, 1);
-  assert.deepEqual(Object.keys(pool.feedback[0]).sort(), ["category", "context", "message", "rating", "received_at"]);
+  assert.deepEqual(Object.keys(pool.feedback[0]).sort(), ["category", "context", "feedback_id", "message", "rating", "received_at"]);
   assert.deepEqual(pool.feedback[0].context, { screen: "overviewTab", season: 2027, week: 3 });
 });
 

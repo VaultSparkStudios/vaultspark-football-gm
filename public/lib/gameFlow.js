@@ -666,9 +666,18 @@ export async function importSnapshot(file) {
     throw new Error("Invalid snapshot JSON.");
   }
   await api("/api/snapshot/inspect", { method: "POST", body: { snapshot } });
-  const payload = await api("/api/snapshot/import", { method: "POST", body: { snapshot } });
-  applyDashboard(payload.state);
-  await refreshEverything();
+  const payload = await api("/api/snapshot/import", { method: "POST", body: { snapshot, beforeTransfer: true } });
+  const openSavePanels = async () => {
+    applyDashboard(payload.state);
+    await refreshEverything();
+  };
+  try {
+    await openSavePanels();
+    return { actionStatus: "committed", statusText: "Save opened. Find the previous league under Auto Backups on the start page." };
+  } catch (error) {
+    recordClientDiagnostic({ surface: "save-import", operation: "refresh", severity: "degraded", error, retry: refreshEverything });
+    return { actionStatus: "committed-degraded", statusText: "Save opened and the previous league was backed up. Some panels need a refresh." };
+  }
 }
 
 export async function loadDraftState() {

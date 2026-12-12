@@ -9,7 +9,8 @@ for (const failure of ["getter", "read", "write", "missing"]) {
     try {
       Object.defineProperty(globalThis,"localStorage",failure==="getter"?{configurable:true,get(){throw Error("denied getter");}}:{configurable:true,value:failure==="missing"?null:storage});
       globalThis.window={innerWidth:390};
-      globalThis.document={body:{classList:{toggle(name,on){if(on)classes.add(name);else classes.delete(name);},remove(name){classes.delete(name);}}}};
+      const returnButton={hidden:true};
+      globalThis.document={getElementById(id){return id==="returnQuickViewBtn"?returnButton:null;},body:{classList:{toggle(name,on){if(on)classes.add(name);else classes.delete(name);},remove(name){classes.delete(name);}}}};
       const m=await import(`../public/lib/mobileLoop.js?recovery=${failure}`);
       assert.equal(m.isMobileModeEnabled(),true);
       m.setMobileModeEnabled(false);
@@ -18,8 +19,12 @@ for (const failure of ["getter", "read", "write", "missing"]) {
       m.setMobileModeEnabled(true);
       assert.equal(m.isMobileModeEnabled(1440),true,"explicit deck survives resize");
       assert.equal(classes.has("mobile-loop-active"),true);
+      m.setMobileWorkspaceOpen(true);
+      assert.equal(returnButton.hidden,false);
+      assert.equal(m.isMobileModeEnabled(390),false);
       classes.add("mobile-nav-open");m.setMobileModeEnabled(true);
       assert.equal(classes.has("mobile-nav-open"),false);
+      assert.equal(returnButton.hidden,true);
       if(failure!=="write"&&failure!=="getter"&&failure!=="missing")assert.equal(values.get("vsfgm_mobile_loop"),"1");
     } finally {
       for(const name of names){if(prior[name])Object.defineProperty(globalThis,name,prior[name]);else delete globalThis[name];}

@@ -4,6 +4,7 @@ import {
   extractSnapshotMeta,
   getDefaultBackupPrefix,
   isBackupSlot,
+  rollingBackupSlotName,
   safeSlotName,
   verifyIntegrityStamp
 } from "./saveStoreShared.js";
@@ -391,8 +392,7 @@ export function createHybridBrowserSaveStore({
     // the whole operation would bypass an in-flight migration or deletion.
     const resolvedMax = maxBackups ?? (idbHealthy ? IDB_MAX_BACKUPS : 6);
     const resolvedBytes = maxBackupBytes ?? (idbHealthy ? IDB_MAX_BACKUP_BYTES : 2 * 1024 * 1024);
-    const stamp = now().replace(/[:.]/g, "-");
-    const slot = safeSlotName(`${backupPrefix}${reason}-y${year}-w${week}-${phase}-${stamp}`);
+    const slot = rollingBackupSlotName({ backupPrefix, reason, year, week, phase, timestamp: now() });
     const saved = await saveSessionToSlot(slot, snapshot);
     const excess = listBackupSlots().length - Math.max(1, resolvedMax);
     if (excess > 0) await clearOldestBackups(excess, { exclude: [slot] });

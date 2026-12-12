@@ -170,3 +170,71 @@ test("receiving a one-time transfer requires consent before replacing a differen
   }, prior);
   expect(await activeTeam()).toBe("MIA");
 });
+
+test("opening a save file confirms replacement and preserves the open league", async ({ page }, testInfo) => {
+  test.setTimeout(180_000);
+  await startFranchise(page);
+  const apiGet = (route) => page.evaluate(async (path) => {
+    const { api } = await import("./lib/appState.js");
+    return api(path);
+  }, route);
+  const originSnapshot = (await apiGet("/api/snapshot/export")).snapshot;
+  await page.getByTestId("tab-gm-profile").click();
+  const [file] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("button", { name: "Export Snapshot" }).click()
+  ]);
+  expect(file.suggestedFilename()).toBe(`vsfgm-${originSnapshot.currentYear}-w${originSnapshot.currentWeek}-${originSnapshot.controlledTeamAbbrev}.json`);
+  const path = testInfo.outputPath(file.suggestedFilename());
+  await file.saveAs(path);
+
+  await page.evaluate(async () => {
+    const { api } = await import("./lib/appState.js");
+    await api("/api/new-league", { method: "POST", body: { seed: 118, startYear: 2026, controlledTeamId: "MIA", mode: "play" } });
+    await (await import("./lib/gameFlow.js")).loadState();
+  });
+  const priorTeam = (await apiGet("/api/state")).controlledTeamId;
+  expect(priorTeam).toBe("MIA");
+  const knownBackups = new Set((await apiGet("/api/backups")).slots.map(({ slot }) => slot));
+  const input = page.locator("#snapshotImportInput");
+  const importButton = page.getByRole("button", { name: "Import Snapshot" });
+  const confirmation = page.getByRole("dialog", { name: "Replace the open league?" });
+  const pickFile = async () => {
+    await importButton.focus();
+    await input.setInputFiles(path);
+    await expect(confirmation).toContainText(file.suggestedFilename());
+  };
+
+  await pickFile();
+  await expect(confirmation.getByRole("button", { name: "Cancel" })).toBeFocused();
+  if (process.env.VERIFY_SAVE_IMPORT_PIXELS === "1") {
+    for (const [name, width, height] of [["desktop", 1440, 1000], ["phone", 390, 844]]) {
+      await page.setViewportSize({ width, height });
+      for (const theme of ["dark", "light"]) {
+        await page.evaluate(async (value) => (await import("./lib/themeCustomizer.js")).applyTheme(value), theme);
+        await expect(confirmation.getByRole("button", { name: "Replace League" })).toBeVisible();
+        await page.screenshot({ path: testInfo.outputPath(`save-confirmation-${name}-${theme}.png`), animations: "disabled" });
+      }
+    }
+    await page.setViewportSize({ width: 1440, height: 1000 });
+  }
+  await page.keyboard.press("Escape");
+  await expect(confirmation).toBeHidden();
+  await expect(importButton).toBeFocused();
+  expect((await apiGet("/api/state")).controlledTeamId).toBe(priorTeam);
+  expect((await apiGet("/api/backups")).slots.filter(({ slot }) => !knownBackups.has(slot))).toEqual([]);
+
+  await pickFile();
+  await confirmation.getByRole("button", { name: "Replace League" }).click();
+  await expect.poll(async () => (await apiGet("/api/state")).controlledTeamId, { timeout: 60_000 }).toBe(originSnapshot.controlledTeamId);
+  await expect(page.locator("#statusChip")).toContainText("Ready");
+  const previous = (await apiGet("/api/backups")).slots.find(({ slot }) => slot.startsWith("auto-before-transfer-") && !knownBackups.has(slot));
+  expect(previous).toBeTruthy();
+  await page.goto("/");
+  await expect(page.locator("#setupStatus")).toContainText("Ready");
+  await page.getByText("Auto Backups", { exact: true }).click();
+  await page.getByTestId("refresh-backups-btn").click();
+  await page.locator(`[data-backup-resume="${previous.slot}"]`).click();
+  await expect(page).toHaveURL(/\/game\.html/);
+  await expect.poll(async () => (await apiGet("/api/state")).controlledTeamId).toBe(priorTeam);
+});

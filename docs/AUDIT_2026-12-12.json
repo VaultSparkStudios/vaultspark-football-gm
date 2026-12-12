@@ -207,6 +207,11 @@
           "at": "2026-12-12T11:45:05.813Z",
           "status": "pending",
           "note": "The actual staged 9c32205b browser used a disposable PostgreSQL fixture through the same-revision HTTP handler. Cancel made no collection request. The encrypted transfer had a 3599-second remaining TTL, received once, recovered the sender league and left a backup of the recipient league. Reusing the code and reading an expired code both returned 404. Forced retention cleanup removed the expired row, and the scoped service role could not create a table. No requests reached the production Community API. This does not establish the deployed production database role."
+        },
+        {
+          "at": "2026-12-12T13:05:56.088Z",
+          "status": "pending",
+          "note": "A paired desktop guest file round trip restored two independently generated Buffalo clubs after reload. Football GM restored 2026 regular season using its league file. Exact Franchise Architect staging 1e94ca2c restored Buffalo Pilots and the six-point scouting decision but chose the file with no confirmation and used the internal CHI code in the download name. The corrected file path uses the visible code, confirms before replacing, requires a pre-replacement backup, and supports restoration through Auto Backups. Both transfer browser cases and repeat-backup retention passed locally. Production and human cohort evidence remain pending."
         }
       ],
       "dependencies": [],
@@ -1438,5 +1443,5 @@
     "premiseDigest": "b9101af93e8f8c8da280f14ecf99b0deb22f112c032306f9c72cc3a9484d8f2e",
     "implementationDirty": []
   },
-  "executionUpdatedAt": "2026-12-12T12:36:35.885Z"
+  "executionUpdatedAt": "2026-12-12T13:05:56.088Z"
 }

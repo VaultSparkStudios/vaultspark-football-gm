@@ -82,7 +82,9 @@ test("advance-week browser wiring sends selected GM decision choice", () => {
   assert.match(engagementSource, /choiceId: choice/);
   assert.match(engagementSource, /occurrenceKey: active\.occurrenceKey/);
   assert.match(appSource, /collectDecision: checkAndShowGmDecision/);
-  assert.match(appSource, /presetDecisionChoice: gmDecisionChoice \|\| state\.mobilePendingDecisionChoice/);
+  assert.match(appSource, /proposedChoice = gmDecisionChoice \|\| state\.mobilePendingDecisionChoice/);
+  assert.match(appSource, /presetDecisionChoice = matchingGmDecisionOption\(state\.dashboard\?\.gmDecisionQueue\?\.\[0\], proposedChoice\) \? proposedChoice : null/);
+  assert.match(appSource, /return composeWeeklyPlan\(\{[^}]*\bpresetDecisionChoice,/);
   assert.match(composerSource, /if \(decision\?\.status === "deferred"\)/);
   assert.match(composerSource, /body\.gmDecisionChoice = decisionChoice/);
   assert.match(appSource, /response\.gmDecision\?\.applied/);

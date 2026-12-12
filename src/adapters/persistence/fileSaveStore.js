@@ -7,6 +7,7 @@ import {
   extractSnapshotMetaFromSerialized,
   getDefaultBackupPrefix,
   isBackupSlot,
+  rollingBackupSlotName,
   safeSlotName,
   verifyIntegrityStamp
 } from "./saveStoreShared.js";
@@ -135,13 +136,13 @@ export function createFileSaveStore({
     snapshot,
     { reason = "checkpoint", year = 0, week = 0, phase = "unknown", maxBackups = 40 } = {}
   ) {
-    const stamp = new Date().toISOString().replace(/[:.]/g, "-");
-    const slot = safeSlotName(`${backupPrefix}${reason}-y${year}-w${week}-${phase}-${stamp}`);
+    const slot = rollingBackupSlotName({ backupPrefix, reason, year, week, phase, timestamp: new Date().toISOString() });
     const saved = saveSessionToSlot(slot, snapshot);
 
     const backups = listBackupSlots();
-    if (backups.length > maxBackups) {
-      for (const old of backups.slice(maxBackups)) {
+    const excess = backups.length - Math.max(1, maxBackups);
+    if (excess > 0) {
+      for (const old of backups.filter((backup) => backup.slot !== slot).slice(-excess)) {
         try {
           deleteSaveSlot(old.slot);
         } catch {
