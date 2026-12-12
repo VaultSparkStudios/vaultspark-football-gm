@@ -2492,7 +2492,7 @@ async function init() {
         applyDashboard(result.state);
         recordPlaytestJourneyCheckpoint("opening-contract-committed");
         showToast("Opening franchise contract applied.");
-        renderOverview();
+        syncMobileLoopOverlay();
         return result.receipt;
       },
       onSkip: () => { renderOverview(); }

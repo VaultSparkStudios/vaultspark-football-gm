@@ -13,6 +13,7 @@ import { deriveTrophyRoad, readEarnedAchievements, renderTrophyRoad } from "./ac
 import { buildThreeHorizonBlueprint } from "./franchiseArchitecture.js";
 import { findTeamStanding, formatTeamRecord } from "./teamRecord.js";
 import { browserStorage } from "./browserStorage.js";
+import { describeOpeningScouting } from "./startScenarioContract.js";
 
 const MOBILE_PREF_KEY = "vsfgm_mobile_loop";
 // An explicit choice must work for this tab even when persistence is denied.
@@ -85,6 +86,8 @@ export function renderMobileOverlay(state, onAdvanceWeek) {
     .join(", ");
 
   const phaseContext = mobilePhaseContext(d);
+  const openingScouting = d.openingContractProgress?.status === "active" && d.currentYear === d.startScenarioReceipt?.appliedAt?.year
+    ? describeOpeningScouting(d.startScenarioReceipt) : null;
 
   // Injury count
   const injuredCount = (d.injuryReport || []).filter((e) => e.teamId === d.controlledTeamId).length;
@@ -141,6 +144,8 @@ export function renderMobileOverlay(state, onAdvanceWeek) {
       </div>
 
       ${needs ? `<div class="ml-needs"><strong>Roster Needs:</strong> ${_esc(needs)}</div>` : ""}
+
+      ${openingScouting ? `<section class="ml-needs" aria-label="Opening scouting call"><strong>${_esc(openingScouting.label)}</strong> · ${_esc(openingScouting.detail)}</section>` : ""}
 
       <div class="ml-decision-deck" aria-label="General Manager decision deck">
         ${decisionDeck.slice(0, -1).map((card, index) => renderDecisionCard(card, index)).join("")}

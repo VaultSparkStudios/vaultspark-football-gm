@@ -14,6 +14,7 @@ import { renderPressRoomPanel } from "./pressRoomPanel.js";
 import { deriveMarqueeBadge } from "./marqueeBadge.js";
 import { renderPredictionPanel } from "./predictionPanel.js";
 import { findTeamStanding, formatTeamRecord, teamRecordWinPct } from "./teamRecord.js";
+import { describeOpeningScouting } from "./startScenarioContract.js";
 
 // The Desk is four groups. "This week" is always open; the other three are
 // <details> the player opens on demand. A collapsed group skips its heavier
@@ -335,10 +336,16 @@ export function renderOpeningContract() {
   const kicker = document.createElement("span");
   kicker.className = "brand-kicker";
   kicker.textContent = progress.status === "completed" ? "Opening Contract · Complete" : "Opening Contract · Your Opening";
-  const receiptId = document.createElement("span");
-  receiptId.className = "small";
-  receiptId.textContent = receipt.receiptId || "";
-  heading.append(kicker, receiptId);
+  heading.appendChild(kicker);
+
+  const scouting = describeOpeningScouting(receipt);
+  const scoutingTruth = document.createElement("div");
+  scoutingTruth.className = "opening-contract-scouting-truth";
+  if (scouting) {
+    const choice = document.createElement("strong");
+    choice.textContent = scouting.label;
+    scoutingTruth.append(choice, ` · ${scouting.detail}`);
+  }
 
   const timeline = document.createElement("ol");
   timeline.className = "opening-contract-timeline";
@@ -352,7 +359,7 @@ export function renderOpeningContract() {
     const label = document.createElement("strong");
     label.textContent = step.label;
     const detail = document.createElement("small");
-    detail.textContent = step.detail;
+    detail.textContent = step.id === "pressure" ? humanizeId(step.detail) : step.detail;
     copy.append(label, detail);
     item.append(marker, copy);
     timeline.appendChild(item);
@@ -380,17 +387,7 @@ export function renderOpeningContract() {
     action.textContent = "Play This Week";
     evidence.appendChild(action);
   }
-  const scoutingTruth = document.createElement("small");
-  scoutingTruth.className = "opening-contract-scouting-truth";
-  const scouting = receipt.effects.scouting;
-  scoutingTruth.textContent = scouting?.status === "pending-draft-class"
-    ? scouting.pointsReserved > 0
-      ? `${scouting.pointsReserved} scouting points set aside for the first prospect your director flags.`
-      : "Your director will pin the first flagged prospect when a draft class opens."
-    : scouting?.status === "declined"
-      ? "No opening prospect was pinned and no scouting points were spent."
-      : `First-call evidence applied to ${scouting?.prospect || scouting?.prospectId || "the live scouting board"}.`;
-  card.replaceChildren(heading, timeline, evidence, scoutingTruth);
+  card.replaceChildren(heading, ...(scouting ? [scoutingTruth] : []), timeline, evidence);
   card.hidden = false;
 }
 export function renderRehabCommandCenter() {

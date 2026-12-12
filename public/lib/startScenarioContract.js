@@ -123,3 +123,25 @@ export function getStartScenarioPlan(selections) {
     scouting: { id: selections.firstCall, ...SCOUTING_PLANS[selections.firstCall] }
   };
 }
+
+export function describeOpeningScouting(receipt) {
+  const scouting = receipt?.effects?.scouting;
+  if (!scouting) return null;
+  const label = SCOUTING_PLANS[scouting.id || receipt.selections?.firstCall]?.label || scouting.label || "Opening scouting call";
+  const points = Number(scouting.pointsReserved) || 0;
+  const prospect = scouting.prospect || "the director’s flagged prospect";
+  switch (scouting.status) {
+    case "declined":
+      return { label, detail: "No prospect was pinned and no scouting points were spent." };
+    case "pending-draft-class":
+      return { label, detail: points > 0
+        ? `${points} scouting points set aside for the first prospect your director flags.`
+        : "Your director will pin the first flagged prospect when a draft class opens." };
+    case "applied":
+      return { label, detail: points > 0
+        ? `Invested ${points} scouting points in ${prospect}.`
+        : `${scouting.prospect || "Your director’s flagged prospect"} was pinned to your draft board.` };
+    default:
+      return { label, detail: "Your scouting call is saved." };
+  }
+}

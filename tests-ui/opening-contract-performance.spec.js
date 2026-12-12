@@ -39,13 +39,26 @@ test("first-run Opening Contract mounts without visible layout shift", async ({ 
     return { startScenarioReceipt, controlledTeamId };
   });
   expect(before.startScenarioReceipt.selections.firstCall).toBe("wait-more-info");
-  expect(before.startScenarioReceipt.effects.scouting.pointsReserved).toBe(6);
+  const scouting = before.startScenarioReceipt.effects.scouting;
+  expect(scouting.pointsReserved).toBe(6);
+  const consequence = scouting.status === "applied" ? `Invested 6 scouting points in ${scouting.prospect}.`
+    : "6 scouting points set aside for the first prospect your director flags.";
+  const mobileReceipt = page.getByRole("region", { name: "Opening scouting call" });
+  await expect(mobileReceipt).toBeVisible();
+  await expect(mobileReceipt).toContainText("Request More Scouting");
+  await expect(mobileReceipt).toContainText(consequence);
   await page.reload();
   await expect.poll(() => page.evaluate(async () => {
     const { api } = await import("./lib/appState.js");
     const { startScenarioReceipt, controlledTeamId } = await api("/api/state");
     return { startScenarioReceipt, controlledTeamId };
   })).toEqual(before);
+  await expect(mobileReceipt).toContainText(consequence);
+  await page.locator("#mlFullViewBtn").click();
+  const desk = page.locator("#openingContractCard");
+  await expect(desk).toContainText("Request More Scouting");
+  await expect(desk).toContainText(consequence);
+  await expect(desk).not.toContainText(before.startScenarioReceipt.receiptId);
 });
 
 test("the deferred contract restores keyboard focus to its Desk action", async ({ page }) => {

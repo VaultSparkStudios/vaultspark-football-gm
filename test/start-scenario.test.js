@@ -7,6 +7,7 @@ import { createLocalApiRuntime } from "../src/app/api/localApiRuntime.js";
 import { createSession, createSessionFromSnapshot } from "../src/runtime/bootstrap.js";
 import {
   buildStartScenarioRequest,
+  describeOpeningScouting,
   START_SCENARIO_CHOICES
 } from "../public/lib/startScenarioContract.js";
 
@@ -76,6 +77,7 @@ test("all nine opening choices mutate only their declared live authorities", () 
       [result.receipt.effects.scouting.status, result.receipt.effects.scouting.pointsReserved],
       scoutingExpected[firstCall]
     );
+    if (firstCall === "ignore") assert.equal(describeOpeningScouting(result.receipt).detail, "No prospect was pinned and no scouting points were spent.");
   }
 });
 
@@ -119,6 +121,10 @@ test("scouting directive uses the upcoming class immediately and preparation pre
   assert.equal(trustState.locked, true);
   assert.equal(trustState.board[0], trustEffect.prospectId);
   assert.equal(trusted.league.pendingDraft.available.some((prospect) => prospect.id === trustEffect.prospectId), true);
+  assert.deepEqual(describeOpeningScouting(trusted.league.startScenarioReceipt), {
+    label: "Trust the Report",
+    detail: `${trustEffect.prospect} was pinned to your draft board.`
+  });
 
   const patient = createSession({ seed: 5404, startYear: 2026, controlledTeamId: "BUF" });
   patient.applyStartScenario(requestFor({ firstCall: "wait-more-info" }));
@@ -128,6 +134,10 @@ test("scouting directive uses the upcoming class immediately and preparation pre
   assert.equal(patientEffect.status, "applied");
   assert.equal(patientState.effort[patientEffect.prospectId], 6);
   assert.equal(patientState.points, 40, "reserved points fund the deeper read without fabricating extra spend");
+  assert.deepEqual(describeOpeningScouting(patient.league.startScenarioReceipt), {
+    label: "Request More Scouting",
+    detail: `Invested 6 scouting points in ${patientEffect.prospect}.`
+  });
 });
 
 test("scouting directive still waits safely when a legacy class is absent", () => {
@@ -136,11 +146,18 @@ test("scouting directive still waits safely when a legacy class is absent", () =
   session.applyStartScenario(requestFor({ firstCall: "trust-scout" }));
   assert.equal(session.league.startScenarioReceipt.effects.scouting.status, "pending-draft-class");
   assert.equal(session.league.startScenarioReceipt.effects.scouting.prospectId, null);
+  assert.match(describeOpeningScouting(session.league.startScenarioReceipt).detail, /when a draft class opens/);
   session.prepareDraft({ scoutingOnly: true });
   const effect = session.league.startScenarioReceipt.effects.scouting;
   assert.equal(effect.status, "applied");
   assert.equal(session.ensureScoutingTeamState("BUF").board[0], effect.prospectId);
   assert.equal(session.getDraftAuthority(), null);
+
+  const patient = createSession({ seed: 5406, startYear: 2026, controlledTeamId: "BUF" });
+  patient.league.pendingDraft = null;
+  patient.applyStartScenario(requestFor({ firstCall: "wait-more-info" }));
+  assert.equal(describeOpeningScouting(patient.league.startScenarioReceipt).detail,
+    "6 scouting points set aside for the first prospect your director flags.");
 });
 
 test("local runtime returns the same authoritative receipt and dashboard shape", async () => {
@@ -175,6 +192,5 @@ test("browser completion and both adapters share the versioned route contract", 
   assert.match(app, /\/api\/onboarding\/start-scenario/);
   assert.match(local, /\/api\/onboarding\/start-scenario/);
   assert.match(server, /\/api\/onboarding\/start-scenario/);
-  assert.match(overview, /scouting\?\.status === "pending-draft-class"/);
-  assert.match(overview, /scouting\.pointsReserved > 0/);
+  assert.match(overview, /describeOpeningScouting\(receipt\)/);
 });
