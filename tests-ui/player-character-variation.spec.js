@@ -1,9 +1,9 @@
 import {test,expect} from '@playwright/test';import fs from 'node:fs/promises';import crypto from 'node:crypto';
-import {createPlayScenario} from './helpers/weekly-scenarios.js';
+import {createPlayerRenderScenario} from './helpers/weekly-scenarios.js';
 import {playerFrame} from '../src/domain/playerIdentity.js';
 const styles=['buzz','fade','crew','short-curls','coils','locs','braids','waves','side-part','swept','long','shaved','receding','afro'];
 test('current shared character visibly projects hair, pigments, face, measurements and capacities',async({page})=>{
- test.setTimeout(360000);await createPlayScenario(page);
+ test.setTimeout(360000);await createPlayerRenderScenario(page);
  const roster=(await(await page.request.get('/api/roster?team=BUF')).json()).roster,base=(await(await page.request.get('/api/player?playerId='+roster[0].id)).json()).profile.player;
  const appearance={...base.appearance,hairstyle:'crew',hairDensity:.85,hairline:.3,facialHair:'clean'},control={...base,appearance};
  const changeAppearance=(name,changes)=>({name,player:{...structuredClone(control),appearance:{...appearance,...changes}}});

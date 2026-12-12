@@ -23,6 +23,14 @@ export async function createPlayScenario(page, scenario = WEEKLY_SCENARIOS[0]) {
   await expect(page.locator("#statusChip")).toContainText("Ready", { timeout: 60_000 });
 }
 
+export async function createPlayerRenderScenario(page) {
+  await createPlayScenario(page);
+  // The gallery replaces the game markup. Dismiss the real opening dialog first
+  // so its body class does not hide the gallery when the dialog is removed.
+  await page.locator("#tutSkipBtn").click();
+  await expect(page.locator("body")).not.toHaveClass(/opening-contract-active/);
+}
+
 export async function readDashboard(page) {
   // A reload can leave the request context holding a keep-alive socket the
   // server has just closed; the next read then fails with ECONNRESET before

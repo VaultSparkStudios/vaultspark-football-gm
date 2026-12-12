@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';import fs from 'node:fs/promises';import crypto from 'node:crypto';
-import {createPlayScenario} from './helpers/weekly-scenarios.js';
+import {createPlayerRenderScenario} from './helpers/weekly-scenarios.js';
 test('current batched draws retain exact rendered pixels, saved head, palette and skeleton versus unmerged draws',async({page})=>{
  test.setTimeout(180000);
  // Compare only the optimization: both lanes use today's geometry/materials.
@@ -15,7 +15,7 @@ test('current batched draws retain exact rendered pixels, saved head, palette an
   }
   return route.fulfill({body,contentType:'text/javascript'});
  });
- await createPlayScenario(page);const roster=(await(await page.request.get('/api/roster?team=BUF')).json()).roster;let player;
+ await createPlayerRenderScenario(page);const roster=(await(await page.request.get('/api/roster?team=BUF')).json()).roster;let player;
  for(const row of roster){const p=(await(await page.request.get('/api/player?playerId='+row.id)).json()).profile.player;if(p.position==='OL'){player=p;break;}}expect(player).toBeTruthy();
  const observations=await page.evaluate(async player=>{
   const before=await import('/lib/batch-before/playerCharacter3d.js'),after=await import('/lib/playerCharacter3d.js'),models=[before.createPlayerCharacterModel(player),after.createPlayerCharacterModel(player)];

@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';import fs from 'node:fs/promises';import crypto from 'node:crypto';
-import {createPlayScenario} from './helpers/weekly-scenarios.js';
+import {createPlayerRenderScenario,createPlayScenario} from './helpers/weekly-scenarios.js';
 import {playerFrame,playerAppearance} from '../src/domain/playerIdentity.js';
 // Historical contour comparisons keep both immutable authorities. Current identity
 // is checked independently below because subsequent head craft intentionally evolved.
@@ -15,7 +15,7 @@ test('matched torso contours retain the same saved head, palette and skeleton',a
  test.setTimeout(180000);const baseline=JSON.parse(await fs.readFile('docs/visual-qa/PLAYER_LIMB_SWEEP_R2_2026-10-08.json','utf8'));
  await routeAuthority(page,'torso-before',baseline);
  await routeAuthority(page,'torso-after',JSON.parse(await fs.readFile('docs/visual-qa/PLAYER_TORSO_CONTOUR_R1_2026-10-08.json','utf8')));
- await createPlayScenario(page);const roster=(await(await page.request.get('/api/roster?team=BUF')).json()).roster;let player;
+ await createPlayerRenderScenario(page);const roster=(await(await page.request.get('/api/roster?team=BUF')).json()).roster;let player;
  for(const row of roster){const p=(await(await page.request.get('/api/player?playerId='+row.id)).json()).profile.player;if(p.position==='OL'){player=p;break;}}expect(player).toBeTruthy();
  const observations=await page.evaluate(async player=>{
   const before=await import('/lib/torso-before/playerCharacter3d.js'),after=await import('/lib/torso-after/playerCharacter3d.js'),models=[before.createPlayerCharacterModel(player),after.createPlayerCharacterModel(player)];
@@ -40,7 +40,7 @@ test('folded sleeve stays proximal at the supported short-heavy measurement tail
  const baseline=JSON.parse(await fs.readFile('docs/visual-qa/PLAYER_TORSO_CONTOUR_R1_2026-10-08.json','utf8'));
  await routeAuthority(page,'sleeve-before',baseline);
  await routeAuthority(page,'sleeve-after',JSON.parse(await fs.readFile('docs/visual-qa/PLAYER_TORSO_CONTOUR_R2_2026-10-08.json','utf8')));
- await createPlayScenario(page);const p=JSON.parse(await fs.readFile('test/fixtures/player-head-pole-case.json','utf8')).player;p.heightInches=62;p.weightLbs=650;p.appearance=playerAppearance(p);p.visualFrame=playerFrame(p);
+ await createPlayerRenderScenario(page);const p=JSON.parse(await fs.readFile('test/fixtures/player-head-pole-case.json','utf8')).player;p.heightInches=62;p.weightLbs=650;p.appearance=playerAppearance(p);p.visualFrame=playerFrame(p);
  const proof=await page.evaluate(async p=>{
   const modules=[await import('/lib/sleeve-before/playerCharacter3d.js'),await import('/lib/sleeve-after/playerCharacter3d.js')],models=modules.map(m=>m.createPlayerCharacterModel(p));
   document.body.innerHTML='<main id="tail" style="display:flex;gap:16px;padding:16px"><section><h2>Projected sleeve</h2><canvas></canvas></section><section><h2>Attached sleeve</h2><canvas></canvas></section></main>';
