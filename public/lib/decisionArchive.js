@@ -14,7 +14,7 @@ function controlledTeamId(dashboard = {}) {
   return dashboard.controlledTeamId || team.teamId || team.abbrev || null;
 }
 
-export function buildDecisionArchiveModel({ dashboard = {}, transactions = [], pickOutcomes = [], selectedYear = null, limit = 12 } = {}) {
+export function buildDecisionArchiveModel({ dashboard = {}, transactions = [], pickOutcomes = [], selectedYear = null, limit = 12, availableYears = null } = {}) {
   const anthology = buildDecisionAnthology({
     teamId: controlledTeamId(dashboard),
     throughYear: dashboard.currentYear,
@@ -24,7 +24,7 @@ export function buildDecisionArchiveModel({ dashboard = {}, transactions = [], p
     draftHistory: dashboard.draftHistory || [],
     limit
   });
-  const years = anthology.volumes.map((volume) => volume.seasonYear);
+  const years = availableYears || anthology.volumes.map((volume) => volume.seasonYear);
   const requested = Number(selectedYear);
   const activeYear = years.includes(requested) ? requested : years[0] ?? null;
   const volume = anthology.volumes.find((entry) => entry.seasonYear === activeYear) || null;
@@ -67,6 +67,9 @@ export function renderDecisionArchiveHtml(model = {}) {
           <div class="history-card-stat"><strong>Next adaptation</strong><div>${escapeHtml(point.nextAdaptation)}</div></div>
           <div class="history-card-stat"><strong>Evidence</strong><div>${escapeHtml(point.evidenceState)} · ${escapeHtml(point.causalStatus)}</div></div>
         </div>
+        ${point.careerSubjects?.length ? `<div class="row compact">
+          ${point.careerSubjects.map(({ id, name }) => `<button type="button" class="link-btn" data-player-id="${escapeHtml(id)}">View ${escapeHtml(name)}'s career</button>`).join("")}
+        </div>` : ""}
         <p class="small muted">${escapeHtml(point.whyRanked)} ${escapeHtml(point.limitations)}</p>
       </article>`).join("")
     : `<div class="history-empty">This volume has records but no clear turning point.</div>`;

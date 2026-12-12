@@ -17,6 +17,8 @@ test("a guest compares deadline branches and reopens the local receipt", async (
   await expect(page.getByRole("heading", { name: "Deal accepted" })).toBeVisible({ timeout: 45_000 });
   await page.getByRole("button", { name: "Keep your picks" }).click();
   await expect(page.getByRole("heading", { name: "Held your picks" })).toBeVisible({ timeout: 45_000 });
+  await expect(page.locator("#deadlinePracticeReceipts article").filter({ hasText: "Deal accepted" })).toContainText("Kept the second-round pick · No");
+  await expect(page.locator("#deadlinePracticeReceipts article").filter({ hasText: "Held your picks" })).toContainText("Kept all starting cap room · Yes");
   await page.reload();
   await page.getByRole("button", { name: "Open the offer" }).click();
   await expect(page.locator("#deadlinePracticeReceipts article")).toHaveCount(2, { timeout: 45_000 });

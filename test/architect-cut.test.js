@@ -103,4 +103,14 @@ test("a traded pick remains traceable after its detailed draft ages out", () => 
   const [outcome] = restored.getTradedPickOutcomes([{ type: "trade", details: { picksFromA: [{ id: "PICK-2040-BUF-R1" }] } }]);
   assert.deepEqual(outcome, { pickId: "PICK-2040-BUF-R1", year: 2040, pick: 7, teamId: "MIA",
     playerId: "prospect-11", player: "Prospect 11", position: "OT" });
+
+  restored.league.transactionLog = [
+    { id: "original", type: "trade", teamA: "BUF", teamB: "MIA", year: 2039,
+      details: { picksFromA: [{ id: outcome.pickId }] } },
+    ...Array.from({ length: 530 }, (_, index) => ({ id: `new-${index}`, type: "trade", teamA: "BUF", teamB: "MIA", year: 2051 }))
+  ];
+  const oldVolume = restored.getDecisionArchiveData(2039);
+  assert.deepEqual(oldVolume.years, [2051, 2039]);
+  assert.deepEqual(oldVolume.transactions.map((entry) => entry.id), ["original"]);
+  assert.deepEqual(oldVolume.pickOutcomes, [outcome]);
 });

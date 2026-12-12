@@ -48,8 +48,8 @@ function tradeCandidate(entry, seasonYear, teamId, pickOutcomes) {
   const observed = isTrade
     ? `Sent ${assetNames(outgoing).join(", ") || "no named assets"}; received ${assetNames(incoming).join(", ") || "no named assets"}.`
     : "No players or picks moved in this action.";
-  const lineage = [...outgoing, ...incoming].map(asset => pickOutcomes.get(asset.id)).filter(Boolean)
-    .map(row => `${row.teamId} used pick ${row.pick} in ${row.year} on ${row.player}${row.position ? ` (${row.position})` : ""}.`);
+  const linkedPicks = [...outgoing, ...incoming].map(asset => pickOutcomes.get(asset.id)).filter(Boolean);
+  const lineage = linkedPicks.map(row => `${row.teamId} used pick ${row.pick} in ${row.year} on ${row.player}${row.position ? ` (${row.position})` : ""}.`);
   return {
     id: decision?.offerId || entry.id || `trade-${seasonYear}-${entry.seq || 0}`,
     source: "trade",
@@ -59,6 +59,7 @@ function tradeCandidate(entry, seasonYear, teamId, pickOutcomes) {
     title: decision ? `${action} from ${text(rival, "another club")}` : `Exchange with ${text(rival, "another club")}`,
     declaredIntent: decision ? `${action}.` : "The completed deal is on record; no pre-trade intent was noted.",
     observedEvidence: [observed, decision?.rationale ? `Rival rationale: ${decision.rationale}` : null, ...lineage].filter(Boolean).join(" "),
+    careerSubjects: linkedPicks.filter(row => row.playerId && row.player).map(row => ({ id: row.playerId, name: row.player })),
     nextAdaptation: isTrade ? "Track the players and picks in future seasons." : "Reassess the package if the trade desk returns with new terms.",
     evidenceState: decision ? "joined" : "incomplete",
     causalStatus: "non-causal",
@@ -80,8 +81,9 @@ function draftCandidate(selection, seasonYear) {
     year: seasonYear,
     week: 0,
     title: `Pick ${selection.pick}: ${text(selection.player, "Unnamed prospect")}`,
-    declaredIntent: `Selected ${text(selection.pos, "unknown position")} in round ${selection.round || "?"}${selection.userSelected ? " by direct GM call" : " by your draft settings"}.`,
+    declaredIntent: `Selected ${text(selection.pos, "unknown position")} in round ${selection.round || "?"}${selection.userSelected === true ? " by direct GM call" : selection.userSelected === false ? " by your draft settings" : ""}.`,
     observedEvidence: `Selected${rating}${potential}; career impact is not graded at draft time.`,
+    careerSubjects: selection.playerId && selection.player ? [{ id: selection.playerId, name: selection.player }] : [],
     nextAdaptation: "Track role, development, and retained value in later seasons before judging the pick.",
     evidenceState: complete ? "joined" : "incomplete",
     causalStatus: "non-causal",

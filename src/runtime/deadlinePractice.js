@@ -1,6 +1,7 @@
 const SETUP = Object.freeze({ seed: 1442026, startYear: 2026, controlledTeamId: "BUF", mode: "drive" });
 const TARGET_ID = "P2026-KC-DL-82492164";
 const CASE_ID = "deadline-practice-v1";
+const CRITERIA_VERSION = "1.0";
 const CHOICES = new Set(["buy", "counter", "hold"]);
 const resultsByEngine = new WeakMap();
 
@@ -41,6 +42,7 @@ function calculateDeadlinePractice(createSession, choice) {
   const publicPlayer = player => ({ name: player.name, position: player.position, age: player.age, overall: player.overall });
   const briefing = {
     caseId: CASE_ID,
+    criteriaVersion: CRITERIA_VERSION,
     team: session.getTeamById(teamId).name,
     rival: session.getTeamById(target.teamId).name,
     player: publicPlayer(target),
@@ -68,20 +70,30 @@ function calculateDeadlinePractice(createSession, choice) {
     }
   }
   const capAfterDecision = session.getTeamCapSummary(teamId).capSpace;
+  const addedDefender = session.getPlayerById(target.id)?.teamId === teamId;
+  const keptSecondRoundPick = session.getDraftPickById(ask.id)?.ownerTeamId === teamId;
   const pickOwner = session.getTeamById(session.getDraftPickById(pick.id).ownerTeamId).name;
   session.advanceWeek();
   const game = session.getRecentBoxScores(teamId, 1)[0];
   if (!game) return { ok: false, error: "The practice game did not produce a result." };
   const atHome = game.homeTeamId === teamId;
+  const score = atHome ? game.homeScore : game.awayScore;
+  const opponentScore = atHome ? game.awayScore : game.homeScore;
   return {
     ok: true, briefing,
     receipt: {
-      id: `${CASE_ID}-${choice}`, choice, dealStatus, capAfterDecision,
+      id: `${CASE_ID}-${choice}`, choice, dealStatus, capAfterDecision, criteriaVersion: CRITERIA_VERSION,
       pick: { year: pick.year, round: pick.round, owner: pickOwner },
+      objectives: {
+        addedDefender,
+        wonGame: score > opponentScore,
+        keptSecondRoundPick,
+        keptCapRoom: capAfterDecision >= briefing.capBefore
+      },
       game: {
         opponent: atHome ? game.awayTeamName : game.homeTeamName,
-        score: atHome ? game.homeScore : game.awayScore,
-        opponentScore: atHome ? game.awayScore : game.homeScore
+        score,
+        opponentScore
       }
     }
   };

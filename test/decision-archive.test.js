@@ -45,3 +45,19 @@ test("Decision Archive keeps an explicit empty state", () => {
   assert.equal(model.status, "incomplete");
   assert.match(renderDecisionArchiveHtml(model), /No recorded General Manager decisions/);
 });
+
+test("Decision Archive can list years carried outside the selected volume payload", () => {
+  const model = buildDecisionArchiveModel({
+    dashboard,
+    availableYears: [2028, 2027, 2010],
+    selectedYear: 2010,
+    transactions: [{ id: "old", type: "trade", year: 2010, teamA: "BUF", teamB: "MIA",
+      details: { picksFromA: [{ id: "moved" }] } }],
+    pickOutcomes: [{ pickId: "moved", pick: 12, year: 2011, teamId: "MIA", playerId: "rookie<12", player: "A. Runner" }]
+  });
+  assert.deepEqual(model.years, [2028, 2027, 2010]);
+  assert.equal(model.volume.seasonYear, 2010);
+  const html = renderDecisionArchiveHtml(model);
+  assert.match(html, /Exchange with MIA/);
+  assert.match(html, /data-player-id="rookie&lt;12">View A. Runner's career/);
+});

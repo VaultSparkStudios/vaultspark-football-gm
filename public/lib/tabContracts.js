@@ -732,6 +732,7 @@ export function renderInboundTradeOffers() {
         </div>
         ${offer.gmName ? `<p class="small inbound-offer-gm"><strong>${escapeHtml(offer.gmName)}</strong>, ${escapeHtml(offer.fromTeamId)} GM${offer.gmLine ? ` — ${escapeHtml(offer.gmLine)}` : ""}</p>` : ""}
         <p class="small">${escapeHtml(offer.rationale || "")}</p>
+        ${Number.isFinite(offer.acquisitionPlan?.throughYear) ? `<p class="small">Planning through ${escapeHtml(offer.acquisitionPlan.throughYear)}</p>` : ""}
         ${renderDecisionFacts([["You send", wanted], ["You receive", given]])}
         ${Number.isFinite(offer.offeredCapSpace) ? `<p class="small"><strong>Cap room at the offer:</strong> ${escapeHtml(fmtMoney(offer.offeredCapSpace))} after the deal. Updated on acceptance.</p>` : ""}
         ${actions}

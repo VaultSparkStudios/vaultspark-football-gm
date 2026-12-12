@@ -690,6 +690,43 @@ test("a mobile draft shortlist stages a choice and focuses the existing draft ac
   await expect(page.getByTestId("user-pick-btn")).toBeFocused();
 });
 
+test("Decision Archive loads only the selected volume and refreshes it on return", async ({ page }) => {
+  await createLeagueFromSetup(page, { runtimeMode: "server" });
+  const firstRead = await page.request.get("/api/decision-archive");
+  expect(firstRead.ok()).toBe(true);
+  expect((await firstRead.json()).years).toEqual(expect.any(Array));
+  const roster = await (await page.request.get("/api/roster?team=BUF")).json();
+  const player = roster.roster[0];
+  const reads = [];
+  let oldRationale = "Future picks were the priority.";
+  await page.route("**/api/decision-archive*", route => {
+    const year = Number(new URL(route.request().url()).searchParams.get("year")) || 2026;
+    reads.push(year);
+    return route.fulfill({ json: {
+      ok: true, year, years: [2026, 1998], architectLedger: [], draftHistory: [],
+      pickOutcomes: year < 2026 ? [{ pickId: "moved", year: 1999, pick: 12, teamId: "BUF", playerId: player.id, player: player.name }] : [],
+      transactions: [{ id: `trade-${year}`, teamA: "BUF", teamB: "MIA", type: "trade", year,
+        details: { picksFromB: [{ id: "moved" }],
+          offerDecision: { action: "accept", rationale: year < 2026 ? oldRationale : "Fill the open roster spot." } } }]
+    } });
+  });
+  await page.getByTestId("tab-history").click();
+  expect(reads).toEqual([]);
+  const archive = page.getByRole("button", { name: "Decision Archive", exact: true });
+  const content = page.locator("#decisionArchiveContent");
+  await archive.click();
+  await expect(content).toContainText("Fill the open roster spot.");
+  await page.locator("#decisionArchiveYearSelect").selectOption("1998");
+  await expect(content).toContainText(oldRationale);
+  await page.getByRole("button", { name: "Season Awards", exact: true }).click();
+  oldRationale = "The archive now includes the rival's reason.";
+  await archive.click();
+  await expect(content).toContainText(oldRationale);
+  expect(reads).toEqual([2026, 1998, 1998]);
+  await content.getByRole("button", { name: `View ${player.name}'s career` }).click();
+  await expect(page.locator("#playerModalTitle")).toContainText(player.name);
+});
+
 test("switching runtime mode reloads setup state", async ({ page }) => {
   await createLeagueFromSetup(page);
 

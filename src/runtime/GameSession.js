@@ -7325,6 +7325,34 @@ export class GameSession {
     return outcomes;
   }
 
+  getDecisionArchiveData(requestedYear) {
+    const teamId = this.controlledTeamId;
+    const relevantTypes = new Set(["trade", "draft-trade", "trade-offer-decision"]);
+    const transactions = this.league.transactionLog.filter((entry) =>
+      relevantTypes.has(entry.type) && (entry.teamA === teamId || entry.teamB === teamId));
+    const architectLedger = architectLedgerForTeam(this.league, teamId, 40);
+    const drafts = [...this.league.draftHistory, ...this.league.archivedDraftPicks];
+    const pending = this.league.pendingDraft;
+    if (pending?.selections?.length && !drafts.some((draft) => draft.year === pending.year)) drafts.push(pending);
+    const ownDrafts = drafts.filter((draft) => draft.selections?.some((selection) => selection.teamId === teamId));
+    const years = [...new Set([...transactions, ...architectLedger, ...ownDrafts]
+      .map((entry) => Number(entry.year))
+      .filter((year) => Number.isInteger(year) && year > 0 && year <= this.currentYear))]
+      .sort((left, right) => right - left);
+    const year = years.includes(requestedYear) ? requestedYear : years[0] ?? null;
+    const selectedTransactions = transactions.filter((entry) => Number(entry.year) === year);
+    return {
+      year,
+      years,
+      transactions: selectedTransactions,
+      pickOutcomes: this.getTradedPickOutcomes(selectedTransactions),
+      draftHistory: ownDrafts.filter((entry) => Number(entry.year) === year).map((draft) => ({
+        year, selections: draft.selections.filter((selection) => selection.teamId === teamId)
+      })),
+      architectLedger: architectLedger.filter((entry) => Number(entry.year) === year)
+    };
+  }
+
   getSeasonCalendar(year = this.currentYear) {
     const targetYear = Number(year);
     if (!Number.isFinite(targetYear)) return null;

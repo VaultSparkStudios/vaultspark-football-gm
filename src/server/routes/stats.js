@@ -26,6 +26,11 @@ export async function handleStatsRoutes(req, res, url, ctx) {
     return true;
   }
 
+  if (req.method === "GET" && url.pathname === "/api/decision-archive") {
+    sendJson(res, 200, { ok: true, ...ctx.session.getDecisionArchiveData(toInt(url.searchParams.get("year"))) });
+    return true;
+  }
+
   if (req.method === "GET" && url.pathname === "/api/tables/player-season") {
     const category = url.searchParams.get("category") || "passing";
     const year = toInt(url.searchParams.get("year"));

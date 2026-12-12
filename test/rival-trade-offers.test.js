@@ -11,7 +11,8 @@ import {
   respondToInboundTradeOffer,
   getInboundTradeOffers,
   expireInboundTradeOffers,
-  isDeadlineWindow
+  isDeadlineWindow,
+  resolveRivalAcquisitionPlan
 } from "../src/engine/rivalTradeOffers.js";
 import { handleTradeOffersRequest } from "../src/runtime/handlers/tradeOffersHandler.js";
 import { createLocalApiRuntime } from "../src/app/api/localApiRuntime.js";
@@ -81,6 +82,60 @@ function firstSessionWithOffer(preferredSeed = null, options = {}) {
   }
   return { session: null, offer: null };
 }
+
+function policyFixture(strategyProfile) {
+  const acceptedBySeam = [];
+  const pickRows = [1, 2, 3].map(round => ({ id: `PICK-2027-MIA-R${round}`, year: 2027, round, ownerTeamId: "MIA" }));
+  return {
+    controlledTeamId: "BUF", currentYear: 2026, currentWeek: 9, phase: "regular-season",
+    rng: { chance: () => true, int: () => 0 },
+    league: { teams: [{ id: "BUF" }, { id: "MIA", strategyProfile }],
+      players: [
+        { id: "target", name: "Left End", teamId: "BUF", position: "DL", status: "active", overall: 82,
+          age: 26, contract: { yearsRemaining: 2 } },
+        { id: "young", name: "Young End", teamId: "MIA", position: "DL", status: "active", overall: 73,
+          age: 23, contract: { yearsRemaining: 3 } }
+      ] },
+    getDraftPickAssets: () => pickRows,
+    logTransaction: () => {},
+    services: { trades: { evaluate(input) { acceptedBySeam.push(input); return { ok: true, capAfter: { BUF: 9_000_000 } }; } } },
+    acceptedBySeam
+  };
+}
+
+test("rival timelines produce distinct offers through the shared trade gate", () => {
+  const contender = policyFixture("contender");
+  const rebuild = policyFixture("rebuild");
+  const now = generateInboundTradeOffers(contender);
+  const next = generateInboundTradeOffers(rebuild);
+  assert.deepEqual(now.acquisitionPlan, { reasonCode: "contend-this-season", throughYear: 2026 });
+  assert.deepEqual(next.acquisitionPlan, { reasonCode: "rebuild-with-control", throughYear: 2027 });
+  assert.match(next.rationale, /signed through next season/);
+  assert.equal(now.offeredPicks[0].round, 2);
+  assert.equal(next.offeredPicks[0].round, 3);
+  assert.deepEqual(rebuild.acceptedBySeam[0].teamAPickIds, next.offeredPickIds);
+  assert.equal(next.offeredCapSpace, 9_000_000);
+  assert.equal(resolveRivalAcquisitionPlan({ strategyProfile: "rebuild" },
+    { age: 26, contract: { yearsRemaining: 1 } }, 2026), null);
+});
+
+test("rivals retire stale offers at rollover and do not repeat declined terms", () => {
+  const session = policyFixture("contender");
+  const first = generateInboundTradeOffers(session);
+  assert.equal(respondToInboundTradeOffer(session, { offerId: first.id, action: "decline" }).ok, true);
+  assert.equal(generateInboundTradeOffers(session), null, "week nine already issued an offer for this player");
+  session.currentWeek = 10;
+  const second = generateInboundTradeOffers(session);
+  assert.ok(second);
+  assert.notDeepEqual(second.offeredPickIds, first.offeredPickIds);
+  assert.notEqual(first.id, second.id);
+  session.currentYear = 2027;
+  session.currentWeek = 1;
+  const stale = respondToInboundTradeOffer(session, { offerId: second.id, action: "accept" });
+  assert.equal(stale.reasonCode, "offer-not-pending");
+  assert.equal(second.status, "expired");
+  assert.equal(session.acceptedBySeam.length, 2);
+});
 
 test("rival offers arrive through the weekly advance, endorsed by TradeService", () => {
   const { session, offer } = firstSessionWithOffer();
@@ -195,6 +250,8 @@ test("negative control: without the window guard the fixture yields an unaccepta
   const deadline = Number(session.getLeagueSettings().tradeDeadlineWeek);
   assert.ok(session.currentWeek <= deadline);
   session.currentWeek = deadline + 1;
+  // Model a last-day offer whose response window runs one week past trading.
+  offer.expiresWeek = deadline + 1;
   assert.equal(offer.status, "pending");
 
   const result = respondToInboundTradeOffer(session, { offerId: offer.id, action: "accept" });

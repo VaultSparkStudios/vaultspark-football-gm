@@ -37,7 +37,7 @@ export function expireInboundTradeOffers(session) {
   const league = session.league;
   const expired = [];
   for (const offer of offerList(league)) {
-    if (offer.status === "pending" && session.currentWeek > offer.expiresWeek) {
+    if (offer.status === "pending" && (offer.year < session.currentYear || session.currentWeek > offer.expiresWeek)) {
       offer.status = "expired";
       offer.resolvedWeek = session.currentWeek;
       offer.resolution = "The offer window closed without a response.";
@@ -82,8 +82,10 @@ function rivalCandidates(session, target) {
         .reduce((best, player) => Math.max(best, player.overall || 0), 0);
       const upgradeGap = (target.overall || 0) - bestAtPosition;
       if (upgradeGap < 4) return null;
+      const plan = resolveRivalAcquisitionPlan(team, target, session.currentYear);
+      if (!plan) return null;
       const urgency = team.strategyProfile === "contender" ? 1.5 : team.strategyProfile === "rebuild" ? 0.7 : 1;
-      return { team, needSeverity: Math.round(upgradeGap * urgency) };
+      return { team, plan, needSeverity: Math.round(upgradeGap * urgency) };
     })
     .filter(Boolean)
     .sort(
@@ -101,7 +103,7 @@ function rivalPickAssets(session, teamId) {
     .sort((a, b) => (a.year || 0) - (b.year || 0) || (a.round || 9) - (b.round || 9));
 }
 
-function rivalOfferablePlayers(session, rival, target) {
+function rivalOfferablePlayers(session, rival, target, plan) {
   // Young or pick-adjacent talent the rival would move for a proven veteran.
   return session.league.players
     .filter(
@@ -110,6 +112,7 @@ function rivalOfferablePlayers(session, rival, target) {
         player.status === "active" &&
         (player.rosterSlot || "active") === "active" &&
         player.id !== target.id &&
+        (!plan.retainYoungPlayers || player.age >= 27) &&
         (player.overall || 0) >= 68 &&
         (player.overall || 0) <= (target.overall || 76) - 2
     )
@@ -117,24 +120,45 @@ function rivalOfferablePlayers(session, rival, target) {
     .slice(0, 4);
 }
 
-function archetypeRationale(rival, target, needSeverity) {
-  const profile = rival.strategyProfile || "balanced";
-  if (profile === "contender") {
-    return `${rival.id} are in win-now mode and see ${target.name} as the missing ${target.position}.`;
+export function resolveRivalAcquisitionPlan(rival, target, year) {
+  const runway = target.contract?.yearsRemaining;
+  if (rival.strategyProfile === "rebuild") {
+    if (!Number.isFinite(target.age) || target.age > 27 || !Number.isFinite(runway) || runway < 2) return null;
+    return {
+      reasonCode: "rebuild-with-control",
+      throughYear: year + 1,
+      minimumPickRound: 3,
+      retainYoungPlayers: true,
+      rationale: `${rival.id} see ${target.name} as a ${target.position} upgrade signed through next season. Their rebuild keeps early picks and young players.`
+    };
   }
-  if (profile === "rebuild") {
-    return `${rival.id} are rebuilding but ${target.position} is their most exposed room (need severity ${needSeverity}).`;
+  if (rival.strategyProfile === "contender") {
+    return {
+      reasonCode: "contend-this-season",
+      throughYear: year,
+      minimumPickRound: 1,
+      retainYoungPlayers: false,
+      rationale: `${rival.id} are trying to win this season and see ${target.name} as an immediate upgrade at ${target.position}.`
+    };
   }
-  return `${rival.id} rate ${target.name} as a clear upgrade at ${target.position}.`;
+  return {
+    reasonCode: "upgrade-with-pick-flexibility",
+    throughYear: Number.isFinite(runway) && runway >= 2 ? year + 1 : year,
+    minimumPickRound: 1,
+    retainYoungPlayers: false,
+    rationale: `${rival.id} rate ${target.name} as a clear upgrade at ${target.position}.`
+  };
 }
 
-function packageAttempts({ picks, players }) {
+function packageAttempts({ picks, players, plan }) {
   // Escalating, deterministic ladder of realistic packages: picks first,
   // then player+pick sweeteners. The evaluate authority culls fantasy.
   const attempts = [];
-  const secondRounder = picks.find((pick) => pick.round === 2);
-  const firstRounder = picks.find((pick) => pick.round === 1);
-  const thirdRounder = picks.find((pick) => pick.round === 3);
+  const eligiblePicks = picks.filter((pick) => pick.round >= plan.minimumPickRound);
+  const secondRounder = eligiblePicks.find((pick) => pick.round === 2);
+  const firstRounder = eligiblePicks.find((pick) => pick.round === 1);
+  const thirdRounder = eligiblePicks.find((pick) => pick.round === 3);
+  if (plan.retainYoungPlayers && eligiblePicks[0]) attempts.push({ playerIds: [], pickIds: [eligiblePicks[0].id] });
   if (secondRounder) attempts.push({ playerIds: [], pickIds: [secondRounder.id] });
   if (players[0]) attempts.push({ playerIds: [players[0].id], pickIds: [] });
   if (players[0] && thirdRounder) attempts.push({ playerIds: [players[0].id], pickIds: [thirdRounder.id] });
@@ -170,14 +194,16 @@ export function generateInboundTradeOffers(session) {
 
   const rivals = rivalCandidates(session, target);
   if (!rivals.length) return null;
-  const { team: rival, needSeverity } = rivals[rng.int(0, rivals.length - 1)];
+  const { team: rival, plan } = rivals[rng.int(0, rivals.length - 1)];
+  const offerId = `TRO-${session.currentYear}-W${week}-${rival.id}-${target.id}`;
+  if (offers.some((offer) => offer.id === offerId)) return null;
 
   const picks = rivalPickAssets(session, rival.id);
-  const players = rivalOfferablePlayers(session, rival, target);
+  const players = rivalOfferablePlayers(session, rival, target, plan);
   const trade = session.services?.trades;
   if (!trade) return null;
 
-  for (const attempt of packageAttempts({ picks, players })) {
+  for (const attempt of packageAttempts({ picks, players, plan })) {
     const input = {
       teamA: rival.id,
       teamB: session.controlledTeamId,
@@ -186,11 +212,16 @@ export function generateInboundTradeOffers(session) {
       teamAPickIds: attempt.pickIds,
       teamBPickIds: []
     };
+    const alreadyDeclined = offers.some((offer) => offer.year === session.currentYear && offer.fromTeamId === rival.id &&
+      offer.status === "declined" && offer.requestedPlayerIds?.includes(target.id) &&
+      (offer.offeredPlayerIds || []).join("|") === attempt.playerIds.join("|") &&
+      (offer.offeredPickIds || []).join("|") === attempt.pickIds.join("|"));
+    if (alreadyDeclined) continue;
     const evaluation = trade.evaluate(input);
     if (!evaluation.ok) continue;
 
     const offer = {
-      id: `TRO-${session.currentYear}-W${week}-${rival.id}-${target.id}`,
+      id: offerId,
       year: session.currentYear,
       week,
       fromTeamId: rival.id,
@@ -209,9 +240,10 @@ export function generateInboundTradeOffers(session) {
       }),
       // S109 — the seam's own need read rides on the rationale, so the line the
       // GM sees is the reason the verdict was reached, not a restatement of it.
-      rationale: [archetypeRationale(rival, target, needSeverity), evaluation.valuation?.[rival.id]?.needRead]
+      rationale: [plan.rationale, evaluation.valuation?.[rival.id]?.needRead]
         .filter(Boolean)
         .join(" "),
+      acquisitionPlan: { reasonCode: plan.reasonCode, throughYear: plan.throughYear },
       offeredCapSpace: evaluation.capAfter?.[session.controlledTeamId] ?? null,
       archetype: rival.strategyProfile || "balanced",
       gmName: getRivalGmPersona(session.league, rival.id).name,
@@ -238,6 +270,7 @@ export function respondToInboundTradeOffer(session, { offerId, action } = {}) {
   const offers = offerList(session.league);
   const offer = offers.find((row) => row.id === offerId);
   if (!offer) return { ok: false, status: 404, error: "Trade offer not found." };
+  expireInboundTradeOffers(session);
   if (offer.status !== "pending") {
     return { ok: false, status: 409, reasonCode: "offer-not-pending", error: `This offer is already ${offer.status}.`, offer };
   }
@@ -249,6 +282,7 @@ export function respondToInboundTradeOffer(session, { offerId, action } = {}) {
     action,
     rationale: offer.rationale || null,
     proposedCapSpace: offer.offeredCapSpace ?? null,
+    acquisitionPlan: offer.acquisitionPlan || null,
     deadlineWindow: offer.deadlineWindow === true
   };
   const recordUncommittedOffer = () => session.logTransaction({

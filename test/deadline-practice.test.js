@@ -16,9 +16,18 @@ test("deadline choices use real trade terms and seeded results in separate leagu
   assert.equal(buy.dealStatus, "accepted");
   assert.equal(buy.capAfterDecision, briefing.capWithOffer);
   assert.equal(buy.pick.owner, briefing.rival);
+  assert.equal(buy.criteriaVersion, briefing.criteriaVersion);
+  assert.deepEqual(buy.objectives, {
+    addedDefender: true, wonGame: buy.game.score > buy.game.opponentScore,
+    keptSecondRoundPick: false, keptCapRoom: false
+  });
   assert.equal(counter.dealStatus, "rejected");
   assert.equal(counter.pick.owner, briefing.team);
   assert.equal(hold.capAfterDecision, briefing.capBefore);
+  assert.deepEqual(hold.objectives, {
+    addedDefender: false, wonGame: hold.game.score > hold.game.opponentScore,
+    keptSecondRoundPick: true, keptCapRoom: true
+  });
   assert.deepEqual(hold.game, counter.game);
   assert.deepEqual(runDeadlinePractice(options => createSession(options), "buy").receipt, buy);
   assert.equal(runDeadlinePractice(create, "force-trade").ok, false);

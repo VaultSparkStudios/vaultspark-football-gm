@@ -1147,6 +1147,10 @@ export function createLocalApiRuntime({
         );
       }
 
+      if (method === "GET" && pathname === "/api/decision-archive") {
+        return finish(jsonResponse(200, { ok: true, ...session.getDecisionArchiveData(toInt(url.searchParams.get("year"))) }));
+      }
+
       if (method === "GET" && pathname === "/api/scouting") {
         const teamId = (url.searchParams.get("team") || session.controlledTeamId).toUpperCase();
         const limit = Math.max(10, Math.min(300, toInt(url.searchParams.get("limit")) || 120));

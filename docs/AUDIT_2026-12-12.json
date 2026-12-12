@@ -604,6 +604,11 @@
           "at": "2026-12-12T08:11:34.461Z",
           "status": "pending",
           "note": "Transaction retrieval walks newest records only until the filtered limit. Dynasty loads the Decision Archive and transaction/pick projection on demand. Current boot contract passes with 638195 static bytes and zero eager lazy-island leaks. Long-career performance and uninterrupted rollback evidence remain pending."
+        },
+        {
+          "at": "2026-12-12T08:49:40.509Z",
+          "status": "pending",
+          "note": "The Decision Archive API projects one season of controlled-club trade, draft and decision evidence. The browser requests the selected volume on entry or change. Static boot passes with 639806 bytes and zero eager lazy-island leaks. The candidate runtime and storage measurements remain pending."
         }
       ],
       "dependencies": [
@@ -667,6 +672,16 @@
           "at": "2026-12-12T08:11:34.477Z",
           "status": "pending",
           "note": "Inbound offers now show the evaluated cap room and store the rival rationale with the player’s actual response. Twenty-five focused rival, setup and adapter contract tests passed. Expanded rival policy and multi-year validation remain pending."
+        },
+        {
+          "at": "2026-12-12T08:49:40.528Z",
+          "status": "pending",
+          "note": "Rebuilders now require a younger acquisition signed through the following season, preserve early picks and younger players, and use the same trade evaluation for every offer. Accepted, declined and countered records carry the actual policy reason and horizon. The full inbound suite passed all 12 tests after an explicit deadline-boundary fixture update. Multi-year market and scout calibration remain pending."
+        },
+        {
+          "at": "2026-12-12T08:50:55.944Z",
+          "status": "pending",
+          "note": "The persona suite’s three-season realism guard passed, including continued inbound activity within its trade-frequency boundaries. The inbound suite independently passed all 12 tests after isolating offer expiry from the transaction deadline fixture. Multi-seed market and scout calibration remain pending."
         }
       ],
       "dependencies": [
@@ -735,6 +750,11 @@
           "at": "2026-12-12T08:27:48.269Z",
           "status": "pending",
           "note": "When a draft ages out of the twelve detailed seasons, compact pick ownership and selection records preserve traded-pick lookup. A snapshot round-trip recovered an aged-out pick without retaining ratings. The full 25-season storage benchmark is queued. Long-career archive paging and the career follow-through readout remain open."
+        },
+        {
+          "at": "2026-12-12T08:49:40.539Z",
+          "status": "pending",
+          "note": "A snapshot round-trip preserved a traded pick after its draft aged beyond the twelve detailed volumes. The archive now retrieves an older season after 530 newer trades, and the pick receipt links to the existing player dossier. The 25-season save run is queued. The older decision and game history retention work remains open."
         }
       ],
       "dependencies": [
@@ -810,6 +830,11 @@
           "at": "2026-12-12T08:27:48.274Z",
           "status": "pending",
           "note": "Chromium verified that a known source revision restores deadline branches and an unidentified build still runs without build discovery or persistence. Versioned scoring and eligible-board evidence remain open."
+        },
+        {
+          "at": "2026-12-12T08:49:40.552Z",
+          "status": "pending",
+          "note": "Deadline Practice now carries four versioned objective checks from live trade and simulation state. Both guest Chromium paths passed, including comparison and build-scoped replay. The shared challenge score and board proof remain open."
         }
       ],
       "dependencies": [
@@ -1152,5 +1177,5 @@
     "premiseDigest": "b9101af93e8f8c8da280f14ecf99b0deb22f112c032306f9c72cc3a9484d8f2e",
     "implementationDirty": []
   },
-  "executionUpdatedAt": "2026-12-12T08:38:28.795Z"
+  "executionUpdatedAt": "2026-12-12T08:50:55.944Z"
 }
