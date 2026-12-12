@@ -15,7 +15,7 @@ import {
 } from "../src/engine/rivalTradeOffers.js";
 import { handleTradeOffersRequest } from "../src/runtime/handlers/tradeOffersHandler.js";
 import { createLocalApiRuntime } from "../src/app/api/localApiRuntime.js";
-import { createSession } from "../src/runtime/bootstrap.js";
+import { createSession, createSessionFromSnapshot } from "../src/runtime/bootstrap.js";
 
 function memoryStorage() {
   const data = new Map();
@@ -184,6 +184,29 @@ test("rival offers arrive through the weekly advance, endorsed by TradeService",
     (session.league.newsLog || []).some((item) => item.type === "trade-offer"),
     "offer announces itself through the newsLog"
   );
+});
+
+test("offer draws stay separate from simulation draws and resume deterministically from a seed-zero league", () => {
+  const session = createSession({ seed: 0, startYear: 2026, controlledTeamId: "BUF", mode: "stat" });
+  const originalGameSeed = session.rng.seed;
+  const restoredBeforeOffers = createSessionFromSnapshot(session.toSnapshot());
+  const marketDraws = source => source.rngStreams.toSnapshot().streamSeeds["inbound-trade-offers"];
+  assert.equal(marketDraws(session), undefined);
+  function draw(source, week) {
+    source.currentWeek = week;
+    return generateInboundTradeOffers(source);
+  }
+
+  assert.deepEqual(draw(session, 2), draw(restoredBeforeOffers, 2));
+  assert.equal(marketDraws(session), marketDraws(restoredBeforeOffers));
+  const restored = createSessionFromSnapshot(session.toSnapshot());
+  const priorMarketSeed = marketDraws(session);
+  assert.equal(typeof priorMarketSeed, "number");
+  for (const week of [3, 4, 5]) assert.deepEqual(draw(session, week), draw(restored, week));
+  assert.notEqual(marketDraws(session), priorMarketSeed);
+  assert.equal(marketDraws(session), marketDraws(restored));
+  assert.equal(session.rng.seed, originalGameSeed);
+  assert.equal(restored.rng.seed, originalGameSeed);
 });
 
 test("simulating the deadline week clears offers before the next decision point", () => {

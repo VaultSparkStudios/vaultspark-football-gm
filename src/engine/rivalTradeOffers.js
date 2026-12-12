@@ -12,7 +12,7 @@
  * - Packages are built by probing the real TradeService.evaluate authority —
  *   the CPU can only propose what the shared valuation/cap/challenge pipeline
  *   already endorses. No parallel valuation math exists here.
- * - Offers are deterministic per seed (session RNG), bounded (max 2 pending,
+ * - Offers are deterministic per seed (dedicated market RNG), bounded (max 2 pending,
  *   log capped), expire honestly, and carry a rationale naming the rival's
  *   archetype and need — no hidden bonuses, no outcome prediction.
  */
@@ -194,12 +194,11 @@ function packageAttempts({ picks, players, plan }) {
 }
 
 /**
- * Weekly generation hook. Deterministic via the session RNG stream.
+ * Weekly generation hook. Offer draws never consume game simulation randomness.
  * Returns the created offer or null (an honest no-offer week).
  */
 export function generateInboundTradeOffers(session) {
   const league = session.league;
-  const rng = session.rng;
   const week = session.currentWeek;
   const window = offerTradeWindow(session);
   expireInboundTradeOffers(session, window);
@@ -207,6 +206,7 @@ export function generateInboundTradeOffers(session) {
   const offers = offerList(league);
   if (offers.filter((offer) => offer.status === "pending").length >= MAX_PENDING) return null;
 
+  const rng = session.rngStreams?.stream("inbound-trade-offers") ?? session.rng;
   const deadline = window.closing;
   const chance = deadline ? 0.6 : 0.22;
   if (!rng.chance(chance)) return null;

@@ -41,7 +41,7 @@ export class RNGStreams {
 
   static fromSnapshot(snapshot, RNGClass = RNG) {
     const state = snapshot || {};
-    const instance = new RNGStreams(state.baseSeed || Date.now(), RNGClass);
+    const instance = new RNGStreams(state.baseSeed ?? Date.now(), RNGClass);
     for (const [name, seed] of Object.entries(state.streamSeeds || {})) {
       instance.streamSeeds[name] = seed >>> 0;
       instance.streams.set(name, new RNGClass(seed >>> 0));
