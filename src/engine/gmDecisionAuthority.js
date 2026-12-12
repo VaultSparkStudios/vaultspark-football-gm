@@ -9,8 +9,8 @@ export const GM_DECISION_CATALOG = Object.freeze({
     type: "TRADE_DEADLINE",
     priority: 80,
     choices: Object.freeze({
-      buy: Object.freeze({ label: "Buy — acquire veterans now", headline: "GM mandate: buy at the trade deadline", effect: "add a roster upgrade before the deadline", transactionType: "gm-decision-buy", momentum: 2, risk: 2, targetTab: "contractsTab", mode: "commitment" }),
-      sell: Object.freeze({ label: "Sell — stock picks for the future", headline: "GM mandate: sell at the trade deadline", effect: "complete a future-focused trade before the deadline", transactionType: "gm-decision-sell", momentum: -1, risk: -1, targetTab: "draftTab", mode: "commitment" }),
+      buy: Object.freeze({ label: "Buy — add a player now", headline: "GM mandate: buy at the trade deadline", effect: "add a player before the deadline", transactionType: "gm-decision-buy", momentum: 2, risk: 2, targetTab: "contractsTab", mode: "commitment" }),
+      sell: Object.freeze({ label: "Sell — stock picks for the future", headline: "GM mandate: sell at the trade deadline", effect: "acquire a draft pick in a trade before the deadline", transactionType: "gm-decision-sell", momentum: -1, risk: -1, targetTab: "draftTab", mode: "commitment" }),
       hold: Object.freeze({ label: "Hold — stay the course", headline: "GM mandate: hold the roster course", effect: "make no trade through the deadline", transactionType: "gm-decision-hold", momentum: 0, risk: 0, targetTab: "overviewTab", mode: "commitment" })
     })
   }),
@@ -71,8 +71,8 @@ function normalizedFranchiseId(state = {}) {
 }
 
 const CHOICE_SUCCESS_RULES = Object.freeze({
-  buy: "Complete a roster acquisition before the trade deadline.",
-  sell: "Acquire future draft capital before the trade deadline.",
+  buy: "Add a player by trade, signing, or waiver claim before the trade deadline.",
+  sell: "Receive a draft pick in a trade before the deadline.",
   hold: "Complete no trade through the trade deadline.",
   "fa-qb": "Add a new quarterback through free agency or waivers by the due week.",
   "start-backup": "Promote an available backup quarterback to QB1 immediately.",

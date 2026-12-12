@@ -139,7 +139,13 @@ test("receiving a one-time transfer requires consent before replacing a differen
   await expect(panel.locator("#saveTransferStatus")).toContainText("Keep this page open to retry", { timeout: 120_000 });
   expect(await activeTeam()).toBe("MIA");
   expect(countRequests("GET")).toBe(1);
+  const transferToggle = profile.getByTestId("save-transfer-btn");
+  await transferToggle.click();
+  await expect(panel).toHaveCount(0);
+  await transferToggle.click();
+  await expect(panel.locator("#saveTransferStatus")).toContainText("The incoming league is ready to import");
   await receive.click();
+  await expect(confirmation).toContainText("league already downloaded in this tab");
   await confirm.click();
   await expect(panel.locator("#saveTransferStatus")).toContainText("League received", { timeout: 120_000 });
   expect(held.size).toBe(0);

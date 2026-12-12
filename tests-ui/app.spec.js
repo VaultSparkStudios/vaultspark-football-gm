@@ -277,6 +277,7 @@ test("Tell the Commissioner sends a note from the in-game form and keeps the tex
   await expect(dialog.locator("#feedbackContextPreview")).toContainText("Screen Settings");
   await dialog.getByRole("button", { name: "Send", exact: true }).click();
   await expect(dialog.locator("#feedbackStatus")).toContainText("Could not send your note. Your text is still here.");
+  await expect(dialog.locator("#feedbackStatus")).toContainText("Email delivery is being verified.");
   await expect(dialog.locator("#feedbackMessage")).toHaveValue("Let me sort the draft board by position.");
   await expect(dialog.getByRole("button", { name: "Copy message" })).toBeVisible();
   await expect(dialog.getByRole("link", { name: /football@playfranchisearchitect\.com/ })).toBeVisible();

@@ -92,7 +92,7 @@ test("prose and standalone calls to action survive; duplicate navigation groups 
   assert.doesNotMatch(out, /<p><a href="\.\/index\.html">Play<\/a> ·/, "a repeated navigation group goes");
   const missingPage = builtPage("404.html");
   assert.match(missingPage, /id="notFoundHomeLink"/, "the 404 recovery action survives the footer transform");
-  assert.match(builtPage("about.html"), /mailto:football@playfranchisearchitect\.com/, "the project contact address remains visible");
+  assert.match(builtPage("about.html"), /href="\.\/contact\.html#email">football@playfranchisearchitect\.com</, "press contact links to the support status");
 });
 
 test("index.html keeps every manifest destination in its own footer, because it is exempt from replacement", () => {
@@ -138,9 +138,9 @@ test("the footer renders the manifest's groups, and every destination sits in ex
   for (const id of ["press", "facts", "boilerplate", "rights-note", "contact", "report", "email"]) {
     assert.match(about, new RegExp(`id="${id}"`), `About & Press has the #${id} section`);
   }
-  for (const href of ["./media.html", "mailto:football@playfranchisearchitect.com"]) {
+  for (const href of ["./media.html", "./contact.html#email"]) {
     assert.ok(about.includes(`href="${href}"`), `About & Press links ${href}`);
-    if (href.startsWith("./")) assert.ok(fs.existsSync(path.join(publicDir, href.slice(2))), `${href} exists`);
+    assert.ok(fs.existsSync(path.join(publicDir, href.slice(2).split("#")[0])), `${href} exists`);
   }
   const contact = fs.readFileSync(path.join(publicDir, "contact.html"), "utf8");
   assert.match(about, /href="\.\/contact\.html#report"/);

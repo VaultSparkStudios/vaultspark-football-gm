@@ -3,8 +3,8 @@
  *
  * Loaded on demand from the Saves panel, never at boot. The league is
  * compressed and encrypted in this browser with a key made from the code, then
- * the encrypted bytes are sent to the community service, which holds them for
- * up to an hour and deletes them when they are fetched. The service is sent
+ * the encrypted bytes are sent to the community service. Collection is allowed
+ * for one hour and deletes the stored copy. The service is sent
  * an identifier derived from the code, never the code or the key, so it cannot
  * read the save. No account and no browser identifier is involved.
  *
@@ -17,8 +17,11 @@ const FORMAT = new Uint8Array([0x46, 0x41, 0x54, 0x31]); // "FAT1"
 const KDF_ITERATIONS = 150_000;
 const TRANSFER_REQUEST_TIMEOUT_MS = 90_000;
 const INVALID_CODE_MESSAGE = "A transfer code is 12 letters and numbers, such as K7QM-2XHD-9RTB.";
+const INTERRUPTED_COLLECTION_MESSAGE = "The download did not finish. Make a new code on the sending device or move the league with Export Snapshot.";
+const RETRY_COLLECTION_MESSAGE = "Keep this page open to retry the import without collecting the league again.";
 export const SAVE_TRANSFER_MAX_BYTES = 12 * 1024 * 1024;
 const encoder = new TextEncoder();
+let collectedTransfer = null;
 
 /** A new code such as "K7QM-2XHD-9RTB". `random` fills a Uint8Array. */
 export function newTransferCode(random = (bytes) => crypto.getRandomValues(bytes)) {
@@ -110,11 +113,13 @@ export async function sendSnapshot(snapshot, { endpoint, fetchImpl = fetch } = {
 export async function receiveSnapshot(input, { endpoint, fetchImpl = fetch } = {}) {
   const code = normalizeTransferCode(input);
   if (!code) throw new Error(INVALID_CODE_MESSAGE);
-  const response = await fetchImpl(transferUrl(endpoint, await transferIdFor(code)), {
+  const url = transferUrl(endpoint, await transferIdFor(code));
+  const response = await fetchImpl(url, {
     mode: "cors", credentials: "omit", signal: AbortSignal.timeout(TRANSFER_REQUEST_TIMEOUT_MS)
-  });
+  }).catch((cause) => { throw new Error(INTERRUPTED_COLLECTION_MESSAGE, { cause }); });
   if (!response.ok) throw await failure(response, "The transfer service could not be reached.");
-  return openSnapshot(new Uint8Array(await response.arrayBuffer()), code);
+  const bytes = await response.arrayBuffer().catch((cause) => { throw new Error(INTERRUPTED_COLLECTION_MESSAGE, { cause }); });
+  return openSnapshot(new Uint8Array(bytes), code);
 }
 
 function el(tag, props = {}, children = []) {
@@ -142,9 +147,10 @@ export function openSaveTransfer({ api, runAction, afterImport, endpoint }) {
   const receiveBtn = el("button", { id: "saveTransferReceiveBtn", type: "button", "aria-expanded": "false", "aria-controls": "saveTransferConfirmation", dataset: { testid: "save-transfer-receive" }, text: "Receive a League" });
   const confirmBtn = el("button", { id: "saveTransferConfirmBtn", type: "button", "aria-describedby": "saveTransferReplacementWarning", text: "Replace League" });
   const cancelBtn = el("button", { id: "saveTransferCancelBtn", type: "button", "aria-describedby": "saveTransferReplacementWarning", text: "Cancel" });
+  const warning = el("p", { id: "saveTransferReplacementWarning", class: "small" });
   const confirmation = el("div", { id: "saveTransferConfirmation", hidden: "", role: "group", "aria-labelledby": "saveTransferReplacementTitle" }, [
     el("h4", { id: "saveTransferReplacementTitle", text: "Replace the open league?" }),
-    el("p", { id: "saveTransferReplacementWarning", class: "small", text: "We'll back up your open league, use this one-time code, and switch to the incoming league. Cancel to leave the two leagues as they are." }),
+    warning,
     el("div", { class: "row" }, [cancelBtn, confirmBtn])
   ]);
   const panel = el("div", { class: "panel u-mt-16", id: "saveTransferPanel" }, [
@@ -164,7 +170,11 @@ export function openSaveTransfer({ api, runAction, afterImport, endpoint }) {
     controls: [...action.controls, "loadBtn", "importSnapshotBtn", "snapshotImportInput", "gistImportBtn"]
   };
   let pendingCode = null;
-  let collected = null;
+  const pendingTransfer = () => collectedTransfer?.endpoint === endpoint ? collectedTransfer : null;
+  if (pendingTransfer()) {
+    input.value = pendingTransfer().code;
+    status.textContent = `The incoming league is ready to import. ${RETRY_COLLECTION_MESSAGE}`;
+  }
   function dismissConfirmation() {
     pendingCode = null;
     confirmation.hidden = true;
@@ -180,8 +190,7 @@ export function openSaveTransfer({ api, runAction, afterImport, endpoint }) {
     }, "Encrypting and sending this league...", action);
   });
   input.addEventListener("input", () => {
-    collected = null;
-    if (input.hasAttribute("aria-invalid")) status.textContent = "";
+    status.textContent = "";
     input.removeAttribute("aria-invalid");
     dismissConfirmation();
   });
@@ -194,6 +203,9 @@ export function openSaveTransfer({ api, runAction, afterImport, endpoint }) {
       return;
     }
     status.textContent = "";
+    warning.textContent = pendingTransfer()?.code === pendingCode
+      ? "We'll back up your open league and switch to the league already downloaded in this tab."
+      : "We'll back up your open league, use this one-time code, and switch to the incoming league. Cancel to leave the two leagues as they are.";
     confirmation.hidden = false;
     receiveBtn.setAttribute("aria-expanded", "true");
     cancelBtn.focus();
@@ -208,20 +220,20 @@ export function openSaveTransfer({ api, runAction, afterImport, endpoint }) {
     dismissConfirmation();
     status.textContent = "Backing up the open league...";
     const result = await runAction(async () => {
-      if (!collected || collected.code !== code) {
+      if (pendingTransfer()?.code !== code) {
         await api("/api/backups/before-transfer", { method: "POST" });
         status.textContent = "Collecting the league...";
         const snapshot = await receiveSnapshot(code, { endpoint });
-        collected = { code, snapshot };
+        collectedTransfer = { code, snapshot, endpoint };
       }
-      const imported = await api("/api/snapshot/import", { method: "POST", body: { snapshot: collected.snapshot, beforeTransfer: true } });
-      collected = null;
+      const imported = await api("/api/snapshot/import", { method: "POST", body: { snapshot: collectedTransfer.snapshot, beforeTransfer: true } });
+      collectedTransfer = null;
       input.value = "";
       status.textContent = "League received. Find your previous league under Main Menu → Saved Leagues → Auto Backups.";
       await afterImport(imported);
     }, "Backing up the open league...", receiveAction);
     if (result?.actionStatus === "failed" && input.value) {
-      status.textContent = collected ? `${result.error.message} Keep this page open to retry without entering a new code.` : result.error.message;
+      status.textContent = pendingTransfer()?.code === code ? `${result.error.message} ${RETRY_COLLECTION_MESSAGE}` : result.error.message;
     }
     if (document.activeElement === document.body) receiveBtn.focus();
   });

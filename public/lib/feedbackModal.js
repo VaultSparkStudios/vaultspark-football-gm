@@ -168,9 +168,9 @@ export function openFeedbackModal({ category = null, message = null, panel = nul
     try {
       if (typeof clipboard?.writeText !== "function") throw new Error("Clipboard unavailable.");
       await clipboard.writeText(text.value);
-      status.textContent = `Message copied. You can paste it into an email to ${FEEDBACK_EMAIL}.`;
+      status.textContent = "Message copied. Save it to retry later.";
     } catch {
-      status.textContent = `Copy was not available. Select your message and copy it, then email ${FEEDBACK_EMAIL}.`;
+      status.textContent = "Select your message and copy it to retry later.";
       text.focus();
       text.select?.();
     }
@@ -218,7 +218,7 @@ export function openFeedbackModal({ category = null, message = null, panel = nul
     }
     sendButton.disabled = false;
     sendButton.textContent = "Send";
-    status.textContent = feedbackFailureMessage(result?.reason);
+    status.textContent = `${feedbackFailureMessage(result?.reason)} Email delivery is being verified.`;
     overlay.querySelector("#feedbackFallback").style.display = "";
     // Disabling the pressed button dropped focus out of the dialog, which
     // would leave Escape and Tab with nothing to act on.

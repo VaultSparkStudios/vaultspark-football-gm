@@ -266,7 +266,7 @@ function evaluateCommitment(session, commitment) {
   if (commitment.choiceId === "buy" && (tradeFlows.some((flow) => flow.incomingPlayers.length > 0) || has("signing", "waiver-award"))) return { status: "succeeded", evidence: "A roster acquisition was completed before the deadline." };
   if (commitment.choiceId === "sell" && tradeFlows.some((flow) => flow.incomingPicks.length > 0)) return { status: "succeeded", evidence: "Future draft capital was acquired before the deadline." };
   if (commitment.choiceId === "hold" && has("trade")) return { status: "failed", evidence: "A trade broke the hold mandate." };
-  if (commitment.choiceId === "hold" && atDeadline) return { status: "succeeded", evidence: "The roster was held through the deadline." };
+  if (commitment.choiceId === "hold" && atDeadline) return { status: "succeeded", evidence: "No trades were made through the deadline." };
   if (commitment.choiceId === "fa-qb" && newQb && has("signing", "fa-signing", "waiver-award")) return { status: "succeeded", evidence: `${newQb.name} joined the quarterback room.` };
   if (commitment.choiceId === "trade-qb" && newQb && has("trade")) return { status: "succeeded", evidence: `${newQb.name} was acquired by trade.` };
   if (commitment.choiceId === "restructure" && has("restructure")) return { status: "succeeded", evidence: "A contract restructure created a cap response." };

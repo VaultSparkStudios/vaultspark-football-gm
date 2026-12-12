@@ -321,5 +321,9 @@ test("send and receive travel through the real service routes and the service ne
     assert.deepEqual(await receiveSnapshot(sent.code.toLowerCase(), { endpoint, fetchImpl }), snapshot);
     await assert.rejects(() => receiveSnapshot(sent.code, { endpoint, fetchImpl }), /No save is waiting under that code/);
     await assert.rejects(() => receiveSnapshot("nope", { endpoint, fetchImpl }), /12 letters and numbers/);
+    const interruptedDownload = async () => new Response(new ReadableStream({
+      start(controller) { controller.error(new Error("Connection closed during download.")); }
+    }));
+    await assert.rejects(() => receiveSnapshot(sent.code, { endpoint, fetchImpl: interruptedDownload }), /Make a new code.*Export Snapshot/);
   });
 });
