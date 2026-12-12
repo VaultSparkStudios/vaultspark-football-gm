@@ -286,6 +286,8 @@ test("negative control: without the window guard the fixture yields an unaccepta
   assert.equal(result.ok, false, "the deadline must refuse a trade committed after it closed");
   assert.equal(result.status, 409);
   assert.equal(result.reasonCode, "trade-deadline-closed");
+  assert.equal(result.offer.status, "expired");
+  assert.match(result.error, /trade deadline has passed/);
 });
 
 test("a changed league fails an accept closed and records the stale receipt", () => {
@@ -340,7 +342,7 @@ test("offers expire honestly when the window closes", () => {
 });
 
 test("the shared handler owns GET/POST semantics for both adapters", async () => {
-  const { session, offer } = firstSessionWithOffer(620087);
+  const { session, offer } = firstSessionWithOffer(620087, { withinTradeWindow: true });
   assert.ok(offer, "no sampled league produced a pending offer");
   const get = handleTradeOffersRequest({ method: "GET", session });
   assert.equal(get.status, 200);

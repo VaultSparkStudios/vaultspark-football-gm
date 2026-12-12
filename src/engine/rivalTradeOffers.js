@@ -293,8 +293,12 @@ export function respondToInboundTradeOffer(session, { offerId, action } = {}) {
   const offers = offerList(session.league);
   const offer = offers.find((row) => row.id === offerId);
   if (!offer) return { ok: false, status: 404, error: "Trade offer not found." };
-  expireInboundTradeOffers(session);
+  const window = offerTradeWindow(session);
+  const expired = expireInboundTradeOffers(session, window);
   if (offer.status !== "pending") {
+    if (!window.open && expired.includes(offer)) {
+      return { ok: false, status: 409, reasonCode: "trade-deadline-closed", error: offer.resolution, offer };
+    }
     return { ok: false, status: 409, reasonCode: "offer-not-pending", error: `This offer is already ${offer.status}.`, offer };
   }
   if (!["accept", "decline", "counter"].includes(action)) {
