@@ -10,6 +10,7 @@ import {
   runtimeSourceRevision
 } from "../src/community/server.js";
 import { aggregateCommunitySnapshot } from "../src/community/aggregateCommunitySnapshot.js";
+import { sendFeedback } from "../public/lib/feedbackTransport.js";
 
 const ALLOWED_ORIGIN = "https://playfranchisearchitect.com";
 
@@ -72,6 +73,7 @@ test("feedback is accepted with a feedback capability and stored without the req
       context: { ...validFeedback().context, playerName: "Secret Player", save: { players: [1, 2] } }
     });
     assert.equal(response.status, 202);
+    assert.equal((await response.json()).accepted, 1);
     assert.equal(saved.length, 1);
     assert.equal(saved[0].length, 1, "only the note reaches the store; the request identifier does not");
     assert.deepEqual(saved[0][0], {
@@ -81,6 +83,19 @@ test("feedback is accepted with a feedback capability and stored without the req
       context: { build: "abc123", screen: "draftTab", season: 2027, week: 0, viewport: "phone", theme: "dark" }
     });
     assert.doesNotMatch(JSON.stringify(saved), /Secret|one_off_request_id|players/);
+  });
+});
+
+test("the feedback client receives the stored note reference from the service", async () => {
+  const notes = [];
+  const store = quietStore({ saveFeedback: async feedback => { notes.push(feedback); return { accepted: 1, reference: "184" }; } });
+  await withServer(store, async origin => {
+    const result = await sendFeedback({ category: "bug", message: "The draft board froze." }, {
+      endpoint: route => `${origin}/community/v1/${route}`,
+      fetchImpl: (url, options) => fetch(url, { ...options, headers: { ...options.headers, Origin: ALLOWED_ORIGIN } })
+    });
+    assert.deepEqual(result, { ok: true, reference: "184" });
+    assert.deepEqual(notes, [{ category: "bug", message: "The draft board froze.", rating: null, context: {} }]);
   });
 });
 

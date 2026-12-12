@@ -274,7 +274,7 @@ test("a feedback note solves the human check once when the service asks, and sen
         if (challengeFirst && !body.humanCheckToken) return { ok: false, status: 403, json: async () => ({ ok: false, humanCheck: { provider: "turnstile", siteKey: SITE_KEY, action: "capability" } }) };
         return { ok: true, status: 201, json: async () => ({ capability: "lease-token" }) };
       }
-      return { ok: true, status: 202, json: async () => ({ ok: true }) };
+      return { ok: true, status: 202, json: async () => ({ ok: true, receivedAt: "2026-12-12T10:00:00.000Z" }) };
     };
     const result = await sendFeedback({ category: "bug", message: "The draft board froze on pick 12." }, {
       fetchImpl, endpoint: (path) => `https://service.test/${path}`, identifier: () => "one_off_request_client", build: async () => "abc123",

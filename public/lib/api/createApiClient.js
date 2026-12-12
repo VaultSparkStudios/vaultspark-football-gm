@@ -352,13 +352,21 @@ export function createApiClient() {
     assertApiContract(method, path);
     const finalize = (payload) => {
       const validated = assertApiContractResponse(method, path, payload);
-      observeCommunityReceipt({
+      const receipt = {
         method,
         path,
         body: options.body || {},
         response: validated,
         runtime: getRuntimeMode()
-      });
+      };
+      // Setup commits its explicit choice only after a successful league start.
+      if (options.beforeCommunityReceipt) {
+        return Promise.resolve(options.beforeCommunityReceipt()).then(() => {
+          observeCommunityReceipt(receipt);
+          return validated;
+        });
+      }
+      observeCommunityReceipt(receipt);
       return validated;
     };
     if (getRuntimeMode() === "client") return finalize(await requestLocal(path, options));

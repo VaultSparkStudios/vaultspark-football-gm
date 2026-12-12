@@ -221,6 +221,19 @@ test("an older service without the feedback route, a refusal, or a network failu
   assert.equal(untouched.calls.length, 0, "an empty or unknown-category note makes no request at all");
 });
 
+test("feedback needs an explicit acceptance count or the older timestamped 202 receipt", async () => {
+  const { sendFeedback } = await import("../public/lib/feedbackTransport.js");
+  const note = { category: "bug", message: "Verify the acknowledgement." };
+  const receivedAt = "2026-12-12T10:00:00.000Z";
+  for (const [acknowledgement, status] of [
+    [{ ok: true }, 202], [{ ok: true, receivedAt }, 200],
+    [{ ok: true, receivedAt, accepted: 0 }, 202], [{ ok: true, receivedAt: "invalid" }, 202]
+  ]) {
+    const service = recordingFetch({ capability: () => okJson({ capability: "lease" }, 201), feedback: () => okJson(acknowledgement, status) });
+    assert.deepEqual(await sendFeedback(note, transportOptions(service.fetchImpl)), { ok: false, reason: "unconfirmed" });
+  }
+});
+
 test("feedback never reads or writes browser storage and never uses the Community Stats identifier", async () => {
   const source = readFileSync(new URL("../public/lib/feedbackTransport.js", import.meta.url), "utf8");
   assert.doesNotMatch(source, /localStorage|sessionStorage|COMMUNITY_PARTICIPANT_KEY|getCommunityParticipation|ensureCapability/);

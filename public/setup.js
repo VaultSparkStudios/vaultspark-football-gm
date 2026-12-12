@@ -544,6 +544,7 @@ async function createLeague({ fromHero = false } = {}) {
     await api("/api/new-league", {
       method: "POST",
       timeoutMs: 60_000,
+      beforeCommunityReceipt: () => applyShareChoice({ fromHero }),
       body: {
         seed: Number(document.getElementById("seedInput").value || Date.now()),
         startYear: Number(document.getElementById("startYearInput").value || state.currentYear),
@@ -563,7 +564,6 @@ async function createLeague({ fromHero = false } = {}) {
         realismProfilePath: document.getElementById("profilePathInput")?.value.trim() || null
       }
     });
-    await applyShareChoice({ fromHero });
   });
 }
 

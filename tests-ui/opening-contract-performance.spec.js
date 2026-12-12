@@ -1,5 +1,9 @@
 import { test, expect } from "@playwright/test";
 
+test.beforeEach(async ({ page }) => {
+  await page.route(/api-franchise-architect-football\.vaultsparkstudios\.com/, route => route.abort());
+});
+
 test("first-run Opening Contract mounts without visible layout shift", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.addInitScript(() => {

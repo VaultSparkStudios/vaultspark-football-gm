@@ -96,7 +96,11 @@ export async function sendFeedback({ category, message, rating = null, context =
     let acknowledgement;
     try { acknowledgement = await sent.json(); }
     catch { return { ok: false, reason: "unconfirmed" }; }
-    if (acknowledgement?.ok !== true || acknowledgement.accepted !== 1) return { ok: false, reason: "unconfirmed" };
+    if (acknowledgement?.ok !== true) return { ok: false, reason: "unconfirmed" };
+    // Earlier Community Stats deployments used the 202 receipt timestamp to confirm persistence.
+    const legacyReceipt = sent.status === 202 && !Object.hasOwn(acknowledgement, "accepted") &&
+      typeof acknowledgement.receivedAt === "string" && Number.isFinite(Date.parse(acknowledgement.receivedAt));
+    if (acknowledgement.accepted !== 1 && !legacyReceipt) return { ok: false, reason: "unconfirmed" };
     const reference = typeof acknowledgement?.reference === "string" && /^[1-9]\d{0,18}$/.test(acknowledgement.reference) ? acknowledgement.reference : null;
     return reference ? { ok: true, reference } : { ok: true };
   } catch {

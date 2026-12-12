@@ -435,7 +435,7 @@ export function createCommunityStatsHandler({
         // The request identifier only binds the capability; it is not stored.
         const saved = await store.saveFeedback(feedback);
         const reference = /^[1-9]\d{0,18}$/.test(saved?.reference) ? saved.reference : null;
-        sendJson(res, 202, { ok: true, receivedAt: new Date().toISOString(), ...(reference ? { reference } : {}) }, { "Cache-Control": "no-store" }); return;
+        sendJson(res, 202, { ok: true, accepted: 1, receivedAt: new Date().toISOString(), ...(reference ? { reference } : {}) }, { "Cache-Control": "no-store" }); return;
       }
       if (req.method === "POST" && url.pathname === "/community/v1/diagnostics") {
         const allowance = diagnosticsRateLimit(privateAddressKey);
