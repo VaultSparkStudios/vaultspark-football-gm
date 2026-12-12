@@ -20,9 +20,12 @@ function teamPlayers(session, teamId) {
 }
 
 function deadlineFor(session, consequence) {
-  if (Number.isFinite(consequence.deadlineWeek)) return { year: session.currentYear, week: consequence.deadlineWeek };
-  const week = Math.min(18, session.currentWeek + (consequence.deadlineOffset || 2));
-  return { year: session.currentYear, week };
+  return buildGmDecisionBoundary(consequence, sessionDecisionState(session)).deadline
+    ?? { year: session.currentYear, week: Math.min(18, session.currentWeek + 2) };
+}
+
+function sessionDecisionState(session) {
+  return { currentYear: session.currentYear, currentWeek: session.currentWeek, settings: session.getLeagueSettings?.() ?? session.league.settings };
 }
 
 function immediateCandidate(session, consequence, teamId) {
@@ -59,10 +62,7 @@ export function buildGmDecisionOptionPreview(session, payload = {}) {
   const definition = GM_DECISION_CATALOG[normalized.decisionId]?.choices?.[normalized.choiceId];
   if (!definition) return null;
   const consequence = { ...normalized, ...definition };
-  const boundary = buildGmDecisionBoundary(
-    { ...definition, id: normalized.choiceId },
-    { currentYear: session.currentYear, currentWeek: session.currentWeek }
-  );
+  const boundary = buildGmDecisionBoundary(consequence, sessionDecisionState(session));
   const candidate = immediateCandidate(session, consequence, session.controlledTeamId);
   const addressTargets = normalized.choiceId === "address-room"
     ? teamPlayers(session, session.controlledTeamId)
@@ -253,9 +253,13 @@ function tradeFlow(entry, teamId) {
 }
 
 function evaluateCommitment(session, commitment) {
-  const tx = relevantTransactions(session, commitment);
+  const tradeDeadlinePromise = commitment.decisionId === "trade-deadline";
+  const tx = relevantTransactions(session, commitment).filter((entry) => !tradeDeadlinePromise || (
+    entry.year === commitment.deadlineYear && entry.week < commitment.deadlineWeek && entry.phase === "regular-season"
+  ));
   const atDeadline = session.currentYear > commitment.deadlineYear ||
-    (session.currentYear === commitment.deadlineYear && session.currentWeek >= commitment.deadlineWeek);
+    (session.currentYear === commitment.deadlineYear && (session.currentWeek >= commitment.deadlineWeek ||
+      (tradeDeadlinePromise && session.phase !== "regular-season")));
   const has = (...types) => tx.some((entry) => types.includes(entry.type));
   const tradeFlows = tx.map((entry) => tradeFlow(entry, commitment.teamId)).filter(Boolean);
   const newQb = teamPlayers(session, commitment.teamId).find((player) => player.position === "QB" && !commitment.baselineQbIds.includes(player.id));

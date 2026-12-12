@@ -113,7 +113,8 @@ test("the packet's weeks-to-deadline and owner heat are read as numbers, not inv
   const advice = buildAdvice(packet);
   const detailWeek = Number(/end of Week (\d+)/.exec(packet.currentCommand.detail)[1]);
   const weeksLeft = detailWeek - packet.authority.week;
-  assert.ok(advice.reasons.some((reason) => reason.includes(`${weeksLeft} week`) && reason.includes(`Week ${detailWeek}`)), advice.reasons.join(" | "));
+  const remaining = weeksLeft === 0 ? "last week" : `${weeksLeft} week`;
+  assert.ok(advice.reasons.some((reason) => reason.includes(remaining) && reason.includes(`Week ${detailWeek}`)), advice.reasons.join(" | "));
   assert.ok(advice.reasons.some((reason) => reason.includes(`Owner heat is ${packet.pressure.ownerHeat}`)), advice.reasons.join(" | "));
 });
 

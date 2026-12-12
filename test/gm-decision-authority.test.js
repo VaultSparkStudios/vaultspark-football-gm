@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { buildCoGmBriefingPacket } from "../public/lib/coGmBriefing.js";
 import {
   buildGmDecisionOccurrenceKey,
   generateGmDecisions,
@@ -15,6 +16,7 @@ function dashboard(overrides = {}) {
     phase: "regular-season",
     controlledTeamId: "BUF",
     controlledTeam: { id: "BUF", abbrev: "BUF" },
+    settings: { tradeDeadlineWeek: 11 },
     latestStandings: [{ team: "BUF", wins: 6, losses: 4 }],
     cap: { salaryCap: 255_000_000, usedCap: 200_000_000, deadCap: 4_000_000, capSpace: 55_000_000 },
     injuryReport: [],
@@ -60,6 +62,24 @@ test("a resolved occurrence does not reappear while a new year remains independe
   assert.ok(first);
   assert.equal(generateGmDecisions(dashboard(), { ledger: [{ occurrenceKey: first.occurrenceKey }] }).some((decision) => decision.id === "trade-deadline"), false);
   assert.equal(generateGmDecisions(dashboard({ currentYear: 2027 }), { ledger: [{ occurrenceKey: first.occurrenceKey }] }).some((decision) => decision.id === "trade-deadline"), true);
+});
+
+test("deadline decisions use the configured window and the club's internal standings identity", () => {
+  const state = dashboard({
+    currentWeek: 8,
+    settings: { tradeDeadlineWeek: 10 },
+    controlledTeam: { id: "BUF", abbrev: "BP" },
+    latestStandings: [{ team: "BP", wins: 2, losses: 6 }, { team: "BUF", wins: 4, losses: 3, ties: 1 }]
+  });
+  const findDeadline = (overrides) => generateGmDecisions({ ...state, ...overrides }).find(({ id }) => id === "trade-deadline");
+  const decision = findDeadline();
+  assert.match(decision.prompt, /end of Week 10.*Record: 4-3-1/);
+  assert.equal(buildCoGmBriefingPacket({ dashboard: state, pendingDecision: decision }).authority.record, "4-3-1");
+  assert.deepEqual(decision.options.map(({ boundary }) => boundary.deadline.week), [11, 11, 11]);
+  assert.equal(findDeadline({ currentWeek: 7 }), undefined);
+  assert.equal(findDeadline({ currentWeek: 11 }), undefined);
+  assert.equal(findDeadline({ settings: {} }), undefined);
+  assert.doesNotMatch(findDeadline({ latestStandings: [] }).prompt, /Record:/);
 });
 
 test("pending decision validation fails closed for missing, stale, and unknown choices", () => {

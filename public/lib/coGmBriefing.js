@@ -1,4 +1,5 @@
 import { buildFranchiseCommandStack } from "./franchiseCommandCenter.js";
+import { findTeamStanding, formatTeamRecord } from "./teamRecord.js";
 
 export const CO_GM_BRIEFING_SCHEMA_VERSION = "1.0";
 const MAX_RECEIPTS = 3;
@@ -92,6 +93,8 @@ export function buildCoGmBriefingPacket({
   const team = record(dashboard.controlledTeam);
   const owner = [team.owner?.expectation, dashboard.owner?.expectation, dashboard.ownerState?.expectation].find(isRecord) || {};
   const controlledTeamId = text(dashboard.controlledTeamId) || text(team.id) || "unknown";
+  const standing = findTeamStanding(dashboard.latestStandings, controlledTeamId)
+    ?? findTeamStanding(dashboard.latestStandings, team);
   const knownContext = controlledTeamId !== "unknown" && numberOrNull(dashboard.currentYear) !== null &&
     numberOrNull(dashboard.currentWeek) !== null && Boolean(text(dashboard.phase));
   const invalidDecision = sourceDecision !== null && (!pendingDecision ||
@@ -121,7 +124,8 @@ export function buildCoGmBriefingPacket({
       year: numberOrNull(dashboard.currentYear),
       week: numberOrNull(dashboard.currentWeek),
       phase: text(dashboard.phase, "unknown"),
-      record: text(team.record || team.recordLabel || dashboard.controlledTeamRecord, "unavailable")
+      record: standing ? formatTeamRecord(standing, { separator: "-" })
+        : text(team.record || team.recordLabel || dashboard.controlledTeamRecord, "unavailable")
     },
     currentCommand: commandShape(currentCommand, pendingDecision),
     pressure: {

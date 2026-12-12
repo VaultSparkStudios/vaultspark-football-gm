@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createSession } from "../src/runtime/bootstrap.js";
-import { applyGmDecisionConsequence, getGmCommitmentState, resolveGmDecisionCommitments } from "../src/engine/gmDecisionConsequences.js";
+import { applyGmDecisionConsequence, buildGmDecisionOptionPreview, getGmCommitmentState, resolveGmDecisionCommitments } from "../src/engine/gmDecisionConsequences.js";
 
 test("start-backup changes the live QB depth chart and returns a receipt", () => {
   const session = createSession({ seed: 47101, startYear: 2026, controlledTeamId: "BUF" });
@@ -21,13 +21,28 @@ test("trade-deadline mandate persists, resolves, and changes owner heat from evi
   assert.equal(result.commitment.status, "active");
   const expectation = session.league.teams.find((team) => team.id === "BUF").owner.expectation;
   expectation.heat = 50;
-  session.currentWeek = 12;
+  session.currentWeek = 11;
   const receipts = resolveGmDecisionCommitments(session);
   assert.equal(receipts[0].status, "succeeded");
   assert.equal(getGmCommitmentState(session.league, "BUF").active.length, 0);
   assert.equal(expectation.heat, 47);
   assert.equal(session.league.gmLegacy.commitmentsKept, 1);
   assert.equal(session.league.gmLegacy.lastCommitment.status, "succeeded");
+});
+
+test("a deadline preview and saved commitment agree, and a late signing cannot satisfy it", () => {
+  const session = createSession({ seed: 47102, startYear: 2026, controlledTeamId: "BUF" });
+  session.updateLeagueSettings({ tradeDeadlineWeek: 9 });
+  session.phase = "regular-season";
+  session.currentWeek = 9;
+  const choice = { decisionId: "trade-deadline", choiceId: "buy" };
+  assert.match(buildGmDecisionOptionPreview(session, choice).timing, /after Week 9/);
+  const { commitment } = applyGmDecisionConsequence(session, choice);
+  assert.equal(commitment.deadlineWeek, 10);
+  assert.deepEqual(resolveGmDecisionCommitments(session), []);
+  session.currentWeek = 10;
+  session.logTransaction({ type: "signing", teamId: "BUF" });
+  assert.equal(resolveGmDecisionCommitments(session)[0].status, "failed");
 });
 
 test("unfulfilled commitment records an honest failure at its deadline", () => {

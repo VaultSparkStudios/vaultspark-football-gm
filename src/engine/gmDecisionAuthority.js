@@ -1,5 +1,7 @@
 import { getCapAlerts } from "./capAlerts.js";
 import { gmDecisionSurface } from "../../public/lib/gameplayNavigation.js";
+import { tradeWindow } from "../../public/lib/tradeWindow.js";
+import { findTeamStanding } from "../../public/lib/teamRecord.js";
 import { formatRecord } from "../stats/teamRecord.js";
 
 export const GM_DECISION_CATALOG = Object.freeze({
@@ -7,9 +9,9 @@ export const GM_DECISION_CATALOG = Object.freeze({
     type: "TRADE_DEADLINE",
     priority: 80,
     choices: Object.freeze({
-      buy: Object.freeze({ label: "Buy — acquire veterans now", headline: "GM mandate: buy at the trade deadline", effect: "add a roster upgrade before the deadline", transactionType: "gm-decision-buy", momentum: 2, risk: 2, targetTab: "contractsTab", mode: "commitment", deadlineWeek: 12 }),
-      sell: Object.freeze({ label: "Sell — stock picks for the future", headline: "GM mandate: sell at the trade deadline", effect: "complete a future-focused trade before the deadline", transactionType: "gm-decision-sell", momentum: -1, risk: -1, targetTab: "draftTab", mode: "commitment", deadlineWeek: 12 }),
-      hold: Object.freeze({ label: "Hold — stay the course", headline: "GM mandate: hold the roster course", effect: "make no trade through the deadline", transactionType: "gm-decision-hold", momentum: 0, risk: 0, targetTab: "overviewTab", mode: "commitment", deadlineWeek: 12 })
+      buy: Object.freeze({ label: "Buy — acquire veterans now", headline: "GM mandate: buy at the trade deadline", effect: "add a roster upgrade before the deadline", transactionType: "gm-decision-buy", momentum: 2, risk: 2, targetTab: "contractsTab", mode: "commitment" }),
+      sell: Object.freeze({ label: "Sell — stock picks for the future", headline: "GM mandate: sell at the trade deadline", effect: "complete a future-focused trade before the deadline", transactionType: "gm-decision-sell", momentum: -1, risk: -1, targetTab: "draftTab", mode: "commitment" }),
+      hold: Object.freeze({ label: "Hold — stay the course", headline: "GM mandate: hold the roster course", effect: "make no trade through the deadline", transactionType: "gm-decision-hold", momentum: 0, risk: 0, targetTab: "overviewTab", mode: "commitment" })
     })
   }),
   "qb-injury": Object.freeze({
@@ -101,11 +103,11 @@ const TARGET_IDS_BY_TAB = Object.freeze({
 export function buildGmDecisionBoundary(choice = {}, state = {}) {
   const year = Number(state.currentYear || state.startYear || 0);
   const currentWeek = Number(state.currentWeek || 0);
-  const deadlineWeek = Number.isFinite(choice.deadlineWeek)
-    ? choice.deadlineWeek
-    : Number.isFinite(choice.deadlineOffset)
-      ? Math.min(18, currentWeek + choice.deadlineOffset)
-      : null;
+  const tradeDeadline = choice.decisionId === "trade-deadline" ? tradeWindow(state).deadlineWeek : null;
+  // Trade remains open through its final week. Resolve the promise once that week advances.
+  const deadlineWeek = tradeDeadline != null
+    ? tradeDeadline + 1
+    : Number.isFinite(choice.deadlineOffset) ? Math.min(18, currentWeek + choice.deadlineOffset) : null;
   const immediate = choice.mode === "immediate";
   const exactSurface = gmDecisionSurface(choice.id || choice.choiceId);
   const timing = immediate
@@ -115,7 +117,7 @@ export function buildGmDecisionBoundary(choice = {}, state = {}) {
       : `Promise due Week ${deadlineWeek}.`;
   return {
     mode: choice.mode || "commitment",
-    timing,
+    timing: tradeDeadline != null ? `Trading closes after Week ${tradeDeadline}.` : timing,
     deadline: deadlineWeek == null ? null : { year, week: deadlineWeek },
     targetTab: exactSurface.targetTab || choice.targetTab || null,
     targetId: exactSurface.targetId || choice.targetId || TARGET_IDS_BY_TAB[choice.targetTab] || null,
@@ -132,7 +134,7 @@ function decisionOptions(decisionId, state) {
     id,
     label: choice.label,
     effect: choice.effect,
-    boundary: buildGmDecisionBoundary({ ...choice, id }, state)
+    boundary: buildGmDecisionBoundary({ ...choice, id, decisionId }, state)
   }));
 }
 
@@ -187,7 +189,6 @@ function capAlertRows(state = {}) {
 
 export function generateGmDecisions(state = {}, { ledger = [] } = {}) {
   const week = Number(state.currentWeek || 0);
-  const phase = String(state.phase || "");
   const candidates = [];
   const injuries = activeInjuryRows(state);
   const qbInjury = injuries.find((row) =>
@@ -220,14 +221,15 @@ export function generateGmDecisions(state = {}, { ledger = [] } = {}) {
     ));
   }
 
-  if (phase === "regular-season" && week >= 9 && week <= 11) {
-    const standings = state.latestStandings || [];
-    const team = state.controlledTeam || {};
-    const myRow = standings.find((row) => row.team === (team.abbrev || team.id || normalizedTeamId(state))) || {};
+  const deadline = tradeWindow(state);
+  if (deadline.closing) {
+    const myRow = findTeamStanding(state.latestStandings, normalizedTeamId(state))
+      ?? findTeamStanding(state.latestStandings, state.controlledTeam);
+    const record = myRow ? ` Record: ${formatRecord(myRow)}.` : "";
     candidates.push(decisionRecord(
       state,
       "trade-deadline",
-      `Trade deadline closes end of Week 11 (current: Week ${week}). Record: ${formatRecord(myRow)}. What's your priority?`,
+      `Trade deadline closes at the end of Week ${deadline.deadlineWeek} (current: Week ${week}).${record} What's your priority?`,
       `deadline-${state.currentYear || state.startYear || "unknown"}`
     ));
   }
