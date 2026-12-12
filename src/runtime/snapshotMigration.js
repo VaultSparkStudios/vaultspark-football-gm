@@ -1,7 +1,7 @@
 import { validateSnapshotAdmittedInjuryPayroll } from '../domain/admittedInjuryPayroll.js';
 import {validateSnapshotOffseasonMedicalCalendar} from '../domain/offseasonMedicalCalendar.js';
 import { leanifySnapshot } from "./weekResultProjection.js";
-import { expandSnapshotStats } from "./statSnapshot.js";
+import { expandSnapshotStats, validateSnapshotStats } from "./statSnapshot.js";
 import { expandSnapshotMeasurementProvenance } from './measurementProvenanceSnapshot.js';
 import { expandSnapshotPensionService } from './pensionServiceSnapshot.js';
 import {expandSnapshotIdentityMetadata} from './identityMetadataSnapshot.js';
@@ -71,9 +71,10 @@ export function inspectSnapshotCompatibility(snapshot) {
     };
   }
   try {
-    // Preflight rejects an unsupported/malformed encoding before replacing a
-    // live league. Expansion returns a copy and never edits imported input.
-    expandSnapshotStats(expandSnapshotMeasurementProvenance(expandSnapshotIdentityMetadata(snapshot)));
+    // Verify packed counters without allocating live stat lines. The other
+    // format checks still use their lossless, non-mutating decoders.
+    expandSnapshotMeasurementProvenance(expandSnapshotIdentityMetadata(snapshot));
+    validateSnapshotStats(snapshot);
     validateSnapshotVisualIdentity(snapshot);
     if ((snapshot.league?.sportId || 'football') === 'football') validateSnapshotPostseasonRecovery(snapshot);
     validateSnapshotPlayerService(snapshot);

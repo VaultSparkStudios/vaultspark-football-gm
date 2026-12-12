@@ -58,6 +58,10 @@ test("unsupported or malformed stat encodings are rejected by snapshot preflight
   for (const broken of [
     { ...snapshot, statStorage: "unknown-future-stat-format" },
     { ...snapshot, league: { ...snapshot.league, sportId: "other" } },
+    { ...snapshot, league: { ...snapshot.league, retiredPlayers: [{ id: "retired", seasonStats: {
+      2025: { mode: "raw", data: { splits: { away: { mode: "zero", data: { defense: { sacks: null } } } } } }
+    } }] } },
+    { ...snapshot, league: { ...snapshot.league, pendingDraft: { available: [{ id: "prospect", careerStats: null }] } } },
     ...[{ mode: "future", data: {} }, { mode: "zero", data: { passing: null } }, { mode: "zero", data: { passing: { att: "0" } } },
       { mode: "zero", data: {}, ignoredFact: 99 }].map(careerStats => ({ ...snapshot, league: { ...snapshot.league, players: [{ id: "p", careerStats }] } }))
   ]) {
@@ -68,6 +72,9 @@ test("unsupported or malformed stat encodings are rejected by snapshot preflight
     assert.throws(() => migrateSnapshot(broken), error => error.reasonCode === verdict.reasonCode);
     assert.deepEqual(broken, before);
   }
+  const legacy = { ...snapshot, statStorage: LEGACY_STAT_STORAGE_FORMAT, league: { ...snapshot.league,
+    pendingDraft: { available: [{ id: "prospect", careerStats: null }] } } };
+  assert.equal(inspectSnapshotCompatibility(legacy).ok, true, "v1 prospects continue to use raw stat buckets");
 });
 
 test("played saves restore full statistics in both load seams and simulate the next week identically", () => {

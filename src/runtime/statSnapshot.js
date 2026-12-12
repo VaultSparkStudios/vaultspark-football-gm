@@ -50,14 +50,37 @@ function encodingError(path, message) {
   return error;
 }
 
-function unpackBucket(bucket, template, path) {
+function validateBucketShape(bucket, template, path) {
   if (!object(bucket) || !owns(bucket, "data") || !["zero", "raw"].includes(bucket.mode)) throw encodingError(path, "expected a versioned stat bucket");
   if (Object.keys(bucket).some(key => key !== "mode" && key !== "data")) throw encodingError(path, "unknown wrapper fields");
   if (bucket.mode === "zero" && !object(bucket.data)) throw encodingError(path, "zero-counter data must be an object");
   if (bucket.mode === "zero") validateSparseCounters(bucket.data, template, path);
+}
+
+function unpackBucket(bucket, template, path) {
+  validateBucketShape(bucket, template, path);
   const data = bucket.mode === "zero" ? restoreKnownZeros(bucket.data, template) : object(bucket.data) ? { ...bucket.data } : bucket.data;
   if (object(data?.splits)) data.splits = Object.fromEntries(Object.entries(data.splits).map(([key, split]) => [key, unpackBucket(split, SEASON_TEMPLATE, `${path}.splits.${key}`)]));
   return data;
+}
+
+function validatePackedBucket(bucket, template, path) {
+  validateBucketShape(bucket, template, path);
+  const { data } = bucket;
+  if (!object(data) || !Object.prototype.propertyIsEnumerable.call(data, "splits") || !object(data.splits)) return;
+  for (const [key, split] of Object.entries(data.splits)) validatePackedBucket(split, SEASON_TEMPLATE, `${path}.splits.${key}`);
+}
+
+function validatePackedPlayers(players, path) {
+  if (!Array.isArray(players)) return;
+  for (const [index, player] of players.entries()) {
+    if (!object(player)) continue;
+    if (owns(player, "careerStats")) validatePackedBucket(player.careerStats, CAREER_TEMPLATE, `${path}[${index}].careerStats`);
+    if (!object(player.seasonStats)) continue;
+    for (const [year, bucket] of Object.entries(player.seasonStats)) {
+      validatePackedBucket(bucket, SEASON_TEMPLATE, `${path}[${index}].seasonStats.${year}`);
+    }
+  }
 }
 
 function validateSparseCounters(data, template, path) {
@@ -99,11 +122,25 @@ export function compactSnapshotStats(snapshot) {
   return { ...transformSnapshot(snapshot, packBucket, true), statStorage: STAT_STORAGE_FORMAT };
 }
 
-export function expandSnapshotStats(snapshot) {
-  if (snapshot.statStorage == null) return snapshot;
+function assertStatStorage(snapshot) {
   if (![STAT_STORAGE_FORMAT, LEGACY_STAT_STORAGE_FORMAT].includes(snapshot.statStorage) || (snapshot.league?.sportId || "football") !== "football") {
     throw encodingError("statStorage", `unsupported format ${String(snapshot.statStorage)}`);
   }
+}
+
+export function validateSnapshotStats(snapshot) {
+  if (snapshot.statStorage == null) return;
+  assertStatStorage(snapshot);
+  validatePackedPlayers(snapshot.league.players, "league.players");
+  validatePackedPlayers(snapshot.league.retiredPlayers, "league.retiredPlayers");
+  if (snapshot.statStorage === STAT_STORAGE_FORMAT) {
+    validatePackedPlayers(snapshot.league.pendingDraft?.available, "league.pendingDraft.available");
+  }
+}
+
+export function expandSnapshotStats(snapshot) {
+  if (snapshot.statStorage == null) return snapshot;
+  assertStatStorage(snapshot);
   const next = transformSnapshot(snapshot, unpackBucket, snapshot.statStorage === STAT_STORAGE_FORMAT);
   delete next.statStorage;
   return next;
