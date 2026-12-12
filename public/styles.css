@@ -2301,6 +2301,10 @@ body[data-theme="light"] .btn-primary:not(:disabled) {
   margin: 0.75rem;
 }
 
+.decision-archive-card .history-card-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+}
+
 .overview-team-card strong {
   color: var(--section-accent-strong);
 }
