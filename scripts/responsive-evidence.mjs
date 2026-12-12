@@ -446,15 +446,18 @@ async function captureLazyStyleFixtures(page, viewport, outputDir, records) {
     const storage = { getItem: (key) => values.get(key) || null, setItem: (key, value) => values.set(key, value) };
     if (!pulse.maybePromptFirstDebriefPulse({ dashboard: state.dashboard, storage, minGames: 0 })) throw new Error("First-debrief fixture did not mount.");
   });
+  const debrief = "#firstDebriefPulse";
+  const card = `${debrief} .first-debrief-card`;
+  const decline = `${debrief} #firstDebriefDecline`;
   for (const theme of evidenceThemes) {
     await setTheme(page, theme);
-    await captureStyledSurface(page, outputDir, `${viewport.name}-first-debrief-${theme}`, ".first-debrief-card", records, {
+    await captureStyledSurface(page, outputDir, `${viewport.name}-first-debrief-${theme}`, card, records, {
       fixture: "Feedback prompt rendering with isolated in-memory storage; no answer, engagement, or cohort receipt generated.",
-      checks: [{ selector: ".first-debrief-overlay", property: "position", equals: "fixed" }, { selector: ".first-debrief-card", property: "paddingTop", min: 16 }],
-      action: "#firstDebriefDecline"
+      checks: [{ selector: debrief, property: "position", equals: "fixed" }, { selector: card, property: "paddingTop", min: 16 }],
+      action: decline
     });
   }
-  await page.locator("#firstDebriefDecline").click();
+  await page.locator(decline).click();
 }
 
 async function captureReturnDigestFixture(page, viewport, outputDir, records) {
