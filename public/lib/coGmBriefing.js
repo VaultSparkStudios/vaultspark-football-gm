@@ -152,8 +152,8 @@ export function buildCoGmBriefingPacket({
   };
 }
 
-export function serializeCoGmBriefingPacket(packet) {
-  return JSON.stringify(packet, null, 2);
+export function serializeCoGmBriefingPacket(packet, { compact = false } = {}) {
+  return JSON.stringify(packet, null, compact ? undefined : 2);
 }
 
 export function coGmBriefingFilename(packet = {}) {

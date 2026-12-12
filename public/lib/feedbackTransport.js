@@ -92,7 +92,12 @@ export async function sendFeedback({ category, message, rating = null, context =
     const capability = (await issued.json())?.capability;
     if (typeof capability !== "string" || !capability) return { ok: false, reason: "unavailable" };
     const sent = await post(fetchImpl, endpoint("feedback"), { schemaVersion: "1.0", participantId, capability, feedback });
-    return sent.ok ? { ok: true } : { ok: false, reason: `http-${sent.status}` };
+    if (!sent.ok) return { ok: false, reason: `http-${sent.status}` };
+    let acknowledgement;
+    try { acknowledgement = await sent.json(); }
+    catch { return { ok: true }; } // An older service can accept a note without a JSON receipt.
+    const reference = typeof acknowledgement?.reference === "string" && /^[1-9]\d{0,18}$/.test(acknowledgement.reference) ? acknowledgement.reference : null;
+    return reference ? { ok: true, reference } : { ok: true };
   } catch {
     return { ok: false, reason: "unavailable" };
   }

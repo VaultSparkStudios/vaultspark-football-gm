@@ -20,17 +20,17 @@
 --      shipped: point the service's connection setting at the new role and
 --      restart it. Roll back by restoring the previous connection setting.
 --
--- ── Before switching: the service cannot start as this role yet ─────────────
+-- ── Before switching ────────────────────────────────────────────────────────
 --
 --   On every start the service runs its schema setup (CREATE SCHEMA / CREATE
 --   TABLE / CREATE INDEX ... IF NOT EXISTS and an insert into
 --   schema_migrations). PostgreSQL checks the CREATE privilege before it
 --   checks "IF NOT EXISTS", and CREATE INDEX needs table ownership, so a role
 --   without those rights is refused and the service will not start.
---   The schema setup therefore has to move to an owner-run migration step (or
---   be skipped when the service is told the schema is managed) BEFORE the
---   connection is switched. Confirm on a scratch database first: start the
---   service as this role and check that /health answers.
+--   Set COMMUNITY_MANAGE_SCHEMA=0 and supply COMMUNITY_DATABASE_URL and
+--   COMMUNITY_DATABASE_PASSWORD for the runtime role after the owner applies
+--   the schema. Startup verifies the required migration record.
+--   Confirm the readback and a transfer round trip on a staging database first.
 --
 -- ── When a release adds a table ─────────────────────────────────────────────
 --
@@ -120,7 +120,7 @@ $$;
 
 -- Tables added by later schema versions. Each is granted only if it exists, so
 -- this file also runs against a database on an earlier version.
-DO $
+DO $$
 BEGIN
   -- Gridiron Census day counters (schema version 4): read for the totals and
   -- added to in place (an INSERT ... ON CONFLICT DO UPDATE). Never deleted.
@@ -139,7 +139,7 @@ BEGIN
     GRANT SELECT, INSERT, DELETE ON community_stats.save_transfers TO community_stats_runtime;
   END IF;
 END
-$;
+$$;
 
 -- Deliberately absent: ALTER DEFAULT PRIVILEGES. Future tables get no runtime
 -- access until this file names them.

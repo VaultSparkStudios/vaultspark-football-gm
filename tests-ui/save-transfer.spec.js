@@ -35,6 +35,14 @@ test("receiving a one-time transfer requires consent before replacing a differen
   const seen = [];
   const collectionGate = Promise.withResolvers();
   const countRequests = (method) => seen.filter((entry) => entry.startsWith(`${method} `)).length;
+  let interruptedImport = false;
+  await page.route("**/api/snapshot/import", async (route) => {
+    if (route.request().postDataJSON()?.beforeTransfer && !interruptedImport) {
+      interruptedImport = true;
+      return route.fulfill({ status: 409, json: { ok: false, error: "Pause before replacing your league." } });
+    }
+    return route.continue();
+  });
   await page.route("**/community/v1/transfer/*", async (route) => {
     const request = route.request();
     const id = new URL(request.url()).pathname.split("/").pop();
@@ -128,12 +136,24 @@ test("receiving a one-time transfer requires consent before replacing a differen
   } finally {
     collectionGate.resolve();
   }
+  await expect(panel.locator("#saveTransferStatus")).toContainText("Keep this page open to retry", { timeout: 120_000 });
+  expect(await activeTeam()).toBe("MIA");
+  expect(countRequests("GET")).toBe(1);
+  await receive.click();
+  await confirm.click();
   await expect(panel.locator("#saveTransferStatus")).toContainText("League received", { timeout: 120_000 });
   expect(held.size).toBe(0);
   expect(countRequests("POST")).toBe(1);
   expect(countRequests("GET")).toBe(1);
   await expect(page.locator("#statusChip")).toContainText("Ready", { timeout: 60_000 });
   expect(await activeTeam()).toBe("BUF");
+
+  const prior = await page.evaluate(async () => {
+    const { api } = await import("./lib/appState.js");
+    const { slots } = await api("/api/backups");
+    return slots.find(({ slot }) => slot.startsWith("auto-before-transfer-"))?.slot || null;
+  });
+  expect(prior).toBeTruthy();
 
   // A second use of the code finds nothing and the panel does not claim success.
   await input.fill(typed);
@@ -143,4 +163,10 @@ test("receiving a one-time transfer requires consent before replacing a differen
   expect(countRequests("GET")).toBe(2);
   await expect(input).toHaveValue(typed);
   expect(await activeTeam()).toBe("BUF");
+
+  await page.evaluate(async (slot) => {
+    const { api } = await import("./lib/appState.js");
+    await api("/api/backups/load", { method: "POST", body: { slot } });
+  }, prior);
+  expect(await activeTeam()).toBe("MIA");
 });

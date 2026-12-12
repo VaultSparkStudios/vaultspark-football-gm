@@ -13,11 +13,13 @@
     "./guides.html",
     "./faq.html",
     "./help.html",
+    "./challenges.html",
     "./features.html",
     "./simulation.html",
     "./stats",
     "./status.html",
     "./about.html",
+    "./contact.html",
     "./media.html",
     "./privacy.html",
     "./terms.html"
@@ -29,6 +31,7 @@
         "./index.html",
         "./guides.html",
         "./faq.html",
+        "./challenges.html",
         "./help.html"
       ]
     },
@@ -45,6 +48,7 @@
       "label": "Studio",
       "links": [
         "./about.html",
+        "./contact.html",
         "./media.html"
       ]
     },
@@ -58,8 +62,10 @@
   ],
   "footerOnly": [
     "./help.html",
+    "./challenges.html",
     "./simulation.html",
     "./about.html",
+    "./contact.html",
     "./media.html",
     "./privacy.html",
     "./terms.html"
@@ -73,6 +79,8 @@
     "features.html",
     "faq.html",
     "about.html",
+    "contact.html",
+    "challenges.html",
     "status.html",
     "privacy.html",
     "terms.html",
@@ -88,6 +96,8 @@
     "./faq.html": "FAQ",
     "./help.html": "Help",
     "./about.html": "About & Press",
+    "./contact.html": "Contact",
+    "./challenges.html": "Challenges",
     "./simulation.html": "The Simulation",
     "./stats": "Gridiron Census",
     "./status.html": "Updates",

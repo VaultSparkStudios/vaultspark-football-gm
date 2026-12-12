@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Challenges — Franchise Architect: Football</title>
+    <meta name="description" content="Play a daily or weekly football franchise challenge, or rehearse a trade deadline with a private practice league." />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script src="./lib/themeBoot.js"></script>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./site.css" />
+  </head>
+  <body class="setup-body">
+    <div class="bg-layer"></div>
+    <main class="site-page site-page--reading">
+      <header class="site-intro">
+        <h1>Football challenges</h1>
+        <p>Make a deadline call in a private practice league, or start from the same league as other general managers.</p>
+      </header>
+      <section class="site-section" id="deadline-practice" aria-labelledby="deadlineHeading">
+        <h2 id="deadlineHeading">Practice a trade deadline</h2>
+        <p>Your owner wants the playoffs. A rival is selling a veteran defender, and your best offensive lineman is due a new deal. See how the cap and draft board change when you buy, counter, or hold.</p>
+        <button type="button" class="btn-primary" id="loadDeadlinePractice">Open the offer</button>
+        <p role="status" id="deadlinePracticeStatus"></p>
+        <div id="deadlinePracticeOffer" hidden>
+          <h3 id="deadlinePracticeTeams" tabindex="-1"></h3>
+          <p id="deadlinePracticeBriefing"></p>
+          <div class="row" role="group" aria-label="Your trade decision">
+            <button type="button" class="btn-primary" data-deadline-choice="buy"></button>
+            <button type="button" data-deadline-choice="counter"></button>
+            <button type="button" data-deadline-choice="hold">Keep your picks</button>
+          </div>
+          <section id="deadlinePracticeResults" aria-labelledby="deadlineResultsHeading" hidden>
+            <h3 id="deadlineResultsHeading" tabindex="-1">Your comparison</h3>
+            <p>Every branch starts from the same seed and plays one game. The score is one simulated outcome. Your franchise and the challenge boards stay separate.</p>
+            <div id="deadlinePracticeReceipts" class="deadline-result-grid"></div>
+          </section>
+        </div>
+      </section>
+      <section class="site-section" aria-labelledby="sharedChallengesHeading">
+        <h2 id="sharedChallengesHeading">Shared leagues</h2>
+        <ul>
+          <li><a href="./?challenge=daily">Today's League</a> gives everyone the same club, starting league and first-season objective for the day.</li>
+          <li><a href="./?challenge=weekly">Weekly Challenge</a> gives everyone one club and a shared season goal for the week.</li>
+        </ul>
+        <p>When the service has enough results, players who opted into Community Stats can compare eligible scores. You can still play either league locally.</p>
+      </section>
+    </main>
+    <footer class="studio-legal-footer"><span class="studio-copyright" data-studio-copyright>© 2026 VaultSpark Studios LLC. All rights reserved.</span> · <a href="https://vaultsparkstudios.com/" rel="author">Studio home</a></footer>
+    <script type="module" src="./lib/deadlinePracticePage.js"></script>
+  </body>
+</html>

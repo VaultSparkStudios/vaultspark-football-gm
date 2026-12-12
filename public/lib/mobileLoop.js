@@ -129,7 +129,9 @@ export function renderMobileOverlay(state, onAdvanceWeek) {
 
       ${needs ? `<div class="ml-needs"><strong>Roster Needs:</strong> ${_esc(needs)}</div>` : ""}
 
-      <section class="ml-trophy-road" aria-label="Trophy Road"><div id="mobileTrophyRoadContent"></div></section>
+      <div class="ml-decision-deck" aria-label="General Manager decision deck">
+        ${decisionDeck.map((card, index) => renderDecisionCard(card, index)).join("")}
+      </div>
 
       ${objective ? `<button type="button" class="ml-architect-objective" data-mobile-objective data-target-tab="${_escAttr(objective.targetTab)}" data-target-id="${_escAttr(objective.targetId)}">
         <span class="ml-pressure-kicker">${_esc(objective.label)}</span>
@@ -148,9 +150,7 @@ export function renderMobileOverlay(state, onAdvanceWeek) {
         `).join("")}
       </div>
 
-      <div class="ml-decision-deck" aria-label="General Manager decision deck">
-        ${decisionDeck.map((card, index) => renderDecisionCard(card, index)).join("")}
-      </div>
+      <section class="ml-trophy-road" aria-label="Trophy Road"><div id="mobileTrophyRoadContent"></div></section>
 
       <div class="ml-actions">
         <button class="ml-btn primary" id="mlAdvanceWeekBtn" ${blockingCommand ? "disabled aria-disabled=\"true\"" : ""}>${blockingCommand ? "Resolve Decision First" : state.mobilePendingDecisionChoice ? "Commit Plan & Advance" : "⏭ Advance Week"}</button>

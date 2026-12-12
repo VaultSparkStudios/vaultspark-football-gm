@@ -238,6 +238,11 @@
 
 /* ── Press kit ─────────────────────────────────────────────────── */
 .site-facts { display: grid; gap: 0; margin: 0; }
+#deadline-practice button { min-height: 44px; }
+.deadline-result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .75rem; margin-top: .75rem; }
+.deadline-result-card { background: var(--card-grad); border: 1px solid var(--line); border-radius: .6rem; padding: .85rem; }
+.deadline-result-card h4 { margin: 0 0 .45rem; }
+.deadline-result-card p:last-child { margin-bottom: 0; }
 .site-fact { display: grid; grid-template-columns: minmax(140px, 0.32fr) minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .site-fact:last-child { border-bottom: 0; }
 .site-fact dt { font-weight: 700; color: var(--ink); }

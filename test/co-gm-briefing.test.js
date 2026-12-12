@@ -49,6 +49,13 @@ test("Co-GM filenames bind the visible franchise authority", () => {
   assert.equal(coGmBriefingFilename(packet), "co-gm-brief-buf-2028-w9.json");
 });
 
+test("the compact clipboard briefing preserves every field in fewer bytes", () => {
+  const packet = buildCoGmBriefingPacket();
+  const compact = serializeCoGmBriefingPacket(packet, { compact: true });
+  assert.deepEqual(JSON.parse(compact), JSON.parse(serializeCoGmBriefingPacket(packet)));
+  assert.ok(Buffer.byteLength(compact) < Buffer.byteLength(serializeCoGmBriefingPacket(packet)));
+});
+
 test("unknown Co-GM numbers remain unknown while decimal zero remains a fact", () => {
   for (const unknown of [null, undefined, "", "  ", false, true, [], {}, "0x10", "Infinity"]) {
     const input = dashboard();

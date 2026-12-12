@@ -43,11 +43,11 @@ test(`session commits exactly one ${scenario.name} with a durable evidence trail
   await createPlayScenario(page, scenario);
   await expect(page.locator(".tutorial-overlay")).toBeVisible();
 
-  // The Opening Contract is one screen: three calls, each with an answer
-  // already selected, and one confirm. The dialog closes itself once applied.
+  // The main scouting call is open. The other two selections have defaults.
   await expect(page.locator(".tutorial-group")).toHaveCount(3);
   await expect(page.locator(".tutorial-choice.selected")).toHaveCount(3);
   await expect(page.locator("#tutNextBtn")).toBeEnabled();
+  await page.locator("#tutorialClubSettings > summary").click();
   for (const group of await page.locator(".tutorial-group").all()) await group.locator(".tutorial-choice").first().click();
   await expect(page.locator(".tutorial-choice.selected")).toHaveCount(3);
   await page.locator("#tutNextBtn").click();

@@ -17,14 +17,11 @@ export async function handleStatsRoutes(req, res, url, ctx) {
     const type = url.searchParams.get("type");
     const year = toInt(url.searchParams.get("year"));
     const limit = Math.max(1, Math.min(2000, toInt(url.searchParams.get("limit")) || 250));
+    const transactions = ctx.session.getTransactionLog({ limit, team: team || null, type: type || null, year });
     sendJson(res, 200, {
       ok: true,
-      transactions: ctx.session.getTransactionLog({
-        limit,
-        team: team || null,
-        type: type || null,
-        year
-      })
+      transactions,
+      ...(url.searchParams.get("includePickOutcomes") === "1" ? { pickOutcomes: ctx.session.getTradedPickOutcomes(transactions) } : {})
     });
     return true;
   }

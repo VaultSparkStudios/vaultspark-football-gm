@@ -32,29 +32,38 @@ function weeklyCandidate(entry, seasonYear) {
   };
 }
 
-function tradeCandidate(entry, seasonYear, teamId) {
+function tradeCandidate(entry, seasonYear, teamId, pickOutcomes) {
   const details = entry.details || {};
+  const decision = details.offerDecision;
+  const onClock = entry.type === "draft-trade";
+  const fromA = onClock ? [details.livePick].filter(Boolean) : [...(details.fromA || []), ...(details.picksFromA || [])];
+  const fromB = onClock ? (details.picksToControlledTeam || []) : [...(details.fromB || []), ...(details.picksFromB || [])];
   const outgoing = entry.teamA === teamId
-    ? [...(details.fromA || []), ...(details.picksFromA || [])]
-    : [...(details.fromB || []), ...(details.picksFromB || [])];
+    ? fromA : fromB;
   const incoming = entry.teamA === teamId
-    ? [...(details.fromB || []), ...(details.picksFromB || [])]
-    : [...(details.fromA || []), ...(details.picksFromA || [])];
+    ? fromB : fromA;
   const rival = entry.teamA === teamId ? entry.teamB : entry.teamA;
+  const isTrade = entry.type === "trade" || onClock;
+  const action = decision?.action === "counter" ? "Opened a counter" : decision?.action === "decline" ? "Declined the offer" : "Accepted the offer";
+  const observed = isTrade
+    ? `Sent ${assetNames(outgoing).join(", ") || "no named assets"}; received ${assetNames(incoming).join(", ") || "no named assets"}.`
+    : "No players or picks moved in this action.";
+  const lineage = [...outgoing, ...incoming].map(asset => pickOutcomes.get(asset.id)).filter(Boolean)
+    .map(row => `${row.teamId} used pick ${row.pick} in ${row.year} on ${row.player}${row.position ? ` (${row.position})` : ""}.`);
   return {
-    id: entry.id || `trade-${seasonYear}-${entry.seq || 0}`,
+    id: decision?.offerId || entry.id || `trade-${seasonYear}-${entry.seq || 0}`,
     source: "trade",
-    sourceLabel: "Trade desk",
+    sourceLabel: onClock ? "On-clock trade" : "Trade desk",
     year: Number(entry.year || seasonYear),
     week: Number(entry.week || 0),
-    title: `Exchange with ${text(rival, "another club")}`,
-    declaredIntent: "The completed deal is on record; no pre-trade intent was noted.",
-    observedEvidence: `Sent ${assetNames(outgoing).join(", ") || "no named assets"}; received ${assetNames(incoming).join(", ") || "no named assets"}.`,
-    nextAdaptation: "Judge the acquired assets over future seasons; this season-end cut does not grade the trade from one snapshot.",
-    evidenceState: "incomplete",
+    title: decision ? `${action} from ${text(rival, "another club")}` : `Exchange with ${text(rival, "another club")}`,
+    declaredIntent: decision ? `${action}.` : "The completed deal is on record; no pre-trade intent was noted.",
+    observedEvidence: [observed, decision?.rationale ? `Rival rationale: ${decision.rationale}` : null, ...lineage].filter(Boolean).join(" "),
+    nextAdaptation: isTrade ? "Track the players and picks in future seasons." : "Reassess the package if the trade desk returns with new terms.",
+    evidenceState: decision ? "joined" : "incomplete",
     causalStatus: "non-causal",
-    limitations: "Execution is proven, but intent and downstream player value are incomplete.",
-    gmChoice: false,
+    limitations: decision ? "The record links the rival's stated rationale to your action. Future player value is still open." : "The transaction records the assets that changed hands.",
+    gmChoice: Boolean(decision),
     weeklyPlan: false,
     editorialScore: 54 + Math.min(12, (outgoing.length + incoming.length) * 2)
   };
@@ -83,12 +92,13 @@ function draftCandidate(selection, seasonYear) {
   };
 }
 
-export function buildArchitectCut({ seasonYear, teamId, architectLedger = [], transactions = [], draftHistory = [] } = {}) {
+export function buildArchitectCut({ seasonYear, teamId, architectLedger = [], transactions = [], draftHistory = [], pickOutcomes = [] } = {}) {
   const year = Number(seasonYear);
+  const pickIndex = new Map(pickOutcomes.map(row => [row.pickId, row]));
   const weekly = architectLedger.filter((entry) => Number(entry?.year) === year).map((entry) => weeklyCandidate(entry, year));
   const trades = transactions
-    .filter((entry) => entry?.type === "trade" && Number(entry.year) === year && (!teamId || entry.teamA === teamId || entry.teamB === teamId))
-    .map((entry) => tradeCandidate(entry, year, teamId));
+    .filter((entry) => ["trade", "draft-trade", "trade-offer-decision"].includes(entry?.type) && Number(entry.year) === year && (!teamId || entry.teamA === teamId || entry.teamB === teamId))
+    .map((entry) => tradeCandidate(entry, year, teamId, pickIndex));
   const draft = (draftHistory.find((entry) => Number(entry?.year) === year)?.selections || [])
     .filter((selection) => !teamId || selection.teamId === teamId)
     .map((selection) => draftCandidate(selection, year));
@@ -96,7 +106,7 @@ export function buildArchitectCut({ seasonYear, teamId, architectLedger = [], tr
     .sort((left, right) => right.editorialScore - left.editorialScore || right.week - left.week || left.id.localeCompare(right.id));
   const sources = {
     weeklyPlans: weekly.filter((entry) => entry.weeklyPlan).length,
-    gmChoices: weekly.filter((entry) => entry.gmChoice).length + draft.filter((entry) => entry.gmChoice).length,
+    gmChoices: [...weekly, ...trades, ...draft].filter((entry) => entry.gmChoice).length,
     trades: trades.length,
     draftCalls: draft.length
   };

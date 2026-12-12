@@ -310,7 +310,7 @@ export function renderChangelogFeed(notes, { siteUrl, pagePath = "changelog.html
  * public-truth freshness gate (which reads the source) and the history both
  * keep one home.
  */
-const KNOWN_ISSUES_SECTION = /[ \t]*<section\b[^>]*\bid="known-issues"[^>]*>[\s\S]*?<\/section>[ \t]*\r?\n?/;
+const CURRENT_STATUS_SECTIONS = /[ \t]*<section\b[^>]*\bid="(?:status|early-access|whats-next|known-issues)"[^>]*>[\s\S]*?<\/section>[ \t]*\r?\n?/g;
 
 export function splitStatusNotes(html, { keep = 4, archiveHref = "./status-archive.html" } = {}) {
   const notes = parseReleaseNotes(html);
@@ -330,8 +330,7 @@ export function splitStatusNotes(html, { keep = 4, archiveHref = "./status-archi
     .replace(/<meta property="og:title" content="[^"]*"/, '<meta property="og:title" content="Changelog — Franchise Architect: Football"')
     .replace(/<meta property="og:description" content="[^"]*"/, `<meta property="og:description" content="${archiveDescription}"`)
     .replace(/<h1>[^<]*<\/h1>/, "<h1>Changelog</h1>")
-    // Known issues describe today, not history: they stay on the updates page.
-    .replace(KNOWN_ISSUES_SECTION, "")
+    .replace(CURRENT_STATUS_SECTIONS, "")
     .replace(/(<h2>Release Notes<\/h2>)([\s\S]*?)(<\/section>)/, (whole, open, body, close) =>
       `<h2>Every release note</h2>\n<p class="small">Newest first. The <a href="./status.html">updates page</a> carries the latest ${keep} and the <a href="./status.html#known-issues">known issues</a>; subscribe with the <a href="./changelog.xml">RSS feed</a>.</p>\n${notes.map(renderNote).join("\n")}\n${close}`
     );

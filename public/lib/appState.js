@@ -80,6 +80,8 @@ export const state = {
   selectedAwardsYear: null,
   selectedDecisionArchiveYear: null,
   decisionArchiveTransactions: [],
+  decisionArchivePickOutcomes: [],
+  decisionArchiveAuthorityKey: null,
   teamHistory: null,
   historyTimeline: null,
   historyPlayerSearchResults: [],
@@ -159,7 +161,7 @@ export const GUIDE_SECTIONS = [
   },
   {
     title: "Stats, History, And Saves",
-    body: "Statistics covers season, career and team views with regular-season and playoff filters. Dynasty keeps records, champions, awards, the Hall of Fame and player timelines. Your league saves in this browser; Settings has named saves, backups, export and optional cloud sync."
+    body: "Statistics covers season, career and team views with regular-season and playoff filters. Dynasty keeps records, champions, awards, the Hall of Fame and player timelines. Open GM Profile → Saves and Backups to manage named saves, rolling backups, exports and device transfers."
   }
 ];
 export const STATS_BENCHMARK_HINTS = {

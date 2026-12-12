@@ -22,6 +22,7 @@ import { executeAdvanceWeekTransaction } from "../../runtime/advanceWeekCommand.
 import { inspectSnapshotCompatibility, migrateSnapshot, snapshotErrorPayload } from "../../runtime/snapshotMigration.js";
 import { authorizeCommand } from "../../runtime/franchiseAuthority.js";
 import { runCareerCommand } from "../../runtime/careerCommand.js";
+import { runDeadlinePractice } from "../../runtime/deadlinePractice.js";
 import { handleArchitectThesisRequest } from "../../runtime/handlers/architectThesisHandler.js";
 import { handleTradeOffersRequest } from "../../runtime/handlers/tradeOffersHandler.js";
 import { handleFranchiseMomentRequest } from "../../runtime/handlers/franchiseMomentHandler.js";
@@ -538,7 +539,7 @@ export function createLocalApiRuntime({
 
     const finish = (response) => {
       trackRouteMetric(pathname, now() - started);
-      if (session) {
+      if (session && pathname !== "/api/deadline-practice") {
         session.trackCounter("api-request");
         session.trackTiming(`api:${pathname}`, now() - started);
       }
@@ -597,6 +598,15 @@ export function createLocalApiRuntime({
             }
           })
         );
+      }
+
+      if (method === "GET" && pathname === "/api/deadline-practice") {
+        const result = runDeadlinePractice(buildSession);
+        return finish(jsonResponse(result.ok ? 200 : 409, result));
+      }
+      if (method === "POST" && pathname === "/api/deadline-practice") {
+        const result = runDeadlinePractice(buildSession, body?.choice ?? "");
+        return finish(jsonResponse(result.ok ? 200 : 400, result));
       }
 
       ensureSession();
@@ -1127,10 +1137,12 @@ export function createLocalApiRuntime({
         const type = url.searchParams.get("type");
         const year = toInt(url.searchParams.get("year"));
         const limit = Math.max(1, Math.min(2000, toInt(url.searchParams.get("limit")) || 250));
+        const transactions = session.getTransactionLog({ limit, team: team || null, type: type || null, year });
         return finish(
           jsonResponse(200, {
             ok: true,
-            transactions: session.getTransactionLog({ limit, team: team || null, type: type || null, year })
+            transactions,
+            ...(url.searchParams.get("includePickOutcomes") === "1" ? { pickOutcomes: session.getTradedPickOutcomes(transactions) } : {})
           })
         );
       }
@@ -1470,8 +1482,17 @@ export function createLocalApiRuntime({
         } catch (error) {
           return finish(jsonResponse(error.status || 400, snapshotErrorPayload(error)));
         }
+        if (body.beforeTransfer === true) {
+          if (activeSimulationJob()) return finish(jsonResponse(409, { ok: false, error: "Wait for simulation to finish, then retry receiving this league." }));
+          // Keep the league as it stands at replacement, including decisions
+          // made while the encrypted copy was arriving. The incoming league
+          // must not immediately evict this restore point from rolling storage.
+          if (!await writeAutoBackup("before-transfer")) {
+            return finish(jsonResponse(409, { ok: false, error: "The open league could not be backed up. Free some browser storage and retry receiving this league." }));
+          }
+        }
         session = applyPersistenceProfile(replacement);
-        writeAutoBackup("snapshot-import");
+        if (body.beforeTransfer !== true) writeAutoBackup("snapshot-import");
         return finish(jsonResponse(200, { ok: true, state: getAugmentedState(session) }));
       }
 
@@ -1488,6 +1509,14 @@ export function createLocalApiRuntime({
 
       if (method === "GET" && pathname === "/api/backups") {
         return finish(jsonResponse(200, { ok: true, slots: saveStore.listBackupSlots() }));
+      }
+
+      if (method === "POST" && pathname === "/api/backups/before-transfer") {
+        if (activeSimulationJob()) return finish(jsonResponse(409, { ok: false, error: "Wait for simulation to finish before receiving a league. Your transfer code is still unused." }));
+        const saved = await writeAutoBackup("before-transfer");
+        return finish(saved
+          ? jsonResponse(200, { ok: true, saved })
+          : jsonResponse(409, { ok: false, error: "The open league could not be backed up. Your transfer code is still unused. Export a snapshot and free some browser storage before trying again." }));
       }
 
       if (method === "POST" && pathname === "/api/saves/save") {

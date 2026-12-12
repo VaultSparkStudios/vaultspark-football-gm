@@ -312,6 +312,7 @@ export function renderOpeningContract() {
     // legacy skip) — a dead-end until declared. Render the recovery CTA instead
     // of hiding the franchise's founding decision forever.
     card.hidden = false;
+    if (card.querySelector("[data-declare-opening-contract]")) return;
     const kicker = document.createElement("span");
     kicker.className = "brand-kicker";
     kicker.textContent = "Opening Contract · Undeclared";
@@ -321,6 +322,7 @@ export function renderOpeningContract() {
     const declare = document.createElement("button");
     declare.type = "button";
     declare.className = "btn-primary";
+    declare.dataset.declareOpeningContract = "1";
     declare.textContent = "Declare Opening Contract";
     declare.addEventListener("click", () => {
       document.dispatchEvent(new CustomEvent("vsfgm:run-opening-contract"));
@@ -378,11 +380,13 @@ export function renderOpeningContract() {
     action.textContent = "Play This Week";
     evidence.appendChild(action);
   }
-const scoutingTruth = document.createElement("small");
+  const scoutingTruth = document.createElement("small");
   scoutingTruth.className = "opening-contract-scouting-truth";
   const scouting = receipt.effects.scouting;
   scoutingTruth.textContent = scouting?.status === "pending-draft-class"
-    ? "Pending a real draft class — no prospect has been fabricated."
+    ? scouting.pointsReserved > 0
+      ? `${scouting.pointsReserved} scouting points set aside for the first prospect your director flags.`
+      : "Your director will pin the first flagged prospect when a draft class opens."
     : scouting?.status === "declined"
       ? "No opening prospect was pinned and no scouting points were spent."
       : `First-call evidence applied to ${scouting?.prospect || scouting?.prospectId || "the live scouting board"}.`;

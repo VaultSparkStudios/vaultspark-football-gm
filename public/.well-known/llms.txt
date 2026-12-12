@@ -19,7 +19,8 @@ Useful paths:
 - /status.html - updates: current status, early access and the public beta, known issues, what is next, and the latest dated release notes
 - /status-archive.html - changelog: every dated release note (also at /changelog.html)
 - /changelog.xml - RSS feed of the changelog
-- /about.html#contact - project contact and bug reports
+- /contact - project contact and bug reports
+- /challenges - private seeded trade deadline practice and links to shared daily and weekly leagues
 - /privacy.html - privacy notice
 - /terms.html - terms and rights notice
 - /agents.json - machine-readable agent metadata

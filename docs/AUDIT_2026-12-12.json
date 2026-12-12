@@ -1,0 +1,1126 @@
+{
+  "date": "2026-12-12",
+  "session": 144,
+  "project": {
+    "slug": "franchise-architect-football",
+    "name": "Franchise Architect: Football",
+    "type": "game"
+  },
+  "displayName": "Franchise Architect: Football versus Football GM",
+  "profile": {
+    "type": "game",
+    "audience": "public-unlaunched",
+    "rubric": "head-to-head browser franchise and beta readiness",
+    "staging": "independent Pages origin",
+    "source": "Studio registry, project status, source and rendered production"
+  },
+  "lifecycleFocus": {
+    "stage": "FB",
+    "recordedStage": "FB",
+    "display": "FORGE · BETA",
+    "audience": "public-unlaunched",
+    "health": "yellow",
+    "releaseTarget": null,
+    "mode": "public-beta-hardening",
+    "readiness": true,
+    "areas": [
+      "core journeys and product correctness",
+      "onboarding and identity/access",
+      "accessibility, mobile parity and every supported theme",
+      "performance and capacity",
+      "security, privacy, data integrity and abuse controls",
+      "backup, recovery and rollback",
+      "email and notifications where used",
+      "observability and actionable analytics",
+      "feedback, support and issue triage",
+      "branding, legal, contact and rights/provenance",
+      "human and agent access where applicable",
+      "staging, release evidence and truthful beta/release communication"
+    ],
+    "stageConflict": null,
+    "statusSource": "project-status",
+    "stageSource": "project-status"
+  },
+  "readinessAssessment": [
+    {
+      "area": "core journeys and product correctness",
+      "status": "partial",
+      "evidence": "Fresh local league, the opening choices, all 14 desktop panels and reload were exercised. Full career and pressure cases remain.",
+      "nextAcceptanceCheck": "Prove first-week through first-offseason continuity in the candidate.",
+      "owner": "Project maintainer",
+      "observedAt": "2026-12-12T07:28:36.261Z",
+      "sourceRevision": "e75c562c063f2c5e3e8546efc3c239da1e13784a"
+    },
+    {
+      "area": "onboarding and identity/access",
+      "status": "partial",
+      "evidence": "Fresh guest play works. Login and account routes returned 404. Franchise data lives in local player space.",
+      "nextAcceptanceCheck": "Prove guest return, blocked storage and the scope of any applicable identity flow.",
+      "owner": "Project maintainer",
+      "observedAt": "2026-12-12T07:28:36.261Z",
+      "sourceRevision": "e75c562c063f2c5e3e8546efc3c239da1e13784a"
+    },
+    {
+      "area": "accessibility, mobile parity and every supported theme",
+      "status": "partial",
+      "evidence": "Rendered 390px and desktop opening screens were inspected. The third opening call is below the initial mobile fold.",
+      "nextAcceptanceCheck": "Capture both themes and every touched state and verify keyboard and screen reader flow.",
+      "owner": "Project maintainer",
+      "observedAt": "2026-12-12T07:28:36.261Z",
+      "sourceRevision": "e75c562c063f2c5e3e8546efc3c239da1e13784a"
+    },
+    {
+      "area": "performance and capacity",
+      "status": "partial",
+      "evidence": "Static browser budget passes at 637961 of 730000 bytes. Competitive performance is unmeasured.",
+      "nextAcceptanceCheck": "Profile cold/warm staging on representative devices and compare streaming/worker options against the baseline.",
+      "owner": "Project maintainer",
+      "observedAt": "2026-12-12T07:28:36.261Z",
+      "sourceRevision": "e75c562c063f2c5e3e8546efc3c239da1e13784a"
+    },
+    {
+      "area": "security, privacy, data integrity and abuse controls",
+      "status": "partial",
+      "evidence": "Production and staging home headers were sampled. SQL admission and insert are separate. Database role and concurrency require proof.",
+      "nextAcceptanceCheck": "Prove capacity invariants, scoped database privileges and privacy/consent outcomes.",
+      "owner": "Project maintainer",
+      "observedAt": "2026-12-12T07:28:36.261Z",
+      "sourceRevision": "e75c562c063f2c5e3e8546efc3c239da1e13784a"
+    },
+    {
+      "area": "backup, recovery and rollback",
+      "status": "partial",
+      "evidence": "Confirmation precedes the one-time transfer request. S143 has source-bound evidence for the previous candidate.",
+      "nextAcceptanceCheck": "Recheck reload, interrupted write, update recovery and service unavailability on the exact candidate.",
+      "owner": "Project maintainer",
+      "observedAt": "2026-12-12T07:28:36.261Z",
+      "sourceRevision": "e75c562c063f2c5e3e8546efc3c239da1e13784a"
+    },
+    {
+      "area": "email and notifications where used",
+      "status": "unknown",
+      "evidence": "About exposes a project address. Canonical contact returned 404. Round-trip email is not verified.",
+      "nextAcceptanceCheck": "Verify mailbox receipt and a reply sent as the project alias.",
+      "owner": "Project mailbox owner",
+      "observedAt": "2026-12-12T07:28:36.261Z",
+      "sourceRevision": "e75c562c063f2c5e3e8546efc3c239da1e13784a"
+    },
+    {
+      "area": "observability and actionable analytics",
+      "status": "partial",
+      "evidence": "Statistics and release surfaces are present. Cohort-size threshold and comparison outcomes require fresh measurement.",
+      "nextAcceptanceCheck": "Verify suppressed/live/unavailable states and collect permissioned first-use and return measures.",
+      "owner": "Project maintainer",
+      "observedAt": "2026-12-12T07:28:36.261Z",
+      "sourceRevision": "e75c562c063f2c5e3e8546efc3c239da1e13784a"
+    },
+    {
+      "area": "feedback, support and issue triage",
+      "status": "partial",
+      "evidence": "Feedback is visible in Settings and Help links to contact. Live triage turnaround is unmeasured.",
+      "nextAcceptanceCheck": "Run an end-to-end submission and disposition drill with an assigned maintainer.",
+      "owner": "Project maintainer",
+      "observedAt": "2026-12-12T07:28:36.261Z",
+      "sourceRevision": "e75c562c063f2c5e3e8546efc3c239da1e13784a"
+    },
+    {
+      "area": "branding, legal, contact and rights/provenance",
+      "status": "partial",
+      "evidence": "About, media and legal surfaces render. Contact and legal/rights review remain release evidence.",
+      "nextAcceptanceCheck": "Verify the contact destination, approved claim copy and media usage details.",
+      "owner": "Project maintainer",
+      "observedAt": "2026-12-12T07:28:36.261Z",
+      "sourceRevision": "e75c562c063f2c5e3e8546efc3c239da1e13784a"
+    },
+    {
+      "area": "human and agent access where applicable",
+      "status": "partial",
+      "evidence": "Guest game, agents.json, llms.txt and the Co-GM schema load. A proposal workflow is not established.",
+      "nextAcceptanceCheck": "Validate machine-readable examples against the exported schema and the shipped guest actions.",
+      "owner": "Project maintainer",
+      "observedAt": "2026-12-12T07:28:36.261Z",
+      "sourceRevision": "e75c562c063f2c5e3e8546efc3c239da1e13784a"
+    },
+    {
+      "area": "staging, release evidence and truthful beta/release communication",
+      "status": "partial",
+      "evidence": "Independent staging responds and the site says early access. Prior exact S143 deploy evidence is historical for a future candidate.",
+      "nextAcceptanceCheck": "Rehearse the exact beta rollout and rollback, obtain the applicable release approval and verify readback.",
+      "owner": "Project maintainer",
+      "observedAt": "2026-12-12T07:28:36.261Z",
+      "sourceRevision": "e75c562c063f2c5e3e8546efc3c239da1e13784a"
+    }
+  ],
+  "axes": {
+    "features-depth": 1.5,
+    "ui-ux-feedback": 3,
+    "gamification-immersion": 5,
+    "ai-intelligence": 1.5,
+    "security": 2,
+    "speed-organization-efficiency": 2,
+    "token-cost": 1,
+    "observability-honesty": 2,
+    "sil-debt": 1
+  },
+  "items": [
+    {
+      "id": 1,
+      "rank": 1,
+      "slug": "trust-and-recovery",
+      "title": "Trust and recovery",
+      "tier": "🔥",
+      "axis": "security",
+      "category": "security",
+      "effortHours": 24,
+      "impact": 10,
+      "innovation": 5,
+      "weightedImpact": 20,
+      "priority": 21.27,
+      "recipe": "Prove atomic transfer admission, role separation and durable restore with bounded staging fixtures.",
+      "premise": "Transfer admission reads the held payload budget separately from insertion. Save collection already has an explicit replacement confirmation",
+      "premises": [
+        {
+          "claim": "Transfer admission reads the held payload budget separately from insertion",
+          "adapter": "file-content",
+          "target": "src/community/communityStore.js",
+          "pattern": "coalesce(sum(octet_length(payload)),0)",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "claim": "Save collection already has an explicit replacement confirmation",
+          "adapter": "file-content",
+          "target": "public/lib/saveTransfer.js",
+          "pattern": "Replace League",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "status": "pending",
+      "executionLog": [
+        {
+          "at": "2026-12-12T08:11:34.355Z",
+          "status": "pending",
+          "note": "Local PostgreSQL 17 fixture applied the project runtime grants and verified managed startup, denied schema creation, 64-file and 256 MiB admission with eight connections, and one-time collection. Chromium proved confirmation, interruption and retry with one collection request, and previous-league restore. Live role and release-candidate recovery are pending."
+        }
+      ],
+      "dependencies": [],
+      "readinessArea": "security, privacy, data integrity and abuse controls",
+      "stageRationale": "The beta must preserve a franchise even when its optional services fail.",
+      "acceptanceEvidence": "Prove atomic transfer admission, role separation and durable restore with bounded staging fixtures.",
+      "ladder": {
+        "L1": {
+          "effortHours": 11,
+          "recipe": "Keep the current confirmation and verify interruption, backup and file fallback."
+        },
+        "L2": {
+          "effortHours": 24,
+          "recipe": "Prove atomic transfer admission, role separation and durable restore with bounded staging fixtures."
+        },
+        "L3": {
+          "effortHours": 48,
+          "recipe": "Verify a fault matrix across migrations, device moves, updates and every supported recovery path."
+        }
+      }
+    },
+    {
+      "id": 2,
+      "rank": 2,
+      "slug": "public-claims-and-contact",
+      "title": "Public claims, navigation and contact",
+      "tier": "🔥",
+      "axis": "observability-honesty",
+      "category": "observability-honesty",
+      "effortHours": 18,
+      "impact": 9,
+      "innovation": 5,
+      "weightedImpact": 18,
+      "priority": 20.82,
+      "recipe": "Give each public claim and repeated block one owner, normalize canonical links and verify the project reply path.",
+      "premise": "The in-game guide still points to Settings for saves. Public Help locates the workflow under GM Profile. public/contact.html is absent as a source file",
+      "premises": [
+        {
+          "claim": "The in-game guide still points to Settings for saves",
+          "adapter": "file-content",
+          "target": "public/lib/appState.js",
+          "pattern": "Settings has named saves, backups, export and optional cloud sync",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "claim": "Public Help locates the workflow under GM Profile",
+          "adapter": "file-content",
+          "target": "public/help.html",
+          "pattern": "Saves and Backups panel on GM Profile",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "claim": "public/contact.html is absent as a source file",
+          "adapter": "file-exists",
+          "target": "public/contact.html",
+          "operator": "eq",
+          "expected": false
+        }
+      ],
+      "status": "pending",
+      "executionLog": [
+        {
+          "at": "2026-12-12T08:11:34.377Z",
+          "status": "pending",
+          "note": "Added Contact, retained legacy anchors, consolidated current release state in Updates, corrected save guidance and reconciled footer, sitemap and agent metadata. Pages build and public compliance checks passed locally. Current MX points to Cloudflare Email Routing; the connected mailbox search returned no recent matching delivery or reply. Live promotion and mail proof remain pending."
+        }
+      ],
+      "dependencies": [
+        1
+      ],
+      "readinessArea": "branding, legal, contact and rights/provenance",
+      "stageRationale": "A prospective player should be able to find accurate help before trusting a long-running save.",
+      "acceptanceEvidence": "Give each public claim and repeated block one owner, normalize canonical links and verify the project reply path.",
+      "ladder": {
+        "L1": {
+          "effortHours": 8,
+          "recipe": "Fix the transfer instructions, correct the save panel link and add a stable contact route."
+        },
+        "L2": {
+          "effortHours": 18,
+          "recipe": "Give each public claim and repeated block one owner, normalize canonical links and verify the project reply path."
+        },
+        "L3": {
+          "effortHours": 36,
+          "recipe": "Generate and verify the shipped claim manifest across rendered HTML, discovery metadata and app help."
+        }
+      }
+    },
+    {
+      "id": 3,
+      "rank": 3,
+      "slug": "first-meaningful-decision",
+      "title": "First meaningful decision",
+      "tier": "🔥",
+      "axis": "ui-ux-feedback",
+      "category": "ui-ux-feedback",
+      "effortHours": 28,
+      "impact": 10,
+      "innovation": 7,
+      "weightedImpact": 30,
+      "priority": 42.8,
+      "recipe": "Lead into one existing scenario decision and its consequence, with editable settings and a measured resume path.",
+      "premise": "Landing exposes a hero start before other setup options. The Desk has an existing opening contract surface",
+      "premises": [
+        {
+          "claim": "Landing exposes a hero start before other setup options",
+          "adapter": "file-content",
+          "target": "public/index.html",
+          "pattern": "Start Your Franchise",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "claim": "The Desk has an existing opening contract surface",
+          "adapter": "file-content",
+          "target": "public/game.html",
+          "pattern": "openingContractCard",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "status": "pending",
+      "executionLog": [
+        {
+          "at": "2026-12-12T08:11:34.389Z",
+          "status": "pending",
+          "note": "Opening Contract leads with the scouting call, exposes editable club defaults, and has a single confirmation. Chromium verified phone viewport, local reload, keyboard dismissal focus and setup/resume behavior. Comparable player activation evidence remains pending."
+        }
+      ],
+      "dependencies": [
+        2
+      ],
+      "readinessArea": "onboarding and identity/access",
+      "stageRationale": "A clear first decision is the fastest test of whether Football GM players see a reason to return.",
+      "acceptanceEvidence": "Lead into one existing scenario decision and its consequence, with editable settings and a measured resume path.",
+      "ladder": {
+        "L1": {
+          "effortHours": 12,
+          "recipe": "Retain current defaults and give new and returning players a single primary path each."
+        },
+        "L2": {
+          "effortHours": 28,
+          "recipe": "Lead into one existing scenario decision and its consequence, with editable settings and a measured resume path."
+        },
+        "L3": {
+          "effortHours": 56,
+          "recipe": "Validate two entry paths through matched comparisons and tune the failing journeys by device."
+        }
+      }
+    },
+    {
+      "id": 4,
+      "rank": 4,
+      "slug": "decision-evidence-and-outcomes",
+      "title": "Decision evidence and outcomes",
+      "tier": "🔥",
+      "axis": "gamification-immersion",
+      "category": "gamification-immersion",
+      "effortHours": 42,
+      "impact": 10,
+      "innovation": 9,
+      "weightedImpact": 50,
+      "priority": 82.43,
+      "recipe": "Ship one deadline dilemma with disclosed evidence, planned trade-offs, a decision receipt and a result that survives reload.",
+      "premise": "Current rehearsal explicitly describes historical evidence. The game renders a decision archive",
+      "premises": [
+        {
+          "claim": "Current rehearsal explicitly describes historical evidence",
+          "adapter": "file-content",
+          "target": "public/lib/architectPlanRehearsal.js",
+          "pattern": "This rehearsal tests your plan against what has already happened.",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "claim": "The game renders a decision archive",
+          "adapter": "file-content",
+          "target": "public/game.html",
+          "pattern": "decisionArchiveContent",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "status": "pending",
+      "executionLog": [
+        {
+          "at": "2026-12-12T08:11:34.399Z",
+          "status": "pending",
+          "note": "Versioned isolated Deadline Practice offers Buy, Counter and Hold through the actual trade authority, simulates a game per branch and stores local results. Engine and browser tests confirm reproducibility and active-save isolation. Real offers write decision receipts into the archive. Later-season scenario continuation is pending."
+        }
+      ],
+      "dependencies": [
+        1,
+        3
+      ],
+      "readinessArea": "core journeys and product correctness",
+      "stageRationale": "The signature game loop should demonstrate cause and consequence within a single guest session.",
+      "acceptanceEvidence": "Ship one deadline dilemma with disclosed evidence, planned trade-offs, a decision receipt and a result that survives reload.",
+      "ladder": {
+        "L1": {
+          "effortHours": 18,
+          "recipe": "Unify one advisor option and its later result with a durable decision identifier."
+        },
+        "L2": {
+          "effortHours": 42,
+          "recipe": "Ship one deadline dilemma with disclosed evidence, planned trade-offs, a decision receipt and a result that survives reload."
+        },
+        "L3": {
+          "effortHours": 84,
+          "recipe": "Add isolated paired seeded replay for high-impact decisions and explain uncertainty using validated outcome distributions."
+        }
+      }
+    },
+    {
+      "id": 5,
+      "rank": 5,
+      "slug": "mobile-gm-workbench",
+      "title": "Mobile GM workbench and visual system",
+      "tier": "🔥",
+      "axis": "ui-ux-feedback",
+      "category": "ui-ux-feedback",
+      "effortHours": 36,
+      "impact": 9,
+      "innovation": 6,
+      "weightedImpact": 27,
+      "priority": 30.87,
+      "recipe": "Build shared decision comparisons and a mobile phase action across the critical GM screens with visual receipts.",
+      "premise": "The top shell offers multiple advance actions. Contracts already has a deep cap surface to connect to the comparison flow",
+      "premises": [
+        {
+          "claim": "The top shell offers multiple advance actions",
+          "adapter": "file-content",
+          "target": "public/game.html",
+          "pattern": "Advance 4 Weeks",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "claim": "Contracts already has a deep cap surface to connect to the comparison flow",
+          "adapter": "file-content",
+          "target": "public/game.html",
+          "pattern": "Cap War Room",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "status": "pending",
+      "executionLog": [
+        {
+          "at": "2026-12-12T08:11:34.408Z",
+          "status": "pending",
+          "note": "Moved the existing decision deck ahead of longer-term Quick View material and made the opening scout decision visible before optional setup. Deeper roster and market comparison work and full candidate theme/accessibility receipts remain pending."
+        }
+      ],
+      "dependencies": [
+        2,
+        3,
+        4
+      ],
+      "readinessArea": "accessibility, mobile parity and every supported theme",
+      "stageRationale": "Football GM makes its phase action easy to find. The first franchise should feel equally direct on a phone.",
+      "acceptanceEvidence": "Build shared decision comparisons and a mobile phase action across the critical GM screens with visual receipts.",
+      "ladder": {
+        "L1": {
+          "effortHours": 16,
+          "recipe": "Improve opening-contract hierarchy and keyboard affordances on the Desk."
+        },
+        "L2": {
+          "effortHours": 36,
+          "recipe": "Build shared decision comparisons and a mobile phase action across the critical GM screens with visual receipts."
+        },
+        "L3": {
+          "effortHours": 72,
+          "recipe": "Extend the system across every game state, with accessible charts, table views and a consistent public visual vocabulary."
+        }
+      }
+    },
+    {
+      "id": 6,
+      "rank": 6,
+      "slug": "feedback-and-release-evidence",
+      "title": "Feedback and launch evidence",
+      "tier": "🔥",
+      "axis": "observability-honesty",
+      "category": "observability-honesty",
+      "effortHours": 22,
+      "impact": 9,
+      "innovation": 5,
+      "weightedImpact": 18,
+      "priority": 19.63,
+      "recipe": "Connect consent-preview feedback and a bounded triage path to known issue updates and beta journey measures.",
+      "premise": "Feedback has an existing capability-backed client transport. Updates includes a known issues destination",
+      "premises": [
+        {
+          "claim": "Feedback has an existing capability-backed client transport",
+          "adapter": "file-content",
+          "target": "public/lib/feedbackTransport.js",
+          "pattern": "purpose: \"feedback\"",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "claim": "Updates includes a known issues destination",
+          "adapter": "file-content",
+          "target": "public/status.html",
+          "pattern": "Known issues",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "status": "pending",
+      "executionLog": [
+        {
+          "at": "2026-12-12T08:11:34.417Z",
+          "status": "pending",
+          "note": "Feedback acknowledgements now carry a version-compatible note reference and link to known issues without widening the submitted fields. Transport tests pass. Live triage and consented player-funnel measurements remain pending."
+        }
+      ],
+      "dependencies": [
+        2,
+        3
+      ],
+      "readinessArea": "feedback, support and issue triage",
+      "stageRationale": "Beta feedback needs a reliable path into fixes players can see.",
+      "acceptanceEvidence": "Connect consent-preview feedback and a bounded triage path to known issue updates and beta journey measures.",
+      "ladder": {
+        "L1": {
+          "effortHours": 10,
+          "recipe": "Verify the existing feedback acknowledgement and publish known issues."
+        },
+        "L2": {
+          "effortHours": 22,
+          "recipe": "Connect consent-preview feedback and a bounded triage path to known issue updates and beta journey measures."
+        },
+        "L3": {
+          "effortHours": 44,
+          "recipe": "Add release-bound support drills and device/experience cohort views with aggregate data limits."
+        }
+      }
+    },
+    {
+      "id": 7,
+      "rank": 7,
+      "slug": "long-league-performance",
+      "title": "Fast, long-lasting local leagues",
+      "tier": "🔥",
+      "axis": "speed-organization-efficiency",
+      "category": "speed-organization-efficiency",
+      "effortHours": 30,
+      "impact": 8,
+      "innovation": 6,
+      "weightedImpact": 16,
+      "priority": 19.2,
+      "recipe": "Profile the long-running game and add compact history indexes, scoped lazy loading and regression budgets.",
+      "premise": "scripts/check-browser-boot-budget.mjs exists. scripts/measure-hosted-performance.mjs exists. Detailed game history currently retains a bounded window",
+      "premises": [
+        {
+          "claim": "scripts/check-browser-boot-budget.mjs exists",
+          "adapter": "file-exists",
+          "target": "scripts/check-browser-boot-budget.mjs",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "claim": "scripts/measure-hosted-performance.mjs exists",
+          "adapter": "file-exists",
+          "target": "scripts/measure-hosted-performance.mjs",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "claim": "Detailed game history currently retains a bounded window",
+          "adapter": "file-content",
+          "target": "src/runtime/weekResultProjection.js",
+          "pattern": "league.gameArchive.slice(-ARCHIVE_RETAINED_GAMES)",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "status": "pending",
+      "executionLog": [
+        {
+          "at": "2026-12-12T08:11:34.461Z",
+          "status": "pending",
+          "note": "Transaction retrieval walks newest records only until the filtered limit. Dynasty loads the Decision Archive and transaction/pick projection on demand. Current boot contract passes with 638195 static bytes and zero eager lazy-island leaks. Long-career performance and uninterrupted rollback evidence remain pending."
+        }
+      ],
+      "dependencies": [
+        1,
+        3
+      ],
+      "readinessArea": "performance and capacity",
+      "stageRationale": "The browser game must stay pleasant as a career grows.",
+      "acceptanceEvidence": "Profile the long-running game and add compact history indexes, scoped lazy loading and regression budgets.",
+      "ladder": {
+        "L1": {
+          "effortHours": 13,
+          "recipe": "Measure cold start, week advance and save size on the release candidate."
+        },
+        "L2": {
+          "effortHours": 30,
+          "recipe": "Profile the long-running game and add compact history indexes, scoped lazy loading and regression budgets."
+        },
+        "L3": {
+          "effortHours": 60,
+          "recipe": "Prove repeat-load, long-save responsiveness and interrupted writes under a representative device matrix."
+        }
+      }
+    },
+    {
+      "id": 8,
+      "rank": 8,
+      "slug": "rival-intelligence",
+      "title": "Legible rival intelligence",
+      "tier": "⚡",
+      "axis": "ai-intelligence",
+      "category": "ai-intelligence",
+      "effortHours": 38,
+      "impact": 8,
+      "innovation": 8,
+      "weightedImpact": 12,
+      "priority": 18.04,
+      "recipe": "Add bounded rival objectives with disclosed reason codes and regression checks around roster and cap constraints.",
+      "premise": "Rival archetypes are an advertised existing gameplay surface. Draft trade reviews already display a rival target rationale",
+      "premises": [
+        {
+          "claim": "Rival archetypes are an advertised existing gameplay surface",
+          "adapter": "file-content",
+          "target": "public/features.html",
+          "pattern": "Every rival club is run by a general manager with an archetype.",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "claim": "Draft trade reviews already display a rival target rationale",
+          "adapter": "file-content",
+          "target": "public/lib/onClockTradeMarketPanel.js",
+          "pattern": "Based on their roster needs",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "status": "pending",
+      "executionLog": [
+        {
+          "at": "2026-12-12T08:11:34.477Z",
+          "status": "pending",
+          "note": "Inbound offers now show the evaluated cap room and store the rival rationale with the player’s actual response. Twenty-five focused rival, setup and adapter contract tests passed. Expanded rival policy and multi-year validation remain pending."
+        }
+      ],
+      "dependencies": [
+        4,
+        7
+      ],
+      "readinessArea": "core journeys and product correctness",
+      "stageRationale": "A rival should look like a believable counterparty when a player can see which constraints shaped its offer.",
+      "acceptanceEvidence": "Add bounded rival objectives with disclosed reason codes and regression checks around roster and cap constraints.",
+      "ladder": {
+        "L1": {
+          "effortHours": 16,
+          "recipe": "Prove two realistic existing rival policy contrasts with fixed seeds."
+        },
+        "L2": {
+          "effortHours": 38,
+          "recipe": "Add bounded rival objectives with disclosed reason codes and regression checks around roster and cap constraints."
+        },
+        "L3": {
+          "effortHours": 76,
+          "recipe": "Expand evolving club plans, memory of counterparties and scout disagreement across a multi-year cohort."
+        }
+      }
+    },
+    {
+      "id": 9,
+      "rank": 9,
+      "slug": "traceable-dynasty",
+      "title": "Traceable dynasty history",
+      "tier": "⚡",
+      "axis": "features-depth",
+      "category": "features-depth",
+      "effortHours": 42,
+      "impact": 8,
+      "innovation": 9,
+      "weightedImpact": 12,
+      "priority": 19.78,
+      "recipe": "Add indexed asset lineage and compact season timelines alongside seed-bound realism evidence.",
+      "premise": "A decision archive already exists. There is an explicit archive size boundary",
+      "premises": [
+        {
+          "claim": "A decision archive already exists",
+          "adapter": "file-content",
+          "target": "public/game.html",
+          "pattern": "Decision Archive",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "claim": "There is an explicit archive size boundary",
+          "adapter": "file-content",
+          "target": "src/runtime/weekResultProjection.js",
+          "pattern": "ARCHIVE_RETAINED_GAMES",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "status": "pending",
+      "executionLog": [
+        {
+          "at": "2026-12-12T08:11:34.524Z",
+          "status": "pending",
+          "note": "Decision Archive links a traded pick to the real selection for standard and on-clock draft transactions, including after a snapshot restore. Legacy evidence remains sparse where lineage was not stored. A compact long-career archive and candidate-length migration proof are pending."
+        }
+      ],
+      "dependencies": [
+        4,
+        7,
+        8
+      ],
+      "readinessArea": "core journeys and product correctness",
+      "stageRationale": "Long careers need legible causes and durable records alongside season totals.",
+      "acceptanceEvidence": "Add indexed asset lineage and compact season timelines alongside seed-bound realism evidence.",
+      "ladder": {
+        "L1": {
+          "effortHours": 18,
+          "recipe": "Link one pick to the original decision and the player it produced."
+        },
+        "L2": {
+          "effortHours": 42,
+          "recipe": "Add indexed asset lineage and compact season timelines alongside seed-bound realism evidence."
+        },
+        "L3": {
+          "effortHours": 84,
+          "recipe": "Prove durable milestone stories and after-action recaps across a 25-season career and a long simulation."
+        }
+      }
+    },
+    {
+      "id": 10,
+      "rank": 10,
+      "slug": "scenario-seasons",
+      "title": "Scenario seasons and shareable stories",
+      "tier": "⚡",
+      "axis": "gamification-immersion",
+      "category": "gamification-immersion",
+      "effortHours": 32,
+      "impact": 7,
+      "innovation": 8,
+      "weightedImpact": 35,
+      "priority": 55.04,
+      "recipe": "Use versioned scenario rules and local comparison data to turn the existing weekly and daily loop into replayable decisions.",
+      "premise": "public/lib/dailyChallengePanel.js exists. public/lib/weeklyChallengePanel.js exists. Daily scenarios already have machine-readable discovery",
+      "premises": [
+        {
+          "claim": "public/lib/dailyChallengePanel.js exists",
+          "adapter": "file-exists",
+          "target": "public/lib/dailyChallengePanel.js",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "claim": "public/lib/weeklyChallengePanel.js exists",
+          "adapter": "file-exists",
+          "target": "public/lib/weeklyChallengePanel.js",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "claim": "Daily scenarios already have machine-readable discovery",
+          "adapter": "file-content",
+          "target": "public/agents.json",
+          "pattern": "?challenge=daily",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "status": "pending",
+      "executionLog": [
+        {
+          "at": "2026-12-12T08:11:34.532Z",
+          "status": "pending",
+          "note": "Challenges provides locally stored, build-scoped deadline branches and direct daily/weekly discovery. The guest Chromium flow exercised Buy, Hold, comparison and reload. Scenario content expansion, eligible scoring and full beta evidence remain pending."
+        }
+      ],
+      "dependencies": [
+        4,
+        6,
+        9
+      ],
+      "readinessArea": "core journeys and product correctness",
+      "stageRationale": "In beta the scenario loop can demonstrate replay without depending on a large live cohort.",
+      "acceptanceEvidence": "Use versioned scenario rules and local comparison data to turn the existing weekly and daily loop into replayable decisions.",
+      "ladder": {
+        "L1": {
+          "effortHours": 14,
+          "recipe": "Curate one short, reproducible crisis scenario."
+        },
+        "L2": {
+          "effortHours": 32,
+          "recipe": "Use versioned scenario rules and local comparison data to turn the existing weekly and daily loop into replayable decisions."
+        },
+        "L3": {
+          "effortHours": 64,
+          "recipe": "Add spoiler-safe story cards, scenario authored packs and a dedicated discovery page when repeat use warrants it."
+        }
+      }
+    },
+    {
+      "id": 11,
+      "rank": 11,
+      "slug": "co-gm-without-model-tokens",
+      "title": "Co-GM without model tokens",
+      "tier": "⚡",
+      "axis": "token-cost",
+      "category": "token-cost",
+      "effortHours": 29,
+      "impact": 8,
+      "innovation": 7,
+      "weightedImpact": 8,
+      "priority": 11.3,
+      "recipe": "Use the same decision record for explainable local recommendations and redacted export, measuring provider calls and factual accuracy.",
+      "premise": "public/schemas/co-gm-briefing-1.0.schema.json exists. The local Co-GM export already has a player entry point",
+      "premises": [
+        {
+          "claim": "public/schemas/co-gm-briefing-1.0.schema.json exists",
+          "adapter": "file-exists",
+          "target": "public/schemas/co-gm-briefing-1.0.schema.json",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "claim": "The local Co-GM export already has a player entry point",
+          "adapter": "file-content",
+          "target": "public/game.html",
+          "pattern": "Copy for your AI assistant",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "status": "pending",
+      "executionLog": [
+        {
+          "at": "2026-12-12T08:11:34.542Z",
+          "status": "pending",
+          "note": "The copied Co-GM JSON uses compact serialization without losing schema data. The formatted download remains, and schema and semantic-equality tests pass. Proposal preview, accuracy review and exact browser network evidence remain pending."
+        }
+      ],
+      "dependencies": [
+        4,
+        8
+      ],
+      "readinessArea": "human and agent access where applicable",
+      "stageRationale": "Human and agent guidance can reuse the same game evidence while keeping guest gameplay usable offline.",
+      "acceptanceEvidence": "Use the same decision record for explainable local recommendations and redacted export, measuring provider calls and factual accuracy.",
+      "ladder": {
+        "L1": {
+          "effortHours": 13,
+          "recipe": "Add a compact, evidence-linked local agent example using the current schema."
+        },
+        "L2": {
+          "effortHours": 29,
+          "recipe": "Use the same decision record for explainable local recommendations and redacted export, measuring provider calls and factual accuracy."
+        },
+        "L3": {
+          "effortHours": 58,
+          "recipe": "Add versioned proposal preview, explicit human application and seeded agent evaluation before considering hosted models."
+        }
+      }
+    },
+    {
+      "id": 12,
+      "rank": 12,
+      "slug": "beta-and-stable-admission",
+      "title": "Beta and stable release admission",
+      "tier": "🔥",
+      "axis": "sil-debt",
+      "category": "sil-debt",
+      "effortHours": 24,
+      "impact": 10,
+      "innovation": 4,
+      "weightedImpact": 10,
+      "priority": 8.51,
+      "recipe": "Verify the exact candidate, release scope, rollback and observed comparison goals before each authorized promotion.",
+      "premise": "The public site currently distinguishes early access from public beta. scripts/verify-staging-receipt.mjs exists",
+      "premises": [
+        {
+          "claim": "The public site currently distinguishes early access from public beta",
+          "adapter": "file-content",
+          "target": "public/status.html",
+          "pattern": "Early access, and the public beta",
+          "operator": "eq",
+          "expected": true
+        },
+        {
+          "claim": "scripts/verify-staging-receipt.mjs exists",
+          "adapter": "file-exists",
+          "target": "scripts/verify-staging-receipt.mjs",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "status": "pending",
+      "executionLog": [],
+      "dependencies": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "readinessArea": "staging, release evidence and truthful beta/release communication",
+      "stageRationale": "A technical deploy and an approved launch address different milestones in the product lifecycle.",
+      "acceptanceEvidence": "Verify the exact candidate, release scope, rollback and observed comparison goals before each authorized promotion.",
+      "ladder": {
+        "L1": {
+          "effortHours": 11,
+          "recipe": "Bind the beta checklist and known limits to a staging build."
+        },
+        "L2": {
+          "effortHours": 24,
+          "recipe": "Verify the exact candidate, release scope, rollback and observed comparison goals before each authorized promotion."
+        },
+        "L3": {
+          "effortHours": 48,
+          "recipe": "Publish dated evidence and run stable follow-up with a reproducible cohort and versioned decision examples."
+        }
+      }
+    }
+  ],
+  "axisCoverage": {
+    "features-depth": {
+      "surviving": [
+        "traceable-dynasty"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "rebuild-commissioner-mode",
+          "premise": "Commissioner basics are missing.",
+          "evidence": "Browser Settings displayed commissioner controls for a shared device."
+        }
+      ]
+    },
+    "ui-ux-feedback": {
+      "surviving": [
+        "first-meaningful-decision",
+        "mobile-gm-workbench"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "mandatory-login",
+          "premise": "Guest users need a login path before play.",
+          "evidence": "Both games opened local leagues as guests. Franchise Architect has no account requirement."
+        }
+      ]
+    },
+    "gamification-immersion": {
+      "surviving": [
+        "decision-evidence-and-outcomes",
+        "scenario-seasons"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "add-daily-mode",
+          "premise": "A daily mode is missing.",
+          "evidence": "The repository has a daily challenge panel and the shipped daily score fixes."
+        }
+      ]
+    },
+    "ai-intelligence": {
+      "surviving": [
+        "rival-intelligence"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "add-rival-archetypes",
+          "premise": "All rivals use a visible uniform stance.",
+          "evidence": "The Features page documents archetypes and the on-clock panel discloses rival roster needs."
+        }
+      ]
+    },
+    "security": {
+      "surviving": [
+        "trust-and-recovery"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "add-save-confirmation",
+          "premise": "The current receiver consumes a code without asking.",
+          "evidence": "The current save transfer module presents Replace League and Cancel before collection."
+        }
+      ]
+    },
+    "speed-organization-efficiency": {
+      "surviving": [
+        "long-league-performance"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "fix-over-budget-boot",
+          "premise": "Current boot is over the static byte budget.",
+          "evidence": "The current budget command reported 637961/730000 bytes and zero lazy leaks."
+        }
+      ]
+    },
+    "token-cost": {
+      "surviving": [
+        "co-gm-without-model-tokens"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "reduce-current-hosted-game-token-spend",
+          "premise": "A hosted model currently serves core gameplay.",
+          "evidence": "The browser runs local simulation and the published Co-GM flow is an explicit player export."
+        }
+      ]
+    },
+    "observability-honesty": {
+      "surviving": [
+        "public-claims-and-contact",
+        "feedback-and-release-evidence"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "fix-missing-release-history",
+          "premise": "The release history is absent.",
+          "evidence": "The generated changelog and the RSS route both responded with HTTP 200."
+        }
+      ]
+    },
+    "sil-debt": {
+      "surviving": [
+        "beta-and-stable-admission"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "count-prior-deploy-as-new-launch",
+          "premise": "A technical deployment proves a new release authorization.",
+          "evidence": "Public Updates still describes early access and beta separately."
+        }
+      ]
+    }
+  },
+  "gameLoopReview": {
+    "evidence": "Exploratory Chromium review of both games, including every desktop franchise navigation tab at the initial phase. Competitive player outcomes are unmeasured."
+  },
+  "summary": {
+    "combinedPriority": 349.69
+  },
+  "totals": {
+    "count": 12,
+    "priority": 349.69,
+    "top3": [
+      "trust-and-recovery",
+      "public-claims-and-contact",
+      "first-meaningful-decision"
+    ]
+  },
+  "recommendedMoves": [
+    "Protect franchise recovery and make public help accurate.",
+    "Get a guest to one consequential football call and return to it after the game.",
+    "Show the same evidence and outcome in the Desk, history and local Co-GM brief."
+  ],
+  "phantomsRejected": [
+    {
+      "candidate": "rebuild-commissioner-mode",
+      "reason": "Browser Settings displayed commissioner controls for a shared device."
+    },
+    {
+      "candidate": "mandatory-login",
+      "reason": "Both games opened local leagues as guests. Franchise Architect has no account requirement."
+    },
+    {
+      "candidate": "add-daily-mode",
+      "reason": "The repository has a daily challenge panel and the shipped daily score fixes."
+    },
+    {
+      "candidate": "add-rival-archetypes",
+      "reason": "The Features page documents archetypes and the on-clock panel discloses rival roster needs."
+    },
+    {
+      "candidate": "add-save-confirmation",
+      "reason": "The current save transfer module presents Replace League and Cancel before collection."
+    },
+    {
+      "candidate": "fix-over-budget-boot",
+      "reason": "The current budget command reported 637961/730000 bytes and zero lazy leaks."
+    },
+    {
+      "candidate": "reduce-current-hosted-game-token-spend",
+      "reason": "The browser runs local simulation and the published Co-GM flow is an explicit player export."
+    },
+    {
+      "candidate": "fix-missing-release-history",
+      "reason": "The generated changelog and the RSS route both responded with HTTP 200."
+    },
+    {
+      "candidate": "count-prior-deploy-as-new-launch",
+      "reason": "Public Updates still describes early access and beta separately."
+    }
+  ],
+  "schemaVersion": "2.1",
+  "generatedAt": "2026-12-12T07:28:36.267Z",
+  "premiseGate": {
+    "schema": "premise-gate/v1",
+    "at": "2026-12-12T07:35:02.405Z",
+    "head": "e75c562c063f2c5e3e8546efc3c239da1e13784a",
+    "sidecar": "docs/AUDIT_2026-12-12.json",
+    "selectionMode": "explicit",
+    "recordPathPolicy": "project",
+    "strict": true,
+    "exit": 0,
+    "verified": 27,
+    "contradicted": 0,
+    "unverified": 0,
+    "premiseDigest": "b9101af93e8f8c8da280f14ecf99b0deb22f112c032306f9c72cc3a9484d8f2e",
+    "implementationDirty": []
+  },
+  "executionUpdatedAt": "2026-12-12T08:11:34.542Z"
+}

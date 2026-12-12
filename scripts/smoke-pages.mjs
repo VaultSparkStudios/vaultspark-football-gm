@@ -251,6 +251,7 @@ async function main() {
     await page.goto(`${baseUrl}missing-route`, { waitUntil: "networkidle" });
     await page.waitForSelector("#notFoundHomeLink");
     await assertStaticPath(`/about.html`, /football@playfranchisearchitect\.com/);
+    await assertStaticPath(`/contact.html`, /<h1>Contact<\/h1>/);
     await assertStaticPath("/privacy.html", /Browser-First Play/);
     await assertStaticPath("/stats.html", /Community Stats/);
     await assertStaticPath("/stats-surface.json", /participating anonymous browsers/);
@@ -259,6 +260,7 @@ async function main() {
     await assertStaticPath(`/.well-known/llms.txt`, /Franchise Architect: Football/);
     await assertStaticPath(`/llms.txt`, /\?challenge=weekly/);
     await assertStaticPath(`/sitemap.xml`, /\/about<\/loc>/);
+    await assertStaticPath(`/sitemap.xml`, /\/contact<\/loc>/);
     await assertStaticPath(`/_health`, /"launchReady": false/);
     await assertStaticPath(`/deploy-manifest.json`, /"repository": "VaultSparkStudios\/vaultspark-football-gm"/);
     await assertStaticPath(`/_headers`, /Strict-Transport-Security:[^\n]*includeSubDomains/);

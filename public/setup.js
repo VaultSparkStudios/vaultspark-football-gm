@@ -183,7 +183,7 @@ function updateHeroActions() {
   const heroTeam = document.getElementById("heroTeamSelect");
   if (heroTeam) heroTeam.hidden = returning;
   if (continueBtn) continueBtn.hidden = !hasActive;
-  if (resumeBtn) resumeBtn.hidden = !hasSaves;
+  if (resumeBtn) resumeBtn.hidden = hasActive || !hasSaves;
   const savedSection = document.getElementById("savedLeaguesSection");
   if (savedSection && hasSaves) {
     savedSection.open = true;

@@ -7273,14 +7273,41 @@ export class GameSession {
 
   getTransactionLog({ limit = 250, team = null, type = null, year = null, playerId = null } = {}) {
     const safeLimit = normalizeCount(limit, 1, 2000, 250);
-    return this.league.transactionLog
-      .slice()
-      .reverse()
-      .filter((entry) => (!team ? true : entry.teamId === team || entry.teamA === team || entry.teamB === team))
-      .filter((entry) => (!type ? true : entry.type === type))
-      .filter((entry) => (year == null ? true : entry.year === year))
-      .filter((entry) => (!playerId ? true : entry.playerId === playerId))
-      .slice(0, safeLimit);
+    const log = this.league.transactionLog;
+    const matches = [];
+    for (let index = log.length - 1; index >= 0 && matches.length < safeLimit; index -= 1) {
+      const entry = log[index];
+      if ((team && entry.teamId !== team && entry.teamA !== team && entry.teamB !== team) ||
+          (type && entry.type !== type) || (year != null && entry.year !== year) ||
+          (playerId && entry.playerId !== playerId)) continue;
+      matches.push(entry);
+    }
+    return matches;
+  }
+
+  getTradedPickOutcomes(transactions) {
+    const wanted = new Set();
+    for (const entry of transactions) {
+      const details = entry.details || {};
+      const picks = entry.type === "trade" ? [...(details.picksFromA || []), ...(details.picksFromB || [])] :
+        entry.type === "draft-trade" ? [details.livePick, ...(details.picksToControlledTeam || [])] : [];
+      for (const pick of picks) {
+        if (pick?.id) wanted.add(pick.id);
+      }
+    }
+    const outcomes = [];
+    if (!wanted.size) return outcomes;
+    const drafts = [...(this.league.draftHistory || [])];
+    if (this.league.pendingDraft && !drafts.some(draft => draft.year === this.league.pendingDraft.year)) drafts.push(this.league.pendingDraft);
+    for (const draft of drafts) {
+      for (const selection of draft.selections || []) {
+        if (selection.compensatory || !selection.originalTeamId) continue;
+        const pickId = `PICK-${draft.year}-${selection.originalTeamId}-R${selection.round}`;
+        if (!wanted.delete(pickId)) continue;
+        outcomes.push({ pickId, year: draft.year, pick: selection.pick, teamId: selection.teamId, playerId: selection.playerId, player: selection.player, position: selection.pos });
+      }
+    }
+    return outcomes;
   }
 
   getSeasonCalendar(year = this.currentYear) {

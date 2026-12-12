@@ -187,8 +187,12 @@ test("a save transfer is handed back once, byte for byte, and bounded in size an
 
 class Pool {
   constructor() { this.calls = []; this.transfers = new Map(); this.daily = []; }
+  async connect() {
+    return { query: this.query.bind(this), release: () => this.calls.push("RELEASE") };
+  }
   async query(sql, params = []) {
     this.calls.push(sql);
+    if (/^(BEGIN\b|COMMIT$|ROLLBACK$|SET LOCAL lock_timeout|LOCK TABLE )/.test(sql)) return { rows: [], rowCount: 0 };
     if (/CREATE SCHEMA|CREATE TABLE/.test(sql)) { this.schemaSql = sql; return { rows: [], rowCount: 0 }; }
     if (/^DELETE FROM community_stats\.save_transfers WHERE expires_at < now\(\)/.test(sql)) return { rows: [], rowCount: 0 };
     if (/count\(\*\)::int AS count, coalesce\(sum\(octet_length/.test(sql)) return { rows: [{ count: this.transfers.size, bytes: [...this.transfers.values()].reduce((a, b) => a + b.length, 0) }] };
@@ -260,7 +264,9 @@ test("the store hands a transfer back once and refuses a second use of an identi
   const id = "f".repeat(32);
   const put = await store.putSaveTransfer(id, Buffer.from("encrypted-bytes"));
   assert.equal(put.ttlSeconds, 3600);
+  assert.deepEqual(pool.calls.slice(-2), ["COMMIT", "RELEASE"]);
   await assert.rejects(() => store.putSaveTransfer(id, Buffer.from("other")), (error) => error.status === 409);
+  assert.deepEqual(pool.calls.slice(-2), ["ROLLBACK", "RELEASE"]);
   assert.equal((await store.takeSaveTransfer(id)).toString(), "encrypted-bytes");
   assert.equal(await store.takeSaveTransfer(id), null);
 });

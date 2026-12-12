@@ -71,12 +71,13 @@ function formMarkup({ category, message }) {
   </form>`;
 }
 
-function thanksMarkup() {
+function thanksMarkup(reference) {
   return `<div class="first-debrief-card first-debrief-confirmation">
     <div class="first-debrief-kicker">Feedback</div>
     <h2 id="feedbackModalTitle">Thanks. Your note was sent.</h2>
     <p class="first-debrief-lede" role="status">It went straight to the team. Notes are kept for 30 days and then deleted.</p>
-    <div class="first-debrief-actions"><button type="button" class="btn btn-primary" id="feedbackDone">Done</button></div>
+    ${reference ? `<p>Reference <strong>#${escapeHtml(reference)}</strong>. Include it if you <a href="./contact.html">contact us</a> about this note.</p>` : ""}
+    <div class="first-debrief-actions"><a href="./status.html#known-issues">Known issues</a><button type="button" class="btn btn-primary" id="feedbackDone">Done</button></div>
   </div>`;
 }
 
@@ -190,7 +191,7 @@ export function openFeedbackModal({ category = null, message = null, panel = nul
       draft = { category: "bug", message: "", rating: null };
       panel?.querySelector?.('[data-context-action="dismiss"]')?.click();
       closeModal(overlay);
-      overlay.innerHTML = thanksMarkup();
+      overlay.innerHTML = thanksMarkup(result.reference);
       const finish = () => { closeModal(overlay); overlay.remove(); };
       overlay.querySelector("#feedbackDone")?.addEventListener("click", finish);
       openModal(overlay, { onClose: finish });

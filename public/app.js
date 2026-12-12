@@ -715,7 +715,7 @@ function bindEvents() {
   }).catch((error) => presentActionError({ message: formatActionError(error), reasonCode: "co-gm-export" }));
   document.getElementById("coGmCopyBtn")?.addEventListener("click", coGmAction(async () => {
     const [{ currentCoGmBriefingPacket }, { serializeCoGmBriefingPacket }] = await loadCoGmBrief();
-    const serialized = serializeCoGmBriefingPacket(currentCoGmBriefingPacket());
+    const serialized = serializeCoGmBriefingPacket(currentCoGmBriefingPacket(), { compact: true });
     try {
       await navigator.clipboard.writeText(serialized);
       showToast("Brief copied. Paste it into your AI assistant for a second opinion.");

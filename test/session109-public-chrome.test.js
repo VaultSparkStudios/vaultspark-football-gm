@@ -107,8 +107,8 @@ test("the manifest footer labels every destination and marks the current page", 
   assert.match(footer, /aria-current="page"/);
   assert.match(footer, />About &amp; Press<|>About & Press</);
   assert.doesNotMatch(footer, />Changelog</, "the changelog is reached from Updates, not the footer (S133)");
-  assert.doesNotMatch(footer, /https:\/\/github\.com/, "the footer carries no off-site links since S133; Discussions lives on About & Press");
-  assert.match(fs.readFileSync(path.join(publicDir, "about.html"), "utf8"), /discussions" target="_blank" rel="noopener"/, "external links open in a new tab");
+  assert.doesNotMatch(footer, /https:\/\/github\.com/, "the footer keeps the contact destination on-site");
+  assert.match(builtPage("contact.html"), /discussions" target="_blank" rel="noopener"/, "external links open in a new tab");
 });
 
 test("the footer renders the manifest's groups, and every destination sits in exactly one of them", () => {
@@ -133,18 +133,20 @@ test("the footer renders the manifest's groups, and every destination sits in ex
   // S136: twelve. Help (troubleshooting, shortcuts, accessibility, credits) is
   // new, and Screenshots was reachable only from About, so the press assets a
   // visitor is most likely to want were two clicks deep.
-  assert.equal(manifest.footerLinks.length, 12);
+  assert.equal(manifest.footerLinks.length, 14);
   const about = fs.readFileSync(path.join(publicDir, "about.html"), "utf8");
   for (const id of ["press", "facts", "boilerplate", "rights-note", "contact", "report", "email"]) {
     assert.match(about, new RegExp(`id="${id}"`), `About & Press has the #${id} section`);
   }
-  for (const href of ["./media.html", "mailto:football@playfranchisearchitect.com", "https://github.com/VaultSparkStudios/vaultspark-football-gm/discussions"]) {
+  for (const href of ["./media.html", "mailto:football@playfranchisearchitect.com"]) {
     assert.ok(about.includes(`href="${href}"`), `About & Press links ${href}`);
     if (href.startsWith("./")) assert.ok(fs.existsSync(path.join(publicDir, href.slice(2))), `${href} exists`);
   }
-  for (const retired of ["press.html", "contact.html"]) {
-    assert.equal(fs.existsSync(path.join(publicDir, retired)), false, `${retired} is folded into About & Press`);
-  }
+  const contact = fs.readFileSync(path.join(publicDir, "contact.html"), "utf8");
+  assert.match(about, /href="\.\/contact\.html#report"/);
+  assert.match(contact, /id="report"/);
+  assert.match(contact, /mailto:football@playfranchisearchitect\.com/);
+  assert.equal(fs.existsSync(path.join(publicDir, "press.html")), false, "Press stays with About");
 });
 
 test("a manifest without groups still renders the flat footer", () => {
@@ -233,6 +235,7 @@ test("known issues sit above the release notes on the updates page and stay out 
   const split = splitStatusNotes(source, { keep: 4 });
   assert.match(split.latest, /id="known-issues"/);
   assert.doesNotMatch(split.archive, /id="known-issues"/, "the changelog is history, not current state");
+  assert.doesNotMatch(split.archive, /id="(?:status|early-access|whats-next)"/, "current release context stays on Updates");
   assert.match(split.archive, /status\.html#known-issues/, "the changelog points back at them");
   assert.equal(parseReleaseNotes(split.archive).length, parseReleaseNotes(source).length, "removing the section loses no note");
   const about = fs.readFileSync(path.join(publicDir, "about.html"), "utf8");

@@ -45,7 +45,7 @@ const UNRESTORABLE_CHECKPOINT_ERRORS = new Set([
 ]);
 const CHECKPOINT_EXCLUSIONS = new Set([
   "/api/trade/evaluate", "/api/snapshot/inspect", "/api/saves/save", "/api/saves/delete",
-  "/api/backups/delete", "/api/rewind/snapshot", "/api/rewind/delete"
+  "/api/backups/before-transfer", "/api/backups/delete", "/api/rewind/snapshot", "/api/rewind/delete"
 ]);
 
 export class ClientSessionRecoveryError extends Error {
@@ -370,12 +370,14 @@ export function createClientSessionRecovery({
     return serialize(async () => {
       const route = pathname(path);
       const method = String(options.method || "GET").toUpperCase();
+      if (route === "/api/deadline-practice") return runtime.request(path, options);
       if (method === "GET" && ACCESSIBLE_READS.has(route)) {
         try { await ensureRestored(); } catch { /* Setup and save selection remain usable when recovery is blocked. */ }
         return runtime.request(path, options);
       }
       const replacement = method !== "GET" && REPLACEMENTS.has(route);
       const backgroundWasRunning = jobRecords.some(job => job.status === "queued" || job.status === "running");
+      if (route === "/api/backups/before-transfer" && backgroundWasRunning) throw recoveryError("Wait for simulation to finish before receiving a league. Your transfer code is still unused.", "RECOVERY_SIMULATION_ACTIVE");
       if (replacement && backgroundWasRunning) throw recoveryError("Wait for the background simulation to finish before switching franchises.", "RECOVERY_SIMULATION_ACTIVE");
       if (!replacement) await ensureRestored();
       const mutation = method === "GET" ? STATEFUL_READS.has(route) : !CHECKPOINT_EXCLUSIONS.has(route);

@@ -433,8 +433,9 @@ export function createCommunityStatsHandler({
         const service = feedbackServiceRateLimit(FEEDBACK_SERVICE_KEY);
         if (!service.ok) { sendJson(res, 429, { ok: false, error: "The feedback inbox is busy; try again later or use email." }, { "Retry-After": String(service.retryAfter) }); return; }
         // The request identifier only binds the capability; it is not stored.
-        await store.saveFeedback(feedback);
-        sendJson(res, 202, { ok: true, receivedAt: new Date().toISOString() }, { "Cache-Control": "no-store" }); return;
+        const saved = await store.saveFeedback(feedback);
+        const reference = /^[1-9]\d{0,18}$/.test(saved?.reference) ? saved.reference : null;
+        sendJson(res, 202, { ok: true, receivedAt: new Date().toISOString(), ...(reference ? { reference } : {}) }, { "Cache-Control": "no-store" }); return;
       }
       if (req.method === "POST" && url.pathname === "/community/v1/diagnostics") {
         const allowance = diagnosticsRateLimit(privateAddressKey);
@@ -590,8 +591,8 @@ export function createCommunityStatsHandler({
   };
 }
 
-export function startCommunityStatsServer({ databaseUrl = process.env.DATABASE_URL, keyPath = process.env.COMMUNITY_KEY_PATH } = {}) {
-  const store = new CommunityStore({ databaseUrl, ...(keyPath ? { keyPath } : {}) });
+export function startCommunityStatsServer({ databaseUrl = process.env.DATABASE_URL, keyPath = process.env.COMMUNITY_KEY_PATH, manageSchema = process.env.COMMUNITY_MANAGE_SCHEMA !== "0" } = {}) {
+  const store = new CommunityStore({ databaseUrl, manageSchema, ...(keyPath ? { keyPath } : {}) });
   const server = http.createServer(createCommunityStatsHandler({ store }));
   server.listen(PORT, "0.0.0.0", () => console.log(`Community Stats listening on ${PORT}`));
   // Retention must not depend on somebody writing: a quiet service still has

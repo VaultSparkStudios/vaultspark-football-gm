@@ -125,10 +125,15 @@ test("accepting an offer commits the real trade with fresh-fingerprint disciplin
   assert.equal(result.ok, true, JSON.stringify(result));
   assert.equal(result.offer.status, "accepted");
   assert.equal(session.getPlayerById(offer.requestedPlayerIds[0]).teamId, offer.fromTeamId, "the player actually moved");
+  const decisions = () => session.toSnapshot().league.transactionLog.filter((row) => row.details?.offerDecision?.offerId === offer.id);
+  assert.equal(decisions().length, 1);
+  assert.equal(decisions()[0].details.offerDecision.action, "accept");
+  assert.equal(decisions()[0].details.offerDecision.rationale, offer.rationale);
   // Double-accept fails closed with a 409-style receipt.
   const again = respondToInboundTradeOffer(session, { offerId: offer.id, action: "accept" });
   assert.equal(again.ok, false);
   assert.equal(again.status, 409);
+  assert.equal(decisions().length, 1);
 });
 
 // NEGATIVE CONTROL — the un-windowed helper really does hand back an offer the

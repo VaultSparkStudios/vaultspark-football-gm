@@ -1,5 +1,5 @@
 import { browserStorage } from "./browserStorage.js";
-// Opening Contract: skippable identity, pressure and scouting choices on one screen.
+// The first scouting call is visible immediately. Club settings have editable defaults.
 
 import { closeModal, openModal } from "./modalManager.js";
 import { buildStartScenarioRequest } from "./startScenarioContract.js";
@@ -30,10 +30,7 @@ export function resetTutorial(scope = {}, storage = browserStorage()) {
   try { storage?.removeItem?.(tutorialSeenKey(scope)); } catch {}
 }
 
-// ── The three opening calls ───────────────────────────────────────────────────
-// All three are asked on one screen. Each call's `id` is the key the engine
-// expects in the start-scenario request; `fallback` is the middle-of-the-road
-// answer that starts selected, so a new GM can confirm in one click.
+// Each choice group uses the keys expected by the start-scenario request.
 
 export const OPENING_CALLS = Object.freeze([
   {
@@ -91,8 +88,8 @@ export const OPENING_CALLS = Object.freeze([
   {
     id: "first-call",
     fallback: "trust-scout",
-    title: "Your Scout Calls",
-    body: "It's Week 1 of your first season and your scouting director flags a prospect.",
+    title: "How should your scouts use their time?",
+    body: "Your instruction applies when the scouting director flags the first prospect on your draft board.",
     choices: [
       {
         id: "trust-scout",
@@ -120,18 +117,17 @@ export function defaultOpeningSelections() {
   return Object.fromEntries(OPENING_CALLS.map((call) => [call.id, call.fallback]));
 }
 
+function setupSummary(selections) {
+  const [identity, pressure] = OPENING_CALLS.slice(0, 2).map(call =>
+    call.choices.find(choice => choice.id === (selections[call.id] ?? call.fallback))?.label);
+  return `Also applies ${identity} and the ${pressure} owner mandate.`;
+}
+
 export function openingContractMarkup(selections = defaultOpeningSelections()) {
-  return `
-      <div class="tutorial-modal tutorial-single">
-        <div class="tutorial-header">
-          <div class="brand-kicker">Opening Contract · Year 1</div>
-          <h2 id="tutorial-title">Three calls to start your first season</h2>
-        </div>
-        <p class="tutorial-body">Choose how you play, what your owner expects and how you scout.
-          A middle-of-the-road answer is already selected for each, so you can change any of them or start as is.</p>
-        ${OPENING_CALLS.map((call, index) => `
+  const [identity, pressure, scouting] = OPENING_CALLS;
+  const group = (call) => `
         <section class="tutorial-group" data-step="${call.id}" role="group" aria-labelledby="tutorial-call-${call.id}">
-          <h3 id="tutorial-call-${call.id}" class="tutorial-group-title">${index + 1}. ${call.title}</h3>
+          <h3 id="tutorial-call-${call.id}" class="tutorial-group-title">${call.title}</h3>
           <p class="tutorial-group-body">${call.body}</p>
           <div class="tutorial-choices">
             ${call.choices.map((c) => `
@@ -142,10 +138,23 @@ export function openingContractMarkup(selections = defaultOpeningSelections()) {
               <div class="choice-tip">${c.tip}</div>
             </button>`).join("")}
           </div>
-        </section>`).join("")}
+        </section>`;
+  return `
+      <div class="tutorial-modal tutorial-single">
+        <div class="tutorial-header">
+          <div class="brand-kicker">Opening Contract · Year 1</div>
+          <h2 id="tutorial-title">Make your first scouting call</h2>
+        </div>
+        ${group(scouting)}
+        <details class="tutorial-settings" id="tutorialClubSettings">
+          <summary>Customize your scheme and owner mandate</summary>
+          ${group(identity)}
+          ${group(pressure)}
+        </details>
+        <p class="tutorial-group-body" id="tutorialAppliedSetup">${setupSummary(selections)}</p>
         <div class="tutorial-actions">
           <button type="button" class="btn-ghost tutorial-skip" id="tutSkipBtn">Skip for now</button>
-          <button type="button" class="btn-primary tutorial-next" id="tutNextBtn">Start My Franchise</button>
+          <button type="button" class="btn-primary tutorial-next" id="tutNextBtn" aria-describedby="tutorialAppliedSetup">Confirm Call</button>
         </div>
       </div>`;
 }
@@ -165,6 +174,7 @@ export function mountTutorial({ onComplete, onSkip, scope = {}, completed = fals
   document.body.appendChild(overlay);
 
   function dismissTutorial(callback) {
+    document.body.classList.remove("opening-contract-active");
     closeModal(overlay);
     // Skipping defers the Opening Contract rather than completing it, so it
     // stays available later (Overview, Settings, command palette). A contract
@@ -183,6 +193,7 @@ export function mountTutorial({ onComplete, onSkip, scope = {}, completed = fals
     buttons.forEach((btn) => {
       btn.addEventListener("click", () => {
         selections[group.dataset.step] = btn.dataset.choice;
+        overlay.querySelector("#tutorialAppliedSetup").textContent = setupSummary(selections);
         buttons.forEach((b) => {
           const selected = b === btn;
           b.classList.toggle("selected", selected);
@@ -226,6 +237,7 @@ export function mountTutorial({ onComplete, onSkip, scope = {}, completed = fals
   // unstyled page-end node and scrolls the document during first paint.
   void overlay.offsetWidth;
   openModal(overlay, { onClose: () => dismissTutorial(onSkip) });
+  document.body.classList.add("opening-contract-active");
 }
 
 // Compatibility export; tutorial rules are delivered by the app stylesheet.

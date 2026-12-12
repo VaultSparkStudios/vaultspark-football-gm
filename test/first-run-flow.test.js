@@ -140,10 +140,11 @@ test("the preselected answers and any other pick produce the request the engine 
   }
 });
 
-test("one screen: three groups, nine choices, one selected per group, one confirm", () => {
+test("the first call comes before two optional settings groups and has one confirm", () => {
   const markup = openingContractMarkup();
   assert.equal((markup.match(/class="tutorial-group"/g) || []).length, 3);
-  assert.deepEqual([...markup.matchAll(/data-step="([^"]+)"/g)].map((match) => match[1]), ["identity", "pressure", "first-call"]);
+  assert.deepEqual([...markup.matchAll(/data-step="([^"]+)"/g)].map((match) => match[1]), ["first-call", "identity", "pressure"]);
+  assert.match(markup, /<details class="tutorial-settings" id="tutorialClubSettings">[\s\S]*data-step="identity"[\s\S]*data-step="pressure"/);
   assert.equal((markup.match(/class="tutorial-choice /g) || []).length, 9);
   assert.equal((markup.match(/aria-pressed="true"/g) || []).length, 3);
   assert.equal((markup.match(/id="tutNextBtn"/g) || []).length, 1);

@@ -269,7 +269,7 @@ export class TradeService {
     };
   }
 
-  commit(input) {
+  commit(input, { offerDecision = null } = {}) {
     // S101 — the trade deadline existed only as UI copy: three surfaces claimed
     // three different windows and told the player the window "shuts", while the
     // engine had no week check at all, so the identical trade was still legal in
@@ -309,6 +309,7 @@ export class TradeService {
       teamA,
       teamB,
       details: {
+        ...(offerDecision ? { offerDecision } : {}),
         fromA: fromA.map((player) => ({ playerId: player.id, player: player.name, capHit: player.contract.capHit })),
         fromB: fromB.map((player) => ({ playerId: player.id, player: player.name, capHit: player.contract.capHit })),
         picksFromA: picksA.map((pick) => ({ id: pick.id, year: pick.year, round: pick.round, originalTeamId: pick.originalTeamId })),

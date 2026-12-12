@@ -44,8 +44,10 @@ test("public Pages bundle has contact, legal, sitemap, and agent metadata source
   assert.match(llms, /football@playfranchisearchitect\.com/);
 
   const sitemap = fs.readFileSync(new URL("../public/sitemap.xml", import.meta.url), "utf8");
-  assert.match(sitemap, /about\.html/, "About & Press, which holds Contact and the press kit, is listed");
-  assert.doesNotMatch(sitemap, /contact\.html|press\.html|#/, "folded pages and fragments are not listed");
+  assert.match(sitemap, /about\.html/, "About & Press is listed");
+  assert.match(sitemap, /contact\.html/, "Contact has a canonical destination");
+  assert.match(sitemap, /challenges\.html/, "Challenges has a canonical destination");
+  assert.doesNotMatch(sitemap, /press\.html|#/, "folded pages and fragments stay outside the sitemap");
   assert.match(sitemap, /privacy\.html/);
   assert.match(sitemap, /terms\.html/);
   assert.doesNotMatch(sitemap, /landing\.html/, "landing.html merged into the root page (S94) and is now a 301");
@@ -133,7 +135,7 @@ test("Community Stats descriptor is one privacy-bounded Analytica feed with a cu
 test("primary public pages link contact, privacy, and terms", () => {
   for (const file of ["../public/index.html", "../public/game.html", "../public/simulation.html"]) {
     const source = fs.readFileSync(new URL(file, import.meta.url), "utf8");
-    assert.match(source, /about\.html#contact/, `${file} links contact`);
+    assert.match(source, /contact\.html/, `${file} links contact`);
     assert.match(source, /privacy\.html/, `${file} links privacy`);
     assert.match(source, /terms\.html/, `${file} links terms`);
   }

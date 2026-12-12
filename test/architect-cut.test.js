@@ -58,7 +58,7 @@ test("completed draft receipts archive, filter to the controlled team, and survi
     completed: true,
     selections: [
       { pick: 12, round: 1, teamId: "BUF", playerId: "rookie-buf", player: "B. Future", pos: "WR", overall: 75, potential: 90, userSelected: true },
-      { pick: 13, round: 1, teamId: "MIA", playerId: "rookie-mia", player: "M. Rival", pos: "EDGE", overall: 74, potential: 88, userSelected: false }
+      { pick: 13, round: 1, teamId: "MIA", originalTeamId: "BUF", acquired: true, playerId: "rookie-mia", player: "M. Rival", pos: "EDGE", overall: 74, potential: 88, userSelected: false }
     ]
   };
 
@@ -72,4 +72,15 @@ test("completed draft receipts archive, filter to the controlled team, and survi
 
   const restored = createSessionFromSnapshot(session.toSnapshot());
   assert.equal(restored.getDashboardState().draftHistory[0].selections[0].player, "B. Future");
+  const transactions = [{ type: "trade", year: 2026, teamA: "BUF", teamB: "MIA",
+    details: { picksFromA: [{ id: "PICK-2027-BUF-R1", year: 2027, round: 1 }] } }];
+  const pickOutcomes = restored.getTradedPickOutcomes(transactions);
+  assert.equal(pickOutcomes[0].playerId, "rookie-mia");
+  const cut = buildArchitectCut({ seasonYear: 2026, teamId: "BUF", transactions, pickOutcomes });
+  assert.match(cut.turningPoints[0].observedEvidence, /MIA used pick 13 in 2027 on M\. Rival/);
+  const draftTrades = [{ type: "draft-trade", year: 2027, teamA: "BUF", teamB: "MIA",
+    details: { livePick: { id: "PICK-2027-BUF-R1", year: 2027, round: 1 }, picksToControlledTeam: [] } }];
+  const draftCut = buildArchitectCut({ seasonYear: 2027, teamId: "BUF", transactions: draftTrades,
+    pickOutcomes: restored.getTradedPickOutcomes(draftTrades) });
+  assert.match(draftCut.turningPoints[0].observedEvidence, /MIA used pick 13 in 2027 on M\. Rival/);
 });

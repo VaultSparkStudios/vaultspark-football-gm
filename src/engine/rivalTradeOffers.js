@@ -212,6 +212,7 @@ export function generateInboundTradeOffers(session) {
       rationale: [archetypeRationale(rival, target, needSeverity), evaluation.valuation?.[rival.id]?.needRead]
         .filter(Boolean)
         .join(" "),
+      offeredCapSpace: evaluation.capAfter?.[session.controlledTeamId] ?? null,
       archetype: rival.strategyProfile || "balanced",
       gmName: getRivalGmPersona(session.league, rival.id).name,
       gmLine: personaGrudgeLine(getRivalGmPersona(session.league, rival.id), getRivalGmMemory(session.league, rival.id)),
@@ -243,10 +244,24 @@ export function respondToInboundTradeOffer(session, { offerId, action } = {}) {
   if (!["accept", "decline", "counter"].includes(action)) {
     return { ok: false, status: 400, error: "Action must be accept, decline, or counter." };
   }
+  const offerDecision = {
+    offerId: offer.id,
+    action,
+    rationale: offer.rationale || null,
+    proposedCapSpace: offer.offeredCapSpace ?? null,
+    deadlineWindow: offer.deadlineWindow === true
+  };
+  const recordUncommittedOffer = () => session.logTransaction({
+    type: "trade-offer-decision",
+    teamA: offer.toTeamId,
+    teamB: offer.fromTeamId,
+    details: { offerDecision }
+  });
   if (action === "decline") {
     offer.status = "declined";
     offer.resolvedWeek = session.currentWeek;
     offer.resolution = "Front office declined the offer.";
+    recordUncommittedOffer();
     recordRivalGmMemory(session.league, offer.fromTeamId, {
       type: "declined-inbound",
       year: session.currentYear,
@@ -259,6 +274,7 @@ export function respondToInboundTradeOffer(session, { offerId, action } = {}) {
     offer.status = "countered";
     offer.resolvedWeek = session.currentWeek;
     offer.resolution = "Front office opened counter negotiations at the trade desk.";
+    recordUncommittedOffer();
     // The counter flows through the existing trade workspace: the same
     // TradeService valuation that produced this offer judges the counter.
     return {
@@ -290,7 +306,9 @@ export function respondToInboundTradeOffer(session, { offerId, action } = {}) {
     offer.resolution = `The league changed since the offer was made (${evaluation.reasonCode || "re-evaluation failed"}).`;
     return { ok: false, status: 409, reasonCode: "offer-stale", error: offer.resolution, offer };
   }
-  const commit = trade.commit({ ...input, expectedPlanFingerprint: evaluation.plan?.fingerprint });
+  const commit = trade.commit({ ...input, expectedPlanFingerprint: evaluation.plan?.fingerprint }, {
+    offerDecision: { ...offerDecision, committedCapSpace: evaluation.capAfter?.[offer.toTeamId] ?? null }
+  });
   if (!commit.ok) {
     offer.status = "expired";
     offer.resolvedWeek = session.currentWeek;

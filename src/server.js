@@ -507,8 +507,10 @@ const server = http.createServer(async (req, res) => {
       const handled = await handleApi(req, res, url);
       if (!handled) sendJson(res, 404, { ok: false, error: "Unknown API route." });
       trackRouteMetric(url.pathname, Date.now() - started);
-      session.trackCounter("api-request");
-      session.trackTiming(`api:${url.pathname}`, Date.now() - started);
+      if (url.pathname !== "/api/deadline-practice") {
+        session.trackCounter("api-request");
+        session.trackTiming(`api:${url.pathname}`, Date.now() - started);
+      }
       return;
     }
     serveStatic(url.pathname, res);

@@ -14,12 +14,13 @@ function controlledTeamId(dashboard = {}) {
   return dashboard.controlledTeamId || team.teamId || team.abbrev || null;
 }
 
-export function buildDecisionArchiveModel({ dashboard = {}, transactions = [], selectedYear = null, limit = 12 } = {}) {
+export function buildDecisionArchiveModel({ dashboard = {}, transactions = [], pickOutcomes = [], selectedYear = null, limit = 12 } = {}) {
   const anthology = buildDecisionAnthology({
     teamId: controlledTeamId(dashboard),
     throughYear: dashboard.currentYear,
     architectLedger: dashboard.architectLedger || [],
     transactions,
+    pickOutcomes,
     draftHistory: dashboard.draftHistory || [],
     limit
   });
@@ -36,7 +37,7 @@ export function buildDecisionArchiveModel({ dashboard = {}, transactions = [], s
     activeYear,
     volume,
     disclaimer: anthology.disclaimer,
-    disclosure: "Only saved weekly plans, completed trades, and draft picks are shown. Anything not recorded stays blank."
+    disclosure: "The archive shows recorded weekly plans, trade decisions and draft picks."
   });
 }
 

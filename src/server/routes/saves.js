@@ -9,7 +9,7 @@ import { readRequestBody, MAX_SNAPSHOT_BODY_BYTES } from "../httpHardening.js";
 // state (the live session, lobby, speedrun and rewind ledgers) is read and
 // written through the ctx accessors so a reassigned session is always current.
 export async function handleSavesRoutes(req, res, url, ctx) {
-  const { parseJsonBody, sendJson, serverRewindStates, takeServerRewindSnapshot, writeAutoBackup } = ctx;
+  const { activeSimulationJob, parseJsonBody, sendJson, serverRewindStates, takeServerRewindSnapshot, writeAutoBackup } = ctx;
 
   if (req.method === "GET" && url.pathname === "/api/saves") {
     sendJson(res, 200, { ok: true, slots: listSaveSlots() });
@@ -34,8 +34,15 @@ export async function handleSavesRoutes(req, res, url, ctx) {
     let replacement;
     try { replacement = createSessionFromSnapshot(body.snapshot); }
     catch (error) { sendJson(res, error.status || 400, snapshotErrorPayload(error)); return true; }
+    if (body.beforeTransfer === true) {
+      if (activeSimulationJob()) {
+        sendJson(res, 409, { ok: false, error: "Wait for simulation to finish, then retry receiving this league." });
+        return true;
+      }
+      writeAutoBackup("before-transfer");
+    }
     ctx.session = replacement;
-    writeAutoBackup("snapshot-import");
+    if (body.beforeTransfer !== true) writeAutoBackup("snapshot-import");
     sendJson(res, 200, { ok: true, state: ctx.session.getDashboardState() });
     return true;
   }
@@ -56,6 +63,16 @@ export async function handleSavesRoutes(req, res, url, ctx) {
 
   if (req.method === "GET" && url.pathname === "/api/backups") {
     sendJson(res, 200, { ok: true, slots: listBackupSlots() });
+    return true;
+  }
+
+  if (req.method === "POST" && url.pathname === "/api/backups/before-transfer") {
+    if (activeSimulationJob()) {
+      sendJson(res, 409, { ok: false, error: "Wait for simulation to finish before receiving a league. Your transfer code is still unused." });
+      return true;
+    }
+    const saved = await writeAutoBackup("before-transfer");
+    sendJson(res, 200, { ok: true, saved });
     return true;
   }
 

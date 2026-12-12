@@ -12,6 +12,7 @@ const GET_PATHS = [
   "/api/contracts/expiring",
   "/api/contracts/negotiations",
   "/api/depth-chart",
+  "/api/deadline-practice",
   "/api/draft",
   "/api/facilities",
   "/api/fan-sentiment",
@@ -67,12 +68,14 @@ const POST_PATHS = [
   "/api/injury-salary-claims/offer",
   "/api/advance-week",
   "/api/architect-thesis",
+  "/api/backups/before-transfer",
   "/api/backups/delete",
   "/api/backups/load",
   "/api/brand-identity",
   "/api/calibration/jobs",
   "/api/career",
   "/api/combine/run",
+  "/api/deadline-practice",
   "/api/commissioner/advance",
   "/api/commissioner/create",
   "/api/commissioner/intent",
@@ -137,6 +140,8 @@ const ADAPTER_STORAGE_PREFIXES = ["/api/backups", "/api/commissioner", "/api/rew
 const RUNTIME_PREFIXES = ["/api/setup", "/api/system"];
 
 const SUCCESS_SHAPES = Object.freeze({
+  "GET /api/deadline-practice": { required: ["ok", "briefing"] },
+  "POST /api/deadline-practice": { required: ["ok", "briefing", "receipt"] },
   "GET /api/gm-legacy": { required: ["ok", "legacy", "raw"] },
   "GET /api/architect-thesis": { required: ["ok", "thesis"] },
   "POST /api/architect-thesis": { required: ["ok", "thesis", "state"] },

@@ -27,6 +27,7 @@
   },
   "llms": "https://playfranchisearchitect.com/llms.txt",
   "challengeLinks": {
+    "practice": "https://playfranchisearchitect.com/challenges#deadline-practice",
     "weekly": "https://playfranchisearchitect.com/?challenge=weekly",
     "daily": "https://playfranchisearchitect.com/?challenge=daily",
     "code": "https://playfranchisearchitect.com/?challenge={VSFC1 challenge code}",
@@ -76,7 +77,7 @@
     },
     {
       "label": "Contact",
-      "url": "https://playfranchisearchitect.com/about.html#contact"
+      "url": "https://playfranchisearchitect.com/contact"
     },
     {
       "label": "Privacy",

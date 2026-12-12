@@ -4,7 +4,6 @@ import { dashboardAuthorityKey } from "./franchiseScope.js";
 import { decoratePlayerColumnFromRows, escapeHtml, renderPulseChips, renderTable, setElementTone, setSelectOptions, teamCode, teamName } from "./appCore.js";
 import { hallOfFameCeremonyButton, openHallOfFameCeremony } from "./hallOfFameCeremony.js";
 import { orientWinnerFirst } from "./scoreline.js";
-import { buildDecisionArchiveModel, renderDecisionArchiveHtml } from "./decisionArchive.js";
 
 export function setHistoryView(view) {
   const allowed = new Set(["season-awards", "hall-of-fame", "decision-archive"]);
@@ -18,12 +17,29 @@ export function setHistoryView(view) {
   if (seasonPanel) seasonPanel.classList.toggle("hidden", state.historyView !== "season-awards");
   if (hallPanel) hallPanel.classList.toggle("hidden", state.historyView !== "hall-of-fame");
   if (decisionPanel) decisionPanel.classList.toggle("hidden", state.historyView !== "decision-archive");
+  if (state.historyView === "decision-archive") return renderDecisionArchive();
 }
 
-export function renderDecisionArchive() {
+export async function renderDecisionArchive() {
+  const content = document.getElementById("decisionArchiveContent");
+  const authorityKey = dashboardAuthorityKey(state.dashboard);
+  const archive = import("./decisionArchive.js");
+  if (state.decisionArchiveAuthorityKey !== authorityKey) {
+    if (content) content.textContent = "Loading recorded decisions…";
+    const query = new URLSearchParams({ limit: "500", includePickOutcomes: "1" });
+    if (state.dashboard?.controlledTeamId) query.set("team", state.dashboard.controlledTeamId);
+    const [payload] = await Promise.all([api(`/api/transactions?${query}`), archive]);
+    if (authorityKey !== dashboardAuthorityKey(state.dashboard)) return;
+    state.decisionArchiveTransactions = payload.transactions || [];
+    state.decisionArchivePickOutcomes = payload.pickOutcomes || [];
+    state.decisionArchiveAuthorityKey = authorityKey;
+  }
+  const { buildDecisionArchiveModel, renderDecisionArchiveHtml } = await archive;
+  if (authorityKey !== dashboardAuthorityKey(state.dashboard)) return;
   const model = buildDecisionArchiveModel({
     dashboard: state.dashboard || {},
-    transactions: state.decisionArchiveTransactions || [],
+    transactions: state.decisionArchiveTransactions,
+    pickOutcomes: state.decisionArchivePickOutcomes,
     selectedYear: state.selectedDecisionArchiveYear
   });
   state.selectedDecisionArchiveYear = model.activeYear;
@@ -32,7 +48,6 @@ export function renderDecisionArchive() {
     model.years.map((year) => ({ value: String(year), label: `Volume ${year}` })),
     model.activeYear == null ? "" : String(model.activeYear)
   );
-  const content = document.getElementById("decisionArchiveContent");
   if (content) content.innerHTML = renderDecisionArchiveHtml(model);
   return model;
 }
@@ -600,7 +615,6 @@ export function renderRecordsAndHistory() {
   renderTeamHistorySpotlight(state.teamHistory);
   renderPlayerHistoryArchive(state.historyTimeline);
 
-  renderDecisionArchive();
   if (!records) {
     box.innerHTML = "<div class='record'>No record data</div>";
   } else {
@@ -696,7 +710,9 @@ export function renderRecordsAndHistory() {
   renderHallOfFameGallery(state.dashboard?.hallOfFame || []);
   renderFranchiseLegends("franchiseLegendsContainer", state.dashboard?.franchiseLore || []);
 
-  setHistoryView(state.historyView);
+  observeBackgroundTask(() => setHistoryView(state.historyView), {
+    surface: "ui-island", operation: "history:view", authorityKey: dashboardAuthorityKey(state.dashboard)
+  });
 }
 
 export function renderCalendar() {

@@ -380,10 +380,10 @@ async function captureTutorialCompletion(browser, viewport, baseUrl, outputDir, 
     await page.locator("#createLeagueBtn").click();
     await page.waitForURL("**/game.html?resume=tab", { timeout: 90_000 });
     await page.locator("#tutSkipBtn").waitFor({ state: "visible" });
-    // The three opening calls share one screen. Each frame brings one call to
-    // the top of the dialog with its choice selected; one confirm applies all three.
-    for (const [step, choice] of [["identity", "balanced"], ["pressure", "balanced-mandate"], ["first-call", "trust-scout"]]) {
+    // Capture the first decision before opening the optional club settings.
+    for (const [step, choice] of [["first-call", "trust-scout"], ["identity", "balanced"], ["pressure", "balanced-mandate"]]) {
       const group = `.tutorial-group[data-step="${step}"]`;
+      if (step === "identity") await page.locator("#tutorialClubSettings > summary").click();
       await page.locator(`${group} .tutorial-choice[data-choice="${choice}"]`).click();
       await page.locator(group).evaluate((node) => node.scrollIntoView({ block: "start" }));
       for (const theme of evidenceThemes) {

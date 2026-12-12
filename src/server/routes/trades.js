@@ -1,4 +1,6 @@
 import { handleTradeOffersRequest } from "../../runtime/handlers/tradeOffersHandler.js";
+import { runDeadlinePractice } from "../../runtime/deadlinePractice.js";
+import { createSession } from "../../runtime/bootstrap.js";
 import { readRequestBody } from "../httpHardening.js";
 
 // Trades, trade evaluation, draft-pick inventory and AI trade offers.
@@ -7,6 +9,18 @@ import { readRequestBody } from "../httpHardening.js";
 // written through the ctx accessors so a reassigned session is always current.
 export async function handleTradesRoutes(req, res, url, ctx) {
   const { parseJsonBody, sendJson, toInt } = ctx;
+
+  if (req.method === "GET" && url.pathname === "/api/deadline-practice") {
+    const result = runDeadlinePractice(createSession);
+    sendJson(res, result.ok ? 200 : 409, result);
+    return true;
+  }
+  if (req.method === "POST" && url.pathname === "/api/deadline-practice") {
+    const body = parseJsonBody(await readRequestBody(req));
+    const result = runDeadlinePractice(createSession, body?.choice ?? "");
+    sendJson(res, result.ok ? 200 : 400, result);
+    return true;
+  }
 
   if (req.method === "POST" && url.pathname === "/api/trade") {
     const body = parseJsonBody(await readRequestBody(req));

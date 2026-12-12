@@ -144,7 +144,7 @@ export function openSaveTransfer({ api, runAction, afterImport, endpoint }) {
   const cancelBtn = el("button", { id: "saveTransferCancelBtn", type: "button", "aria-describedby": "saveTransferReplacementWarning", text: "Cancel" });
   const confirmation = el("div", { id: "saveTransferConfirmation", hidden: "", role: "group", "aria-labelledby": "saveTransferReplacementTitle" }, [
     el("h4", { id: "saveTransferReplacementTitle", text: "Replace the open league?" }),
-    el("p", { id: "saveTransferReplacementWarning", class: "small", text: "This uses the transfer code and opens the other league here. To keep your current progress, cancel and save or export your league first." }),
+    el("p", { id: "saveTransferReplacementWarning", class: "small", text: "We'll back up your open league, use this one-time code, and switch to the incoming league. Cancel to leave the two leagues as they are." }),
     el("div", { class: "row" }, [cancelBtn, confirmBtn])
   ]);
   const panel = el("div", { class: "panel u-mt-16", id: "saveTransferPanel" }, [
@@ -164,6 +164,7 @@ export function openSaveTransfer({ api, runAction, afterImport, endpoint }) {
     controls: [...action.controls, "loadBtn", "importSnapshotBtn", "snapshotImportInput", "gistImportBtn"]
   };
   let pendingCode = null;
+  let collected = null;
   function dismissConfirmation() {
     pendingCode = null;
     confirmation.hidden = true;
@@ -179,6 +180,7 @@ export function openSaveTransfer({ api, runAction, afterImport, endpoint }) {
     }, "Encrypting and sending this league...", action);
   });
   input.addEventListener("input", () => {
+    collected = null;
     if (input.hasAttribute("aria-invalid")) status.textContent = "";
     input.removeAttribute("aria-invalid");
     dismissConfirmation();
@@ -204,16 +206,23 @@ export function openSaveTransfer({ api, runAction, afterImport, endpoint }) {
     const code = pendingCode;
     if (!code) return;
     dismissConfirmation();
-    status.textContent = "Collecting the league...";
+    status.textContent = "Backing up the open league...";
     const result = await runAction(async () => {
-      const snapshot = await receiveSnapshot(code, { endpoint });
-      await api("/api/snapshot/inspect", { method: "POST", body: { snapshot } });
-      const imported = await api("/api/snapshot/import", { method: "POST", body: { snapshot } });
+      if (!collected || collected.code !== code) {
+        await api("/api/backups/before-transfer", { method: "POST" });
+        status.textContent = "Collecting the league...";
+        const snapshot = await receiveSnapshot(code, { endpoint });
+        collected = { code, snapshot };
+      }
+      const imported = await api("/api/snapshot/import", { method: "POST", body: { snapshot: collected.snapshot, beforeTransfer: true } });
+      collected = null;
       input.value = "";
-      status.textContent = "League received. It replaced the league that was open here.";
+      status.textContent = "League received. Find your previous league under Main Menu → Saved Leagues → Auto Backups.";
       await afterImport(imported);
-    }, "Collecting the league...", receiveAction);
-    if (result?.actionStatus === "failed" && input.value) status.textContent = result.error.message;
+    }, "Backing up the open league...", receiveAction);
+    if (result?.actionStatus === "failed" && input.value) {
+      status.textContent = collected ? `${result.error.message} Keep this page open to retry without entering a new code.` : result.error.message;
+    }
     if (document.activeElement === document.body) receiveBtn.focus();
   });
   document.getElementById("saveListText")?.insertAdjacentElement("afterend", panel);

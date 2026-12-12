@@ -6296,6 +6296,8 @@ html[data-theme="light"] .bg-layer {
 .advisor-counterfactual[data-agreed="false"] .advisor-verdict{color:var(--accent-strong)}
 
 /* tutorialCampaign: delivered under the strict production style policy. */
+.opening-contract-active > main,
+.opening-contract-active > .mobile-loop-overlay { visibility: hidden; }
 .tutorial-overlay {
       position: fixed; inset: 0; z-index: 2200;
       background: var(--scrim, rgba(6, 10, 13, 0.82));
@@ -6312,7 +6314,7 @@ html[data-theme="light"] .bg-layer {
       max-height: 90vh; overflow-y: auto;
       box-shadow: 0 24px 70px var(--shadow, rgba(0, 0, 0, 0.34));
     }
-    .tutorial-single { max-width: 820px; padding-bottom: 0; }
+    .tutorial-single { max-width: 820px; max-height: 90dvh; padding-bottom: 0; }
     .tutorial-group { display: grid; gap: .5rem; }
     .tutorial-group-title { margin: 0; font-size: 1rem; color: var(--ink-strong); }
     .tutorial-group-body { margin: 0; color: var(--ink-dim); font-size: .82rem; line-height: 1.5; }
@@ -6320,9 +6322,13 @@ html[data-theme="light"] .bg-layer {
     .tutorial-group .tutorial-choice { padding: .65rem .75rem; }
     .tutorial-group .choice-tip { display: none; }
     .tutorial-group .tutorial-choice.selected .choice-tip { display: block; }
+    .tutorial-settings > summary { color: var(--ink-strong); cursor: pointer; padding-block: .55rem; min-height: 44px; }
+    .tutorial-settings .tutorial-group { margin-block: .65rem 1rem; }
     .tutorial-single .tutorial-actions { position: sticky; bottom: 0; z-index: 1; margin: 0 -2rem; padding: .75rem 2rem 1rem; border-top: 1px solid var(--line); background: var(--panel, var(--surface)); }
     @media (max-width: 640px) {
       .tutorial-group .tutorial-choices { grid-template-columns: 1fr; }
+      .tutorial-single { padding-inline: 1rem; padding-top: 1rem; gap: .75rem; }
+      .tutorial-single .tutorial-actions { margin-inline: -1rem; padding-inline: 1rem; }
     }
     .tutorial-header .brand-kicker { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); opacity: 1; margin-bottom: .35rem; }
     .tutorial-header h2 { font-size: 1.4rem; color: var(--ink-strong); margin: 0; }

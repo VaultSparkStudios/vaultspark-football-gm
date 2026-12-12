@@ -15,6 +15,7 @@ const MAX_BOARD_ROWS = 200_000;
 const FEEDBACK_DAILY_CEILING = 2000;
 const DIAGNOSTICS_DAILY_PER_PARTICIPANT = 40;
 const RETENTION_INTERVAL_MS = 6 * 60 * 60 * 1000;
+const REQUIRED_SCHEMA_VERSION = 5;
 // A save waits an hour at most. The service holds a bounded number and a
 // bounded total, whoever is uploading.
 export const SAVE_TRANSFER_TTL_SECONDS = 60 * 60;
@@ -38,9 +39,10 @@ export function hashParticipant(participantId, pepper) {
 }
 
 export class CommunityStore {
-  constructor({ databaseUrl, keyPath = path.resolve("data/community-stats/pepper"), clock = () => new Date(), pool = null, logger = console } = {}) {
+  constructor({ databaseUrl, keyPath = path.resolve("data/community-stats/pepper"), clock = () => new Date(), pool = null, logger = console, manageSchema = true } = {}) {
     if (!pool && !databaseUrl) throw new Error("DATABASE_URL is required for Community Stats.");
     this.pool = pool || new Pool({ connectionString: databaseUrl, max: 6, idleTimeoutMillis: 30_000, connectionTimeoutMillis: 5_000 });
+    this.manageSchema = manageSchema;
     this.logger = logger;
     this.retentionTimer = null;
     this.cleanupInFlight = null;
@@ -70,6 +72,11 @@ export class CommunityStore {
     if (this.ready) return this.ready;
     this.ready = (async () => {
       this.pepper = await loadPepper(this.keyPath);
+      if (!this.manageSchema) {
+        const { rows } = await this.pool.query("SELECT version FROM community_stats.schema_migrations WHERE version = $1", [REQUIRED_SCHEMA_VERSION]);
+        if (rows.length !== 1) throw new Error(`Community Stats requires schema version ${REQUIRED_SCHEMA_VERSION}. Apply the owner migration first.`);
+        return true;
+      }
       await this.pool.query(`
         CREATE SCHEMA IF NOT EXISTS community_stats;
         CREATE TABLE IF NOT EXISTS community_stats.receipts (
@@ -275,17 +282,43 @@ export class CommunityStore {
    */
   async putSaveTransfer(transferId, payload) {
     await this.initialize();
-    await this.pool.query("DELETE FROM community_stats.save_transfers WHERE expires_at < now()");
-    const held = await this.pool.query("SELECT count(*)::int AS count, coalesce(sum(octet_length(payload)),0)::bigint AS bytes FROM community_stats.save_transfers");
-    if (Number(held.rows?.[0]?.count || 0) >= SAVE_TRANSFER_MAX_HELD || Number(held.rows?.[0]?.bytes || 0) + payload.length > SAVE_TRANSFER_MAX_HELD_BYTES) {
-      const error = new Error("Save transfer is busy; try again in a few minutes or use Export Snapshot."); error.status = 503; throw error;
+    const client = await this.pool.connect();
+    let rollbackError;
+    try {
+      await client.query("BEGIN ISOLATION LEVEL READ COMMITTED");
+      await client.query("SET LOCAL lock_timeout = '3s'");
+      // Serialize admissions before reading the budget. PostgreSQL takes a fresh
+      // snapshot for the count after any preceding writer releases this lock.
+      await client.query("LOCK TABLE community_stats.save_transfers IN SHARE ROW EXCLUSIVE MODE");
+      await client.query("DELETE FROM community_stats.save_transfers WHERE expires_at < now()");
+      const held = await client.query("SELECT count(*)::int AS count, coalesce(sum(octet_length(payload)),0)::bigint AS bytes FROM community_stats.save_transfers");
+      if (Number(held.rows[0].count) >= SAVE_TRANSFER_MAX_HELD || Number(held.rows[0].bytes) + payload.length > SAVE_TRANSFER_MAX_HELD_BYTES) {
+        const error = new Error("Save transfer is busy. Try again in a few minutes or use Export Snapshot.");
+        error.status = 503;
+        throw error;
+      }
+      const result = await client.query(
+        "INSERT INTO community_stats.save_transfers(transfer_id,payload,expires_at) VALUES($1,$2,statement_timestamp() + ($3::int * interval '1 second')) ON CONFLICT (transfer_id) DO NOTHING RETURNING expires_at",
+        [transferId, payload, SAVE_TRANSFER_TTL_SECONDS]
+      );
+      if (!result.rowCount) {
+        const error = new Error("That transfer code is already in use. Make a new one.");
+        error.status = 409;
+        throw error;
+      }
+      await client.query("COMMIT");
+      return { expiresAt: new Date(result.rows[0].expires_at).toISOString(), ttlSeconds: SAVE_TRANSFER_TTL_SECONDS };
+    } catch (error) {
+      try { await client.query("ROLLBACK"); } catch (cause) { rollbackError = cause; }
+      if (error.code === "55P03") {
+        const busy = new Error("Save transfer is busy. Try again in a few minutes or use Export Snapshot.", { cause: error });
+        busy.status = 503;
+        throw busy;
+      }
+      throw error;
+    } finally {
+      client.release(rollbackError);
     }
-    const result = await this.pool.query(
-      "INSERT INTO community_stats.save_transfers(transfer_id,payload,expires_at) VALUES($1,$2,now() + ($3::int * interval '1 second')) ON CONFLICT (transfer_id) DO NOTHING RETURNING expires_at",
-      [transferId, payload, SAVE_TRANSFER_TTL_SECONDS]
-    );
-    if (!result.rowCount) { const error = new Error("That transfer code is already in use; make a new one."); error.status = 409; throw error; }
-    return { expiresAt: new Date(result.rows[0].expires_at).toISOString(), ttlSeconds: SAVE_TRANSFER_TTL_SECONDS };
   }
 
   /** Hands the encrypted save back once and deletes it in the same statement. */
@@ -329,12 +362,12 @@ export class CommunityStore {
     if (Number(recent.rows[0]?.count || 0) >= FEEDBACK_DAILY_CEILING) {
       const error = new Error("The feedback inbox is full for today; please use email instead."); error.status = 429; throw error;
     }
-    await this.pool.query(
-      "INSERT INTO community_stats.feedback(category,message,rating,context) VALUES($1,$2,$3,$4::jsonb)",
+    const saved = await this.pool.query(
+      "INSERT INTO community_stats.feedback(category,message,rating,context) VALUES($1,$2,$3,$4::jsonb) RETURNING feedback_id",
       [feedback.category, feedback.message, feedback.rating ?? null, JSON.stringify(feedback.context || {})]
     );
     await this.cleanupIfDue();
-    return { accepted: 1 };
+    return { accepted: 1, reference: String(saved.rows[0]?.feedback_id || "") };
   }
 
   /**
@@ -476,7 +509,7 @@ export class CommunityStore {
     const started = this.clock().getTime();
     await this.initialize();
     await this.pool.query("SELECT 1");
-    return { ok: true, database: "ready", latencyMs: Math.max(0, this.clock().getTime() - started), schemaVersion: 5 };
+    return { ok: true, database: "ready", latencyMs: Math.max(0, this.clock().getTime() - started), schemaVersion: REQUIRED_SCHEMA_VERSION };
   }
 
   async close() { this.stopRetentionTimer(); await this.pool.end(); }

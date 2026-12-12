@@ -71,6 +71,7 @@ for(const action of ['skip','complete'])test(`tutorial ${action} works when pers
  }else{
   // One screen, three calls, one confirm; the dialog closes itself once applied.
   await expect(page.locator('.tutorial-group')).toHaveCount(3);
+  await page.locator('#tutorialClubSettings > summary').click();
   for(const group of await page.locator('.tutorial-group').all())await group.locator('.tutorial-choice').first().click();
   await page.locator('#tutNextBtn').click();
   await expect(page.locator('.tutorial-overlay')).toHaveCount(0);

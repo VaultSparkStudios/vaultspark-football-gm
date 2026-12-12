@@ -175,7 +175,7 @@ test("sending feedback asks for a feedback-only capability with a throwaway iden
   const { sendFeedback, buildFeedbackContext } = await import("../public/lib/feedbackTransport.js");
   const { calls, fetchImpl } = recordingFetch({
     capability: () => okJson({ capability: "feedback-lease" }, 201),
-    feedback: () => okJson({ ok: true }, 202)
+    feedback: () => okJson({ ok: true, reference: "1234" }, 202)
   });
   const context = buildFeedbackContext({
     dashboard: { currentYear: 2031, currentWeek: 7, controlledTeam: { name: "Secret Franchise" }, players: [{ name: "Secret Player" }] },
@@ -184,7 +184,7 @@ test("sending feedback asks for a feedback-only capability with a throwaway iden
   assert.deepEqual(context, { build: null, screen: "rosterTab", season: 2031, week: 7, viewport: "phone", theme: "dark" });
   const first = await sendFeedback({ category: "bug", message: "  The roster table lost its header.  ", rating: 3, context }, transportOptions(fetchImpl));
   const second = await sendFeedback({ category: "idea", message: "Second note.", context }, transportOptions(fetchImpl));
-  assert.deepEqual([first, second], [{ ok: true }, { ok: true }]);
+  assert.deepEqual([first, second], [{ ok: true, reference: "1234" }, { ok: true, reference: "1234" }]);
   assert.deepEqual(calls.map((call) => call.path), ["capability", "feedback", "capability", "feedback"]);
   assert.equal(calls[0].body.purpose, "feedback");
   assert.match(calls[0].body.participantId, /^[a-zA-Z0-9_-]{16,96}$/);
@@ -242,7 +242,7 @@ test("the form states exactly what is sent and turns a prompt's ratings into edi
 test("the Feedback button and Tell the Commissioner open the in-game form, not a GitHub page", async () => {
   const game = readFileSync(new URL("../public/game.html", import.meta.url), "utf8");
   const widget = game.slice(game.indexOf('id="feedbackWidget"'), game.indexOf("</div>", game.indexOf('id="feedbackWidget"')));
-  assert.match(widget, /<a href="\.\/about\.html#contact" aria-label="Send feedback">/);
+  assert.match(widget, /<a href="\.\/contact\.html" aria-label="Send feedback">/);
   assert.doesNotMatch(widget, /github\.com/);
   const source = readFileSync(new URL("../public/lib/betaFeedback.js", import.meta.url), "utf8");
   assert.match(source, /import\("\.\/feedbackModal\.js"\)/);
