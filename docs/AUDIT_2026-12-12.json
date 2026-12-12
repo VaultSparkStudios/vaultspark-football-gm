@@ -274,6 +274,11 @@
           "at": "2026-12-12T09:44:17.090Z",
           "status": "pending",
           "note": "A rendered route pass found and fixed 12 broken section links in the Pages output and restored working navigation and styles on deep 404s. The new pass covered 64 public page renders and 16 keyboard link journeys across phone, desktop and both themes. Current Updates, support guidance and agent paths now reflect the verified features. The exact candidate check and live delivery and reply proof remain open."
+        },
+        {
+          "at": "2026-12-12T09:49:46.391Z",
+          "status": "pending",
+          "note": "The immutable 70aa2166 Pages build passed 64 public renders, 16 keyboard link journeys and 56 active game-tab renders across phone, desktop and both themes. The standard public QA checked 60 captures against generated content-security headers, observed theme and layout. Deployment and live delivery remain pending."
         }
       ],
       "dependencies": [
@@ -790,6 +795,11 @@
           "at": "2026-12-12T09:08:11.540Z",
           "status": "pending",
           "note": "Older controlled-club transactions and committed weekly intent enter a compact archive when they leave the recent logs. Snapshot restoration retained the original trade, later pick selection and first volume after 25 years of recorded fixtures. The live simulated-career replay is queued."
+        },
+        {
+          "at": "2026-12-12T09:49:46.399Z",
+          "status": "pending",
+          "note": "The League Log now uses the same labels as the Opening Contract and lists exchanged picks and players by sending club. Known receipts have player-facing summaries and technical fields remain in the saved event. The existing Chromium contract, trade, calendar and filter journey passed. Multi-season and final candidate evidence remain open."
         }
       ],
       "dependencies": [
@@ -1248,5 +1258,5 @@
     "premiseDigest": "b9101af93e8f8c8da280f14ecf99b0deb22f112c032306f9c72cc3a9484d8f2e",
     "implementationDirty": []
   },
-  "executionUpdatedAt": "2026-12-12T09:44:17.103Z"
+  "executionUpdatedAt": "2026-12-12T09:49:46.399Z"
 }

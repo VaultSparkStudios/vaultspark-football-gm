@@ -1,3 +1,14 @@
+// Legacy championship scores were stored home-first. In a final, the higher
+// score belongs to the champion regardless of which club was home.
+export function orientWinnerFirst(scoreline) {
+  if (typeof scoreline !== "string") return "";
+  const match = scoreline.match(/^\s*(\d+)\s*-\s*(\d+)\s*$/);
+  if (!match) return scoreline;
+  const first = Number(match[1]);
+  const second = Number(match[2]);
+  return first >= second ? `${first}-${second}` : `${second}-${first}`;
+}
+
 function addImpact(map, row, team, category, score, summary) {
   if (!row?.playerId || !Number.isFinite(score) || score <= 0) return;
   const current = map.get(row.playerId) || {

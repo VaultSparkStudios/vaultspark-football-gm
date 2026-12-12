@@ -293,9 +293,13 @@ export async function loadTransactionLog() {
   if (year) query.set("year", year);
   query.set("limit", String(limit));
 
-  const payload = await api(`/api/transactions?${query.toString()}`);
-  state.txRows = payload.transactions || [];
-  await invokeUiIsland(state.activeTab === "transactionsTab" ? "contracts" : "settings", "renderTransactionLog");
+  const key = query.toString();
+  const token = beginHydration("transaction-log", key);
+  const [payload, { renderTransactionLog }] = await Promise.all([
+    api(`/api/transactions?${key}`),
+    import("./transactionLog.js")
+  ]);
+  commitHydration(token, key, () => renderTransactionLog(payload.transactions || []));
 }
 
 export async function loadNews() {

@@ -56,7 +56,6 @@ export const state = {
   calendarWeek: 1,
   scouting: null,
   scoutingBoardDraft: [],
-  txRows: [],
   saves: [],
   picks: [],
   newsRows: [],

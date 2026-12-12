@@ -5,7 +5,6 @@ import { actionCoordinator } from "./actionCoordinator.js";
 import { getClientDiagnosticsSnapshot, recordClientDiagnostic, subscribeClientDiagnostics } from "./clientDiagnostics.js";
 import { franchiseScopeFromDashboard, franchiseStorageKey } from "./franchiseScope.js";
 import { buildMentorshipBadge } from "./engagementFeatures.js";
-import { orientWinnerFirst } from "./scoreline.js";
 
 export function escapeHtml(value) {
   return String(value)
@@ -1000,39 +999,6 @@ export function fmtDeltaMoney(value) {
   return abs;
 }
 
-export function formatTradeList(rows = []) {
-  if (!rows.length) return "none";
-  return rows.map((row) => `${row.player || row.playerId} (${fmtMoney(row.capHit || 0)})`).join(", ");
-}
-
-export function formatTransactionDetails(entry) {
-  const d = entry.details || {};
-  if (entry.type === "signing") return `from ${teamCode(d.from || "FA")} | cap ${fmtMoney(d.capHit)} | ${d.yearsRemaining || 0}y`;
-  if (entry.type === "release") {
-    const wire = d.toWaivers ? "waivers" : teamCode(d.destination || "FA");
-    return `to ${wire} | dead now ${fmtMoney(d.deadCapCurrentYear)} | dead next ${fmtMoney(d.deadCapNextYear)}`;
-  }
-  if (entry.type === "trade") return `A: ${formatTradeList(d.fromA)} | B: ${formatTradeList(d.fromB)}`;
-  if (entry.type === "waiver-claim") return d.status || "submitted";
-  if (entry.type === "waiver-award") return `cap ${fmtMoney(d.capHit)} | ${d.yearsRemaining || 0}y`;
-  if (entry.type === "re-sign") return `${d.yearsRemaining || 0}y | cap ${fmtMoney(d.capHit)} | salary ${fmtMoney(d.salary)}`;
-  if (entry.type === "restructure") return `${fmtMoney(d.capHitBefore)} -> ${fmtMoney(d.capHitAfter)} | ${d.yearsRemaining || 0}y`;
-  if (entry.type === "franchise-tag") return `tag cap ${fmtMoney(d.capHit)}`;
-  if (entry.type === "fifth-year-option") return `option cap ${fmtMoney(d.capHit)} | ${d.yearsRemaining || 0}y`;
-  if (entry.type === "negotiation") return `${d.outcome || ""} | offer ${d.offerYears || 0}y ${fmtMoney(d.offerSalary || 0)}`;
-  if (entry.type === "designation") return `${d.designation || ""} -> ${d.active ? "ON" : "OFF"}`;
-  if (entry.type === "fa-offer") return `${d.years || 0}y ${fmtMoney(d.salary || 0)}`;
-  if (entry.type === "fa-signing") return `${d.years || 0}y ${fmtMoney(d.salary || 0)}`;
-  if (entry.type === "staff-update") return `${d.role || ""} ${d.name || ""}`;
-  if (entry.type === "owner-update") return `ticket ${d.ticketPrice || "-"} | staff budget ${fmtMoney(d.staffBudget || 0)}`;
-  if (entry.type === "practice-squad-move") return `${d.from || "active"} -> ${d.to || "active"}`;
-  if (entry.type === 'standard-elevation') return `Game elevation · ${d.round || `Week ${d.week}`} · ${d.remainingRegular} regular uses left`;
-  if (entry.type === "retirement-override") return `team ${teamCode(d.teamId || "FA")} | min win ${Math.round((d.minWinningPct || 0.55) * 100)}%`;
-  if (entry.type === "championship") return `beat ${teamCode(d.runnerUp || "-")} | ${orientWinnerFirst(d.score || "")}`;
-  const text = JSON.stringify(d);
-  return text.length > 120 ? `${text.slice(0, 117)}...` : text;
-}
-
 export function setTradeEvalText(text) {
   const el = document.getElementById("tradeEvalText");
   if (el) el.textContent = text;
@@ -1233,9 +1199,10 @@ export function decoratePlayerColumnByIds(tableId, playerIds, playerColumnIndex 
 export async function loadPlayerModal(playerId) {
   state.activePlayerId = playerId;
   const seasonType = normalizeSeasonType(document.getElementById("playerSeasonTypeFilter")?.value, selectedSeasonType());
-  const payload = await api(
-    `/api/player?playerId=${encodeURIComponent(playerId)}&seasonType=${encodeURIComponent(seasonType)}`
-  );
+  const [payload, { formatTransactionDetails }] = await Promise.all([
+    api(`/api/player?playerId=${encodeURIComponent(playerId)}&seasonType=${encodeURIComponent(seasonType)}`),
+    import("./transactionLog.js")
+  ]);
   const profile = payload.profile;
   const player = profile.player;
   await ensurePortraitRenderer();
@@ -1278,7 +1245,7 @@ export async function loadPlayerModal(playerId) {
     (profile.transactionHistory || []).slice(0, 30).map((entry) => ({
       year: entry.year,
       week: entry.week,
-      type: entry.type,
+      type: humanizeId(entry.type),
       team: entry.teamId || `${entry.teamA || ""}${entry.teamB ? `/${entry.teamB}` : ""}`,
       details: formatTransactionDetails(entry)
     }))

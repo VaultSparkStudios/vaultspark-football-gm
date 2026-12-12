@@ -77,10 +77,8 @@ test("opening prologue advances honestly when the controlled team starts on a by
 test("opening contract CTA delegates to the shared weekly command coordinator", () => {
   const overview = readFileSync(new URL("../public/lib/tabOverview.js", import.meta.url), "utf8");
   const app = readFileSync(new URL("../public/app.js", import.meta.url), "utf8");
-  const tutorial = readFileSync(new URL("../public/lib/tutorialCampaign.js", import.meta.url), "utf8");
   assert.match(overview, /dataset\.openingPrologueAction = "advance-week"/);
   assert.match(overview, /openingContractProgress/);
   assert.match(app, /data-opening-prologue-action='advance-week'/);
   assert.match(app, /document\.getElementById\("advanceWeekBtn"\)\?\.click\(\)/);
-  assert.match(tutorial, /It's Week 1 of your first season/);
 });

@@ -1,6 +1,6 @@
 import { recordClientDiagnostic } from "./clientDiagnostics.js";
 import { state, api } from "./appState.js";
-import { decoratePlayerColumnFromRows, escapeHtml, fmtMoney, formatTransactionDetails, presentActionError, renderGuideContent, renderPulseChips, renderTable, showToast, teamCode } from "./appCore.js";
+import { decoratePlayerColumnFromRows, escapeHtml, fmtMoney, presentActionError, renderGuideContent, renderPulseChips, renderTable, showToast, teamCode } from "./appCore.js";
 import { openGuideModal } from "./tabOverview.js";
 import { hallOfFamePolicyLine, retiredNumberPolicyLine } from "./historyFormatting.js";
 import { activateTab, applyDashboard } from "./gameFlow.js";
@@ -110,20 +110,6 @@ export function renderNews() {
     headline: entry.headline
   }));
   renderTable("newsTable", rows);
-}
-
-export function renderTransactionLog() {
-  const rows = state.txRows.map((entry) => ({
-    seq: entry.seq,
-    year: entry.year,
-    week: entry.week,
-    phase: entry.phase,
-    type: entry.type,
-    team: entry.teamId ? teamCode(entry.teamId) : `${teamCode(entry.teamA || "")}${entry.teamB ? `/${teamCode(entry.teamB)}` : ""}`,
-    player: entry.playerName || entry.playerId || "",
-    details: formatTransactionDetails(entry)
-  }));
-  renderTable("txTable", rows);
 }
 
 export function renderStaff() {

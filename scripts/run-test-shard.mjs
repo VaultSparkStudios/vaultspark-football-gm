@@ -307,6 +307,7 @@ export const SHARDS = {
     "test/coaching-market.test.js",
     "test/service-authority.test.js",
     "test/start-scenario.test.js",
+    "test/transaction-display.test.js",
     "test/tactical-film-room.test.js",
     "test/tab-hydration.test.js",
     "test/team-record-truth.test.js",

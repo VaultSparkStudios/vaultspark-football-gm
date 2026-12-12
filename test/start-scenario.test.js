@@ -175,5 +175,6 @@ test("browser completion and both adapters share the versioned route contract", 
   assert.match(app, /\/api\/onboarding\/start-scenario/);
   assert.match(local, /\/api\/onboarding\/start-scenario/);
   assert.match(server, /\/api\/onboarding\/start-scenario/);
-  assert.match(overview, /Pending a real draft class — no prospect has been fabricated/);
+  assert.match(overview, /scouting\?\.status === "pending-draft-class"/);
+  assert.match(overview, /scouting\.pointsReserved > 0/);
 });

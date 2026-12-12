@@ -75,8 +75,6 @@ import {
   tradeAssetKeys,
   uniqueIds,
   fmtDeltaMoney,
-  formatTradeList,
-  formatTransactionDetails,
   setTradeEvalText,
   renderTable,
   setSelectOptions,

@@ -68,7 +68,7 @@ const SCOUTING_PLANS = Object.freeze({
     description: "Six scouting points are reserved and will be invested in the first real director flag."
   }),
   ignore: Object.freeze({
-    label: "Pass on the First Flag",
+    label: "Pass on This Prospect",
     mode: "decline-director-first",
     pointsReserved: 0,
     description: "No prospect is pinned and no scouting points are spent on the opening flag."

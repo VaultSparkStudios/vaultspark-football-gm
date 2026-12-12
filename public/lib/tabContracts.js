@@ -1,24 +1,10 @@
 import { state, api } from "./appState.js";
 import { closeModal, openModal } from "./modalManager.js";
-import { createEmptyTradeAssets, decoratePlayerColumnFromRows, escapeHtml, fmtDeltaMoney, fmtMoney, formatTransactionDetails, renderPulseChips, renderTable, saveTradeBlockIds, setMetricCardValue, setTradeEvalText, teamByCode, teamCode, tradeAssetKeys, uniqueIds } from "./appCore.js";
+import { createEmptyTradeAssets, decoratePlayerColumnFromRows, escapeHtml, fmtDeltaMoney, fmtMoney, renderPulseChips, renderTable, saveTradeBlockIds, setMetricCardValue, setTradeEvalText, teamByCode, teamCode, tradeAssetKeys, uniqueIds } from "./appCore.js";
 import { activateTab, loadPickAssets } from "./gameFlow.js";
 import { renderDecisionFacts } from "./decisionFacts.js";
 
 let _agentModalPlayerId = null;
-
-export function renderTransactionLog() {
-  const rows = state.txRows.map((entry) => ({
-    seq: entry.seq,
-    year: entry.year,
-    week: entry.week,
-    phase: entry.phase,
-    type: entry.type,
-    team: entry.teamId ? teamCode(entry.teamId) : `${teamCode(entry.teamA || "")}${entry.teamB ? `/${teamCode(entry.teamB)}` : ""}`,
-    player: entry.playerName || entry.playerId || "",
-    details: formatTransactionDetails(entry)
-  }));
-  renderTable("txTable", rows);
-}
 
 export function renderPickAssets() {
   const rows = [
