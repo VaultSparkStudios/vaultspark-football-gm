@@ -11,7 +11,8 @@ export const RESPONSIVE_TABS = Object.freeze([
   ['overviewTab', 'overview'], ['calendarTab', 'league'], ['rosterTab', 'roster'],
   ['depthTab', 'depth'], ['transactionsTab', 'trades'], ['faTab', 'free-agency'],
   ['contractsTab', 'contracts'], ['scoutingTab', 'scouting'], ['draftTab', 'draft'],
-  ['historyTab', 'history'], ['statsTab', 'stats'], ['boardroomTab', 'boardroom'], ['settingsTab', 'settings']
+  ['logTab', 'league-log'], ['historyTab', 'history'], ['statsTab', 'stats'],
+  ['boardroomTab', 'boardroom'], ['gmProfileTab', 'gm-profile'], ['settingsTab', 'settings']
 ].map(([id, label]) => Object.freeze({ id, label })));
 export const RESPONSIVE_TAB_LABELS = Object.freeze(RESPONSIVE_TABS.map((tab) => tab.label));
 export const LAZY_STYLE_SURFACES = Object.freeze(['tutorial-skip', 'tutorial-identity', 'tutorial-pressure', 'tutorial-first-call', 'tutorial-receipt', 'advisor', 'dynasty-timeline', 'first-debrief', 'moment-card', 'return-digest']);

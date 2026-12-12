@@ -14,7 +14,7 @@ import { emitServiceWorker, SW_REGISTRATION_SNIPPET } from "./lib/service-worker
 import { compactArtifactFingerprint, fingerprintArtifactDirectory } from "./lib/artifact-fingerprint.mjs";
 import { staticGraphFor } from "./check-browser-boot-budget.mjs";
 import { replaceSimulationAnchor, SIMULATION_ANCHOR_START } from "./lib/simulation-methodology.mjs";
-import { ensurePageMetadata, inspectIndexFooter, renderChangelogFeed, renderPublicChrome, splitStatusNotes, stripXmlComments } from "./lib/public-chrome.mjs";
+import { ensurePageMetadata, inspectIndexFooter, linkDocumentFragments, renderChangelogFeed, renderPublicChrome, splitStatusNotes, stripXmlComments } from "./lib/public-chrome.mjs";
 import { applyClaimBlocks, findUnfilledMarkers, loadClaims } from "./lib/public-claims.mjs";
 import { inspectBuiltPublicVocabulary } from "./check-public-truth.mjs";
 import { inlinePublicEntry } from "./lib/inline-public-entry.mjs";
@@ -315,7 +315,8 @@ function injectHtmlDefaults(html, pagePath) {
     next = next.replace(/\n[ \t]*<details id="dataPathsSection"[\s\S]*?<\/details>/, "");
   }
   if (!next.includes("<base ")) {
-    next = next.replace("<head>", `<head>\n    <base href=\"${assetBasePath}\" />`);
+    const pageBase = pagePath === "404.html" ? new URL(basePath, canonicalBase).pathname : assetBasePath;
+    next = next.replace("<head>", `<head>\n    <base href=\"${pageBase}\" />`);
   }
   if (["challenges.html", "game.html"].includes(pagePath) && /^[a-f0-9]{40}$/i.test(sourceRevision)) {
     next = next.replace("</title>", `</title>\n    <meta name="vsfgm-source-revision" content="${sourceRevision}" />`);
@@ -390,6 +391,7 @@ function injectHtmlDefaults(html, pagePath) {
   }
   // S109: one header, one footer, one working theme toggle, from the manifest.
   next = renderPublicChrome(next, { pageName: pagePath === "./" ? "index.html" : pagePath, manifest: footerManifest });
+  next = linkDocumentFragments(next, pagePath);
   if (pagePath !== "game.html") next = ensurePageMetadata(next, { ogImageUrl: pageImageUrl });
   // The website preloads its text face and its heading face so a first visit
   // paints in them. The game keeps font-display: swap with no preload: its

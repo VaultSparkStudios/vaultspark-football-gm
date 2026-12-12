@@ -269,6 +269,11 @@
           "at": "2026-12-12T08:11:34.377Z",
           "status": "pending",
           "note": "Added Contact, retained legacy anchors, consolidated current release state in Updates, corrected save guidance and reconciled footer, sitemap and agent metadata. Pages build and public compliance checks passed locally. Current MX points to Cloudflare Email Routing; the connected mailbox search returned no recent matching delivery or reply. Live promotion and mail proof remain pending."
+        },
+        {
+          "at": "2026-12-12T09:44:17.090Z",
+          "status": "pending",
+          "note": "A rendered route pass found and fixed 12 broken section links in the Pages output and restored working navigation and styles on deep 404s. The new pass covered 64 public page renders and 16 keyboard link journeys across phone, desktop and both themes. Current Updates, support guidance and agent paths now reflect the verified features. The exact candidate check and live delivery and reply proof remain open."
         }
       ],
       "dependencies": [
@@ -471,6 +476,11 @@
           "at": "2026-12-12T09:08:11.510Z",
           "status": "pending",
           "note": "Quick View now uses the shared phase and draft authority and one primary action. The keyboard browser test verified that reviewing and staging a GM choice makes no extra decision fetch, opens the Draft Room on the club’s pick and restores focus when returning. Exact candidate accessibility matrix remains open."
+        },
+        {
+          "at": "2026-12-12T09:44:17.098Z",
+          "status": "pending",
+          "note": "Release evidence now derives its panel inventory from one shared contract and includes League Log and GM Profile in both themes at every required viewport. Local responsive contract and publication tests passed. Exact full rendered evidence and published QA review remain open."
         }
       ],
       "dependencies": [
@@ -1015,6 +1025,11 @@
           "at": "2026-12-12T09:23:40.004Z",
           "status": "pending",
           "note": "The Pages smoke now includes an installed-worker offline reload and verifies the same opening receipt before continuing. Worker policy tests cover clean URLs, unmodified online redirects, scoped offline navigation and network-only service endpoints. The exact candidate gate remains pending."
+        },
+        {
+          "at": "2026-12-12T09:44:17.103Z",
+          "status": "pending",
+          "note": "The release capture inventory now includes Contact and Challenges, records the theme observed in the browser, and requires the League Log and GM Profile. The Pages smoke checks that a nested 404 reaches Help by keyboard. Updated public, Co-GM schema and responsive contract coverage passed 91 tests. Full staging and rollout remain pending."
         }
       ],
       "dependencies": [
@@ -1233,5 +1248,5 @@
     "premiseDigest": "b9101af93e8f8c8da280f14ecf99b0deb22f112c032306f9c72cc3a9484d8f2e",
     "implementationDirty": []
   },
-  "executionUpdatedAt": "2026-12-12T09:30:06.326Z"
+  "executionUpdatedAt": "2026-12-12T09:44:17.103Z"
 }

@@ -4,7 +4,7 @@
   "statusLabel": "Free early access",
   "statusLine": "Franchise Architect: Football is free to play in early access. It is complete enough to run a franchise for decades, and it changes often; every change is dated in the changelog.",
   "heroSubline": "No account and no install. Your league runs and saves in your browser.",
-  "privacyLine": "Your league is saved in this browser. By default the game sends only the Gridiron Census, anonymous counters with no ID that you can turn off; nothing else leaves unless you turn on Community Stats, send a league to another device, or choose GitHub Gist sync.",
+  "privacyLine": "Your league is saved in this browser. The game sends only anonymous Gridiron Census counts by default, and you can turn those off. Sharing Community Stats, sending feedback, moving a save with a code and using GitHub Gist sync are optional.",
   "intelligenceLine": "No AI services and no paid APIs. Every rival, every Advisor call and every headline is worked out by the game's own rules from your league's data.",
   "heroImage": {
     "src": "./images/screens/hero.jpg",
@@ -63,8 +63,8 @@
     {
       "id": "advisor",
       "title": "A Front Office Advisor that shows its work",
-      "teaser": "Each week it argues one call, with the numbers behind it, and keeps score when you overrule it.",
-      "description": "Each week the Advisor on your Desk argues for one call from your briefing and shows the cap, roster and results figures it is reading. You can take the advice or ignore it. The Advisor keeps score of how often you went against it and what happened next. Its reasoning runs on the game's own rules and your league's data. It uses no AI service, and nothing is sent anywhere.",
+      "teaser": "See what needs your attention and which league facts put it there.",
+      "description": "The Advisor reads the same briefing you see at the Desk and explains which cap, roster or result figures shape the call. When the available evidence supports a choice, it recommends one. It tracks agreement only for choices it can observe after you commit. The Advisor runs on your device using the game's rules and calls no AI service.",
       "index": true,
       "image": {
         "src": "./images/screens/advisor.webp",

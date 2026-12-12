@@ -50,11 +50,11 @@ async function fixture(t) {
 }
 
 test('full inventory preserves every baseline state, theme and previously unrequired fixture', () => {
-  assert.deepEqual(RESPONSIVE_VIEWPORTS.map((profile) => expectedResponsiveNames(profile.name).length), [111, 109, 107]);
+  assert.deepEqual(RESPONSIVE_VIEWPORTS.map((profile) => expectedResponsiveNames(profile.name).length), [115, 113, 111]);
   for (const { name } of RESPONSIVE_VIEWPORTS) {
     const names = expectedResponsiveNames(name);
     assert.equal(new Set(names).size, names.length);
-    for (const theme of RESPONSIVE_THEMES) for (const surface of ['facility-capital', 'gist-authentication', 'tutorial-receipt', 'first-debrief', 'draft-trade-review']) assert.ok(names.includes(`${name}-${surface}-${theme}`));
+    for (const theme of RESPONSIVE_THEMES) for (const surface of ['facility-capital', 'gist-authentication', 'tutorial-receipt', 'first-debrief', 'draft-trade-review', 'game-gm-profile', 'game-league-log']) assert.ok(names.includes(`${name}-${surface}-${theme}`));
     assert.ok(names.includes(`${name}-sim-watch-authority`));
     const lazy = expectedResponsiveNames(name, { scope: 'lazy-style' });
     assert.equal(lazy.length, 24);
@@ -93,8 +93,8 @@ test('three complete source-bound shards verify actual image hashes and copy the
   const outputDir = path.join(f.directory, 'aggregate');
   const result = await f.aggregate({ outputDir });
   assert.equal(result.status, 'passed'); assert.equal(result.complete, true);
-  assert.equal(result.captures.length, 327);
-  assert.equal(result.captures.filter((row) => row.file).length, 324);
+  assert.equal(result.captures.length, 339);
+  assert.equal(result.captures.filter((row) => row.file).length, 336);
   const copied = result.captures.find((row) => row.file);
   assert.deepEqual(await fs.readFile(path.join(outputDir, copied.file)), image);
 });
@@ -135,7 +135,7 @@ test('the real visual receipt CLI consumes nested aggregate and legacy flat capt
     const receipt = JSON.parse(await fs.readFile(path.join(f.directory, 'docs/visual-qa/LATEST.json'), 'utf8'));
     assert.equal(receipt.sourceRevision, expected.sourceRevision);
     assert.doesNotMatch(receipt.artifact, /undefined/);
-    assert.equal(receipt.captures.length, 158);
+    assert.equal(receipt.captures.length, 166);
     assert.equal(receipt.inspection.renderedPixelsReviewed, false);
     assert.equal(receipt.inspection.blockingDefectsOpen, null);
     const copy = receipt.captures.find((row) => row.file === 's134-desktop-game-overview-dark.png');

@@ -337,6 +337,15 @@ export function splitStatusNotes(html, { keep = 4, archiveHref = "./status-archi
   return { latest, archive, notes };
 }
 
+export function linkDocumentFragments(html, pagePath) {
+  const route = pagePath.replace(/\.html$/, "");
+  if (route === "./" || route === "index") return html;
+  // The asset base points at the containing folder. A bare href="#section"
+  // would resolve against that folder instead of this page's clean URL.
+  return html.replace(/(<a\b[^>]*?\shref\s*=\s*)(["'])(#[^"']+)\2/gi,
+    (match, attribute, quote, fragment) => `${attribute}${quote}./${route}${fragment}${quote}`);
+}
+
 /**
  * index.html is exempt from replacement, so it is asserted instead: its own
  * footer must carry every manifest destination or the exemption hides drift.

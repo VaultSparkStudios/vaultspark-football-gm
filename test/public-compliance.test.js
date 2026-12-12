@@ -56,11 +56,11 @@ test("public Pages bundle has contact, legal, sitemap, and agent metadata source
   assert.match(sitemap, /status\.html/, "sitemap lists the merged status+release-notes page");
   for (const page of ["features.html", "faq.html", "guides.html", "media.html"]) {
     assert.match(sitemap, new RegExp(page.replace(".", "\\.")), `sitemap lists ${page}`);
-    if (["guides.html", "media.html"].includes(page)) {
-      assert.ok(agents.entrypoints.some((entry) => entry.url.endsWith(`/${page}`)), `agents.json lists ${page}`);
-      assert.ok(llms.includes(`- /${page} - `), `llms.txt lists ${page}`);
-    }
+    const route = `/${page.replace(/\.html$/, "")}`;
+    assert.ok(agents.entrypoints.some((entry) => new URL(entry.url).pathname === route), `agents.json lists ${route}`);
+    assert.ok(llms.includes(`- ${route} - `), `llms.txt lists ${route}`);
   }
+  assert.ok(agents.entrypoints.every((entry) => !new URL(entry.url).pathname.endsWith(".html")), "agent links point to the served routes");
   assert.match(sitemap, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/, "sitemap entries carry lastmod");
   assert.doesNotMatch(sitemap, /changelog\.html/, "changelog is a redirect stub and stays out of the sitemap");
   assert.doesNotMatch(sitemap, /\/play\.html/, "play.html is a redirect stub and stays out of the sitemap");

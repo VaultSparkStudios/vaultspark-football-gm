@@ -12,7 +12,7 @@ import { createHash } from "node:crypto";
 import { chromium } from "@playwright/test";
 import { resolveVisualGameReceipt } from "./lib/visual-game-receipt.mjs";
 import { parseArtifactHeaderRules, resolveArtifactHeaders } from "./lib/edge-security-policy.mjs";
-import { selectResponsiveViewports, selectResponsiveScope, expectedResponsiveNames, responsiveCaptureFailures } from "./lib/responsive-evidence-contract.mjs";
+import { RESPONSIVE_TABS, selectResponsiveViewports, selectResponsiveScope, expectedResponsiveNames, responsiveCaptureFailures } from "./lib/responsive-evidence-contract.mjs";
 import { prepareResponsiveOutputDirectory, publishResponsiveAggregateReport } from "./lib/responsive-evidence-aggregate.mjs";
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
@@ -29,21 +29,6 @@ const evidenceThemes = ["dark", "light"];
 let lazyStyleOnly = false;
 const iterationEvidence = process.env.EVIDENCE_ITERATION === "1";
 const lazyStyleSurfaces = ["tutorial-skip", "tutorial-identity", "tutorial-pressure", "tutorial-first-call", "tutorial-receipt", "advisor", "dynasty-timeline", "first-debrief", "moment-card", "return-digest"];
-const evidenceTabs = [
-  ["overviewTab", "overview"],
-  ["calendarTab", "league"],
-  ["rosterTab", "roster"],
-  ["depthTab", "depth"],
-  ["transactionsTab", "trades"],
-  ["faTab", "free-agency"],
-  ["contractsTab", "contracts"],
-  ["scoutingTab", "scouting"],
-  ["draftTab", "draft"],
-  ["historyTab", "history"],
-  ["statsTab", "stats"],
-  ["boardroomTab", "boardroom"],
-  ["settingsTab", "settings"]
-];
 // Validate at execution time so --help remains a no-browser, no-write path.
 let viewports = configuredViewports;
 let persistProgress = async () => {};
@@ -556,7 +541,7 @@ async function runEvidence() {
     schemaVersion: '1.0', kind: iterationEvidence ? 'provisional-rendered-evidence' : 'immutable-rendered-evidence',
     sourceRevision: revision, artifact: 'static', artifactFingerprint: identity.artifactFingerprint, shard,
     viewports, timings, captures: records, runtimeErrors, policyWitnesses: [], failures: [], status: 'running', complete: false,
-    coverage: { scope: lazyStyleOnly ? 'lazy-style' : 'full', themes: evidenceThemes, tabs: evidenceTabs.map(([id, label]) => ({ id, label })), requiredCaptures: requiredNames.length, completedRequiredCaptures: 0 }
+    coverage: { scope: lazyStyleOnly ? 'lazy-style' : 'full', themes: evidenceThemes, tabs: RESPONSIVE_TABS, requiredCaptures: requiredNames.length, completedRequiredCaptures: 0 }
   };
   persistProgress = async (patch = {}) => {
     Object.assign(activeAttempt, patch);
@@ -725,7 +710,7 @@ async function runEvidence() {
 
       for (const theme of evidenceThemes) {
         await setTheme(page, theme);
-        for (const [tabId, label] of evidenceTabs) {
+        for (const { id: tabId, label } of RESPONSIVE_TABS) {
           await selectGameTab(page, tabId);
           if (tabId === "draftTab") {
             await page.evaluate(async () => {
@@ -796,7 +781,8 @@ async function runEvidence() {
           }
           const selectors = tabId === "overviewTab"
             ? ["#advanceWeekBtn", "#advance4WeeksBtn", "#advanceSeasonBtn", "#themeToggleBtn", "#gmPersonaTier"]
-            : ["#themeToggleBtn"];
+            : ["#themeToggleBtn", ...(tabId === "logTab" ? ["#loadTxBtn"] : []),
+              ...(tabId === "gmProfileTab" ? ["#exportSnapshotBtn", "#saveTransferBtn"] : [])];
           await capture(page, outputDir, `${viewport.name}-game-${label}-${theme}`, selectors, records);
           if (tabId === "overviewTab") {
             await captureElement(page, outputDir, `${viewport.name}-cap-pressure-${theme}`, ".overview-summary-cards", records);
@@ -1171,7 +1157,7 @@ async function runEvidence() {
     coverage: {
       scope: lazyStyleOnly ? "lazy-style" : "full",
       themes: evidenceThemes,
-      tabs: evidenceTabs.map(([id, label]) => ({ id, label })),
+      tabs: RESPONSIVE_TABS,
       requiredCaptures: requiredCaptureNames.length,
       completedRequiredCaptures: requiredCaptureNames.filter((name) => capturedNames.has(name)).length
     },

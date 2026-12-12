@@ -97,10 +97,11 @@ async function createServer() {
     const targetPath = relativePath || "index.html";
     const safePath = path.normalize(targetPath).replace(/^(\.\.[\\/])+/, "");
     let filePath = path.join(staticDir, safePath);
-    if (!(await fileExists(filePath))) filePath = path.join(staticDir, "404.html");
-
+    if (!path.extname(filePath) && await fileExists(`${filePath}.html`)) filePath += ".html";
+    const found = await fileExists(filePath);
+    if (!found) filePath = path.join(staticDir, "404.html");
     const data = await fs.readFile(filePath);
-    res.writeHead(200, { "Content-Type": contentType(filePath) });
+    res.writeHead(found ? 200 : 404, { "Content-Type": contentType(filePath) });
     res.end(data);
   });
 }
@@ -277,8 +278,12 @@ async function main() {
       await page.context().setOffline(false);
     }
 
-    await page.goto(`${baseUrl}missing-route`, { waitUntil: "networkidle" });
+    const missing = await page.goto(`${baseUrl}missing/nested/route`, { waitUntil: "networkidle" });
+    if (missing?.status() !== 404) throw new Error("A missing nested route should return a 404.");
     await page.waitForSelector("#notFoundHomeLink");
+    const helpLink = page.getByRole("main").getByRole("link", { name: "Help", exact: true });
+    await helpLink.press("Enter");
+    await page.getByRole("heading", { name: "Help", exact: true }).waitFor();
     await assertStaticPath(`/about.html`, /football@playfranchisearchitect\.com/);
     await assertStaticPath(`/contact.html`, /<h1>Contact<\/h1>/);
     await assertStaticPath("/privacy.html", /Browser-First Play/);

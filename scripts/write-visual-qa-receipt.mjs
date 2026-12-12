@@ -10,6 +10,8 @@ const receiptDir = path.join(root, "docs", "visual-qa");
 const surfaceLabels = new Map([
   ["game-overview", "Franchise Desk, first-season contract, and Front Office Advisor"],
   ["game-league", "League standings and season navigation"],
+  ["game-league-log", "League transaction log and filters"],
+  ["game-gm-profile", "General Manager career and save controls"],
   ["game-roster", "Team workspace roster mode"],
   ["game-depth", "Team workspace depth mode"],
   ["game-trades", "Trade market and club identity"],

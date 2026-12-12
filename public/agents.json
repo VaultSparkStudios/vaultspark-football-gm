@@ -11,7 +11,8 @@
     "name": "co-gm-briefing",
     "schemaVersion": "1.0",
     "schema": "https://playfranchisearchitect.com/schemas/co-gm-briefing-1.0.schema.json",
-    "ui": "https://playfranchisearchitect.com/game.html#coGmBriefPanel",
+    "ui": "https://playfranchisearchitect.com/game",
+    "navigation": "On the Desk, open Co-GM Brief. On a phone in Quick View, choose Full View first.",
     "activation": "Player-initiated copy or download",
     "privacy": "Only franchise information already visible in the game; excludes save payloads, credentials, personal identifiers, and hidden simulation state",
     "proposal": {
@@ -35,7 +36,7 @@
     "weekly": "https://playfranchisearchitect.com/?challenge=weekly",
     "daily": "https://playfranchisearchitect.com/?challenge=daily",
     "code": "https://playfranchisearchitect.com/?challenge={VSFC1 challenge code}",
-    "behavior": "Fills in the start page with that league; the visitor still creates it. Nothing is sent to a server.",
+    "behavior": "Fills in the start page with that league. The visitor still starts it locally. Shared board scores are sent only with Community Stats enabled.",
     "documentation": "https://playfranchisearchitect.com/llms.txt"
   },
   "entrypoints": [
@@ -45,31 +46,39 @@
     },
     {
       "label": "Features",
-      "url": "https://playfranchisearchitect.com/features.html"
+      "url": "https://playfranchisearchitect.com/features"
     },
     {
       "label": "Guides",
-      "url": "https://playfranchisearchitect.com/guides.html"
+      "url": "https://playfranchisearchitect.com/guides"
     },
     {
       "label": "FAQ",
-      "url": "https://playfranchisearchitect.com/faq.html"
+      "url": "https://playfranchisearchitect.com/faq"
     },
     {
       "label": "Help",
-      "url": "https://playfranchisearchitect.com/help.html"
+      "url": "https://playfranchisearchitect.com/help"
     },
     {
       "label": "Screenshots",
-      "url": "https://playfranchisearchitect.com/media.html"
+      "url": "https://playfranchisearchitect.com/media"
+    },
+    {
+      "label": "Simulation methodology",
+      "url": "https://playfranchisearchitect.com/simulation"
+    },
+    {
+      "label": "Challenges",
+      "url": "https://playfranchisearchitect.com/challenges"
     },
     {
       "label": "Updates",
-      "url": "https://playfranchisearchitect.com/status.html"
+      "url": "https://playfranchisearchitect.com/status"
     },
     {
       "label": "Changelog",
-      "url": "https://playfranchisearchitect.com/status-archive.html"
+      "url": "https://playfranchisearchitect.com/status-archive"
     },
     {
       "label": "Changelog feed",
@@ -77,7 +86,7 @@
     },
     {
       "label": "Press kit",
-      "url": "https://playfranchisearchitect.com/about.html#press"
+      "url": "https://playfranchisearchitect.com/about#press"
     },
     {
       "label": "Contact",
@@ -85,11 +94,11 @@
     },
     {
       "label": "Privacy",
-      "url": "https://playfranchisearchitect.com/privacy.html"
+      "url": "https://playfranchisearchitect.com/privacy"
     },
     {
       "label": "Terms",
-      "url": "https://playfranchisearchitect.com/terms.html"
+      "url": "https://playfranchisearchitect.com/terms"
     },
     {
       "label": "Gridiron Census",
@@ -130,11 +139,11 @@
       "scenarioNoQbTitles"
     ],
     "shape": "{ schemaVersion, computedAt, allTime: { metric: total }, last30Days: { metric: total } }",
-    "privacy": "On by default with an in-game opt-out; Global Privacy Control and Do Not Track are honoured. Counters only, with no identifier of any kind; the service keeps one running total per metric per day and nothing per browser.",
+    "privacy": "On by default with an in-game opt-out; Global Privacy Control and Do Not Track are honored. Counters only, with no identifier of any kind; the service keeps one running total per metric per day and nothing per browser.",
     "scenarioBoard": "https://playfranchisearchitect.com/stats#scenarios"
   },
   "measurablesGlossary": {
-    "url": "https://playfranchisearchitect.com/guides.html#measurables",
+    "url": "https://playfranchisearchitect.com/guides#measurables",
     "basis": "Size is scored against each position's live league centre, not a fixed chart.",
     "terms": {
       "reach": "Wingspan and arm length, against the position.",

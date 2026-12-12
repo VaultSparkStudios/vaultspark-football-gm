@@ -9,7 +9,7 @@ import { prepareFullPageCapture } from "./lib/capture-readiness.mjs";
 const root = process.cwd();
 const staticDir = path.join(root, "static");
 const outputDir = path.join(root, "output", "playwright", "public-qa");
-const routes = ["index.html", "features.html", "guides.html", "faq.html", "about.html", "media.html", "status.html", "status-archive.html", "stats.html", "simulation.html", "privacy.html", "terms.html", "help.html"];
+const routes = ["index.html", "features.html", "guides.html", "faq.html", "about.html", "contact.html", "challenges.html", "media.html", "status.html", "status-archive.html", "stats.html", "simulation.html", "privacy.html", "terms.html", "help.html"];
 const viewports = [
   { name: "desktop", width: 1440, height: 1000 },
   { name: "mobile", width: 390, height: 844 }
@@ -43,8 +43,8 @@ const captures = [];
 try {
   for (const viewport of viewports) {
     for (const theme of ["dark", "light"]) {
-      const context = await browser.newContext({ viewport, reducedMotion: "reduce" });
-      await context.addInitScript((value) => localStorage.setItem("franchise-architect-theme", value), theme);
+      const context = await browser.newContext({ viewport, colorScheme: theme, reducedMotion: "reduce" });
+      await context.addInitScript((value) => localStorage.setItem("franchise-architect-theme-mode", value), theme);
       await context.addInitScript(() => {
         globalThis.__evidencePolicyViolations = [];
         document.addEventListener("securitypolicyviolation", (event) => {
@@ -57,7 +57,8 @@ try {
         await prepareFullPageCapture(page);
         const name = `${viewport.name}-${theme}-${route.replace(".html", "")}.png`;
         await page.screenshot({ path: path.join(outputDir, name), fullPage: true });
-        const dimensions = await page.evaluate(() => ({ width: innerWidth, documentWidth: document.documentElement.scrollWidth, policyViolations: globalThis.__evidencePolicyViolations || [] }));
+        const dimensions = await page.evaluate(() => ({ width: innerWidth, documentWidth: document.documentElement.scrollWidth,
+          observedTheme: document.documentElement.dataset.theme, policyViolations: globalThis.__evidencePolicyViolations || [] }));
         const deliveredCsp = response?.headers()["content-security-policy"] || null;
         const policyMatchesArtifact = deliveredCsp === resolveArtifactHeaders(artifactHeaderRules, `/${route}`)["content-security-policy"];
         captures.push({ file: name, route, theme, viewport, status: response?.status() || 0, deliveredCsp, policyMatchesArtifact, ...dimensions });
@@ -69,7 +70,7 @@ try {
   await browser.close();
   await new Promise((resolve) => server.close(resolve));
 }
-const failures = captures.filter((item) => item.status !== 200 || item.documentWidth > item.width + 1 || !item.policyMatchesArtifact || item.policyViolations.length);
+const failures = captures.filter((item) => item.status !== 200 || item.documentWidth > item.width + 1 || item.observedTheme !== item.theme || !item.policyMatchesArtifact || item.policyViolations.length);
 const report = { sourceRevision: manifest.sourceRevision, artifactFingerprint: manifest.artifactFingerprint, policySource: "static/_headers", capturedAt: new Date().toISOString(), captures, status: failures.length ? "failed" : "passed", failures };
 await fs.writeFile(path.join(outputDir, "report.json"), `${JSON.stringify(report, null, 2)}\n`);
 console.log(JSON.stringify({ count: captures.length, failures, outputDir }, null, 2));

@@ -14,6 +14,7 @@ import {
 } from "../scripts/lib/public-claims.mjs";
 import {
   ensurePageMetadata,
+  linkDocumentFragments,
   parseReleaseNotes,
   renderChangelogFeed,
   renderPublicChrome
@@ -86,6 +87,14 @@ test("every marker is filled and the built output carries no marker text", () =>
   assert.equal((media.match(/class="site-gallery-item"/g) || []).length >= shots.length + 3, true, "screenshots plus the wordmark, mark and cover");
   assert.doesNotMatch(press, /class="site-gallery"/, "About & Press does not carry a second gallery");
   assert.match(press, /href="\.\/media\.html"/);
+});
+
+test("section links stay on their document with the built asset base", () => {
+  const html = `<base href="./"><a class="jump" href="#press">Press</a><a href='./status.html#whats-next'>Updates</a><svg><use href="#icon-news"></use></svg>`;
+  const built = linkDocumentFragments(html, "about.html");
+  assert.equal(built, html.replace('href="#press"', 'href="./about#press"'));
+  assert.equal(new URL("./about#press", "https://example.com/mount/").href, "https://example.com/mount/about#press");
+  assert.equal(linkDocumentFragments(html, "./"), html);
 });
 
 test("NEGATIVE CONTROL: a stale, unknown or bare block is caught, and claim text is escaped", () => {
