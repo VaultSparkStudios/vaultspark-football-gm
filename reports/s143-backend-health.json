@@ -1,0 +1,8 @@
+{
+  "ok": true,
+  "database": "ready",
+  "latencyMs": 11,
+  "schemaVersion": 5,
+  "service": "franchise-architect-community-stats",
+  "sourceRevision": "2d86a22e528f16b3405957f2d4f40483d0016aac"
+}

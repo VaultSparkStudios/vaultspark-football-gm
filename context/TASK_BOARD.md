@@ -1,8 +1,20 @@
+## S143 waves
+
+- [x] Wave 1 — Recover the prior write-back and run a fresh beta audit.
+- [x] Wave 2 — Verify save transfer confirmation and daily-board score acknowledgement.
+- [x] Wave 3 — Stage the exact candidate, push directly to main, and verify production Pages and backend.
+- [x] Wave 4 — Reconcile and record acceptance, status, and release evidence.
+
+## S143 follow-ups
+
+- [ ] [SIL:143] Add a stable contact route and verify email delivery and reply identity before launch.
+- [ ] [SIL:143] Measure transfer admission under concurrent database connections before claiming a transactional storage cap.
+
 ## S142 recovery
 
 - [x] Recover the S141 follow-up record for browser coverage, SQL grants and the quarterback rushing targets.
 - [x] Verify the follow-up with hosted CI 48524590259 and the local community-store suite.
-- [ ] Deploy a current candidate through independent staging and production; tracked in the next authorized arc.
+- [x] Deploy a current candidate through independent staging and production. Verified in S143.
 
 ## S141 Wave status
 

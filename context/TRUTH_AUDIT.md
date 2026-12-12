@@ -1,3 +1,6 @@
+Overall status: S143 accepted both selected beta fixes. Staging and production verified at 2d86a22e/f1f97ccd. The backend is ready on the same source. Launch hold stands.
+Last reviewed: 2026-12-12
+
 Overall status: S142 recovery verified fc72e3f2 test and grant coverage. Production role application remains unverified. Doctor found live 85572c72 behind current head.
 Last reviewed: 2026-12-11
 
@@ -126,6 +129,10 @@ Not verified: a save transfer or a daily score made from a real browser (the liv
 ## 2026-12-11 — S142 recovery
 
 Hosted CI at fc72e3f2 covered the two browser journeys and the SQL statement-coverage change. Production role application remained unverified.
+
+## 2026-12-12 — S143 technical deployment
+
+Exact staging 14/14, production 14/14, backend schema 5 ready. Pages 48931835303, backend 48931837789. Exact hosted CI had all 11 required jobs green. The first candidate failed Studio assertions and did not publish. Targeted browser suites used isolated community fixtures, and staging has no independent Community Stats database.
 
 <!-- ledger-roll:pointer -->
 ---

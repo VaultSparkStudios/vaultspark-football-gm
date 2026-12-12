@@ -1,0 +1,81 @@
+{
+  "kind": "closeout",
+  "session": 143,
+  "date": "2026-12-12",
+  "agent": "codex",
+  "repo": "franchise-architect-football",
+  "headline": "Save transfer and daily score fixes deployed at 2d86a22e/f1f97ccd.",
+  "silDelta": {
+    "previous": 652,
+    "current": 657
+  },
+  "items": [
+    {
+      "id": 1,
+      "slug": "confirm-save-transfer",
+      "title": "Confirm before collecting a save-transfer code",
+      "axis": "features",
+      "leftScore": 8,
+      "rightScore": 2,
+      "projectImpact": 8,
+      "ecosystemImpact": 2,
+      "insight": "A Chrome regression uses a different destination league. Cancel preserves the code. Confirmation imports it once.",
+      "evidence": "A Chrome regression uses a different destination league. Cancel preserves the code. Confirmation imports it once.",
+      "status": "verified-selected-outcome"
+    },
+    {
+      "id": 2,
+      "slug": "report-daily-score-receipt",
+      "title": "Show the acknowledged best and public board separately",
+      "axis": "features",
+      "leftScore": 7,
+      "rightScore": 2,
+      "projectImpact": 7,
+      "ecosystemImpact": 2,
+      "insight": "Chrome tests cover sharing off, a higher saved best and a failed post with a readable board.",
+      "evidence": "Chrome tests cover sharing off, a higher saved best and a failed post with a readable board.",
+      "status": "verified-selected-outcome"
+    }
+  ],
+  "followUps": [
+    {
+      "title": "Add a stable contact route and verify email delivery and reply identity before launch.",
+      "evidence": "Recorded in the fresh beta readiness assessment."
+    },
+    {
+      "title": "Measure transfer admission under concurrent database connections before claiming a transactional storage cap.",
+      "evidence": "Recorded in the fresh beta readiness assessment."
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Email delivery and reply identity",
+      "evidence": "Public launch evidence remains open."
+    },
+    {
+      "title": "Public launch approval",
+      "evidence": "Public launch evidence remains open."
+    },
+    {
+      "title": "Lifecycle authority",
+      "evidence": "Public launch evidence remains open."
+    }
+  ],
+  "honestyLedger": [
+    {
+      "title": "First candidate failed studio checks",
+      "evidence": "The corrected candidate passed exact CI and production gates."
+    },
+    {
+      "title": "The staging API is shared",
+      "evidence": "Recorded browser writes used isolated fixtures. Production API verification used its public health response."
+    }
+  ],
+  "diffStat": {
+    "suite": "CI 48931686185 accepted 11 of 11 required jobs at 2d86a22e. Unit tests 3082 passed, 5 skipped, 0 failed. Focused Chrome 3/3 and route/store 33/33.",
+    "files": 4,
+    "insertions": 216,
+    "deletions": 57,
+    "scope": "browser implementation and browser tests"
+  }
+}

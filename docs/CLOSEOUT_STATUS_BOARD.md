@@ -1,47 +1,47 @@
 <!-- generated-by: scripts/render-closeout-board.mjs v1.0 -->
-<!-- generated-at: 2026-12-10 (Session 141 closeout) -->
+<!-- generated-at: 2026-12-12 (Session 143 closeout) -->
 
 # Closeout Status Board — Franchise Architect: Football
 
 ```
-╔══ SESSION CLOSEOUT · Franchise Architect: Football · S141 ═════╗
-║  Date: 2026-12-10  ·  SIL: 652/1000  ·  Velocity: 3 ↑ +4 carrie  ║
-║  Mode: BUILDER  ·  Agent: claude-code                            ║
+╔══ SESSION CLOSEOUT · Franchise Architect: Football · S143 ═════╗
+║  Date: 2026-12-12 · SIL: 657/1000 · Velocity: 2                  ║
+║  Mode: BUILDER  ·  Agent: codex                                  ║
 ║  Live:  preview  →  https://playfranchisearchitect.com/          ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ WHAT SHIPPED · last 5 commits ═══════════════════════════════╗
-║  ✓ [SIL] S141 closeout: save transfer and daily board shipped,   ║
-║  ✓ chore: ignore local community-service runtime data; refresh   ║
-║  ✓ docs: S141 release notes - tackle scale, save transfer by co  ║
-║  ✓ test: save-transfer and daily-board route tests use their ow  ║
-║  ✓ feat: S141 candidate - save transfer by one-time code, share  ║
+║  ✓ docs: record accepted S143 outcomes and restore recovery led  ║
+║  ✓ fix: protect save transfer and report confirmed daily scores  ║
+║  ✓ [SIL] S142: recover the post-closeout follow-up               ║
+║  ✓ docs: record the quarterback rushing era finding for audit i  ║
+║  ✓ [SIL] S141: record the post-closeout follow-up in the handof  ║
 ╚════════════════════════════════════════════════════════════════╝
-╔══ SCORES · SIL 652/1000 ═══════════════════════════════════════╗
-║    Dev Health         86   █████████░                            ║
+╔══ SCORES · SIL 657/1000 ═══════════════════════════════════════╗
+║    Dev Health         87   █████████░                            ║
 ║    Alignment          91   █████████░                            ║
 ║    Momentum           88   █████████░                            ║
 ║    Engagement         76   ████████░░                            ║
-║    Process Qual       70   ███████░░░                            ║
+║    Process Qual       72   ███████░░░                            ║
 ║    Coherence          60   ██████░░░░                            ║
-║    Security           80   ████████░░                            ║
+║    Security           81   ████████░░                            ║
 ║    Ecosystem          24   ██░░░░░░░░                            ║
 ║    Capital            0    ░░░░░░░░░░                            ║
-║    Automation         77   ████████░░                            ║
+║    Automation         78   ████████░░                            ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ WRITE-BACK STATUS ═══════════════════════════════════════════╗
-║  · context/CURRENT_STATE.md                                      ║
-║  · context/TASK_BOARD.md                                         ║
-║  · context/LATEST_HANDOFF.md                                     ║
-║  · logs/WORK_LOG.md                                              ║
-║  · context/DECISIONS.md                                          ║
-║  · context/SELF_IMPROVEMENT_LOOP.md                              ║
+║  ✓ context/CURRENT_STATE.md                                      ║
+║  ✓ context/TASK_BOARD.md                                         ║
+║  ✓ context/LATEST_HANDOFF.md                                     ║
+║  ✓ logs/WORK_LOG.md                                              ║
+║  ✓ context/DECISIONS.md                                          ║
+║  ✓ context/SELF_IMPROVEMENT_LOOP.md                              ║
 ║  · docs/CREATIVE_DIRECTION_RECORD.md                             ║
-║  · context/TRUTH_AUDIT.md                                        ║
-║  · context/PROJECT_STATUS.json                                   ║
-║  ✓ agent memory (~/.codex or ~/.claude project memory)           ║
+║  ✓ context/TRUTH_AUDIT.md                                        ║
+║  ✓ context/PROJECT_STATUS.json                                   ║
+║  · agent memory (~/.codex or ~/.claude project memory)           ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ GIT STATUS ══════════════════════════════════════════════════╗
-║  Changes: 0 files  ·  M:0 A:0 D:0 ?:0                            ║
+║  Changes: 32 files  ·  M:13 A:0 D:0 ?:19                         ║
 ║  Ahead: 0  ·  Behind: 0                                          ║
 ║  Branch: main                                                    ║
 ╚════════════════════════════════════════════════════════════════╝
@@ -52,14 +52,17 @@
 ╔══ POST-SESSION SIGNALS ════════════════════════════════════════╗
 ║  Doctor:        12/12                                            ║
 ║  Compliance:    37/37                                            ║
-║  Tests:         441/441 · STALE                                  ║
-║  IGNIS:         8d ago                                           ║
-║  Truth:         S141 partial plan and exact 85572c72/c685540f r  ║
-║  Sanitization:  8d ago                                           ║
+║  Tests:         CI 11/11 · 3082 passed, 5 skipped                ║
+║  SCAFFOLD:      4 waves · 4 complete · 0 open                    ║
+║  Shells:        30 started · 30 closed · 0 running               ║
+║  IGNIS:         0d ago                                           ║
+║  Truth:         S143 exact technical release verified at 2d86a2  ║
+║  Sanitization:  10d ago                                          ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ NEXT SESSION ════════════════════════════════════════════════╗
-║  #1: community-endpoint-hardening — Bound Census updates by pla  ║
-║      security                                                    ║
+║  #1: Latest audit exhausted; run /audit for a fresh live-code p  ║
+║      Latest audit has no open ranked items; run /audit for a ne  ║
+║      ↳ node scripts/ops.mjs genius-list                          ║
 ╚════════════════════════════════════════════════════════════════╝
 ```
 

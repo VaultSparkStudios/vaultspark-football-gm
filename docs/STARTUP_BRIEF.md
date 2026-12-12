@@ -1,14 +1,14 @@
 <!-- generated-by: scripts/render-startup-brief.mjs v3.1 -->
-<!-- generated-at: 2026-12-12 (Session 142 closeout) -->
+<!-- generated-at: 2026-12-12 (Session 143 closeout) -->
 <!-- fast-boot-valid-until: next session if within 24h -->
 <!-- brief-coherent: true -->
 <!-- lifecycle-authority-fingerprint: 06c3f662e849c4b7 -->
-<!-- genius-authority-fingerprint: 40f22690f36377ed -->
-<!-- session-authority: committed=S142 · SIL=S142 · status=S142 · handoff=S142; divergent=false -->
+<!-- genius-authority-fingerprint: 67cca6bf37b9514d -->
+<!-- session-authority: committed=S143 · SIL=S143 · status=S143 · handoff=S143; divergent=false -->
 
 # Startup Brief — Franchise Architect: Football
 
-> **Fast-boot brief** — generated at Session 142 closeout · 2026-12-12.
+> **Fast-boot brief** — generated at Session 143 closeout · 2026-12-12.
 > Valid for next session if started within 24h. For sessions >24h later, load context files fresh (start.md §3).
 
 ---
@@ -17,13 +17,13 @@
 ╔════════════════════════════════════════════════════════════════╗
 ║  🎮 FRANCHISE ARCHITECT: FOOTBALL                                ║
 ║  game · deployed/public-unlaunched · FORGE                       ║
-║  Session 143 · 2026-12-12 · BUILDER MODE                         ║
+║  Session 144 · 2026-12-12 · BUILDER MODE                         ║
 ║  Owner: VaultSpark Studios                                       ║
 ╚════════════════════════════════════════════════════════════════╝
 
-╔══ LAST SESSION (S142) - WHAT SHIPPED ══════════════════════════╗
-║  S142 recovered the prior follow-up: hosted CI and local commun  ║
-║  Tests Unverified for this session                               ║
+╔══ LAST SESSION (S143) - WHAT SHIPPED ══════════════════════════╗
+║  S143 completed 2 selected outcomes and exact staging, producti  ║
+║  Tests Exact CI 11/11. 3,082 unit passes, five skips.            ║
 ║  Deploy —                                                        ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -40,9 +40,9 @@
 
 ╔══ SCORE ═══════════════════════════════════════════════════════╗
 ║                                                                  ║
-║    652/1000   ███████████████░░░░░░░░░   65%                     ║
-║    SIL v3.0  ·  Avg3: 650.7  ·  Velocity 2→                      ║
-║    Active 1d · closeout 1d · source: newest SIL/status/handoff   ║
+║    657/1000   ███████████████░░░░░░░░░   66%                     ║
+║    SIL v3.0  ·  Avg3: 653.7  ·  Velocity 2→                      ║
+║    Active 0d · closeout 0d · source: newest SIL/status/handoff   ║
 ║    Trend  ▁▁▁▁▁  →  (last 5 sessions)                            ║
 ║                                                                  ║
 ║    Category         Score  Bar        Spark   Δ                  ║
@@ -53,43 +53,43 @@
 ║    Engagement        76    ████████░░  ▅▅▆▆▆▆▆  →                ║
 ║    Process Qual      70    ███████░░░  ▅▅▅▅▅▅▅  →                ║
 ║    Coherence         60    ██████░░░░  ········ →                ║
-║    Security          80    ████████░░  ········ →                ║
+║    Security          81    ████████░░  ········ →                ║
 ║    Ecosystem         24    ██░░░░░░░░  ········ →                ║
 ║    Capital            0    ░░░░░░░░░░  ········ →                ║
-║    Automation        77    ████████░░  ········ →                ║
+║    Automation        78    ████████░░  ········ →                ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
-╔══ WHERE WE LEFT OFF  ·  Session 142 ═══════════════════════════╗
-║  Shipped:  S142 recovered the post-closeout follow-up. Browser   ║
-║  Tests: Unverified for this session                              ║
+╔══ WHERE WE LEFT OFF  ·  Session 143 ═══════════════════════════╗
+║  Shipped:  S143: confirmed save transfer and accurate daily res  ║
+║  Tests: Exact CI 11/11. 3,082 unit passes, five skips.           ║
 ║  Deploy: Exact 85572c72/c685540f staging, production and backen  ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ CONTEXT METER ═══════════════════════════════════════════════╗
-║  ✓  █░░░░░░░░░░░░░░░░░░░░░░░    2% used                          ║
-║     5,589 / 272,000 tok  ·  codex/codex-272k  ·  heuristic       ║
-║     ~2,795 tok/turn  ·  cache 50%  ·  87 turns to compact        ║
-║     Verdict: CONTINUE                                            ║
+║  ✓  █████████████░░░░░░░░░░░   55% used                          ║
+║     149,013 / 272,000 tok  ·  codex/codex-272k  ·  heuristic     ║
+║     ~74,507 tok/turn  ·  cache 50%  ·  1 turns to compact        ║
+║     Verdict: WARN_COMPACT_SOON  ← act now                        ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ SIGNALS ═════════════════════════════════════════════════════╗
 ║  ⚠ Tests STALE · current unverified; historical 441/441          ║
 ║  (2026-11-13)                                                    ║
-║  ✓  Velocity      2   ·  Debt: ↑                                 ║
+║  ✓  Velocity      2   ·  Debt: →                                 ║
 ║  ⚠  Runway        not tracked                                    ║
-║  ✓  Context age   1d                                             ║
-║  ⚠  IGNIS         42204 FORGE  ·  10d old                        ║
-║  ⛔  Truth         S142 recovery verified fc72e3f2 test and gran  ║
+║  ✓  Context age   0d                                             ║
+║  ✓  IGNIS         41796 FORGE  ·  0d old                         ║
+║  ⛔  Truth         S143 accepted both selected beta fixes. Stagi  ║
 ║  ✓  Compliance   37/37 (100%) · status source                    ║
 ║  ✓  Genome dims   all stable  (0/25)                             ║
-║  ✓  Entropy       0.177  (healthy)                               ║
+║  ✓  Entropy       0.171  (healthy)                               ║
 ║  ✓  CDR           no gap detected                                ║
 ║  ✓  Patterns      no recurring pressure detected                 ║
 ║  ✓  Templates     v3.3 aligned                                   ║
 ║  —  Revenue sig.  prelaunch · not applicable                     ║
 ║  ✓  Deploy gaps   no gaps (run: ops deploy-gaps)                 ║
-║  ⛔  Doctor        11/12 (92%)  ·  1 failing                      ║
+║  ✓  Doctor        12/12 (100%)  ·  2026-12-12  ✓                 ║
 ║  ✓  Cost          Max flat-rate · $0.00/7d notional · no alarm   ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -108,8 +108,8 @@
 
 ╔══ MOMENTUM METER ══════════════════════════════════════════════╗
 ║  Velocity:   ▁▁▁▁▁  2→  (last 5 sessions)                        ║
-║  Intent:     20% achieved last 5                                 ║
-║  Streak:     ✓ 1 consecutive achieved-intent session             ║
+║  Intent:     40% achieved last 5                                 ║
+║  Streak:     ✓ 2 consecutive achieved-intent sessions            ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ SIL FORECAST (next session) ═════════════════════════════════╗
@@ -118,28 +118,14 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ GENIUS HIT LIST ═════════════════════════════════════════════╗
-║  ✓ cache source: AUDIT_2026-12-08_SESSION136.json                ║
-║                                                                  ║
-║  #2 · 🔥 · community-endpoint-hardening                          ║
-║  Make community counters hard to forge                           ║
-║                                                                  ║
-║  #3 · 🔥 · one-home-each-screens                                 ║
-║  Give every in-game surface one home                             ║
-║                                                                  ║
-║  #5 · 🔥 · game-day-field                                        ║
-║  Animated 2D game-day field                                      ║
-║                                                                  ║
-║  #6 · 🔥 · career-calibration                                    ║
-║  Bring quarterback and defensive career totals into range        ║
-║                                                                  ║
-║  #14 · ⚡ · ci-repo-weight                                        ║
-║  Stop paying for screenshots and repeated shards on every push   ║
-║                                                                  ║
+║  ✓ queue exhausted · source: AUDIT_2026-12-11_SESSION143.json    ║
+║  Closed: 2 · Open: 0                                             ║
+║  All 2 live-premise-verified audit items are done.               ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ```
 
 ---
 
-*Generated by `scripts/render-startup-brief.mjs v3.1` · Session 142 closeout · 2026-12-12*
+*Generated by `scripts/render-startup-brief.mjs v3.1` · Session 143 closeout · 2026-12-12*
 *Run `node scripts/ops.mjs doctor` for live health check · `node scripts/ops.mjs genius-list` to refresh hit list*

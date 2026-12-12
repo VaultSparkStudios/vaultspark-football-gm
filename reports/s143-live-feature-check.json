@@ -1,0 +1,69 @@
+{
+  "staged": {
+    "revision": "2d86a22e528f16b3405957f2d4f40483d0016aac",
+    "digest": "f1f97ccd1bd1c61a41245230690371b6375f079267314f711acd45a79c099b18",
+    "summary": {
+      "status": "verified",
+      "checksPassed": 14,
+      "checksTotal": 14
+    },
+    "assets": [
+      {
+        "path": "lib/saveTransfer.js",
+        "sha256": "723959cd8dcea11e10aae877b6ae920a132763c084ac2cb0d3696c54cb11ca1e",
+        "bytes": 7274
+      },
+      {
+        "path": "lib/dailyChallengePanel.js",
+        "sha256": "7e9434dda7afb922079b2294b17d23cf6be2e350f9bb5e32fde7ca4e144e0817",
+        "bytes": 6165
+      }
+    ]
+  },
+  "published": {
+    "revision": "2d86a22e528f16b3405957f2d4f40483d0016aac",
+    "digest": "f1f97ccd1bd1c61a41245230690371b6375f079267314f711acd45a79c099b18",
+    "summary": {
+      "status": "verified",
+      "checksPassed": 14,
+      "checksTotal": 14
+    },
+    "assets": [
+      {
+        "path": "lib/saveTransfer.js",
+        "sha256": "723959cd8dcea11e10aae877b6ae920a132763c084ac2cb0d3696c54cb11ca1e",
+        "bytes": 7274
+      },
+      {
+        "path": "lib/dailyChallengePanel.js",
+        "sha256": "7e9434dda7afb922079b2294b17d23cf6be2e350f9bb5e32fde7ca4e144e0817",
+        "bytes": 6165
+      }
+    ]
+  },
+  "backend": {
+    "ok": true,
+    "database": "ready",
+    "latencyMs": 11,
+    "schemaVersion": 5,
+    "service": "franchise-architect-community-stats",
+    "sourceRevision": "2d86a22e528f16b3405957f2d4f40483d0016aac"
+  },
+  "dailyAdmission": [
+    {
+      "origin": "https://staging.playfranchisearchitect.com",
+      "status": 200,
+      "validBoard": true
+    },
+    {
+      "origin": "https://playfranchisearchitect.com",
+      "status": 200,
+      "validBoard": true
+    },
+    {
+      "origin": "https://unlisted.invalid",
+      "status": 403
+    }
+  ],
+  "checkedAt": "2026-12-12T06:22:32.232Z"
+}

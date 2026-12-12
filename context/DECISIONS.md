@@ -105,6 +105,12 @@ Bot checks on community posts stay off for now. A short-lived server save transf
 
 Statement-coverage tests prove that the checked-in SQL includes the community tables and operations. Production role application requires separate operator evidence. Hosted CI at the follow-up revision and hosted application provenance are also separate receipts.
 
+## 2026-12-12 — Session 143 — Player consent and score evidence
+
+Receiving a save requires an explicit decision before the service consumes the code. The daily panel treats a service acknowledgement as evidence of the saved best. A public callsign or equal score cannot establish a participant's rank.
+
+The canonical startup drain applied a recipient-reviewed propagation commit before the product edits. The historical CANON-045 account integration, CANON-058 wording and CANON-059 workflow wrapper gaps are tracked separately from this release. Heavy release proof used the shared capacity scheduler. This release covers the revised browser experience under CANON-055.
+
 <!-- ledger-roll:pointer -->
 ---
 

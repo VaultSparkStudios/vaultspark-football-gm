@@ -1,5 +1,11 @@
 # Current State
 
+## 2026-12-12 — Session 143 — Save transfer and daily score feedback
+
+The game asks before consuming a transfer code and replacing the open league. The daily panel shows the local score, the acknowledged shared best, and the public board separately. On a refused submission it preserves the local result and still shows the public board when available. The score and callsign controls stay hidden when sharing is off.
+
+Staging and production serve 2d86a22e/f1f97ccd, and the production Community Stats API reports the same source. See LATEST_HANDOFF for verification and rollback.
+
 ## 2026-12-11 — Session 142 — Recovered S141 follow-up
 
 Git includes browser coverage for save transfer and the daily board, plus SQL grants for pulse_daily, daily_scores and save_transfers with a statement-coverage test. The SQL was prepared for the operator; its production application is unverified. S141's last verified deployment remains 85572c72. The doctor now flags that release as behind repository HEAD. The quarterback rushing era finding is recorded in audit item 6; no change was made to simulation behavior.

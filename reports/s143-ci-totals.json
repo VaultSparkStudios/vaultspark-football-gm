@@ -1,0 +1,76 @@
+{
+  "sourceRevision": "2d86a22e528f16b3405957f2d4f40483d0016aac",
+  "runId": 48931686185,
+  "attempt": 1,
+  "totals": {
+    "tests": 3087,
+    "pass": 3082,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 5,
+    "todo": 0
+  },
+  "shards": [
+    {
+      "job": "unit-shards (core)",
+      "jobId": 150495235857,
+      "tests": 815,
+      "pass": 810,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 5,
+      "todo": 0
+    },
+    {
+      "job": "unit-shards (sim:contract)",
+      "jobId": 150495235866,
+      "tests": 308,
+      "pass": 308,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "job": "unit-shards (runtime)",
+      "jobId": 150495235879,
+      "tests": 1445,
+      "pass": 1445,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "job": "unit-shards (studio)",
+      "jobId": 150495235906,
+      "tests": 506,
+      "pass": 506,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "job": "unit-shards (sim:realism)",
+      "jobId": 150495235917,
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "job": "unit-shards (long)",
+      "jobId": 150495235932,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  ],
+  "observedAt": "2026-12-12T05:25:16.283Z"
+}

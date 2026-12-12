@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "scope": "Selected product file premises",
+  "checkedPaths": [
+    "public/lib/dailyChallengePanel.js",
+    "public/lib/saveTransfer.js"
+  ],
+  "verified": true,
+  "nativeGate": {
+    "recordedAt": "2026-12-12T04:07:14.234Z",
+    "sourceRevision": "0325569cb811328ca4ca62dfa04bae38ddfe50cc",
+    "premiseDigest": "6430cec35fb54d90dffee8fe776ea934d7d21bca535fc1320963436af226747d",
+    "verified": 2,
+    "unverified": 0,
+    "openContradicted": 0,
+    "scope": "Native strict premise observation; timing proof is separate. Initial S134 pre-edit hashes are in reports/s134-premise-gate.json."
+  },
+  "candidate": "6d990e3813fbea476f671c70fd9c230a8cb8bde0",
+  "candidateAt": "2026-12-11T23:11:48-05:00",
+  "timingAdapter": "The recipient strict-premise record predates the cross-repo timing schema. The typed premise check was reproduced on the recorded parent and its timestamp precedes the candidate commit."
+}

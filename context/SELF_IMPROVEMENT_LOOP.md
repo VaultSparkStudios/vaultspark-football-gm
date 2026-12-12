@@ -3,11 +3,11 @@
 
 
 <!-- rolling-status-start -->
-Last session: 142 (2026-12-11) | Total: 652/1000 | Velocity: 2 selected outcomes | Debt: ↑ net+1 scoped (1 closed,2 new)
-Avgs — 3: 650.7 | 5: 647.6 | 10: 632.7 | 25: 621.7 | all: 879.8
+Last session: 143 (2026-12-12) | Total: 657/1000 | Velocity: 2 selected outcomes | Debt: Scoped follow-ups tracked on the task board
+Avgs — 3: 653.7 | 5: 651.4 | 10: 638 | 25: 614.4 | all: 877.5
 Sparkline: ▁▁▁▁▁
-Intent rate: 20% (1/5 last 5)
-SIL delta: 652 → 652 (+0). Engineering assessments, not user-outcome measurements. Derived by scripts/render-sil-rolling-status.mjs from 96 unique sessions scored /1000 in the live file and its archive (calibration sessions 1–3 excluded); Velocity and Debt are carried, not derived.
+Intent rate: 40% (2/5 last 5)
+SIL delta: 652 → 657 (+5). Engineering assessments, not user-outcome measurements. Derived by scripts/render-sil-rolling-status.mjs from 97 unique sessions scored /1000 in the live file and its archive (calibration sessions 1–3 excluded); Velocity and Debt are carried, not derived.
 <!-- rolling-status-end -->
 
 > Older entries S112 live verbatim in `context/archive/SELF_IMPROVEMENT_LOOP_S112-S112.md`.
@@ -423,6 +423,19 @@ Velocity:3 audit items advanced; debt delta +4 carried items (browser tests for 
 SIL v3.0: **652 / 1000** (Dev Health 86, Creative Alignment 91, Momentum 88, Engagement 76, Process Quality 70, Cross-Repo Coherence 60, Security Posture 80, Ecosystem Integration 24, Capital Efficiency 0, Automation Coverage 77). Intent outcome: Achieved for recovery. Prior 652; delta 0. No new product outcome, score change or public release claimed.
 
 - [SIL:142] Future improvement: distinguish checked-in database grants, configured role and verified live role in release evidence.
+
+## 2026-12-12 — Session 143 — Transfer and daily-board beta readiness
+
+SIL v3.0: **657 / 1000** (Dev Health 87, Creative Alignment 91, Momentum 88, Engagement 76, Process Quality 72, Cross-Repo Coherence 60, Security Posture 81, Ecosystem Integration 24, Capital Efficiency 0, Automation Coverage 78).
+
+Intent outcome: Achieved. Prior 652. Delta +5. These are engineering assessments. Player engagement, costs and cohort outcomes are unmeasured.
+
+- Velocity: two selected outcomes. Accepted implementation, 11 hosted checks, exact staging/production readback.
+- Process: independent review and verified rendered states. The first candidate was rejected for two record-keeping defects that should have been caught by the studio shard before the push.
+- Security: confirm before collection, preserve cancellation, and bound overlapping receive controls. Production database role application remains unverified.
+- [SIL:143] Future improvement: run the studio shard after recording post-edit audit dispositions before staging the release candidate.
+- [SIL:143] Future improvement: verify transactional upload admission with multiple connections and a least-privilege role.
+- A recoverable transfer custody receipt and a privacy-preserving participant placement receipt can be considered separately.
 
 <!-- ledger-roll:pointer -->
 ---

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.3",
+  "date": "2026-12-12",
+  "session": 143,
+  "agent": "codex",
+  "project": "franchise-architect-football",
+  "intent": "Full fresh arc, direct main push, verified staging and production deployment.",
+  "intentStatus": "achieved",
+  "sourceAudit": "docs/AUDIT_2026-12-11_SESSION143.json",
+  "itemsShipped": 2,
+  "verification": {
+    "ci": "CI 48931686185 accepted 11 of 11 required jobs at 2d86a22e. Unit tests 3082 passed, 5 skipped, 0 failed. Focused Chrome 3/3 and route/store 33/33.",
+    "release": "Exact staging 14/14, production 14/14, backend schema 5 ready. Pages 48931835303, backend 48931837789.",
+    "visual": "62 reviewed captures"
+  },
+  "sil": {
+    "version": "3.0",
+    "score": 657,
+    "max": 1000,
+    "categories": {
+      "devHealth": 87,
+      "creativeAlignment": 91,
+      "momentum": 88,
+      "engagement": 76,
+      "processQuality": 72,
+      "crossRepoCoherence": 60,
+      "securityPosture": 81,
+      "ecosystemIntegration": 24,
+      "capitalEfficiency": 0,
+      "automationCoverage": 78
+    }
+  },
+  "release": {
+    "candidateRevision": "2d86a22e528f16b3405957f2d4f40483d0016aac",
+    "artifactDigest": "f1f97ccd1bd1c61a41245230690371b6375f079267314f711acd45a79c099b18",
+    "publicLaunch": "hold",
+    "blockers": [
+      "Email delivery and reply identity",
+      "Public launch approval",
+      "Lifecycle authority"
+    ]
+  }
+}

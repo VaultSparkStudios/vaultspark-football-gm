@@ -1,0 +1,8 @@
+{
+  "sourceRevision": "85572c72c6f06efd7a71e369fe1df145ab88f670",
+  "pagesDeployment": "d453283f-ee41-47b7-920a-3154c5138079",
+  "environment": "production",
+  "observedAt": "2026-12-12T04:13:48.810Z",
+  "backendImage": "ghcr.io/vaultsparkstudios/franchise-architect-football-api:85572c72c6f06efd7a71e369fe1df145ab88f670",
+  "backendDigest": "sha256:0449cf71129e7502bfe81636fbaa66a88af68d0938c3ba063be5d18e5d774bf9"
+}

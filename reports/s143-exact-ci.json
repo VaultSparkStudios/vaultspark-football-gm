@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "sha": "2d86a22e528f16b3405957f2d4f40483d0016aac",
+  "runId": 48931686185,
+  "attempt": 1,
+  "requiredJobs": [
+    "unit-shards (core)",
+    "unit-shards (runtime)",
+    "unit-shards (sim:contract)",
+    "unit-shards (sim:realism)",
+    "unit-shards (long)",
+    "unit-shards (studio)",
+    "browser-shards (1)",
+    "browser-shards (2)",
+    "browser-shards (3)",
+    "browser-shards (4)",
+    "browser-gates"
+  ],
+  "lane": "hosted-exact-sha"
+}

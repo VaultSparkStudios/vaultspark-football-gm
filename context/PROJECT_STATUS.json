@@ -4,12 +4,12 @@
   "name": "Franchise Architect: Football",
   "status": "active",
   "health": "yellow",
-  "currentFocus": "S142 recovered the post-closeout follow-up. Browser tests and SQL grant coverage are verified in Git; exact current deployment remains open.",
-  "nextMilestone": "Fresh beta hardening audit, staging verification, and promotion. Production SQL role application and launch hold carry forward.",
+  "currentFocus": "S143: confirmed save transfer and accurate daily results released at 2d86a22e/f1f97ccd. Technical release verified; public launch hold remains.",
+  "nextMilestone": "Verify contact delivery and reply identity, address remaining readiness findings, and obtain launch authority when ready.",
   "blockers": [
     "Launch HOLD — email-delivery-unverified, founder-approval-unverified, lifecycle-authority-unverified."
   ],
-  "lastUpdated": "2026-12-11",
+  "lastUpdated": "2026-12-12",
   "lifecycle": "deployed",
   "audience": "public-unlaunched",
   "type": "game",
@@ -22,12 +22,12 @@
     "protocol": "oidc-authorization-code-s256-pkce",
     "migrationPosture": "passport-v1-artifacts-removed; relying-party registration and end-to-end verification still required"
   },
-  "truthAuditStatus": "S142 recovery: follow-up CI verified at fc72e3f2; live deployment remains at 85572c72.",
-  "truthAuditLastRun": "2026-12-11",
-  "ignisScore": 42204,
+  "truthAuditStatus": "S143 exact technical release verified at 2d86a22e/f1f97ccd on staging and production.",
+  "truthAuditLastRun": "2026-12-12",
+  "ignisScore": 41796,
   "ignisGrade": "FORGE",
-  "ignisLastComputed": "2026-12-02",
-  "testSuiteStatus": "S142 recovery: hosted CI 48524590259 passed 11/11 at fc72e3f2; local community-store tests 19/19.",
+  "ignisLastComputed": "2026-12-12",
+  "testSuiteStatus": "CI 48931686185 accepted 11 of 11 required jobs at 2d86a22e. Unit tests 3082 passed, 5 skipped, 0 failed. Focused Chrome 3/3 and route/store 33/33.",
   "testsPassing": null,
   "testsTotal": null,
   "session8Summary": {
@@ -68,30 +68,30 @@
   "silRubricVersion": "3.0",
   "silMax": 1000,
   "silScoreLegacy500": null,
-  "silScore": 652,
+  "silScore": 657,
   "silCategoriesV3": {
-    "devHealth": 86,
+    "devHealth": 87,
     "creativeAlignment": 91,
     "momentum": 88,
     "engagement": 76,
-    "processQuality": 70,
+    "processQuality": 72,
     "crossRepoCoherence": 60,
-    "securityPosture": 80,
+    "securityPosture": 81,
     "ecosystemIntegration": 24,
     "capitalEfficiency": 0,
-    "automationCoverage": 77
+    "automationCoverage": 78
   },
-  "currentSession": 142,
+  "currentSession": 143,
   "lastAgent": "codex",
   "sessionMode": "builder",
   "lastVerification": {
-    "session": 141,
-    "sourceRevision": "85572c72c6f06efd7a71e369fe1df145ab88f670",
-    "artifactDigest": "c685540f74fdc834e59d814f628a47f014c2e5241b05deb41331a038ed05e85c",
-    "ci": "run 48483549793",
-    "pages": "run 48493709747",
-    "backend": "run 48494054490",
-    "verifiedAt": "2026-12-10T08:42:15.325Z"
+    "session": 143,
+    "sourceRevision": "2d86a22e528f16b3405957f2d4f40483d0016aac",
+    "artifactDigest": "f1f97ccd1bd1c61a41245230690371b6375f079267314f711acd45a79c099b18",
+    "ci": "run 48931686185",
+    "pages": "run 48931835303",
+    "backend": "run 48931837789",
+    "verifiedAt": "2026-12-12T06:22:55.900Z"
   },
   "silScoreV3MigratedAt": "2026-04-21",
   "modelTier": "codex-1m",
@@ -118,24 +118,17 @@
   },
   "silImpact": 0,
   "silImpactMax": 1000,
-  "silHealth": 652,
+  "silHealth": 657,
   "silHealthMax": 1000,
   "doctorScore": {
-    "blockingFailing": 1,
+    "blockingFailing": 0,
     "total": 12,
-    "failing": 1,
-    "score": 92,
+    "failing": 0,
+    "score": 100,
     "date": "2026-12-12",
-    "passing": 11,
+    "passing": 12,
     "warning": 0,
-    "checks": [
-      {
-        "id": "release-authority-git-head-covered-by-publication",
-        "status": "failing",
-        "blocking": true,
-        "detail": "HEAD 0325569cb811328ca4ca62dfa04bae38ddfe50cc is not covered by live production 85572c72c6f06efd7a71e369fe1df145ab88f670"
-      }
-    ]
+    "checks": []
   },
   "complianceScore": 37,
   "complianceTotal": 37,
@@ -144,9 +137,9 @@
   "stagingType": "cloudflare-pages",
   "stagingUrl": "https://staging.playfranchisearchitect.com",
   "runtimeUrl": "https://playfranchisearchitect.com/",
-  "entropyScore": 0.177,
-  "entropyLastComputed": "2026-12-02",
-  "lastSessionSummary": "S142 recovered the prior follow-up: hosted CI and local community-store coverage verified; current deployment held for the next exact candidate.",
+  "entropyScore": 0.171,
+  "entropyLastComputed": "2026-12-12",
+  "lastSessionSummary": "S143 completed 2 selected outcomes and exact staging, production Pages and backend deployment at 2d86a22e/f1f97ccd.",
   "testingSurfaces": [
     {
       "type": "local",
@@ -164,11 +157,11 @@
       "type": "staging",
       "label": "Cloudflare Pages",
       "url": "https://staging.playfranchisearchitect.com",
-      "lastChecked": "2026-12-10"
+      "lastChecked": "2026-12-12"
     }
   ],
-  "lastSession": 142,
-  "silLastSession": 142,
+  "lastSession": 143,
+  "silLastSession": 143,
   "bootAmortization": {
     "ratio": 6.78,
     "verdict": "excellent",
@@ -202,12 +195,12 @@
     }
   ],
   "backendDeployment": {
-    "sourceRevision": "85572c72c6f06efd7a71e369fe1df145ab88f670",
+    "sourceRevision": "2d86a22e528f16b3405957f2d4f40483d0016aac",
     "verified": true,
-    "verifiedAt": "2026-12-10T08:42:15.326Z",
-    "health": "reports/s141-backend-health.json",
+    "verifiedAt": "2026-12-12T06:22:55.900Z",
+    "health": "reports/s143-backend-health.json",
     "schemaVersion": 5,
-    "workflowRun": 48494054490
+    "workflowRun": 48931837789
   },
   "releaseEvidence": {
     "schemaVersion": "1.1",
@@ -264,11 +257,11 @@
   },
   "stagingAuthority": {
     "schemaVersion": "1.0",
-    "receiptSha256": "0cf7e36344936af9c7573ed7a723f8057b89e06141ba0cdaa402927c0b2637b1",
-    "sourceRevision": "85572c72c6f06efd7a71e369fe1df145ab88f670",
+    "receiptSha256": "6080d09137da0700d2814177c6687a8c6b87f14446f234871d2c7995d8657692",
+    "sourceRevision": "2d86a22e528f16b3405957f2d4f40483d0016aac",
     "artifactFingerprint": {
       "algorithm": "sha256",
-      "digest": "c685540f74fdc834e59d814f628a47f014c2e5241b05deb41331a038ed05e85c",
+      "digest": "f1f97ccd1bd1c61a41245230690371b6375f079267314f711acd45a79c099b18",
       "files": 475,
       "exclusions": [
         "_health",
@@ -276,21 +269,21 @@
         "edge-policy-receipt.json"
       ]
     },
-    "deploymentId": "619822b0-6c29-4251-9c1d-5570a3163172",
+    "deploymentId": "8ad8015e-1563-48b9-a4ed-2c78bb7e0769",
     "stableUrl": "https://staging.playfranchisearchitect.com",
     "domainStatus": "active",
     "provenance": {
       "status": "verified",
       "checksPassed": 14,
       "checksTotal": 14,
-      "checkedAt": "2026-12-10T06:00:00.380Z"
+      "checkedAt": "2026-12-12T04:36:20.793Z"
     },
     "rollback": {
-      "previousDeploymentId": "5625a94b-6aa3-443a-b1fd-924d008ba2ac",
+      "previousDeploymentId": "4aa6abcb-8753-491b-9cf2-1f1592eaeccf",
       "available": true
     },
     "verified": true,
-    "observedAt": "2026-12-10T06:00:00.380Z"
+    "observedAt": "2026-12-12T04:36:20.793Z"
   },
   "lastCloseoutAt": "2026-10-27T01:27:00.881Z",
   "performanceAuthority": {
@@ -324,31 +317,31 @@
   "releaseAuthority": {
     "schemaVersion": "1.0",
     "kind": "unified-release-authority",
-    "observedAt": "2026-12-10T08:41:41.895Z",
+    "observedAt": "2026-12-12T06:22:57.879Z",
     "status": "verified",
-    "sourceRevision": "85572c72c6f06efd7a71e369fe1df145ab88f670",
-    "publicationRevision": "85572c72c6f06efd7a71e369fe1df145ab88f670",
+    "sourceRevision": "2d86a22e528f16b3405957f2d4f40483d0016aac",
+    "publicationRevision": "2d86a22e528f16b3405957f2d4f40483d0016aac",
     "publicationDelta": null,
     "artifactFingerprint": {
       "algorithm": "sha256",
-      "digest": "c685540f74fdc834e59d814f628a47f014c2e5241b05deb41331a038ed05e85c"
+      "digest": "f1f97ccd1bd1c61a41245230690371b6375f079267314f711acd45a79c099b18"
     },
     "identities": {
       "staging": {
-        "sourceRevision": "85572c72c6f06efd7a71e369fe1df145ab88f670",
-        "artifactDigest": "c685540f74fdc834e59d814f628a47f014c2e5241b05deb41331a038ed05e85c"
+        "sourceRevision": "2d86a22e528f16b3405957f2d4f40483d0016aac",
+        "artifactDigest": "f1f97ccd1bd1c61a41245230690371b6375f079267314f711acd45a79c099b18"
       },
       "production": {
-        "sourceRevision": "85572c72c6f06efd7a71e369fe1df145ab88f670",
-        "artifactDigest": "c685540f74fdc834e59d814f628a47f014c2e5241b05deb41331a038ed05e85c"
+        "sourceRevision": "2d86a22e528f16b3405957f2d4f40483d0016aac",
+        "artifactDigest": "f1f97ccd1bd1c61a41245230690371b6375f079267314f711acd45a79c099b18"
       },
       "visual": {
-        "sourceRevision": "85572c72c6f06efd7a71e369fe1df145ab88f670",
-        "artifactDigest": "c685540f74fdc834e59d814f628a47f014c2e5241b05deb41331a038ed05e85c"
+        "sourceRevision": "2d86a22e528f16b3405957f2d4f40483d0016aac",
+        "artifactDigest": "f1f97ccd1bd1c61a41245230690371b6375f079267314f711acd45a79c099b18"
       },
       "performance": {
-        "sourceRevision": "85572c72c6f06efd7a71e369fe1df145ab88f670",
-        "artifactDigest": "c685540f74fdc834e59d814f628a47f014c2e5241b05deb41331a038ed05e85c"
+        "sourceRevision": "2d86a22e528f16b3405957f2d4f40483d0016aac",
+        "artifactDigest": "f1f97ccd1bd1c61a41245230690371b6375f079267314f711acd45a79c099b18"
       }
     },
     "checks": [
@@ -389,17 +382,17 @@
       "lifecycle-authority-unverified"
     ],
     "backendAuthority": {
-      "sourceRevision": "31d573b47cfe85424f9a623f217ff9c9d3c1e4e2",
-      "verifiedAt": "2026-12-09T22:28:47.132Z",
+      "sourceRevision": "2d86a22e528f16b3405957f2d4f40483d0016aac",
+      "verifiedAt": "2026-12-12T06:22:55.900Z",
       "note": "Backend runtime is independently attested and is not collapsed into the static artifact identity."
     },
     "receipts": {
-      "stagingSha256": "8a8ebc32ddb6758d78ace8cb8a09accaba8a39ad862db5439fed6cde907471eb",
-      "productionSha256": "781a5fc80d6198ead4d6ed139d810da97695cf37abcf167b7f891021cf20995c",
-      "visualSha256": "30e140deb3c4734932294a34af15801cc60b8a9de0e97c536c2fa8086b75ca8d",
-      "performanceSha256": "5e3bcea4bc2c5604150ec95c04beda7e24d7f9a5f3cc13f7331f2c119cd45366"
+      "stagingSha256": "c62800fcee2f8d7fb0a0371636c0216e897a1cb39d6905ef72a09eb845bce925",
+      "productionSha256": "e5c858950fcc3bff569dbec563f4431c9197fd19e5b56aa43a660e757091b65a",
+      "visualSha256": "8bfa7c84892d0f78fc21648c49498009c97ffe6a61e9454c778de9d92388291f",
+      "performanceSha256": "17f2035013b0efe0b6b7b1a92e2493c3861783d63b5c55cafca5ec9708480b61"
     },
-    "receiptSha256": "496b25bffa4fff6169a65e60488b62008d4b6398e2216640690e9641375f8434"
+    "receiptSha256": "3eacf7795343fd7ce5c42e69df904d3161acc0beff370c1e1c971fe11017aa3b"
   },
   "launchReady": false,
   "sil": {
@@ -430,10 +423,10 @@
   "session112Summary": "S112 completed ten audit items and five second-order outcomes. Correction source f8b640b3774390f0dc74692b7bc7f71e7563f1e9, artifact dc8f15e50f56f251a0d26b3075fdec6248c0dc4555d27a0796b440ad6f18191a: fresh six-shard suite 1702/1702, CI https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/36896631492 success (89 browser passes, 1 intentional skip), 222 reviewed images (147 fresh, 75 exact-byte inherited), staging 14/14, production 10/10 via https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/36903401555; Doctor 0 blocking and 1 warning. The October1 release note is verified on both origins. Public launch remains HOLD.",
   "sessionState": {
     "version": 1,
-    "durableSession": 142,
-    "currentFocus": "S142 recovered the post-closeout follow-up. Browser tests and SQL grant coverage are verified in Git; exact current deployment remains open.",
-    "nextMilestone": "Fresh beta hardening audit, staging verification, and promotion. Production SQL role application and launch hold carry forward.",
-    "lastSessionSummary": "S142 recovered the prior follow-up: hosted CI and local community-store coverage verified; current deployment held for the next exact candidate."
+    "durableSession": 143,
+    "currentFocus": "S143: confirmed save transfer and accurate daily results released at 2d86a22e/f1f97ccd. Technical release verified; public launch hold remains.",
+    "nextMilestone": "Verify contact delivery and reply identity, address remaining readiness findings, and obtain launch authority when ready.",
+    "lastSessionSummary": "S143 completed 2 selected outcomes and exact staging, production Pages and backend deployment at 2d86a22e/f1f97ccd."
   },
   "partialCloseout": {
     "session": 117,
