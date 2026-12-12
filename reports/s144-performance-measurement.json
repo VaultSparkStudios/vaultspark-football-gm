@@ -1,0 +1,4525 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "hosted-performance-public-receipt",
+  "generatedBy": "scripts/measure-hosted-performance.mjs",
+  "observedAt": "2026-12-12T17:24:01.437Z",
+  "baseUrl": "https://staging.playfranchisearchitect.com",
+  "route": "/",
+  "sourceRevision": "3e58806cd7aae68927b639d3bfd1428994e3c9ab",
+  "artifactFingerprint": {
+    "algorithm": "sha256",
+    "digest": "7aae7582a69e028acc408467e6eec06486c4412928054af942df55f7b0921b41",
+    "files": 490,
+    "entries": [
+      {
+        "path": ".well-known/llms.txt",
+        "bytes": 5649,
+        "sha256": "017584a76a2431107d76dbc470ba28510a02d7fa82b6bd0e100241a98f406774"
+      },
+      {
+        "path": ".well-known/security.txt",
+        "bytes": 231,
+        "sha256": "2e4ef4346b5df79a5d2800b3fd9c782aeebc5c5150b490820496c0af50bc0996"
+      },
+      {
+        "path": "404.html",
+        "bytes": 6033,
+        "sha256": "2df008beefcc1844f7bf8d08b84eaab37d7732b7252aabc0917fbcd99e0be95f"
+      },
+      {
+        "path": "_headers",
+        "bytes": 2409,
+        "sha256": "014691628d746ae7be25c16772e874f66453565d21ebd919e9e5e6788a34456b"
+      },
+      {
+        "path": "_redirects",
+        "bytes": 1219,
+        "sha256": "1f6a0ca74fb396ba66841c87209c2dd5c79a149039014b6e4b93a57993fbac3a"
+      },
+      {
+        "path": "about.html",
+        "bytes": 12749,
+        "sha256": "ed25a8c75ad61bef190c65bf2e5be201013905bd43ca4fd02d4ad2394361a68c"
+      },
+      {
+        "path": "agents.json",
+        "bytes": 6869,
+        "sha256": "d07fa8b798d170d662eefc1018b4f74b43a248244fe1f3ee3117315329544ad4"
+      },
+      {
+        "path": "app.js",
+        "bytes": 74382,
+        "sha256": "b10c27d85240a16546a892a55b97a00ca6a558e2bede0ddef1ed3d41c8291d3a"
+      },
+      {
+        "path": "boot-manifest.json",
+        "bytes": 2219,
+        "sha256": "e996a262534410c17a0dd9cdcb89eeb73ff882d9442bb8679c3895a0ec3fa858"
+      },
+      {
+        "path": "challenges.html",
+        "bytes": 11865,
+        "sha256": "17fb42468f255f9794a446372a50956f479410db7f3eb1e5bc837675718349d5"
+      },
+      {
+        "path": "changelog.xml",
+        "bytes": 55294,
+        "sha256": "ab36ee1a42edd991a378a6d375ae0fc05f4792f6910e5f7c154d5e3181402577"
+      },
+      {
+        "path": "community-stats.bb8e6dd346.js",
+        "bytes": 16027,
+        "sha256": "bb8e6dd34619487adc2a2d8bd5b79988b323479c6d2ca95b067391a00ef898b9"
+      },
+      {
+        "path": "community-stats.js",
+        "bytes": 16027,
+        "sha256": "bb8e6dd34619487adc2a2d8bd5b79988b323479c6d2ca95b067391a00ef898b9"
+      },
+      {
+        "path": "contact.html",
+        "bytes": 7466,
+        "sha256": "503256f5390307d24681aa10b7992148996a83dd6ec1c7ca12d2d7174cfb3da3"
+      },
+      {
+        "path": "content/claims.json",
+        "bytes": 17846,
+        "sha256": "fd26408c12c871c70bba09d1763dc80a0348cd93fcd84b11ed610724f90ca252"
+      },
+      {
+        "path": "faq.html",
+        "bytes": 18884,
+        "sha256": "901f0e7742d596d8bbb90a22e69a7f263cfd594c952d72264934682e0d304d3c"
+      },
+      {
+        "path": "favicon.ico",
+        "bytes": 1427,
+        "sha256": "918642e9f38003862ef7b74417a6d7854972b34d82a2073c147c81690a0a7eac"
+      },
+      {
+        "path": "favicon.svg",
+        "bytes": 301,
+        "sha256": "f450f64990cfefe57bfb9bd3689d901edba654d09e8dddfa579eb1e794940cf3"
+      },
+      {
+        "path": "features.html",
+        "bytes": 22589,
+        "sha256": "fb35e00b5dd610421bbe9b84b8974fa1daf7d92328cbd2ccd307d80d1a5df8f0"
+      },
+      {
+        "path": "fonts/LICENSE",
+        "bytes": 6014,
+        "sha256": "4877e0c1b66f0b16cc3ebc4801c4def24c06252f618b9229428b20c7387aa0c0"
+      },
+      {
+        "path": "fonts/barlow-latin-400-normal.woff2",
+        "bytes": 22196,
+        "sha256": "b0a8ad37ac45f5fb22ced461576db72e44e295107aad7a9c8a7a4bad728fd03b"
+      },
+      {
+        "path": "fonts/barlow-latin-600-normal.woff2",
+        "bytes": 22772,
+        "sha256": "4b52ddd4836b592df0e4832b8286956883cdc651b015126bdd18f184b7f90cc3"
+      },
+      {
+        "path": "fonts/barlow-latin-700-normal.woff2",
+        "bytes": 22788,
+        "sha256": "2d797dd8b35dcb3413e1af9d7052b3f4f8c341a147cdcb01f4f06af80db53289"
+      },
+      {
+        "path": "fonts/barlow-semi-condensed-latin-700-normal.woff2",
+        "bytes": 23244,
+        "sha256": "fb958c8c20a05552ac8a85d925d96028d52565792650e941a5fe96b6997aa5cb"
+      },
+      {
+        "path": "footer-manifest.json",
+        "bytes": 2231,
+        "sha256": "20d5685cf406542a25c221115ce5f864a5b997d21497388a7fd17fd87850322f"
+      },
+      {
+        "path": "game.html",
+        "bytes": 125385,
+        "sha256": "9c0ffbda482e9feeb6f88d701721d07e8bb60666b24e1a3ccd83f3c5a2a63e1b"
+      },
+      {
+        "path": "guides.html",
+        "bytes": 25893,
+        "sha256": "483dd68c007e1733c45341e044aebd5d4bc3ecdcf09cf58939a6a6c7d3cfe48a"
+      },
+      {
+        "path": "help.html",
+        "bytes": 19091,
+        "sha256": "2dd0833cd0153f1f54642eb43fcf25668cdbc05ea2681e742f7d62bf5a8763be"
+      },
+      {
+        "path": "images/apple-touch-icon.png",
+        "bytes": 3077,
+        "sha256": "039ede3f2768ba639095bb83ef58e95f4190c0d9f8e059875de03b04de2198f7"
+      },
+      {
+        "path": "images/cover.png",
+        "bytes": 378376,
+        "sha256": "409df9ab5dfc016bc04e16ef3bee6edbe837f0da0f9c803928a31a3834dbf0a6"
+      },
+      {
+        "path": "images/cover.webp",
+        "bytes": 28418,
+        "sha256": "68584f71803e58ee0e9ce8f21d2b9390bad9eb3d2b2985a9e4af5824ce1383c3"
+      },
+      {
+        "path": "images/franchise-architect-logo.svg",
+        "bytes": 1001,
+        "sha256": "2e30a473a7fff7c7a11fda90e7b3e5eb56de572afcfd8aca464ff54bcf84f754"
+      },
+      {
+        "path": "images/franchise-architect-mark.svg",
+        "bytes": 599,
+        "sha256": "64a966830119196ac799e00b8dc58d3970460ba2d6b82fb324fa6ae848d9ad3d"
+      },
+      {
+        "path": "images/icon-192.png",
+        "bytes": 3082,
+        "sha256": "51dff9db397d1c13c5d06c8a69543678acafaec5ef215ec236e976a6a9819c66"
+      },
+      {
+        "path": "images/icon-512.png",
+        "bytes": 8341,
+        "sha256": "b7b5a916704a3a11868fe31d7dbb86ece3d371aab2fd872d5ff7f3fb5e65f1a7"
+      },
+      {
+        "path": "images/screens/advisor.webp",
+        "bytes": 81920,
+        "sha256": "88094cf6daacc96dd8b5fa53fa229fd8e7e28a6d4ae7a1238eb83af253964bc9"
+      },
+      {
+        "path": "images/screens/boardroom.webp",
+        "bytes": 78016,
+        "sha256": "9c56a83af877d36be7814ed561f2002a31288d9bbf78384d804458280cdcf19b"
+      },
+      {
+        "path": "images/screens/career.webp",
+        "bytes": 45778,
+        "sha256": "3d272f4edf7b7ae32fe4d88405303b852a12f708d87f2c3cca0a0626bea1b73f"
+      },
+      {
+        "path": "images/screens/challenge-codes.webp",
+        "bytes": 54690,
+        "sha256": "cdfd11f36533f806c2a49cfa94bf6b4e04e207a518ce80cb2c99f1ca1cb68bd3"
+      },
+      {
+        "path": "images/screens/commissioner.webp",
+        "bytes": 58864,
+        "sha256": "c6dd38fec8d5828e7149391b8c3fc363ad6b15b02c4d7b53d8da064c1648c76d"
+      },
+      {
+        "path": "images/screens/community.webp",
+        "bytes": 58766,
+        "sha256": "58dd523299454e921e80153d2baa643e1f74907b2dc794f9944ad522db3ee023"
+      },
+      {
+        "path": "images/screens/contracts.webp",
+        "bytes": 73002,
+        "sha256": "628d5efa24e3785b41b63274d646580284a3c7e792f6dc02634ec181b2c88882"
+      },
+      {
+        "path": "images/screens/depth-chart.webp",
+        "bytes": 71192,
+        "sha256": "e37d128cd9037dfaa449224650e642f5f7e5b762b404b3834feabf900e27da6d"
+      },
+      {
+        "path": "images/screens/draft.webp",
+        "bytes": 92058,
+        "sha256": "682fb4e7dd842f9bf79d26d5d82ef4759630a6661e2fd80a7a44ce95bc04ada9"
+      },
+      {
+        "path": "images/screens/first-season.webp",
+        "bytes": 33860,
+        "sha256": "8873a7919f73e65edaea9093e325d2dd47aa863543d28e89f0881a776d7f0aa3"
+      },
+      {
+        "path": "images/screens/hero.jpg",
+        "bytes": 142627,
+        "sha256": "cd21897623c45fd794afe68a2a615e36278fe7ffc479a08eaa2963d524fb82ca"
+      },
+      {
+        "path": "images/screens/history.webp",
+        "bytes": 96708,
+        "sha256": "6e5183cd2f81b0c602cf79373a0aee51e2afc76cd3bde538636929062c9c11c2"
+      },
+      {
+        "path": "images/screens/identity.webp",
+        "bytes": 52430,
+        "sha256": "77d5af210c419abaf18e1cfc1f980814d010a93372557d92d2e41f2656efcf62"
+      },
+      {
+        "path": "images/screens/injuries.webp",
+        "bytes": 49806,
+        "sha256": "8aa52c1453ba11c62399e8f9a4e088e98bd297f746bd59ebacc21d6bd9847e67"
+      },
+      {
+        "path": "images/screens/job-market.webp",
+        "bytes": 41926,
+        "sha256": "008d84eef7de44e3bffd699fd55c7fc429db2f24ccd7dfd25a27f24e1a1ea3d9"
+      },
+      {
+        "path": "images/screens/league-pulse.webp",
+        "bytes": 76070,
+        "sha256": "43ff888b8bb5a7917bdf5155014bcfe2874babb429c0f3153fb9e83c37d7031d"
+      },
+      {
+        "path": "images/screens/light/community.webp",
+        "bytes": 66132,
+        "sha256": "d22714d2426fbcd47e27430f0bda6085aa91d2d28b4e9e1cdac16c1f5805f783"
+      },
+      {
+        "path": "images/screens/light/depth-chart.webp",
+        "bytes": 77260,
+        "sha256": "f96258cca3ef50723a5838aca56fab6704fbeb4cd32d37ac36c66fc49a29bd66"
+      },
+      {
+        "path": "images/screens/light/desk.webp",
+        "bytes": 86646,
+        "sha256": "5a79fef42cffec44ac64a589ff37f060e16cffdd58872bd99d7316fbf7b3ca77"
+      },
+      {
+        "path": "images/screens/light/draft.webp",
+        "bytes": 87278,
+        "sha256": "c9e68f19f22c4bc41cedb6c4d956933f8271768923bf2084f01ad34629828766"
+      },
+      {
+        "path": "images/screens/light/job-market.webp",
+        "bytes": 41400,
+        "sha256": "09433370b07cb2ab601bbb70fe03ad807abbde630ff16aeb5bfbd375c15f57e4"
+      },
+      {
+        "path": "images/screens/light/player-identity.webp",
+        "bytes": 75282,
+        "sha256": "f37a68797d4381df2c475d0f1c268c72360990cb5437292446a42f0cbed59ffd"
+      },
+      {
+        "path": "images/screens/light/trade.webp",
+        "bytes": 58724,
+        "sha256": "81eead1f97b89a9aeb21ae30358f693f091a7d07114a2a093d00e003a4eddbf0"
+      },
+      {
+        "path": "images/screens/measured-realism.webp",
+        "bytes": 72324,
+        "sha256": "df73a5d80267741e459699847963598c3aaf436c89876e09ee3b8b0fdba8f95e"
+      },
+      {
+        "path": "images/screens/phone/community-dark.webp",
+        "bytes": 62596,
+        "sha256": "81efeb56e9bed3820cb26068a483acb83bf3f7eeadd91942ca64f2d0dcb63c97"
+      },
+      {
+        "path": "images/screens/phone/community-light.webp",
+        "bytes": 63100,
+        "sha256": "dfd4af5cc697b9987067d6f654434388fcb4dcf586e0e00d0c29fe35c74ab610"
+      },
+      {
+        "path": "images/screens/phone/depth-chart-dark.webp",
+        "bytes": 25890,
+        "sha256": "f2264e1539c5a27e4a35ccf50bfab03be6507dba1e1c191820750ac7fca47c61"
+      },
+      {
+        "path": "images/screens/phone/depth-chart-light.webp",
+        "bytes": 27038,
+        "sha256": "3b958d61b79caaa5d5cf6051e34f0bf89a8a5ab91e668d21ee4324e14f28b8c0"
+      },
+      {
+        "path": "images/screens/phone/desk-dark.webp",
+        "bytes": 25760,
+        "sha256": "a01b66327ea5b634be88a4a566ab3e105ef221226c2caae82efc17b1d749893c"
+      },
+      {
+        "path": "images/screens/phone/desk-light.webp",
+        "bytes": 26478,
+        "sha256": "024b2d445467b6671f6365601fd048c8edce6b857974e7d87667e68d505d8d52"
+      },
+      {
+        "path": "images/screens/phone/draft-dark.webp",
+        "bytes": 32010,
+        "sha256": "b72b8668732927983d7e01e02fee3f07bb04f1b7a636effacbd9d037d601f8da"
+      },
+      {
+        "path": "images/screens/phone/draft-light.webp",
+        "bytes": 30502,
+        "sha256": "c3ab6270d453883ec9096a94a99e582a796919407d569c567c5488b94ff0acc7"
+      },
+      {
+        "path": "images/screens/phone/job-market-dark.webp",
+        "bytes": 28794,
+        "sha256": "8398339f850ed6687e2b3c33da1c96d75fa0ff7e38969d196622332773f213ce"
+      },
+      {
+        "path": "images/screens/phone/job-market-light.webp",
+        "bytes": 27002,
+        "sha256": "e0c4c289244dda341dd94a2bb21a0e24d0b28d860e99baccc964814504deba3c"
+      },
+      {
+        "path": "images/screens/phone/player-identity-dark.webp",
+        "bytes": 15200,
+        "sha256": "a409744059c4da9ceb5ffe767b1c8afa27d03c42f0a66aecaff81338b8502f70"
+      },
+      {
+        "path": "images/screens/phone/player-identity-light.webp",
+        "bytes": 16726,
+        "sha256": "d99abbaa705fa5fa1ff43ce96c0139f975390c643a97e73495cfd170c10e1ec7"
+      },
+      {
+        "path": "images/screens/phone/trade-dark.webp",
+        "bytes": 22766,
+        "sha256": "937e6e4fe9966f973bde8bd7f952c262dfac391e5ba60e7a5e5e26437edce613"
+      },
+      {
+        "path": "images/screens/phone/trade-light.webp",
+        "bytes": 22436,
+        "sha256": "58202b54797c7277720d6593c3dca0a5dc92acb856365a00bd0381d34085f6d2"
+      },
+      {
+        "path": "images/screens/player-identity.webp",
+        "bytes": 72614,
+        "sha256": "39d4d1bfe0f0cd94c1a91f814e412873309087c907788018b06b5a23240cfd6a"
+      },
+      {
+        "path": "images/screens/saves.webp",
+        "bytes": 42572,
+        "sha256": "53ac89f7e9458fc17c85b33f513f69638de43a21bafe716e47c3f89bf4451597"
+      },
+      {
+        "path": "images/screens/share.webp",
+        "bytes": 63820,
+        "sha256": "7c1642ab51b6233c3db21c8c1e165d744e09d0f320d0155246e2f91fb831e1a1"
+      },
+      {
+        "path": "images/screens/sim-watch.webp",
+        "bytes": 82668,
+        "sha256": "15cef99f1e8bb8da1ef8c024da44a6b59a0b1f168a6817905cf2646fd00406b5"
+      },
+      {
+        "path": "images/screens/standing-orders.webp",
+        "bytes": 54508,
+        "sha256": "8b9516276c4abc9cc03dced43692ee72992ac16cc153b437b16e105de1ed407d"
+      },
+      {
+        "path": "images/screens/trade-market.webp",
+        "bytes": 74718,
+        "sha256": "af9d26c8d22177408cc42b074605e99b8fde1655e1bb96f6a6247209b5325755"
+      },
+      {
+        "path": "images/screens/trade.webp",
+        "bytes": 58666,
+        "sha256": "5b3ff70c48bcfce94eb69ee32007dc4c8d1d60e4c1f9ac7be9eca180611ddf75"
+      },
+      {
+        "path": "index.html",
+        "bytes": 285889,
+        "sha256": "e3a93b751a0c4b86eecb1b971e6179493ddb3fbf9c1e1a8658d9ff6339dd3b22"
+      },
+      {
+        "path": "lib/achievements.js",
+        "bytes": 14456,
+        "sha256": "0459d3131b4255eb6a775f5d8493cd5e889cc3627a73be05bda15f84364ce488"
+      },
+      {
+        "path": "lib/actionCoordinator.js",
+        "bytes": 415,
+        "sha256": "352fb9913a51c3c80454e83ce97cba97a112b06f7d246f6e70e3fa77f5150358"
+      },
+      {
+        "path": "lib/api/clientSessionRecovery.js",
+        "bytes": 14829,
+        "sha256": "1b2e9ba51dfe93c6b0a544a07706d71d9e9fc4ae48f93356319b3a98b03222fc"
+      },
+      {
+        "path": "lib/api/createApiClient.js",
+        "bytes": 6249,
+        "sha256": "276f2baecf678f31cbc4d791932c9ba49e1e144f9bf28ca1a1fe214415e0e494"
+      },
+      {
+        "path": "lib/api/localRuntimeWorker.js",
+        "bytes": 5822,
+        "sha256": "14bf2d2d5389d8d13e84d6c4a2dac0dc2668f6be25a53fe654627c88f20ba053"
+      },
+      {
+        "path": "lib/api/recoverySnapshotState.js",
+        "bytes": 527,
+        "sha256": "cd7e933e157e297bc3ce52355409e5fb717e2f365a26b6069fc50973b5767eaf"
+      },
+      {
+        "path": "lib/api/workerTransport.js",
+        "bytes": 3630,
+        "sha256": "60addab06574fe0ab6bd58ef73e32b1e40c464db73239859b1c433396ee065f9"
+      },
+      {
+        "path": "lib/apiContract.js",
+        "bytes": 7272,
+        "sha256": "cdc6ae40ed00d29afb1743f04043a036a570084ec493d654932595808764e42d"
+      },
+      {
+        "path": "lib/appCore.js",
+        "bytes": 36783,
+        "sha256": "4f711a2b6120f154f5f7bae3c6e5ff29b97db1c27400ab66c2a5a6f02f7f3c61"
+      },
+      {
+        "path": "lib/appState.js",
+        "bytes": 10953,
+        "sha256": "1d9f3c140d47c439df12ce5d032f33af864f66cc1f4910ba0a22dceee871799a"
+      },
+      {
+        "path": "lib/appearancePalette.js",
+        "bytes": 1946,
+        "sha256": "09117ba2f9da89394eba85609b96cb455d636e27bbb1a317f25bbc8d21a2a6d3"
+      },
+      {
+        "path": "lib/architectCut.js",
+        "bytes": 5309,
+        "sha256": "b101ad94d25e0a83568be825d18ebfdbbb55284427811fbee96a83da55d58313"
+      },
+      {
+        "path": "lib/architectPlanRehearsal.js",
+        "bytes": 4459,
+        "sha256": "e0df953e3290b47b50b80cd97aacd40d144aa4baefd8e985db87c2a2d5d45e83"
+      },
+      {
+        "path": "lib/audioFeedback.js",
+        "bytes": 2097,
+        "sha256": "04c9b344e2d96e057f43f001eaa9d54758fac9b06dcf592ed7e7ee34620fa6cb"
+      },
+      {
+        "path": "lib/authorityEpoch.js",
+        "bytes": 633,
+        "sha256": "01ad885d7d2cc9633d4c2438bcd867c2170ae5fbea2f1d7abcaac41268d8168f"
+      },
+      {
+        "path": "lib/autoHighlights.js",
+        "bytes": 350,
+        "sha256": "0f4d36bb30aefe16e456c096c050241e742ad7947cfe250092a034cfe5a0c258"
+      },
+      {
+        "path": "lib/betaFeedback.js",
+        "bytes": 11027,
+        "sha256": "63ae99e94b05407f64b0bb95e89325c4965b7891469999471eba5ec1d97c5dac"
+      },
+      {
+        "path": "lib/boxScorePresentation.js",
+        "bytes": 3095,
+        "sha256": "962132c4ec6b377e50789e30e3ccf0afc870e62a60fd855074a04c1c7d3aa455"
+      },
+      {
+        "path": "lib/browserStorage.js",
+        "bytes": 88,
+        "sha256": "12985356f7ffddd5891da6968ff6ea3278c0c77ccb8c62530b4234dffb1007dc"
+      },
+      {
+        "path": "lib/censusBoard.js",
+        "bytes": 3612,
+        "sha256": "bd8757688efe5c1f9a13c605fd282d2c736fc204d6f145b3eb965ad22d3f5840"
+      },
+      {
+        "path": "lib/challengeCodes.js",
+        "bytes": 2778,
+        "sha256": "441601860c4dcd2e42e97885c978a0cdf295b9d64e0adbcfaa5a50713a35fb15"
+      },
+      {
+        "path": "lib/clientDiagnostics.js",
+        "bytes": 3191,
+        "sha256": "59614bdf8419c59789ef1195220fe9321d8cc895b59cb11a34ffe3481ef69d05"
+      },
+      {
+        "path": "lib/clientRecoveryUi.js",
+        "bytes": 3866,
+        "sha256": "1920673e4704031241517ed4e789a48c65962b1b074a77f3be86db651cf0befe"
+      },
+      {
+        "path": "lib/coGmBriefPanel.js",
+        "bytes": 2991,
+        "sha256": "1876526c755f8bb61d4e0178536e17fcf58a38a1b0f8afc82d795db4f93d80ed"
+      },
+      {
+        "path": "lib/coGmBriefing.js",
+        "bytes": 6755,
+        "sha256": "9e6be0ca8fd46721b6d856a689f06a72a362e02d12c8b48d721d028dd350aa1b"
+      },
+      {
+        "path": "lib/coachingMarketActions.js",
+        "bytes": 636,
+        "sha256": "b44f64600dc0b819a3eb6897e847ee3c83da1ad4262917d94bb0ba855d7cd109"
+      },
+      {
+        "path": "lib/coachingMarketPanel.js",
+        "bytes": 4130,
+        "sha256": "51d13e749089f234a29d1c9a521e2eca7529472071f6b81b3c2d7b059ddacfc5"
+      },
+      {
+        "path": "lib/communityConsentPrompt.js",
+        "bytes": 2595,
+        "sha256": "526b5c7a8170c7122bef51fed5028a0c0acff4d0604507a66ece70a2eb73e9dd"
+      },
+      {
+        "path": "lib/communityEventContract.js",
+        "bytes": 3916,
+        "sha256": "88cf7e059a9976c6495fc14c19086a20e96557aed869116071098b8487a6b323"
+      },
+      {
+        "path": "lib/communityFeedbackContract.js",
+        "bytes": 2992,
+        "sha256": "91cbb024dfc31408d67172283bee32b5157b8bd66dcfc483cb364478ef2e26cd"
+      },
+      {
+        "path": "lib/communityTelemetry.js",
+        "bytes": 13716,
+        "sha256": "c7e9463d3fbde52d368f65e7090cfd0daa4676e2ade4e115cc09e1d23272fbad"
+      },
+      {
+        "path": "lib/contextualFeedback.js",
+        "bytes": 5948,
+        "sha256": "03c5d5fb29e8bbed000a80ec7db334266d1f877ad3c31ddaa9d6fe0edd02183d"
+      },
+      {
+        "path": "lib/continuousHairTexture.js",
+        "bytes": 1256,
+        "sha256": "184c26166bda6a01edc6c9ddf489db35b11c56506aefbf3e5284fe9c7ae8a104"
+      },
+      {
+        "path": "lib/croppedHairVolume.js",
+        "bytes": 1782,
+        "sha256": "d25361b76b11f3fd5382176052416adc28602f93e54c7269882053fec2974dd7"
+      },
+      {
+        "path": "lib/dailyChallengeContract.js",
+        "bytes": 4145,
+        "sha256": "c1c23fd02c3ed5dc12e09040ddde4ea8ac5b7338ce915a3f5debdb2451c2aed9"
+      },
+      {
+        "path": "lib/dailyChallengePanel.js",
+        "bytes": 6165,
+        "sha256": "7e9434dda7afb922079b2294b17d23cf6be2e350f9bb5e32fde7ca4e144e0817"
+      },
+      {
+        "path": "lib/deadlinePracticeContract.js",
+        "bytes": 1324,
+        "sha256": "e72f65048afd2763f81122c942c8749e82e73ad05b4b8bc67637a72e7a609bc8"
+      },
+      {
+        "path": "lib/deadlinePracticePage.js",
+        "bytes": 6696,
+        "sha256": "25b4fb8b4e226bf7c5dd25733491262dbc0a3d4755021791f39ed6409a21b853"
+      },
+      {
+        "path": "lib/decisionAnthology.js",
+        "bytes": 1195,
+        "sha256": "5c04b3f54d84df6858f112ceec356e3a5a71cc48d31ed1571bba82af406f205c"
+      },
+      {
+        "path": "lib/decisionArchive.js",
+        "bytes": 4006,
+        "sha256": "34ec7e4ad7f2296282449c9ce162d752f5fdb74a1808e8c915c0691ad7ab0025"
+      },
+      {
+        "path": "lib/decisionFacts.js",
+        "bytes": 196,
+        "sha256": "16f3e23d13ab7a885998d4bc393d7cb96e225f0f40842cd6565bd7aa4054736a"
+      },
+      {
+        "path": "lib/depthBoard.js",
+        "bytes": 10388,
+        "sha256": "519e4f61bb5be179cd9b5ac4c69bb86e724f17e228d72a1cff6c0c96b604cc7e"
+      },
+      {
+        "path": "lib/depthReorder.js",
+        "bytes": 2007,
+        "sha256": "ed1d7b0637eaa132cb5e85b49991d99be1c60d881c3acc7f47369bdf893f71af"
+      },
+      {
+        "path": "lib/deskIslands.js",
+        "bytes": 2517,
+        "sha256": "e7b1d7442e5d6e3f36583827375794cdb28bb59733bde331330140b8014c83f8"
+      },
+      {
+        "path": "lib/deskRivalry.js",
+        "bytes": 2894,
+        "sha256": "048ad904dfd0f2889d127aa4c69ef9f61257814052cd3c24454d5720518db0d5"
+      },
+      {
+        "path": "lib/devSurfaces.js",
+        "bytes": 425,
+        "sha256": "e4a56de55185b0c5c413b18ac73a7875ac87c354f36b2a94ee94dda5ddac635e"
+      },
+      {
+        "path": "lib/draftCombineTable.js",
+        "bytes": 1342,
+        "sha256": "4c0fbe271ff962ccb78ea2e97dfafd9e15c8e82ca613c749d9436b6e7aec1197"
+      },
+      {
+        "path": "lib/draftPickReveal.js",
+        "bytes": 2282,
+        "sha256": "7a1cec057f2b44dd05045637e7638ccb4d93711bda1f9cc73a21252b79447d14"
+      },
+      {
+        "path": "lib/dynastyTimeline.js",
+        "bytes": 3267,
+        "sha256": "88cb5b6b42de4b872d74887956822099b12bc74a4b0990826b5ebbd6e7849cd9"
+      },
+      {
+        "path": "lib/engagementFeatures.js",
+        "bytes": 19277,
+        "sha256": "4920c441ac610160e6356b9e8333dff9c07511a6b12fa0c8a3f925760de8b735"
+      },
+      {
+        "path": "lib/exactSurfaceNavigation.js",
+        "bytes": 1468,
+        "sha256": "55b34acc07c503fb509900e1df2323f8e3f00c406f1fd138ea85de16f00be0aa"
+      },
+      {
+        "path": "lib/extractCommunityEvents.js",
+        "bytes": 5317,
+        "sha256": "755f0f0df684f2435ff3af96aff82db1185bb6bdc23b56465a0675fb4126fe6f"
+      },
+      {
+        "path": "lib/facilitiesPanel.js",
+        "bytes": 3973,
+        "sha256": "169e7648deda140542b0ba67f0e4643c0c89d1e9b8765df6cd5492e1ac4fe3f0"
+      },
+      {
+        "path": "lib/fastSimulationPolicy.js",
+        "bytes": 1378,
+        "sha256": "48829856cad0589844966eda74287e81acf2180c28e30c770d14185f778087c5"
+      },
+      {
+        "path": "lib/feedbackModal.js",
+        "bytes": 8515,
+        "sha256": "322dd59149fa836bd95243b05a4f742868d4f815c7a843487f0528ca1799d30c"
+      },
+      {
+        "path": "lib/feedbackTransport.js",
+        "bytes": 2645,
+        "sha256": "18e9786660c786373ea7afa3993963f4427d88cc0fa8aacbdda8ec270aaf4863"
+      },
+      {
+        "path": "lib/fineFaceGeometry.js",
+        "bytes": 10650,
+        "sha256": "2717bf2d5ee276ac33c58510e165fccd6cfe7c0205d77bd3517733955620e348"
+      },
+      {
+        "path": "lib/firstDebriefPulse.js",
+        "bytes": 6729,
+        "sha256": "f3e6a1de40d88bd06d6b095ab311ce1ff8ca9bf9eed0f068a31fd78e894153f1"
+      },
+      {
+        "path": "lib/firstSeasonContract.js",
+        "bytes": 9543,
+        "sha256": "473a39901fcd241bfe7b31d18033044e3fde92b3599e10d0a7cfc219c9d3cf64"
+      },
+      {
+        "path": "lib/franchiseArchitecture.js",
+        "bytes": 4922,
+        "sha256": "6c05952ba047b7642623ee2233e1a4f229082ab56a5c205d9ce65eb4af6fa2c8"
+      },
+      {
+        "path": "lib/franchiseCommandCenter.js",
+        "bytes": 6029,
+        "sha256": "307db4d2462327925427cbd5dbe2b617349fdca8c6a42a306eed75dc3d09b5fa"
+      },
+      {
+        "path": "lib/franchiseNewsletter.js",
+        "bytes": 6226,
+        "sha256": "3a6d6595ec75bbab90f0ad9139f479e1a7005120456885f2b8525246b615b973"
+      },
+      {
+        "path": "lib/franchiseScope.js",
+        "bytes": 996,
+        "sha256": "8cf621bf4209e4f6baa4d698055dce85c6f41a23c56b61dec4146998ac3ab997"
+      },
+      {
+        "path": "lib/frontOfficeAdvisor.js",
+        "bytes": 15823,
+        "sha256": "4a38a8964f189bcca7210d1dca396b54efe28886e350b83940f778273d16fce4"
+      },
+      {
+        "path": "lib/gameFlow.js",
+        "bytes": 41055,
+        "sha256": "f97db45ad687fb46885dc2148a5e3a071309fc600d7268431caab8b4179aff11"
+      },
+      {
+        "path": "lib/gameOutcome.js",
+        "bytes": 1081,
+        "sha256": "0e0cded2ad735de449bbdc7e209f217ee97acb45a42bfca0790b3f3bcc7a4d29"
+      },
+      {
+        "path": "lib/gamePlanDepth.js",
+        "bytes": 2926,
+        "sha256": "6d05a487ea6c0d0cb618e098370cc1e0c4056c36fbad5da6ddbc7799f221f230"
+      },
+      {
+        "path": "lib/gamePlanDials.js",
+        "bytes": 1805,
+        "sha256": "645d926083ee07100b18d3ba32bc9005778ae9c33660d61711e452b09188e40e"
+      },
+      {
+        "path": "lib/gameplayNavigation.js",
+        "bytes": 2055,
+        "sha256": "3ba017508222c4a42e216c09347a2dcb4d2d70431578db3f51048caec523fce7"
+      },
+      {
+        "path": "lib/gistAuthentication.js",
+        "bytes": 2007,
+        "sha256": "470fb7ac13ec1c5bcb096fb51c458ea3df0039893270dc1d8e6e9f9be445ff3d"
+      },
+      {
+        "path": "lib/gistCredentials.js",
+        "bytes": 882,
+        "sha256": "dd12ec43ec00a3653c66f25d7331b540b975c5c4fba2c1d0b72e993adab7c5c3"
+      },
+      {
+        "path": "lib/gistRead.js",
+        "bytes": 1257,
+        "sha256": "4b1bf1d0ba0535483d09109602d4386bc054a2ba7589bfaabea4af466115e742"
+      },
+      {
+        "path": "lib/gistSync.js",
+        "bytes": 4272,
+        "sha256": "196820eaaa29f217a7a376f039b44bd831030d8d5096ab296c78a5d9702f16bb"
+      },
+      {
+        "path": "lib/gistVerification.js",
+        "bytes": 1257,
+        "sha256": "05f7246ba12dc154c36f63f65c18c5730e728e4485ff06b483afad31676a97bd"
+      },
+      {
+        "path": "lib/gmCareerUi.js",
+        "bytes": 6474,
+        "sha256": "e0e2bf60d2f7c1504a8244d0098b4ecf05407de798875888afb80a7cc0312b75"
+      },
+      {
+        "path": "lib/gmLegacyLedger.js",
+        "bytes": 2487,
+        "sha256": "16fc2ada6927715ddf3f91aa27718c3e66509cb4b8b447e625033fe46efce497"
+      },
+      {
+        "path": "lib/gmProfile.js",
+        "bytes": 5828,
+        "sha256": "ba5760cdc231132d1f359cd1fb8ea6663aaa01a7e371c59e3f726cb878d6a323"
+      },
+      {
+        "path": "lib/gmProfileModel.js",
+        "bytes": 4105,
+        "sha256": "132a5d1832b9cdd1ffcb76610ed8cff54050ba7a830d11bcc6dc20e30881c6ba"
+      },
+      {
+        "path": "lib/hairArrangement.js",
+        "bytes": 897,
+        "sha256": "b86237a03cb44c53e93083448cf48d61dba155cc93a9e662bfae49a7423c6c39"
+      },
+      {
+        "path": "lib/hairGrayFibers.js",
+        "bytes": 517,
+        "sha256": "b1b1caed8578f2f778453cdb3731fb4bbb338e36e6e9f394ad29476c6dc32a81"
+      },
+      {
+        "path": "lib/hallOfFameCeremony.js",
+        "bytes": 4193,
+        "sha256": "bef30c25900e11539fa006a6286da8cb3a6f93d228412ccc343b7a2bd3a0b348"
+      },
+      {
+        "path": "lib/historyFormatting.js",
+        "bytes": 1620,
+        "sha256": "5328608c21b611e13ff652d21998fbf770d2565247e3bd0fff742c7858ac3837"
+      },
+      {
+        "path": "lib/humanCheck.js",
+        "bytes": 1647,
+        "sha256": "4997694dc5e05c22c3d21ad3a75c7f6af62297d465dabec0bbfb930b497424fe"
+      },
+      {
+        "path": "lib/injurySalaryClaimsPanel.js",
+        "bytes": 2495,
+        "sha256": "0ddad6c4753d7c94075b9e7779ad9f819f561164c18d5e4cf36b610d9c829156"
+      },
+      {
+        "path": "lib/injuryStatus.js",
+        "bytes": 656,
+        "sha256": "4e69fa966abbf68bdecf3308607b6553014423267ae983c8b0bf9a5a694f2466"
+      },
+      {
+        "path": "lib/installPrompt.js",
+        "bytes": 2041,
+        "sha256": "f79f8b142c346d5e9d2e4dacd1ea4f86a3439f232f783a8610f91749e9f0a0b9"
+      },
+      {
+        "path": "lib/launchReadiness.js",
+        "bytes": 2033,
+        "sha256": "c1eee1120f1ec92869e943061a992f6f4f494c08c44a7cd77d3a28e61c628f44"
+      },
+      {
+        "path": "lib/leagueLensPanel.js",
+        "bytes": 3493,
+        "sha256": "2f92acfb5df87e72e4642dff0a69b9ffd9e384a674ddd721492c56e6cc9e25f7"
+      },
+      {
+        "path": "lib/leaguePulse.js",
+        "bytes": 4252,
+        "sha256": "ee027ee7c2a0852e4a45223c1ca77330da117402636429f2a86ef5cc9832886e"
+      },
+      {
+        "path": "lib/leaguePulseContract.js",
+        "bytes": 2434,
+        "sha256": "c22acf6b48b2840b037f4e2c46d888810e806e95c1a0a445c2b2745ffbd0107f"
+      },
+      {
+        "path": "lib/leaguePulseNotice.js",
+        "bytes": 1790,
+        "sha256": "aac31b2f5c3059ce35e4361a3a3b484a2feb03bede052352381b9e642df12b31"
+      },
+      {
+        "path": "lib/leagueStoryExport.js",
+        "bytes": 8845,
+        "sha256": "0fb352b90f891107fc95112a55c533a04f0d318b23216cc1298edea0c8363963"
+      },
+      {
+        "path": "lib/longHairFlow.js",
+        "bytes": 2723,
+        "sha256": "5be404815893db9791f1fb762e26f1246073afc7463eece335fec5537cb607fc"
+      },
+      {
+        "path": "lib/lookAhead.js",
+        "bytes": 1223,
+        "sha256": "6d5b0e6c77c9deef52a9efd2e336a3b1e759707cbc5342be60abb93b979e25da"
+      },
+      {
+        "path": "lib/marqueeBadge.js",
+        "bytes": 1469,
+        "sha256": "afa7ab6bee789c34b2b56eb395a885546cbac61818bd8e586b14613673707d5f"
+      },
+      {
+        "path": "lib/mentorshipPanel.js",
+        "bytes": 3852,
+        "sha256": "2a1f93069f93638f5db18e4f4779acc01456a93b1c76d6198c21e618d07ea8e0"
+      },
+      {
+        "path": "lib/mobileLoop.js",
+        "bytes": 13049,
+        "sha256": "15103a1c5664e3a8d44edd2cb68f01afd6cbfef2919a131ada6dc702cc77e706"
+      },
+      {
+        "path": "lib/mobileNavigation.js",
+        "bytes": 3362,
+        "sha256": "797ddc95ef67dfc569a5edbea85e8ac6adf7c17df1a4f115e64be311b4993ac4"
+      },
+      {
+        "path": "lib/modalManager.js",
+        "bytes": 1627,
+        "sha256": "c49fbe5f7a0ab988e48c126889e2d3809809a46a06545f7443fdb6a678456a13"
+      },
+      {
+        "path": "lib/momentCard.js",
+        "bytes": 7862,
+        "sha256": "7ce4dc30008a2c18ba1f64e508591ad73a1631cda9b692769881de47abca2dd3"
+      },
+      {
+        "path": "lib/offseasonDevelopmentReport.js",
+        "bytes": 3151,
+        "sha256": "488e25176f23854338b9cb045924a4761277b256414975af44ce4f6d3db46ddc"
+      },
+      {
+        "path": "lib/onClockTradeMarketPanel.js",
+        "bytes": 4271,
+        "sha256": "8c64e968e30f4c2ae1b006409b36b1fdf8585b45b2b2c8bf8550de8afeea0f77"
+      },
+      {
+        "path": "lib/operatingStatementPanel.js",
+        "bytes": 1970,
+        "sha256": "2f95686e4a584056162afc1c5be71a4859c6db36d59a9ffdc9ae49de2125986a"
+      },
+      {
+        "path": "lib/partedHairFlow.js",
+        "bytes": 1797,
+        "sha256": "2409713053798c9f1662b1dd60f327421de546dd7831c75e440cac1957c27bcd"
+      },
+      {
+        "path": "lib/physiqueGeometryContract.js",
+        "bytes": 4914,
+        "sha256": "0443cb106556b24429efafb929d3cb564d57db814a860079449ad0a7be9c58ca"
+      },
+      {
+        "path": "lib/playerBody3d.js",
+        "bytes": 16598,
+        "sha256": "7466ce5f3c3b52bece2704836ac98afc756f8a19df6efb2208e12522a5e0f4d5"
+      },
+      {
+        "path": "lib/playerBodyAnimation3d.js",
+        "bytes": 3524,
+        "sha256": "cc8142aaadc9b2e3aa189da176dd7fb694a47023a33c6234bdfa2ea299a77652"
+      },
+      {
+        "path": "lib/playerCapacityStudy.js",
+        "bytes": 1663,
+        "sha256": "fddc1c4a27e97d2a4ac6b049308df6e18d7e68c416e0975f5b0b940988f51307"
+      },
+      {
+        "path": "lib/playerCharacter3d.js",
+        "bytes": 5145,
+        "sha256": "5dc5ffdd3a3afeeb4c035ae4840f19330ebb8e30673ab0aa9c3561b24f0e8bff"
+      },
+      {
+        "path": "lib/playerFootArticulation.js",
+        "bytes": 409,
+        "sha256": "caa5392ebd345f907ccf21afd2fc3676fb9bcc068d39be0d55e956f9d81e590a"
+      },
+      {
+        "path": "lib/playerFootwear.js",
+        "bytes": 605,
+        "sha256": "cb5b1d8e1e7cdfc6225ee0a7b2473b4da756412957e865ae0b7b7a68ef314a9a"
+      },
+      {
+        "path": "lib/playerFrameCard.js",
+        "bytes": 5718,
+        "sha256": "cfcb113335dd66f9092997580252cb305ba33b5260b09687abc1654d79054a1c"
+      },
+      {
+        "path": "lib/playerHand.js",
+        "bytes": 1258,
+        "sha256": "81db12946544426259e00ee1b95dc986ecda92b740202384f163de9167f4aaba"
+      },
+      {
+        "path": "lib/playerHead3d.js",
+        "bytes": 39958,
+        "sha256": "037cf82271a6a451c94393d681f2e87a157919d2ba676386484051ac07bfee58"
+      },
+      {
+        "path": "lib/playerHeadImage.js",
+        "bytes": 1909,
+        "sha256": "2eceb2dd1716da3b35afee167adf2666e565ead1a568225b46f44862bea30caf"
+      },
+      {
+        "path": "lib/playerLimbSweep3d.js",
+        "bytes": 4089,
+        "sha256": "414de23d3ca1c2f00fabbb86084bbd1109b4210551389d0370f8e62336badd04"
+      },
+      {
+        "path": "lib/playerMotion.js",
+        "bytes": 21517,
+        "sha256": "cbb662c1131dc536d1ab67380ad72fa6bc1588b3668ac9db066cbddb3aad29c4"
+      },
+      {
+        "path": "lib/playerPortrait.js",
+        "bytes": 17022,
+        "sha256": "00a37fe7f4a91f3de246be2089c95f2bb065a39b8cb78dd048271157decdd0a1"
+      },
+      {
+        "path": "lib/playerPortraitFace.js",
+        "bytes": 41884,
+        "sha256": "7b5e873f0c3664dba4bf5f98e61f1eb4f23f422943d4259c462c7fb6a98620bc"
+      },
+      {
+        "path": "lib/playerPortraitMotion.js",
+        "bytes": 1655,
+        "sha256": "84dcba83ccb5d48707455bc5a3a58321e5cf7fa3b354aa91e145dc11d4e313a1"
+      },
+      {
+        "path": "lib/playerProfileNarrative.js",
+        "bytes": 9250,
+        "sha256": "79f26831f5ef424359565afc5f343aa5734cf3b0d7526c5e339cc457632cb0cb"
+      },
+      {
+        "path": "lib/playerShareCard.js",
+        "bytes": 4255,
+        "sha256": "6126833cdc6f37e7b53b46faa3d682fd5077c427387fe238562b5f69dbec2e3f"
+      },
+      {
+        "path": "lib/playerSideAppearance.js",
+        "bytes": 10656,
+        "sha256": "a008ec50853bbaa299dad4cd819c3583cd4045c9aae7b5245ba58a473a13cc33"
+      },
+      {
+        "path": "lib/playerSurfaceLighting.js",
+        "bytes": 2308,
+        "sha256": "c4109bbf20afea931981301ec1ed39555f23b11ec737118e354ad08364bac6e1"
+      },
+      {
+        "path": "lib/playerTorsoSurface3d.js",
+        "bytes": 967,
+        "sha256": "d25f313bc7ee9e66bb839855165ea29f0460a70515e087872a814ed33c18b826"
+      },
+      {
+        "path": "lib/playerTrainingKit.js",
+        "bytes": 950,
+        "sha256": "fc6964a225e9cffe45dd26371adbbf26049f0844a4d6d2b88fd80abbd0c05d18"
+      },
+      {
+        "path": "lib/playtestJourney.js",
+        "bytes": 3014,
+        "sha256": "0ee107d230aedf3d286c4a990c728db26849a6be88498eb4a358e77e8a2eecd0"
+      },
+      {
+        "path": "lib/playtestReceipts.js",
+        "bytes": 3737,
+        "sha256": "36d3d89026bd45ddedd11ceb10cb89c100d11b2e97bb6616815e77f5ab2f5bbc"
+      },
+      {
+        "path": "lib/portraitAppearanceContract.js",
+        "bytes": 545,
+        "sha256": "3b044487366fc376cc70c3fd4dab83e648708a50df7e4366f8c6ec8b33e40120"
+      },
+      {
+        "path": "lib/portraitEyeSurface.js",
+        "bytes": 1590,
+        "sha256": "3ab558d2b2c54dc189e767120c9ffbf80e3a63834db06825d18de2585f1d4508"
+      },
+      {
+        "path": "lib/portraitSurfaceLighting.js",
+        "bytes": 8778,
+        "sha256": "ab0b21181db0f2fe8261bc1da54dba373f22aace2afeab4bd68377ad126bd24c"
+      },
+      {
+        "path": "lib/postCommitHydration.js",
+        "bytes": 1209,
+        "sha256": "3c51cb1af34750a6c26b553bc5bcaf80bd7bc8f8e79c4c522567d66f1ca0d03c"
+      },
+      {
+        "path": "lib/predictionPanel.js",
+        "bytes": 4400,
+        "sha256": "cd7a2ec7d0cc0a20fff79a1d5a68209740d3889c3438e631b721d3bf70bc8041"
+      },
+      {
+        "path": "lib/pressRoomPanel.js",
+        "bytes": 2387,
+        "sha256": "7758069b54031c91cf779aa212521878227879103fb271ddb2ff98694eee88fa"
+      },
+      {
+        "path": "lib/profiledLimbSurface.js",
+        "bytes": 2516,
+        "sha256": "3e4901ab1dafc38724354f79447e87c1597ed6a3f5cc882e4d1e94055793a50b"
+      },
+      {
+        "path": "lib/progressionWatch.js",
+        "bytes": 1328,
+        "sha256": "66de0286d2f4ce60b3cc71e0ba79bfa2c3e89875ed961c5a7a06208a9b321939"
+      },
+      {
+        "path": "lib/prospectNarratives.js",
+        "bytes": 3299,
+        "sha256": "58ce67003a8e6203e02c7469e23d437630230d771715209e8c029bb1fd39df99"
+      },
+      {
+        "path": "lib/returnBoundary.js",
+        "bytes": 2005,
+        "sha256": "f654a082f021a7383b75ea216a6eb702a3fb486699bcc9cbfc4c63b2c7977d72"
+      },
+      {
+        "path": "lib/returnDigest.js",
+        "bytes": 5420,
+        "sha256": "c5a6fd99902b0d4b8682d60272a9e16672f05ca17dcdbe5358b683b681f431a6"
+      },
+      {
+        "path": "lib/rewardBeats.js",
+        "bytes": 6197,
+        "sha256": "29a3cdcdf2096d6ea66343402e585b0e861156e4367bdb44dc78ea599d53e5a6"
+      },
+      {
+        "path": "lib/rivalCoachIntel.js",
+        "bytes": 1813,
+        "sha256": "e5d6606c49f48282c612bc60f665074a378bc964d131ce5454fb42cc4b05103c"
+      },
+      {
+        "path": "lib/rivalFrontOfficeCard.js",
+        "bytes": 1022,
+        "sha256": "c89bedb0f04667be1eeb7efc443546b3e0f57ca8c9960a7ba493d9213708f0f6"
+      },
+      {
+        "path": "lib/rosterActions.js",
+        "bytes": 3388,
+        "sha256": "49ce015f9e84324dc5a2e0bf6e15176b9f8ef89ca47f4526775ed78f178f0c66"
+      },
+      {
+        "path": "lib/saveTransfer.js",
+        "bytes": 7976,
+        "sha256": "a4d76e3015966fa3e751a4c8c7b227b5f5d545789d3ad65cb6fa90a2b88e06f2"
+      },
+      {
+        "path": "lib/scoreline.js",
+        "bytes": 58,
+        "sha256": "324bdc81ed2e5d5a74787d6a9c6da6e061987c90e3da3fbb83dae0888ed6e8bc"
+      },
+      {
+        "path": "lib/scoutingEvidence.js",
+        "bytes": 875,
+        "sha256": "d5757a419890409153bea4b270a5a8693353795432b821f2581be93a1b3e26c2"
+      },
+      {
+        "path": "lib/seasonChapters.js",
+        "bytes": 10923,
+        "sha256": "5a4c893e1c573af7addc169b4a37f69f5aa2ece24eaf88784b171810138eb765"
+      },
+      {
+        "path": "lib/seasonEpilogue.js",
+        "bytes": 9184,
+        "sha256": "4fb4b1fb2701dbfe6188c7187320ad71fc17fdda04e48acaeb6b017d53a310f6"
+      },
+      {
+        "path": "lib/seasonReviewTransition.js",
+        "bytes": 181,
+        "sha256": "38f5f9bc44cc96ab4eaa402496433556fc60982a7b7eb02cbf440576ea919053"
+      },
+      {
+        "path": "lib/setupTeamChoice.js",
+        "bytes": 740,
+        "sha256": "f08964583670f1f0464db4d9f3ea727dfd3e84ddd3a82614afcd73e91d3fb4b0"
+      },
+      {
+        "path": "lib/simWatchDirector.js",
+        "bytes": 10510,
+        "sha256": "268b07af6e47e8ca941fda42a9af63565bdd26f6392823c588abbb8aa0e4141b"
+      },
+      {
+        "path": "lib/simWatchDriveChart.js",
+        "bytes": 1868,
+        "sha256": "91ec2394365aacc474a0bd4711deef1765066419a81e97994db429d542567b9d"
+      },
+      {
+        "path": "lib/simWatchPlayback.js",
+        "bytes": 5154,
+        "sha256": "5a96b65db0143cc43909f87fda4998627d797e17e8ddd45ca97b83baec1e3e72"
+      },
+      {
+        "path": "lib/simulationCheckpoints.js",
+        "bytes": 3009,
+        "sha256": "fbf5f892b7a1ad97647852d7a5eefc3d744d6935d4a5d410064598baecdd1c0d"
+      },
+      {
+        "path": "lib/situationalCallsPanel.js",
+        "bytes": 2987,
+        "sha256": "87555439615cb01de9e12811e4211c1332431a3e432d6948bd11ceacf20813a1"
+      },
+      {
+        "path": "lib/spreadPredictions.js",
+        "bytes": 6411,
+        "sha256": "38afd2a2971f5546f8f501fc2aa91d980a2d03787de48239f60057cd76436391"
+      },
+      {
+        "path": "lib/startScenarioContract.js",
+        "bytes": 4119,
+        "sha256": "bffb7997233e7d0b6545e07aa872a410d10eafb5995000a32d254bde24be1a0e"
+      },
+      {
+        "path": "lib/structuredHair.js",
+        "bytes": 2596,
+        "sha256": "3c85c4a000da6182f0eb9b378ab6d54b15c8200fb202224c074ebf29ee3309ea"
+      },
+      {
+        "path": "lib/tabContracts.js",
+        "bytes": 25425,
+        "sha256": "e22d446c0ebd79436f12af7dc6ac92f98ef5bb914c92e596e585c360d5a40113"
+      },
+      {
+        "path": "lib/tabDraft.js",
+        "bytes": 14639,
+        "sha256": "2ad6320e565d51d41348a5c4277491e202ca99f29cbb9be660be1783ab39bc98"
+      },
+      {
+        "path": "lib/tabHistory.js",
+        "bytes": 30520,
+        "sha256": "c30f1084f172440b69e398ba827624187271a9077c09ea44228c9fd75d3a4345"
+      },
+      {
+        "path": "lib/tabHydration.js",
+        "bytes": 3688,
+        "sha256": "3b536b3c40f60cfaf6e6359e9bdd38a837d8977b976cb8a392e3a04d111d6945"
+      },
+      {
+        "path": "lib/tabKeyboardNavigation.js",
+        "bytes": 450,
+        "sha256": "3b52a8498ed6df2cbc9e3763f5fd5f4e5aedb9b24daf7bafad1d9aa85f1eefd2"
+      },
+      {
+        "path": "lib/tabOverview.js",
+        "bytes": 46519,
+        "sha256": "3b59a7201d0dde04c1dd0fb0d6f6a962886b0a6dd4b37c477d7c4660bb92e539"
+      },
+      {
+        "path": "lib/tabRoster.js",
+        "bytes": 5340,
+        "sha256": "a419bcace56ab696dbc4ce522db043fe6730ffd32ac3bcaf082a63d80b26fc82"
+      },
+      {
+        "path": "lib/tabSettings.js",
+        "bytes": 30408,
+        "sha256": "19c3d8a80d9e406cef80b03acc63532dd8b2ad92a6312b9f28c4bdb1ea9b727c"
+      },
+      {
+        "path": "lib/tabStats.js",
+        "bytes": 6298,
+        "sha256": "d57958c0d41ae15cc874ec9051f82362791a9cf6188348e2b0f19e9b5d728dfb"
+      },
+      {
+        "path": "lib/tacticalFilmRoom.js",
+        "bytes": 8462,
+        "sha256": "958b32974b16be7fd29d44e5aa47fc582f3206e0e346ba511e51bc2fc35c86f4"
+      },
+      {
+        "path": "lib/teamCrest.js",
+        "bytes": 3268,
+        "sha256": "f2b54d3d95511979fecab04675144d1cecc7526792af6a835341f4f393a9dbbf"
+      },
+      {
+        "path": "lib/teamDisplay.js",
+        "bytes": 84,
+        "sha256": "70ad2f1bf971d295d5dbb87ca1b88e8a2ab8add99646ba248b15e5758b637c1a"
+      },
+      {
+        "path": "lib/teamRecord.js",
+        "bytes": 986,
+        "sha256": "195e51d35c33c9e13b3091aa0d997065300323cce97bd0ab50f50c6c8b5f8efe"
+      },
+      {
+        "path": "lib/themeBoot.js",
+        "bytes": 621,
+        "sha256": "1ce3622e755413a6361c9f5e57205006b42b0641ccb6b026ea6db986a2181f1d"
+      },
+      {
+        "path": "lib/themeCustomizer.js",
+        "bytes": 5149,
+        "sha256": "f9e237a9cc9e2a0f6af02de6730e873434d3c298cbbec75e707af7898c1a9911"
+      },
+      {
+        "path": "lib/torsoSurface.js",
+        "bytes": 4181,
+        "sha256": "24b504b15d7054096a27b782a2a93310564ac228162d4cff5e606d43a291d0e4"
+      },
+      {
+        "path": "lib/tradeDeadlineFrenzy.js",
+        "bytes": 6768,
+        "sha256": "402785da795bf205b8912e64617cb5e8b6f3b2e12ff579ca80e8c8339aa863ed"
+      },
+      {
+        "path": "lib/tradeWindow.js",
+        "bytes": 483,
+        "sha256": "f54911e2a4c12d37608dac8a36c33a963a47af7e57e8d767be12412529082ff4"
+      },
+      {
+        "path": "lib/transactionLog.js",
+        "bytes": 4437,
+        "sha256": "8c99c8ba32e2b33085e8160231773adead20427e604dd8434d91592b0eb2336c"
+      },
+      {
+        "path": "lib/tutorialCampaign.js",
+        "bytes": 6900,
+        "sha256": "1fa0f449e5ee8c8a7798296db697848d23485fffa6b11ad16aab04276e01d16b"
+      },
+      {
+        "path": "lib/uiIslands.js",
+        "bytes": 4536,
+        "sha256": "0fc2c613bb1d4c41e33bc7ae05831a8c658e2aa3241590a9d361c3ef8f616c7b"
+      },
+      {
+        "path": "lib/weeklyChallenge.js",
+        "bytes": 3720,
+        "sha256": "aa71a2837f109d7c8f235a83568ee1b5a9cc628268eabc3f02c99560309530e8"
+      },
+      {
+        "path": "lib/weeklyChallengeBoard.js",
+        "bytes": 2141,
+        "sha256": "92f121e17932d25d706fed0a43c13f64785c463ceebb6090f24ad66cd4f4dd7d"
+      },
+      {
+        "path": "lib/weeklyChallengePanel.js",
+        "bytes": 6237,
+        "sha256": "f1f1338f54451303a6b3c3a34a25edad5013eaf3e2227858c5a1c86dfeff4cbb"
+      },
+      {
+        "path": "lib/weeklyChallengeScoreContract.js",
+        "bytes": 6256,
+        "sha256": "da6c23c3382e54c6851b957c44b8f5a4930b36c11c5399651360ded3763528d2"
+      },
+      {
+        "path": "lib/weeklyPlanComposer.js",
+        "bytes": 4850,
+        "sha256": "73aba42963db71a004215af8c06da25e8848ffd5d64ef051dd590e3e442575ec"
+      },
+      {
+        "path": "llms.txt",
+        "bytes": 5649,
+        "sha256": "017584a76a2431107d76dbc470ba28510a02d7fa82b6bd0e100241a98f406774"
+      },
+      {
+        "path": "manifest.webmanifest",
+        "bytes": 624,
+        "sha256": "8cc5776d3e707e9f83c86b0ea31ec55d19ce47259b8d2da5467b640d0594b223"
+      },
+      {
+        "path": "media.html",
+        "bytes": 27368,
+        "sha256": "b036c8ef85781ae7f3a3ce54870914328890be54da6c2ad220687495541a0464"
+      },
+      {
+        "path": "og/about.png",
+        "bytes": 53906,
+        "sha256": "27bea889dfcd8cada9e846d0442ec1ae011769b3b081e64610e65761c9a60305"
+      },
+      {
+        "path": "og/challenges.png",
+        "bytes": 53610,
+        "sha256": "b4d7d87ded5d48284f26d57ddad9499573ec83b98354dea940023f4b55d14da7"
+      },
+      {
+        "path": "og/contact.png",
+        "bytes": 47452,
+        "sha256": "306c3f0dd6c1f447aa9264717d1e74dab848cecade30054c86598440cc3d46e4"
+      },
+      {
+        "path": "og/faq.png",
+        "bytes": 58885,
+        "sha256": "355e415f7f3e77553b0789e4608796ab34f20dcfb35a7059b3a5e5042d6d154a"
+      },
+      {
+        "path": "og/features.png",
+        "bytes": 50625,
+        "sha256": "d4a410719d6a92b2f754691e1daa927c6b8cb0dbfe943c9b27a56aa926b15630"
+      },
+      {
+        "path": "og/guides.png",
+        "bytes": 46761,
+        "sha256": "4207fd0c3ce16ddda18c4609ff74e9921f5ed2342931b932ce684ce7a80d0024"
+      },
+      {
+        "path": "og/help.png",
+        "bytes": 46180,
+        "sha256": "2b35a84520f67175d8f87c1f0217c62e5f808020638d1686cfdb9189a7965f1e"
+      },
+      {
+        "path": "og/index.png",
+        "bytes": 58337,
+        "sha256": "bb091c6779b6afa649cad9a7027105b2b55dcc0e026957e07b83fd3745e0e86b"
+      },
+      {
+        "path": "og/media.png",
+        "bytes": 45759,
+        "sha256": "2c7fd27410f65f6f34b3b8a8525a71e71f261b8f2c88393d23ea80404c17c8a0"
+      },
+      {
+        "path": "og/privacy.png",
+        "bytes": 57945,
+        "sha256": "9f7c92356d62738dc6e70f52f14fcb432bb318daae738af4af9d2e2898380d4b"
+      },
+      {
+        "path": "og/simulation.png",
+        "bytes": 59765,
+        "sha256": "1f90dfdda486b6942e95cbf80038ba475ebd81258e2dce1a195ae645c89739c0"
+      },
+      {
+        "path": "og/stats.png",
+        "bytes": 46960,
+        "sha256": "ac9d5293985b7f94f793edff5ce9952ee550f356cd4c96badebf3cbfc1b27a03"
+      },
+      {
+        "path": "og/status-archive.png",
+        "bytes": 40899,
+        "sha256": "b1bc1c5190922ebfdb0ef49ab0e3e2d91169da2eadf8e885df8d37d58911cf78"
+      },
+      {
+        "path": "og/status.png",
+        "bytes": 52090,
+        "sha256": "ffc13de82a53503d91552f3a9bae1556a2b79ce4d7b3c73f9fb405c8f69cd293"
+      },
+      {
+        "path": "og/terms.png",
+        "bytes": 45864,
+        "sha256": "2edbf8ef308dd4f82976c51a2d31f4c25ef3f52992674fcedc89d488b8bfe5e1"
+      },
+      {
+        "path": "precache-manifest.json",
+        "bytes": 31606,
+        "sha256": "f99d9ff7e31b39780f61c88cdcfbdf1213add91dffc28004788b336fe2e7e8fe"
+      },
+      {
+        "path": "privacy.html",
+        "bytes": 17086,
+        "sha256": "886cd91e12d6de0be62ca31a6510327b5dbfadce8148f2ab39625d1d0c44e56a"
+      },
+      {
+        "path": "public-identity.json",
+        "bytes": 584,
+        "sha256": "39a81c7ebeead641bc7aeef0087798797a6f2a960f99eb8ba0e1c29db299ac3e"
+      },
+      {
+        "path": "public/lib/appearancePalette.js",
+        "bytes": 1946,
+        "sha256": "09117ba2f9da89394eba85609b96cb455d636e27bbb1a317f25bbc8d21a2a6d3"
+      },
+      {
+        "path": "public/lib/challengeCodes.js",
+        "bytes": 2778,
+        "sha256": "441601860c4dcd2e42e97885c978a0cdf295b9d64e0adbcfaa5a50713a35fb15"
+      },
+      {
+        "path": "public/lib/deadlinePracticeContract.js",
+        "bytes": 1324,
+        "sha256": "e72f65048afd2763f81122c942c8749e82e73ad05b4b8bc67637a72e7a609bc8"
+      },
+      {
+        "path": "public/lib/gameOutcome.js",
+        "bytes": 1081,
+        "sha256": "0e0cded2ad735de449bbdc7e209f217ee97acb45a42bfca0790b3f3bcc7a4d29"
+      },
+      {
+        "path": "public/lib/gamePlanDepth.js",
+        "bytes": 2926,
+        "sha256": "6d05a487ea6c0d0cb618e098370cc1e0c4056c36fbad5da6ddbc7799f221f230"
+      },
+      {
+        "path": "public/lib/gameplayNavigation.js",
+        "bytes": 2055,
+        "sha256": "3ba017508222c4a42e216c09347a2dcb4d2d70431578db3f51048caec523fce7"
+      },
+      {
+        "path": "public/lib/physiqueGeometryContract.js",
+        "bytes": 4914,
+        "sha256": "0443cb106556b24429efafb929d3cb564d57db814a860079449ad0a7be9c58ca"
+      },
+      {
+        "path": "public/lib/playerSurfaceLighting.js",
+        "bytes": 2308,
+        "sha256": "c4109bbf20afea931981301ec1ed39555f23b11ec737118e354ad08364bac6e1"
+      },
+      {
+        "path": "public/lib/portraitAppearanceContract.js",
+        "bytes": 545,
+        "sha256": "3b044487366fc376cc70c3fd4dab83e648708a50df7e4366f8c6ec8b33e40120"
+      },
+      {
+        "path": "public/lib/startScenarioContract.js",
+        "bytes": 4119,
+        "sha256": "bffb7997233e7d0b6545e07aa872a410d10eafb5995000a32d254bde24be1a0e"
+      },
+      {
+        "path": "public/lib/tacticalFilmRoom.js",
+        "bytes": 8462,
+        "sha256": "958b32974b16be7fd29d44e5aa47fc582f3206e0e346ba511e51bc2fc35c86f4"
+      },
+      {
+        "path": "public/lib/teamRecord.js",
+        "bytes": 986,
+        "sha256": "195e51d35c33c9e13b3091aa0d997065300323cce97bd0ab50f50c6c8b5f8efe"
+      },
+      {
+        "path": "public/lib/tradeWindow.js",
+        "bytes": 483,
+        "sha256": "f54911e2a4c12d37608dac8a36c33a963a47af7e57e8d767be12412529082ff4"
+      },
+      {
+        "path": "robots.txt",
+        "bytes": 80,
+        "sha256": "d129cfd34a4621cf972482cd0164f3dae6efe89688a6c243cfc3dd5c5b313019"
+      },
+      {
+        "path": "schemas/co-gm-briefing-1.0.schema.json",
+        "bytes": 5046,
+        "sha256": "67c658714153beade5151863aa1a179ab3d3e1945711d92fdc5c72899d3b55fc"
+      },
+      {
+        "path": "schemas/co-gm-proposal-1.0.schema.json",
+        "bytes": 1033,
+        "sha256": "9dd9663424999c24409642cd027f46c2d9f239652301efc4a23755b6844b2136"
+      },
+      {
+        "path": "setup.js",
+        "bytes": 24112,
+        "sha256": "faada1ce8721eb9fb163e77903b9e7bb2f288109c78c8b662b36f6dbe9a8310d"
+      },
+      {
+        "path": "showcase-league.json",
+        "bytes": 1352,
+        "sha256": "afd3a761cf7f51d288de04ac498c3dbc46e808a5e11fde41ff02329d37cbd77e"
+      },
+      {
+        "path": "simulation.html",
+        "bytes": 15715,
+        "sha256": "30d78f89fca540edefaee61ef6fe1c00c751069aa9449cc36ab64d2d5e6661d8"
+      },
+      {
+        "path": "site.8c62c176fb.css",
+        "bytes": 14949,
+        "sha256": "8c62c176fbb788a4ea7e1635bd421ca44622096076ea7cd408abc6b9efaaa26f"
+      },
+      {
+        "path": "site.css",
+        "bytes": 14949,
+        "sha256": "8c62c176fbb788a4ea7e1635bd421ca44622096076ea7cd408abc6b9efaaa26f"
+      },
+      {
+        "path": "sitemap.xml",
+        "bytes": 1446,
+        "sha256": "4d11831d5ee7e7503b7a7e913fe6aaf3fc292603dbd81896a908f024421db1a5"
+      },
+      {
+        "path": "src/adapters/persistence/browserSaveStore.js",
+        "bytes": 4140,
+        "sha256": "60d1d163e4d9bc315843e3ceb75dc7ab6da4964efb00263135d0597519dce817"
+      },
+      {
+        "path": "src/adapters/persistence/hybridSaveStore.js",
+        "bytes": 7037,
+        "sha256": "f7083c8404fc8ec725be50762b46f99e87982d28f2790cfc6b383a0cd63034d0"
+      },
+      {
+        "path": "src/adapters/persistence/jsonLayouts.js",
+        "bytes": 1652,
+        "sha256": "e188294bc78e2bc0d89a8d036f57e5c902b468611410e93ad96d3e70c19f131b"
+      },
+      {
+        "path": "src/adapters/persistence/rewindRetention.js",
+        "bytes": 1245,
+        "sha256": "56b133009dfc049ddfa664b9bc32a9b73e3317874b35ed5bbd6827f1a8423e86"
+      },
+      {
+        "path": "src/adapters/persistence/saveStoreShared.js",
+        "bytes": 3282,
+        "sha256": "c8c047bd339a8f0b7d1bc4ef28b3544d9116ae438c62abbf77d60c60f6da2b04"
+      },
+      {
+        "path": "src/adapters/persistence/snapshotCodec.js",
+        "bytes": 2010,
+        "sha256": "83a13a5776a9ea75b74e72ca025027eb2814804621433a59b8bf766e5f34f395"
+      },
+      {
+        "path": "src/app/api/localApiRuntime.js",
+        "bytes": 50478,
+        "sha256": "36bf738b2146372e712e1b58310a96c59e47ac3f116bf59cd2712ca5cc723818"
+      },
+      {
+        "path": "src/config.js",
+        "bytes": 7065,
+        "sha256": "ade06c1d3dee9f2d3fadc21d5284906984d61638fd6a136f6118fe22f5c3dea9"
+      },
+      {
+        "path": "src/config/leagueSetup.js",
+        "bytes": 12076,
+        "sha256": "b2189e18e4063c33fa35d161bae869ac072806a80a136e37a6ffaf5ba8c64911"
+      },
+      {
+        "path": "src/data/nflElevationSalary.js",
+        "bytes": 1637,
+        "sha256": "f9103a896108dbca2eed3f94cb920e5a98e11cde4e252e1e040eec00ca2b2c76"
+      },
+      {
+        "path": "src/data/nflEliteDensityBaseline.js",
+        "bytes": 992,
+        "sha256": "faddd636c78ffb105ef16e35617dd4ae9f4d80ce1f46ac6f87caae19d2984ca3"
+      },
+      {
+        "path": "src/data/nflPostseasonSalary.js",
+        "bytes": 1523,
+        "sha256": "e0013c6bc398e3927f69ec77b068524fe41bd36e8cd47ba15ddfd8a35b18cc52"
+      },
+      {
+        "path": "src/data/nflPracticeSalary.js",
+        "bytes": 741,
+        "sha256": "7096aec68003f86256e2ec6d4679fd1e6f70a8b7b70bb5cc66c6a20baa9c6f80"
+      },
+      {
+        "path": "src/data/nflSalaryCap.js",
+        "bytes": 1883,
+        "sha256": "a111ba9f7eaadd958c16da8f34ce1e727e8f8bb6322926c7f20830831c313db9"
+      },
+      {
+        "path": "src/data/nflSalaryMinimum.js",
+        "bytes": 864,
+        "sha256": "adf143c03df2c66d0df78c8af9b05920afb1fdf2802d25493ed083482ad24922"
+      },
+      {
+        "path": "src/data/playerDemographicBaseline.js",
+        "bytes": 1477,
+        "sha256": "ab00cc5969560af66cce8022c21c91e0fe4bc9b9b54ca13df6933956b4c5670b"
+      },
+      {
+        "path": "src/data/playerFamilyHeritage.js",
+        "bytes": 5708,
+        "sha256": "210b652155af1d3c1688cdb250ac3741b18ed1c6db13d9717bdd1d2ebd8f329e"
+      },
+      {
+        "path": "src/domain/activeInactiveHistory.js",
+        "bytes": 4306,
+        "sha256": "74eb1eb09e2e3274885615eedc3ba5bbac8eababcc0c07bce6ce4b370565b301"
+      },
+      {
+        "path": "src/domain/admittedInjuryContinuation.js",
+        "bytes": 5390,
+        "sha256": "39658ceb523855de29dcb1595a409b9bf455d2986f5effb8c2a498d9d6b7468f"
+      },
+      {
+        "path": "src/domain/admittedInjuryPayroll.js",
+        "bytes": 8669,
+        "sha256": "5b86bb1ba076288eb886ff0166b8a30cf35eeae5d6dce941f3d544dab6541eb6"
+      },
+      {
+        "path": "src/domain/admittedPostseasonRecovery.js",
+        "bytes": 3136,
+        "sha256": "02494ff1aa45bbf6088b0efd78e0327c544874af83e120135995a079ba88650c"
+      },
+      {
+        "path": "src/domain/annualElevationInjuryResolution.js",
+        "bytes": 5637,
+        "sha256": "a575728989ab76f8f7da2a3cbeda6dfbd76eee2f45273a169c7bdab91f8bd329"
+      },
+      {
+        "path": "src/domain/attributeCategories.js",
+        "bytes": 3715,
+        "sha256": "172131d5e26bae5c6c4f88a83fdc2947accd00faff05b64c491f45895262aa37"
+      },
+      {
+        "path": "src/domain/bodyProgram.js",
+        "bytes": 2029,
+        "sha256": "0fa1e3b177f676d077692036708d5118d23d6428351826cc69c0de3bd8736a08"
+      },
+      {
+        "path": "src/domain/capCarryover.js",
+        "bytes": 245,
+        "sha256": "44ea33ebcc15203f187150aa9437a1df346bb8949948a92450ddd1fee5b07e2b"
+      },
+      {
+        "path": "src/domain/contracts.js",
+        "bytes": 7962,
+        "sha256": "f4198a69b85aed6bcfd7afd9fe7303f151d37df5ec6ae3d505555e3e92a60188"
+      },
+      {
+        "path": "src/domain/developmentEnvironment.js",
+        "bytes": 2636,
+        "sha256": "4d54bc450cdf6e60f79b911c7032bc8291d91bd4e01f4972dc883049a64cc573"
+      },
+      {
+        "path": "src/domain/draftCohort.js",
+        "bytes": 686,
+        "sha256": "542eb7ec59dff7db252f7719aaf576cc6c06e563b6de2bd238a9e207d825f3b7"
+      },
+      {
+        "path": "src/domain/earnedPracticeCap.js",
+        "bytes": 878,
+        "sha256": "5aa4acac736077278e0b3bcd26c94367a5698c74af4f3eeb3d2015c4c29e7647"
+      },
+      {
+        "path": "src/domain/elevationInjuryPay.js",
+        "bytes": 12125,
+        "sha256": "83cf016d5ef6dc88628bffec6e40dc0dc1f69753d56ba7be39450b3fb0f8ddfb"
+      },
+      {
+        "path": "src/domain/facilityInvestment.js",
+        "bytes": 4514,
+        "sha256": "72e3b1fc5f87082d375aceaa4fb47ab749281938d396ee49b20e99ae616e7d8f"
+      },
+      {
+        "path": "src/domain/footballGameReference.js",
+        "bytes": 948,
+        "sha256": "399fe238acaa3518856e74d4d96223bbecb7ed1bef4af5562a17d89e5dc264a7"
+      },
+      {
+        "path": "src/domain/injuryClaimNegotiation.js",
+        "bytes": 3517,
+        "sha256": "a17bcfda335b324c5771e32a0b9c946ed73e858b534b2604d5183e1cd0995acb"
+      },
+      {
+        "path": "src/domain/injurySalaryClaims.js",
+        "bytes": 6106,
+        "sha256": "97b432fb5aa3094369e431628d43511f0cd77f512fa722ef6104a81ef036dd70"
+      },
+      {
+        "path": "src/domain/leagueIdentity.js",
+        "bytes": 1136,
+        "sha256": "b712d702a8eca6d5bac66fe75b3bf11d550c930dcd99ab3499d41785574e1f48"
+      },
+      {
+        "path": "src/domain/livingPotential.js",
+        "bytes": 3266,
+        "sha256": "27c0e940857f8127e3d546dd2004da630ca2579cfd0cd3f065f10ea531d92a7a"
+      },
+      {
+        "path": "src/domain/offseasonMedicalCalendar.js",
+        "bytes": 4048,
+        "sha256": "8ed9858490b7d6ee9a1c0ef4a894579f6c83e8ebbeba2cc037445c0186a4b3d0"
+      },
+      {
+        "path": "src/domain/operatingStatement.js",
+        "bytes": 1575,
+        "sha256": "978821b802230f236b273ff86b0244990fdc0029ad36a4d0497f0d3651e19a27"
+      },
+      {
+        "path": "src/domain/ownerEconomy.js",
+        "bytes": 2938,
+        "sha256": "858b8186327c46e72a4b1dcdb8cf71db9c8c5cccbf6600eb3baa4ae215085174"
+      },
+      {
+        "path": "src/domain/pensionService.js",
+        "bytes": 10026,
+        "sha256": "e7abdb21a4e7a642fbcdc9ceebc707cc2241e450844a763677f6f94ed739de5a"
+      },
+      {
+        "path": "src/domain/physicalProfile.js",
+        "bytes": 4802,
+        "sha256": "a1b10d3c19ad3a9d5bc422210223d20b7147690c638bc5f4edcee00a23b7855e"
+      },
+      {
+        "path": "src/domain/playerDemographicModel.js",
+        "bytes": 3400,
+        "sha256": "ec5a1a6dbfbb564be152e3e9a1d83dc5e069a6aab22b592276c0023907d980d8"
+      },
+      {
+        "path": "src/domain/playerFactory.js",
+        "bytes": 10282,
+        "sha256": "ad2774297f255ce3a5b84d35e1af280dc9d02af60f43cb68333c4f56b4c07c09"
+      },
+      {
+        "path": "src/domain/playerFamilyIdentity.js",
+        "bytes": 2233,
+        "sha256": "11e5fdd413b5694583337d97ace738e18bb714001033da7252bf0bf7a4c66a82"
+      },
+      {
+        "path": "src/domain/playerIdentity.js",
+        "bytes": 16891,
+        "sha256": "9fa1ad56003873b026987e55268a4c5551b12e7fc2da6b83fcd06f1d40510d90"
+      },
+      {
+        "path": "src/domain/playerMeasurements.js",
+        "bytes": 7181,
+        "sha256": "1ec02c02b6b1ef663a2831d88f35184c0925bb71e84d99ff84f8f26c4437c7a9"
+      },
+      {
+        "path": "src/domain/playerService.js",
+        "bytes": 5492,
+        "sha256": "eac25e75c7d2b7c69afaee3b4d7a72067e3240cf7b9e19c1f1b013159480f64d"
+      },
+      {
+        "path": "src/domain/playerVisualIdentity.js",
+        "bytes": 7964,
+        "sha256": "680623b7cac167aac6795a2ba4545eb828037441257781b95cab608dc462ff28"
+      },
+      {
+        "path": "src/domain/playerWorkouts.js",
+        "bytes": 1912,
+        "sha256": "0191e457b43b2d6cafd041f2a4f6909fd0b9716850d5b743e90ebe548efc67b2"
+      },
+      {
+        "path": "src/domain/playingStyle.js",
+        "bytes": 2892,
+        "sha256": "34be44b5e866ecab31dc54448d96358955e41af377748a2a76c10d783fb2f8f1"
+      },
+      {
+        "path": "src/domain/postseasonMedicalClock.js",
+        "bytes": 8488,
+        "sha256": "daeeb73667e4f2b10e286a59444d7a30ffb675cd96f5a6b14b7c18b3d5569bbe"
+      },
+      {
+        "path": "src/domain/potentialReversion.js",
+        "bytes": 1711,
+        "sha256": "99fbda4c63f08ac8f7c4d0fa0361ade1650cfb89b75bedbc27e9fbf911e90369"
+      },
+      {
+        "path": "src/domain/practiceContractTerm.js",
+        "bytes": 3353,
+        "sha256": "c3b78d2887b7cf58e27b69ce2a04d51a9cb4db134e1fd6f4811009c38dac8c3d"
+      },
+      {
+        "path": "src/domain/practiceContracts.js",
+        "bytes": 5676,
+        "sha256": "ae58c65d093f9ef1a6537296c5acb89c85738de9157021e635c7cd9577e59ac9"
+      },
+      {
+        "path": "src/domain/practiceSquadEligibility.js",
+        "bytes": 1850,
+        "sha256": "2c8c7b12f6f4ba773614ee4098987c605a95b1f35587e1c2d341bff3931d4ece"
+      },
+      {
+        "path": "src/domain/preRolloverMedicalCalendar.js",
+        "bytes": 4184,
+        "sha256": "ce53b8a9fa46791ce153f44cdd611a8f25653fadfdeb5485842ae9f534db5726"
+      },
+      {
+        "path": "src/domain/ratings.js",
+        "bytes": 6175,
+        "sha256": "0ac707fd7bef2884d8210104fd0172182d210786bc546d554ba60495d2df14fa"
+      },
+      {
+        "path": "src/domain/regularInjuryAccrual.js",
+        "bytes": 3401,
+        "sha256": "a7cfffbaf2b1e4b2d1964573334cec84a15d439cb3a39f9830f20fe4227056e4"
+      },
+      {
+        "path": "src/domain/regularMedicalRecovery.js",
+        "bytes": 1266,
+        "sha256": "70cca51425fc7abe2601cadd72a20f05397d6e7fd8583b94cff83905bc78b952"
+      },
+      {
+        "path": "src/domain/reserveLists.js",
+        "bytes": 11069,
+        "sha256": "4738838be99be2747e6cc54ebff2e3959f2ed2b07be3e29a73605ed1a2615329"
+      },
+      {
+        "path": "src/domain/seasonStreak.js",
+        "bytes": 243,
+        "sha256": "165e75fd809a2362d7292f3541608331527d9246742276f36a9c533f3ed95b46"
+      },
+      {
+        "path": "src/domain/standardElevations.js",
+        "bytes": 14291,
+        "sha256": "758749fcf87c5d414369f21bce53d6658a20759f5b46015d1fceadb27a57749b"
+      },
+      {
+        "path": "src/domain/talentDistribution.js",
+        "bytes": 2217,
+        "sha256": "86a6fd4ec5fba4e4ddcf79904a64c1b084bab05f9e3fb3f14a008332018909d9"
+      },
+      {
+        "path": "src/domain/teamFactory.js",
+        "bytes": 8911,
+        "sha256": "048a1a611eec239218ae07879c29bb26b6c66413cef8b68c1f2136257a6be2c7"
+      },
+      {
+        "path": "src/domain/teamLabel.js",
+        "bytes": 88,
+        "sha256": "3ad4241a1b5c64060c4888a2dc9106b5d6d5aaf4608aedae6fd44d373df587c4"
+      },
+      {
+        "path": "src/domain/ticketDemand.js",
+        "bytes": 1656,
+        "sha256": "a201d756f98ecee00127af4a6515049d63d0b36d1888c6ff9365149ab1ff99c6"
+      },
+      {
+        "path": "src/domain/undraftedFreeAgency.js",
+        "bytes": 1973,
+        "sha256": "59b58410b8e5960b7556df6225e7f7c4534f5d7615b8d63efcd71f946716092a"
+      },
+      {
+        "path": "src/engine/adaptiveDifficulty.js",
+        "bytes": 1857,
+        "sha256": "e0762d2b55da6f7d65aae67c51811d0be111df65b7d275e33936bb95bc527a7b"
+      },
+      {
+        "path": "src/engine/aiTeamStrategy.js",
+        "bytes": 6446,
+        "sha256": "f78962d1c481961c53724bf4c05af616d7deb606d4de60b376575b3a6ba54e7e"
+      },
+      {
+        "path": "src/engine/architectFocusReview.js",
+        "bytes": 2228,
+        "sha256": "dd025118b081f92a2bced1150cba50e1ca0aabdd0fb4876bf5506a3df4a65a85"
+      },
+      {
+        "path": "src/engine/architectMasteryPortfolio.js",
+        "bytes": 5218,
+        "sha256": "736e51662da0e6b22431f70f134d947e1d25a352a371d46ea18dec1882a8e44f"
+      },
+      {
+        "path": "src/engine/architectThesis.js",
+        "bytes": 4618,
+        "sha256": "1ccfb84eba567865270e69963564fef80c82b26aaa7ff04562a0801bf2113e8b"
+      },
+      {
+        "path": "src/engine/beatReporter.js",
+        "bytes": 8250,
+        "sha256": "d3ba4d79745a6014a921eb71bfd1b4264d3c556459b71000bf6e76cd2b90f415"
+      },
+      {
+        "path": "src/engine/capAlerts.js",
+        "bytes": 2221,
+        "sha256": "e2f64e30d31a6dca63a77996f675fa117c041ab96878f703722f1747f2a00db7"
+      },
+      {
+        "path": "src/engine/capCompliance.js",
+        "bytes": 6745,
+        "sha256": "fd86f5a733784d2daa83a3d71787a645ead5007ca325ee1382562a819fdac647"
+      },
+      {
+        "path": "src/engine/coachingMarket.js",
+        "bytes": 7273,
+        "sha256": "7dc0b27f8d07154a94b0e3b443bad58e3d6e7e6d4b6cda7c2e3c86c89dff9ee7"
+      },
+      {
+        "path": "src/engine/coachingTree.js",
+        "bytes": 4298,
+        "sha256": "b04c99a32c02d0651a171e7ff08f7a30105b7cf756a6f9e65679d9cd1a584e47"
+      },
+      {
+        "path": "src/engine/continuityLedger.js",
+        "bytes": 3856,
+        "sha256": "4fb07f5e43f72f8189ea91f0f7aced64531735b614e61a6230ce5b79adbccd77"
+      },
+      {
+        "path": "src/engine/cpuDraftScouting.js",
+        "bytes": 2446,
+        "sha256": "af7969b54931ab8cfcc89addd5018d21b433e9426dd8fb6e010af608f0c4276b"
+      },
+      {
+        "path": "src/engine/cpuStandardElevations.js",
+        "bytes": 2501,
+        "sha256": "24aa2969094102e9cf2ebad48a9f5875d35d33fbca926e3c64f91bb0cecfacd2"
+      },
+      {
+        "path": "src/engine/cpuTradeMarket.js",
+        "bytes": 3039,
+        "sha256": "3c80c013295b8e2110b374ce5e19bbde624f82221efaa2fe0fc632de1bd9b93c"
+      },
+      {
+        "path": "src/engine/depthChartUsage.js",
+        "bytes": 5062,
+        "sha256": "bbc0cc1c3118d1faf01ad888d7d9e1ac9038ca2a342043bfc3c0f71b8fa0f3eb"
+      },
+      {
+        "path": "src/engine/draftCombine.js",
+        "bytes": 2693,
+        "sha256": "f9410c9f5026b68f9d598b3605a84bc6b147ae98a52f13de88a85e4b146df1e1"
+      },
+      {
+        "path": "src/engine/facilityMarket.js",
+        "bytes": 4409,
+        "sha256": "86eecc8ff03c375cfbb27162a6e37cc4d7f2c8dbbb9780cb03671f92dea516d9"
+      },
+      {
+        "path": "src/engine/fanSentiment.js",
+        "bytes": 1529,
+        "sha256": "23ec99d2dda5bca16a6dbf8dacdc611d9b8889d2e77be575bff3edde2833cf50"
+      },
+      {
+        "path": "src/engine/gameDayRoster.js",
+        "bytes": 4696,
+        "sha256": "b68a9d241415584a1a3ed9d5c52f37d72e57adc294234c9d1cfbf6e975ace313"
+      },
+      {
+        "path": "src/engine/gamePlanDepth.js",
+        "bytes": 1207,
+        "sha256": "f594b909520ed55e08f444b608a5d9a2ee95a864329f8bc5055eda48e894f962"
+      },
+      {
+        "path": "src/engine/gameSimulator.js",
+        "bytes": 38672,
+        "sha256": "33bd7aef9e462a26699baac92a77f090d7dddd6963bd88e659153a54dc6237d0"
+      },
+      {
+        "path": "src/engine/gmArchetype.js",
+        "bytes": 1674,
+        "sha256": "47c1cec996e4fe6ea5ca04d6671f5d2f12783984ab7b41100ba699dfb4ab4a71"
+      },
+      {
+        "path": "src/engine/gmCareer.js",
+        "bytes": 13798,
+        "sha256": "15b86ce54803934e061a6d2890b138b310109daeaaa1fb93801888e901ad4953"
+      },
+      {
+        "path": "src/engine/gmDecisionAuthority.js",
+        "bytes": 12497,
+        "sha256": "035840f5350b0e362d9b46ccffdea77656d202248d95c4b64e0f057b83750c81"
+      },
+      {
+        "path": "src/engine/gmDecisionConsequences.js",
+        "bytes": 14292,
+        "sha256": "c6d3515674c2912b949d85912281068c75f14f38c939e317a23cfaed226c90c4"
+      },
+      {
+        "path": "src/engine/gmLegacyScore.js",
+        "bytes": 10161,
+        "sha256": "242932c7ad4ca7a80735c78592056ca335d168657b129479f09285e15dd7d059"
+      },
+      {
+        "path": "src/engine/injurySystem.js",
+        "bytes": 5261,
+        "sha256": "1c63883d75b5d4fb1d22f6a2d57a0a8c1f8e92a8ad8db8462dc399e813a622ac"
+      },
+      {
+        "path": "src/engine/matchupEdge.js",
+        "bytes": 1284,
+        "sha256": "e22c0ed47df22ca85ede00171a1e5cd1b6783459fafc71aab58e4cc6cea6f293"
+      },
+      {
+        "path": "src/engine/narrativeEvents.js",
+        "bytes": 6607,
+        "sha256": "42e2f8ab66f1051bea7e2234f981bbf3fc900b9ef52ae28cee6a7bb8aaf4ee85"
+      },
+      {
+        "path": "src/engine/newsVoice.js",
+        "bytes": 2379,
+        "sha256": "63ecd3141a35da70611bc51d9670dff8348b8dccdb88c777bfc6586de3c4ff87"
+      },
+      {
+        "path": "src/engine/offseasonDevelopmentReport.js",
+        "bytes": 2105,
+        "sha256": "d0dc4036bd370a625372bd098df237f2c97748c255b24980ea31bb7773fd9980"
+      },
+      {
+        "path": "src/engine/offseasonSimulator.js",
+        "bytes": 18597,
+        "sha256": "2309d78623f1bd4490a2b3ae845103e2771035e6afcec2b07d561888d2e4ce47"
+      },
+      {
+        "path": "src/engine/onClockTradeMarket.js",
+        "bytes": 2994,
+        "sha256": "9950d05d365794128244315005f031f2849ba6c5001cd8cfb26b9d00fb56e78f"
+      },
+      {
+        "path": "src/engine/overtime.js",
+        "bytes": 727,
+        "sha256": "59eb56d23ac0e992989c589556e75d8ebc29399533d9d5ceec661cbb3bd7f908"
+      },
+      {
+        "path": "src/engine/ownerConfidence.js",
+        "bytes": 3730,
+        "sha256": "e8742b126f250382e8ffcc905a20bca523f620eb6a1a8584c302e5ab81cea1c1"
+      },
+      {
+        "path": "src/engine/playCalling.js",
+        "bytes": 925,
+        "sha256": "cd004e06f5600b62e65a77f11c5baa268bf3853f054978b7aaef8784aa14c419"
+      },
+      {
+        "path": "src/engine/playerAgentAI.js",
+        "bytes": 4639,
+        "sha256": "d188d9b951c4d85a03e6c789892cc65fb532233a17451312ce19e2d375ca4662"
+      },
+      {
+        "path": "src/engine/playerComparables.js",
+        "bytes": 1390,
+        "sha256": "e8e30cb1b57c32bc513ca3ed371f3987d3cb946ab6b137a691112079a8b21e19"
+      },
+      {
+        "path": "src/engine/pressConference.js",
+        "bytes": 9413,
+        "sha256": "e3eb00cdc6439a83ff6a8ea4382f47280026e28eea4c6b5908c807de88ce0fc9"
+      },
+      {
+        "path": "src/engine/pressRoom.js",
+        "bytes": 7884,
+        "sha256": "104142000ca62fdd2dbf999c08afd7d91fc75c26c39700c77c6b47574a994940"
+      },
+      {
+        "path": "src/engine/rivalFrontOffice.js",
+        "bytes": 575,
+        "sha256": "83ca4066d3e947225f96d227831c914b70fbd4434eb2aa01eec916e6a5919d17"
+      },
+      {
+        "path": "src/engine/rivalGmPersona.js",
+        "bytes": 2811,
+        "sha256": "52feb7f0b6d8b54188a1b2e9da665a01868baeb433261ef89c2de53d5b97ce78"
+      },
+      {
+        "path": "src/engine/rivalTradeOffers.js",
+        "bytes": 9277,
+        "sha256": "5d04fe6c12fd9d5685e3ad71539a6ca139edded1dadfea85597bec8b65d3fc90"
+      },
+      {
+        "path": "src/engine/rivalryDNA.js",
+        "bytes": 1903,
+        "sha256": "6833b353563897cd0dbbbf8e7d7184c2aca53da79a2fc6e156a5ba066604c1ad"
+      },
+      {
+        "path": "src/engine/schedule.js",
+        "bytes": 6317,
+        "sha256": "044634d3f31da92b0b4b45993346d51334c513d318bdeeff8a6ef198a600e6fd"
+      },
+      {
+        "path": "src/engine/seasonLuck.js",
+        "bytes": 2326,
+        "sha256": "a17bd96faba4f9662dca22c73862a7b882ba077faf38a835976f11a85b784625"
+      },
+      {
+        "path": "src/engine/seasonSimulator.js",
+        "bytes": 6909,
+        "sha256": "86fc7ee87f533101be6713b9115ca777bcf9b4d3862158353d640388710c6d0f"
+      },
+      {
+        "path": "src/engine/situationalCalls.js",
+        "bytes": 1159,
+        "sha256": "629b4a1e7bf47f7cb81b7d1cba8562516d84e410cd9ab5fd43647cf023525786"
+      },
+      {
+        "path": "src/engine/speedrunChallenge.js",
+        "bytes": 1258,
+        "sha256": "845b51f0c38357147a5971972320b67abc69393a5ac1bcfc9e2c80852e1065ab"
+      },
+      {
+        "path": "src/engine/staffGeneration.js",
+        "bytes": 215,
+        "sha256": "21ef26ed67f3c2a256618be27990bf93cc9218cc9c4840053c1f503db183705d"
+      },
+      {
+        "path": "src/engine/standings.js",
+        "bytes": 1764,
+        "sha256": "21839842181f19dccc8a6cee972bd30ecd4c50c3f6a1529b56bde68c96537c9b"
+      },
+      {
+        "path": "src/engine/timeCapsule.js",
+        "bytes": 6612,
+        "sha256": "42a77822f490b36bc192a1504c5cc65552310b6b8a1cbf1a2bea71807510f1fe"
+      },
+      {
+        "path": "src/engine/veteranMentorship.js",
+        "bytes": 8261,
+        "sha256": "45f5d898c15a51b9fc8690ade060db535c3d20f5eba21e1a95923f63cc73763a"
+      },
+      {
+        "path": "src/engine/weeklySimulator.js",
+        "bytes": 1934,
+        "sha256": "3119f6bec91a30157dff582665a6ff9010f228147dbd4bc727b9fec25b4a00c0"
+      },
+      {
+        "path": "src/engine/whatIfReplay.js",
+        "bytes": 2481,
+        "sha256": "7b1b49b3c7d8ba0cee71a85bf349c9475be7243fcd5827cbe0dbdd65b0448285"
+      },
+      {
+        "path": "src/runtime/GameSession.js",
+        "bytes": 222942,
+        "sha256": "8047d3f6856e1cb6b6bcb6ebef93b6de0f199f8ef6bb54051fd7ae0296090d72"
+      },
+      {
+        "path": "src/runtime/advanceWeekCommand.js",
+        "bytes": 4833,
+        "sha256": "321b05c5389c1addfa1d0103a07ef9346993589cb0b5343575cca7e35401d374"
+      },
+      {
+        "path": "src/runtime/applyLeagueSetup.js",
+        "bytes": 4048,
+        "sha256": "a212d6c8fb83979e55f93441aa07b79f29f64cb2dec6d64850c9b35a1dc0d72e"
+      },
+      {
+        "path": "src/runtime/architectLedger.js",
+        "bytes": 2661,
+        "sha256": "5249924233f960f997a9602813f00b9f08dca8f93355201447427d0ff47369bf"
+      },
+      {
+        "path": "src/runtime/careerCommand.js",
+        "bytes": 478,
+        "sha256": "de0c5f6a6daa360ad2498527f180166220d4613d24329a301586a823ba1866c5"
+      },
+      {
+        "path": "src/runtime/challengeSetupProvenance.js",
+        "bytes": 1535,
+        "sha256": "405216c49a21a460f5429bdad5d76f85d16c581686e782d05383d3f78aaa21ea"
+      },
+      {
+        "path": "src/runtime/deadlinePractice.js",
+        "bytes": 2735,
+        "sha256": "412f3df0628add8cb958ae491010006302933959488cf947a234e7d2bc9ce885"
+      },
+      {
+        "path": "src/runtime/dynastyDecisionArchive.js",
+        "bytes": 1602,
+        "sha256": "c93952d735d383a93a9b9ace0865262c6c2e437b356ab47c8ccc43d4ffd5ab88"
+      },
+      {
+        "path": "src/runtime/franchiseAuthority.js",
+        "bytes": 9147,
+        "sha256": "7989468d93463dfdc58a6fbfed6e656b08a6d97e92614da7899fc3cc4f64a9f8"
+      },
+      {
+        "path": "src/runtime/handlers/architectThesisHandler.js",
+        "bytes": 596,
+        "sha256": "7b0f932b16f42377d4a4de84a328d9818ef4f97158cb8359ce66687cc994f34e"
+      },
+      {
+        "path": "src/runtime/handlers/franchiseMomentHandler.js",
+        "bytes": 2293,
+        "sha256": "0bd2a466c339d9b696dedbdae852fd0437fbcede9dd2e73f529681d0e5561c06"
+      },
+      {
+        "path": "src/runtime/handlers/tradeOffersHandler.js",
+        "bytes": 644,
+        "sha256": "dade10641010b7093b3a3f77a1d908766419f26d12aa3f79da509d9b2dc9a14b"
+      },
+      {
+        "path": "src/runtime/identityMetadataSnapshot.js",
+        "bytes": 1678,
+        "sha256": "f1a04199c8326bc6789c09292dce304f0fe8b1574292b8f7cee752cefd32956f"
+      },
+      {
+        "path": "src/runtime/measurementProvenanceSnapshot.js",
+        "bytes": 2033,
+        "sha256": "e0772e956af43a462cd89250d144ce13eed2474346b7e5eb792de5dcbf728155"
+      },
+      {
+        "path": "src/runtime/modules/sessionModules.js",
+        "bytes": 675,
+        "sha256": "c08906ce96458c7c6485df028f492364304aa2afb512784cbee1761ec2715526"
+      },
+      {
+        "path": "src/runtime/multiplayerSession.js",
+        "bytes": 4043,
+        "sha256": "5b7712506d2fa3fb0bb64ac7d33b1518096c5fd4b7f19d7e76654e92c556412d"
+      },
+      {
+        "path": "src/runtime/pensionServiceSnapshot.js",
+        "bytes": 1522,
+        "sha256": "9b513f748609eee5d63cf94fbc7f133559691705dade0cbf0c403fbe214e1b8b"
+      },
+      {
+        "path": "src/runtime/services/CoachingService.js",
+        "bytes": 3628,
+        "sha256": "59b75cd57c531c8b10bbf11a190a0a05289314711512ccda2e23a948e0dfc4b6"
+      },
+      {
+        "path": "src/runtime/services/ContractService.js",
+        "bytes": 1183,
+        "sha256": "d85c1f572d02ae2047009a37b822e0afc2d1d396f88cec1136d6f4bf78699639"
+      },
+      {
+        "path": "src/runtime/services/TradeService.js",
+        "bytes": 6642,
+        "sha256": "454c4a065e8d7d961a2420ca464ab896c00d0e26b516dfbfe6ce5ef34ff12632"
+      },
+      {
+        "path": "src/runtime/services/index.js",
+        "bytes": 1136,
+        "sha256": "a2e32cc6bb2a1fd674f2d81a4028bf5be974cc73efae8bc33d61f53633ee186e"
+      },
+      {
+        "path": "src/runtime/services/tradePlan.js",
+        "bytes": 1288,
+        "sha256": "267e1c743271ee7d0ae8b905742a9fa6dca1f243d4a26a617bbb65e6f0778ff9"
+      },
+      {
+        "path": "src/runtime/snapshotMigration.js",
+        "bytes": 4464,
+        "sha256": "bd1b596015fe8a355d65d794126b5022946365c147ca903f7488d8f1a9538932"
+      },
+      {
+        "path": "src/runtime/statSnapshot.js",
+        "bytes": 3917,
+        "sha256": "77167b9c91dd849f0cb57b735264fbd1ddea6c43826ae206cdc79bcb31780f10"
+      },
+      {
+        "path": "src/runtime/weekResultProjection.js",
+        "bytes": 2640,
+        "sha256": "fb221e8c260d6bdbfbc83ef05d5656ee292a0e2e64f5f701c5dec411c160484a"
+      },
+      {
+        "path": "src/runtime/weeklyTactic.js",
+        "bytes": 990,
+        "sha256": "d3dc09352bef6a5eb1775dbb0385f1066dd5aab742e0786eacf84a472c8c4cbc"
+      },
+      {
+        "path": "src/sport/calendarContract.js",
+        "bytes": 2226,
+        "sha256": "1268e287f0d7cef2d1062d5add2e2ec5bb957a9a1453a2c2992150eaccb0eb25"
+      },
+      {
+        "path": "src/sport/competitionContract.js",
+        "bytes": 1381,
+        "sha256": "d546bcca1fd5a1433e0175a963cf0dcbeaafcb92b5a7c16dcf7022d03d9ba908"
+      },
+      {
+        "path": "src/sport/football/calendar.js",
+        "bytes": 874,
+        "sha256": "f6bb433a36a2fd88ffc2b0f454cc8b636e98930d4f0fb068e7eb1673c8e7adea"
+      },
+      {
+        "path": "src/sport/football/competition.js",
+        "bytes": 198,
+        "sha256": "72383e43615883d21bed3404576dff578aa66d76d7a94630ba0837c68440a572"
+      },
+      {
+        "path": "src/sport/football/index.js",
+        "bytes": 511,
+        "sha256": "39caa28da80d01a5cccc1e7f31149fbe1d2b8bf062343d59843effb740fec543"
+      },
+      {
+        "path": "src/sport/football/postseason.js",
+        "bytes": 5751,
+        "sha256": "1145856ea38be368ddcc8356adaaec6ee3e6b2441f88c18829e59232f0827c06"
+      },
+      {
+        "path": "src/sport/football/rules.js",
+        "bytes": 202,
+        "sha256": "8706dad793f831620f5119e4f49bf2d21fc475f47743c24d9943c84108723fae"
+      },
+      {
+        "path": "src/sport/football/statSchema.js",
+        "bytes": 7682,
+        "sha256": "2b4c391ea221d247c156465888f283db413257602fc41b6a42886a429b38bd23"
+      },
+      {
+        "path": "src/sport/matchReadiness.js",
+        "bytes": 276,
+        "sha256": "3dc9970d4540c517293ff08849241e38a982269307e249e2b9064ce3f4e71923"
+      },
+      {
+        "path": "src/sport/registry.js",
+        "bytes": 755,
+        "sha256": "f4cd67c2d3208032303b5bec22acff49d5461209edafa411ac72c791fc57a27e"
+      },
+      {
+        "path": "src/stats/applyGameStats.js",
+        "bytes": 557,
+        "sha256": "224edb68cfb38a37ce81b256a14d5812f20933a7106c8cadbeedb80b88702ab5"
+      },
+      {
+        "path": "src/stats/approximateValue.js",
+        "bytes": 5061,
+        "sha256": "e75efe34f060814908a207102f58dc74c9aa4d58303aa3920df84a5a3a6710ca"
+      },
+      {
+        "path": "src/stats/gameImpact.js",
+        "bytes": 942,
+        "sha256": "34cbfaa4c2927f87b2adf7e4236ca096213ad1bbdf9f77ffb89d8083aec8b8ec"
+      },
+      {
+        "path": "src/stats/gmReportCard.js",
+        "bytes": 3869,
+        "sha256": "1a9a82c07083069c0a33ff76fd19d3d67d4ef234c0391756aed0c0ad3c61c067"
+      },
+      {
+        "path": "src/stats/leagueLens.js",
+        "bytes": 6802,
+        "sha256": "df64463d5376c4396d1942a9b96e92d74b1a0d20aa024490fd0f85bee300d2ae"
+      },
+      {
+        "path": "src/stats/numericIntegrityCoverage.js",
+        "bytes": 1937,
+        "sha256": "876dbd27f3821fdb7bf8bd6d98817417d6c4937be5c782557b1e2c431a6d9eae"
+      },
+      {
+        "path": "src/stats/profiles/pfrCareerWeightedProfile.js",
+        "bytes": 3067,
+        "sha256": "cebb05f2e4874de584ed7f5d6539c4e7ffa78962d46c926ad136c558130e33d6"
+      },
+      {
+        "path": "src/stats/profiles/pfrRecentWeightedProfile.js",
+        "bytes": 1955,
+        "sha256": "8d5c4134cfa5e43fac9db985b3f6ff3e98d2e903e838e20fbe2ba0a8e26d6f70"
+      },
+      {
+        "path": "src/stats/progressionParity.js",
+        "bytes": 14856,
+        "sha256": "d3fccfce9c2424b141a7b3dbad9ad6b66b50e9ab56d256fd043a855a19e65248"
+      },
+      {
+        "path": "src/stats/realismCalibrator.js",
+        "bytes": 12984,
+        "sha256": "75fb7276fca46032d390f4c40f432fe5a5b65200340a5aca284c65df4d28f9de"
+      },
+      {
+        "path": "src/stats/scoreline.js",
+        "bytes": 598,
+        "sha256": "f3a4e0017988e7ac564efb644ff4dcd5368f30c74c70794be0f00d95b2a45129"
+      },
+      {
+        "path": "src/stats/statBook.js",
+        "bytes": 12441,
+        "sha256": "3aa812e8693bfc115c885f6d634bd79746d94d900d188036643ed3c328bcb6ba"
+      },
+      {
+        "path": "src/stats/teamRecord.js",
+        "bytes": 371,
+        "sha256": "76fbc387d9fc169749015cd6a2fecf4e79f18360d036134159a5119378b762ed"
+      },
+      {
+        "path": "src/utils/rng.js",
+        "bytes": 1516,
+        "sha256": "59df9641c836c838ee4395a8ba67a7f931a1b2dfa25a11ac8b41574d80125dde"
+      },
+      {
+        "path": "src/utils/rngStreams.js",
+        "bytes": 858,
+        "sha256": "a2ea2a60ab02ea1cfb7df7509f27dbd51a5db0a26ae16b9de50a722fa2e3c933"
+      },
+      {
+        "path": "stats-surface.json",
+        "bytes": 3761,
+        "sha256": "afcd571cbd3379cb1904974a2cf6be98893d807940d1ed0821113de1181184da"
+      },
+      {
+        "path": "stats.html",
+        "bytes": 12562,
+        "sha256": "48629d09f29f08d1158e10c3c29e12167817bd56a982caf7ae7cc8784ae5ff95"
+      },
+      {
+        "path": "status-archive.html",
+        "bytes": 48991,
+        "sha256": "385c18ee9bd39b1499d04a0175fd5401b27b53a1d66c028355cbb5beb79bf87b"
+      },
+      {
+        "path": "status.html",
+        "bytes": 12094,
+        "sha256": "acd96522c92f6ed6fda88c977c270c0b97976613aedbcded2a59e96fb1fe5df3"
+      },
+      {
+        "path": "styles.a81896a6f9.css",
+        "bytes": 47875,
+        "sha256": "a81896a6f95e9a43001a541ca7bc466407e1c999c76fe8a425dc9690ab712a4b"
+      },
+      {
+        "path": "styles.bb9ba26027.css",
+        "bytes": 186227,
+        "sha256": "bb9ba26027b26e8bd574d225c9ba8063b2de095c9a78487fb60b9977ed0b23bf"
+      },
+      {
+        "path": "styles.css",
+        "bytes": 186227,
+        "sha256": "bb9ba26027b26e8bd574d225c9ba8063b2de095c9a78487fb60b9977ed0b23bf"
+      },
+      {
+        "path": "sw.js",
+        "bytes": 17878,
+        "sha256": "5a5ddde8b012f7bcda2d3d4ecd9d7311613824c0cfc630d7514de9b4e8c2932d"
+      },
+      {
+        "path": "terms.html",
+        "bytes": 9298,
+        "sha256": "9f4ba7fe8b83029b9c854aef5178d67fa9bad0cf74f1f6d1d518764a550f499a"
+      }
+    ],
+    "exclusions": [
+      "_health",
+      "deploy-manifest.json",
+      "edge-policy-receipt.json"
+    ]
+  },
+  "edgeHeaders": {
+    "access-control-allow-origin": "*",
+    "alt-svc": "h3=\":443\"; ma=86400",
+    "cache-control": "public, max-age=0, must-revalidate",
+    "cf-cache-status": "DYNAMIC",
+    "cf-ray": "a68e6b914f065186-IAD",
+    "connection": "keep-alive",
+    "content-encoding": "br",
+    "content-security-policy": {
+      "observed": true,
+      "sha256": "faa1afa8e958625a5edce0cff5318f1c83fc09f5178a8b58d60cd92bce40198f"
+    },
+    "content-type": "text/html; charset=utf-8",
+    "date": "Sat, 12 Dec 2026 17:24:00 GMT",
+    "link": "<./lib/api/createApiClient.js>; rel=\"modulepreload\", <./lib/apiContract.js>; rel=\"modulepreload\", <./lib/challengeCodes.js>; rel=\"modulepreload\", <./lib/clientDiagnostics.js>; rel=\"modulepreload\", <./lib/clientRecoveryUi.js>; rel=\"modulepreload\", <./lib/setupTeamChoice.js>; rel=\"modulepreload\", <./lib/themeCustomizer.js>; rel=\"modulepreload\"",
+    "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+    "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=ZFMBALQLUthYCF4mkKzGLdPLcmsukBck3jwWWkQLh2ZENV5ZcUJxilEJwfujqVmTfSlbnkbXubJgoDa8kb2o5CZt3NrP54XP52io5ynmCboZuIXZqZVa0PSQzHd8dXsspbyMBhSFk3bGkyx9W6%2BXk%2Bg9fGRq\"}]}",
+    "server": "cloudflare",
+    "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+    "transfer-encoding": "chunked",
+    "vary": "accept-encoding",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-robots-tag": "noindex"
+  },
+  "profiles": [
+    {
+      "name": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "runs": 3,
+      "lcpMs": 332,
+      "inpMs": 56,
+      "cls": 0.011,
+      "interactionObserved": true,
+      "samples": [
+        {
+          "lcpMs": 320,
+          "lcpElement": {
+            "tag": "IMG",
+            "id": null,
+            "className": "",
+            "text": ""
+          },
+          "cls": 0.011,
+          "shifts": [
+            {
+              "startTimeMs": 315,
+              "scrollY": 0,
+              "value": 0.0103,
+              "sources": [
+                {
+                  "tag": "FIGURE",
+                  "id": null,
+                  "className": "hero-shot",
+                  "previousRect": {
+                    "x": 310.1875,
+                    "y": 544.734375,
+                    "width": 819.625,
+                    "height": 455.265625,
+                    "top": 544.734375,
+                    "right": 1129.8125,
+                    "bottom": 1000,
+                    "left": 310.1875
+                  },
+                  "currentRect": {
+                    "x": 310.1875,
+                    "y": 596.0625,
+                    "width": 819.625,
+                    "height": 403.9375,
+                    "top": 596.0625,
+                    "right": 1129.8125,
+                    "bottom": 1000,
+                    "left": 310.1875
+                  }
+                },
+                {
+                  "tag": "DIV",
+                  "id": null,
+                  "className": "hero-field",
+                  "previousRect": {
+                    "x": 332.578125,
+                    "y": 471.953125,
+                    "width": 560,
+                    "height": 54,
+                    "top": 471.953125,
+                    "right": 892.578125,
+                    "bottom": 525.953125,
+                    "left": 332.578125
+                  },
+                  "currentRect": {
+                    "x": 332.578125,
+                    "y": 523.28125,
+                    "width": 560,
+                    "height": 54,
+                    "top": 523.28125,
+                    "right": 892.578125,
+                    "bottom": 577.28125,
+                    "left": 332.578125
+                  }
+                },
+                {
+                  "tag": "DIV",
+                  "id": null,
+                  "className": "hero-meta",
+                  "previousRect": {
+                    "x": 332.578125,
+                    "y": 540.34375,
+                    "width": 774.84375,
+                    "height": 24,
+                    "top": 540.34375,
+                    "right": 1107.421875,
+                    "bottom": 564.34375,
+                    "left": 332.578125
+                  },
+                  "currentRect": {
+                    "x": 332.578125,
+                    "y": 591.671875,
+                    "width": 774.84375,
+                    "height": 24,
+                    "top": 591.671875,
+                    "right": 1107.421875,
+                    "bottom": 615.671875,
+                    "left": 332.578125
+                  }
+                },
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-drive",
+                  "previousRect": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 0,
+                    "height": 0,
+                    "top": 0,
+                    "right": 0,
+                    "bottom": 0,
+                    "left": 0
+                  },
+                  "currentRect": {
+                    "x": 432.578125,
+                    "y": 537.28125,
+                    "width": 26.5625,
+                    "height": 27,
+                    "top": 537.28125,
+                    "right": 459.140625,
+                    "bottom": 564.28125,
+                    "left": 432.578125
+                  }
+                },
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-ball",
+                  "previousRect": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 0,
+                    "height": 0,
+                    "top": 0,
+                    "right": 0,
+                    "bottom": 0,
+                    "left": 0
+                  },
+                  "currentRect": {
+                    "x": 441.140625,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 471.140625,
+                    "bottom": 563.28125,
+                    "left": 441.140625
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 357,
+              "scrollY": 0,
+              "value": 0.0002,
+              "sources": [
+                {
+                  "tag": "NAV",
+                  "id": null,
+                  "className": "site-nav",
+                  "previousRect": {
+                    "x": 363.28125,
+                    "y": 15,
+                    "width": 838.71875,
+                    "height": 34,
+                    "top": 15,
+                    "right": 1202,
+                    "bottom": 49,
+                    "left": 363.28125
+                  },
+                  "currentRect": {
+                    "x": 375.578125,
+                    "y": 15,
+                    "width": 826.421875,
+                    "height": 34,
+                    "top": 15,
+                    "right": 1202,
+                    "bottom": 49,
+                    "left": 375.578125
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 1122,
+              "scrollY": 0,
+              "value": 0.0005,
+              "sources": [
+                {
+                  "tag": "BUTTON",
+                  "id": "instantStartBtn",
+                  "className": "btn-primary btn-lg",
+                  "previousRect": {
+                    "x": 693.265625,
+                    "y": 412.921875,
+                    "width": 220.390625,
+                    "height": 45.03125,
+                    "top": 412.921875,
+                    "right": 913.65625,
+                    "bottom": 457.953125,
+                    "left": 693.265625
+                  },
+                  "currentRect": {
+                    "x": 724.265625,
+                    "y": 412.921875,
+                    "width": 220.390625,
+                    "height": 45.03125,
+                    "top": 412.921875,
+                    "right": 944.65625,
+                    "bottom": 457.953125,
+                    "left": 724.265625
+                  }
+                },
+                {
+                  "tag": "SELECT",
+                  "id": "heroTeamSelect",
+                  "className": "hero-team-select",
+                  "previousRect": {
+                    "x": 526.328125,
+                    "y": 412.921875,
+                    "width": 155.75,
+                    "height": 45.03125,
+                    "top": 412.921875,
+                    "right": 682.078125,
+                    "bottom": 457.953125,
+                    "left": 526.328125
+                  },
+                  "currentRect": {
+                    "x": 495.328125,
+                    "y": 412.921875,
+                    "width": 217.75,
+                    "height": 45.03125,
+                    "top": 412.921875,
+                    "right": 713.078125,
+                    "bottom": 457.953125,
+                    "left": 495.328125
+                  }
+                },
+                {
+                  "tag": "SPAN",
+                  "id": "activeLeagueText",
+                  "className": "setup-session-status",
+                  "previousRect": {
+                    "x": 679.3125,
+                    "y": 596.671875,
+                    "width": 243.015625,
+                    "height": 14,
+                    "top": 596.671875,
+                    "right": 922.328125,
+                    "bottom": 610.671875,
+                    "left": 679.3125
+                  },
+                  "currentRect": {
+                    "x": 641.59375,
+                    "y": 596.671875,
+                    "width": 318.46875,
+                    "height": 14,
+                    "top": 596.671875,
+                    "right": 960.0625,
+                    "bottom": 610.671875,
+                    "left": 641.59375
+                  }
+                },
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "site-status-chip",
+                  "previousRect": {
+                    "x": 517.65625,
+                    "y": 591.671875,
+                    "width": 147.65625,
+                    "height": 24,
+                    "top": 591.671875,
+                    "right": 665.3125,
+                    "bottom": 615.671875,
+                    "left": 517.65625
+                  },
+                  "currentRect": {
+                    "x": 479.9375,
+                    "y": 591.671875,
+                    "width": 147.65625,
+                    "height": 24,
+                    "top": 591.671875,
+                    "right": 627.59375,
+                    "bottom": 615.671875,
+                    "left": 479.9375
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 3196,
+              "scrollY": 0,
+              "value": 0,
+              "sources": [
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-ball",
+                  "previousRect": {
+                    "x": 595.875,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 625.875,
+                    "bottom": 563.28125,
+                    "left": 595.875
+                  },
+                  "currentRect": {
+                    "x": 598.890625,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 628.890625,
+                    "bottom": 563.28125,
+                    "left": 598.890625
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 3213,
+              "scrollY": 0,
+              "value": 0,
+              "sources": [
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-ball",
+                  "previousRect": {
+                    "x": 598.890625,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 628.890625,
+                    "bottom": 563.28125,
+                    "left": 598.890625
+                  },
+                  "currentRect": {
+                    "x": 602,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 632,
+                    "bottom": 563.28125,
+                    "left": 602
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 3229,
+              "scrollY": 0,
+              "value": 0,
+              "sources": [
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-ball",
+                  "previousRect": {
+                    "x": 602,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 632,
+                    "bottom": 563.28125,
+                    "left": 602
+                  },
+                  "currentRect": {
+                    "x": 605.140625,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 635.140625,
+                    "bottom": 563.28125,
+                    "left": 605.140625
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 3246,
+              "scrollY": 0,
+              "value": 0,
+              "sources": [
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-ball",
+                  "previousRect": {
+                    "x": 605.140625,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 635.140625,
+                    "bottom": 563.28125,
+                    "left": 605.140625
+                  },
+                  "currentRect": {
+                    "x": 608.3125,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 638.3125,
+                    "bottom": 563.28125,
+                    "left": 608.3125
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 3262,
+              "scrollY": 0,
+              "value": 0,
+              "sources": [
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-ball",
+                  "previousRect": {
+                    "x": 608.3125,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 638.3125,
+                    "bottom": 563.28125,
+                    "left": 608.3125
+                  },
+                  "currentRect": {
+                    "x": 611.5,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 641.5,
+                    "bottom": 563.28125,
+                    "left": 611.5
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 3279,
+              "scrollY": 0,
+              "value": 0,
+              "sources": [
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-ball",
+                  "previousRect": {
+                    "x": 611.5,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 641.5,
+                    "bottom": 563.28125,
+                    "left": 611.5
+                  },
+                  "currentRect": {
+                    "x": 614.640625,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 644.640625,
+                    "bottom": 563.28125,
+                    "left": 614.640625
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 3295,
+              "scrollY": 0,
+              "value": 0,
+              "sources": [
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-ball",
+                  "previousRect": {
+                    "x": 614.640625,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 644.640625,
+                    "bottom": 563.28125,
+                    "left": 614.640625
+                  },
+                  "currentRect": {
+                    "x": 617.78125,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 647.78125,
+                    "bottom": 563.28125,
+                    "left": 617.78125
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 3313,
+              "scrollY": 0,
+              "value": 0,
+              "sources": [
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-ball",
+                  "previousRect": {
+                    "x": 617.78125,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 647.78125,
+                    "bottom": 563.28125,
+                    "left": 617.78125
+                  },
+                  "currentRect": {
+                    "x": 620.859375,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 650.859375,
+                    "bottom": 563.28125,
+                    "left": 620.859375
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 3330,
+              "scrollY": 0,
+              "value": 0,
+              "sources": [
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-ball",
+                  "previousRect": {
+                    "x": 620.859375,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 650.859375,
+                    "bottom": 563.28125,
+                    "left": 620.859375
+                  },
+                  "currentRect": {
+                    "x": 623.875,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 653.875,
+                    "bottom": 563.28125,
+                    "left": 623.875
+                  }
+                }
+              ]
+            }
+          ],
+          "inpMs": 56,
+          "interactionObserved": true
+        },
+        {
+          "lcpMs": 332,
+          "lcpElement": {
+            "tag": "IMG",
+            "id": null,
+            "className": "",
+            "text": ""
+          },
+          "cls": 0.011,
+          "shifts": [
+            {
+              "startTimeMs": 325,
+              "scrollY": 0,
+              "value": 0.0103,
+              "sources": [
+                {
+                  "tag": "FIGURE",
+                  "id": null,
+                  "className": "hero-shot",
+                  "previousRect": {
+                    "x": 310.1875,
+                    "y": 544.734375,
+                    "width": 819.625,
+                    "height": 455.265625,
+                    "top": 544.734375,
+                    "right": 1129.8125,
+                    "bottom": 1000,
+                    "left": 310.1875
+                  },
+                  "currentRect": {
+                    "x": 310.1875,
+                    "y": 596.0625,
+                    "width": 819.625,
+                    "height": 403.9375,
+                    "top": 596.0625,
+                    "right": 1129.8125,
+                    "bottom": 1000,
+                    "left": 310.1875
+                  }
+                },
+                {
+                  "tag": "DIV",
+                  "id": null,
+                  "className": "hero-field",
+                  "previousRect": {
+                    "x": 332.578125,
+                    "y": 471.953125,
+                    "width": 560,
+                    "height": 54,
+                    "top": 471.953125,
+                    "right": 892.578125,
+                    "bottom": 525.953125,
+                    "left": 332.578125
+                  },
+                  "currentRect": {
+                    "x": 332.578125,
+                    "y": 523.28125,
+                    "width": 560,
+                    "height": 54,
+                    "top": 523.28125,
+                    "right": 892.578125,
+                    "bottom": 577.28125,
+                    "left": 332.578125
+                  }
+                },
+                {
+                  "tag": "DIV",
+                  "id": null,
+                  "className": "hero-meta",
+                  "previousRect": {
+                    "x": 332.578125,
+                    "y": 540.34375,
+                    "width": 774.84375,
+                    "height": 24,
+                    "top": 540.34375,
+                    "right": 1107.421875,
+                    "bottom": 564.34375,
+                    "left": 332.578125
+                  },
+                  "currentRect": {
+                    "x": 332.578125,
+                    "y": 591.671875,
+                    "width": 774.84375,
+                    "height": 24,
+                    "top": 591.671875,
+                    "right": 1107.421875,
+                    "bottom": 615.671875,
+                    "left": 332.578125
+                  }
+                },
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-drive",
+                  "previousRect": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 0,
+                    "height": 0,
+                    "top": 0,
+                    "right": 0,
+                    "bottom": 0,
+                    "left": 0
+                  },
+                  "currentRect": {
+                    "x": 432.578125,
+                    "y": 537.28125,
+                    "width": 26.5625,
+                    "height": 27,
+                    "top": 537.28125,
+                    "right": 459.140625,
+                    "bottom": 564.28125,
+                    "left": 432.578125
+                  }
+                },
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-ball",
+                  "previousRect": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 0,
+                    "height": 0,
+                    "top": 0,
+                    "right": 0,
+                    "bottom": 0,
+                    "left": 0
+                  },
+                  "currentRect": {
+                    "x": 441.140625,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 471.140625,
+                    "bottom": 563.28125,
+                    "left": 441.140625
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 360,
+              "scrollY": 0,
+              "value": 0.0002,
+              "sources": [
+                {
+                  "tag": "NAV",
+                  "id": null,
+                  "className": "site-nav",
+                  "previousRect": {
+                    "x": 363.28125,
+                    "y": 15,
+                    "width": 838.71875,
+                    "height": 34,
+                    "top": 15,
+                    "right": 1202,
+                    "bottom": 49,
+                    "left": 363.28125
+                  },
+                  "currentRect": {
+                    "x": 375.578125,
+                    "y": 15,
+                    "width": 826.421875,
+                    "height": 34,
+                    "top": 15,
+                    "right": 1202,
+                    "bottom": 49,
+                    "left": 375.578125
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 789,
+              "scrollY": 0,
+              "value": 0,
+              "sources": [
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-ball",
+                  "previousRect": {
+                    "x": 488.6875,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 518.6875,
+                    "bottom": 563.28125,
+                    "left": 488.6875
+                  },
+                  "currentRect": {
+                    "x": 492.484375,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 522.484375,
+                    "bottom": 563.28125,
+                    "left": 492.484375
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 1046,
+              "scrollY": 0,
+              "value": 0.0005,
+              "sources": [
+                {
+                  "tag": "BUTTON",
+                  "id": "instantStartBtn",
+                  "className": "btn-primary btn-lg",
+                  "previousRect": {
+                    "x": 693.265625,
+                    "y": 412.921875,
+                    "width": 220.390625,
+                    "height": 45.03125,
+                    "top": 412.921875,
+                    "right": 913.65625,
+                    "bottom": 457.953125,
+                    "left": 693.265625
+                  },
+                  "currentRect": {
+                    "x": 724.265625,
+                    "y": 412.921875,
+                    "width": 220.390625,
+                    "height": 45.03125,
+                    "top": 412.921875,
+                    "right": 944.65625,
+                    "bottom": 457.953125,
+                    "left": 724.265625
+                  }
+                },
+                {
+                  "tag": "SELECT",
+                  "id": "heroTeamSelect",
+                  "className": "hero-team-select",
+                  "previousRect": {
+                    "x": 526.328125,
+                    "y": 412.921875,
+                    "width": 155.75,
+                    "height": 45.03125,
+                    "top": 412.921875,
+                    "right": 682.078125,
+                    "bottom": 457.953125,
+                    "left": 526.328125
+                  },
+                  "currentRect": {
+                    "x": 495.328125,
+                    "y": 412.921875,
+                    "width": 217.75,
+                    "height": 45.03125,
+                    "top": 412.921875,
+                    "right": 713.078125,
+                    "bottom": 457.953125,
+                    "left": 495.328125
+                  }
+                },
+                {
+                  "tag": "SPAN",
+                  "id": "activeLeagueText",
+                  "className": "setup-session-status",
+                  "previousRect": {
+                    "x": 679.3125,
+                    "y": 596.671875,
+                    "width": 243.015625,
+                    "height": 14,
+                    "top": 596.671875,
+                    "right": 922.328125,
+                    "bottom": 610.671875,
+                    "left": 679.3125
+                  },
+                  "currentRect": {
+                    "x": 641.59375,
+                    "y": 596.671875,
+                    "width": 318.46875,
+                    "height": 14,
+                    "top": 596.671875,
+                    "right": 960.0625,
+                    "bottom": 610.671875,
+                    "left": 641.59375
+                  }
+                },
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "site-status-chip",
+                  "previousRect": {
+                    "x": 517.65625,
+                    "y": 591.671875,
+                    "width": 147.65625,
+                    "height": 24,
+                    "top": 591.671875,
+                    "right": 665.3125,
+                    "bottom": 615.671875,
+                    "left": 517.65625
+                  },
+                  "currentRect": {
+                    "x": 479.9375,
+                    "y": 591.671875,
+                    "width": 147.65625,
+                    "height": 24,
+                    "top": 591.671875,
+                    "right": 627.59375,
+                    "bottom": 615.671875,
+                    "left": 479.9375
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 3205,
+              "scrollY": 0,
+              "value": 0,
+              "sources": [
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-ball",
+                  "previousRect": {
+                    "x": 595.875,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 625.875,
+                    "bottom": 563.28125,
+                    "left": 595.875
+                  },
+                  "currentRect": {
+                    "x": 598.890625,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 628.890625,
+                    "bottom": 563.28125,
+                    "left": 598.890625
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 3222,
+              "scrollY": 0,
+              "value": 0,
+              "sources": [
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-ball",
+                  "previousRect": {
+                    "x": 598.890625,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 628.890625,
+                    "bottom": 563.28125,
+                    "left": 598.890625
+                  },
+                  "currentRect": {
+                    "x": 602,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 632,
+                    "bottom": 563.28125,
+                    "left": 602
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 3238,
+              "scrollY": 0,
+              "value": 0,
+              "sources": [
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-ball",
+                  "previousRect": {
+                    "x": 602,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 632,
+                    "bottom": 563.28125,
+                    "left": 602
+                  },
+                  "currentRect": {
+                    "x": 605.140625,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 635.140625,
+                    "bottom": 563.28125,
+                    "left": 605.140625
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 3255,
+              "scrollY": 0,
+              "value": 0,
+              "sources": [
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-ball",
+                  "previousRect": {
+                    "x": 605.140625,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 635.140625,
+                    "bottom": 563.28125,
+                    "left": 605.140625
+                  },
+                  "currentRect": {
+                    "x": 608.3125,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 638.3125,
+                    "bottom": 563.28125,
+                    "left": 608.3125
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 3272,
+              "scrollY": 0,
+              "value": 0,
+              "sources": [
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-ball",
+                  "previousRect": {
+                    "x": 608.3125,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 638.3125,
+                    "bottom": 563.28125,
+                    "left": 608.3125
+                  },
+                  "currentRect": {
+                    "x": 611.5,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 641.5,
+                    "bottom": 563.28125,
+                    "left": 611.5
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 3288,
+              "scrollY": 0,
+              "value": 0,
+              "sources": [
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-ball",
+                  "previousRect": {
+                    "x": 611.5,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 641.5,
+                    "bottom": 563.28125,
+                    "left": 611.5
+                  },
+                  "currentRect": {
+                    "x": 614.640625,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 644.640625,
+                    "bottom": 563.28125,
+                    "left": 614.640625
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 3305,
+              "scrollY": 0,
+              "value": 0,
+              "sources": [
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-ball",
+                  "previousRect": {
+                    "x": 614.640625,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 644.640625,
+                    "bottom": 563.28125,
+                    "left": 614.640625
+                  },
+                  "currentRect": {
+                    "x": 617.78125,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 647.78125,
+                    "bottom": 563.28125,
+                    "left": 617.78125
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 3322,
+              "scrollY": 0,
+              "value": 0,
+              "sources": [
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-ball",
+                  "previousRect": {
+                    "x": 617.78125,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 647.78125,
+                    "bottom": 563.28125,
+                    "left": 617.78125
+                  },
+                  "currentRect": {
+                    "x": 620.859375,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 650.859375,
+                    "bottom": 563.28125,
+                    "left": 620.859375
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 3338,
+              "scrollY": 0,
+              "value": 0,
+              "sources": [
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-ball",
+                  "previousRect": {
+                    "x": 620.859375,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 650.859375,
+                    "bottom": 563.28125,
+                    "left": 620.859375
+                  },
+                  "currentRect": {
+                    "x": 623.859375,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 653.859375,
+                    "bottom": 563.28125,
+                    "left": 623.859375
+                  }
+                }
+              ]
+            }
+          ],
+          "inpMs": 32,
+          "interactionObserved": true
+        },
+        {
+          "lcpMs": 360,
+          "lcpElement": {
+            "tag": "IMG",
+            "id": null,
+            "className": "",
+            "text": ""
+          },
+          "cls": 0.011,
+          "shifts": [
+            {
+              "startTimeMs": 353,
+              "scrollY": 0,
+              "value": 0.0103,
+              "sources": [
+                {
+                  "tag": "FIGURE",
+                  "id": null,
+                  "className": "hero-shot",
+                  "previousRect": {
+                    "x": 310.1875,
+                    "y": 544.734375,
+                    "width": 819.625,
+                    "height": 455.265625,
+                    "top": 544.734375,
+                    "right": 1129.8125,
+                    "bottom": 1000,
+                    "left": 310.1875
+                  },
+                  "currentRect": {
+                    "x": 310.1875,
+                    "y": 596.0625,
+                    "width": 819.625,
+                    "height": 403.9375,
+                    "top": 596.0625,
+                    "right": 1129.8125,
+                    "bottom": 1000,
+                    "left": 310.1875
+                  }
+                },
+                {
+                  "tag": "DIV",
+                  "id": null,
+                  "className": "hero-field",
+                  "previousRect": {
+                    "x": 332.578125,
+                    "y": 471.953125,
+                    "width": 560,
+                    "height": 54,
+                    "top": 471.953125,
+                    "right": 892.578125,
+                    "bottom": 525.953125,
+                    "left": 332.578125
+                  },
+                  "currentRect": {
+                    "x": 332.578125,
+                    "y": 523.28125,
+                    "width": 560,
+                    "height": 54,
+                    "top": 523.28125,
+                    "right": 892.578125,
+                    "bottom": 577.28125,
+                    "left": 332.578125
+                  }
+                },
+                {
+                  "tag": "DIV",
+                  "id": null,
+                  "className": "hero-meta",
+                  "previousRect": {
+                    "x": 332.578125,
+                    "y": 540.34375,
+                    "width": 774.84375,
+                    "height": 24,
+                    "top": 540.34375,
+                    "right": 1107.421875,
+                    "bottom": 564.34375,
+                    "left": 332.578125
+                  },
+                  "currentRect": {
+                    "x": 332.578125,
+                    "y": 591.671875,
+                    "width": 774.84375,
+                    "height": 24,
+                    "top": 591.671875,
+                    "right": 1107.421875,
+                    "bottom": 615.671875,
+                    "left": 332.578125
+                  }
+                },
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-drive",
+                  "previousRect": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 0,
+                    "height": 0,
+                    "top": 0,
+                    "right": 0,
+                    "bottom": 0,
+                    "left": 0
+                  },
+                  "currentRect": {
+                    "x": 432.578125,
+                    "y": 537.28125,
+                    "width": 26.5625,
+                    "height": 27,
+                    "top": 537.28125,
+                    "right": 459.140625,
+                    "bottom": 564.28125,
+                    "left": 432.578125
+                  }
+                },
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "hero-field-ball",
+                  "previousRect": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 0,
+                    "height": 0,
+                    "top": 0,
+                    "right": 0,
+                    "bottom": 0,
+                    "left": 0
+                  },
+                  "currentRect": {
+                    "x": 441.140625,
+                    "y": 540.28125,
+                    "width": 30,
+                    "height": 23,
+                    "top": 540.28125,
+                    "right": 471.140625,
+                    "bottom": 563.28125,
+                    "left": 441.140625
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 394,
+              "scrollY": 0,
+              "value": 0.0002,
+              "sources": [
+                {
+                  "tag": "NAV",
+                  "id": null,
+                  "className": "site-nav",
+                  "previousRect": {
+                    "x": 363.28125,
+                    "y": 15,
+                    "width": 838.71875,
+                    "height": 34,
+                    "top": 15,
+                    "right": 1202,
+                    "bottom": 49,
+                    "left": 363.28125
+                  },
+                  "currentRect": {
+                    "x": 375.578125,
+                    "y": 15,
+                    "width": 826.421875,
+                    "height": 34,
+                    "top": 15,
+                    "right": 1202,
+                    "bottom": 49,
+                    "left": 375.578125
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 994,
+              "scrollY": 0,
+              "value": 0.0005,
+              "sources": [
+                {
+                  "tag": "BUTTON",
+                  "id": "instantStartBtn",
+                  "className": "btn-primary btn-lg",
+                  "previousRect": {
+                    "x": 693.265625,
+                    "y": 412.921875,
+                    "width": 220.390625,
+                    "height": 45.03125,
+                    "top": 412.921875,
+                    "right": 913.65625,
+                    "bottom": 457.953125,
+                    "left": 693.265625
+                  },
+                  "currentRect": {
+                    "x": 724.265625,
+                    "y": 412.921875,
+                    "width": 220.390625,
+                    "height": 45.03125,
+                    "top": 412.921875,
+                    "right": 944.65625,
+                    "bottom": 457.953125,
+                    "left": 724.265625
+                  }
+                },
+                {
+                  "tag": "SELECT",
+                  "id": "heroTeamSelect",
+                  "className": "hero-team-select",
+                  "previousRect": {
+                    "x": 526.328125,
+                    "y": 412.921875,
+                    "width": 155.75,
+                    "height": 45.03125,
+                    "top": 412.921875,
+                    "right": 682.078125,
+                    "bottom": 457.953125,
+                    "left": 526.328125
+                  },
+                  "currentRect": {
+                    "x": 495.328125,
+                    "y": 412.921875,
+                    "width": 217.75,
+                    "height": 45.03125,
+                    "top": 412.921875,
+                    "right": 713.078125,
+                    "bottom": 457.953125,
+                    "left": 495.328125
+                  }
+                },
+                {
+                  "tag": "SPAN",
+                  "id": "activeLeagueText",
+                  "className": "setup-session-status",
+                  "previousRect": {
+                    "x": 679.3125,
+                    "y": 596.671875,
+                    "width": 243.015625,
+                    "height": 14,
+                    "top": 596.671875,
+                    "right": 922.328125,
+                    "bottom": 610.671875,
+                    "left": 679.3125
+                  },
+                  "currentRect": {
+                    "x": 641.59375,
+                    "y": 596.671875,
+                    "width": 318.46875,
+                    "height": 14,
+                    "top": 596.671875,
+                    "right": 960.0625,
+                    "bottom": 610.671875,
+                    "left": 641.59375
+                  }
+                },
+                {
+                  "tag": "SPAN",
+                  "id": null,
+                  "className": "site-status-chip",
+                  "previousRect": {
+                    "x": 517.65625,
+                    "y": 591.671875,
+                    "width": 147.65625,
+                    "height": 24,
+                    "top": 591.671875,
+                    "right": 665.3125,
+                    "bottom": 615.671875,
+                    "left": 517.65625
+                  },
+                  "currentRect": {
+                    "x": 479.9375,
+                    "y": 591.671875,
+                    "width": 147.65625,
+                    "height": 24,
+                    "top": 591.671875,
+                    "right": 627.59375,
+                    "bottom": 615.671875,
+                    "left": 479.9375
+                  }
+                }
+              ]
+            }
+          ],
+          "inpMs": 56,
+          "interactionObserved": true
+        }
+      ]
+    },
+    {
+      "name": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "runs": 3,
+      "lcpMs": 320,
+      "inpMs": 16,
+      "cls": 0.0339,
+      "interactionObserved": true,
+      "samples": [
+        {
+          "lcpMs": 320,
+          "lcpElement": {
+            "tag": "IMG",
+            "id": null,
+            "className": "",
+            "text": ""
+          },
+          "cls": 0.0339,
+          "shifts": [
+            {
+              "startTimeMs": 331,
+              "scrollY": 0,
+              "value": 0.0294,
+              "sources": [
+                {
+                  "tag": "FIGURE",
+                  "id": null,
+                  "className": "hero-shot",
+                  "previousRect": {
+                    "x": 20.1875,
+                    "y": 657.78125,
+                    "width": 349.625,
+                    "height": 186.21875,
+                    "top": 657.78125,
+                    "right": 369.8125,
+                    "bottom": 844,
+                    "left": 20.1875
+                  },
+                  "currentRect": {
+                    "x": 20.1875,
+                    "y": 747.640625,
+                    "width": 349.625,
+                    "height": 96.359375,
+                    "top": 747.640625,
+                    "right": 369.8125,
+                    "bottom": 844,
+                    "left": 20.1875
+                  }
+                },
+                {
+                  "tag": "DIV",
+                  "id": null,
+                  "className": "hero-field",
+                  "previousRect": {
+                    "x": 36.1875,
+                    "y": 563,
+                    "width": 317.625,
+                    "height": 54,
+                    "top": 563,
+                    "right": 353.8125,
+                    "bottom": 617,
+                    "left": 36.1875
+                  },
+                  "currentRect": {
+                    "x": 36.1875,
+                    "y": 652.859375,
+                    "width": 317.625,
+                    "height": 54,
+                    "top": 652.859375,
+                    "right": 353.8125,
+                    "bottom": 706.859375,
+                    "left": 36.1875
+                  }
+                },
+                {
+                  "tag": "DIV",
+                  "id": null,
+                  "className": "hero-meta",
+                  "previousRect": {
+                    "x": 36.1875,
+                    "y": 631.390625,
+                    "width": 317.625,
+                    "height": 46,
+                    "top": 631.390625,
+                    "right": 353.8125,
+                    "bottom": 677.390625,
+                    "left": 36.1875
+                  },
+                  "currentRect": {
+                    "x": 36.1875,
+                    "y": 721.25,
+                    "width": 317.625,
+                    "height": 46,
+                    "top": 721.25,
+                    "right": 353.8125,
+                    "bottom": 767.25,
+                    "left": 36.1875
+                  }
+                },
+                {
+                  "tag": "DIV",
+                  "id": null,
+                  "className": "hero-field-lines",
+                  "previousRect": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 0,
+                    "height": 0,
+                    "top": 0,
+                    "right": 0,
+                    "bottom": 0,
+                    "left": 0
+                  },
+                  "currentRect": {
+                    "x": 61.59375,
+                    "y": 652.859375,
+                    "width": 266.8125,
+                    "height": 54,
+                    "top": 652.859375,
+                    "right": 328.40625,
+                    "bottom": 706.859375,
+                    "left": 61.59375
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 1109,
+              "scrollY": 0,
+              "value": 0.0045,
+              "sources": [
+                {
+                  "tag": "FIGURE",
+                  "id": null,
+                  "className": "hero-shot",
+                  "previousRect": {
+                    "x": 20.1875,
+                    "y": 747.640625,
+                    "width": 349.625,
+                    "height": 96.359375,
+                    "top": 747.640625,
+                    "right": 369.8125,
+                    "bottom": 844,
+                    "left": 20.1875
+                  },
+                  "currentRect": {
+                    "x": 20.1875,
+                    "y": 761.640625,
+                    "width": 349.625,
+                    "height": 82.359375,
+                    "top": 761.640625,
+                    "right": 369.8125,
+                    "bottom": 844,
+                    "left": 20.1875
+                  }
+                },
+                {
+                  "tag": "SPAN",
+                  "id": "activeLeagueText",
+                  "className": "setup-session-status",
+                  "previousRect": {
+                    "x": 73.484375,
+                    "y": 753.25,
+                    "width": 243.015625,
+                    "height": 14,
+                    "top": 753.25,
+                    "right": 316.5,
+                    "bottom": 767.25,
+                    "left": 73.484375
+                  },
+                  "currentRect": {
+                    "x": 36.1875,
+                    "y": 753.25,
+                    "width": 317.625,
+                    "height": 28,
+                    "top": 753.25,
+                    "right": 353.8125,
+                    "bottom": 781.25,
+                    "left": 36.1875
+                  }
+                }
+              ]
+            }
+          ],
+          "inpMs": 32,
+          "interactionObserved": true
+        },
+        {
+          "lcpMs": 304,
+          "lcpElement": {
+            "tag": "IMG",
+            "id": null,
+            "className": "",
+            "text": ""
+          },
+          "cls": 0.0339,
+          "shifts": [
+            {
+              "startTimeMs": 309,
+              "scrollY": 0,
+              "value": 0.0294,
+              "sources": [
+                {
+                  "tag": "FIGURE",
+                  "id": null,
+                  "className": "hero-shot",
+                  "previousRect": {
+                    "x": 20.1875,
+                    "y": 657.78125,
+                    "width": 349.625,
+                    "height": 186.21875,
+                    "top": 657.78125,
+                    "right": 369.8125,
+                    "bottom": 844,
+                    "left": 20.1875
+                  },
+                  "currentRect": {
+                    "x": 20.1875,
+                    "y": 747.640625,
+                    "width": 349.625,
+                    "height": 96.359375,
+                    "top": 747.640625,
+                    "right": 369.8125,
+                    "bottom": 844,
+                    "left": 20.1875
+                  }
+                },
+                {
+                  "tag": "DIV",
+                  "id": null,
+                  "className": "hero-field",
+                  "previousRect": {
+                    "x": 36.1875,
+                    "y": 563,
+                    "width": 317.625,
+                    "height": 54,
+                    "top": 563,
+                    "right": 353.8125,
+                    "bottom": 617,
+                    "left": 36.1875
+                  },
+                  "currentRect": {
+                    "x": 36.1875,
+                    "y": 652.859375,
+                    "width": 317.625,
+                    "height": 54,
+                    "top": 652.859375,
+                    "right": 353.8125,
+                    "bottom": 706.859375,
+                    "left": 36.1875
+                  }
+                },
+                {
+                  "tag": "DIV",
+                  "id": null,
+                  "className": "hero-meta",
+                  "previousRect": {
+                    "x": 36.1875,
+                    "y": 631.390625,
+                    "width": 317.625,
+                    "height": 46,
+                    "top": 631.390625,
+                    "right": 353.8125,
+                    "bottom": 677.390625,
+                    "left": 36.1875
+                  },
+                  "currentRect": {
+                    "x": 36.1875,
+                    "y": 721.25,
+                    "width": 317.625,
+                    "height": 46,
+                    "top": 721.25,
+                    "right": 353.8125,
+                    "bottom": 767.25,
+                    "left": 36.1875
+                  }
+                },
+                {
+                  "tag": "DIV",
+                  "id": null,
+                  "className": "hero-field-lines",
+                  "previousRect": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 0,
+                    "height": 0,
+                    "top": 0,
+                    "right": 0,
+                    "bottom": 0,
+                    "left": 0
+                  },
+                  "currentRect": {
+                    "x": 61.59375,
+                    "y": 652.859375,
+                    "width": 266.8125,
+                    "height": 54,
+                    "top": 652.859375,
+                    "right": 328.40625,
+                    "bottom": 706.859375,
+                    "left": 61.59375
+                  }
+                }
+              ]
+            },
+            {
+              "startTimeMs": 1006,
+              "scrollY": 0,
+              "value": 0.0045,
+              "sources": [
+                {
+                  "tag": "FIGURE",
+                  "id": null,
+                  "className": "hero-shot",
+                  "previousRect": {
+                    "x": 20.1875,
+                    "y": 747.640625,
+                    "width": 349.625,
+                    "height": 96.359375,
+                    "top": 747.640625,
+                    "right": 369.8125,
+                    "bottom": 844,
+                    "left": 20.1875
+                  },
+                  "currentRect": {
+                    "x": 20.1875,
+                    "y": 761.640625,
+                    "width": 349.625,
+                    "height": 82.359375,
+                    "top": 761.640625,
+                    "right": 369.8125,
+                    "bottom": 844,
+                    "left": 20.1875
+                  }
+                },
+                {
+                  "tag": "SPAN",
+                  "id": "activeLeagueText",
+                  "className": "setup-session-status",
+                  "previousRect": {
+                    "x": 73.484375,
+                    "y": 753.25,
+                    "width": 243.015625,
+                    "height": 14,
+                    "top": 753.25,
+                    "right": 316.5,
+                    "bottom": 767.25,
+                    "left": 73.484375
+                  },
+                  "currentRect": {
+                    "x": 36.1875,
+                    "y": 753.25,
+                    "width": 317.625,
+                    "height": 28,
+                    "top": 753.25,
+                    "right": 353.8125,
+                    "bottom": 781.25,
+                    "left": 36.1875
+                  }
+                }
+              ]
+            }
+          ],
+          "inpMs": 16,
+          "interactionObserved": true
+        },
+        {
+          "lcpMs": 320,
+          "lcpElement": {
+            "tag": "IMG",
+            "id": null,
+            "className": "brand-mark",
+            "text": ""
+          },
+          "cls": 0.0045,
+          "shifts": [
+            {
+              "startTimeMs": 888,
+              "scrollY": 0,
+              "value": 0.0045,
+              "sources": [
+                {
+                  "tag": "FIGURE",
+                  "id": null,
+                  "className": "hero-shot",
+                  "previousRect": {
+                    "x": 20.1875,
+                    "y": 747.640625,
+                    "width": 349.625,
+                    "height": 96.359375,
+                    "top": 747.640625,
+                    "right": 369.8125,
+                    "bottom": 844,
+                    "left": 20.1875
+                  },
+                  "currentRect": {
+                    "x": 20.1875,
+                    "y": 761.640625,
+                    "width": 349.625,
+                    "height": 82.359375,
+                    "top": 761.640625,
+                    "right": 369.8125,
+                    "bottom": 844,
+                    "left": 20.1875
+                  }
+                },
+                {
+                  "tag": "SPAN",
+                  "id": "activeLeagueText",
+                  "className": "setup-session-status",
+                  "previousRect": {
+                    "x": 73.484375,
+                    "y": 753.25,
+                    "width": 243.015625,
+                    "height": 14,
+                    "top": 753.25,
+                    "right": 316.5,
+                    "bottom": 767.25,
+                    "left": 73.484375
+                  },
+                  "currentRect": {
+                    "x": 36.1875,
+                    "y": 753.25,
+                    "width": 317.625,
+                    "height": 28,
+                    "top": 753.25,
+                    "right": 353.8125,
+                    "bottom": 781.25,
+                    "left": 36.1875
+                  }
+                }
+              ]
+            }
+          ],
+          "inpMs": 16,
+          "interactionObserved": true
+        }
+      ]
+    }
+  ],
+  "evaluation": {
+    "status": "verified",
+    "checks": [
+      {
+        "name": "source revision is immutable",
+        "ok": true,
+        "observed": "3e58806cd7aae68927b639d3bfd1428994e3c9ab",
+        "expected": "40-character git SHA"
+      },
+      {
+        "name": "artifact fingerprint is immutable",
+        "ok": true,
+        "observed": "7aae7582a69e028acc408467e6eec06486c4412928054af942df55f7b0921b41",
+        "expected": "sha256"
+      },
+      {
+        "name": "hosted Strict-Transport-Security observed",
+        "ok": true,
+        "observed": "max-age=31536000; includeSubDomains; preload",
+        "expected": "present"
+      },
+      {
+        "name": "hosted Content-Security-Policy observed",
+        "ok": true,
+        "observed": {
+          "observed": true,
+          "sha256": "faa1afa8e958625a5edce0cff5318f1c83fc09f5178a8b58d60cd92bce40198f"
+        },
+        "expected": "present"
+      },
+      {
+        "name": "hosted frame protection observed",
+        "ok": true,
+        "observed": "DENY",
+        "expected": "present"
+      },
+      {
+        "name": "desktop LCP",
+        "ok": true,
+        "observed": 332,
+        "expected": "< 1800ms"
+      },
+      {
+        "name": "desktop INP",
+        "ok": true,
+        "observed": 56,
+        "expected": "<= 200ms"
+      },
+      {
+        "name": "desktop CLS",
+        "ok": true,
+        "observed": 0.011,
+        "expected": "<= 0.1"
+      },
+      {
+        "name": "desktop deliberate interaction observed",
+        "ok": true,
+        "observed": true,
+        "expected": true
+      },
+      {
+        "name": "mobile LCP",
+        "ok": true,
+        "observed": 320,
+        "expected": "< 1800ms"
+      },
+      {
+        "name": "mobile INP",
+        "ok": true,
+        "observed": 16,
+        "expected": "<= 200ms"
+      },
+      {
+        "name": "mobile CLS",
+        "ok": true,
+        "observed": 0.0339,
+        "expected": "<= 0.1"
+      },
+      {
+        "name": "mobile deliberate interaction observed",
+        "ok": true,
+        "observed": true,
+        "expected": true
+      },
+      {
+        "name": "desktop and mobile measured",
+        "ok": true,
+        "observed": [
+          "desktop",
+          "mobile"
+        ],
+        "expected": [
+          "desktop",
+          "mobile"
+        ]
+      }
+    ],
+    "failures": [],
+    "thresholds": {
+      "lcpMs": 1800,
+      "inpMs": 200,
+      "cls": 0.1
+    }
+  },
+  "boundary": "Lab evidence for the canonical public entry route from a real hosted browser interaction; it is not field cohort data. Direct game-shell hydration is retained as a separate diagnostic and is not silently collapsed into this route.",
+  "sourceReceiptSha256": "5e7a512ee711599d16ff016960c85a8c7b6dc5c53e5841f18d9522c19cc788ae",
+  "receiptSha256": "11b68ff36adfc30a2e27af13961259e2060ab57832aa09d8c1619318ba18d126"
+}

@@ -196,7 +196,7 @@
           "expected": true
         }
       ],
-      "status": "pending",
+      "status": "blocked",
       "executionLog": [
         {
           "at": "2026-12-12T08:11:34.355Z",
@@ -212,6 +212,21 @@
           "at": "2026-12-12T13:05:56.088Z",
           "status": "pending",
           "note": "A paired desktop guest file round trip restored two independently generated Buffalo clubs after reload. Football GM restored 2026 regular season using its league file. Exact Franchise Architect staging 1e94ca2c restored Buffalo Pilots and the six-point scouting decision but chose the file with no confirmation and used the internal CHI code in the download name. The corrected file path uses the visible code, confirms before replacing, requires a pre-replacement backup, and supports restoration through Auto Backups. Both transfer browser cases and repeat-backup retention passed locally. Production and human cohort evidence remain pending."
+        },
+        {
+          "at": "2026-12-12T14:25:54.250Z",
+          "status": "implementation-verified",
+          "note": "The exact f5e4d4d7 browser passed both save replacement journeys. A genuine 30-season checkpoint loaded as a named IndexedDB save after replacing the open league and survived reload in both runtime modes. Both recovered all 11,930 person records and the same 2056 current year. Production role, exact hosted evidence and release acceptance remain open."
+        },
+        {
+          "at": "2026-12-12T14:49:13.622Z",
+          "status": "implementation-verified",
+          "note": "Exact de7fea17 passed both built browser save journeys. The new recovery check failed on the earlier source where an already collected save vanished when the panel closed. On the corrected source, reopening retained the download, required consent again, and used no second collection. A truncated download now gives a fresh code or file recovery path. Exact staged and live role evidence remain pending."
+        },
+        {
+          "at": "2026-12-12T19:44:56.574Z",
+          "status": "blocked",
+          "note": "Atomic admission, one-time collection and recovery passed. Isolated PostgreSQL and both browser runtimes passed. The live service still uses its existing elevated role. The restricted-role cutover and readback await authorization."
         }
       ],
       "dependencies": [],
@@ -273,7 +288,7 @@
           "expected": false
         }
       ],
-      "status": "pending",
+      "status": "blocked",
       "executionLog": [
         {
           "at": "2026-12-12T08:11:34.377Z",
@@ -304,6 +319,16 @@
           "at": "2026-12-12T12:36:35.879Z",
           "status": "implementation-verified",
           "note": "Built contact route, corrected save guidance and verified canonical and redirect behavior in the exact staged browser matrix. Support inbox delivery and reply identity remain pending."
+        },
+        {
+          "at": "2026-12-12T14:49:13.630Z",
+          "status": "implementation-verified",
+          "note": "Independent review corrected the public distinction between the one-hour collection window and scheduled deletion. Contact discloses the unverified mailbox and links to in-game Feedback. Press references and the press fact sheet direct readers to the same status. Direct inbound and reply evidence remain open."
+        },
+        {
+          "at": "2026-12-12T19:44:56.579Z",
+          "status": "blocked",
+          "note": "Public claims and Contact shipped with the in-game fallback, verified route and archive links, and clear save expiry copy. Inbound delivery and reply identity remain unverified."
         }
       ],
       "dependencies": [
@@ -360,7 +385,7 @@
           "expected": true
         }
       ],
-      "status": "pending",
+      "status": "shipped",
       "executionLog": [
         {
           "at": "2026-12-12T08:11:34.389Z",
@@ -376,6 +401,21 @@
           "at": "2026-12-12T12:08:31.609Z",
           "status": "pending",
           "note": "Scripted use of each live guest path from the public landing on desktop and emulated phone found three interactions for the staged first-call choice and six for the Football GM finance change. Football GM saved the scouting expense setting and it survived reload. Franchise Architect invested six points in the named prospect, but the internal opening ID and generic result made the consequence hard to locate, and mobile Quick View omitted it. 1e94ca2c puts the named choice and exact consequence on both views and refreshes Quick View on confirmation. Twenty-two focused Node checks and three browser cases passed, including reload, retained focus and short phones. Eight inspected before/stage and after/source screenshots cover both sizes and themes. This observation uses different default clubs and different kinds of scouting decisions. Human comparison evidence remains open."
+        },
+        {
+          "at": "2026-12-12T14:24:52.139Z",
+          "status": "implementation-verified",
+          "note": "Exact local artifact bb85aa4a started the public guest journey and made the first scouting decision on desktop and phone in both themes. Clicking Start to showing the editable decision took 3.04 to 3.21 seconds. Confirmation to the named six-point receipt took 0.43 to 0.95 seconds. Continue Franchise restored the same club, week and receipt in 1.97 to 2.63 seconds. Both customized runs preserved their chosen scheme and owner mandate. The four captures were inspected. These are lab timings from scripted inputs. Paired human and production evidence remain open."
+        },
+        {
+          "at": "2026-12-12T16:09:16.052Z",
+          "status": "implementation-verified",
+          "note": "Exact hosted staging measured the fresh guest journey on desktop and phone in both themes. Start to editable scouting call was 3.00 to 3.64 seconds. Confirmation to the visible named six-point consequence was 0.38 to 0.92 seconds. Continue to the same club, week and scouting receipt took 2.07 to 2.67 seconds. The two customized profiles retained their scheme and mandate. All four capture hashes were verified and the images inspected. The timings are scripted lab observations. Human task success and preference remain unmeasured."
+        },
+        {
+          "at": "2026-12-12T19:44:56.583Z",
+          "status": "shipped",
+          "note": "Four exact production browser profiles made the first scouting call and returned to the same franchise, week and six-point consequence. The equivalent staged lab covered both defaults and customization. The paired human result is tracked in beta admission."
         }
       ],
       "dependencies": [
@@ -432,7 +472,7 @@
           "expected": true
         }
       ],
-      "status": "pending",
+      "status": "shipped",
       "executionLog": [
         {
           "at": "2026-12-12T08:11:34.399Z",
@@ -443,6 +483,26 @@
           "at": "2026-12-12T11:18:09.890Z",
           "status": "pending",
           "note": "a8a9d04f verifies a real generated Indianapolis offer accepted exactly once in the shared handler. A repeat was refused, the negotiated pick changed owner, and the recorded reason remained attached. With three actual weekly tactical calls, the offer survived the 2027 draft, codec restore, browser reload and visible archive receipt. Eight local before/after device and theme profiles passed with the new archive view. The targeted offer and archive suite passed 27 tests. Combined release acceptance remains pending."
+        },
+        {
+          "at": "2026-12-12T14:24:52.153Z",
+          "status": "implementation-verified",
+          "note": "Exact local f5e4d4d7 presents the configured Week 10 deadline and the correct 3–3 record for a renamed club. A stale recommendation was rejected and the valid review required a deliberate player click. The game remained at Week 8 with its decision ledger unchanged. Focused commitment tests confirmed the configured settlement week and that a signing after the market closed cannot satisfy the earlier buy promise. Hosted verification remains open."
+        },
+        {
+          "at": "2026-12-12T14:49:13.635Z",
+          "status": "implementation-verified",
+          "note": "Independent review verified that the Buy, Sell and Hold language names the actions that actually count, including a player acquisition, a draft pick received in trade, and no trade through closure. The focused commitment and matching Co-GM tests passed. Exact hosted evidence remains pending."
+        },
+        {
+          "at": "2026-12-12T15:26:29.182Z",
+          "status": "implementation-verified",
+          "note": "Exact 2af61475 passed the four focused endpoint checks. An unresolved Week 9 decision named the Week 9 deadline, disappeared at Week 10, and was available again only when the fixture extended the rule to Week 10. The separate Buy case verified API, transaction and decision ledger effects. Independent review confirmed both controls. Exact hosted offline Co-GM passed at the normal Week 10 cutoff in four profiles."
+        },
+        {
+          "at": "2026-12-12T19:44:56.586Z",
+          "status": "shipped",
+          "note": "The exact API and saved ledger enforce the configured deadline and preserve one actual Buy decision. Live Deadline Practice replayed and retained all three counterfactual branches without altering a career."
         }
       ],
       "dependencies": [
@@ -500,7 +560,7 @@
           "expected": true
         }
       ],
-      "status": "pending",
+      "status": "shipped",
       "executionLog": [
         {
           "at": "2026-12-12T08:11:34.408Z",
@@ -531,6 +591,21 @@
           "at": "2026-12-12T12:08:31.618Z",
           "status": "pending",
           "note": "1e94ca2c surfaces the persisted opening scouting decision and result above the Quick View decision deck and keeps the full Desktop receipt. Before/after desktop and phone pixels were reviewed in both themes. The local source capture proved the receipt lies in the phone viewport and the bottom actions remain accessible. The one-time Quick View receipt ends after the first game, with later legacy scouting results visible on the Desk."
+        },
+        {
+          "at": "2026-12-12T14:24:52.162Z",
+          "status": "implementation-verified",
+          "note": "Exact f5e4d4d7 local browser showed the named scouting consequence inside both phone viewports after Continue Franchise. The strategy review showed correct deadline and standings on phone and desktop in both themes. All eight report captures were inspected and match their recorded hashes. Hosted acceptance remains open."
+        },
+        {
+          "at": "2026-12-12T17:12:39.409Z",
+          "status": "implementation-verified",
+          "note": "Exact 3e58806c measured Load Log and all six top-level save buttons at 44 by 44 pixels or larger on phone, tablet and desktop in both themes. The 12 affected renders were inspected, and the new 339-capture aggregate passed. Aggregate SHA-256 b00215d299a504d8ae90dd6b98de41f38668c0a88ecb9473c9bc70fe5083f45c."
+        },
+        {
+          "at": "2026-12-12T19:44:56.589Z",
+          "status": "shipped",
+          "note": "The exact 339-capture responsive aggregate passed. The affected League Log and Save action targets meet 44 by 44 pixels on phone, tablet and desktop in both themes. Staging keyboard and workspace journeys also passed."
         }
       ],
       "dependencies": [
@@ -589,7 +664,7 @@
           "expected": true
         }
       ],
-      "status": "pending",
+      "status": "blocked",
       "executionLog": [
         {
           "at": "2026-12-12T08:11:34.417Z",
@@ -615,6 +690,21 @@
           "at": "2026-12-12T11:45:05.822Z",
           "status": "pending",
           "note": "The actual staged 9c32205b form submitted a synthetic note through the same-revision HTTP handler to an isolated local PostgreSQL database. Its visible receipt reference matched exactly one saved note. The staging fixture forwarded zero requests to the production Community API. Public mailbox delivery, live feedback disposition and paired player uptake remain unmeasured."
+        },
+        {
+          "at": "2026-12-12T15:36:29.684Z",
+          "status": "implementation-verified",
+          "note": "The exact 2af61475 staging support drill sent a disposable report with technical details deselected. The displayed reference matched one note through the scoped operator reader, an unknown reference returned no rows, stored context was empty, and Contact reached Known Issues without exposing the note. All writes were isolated in local PostgreSQL. The named beta operator, actual dispositions, mailbox delivery and reply identity remain open."
+        },
+        {
+          "at": "2026-12-12T18:52:28.379Z",
+          "status": "implementation-verified",
+          "note": "Exact 3e58806c hosted support drill persisted a real isolated feedback reference, retrieved the matching private note through the operator reader, kept technical context off, and returned nothing for an unknown reference. Contact linked to Known Issues without displaying the note. There were zero forwarded requests to production. Live mailbox delivery, named support operation and cohort outcomes remain open."
+        },
+        {
+          "at": "2026-12-12T19:44:56.594Z",
+          "status": "blocked",
+          "note": "The staged feedback drill verified consent, isolated persistence, matching and unmatched reference lookup, and public fallback. The named beta operator, actual dispositions and cohort outcomes remain open."
         }
       ],
       "dependencies": [
@@ -678,7 +768,7 @@
           "expected": true
         }
       ],
-      "status": "pending",
+      "status": "shipped",
       "executionLog": [
         {
           "at": "2026-12-12T08:11:34.461Z",
@@ -729,6 +819,16 @@
           "at": "2026-12-12T11:33:38.938Z",
           "status": "pending",
           "note": "Exact built candidate 9c32205b passed named IndexedDB load after league replacement and reload in both worker and in-page browsers. Both restored 30 season years, reached 2056 and checked all 11,930 decoded person records, including raw provenance, with no differences or degraded save store warning. Both agree with the frozen input digest 351c3dfa51f8ed965b73360060fc14f024919f9888e1727d784d22a5f38bb7c6. Cold browser boot reachability passed at 640,436 of 730,000 bytes and 51 of 58 modules with zero lazy leaks."
+        },
+        {
+          "at": "2026-12-12T14:25:54.304Z",
+          "status": "implementation-verified",
+          "note": "Exact local f5e4d4d7 independently restored the measured 30-season checkpoint through actual built worker and in-page browsers. After named load and reload, the 2026–2055 history and the decoded digest across all 11,930 person records matched in both runtimes. This proves that checkpoint’s recovery and source recipe fidelity. Hosted entry timing and the final release remain separate."
+        },
+        {
+          "at": "2026-12-12T19:44:56.597Z",
+          "status": "shipped",
+          "note": "The exact candidate restored the genuine 30-season checkpoint in both browser runtimes and passed the browser boot budget at 647,590 bytes. A separate 25-season measurement recorded save growth and completed the codec restoration."
         }
       ],
       "dependencies": [
@@ -786,7 +886,7 @@
           "expected": true
         }
       ],
-      "status": "pending",
+      "status": "shipped",
       "executionLog": [
         {
           "at": "2026-12-12T08:11:34.477Z",
@@ -842,6 +942,21 @@
           "at": "2026-12-12T12:08:31.623Z",
           "status": "pending",
           "note": "The fe5208fd exact independent six-season computation established the intentional game trajectory after separating market draws. BUF champions were KC, ATL and NYG. CHI champions were NYG, DAL and NE. Both scenarios kept the original rule, cap and league-setting digests. f7551547 versions these measured records as v15 while v14 remains byte-identical. Fifteen fixture and history checks passed and fresh independent review confirmed the isolated stream and expected conditional section changes. Active golden verification is queued on the new release candidate."
+        },
+        {
+          "at": "2026-12-12T15:44:25.811Z",
+          "status": "implementation-verified",
+          "note": "Exact 2af61475 ran 96 controlled market weeks across eight seeds and winning, even and losing records. It generated 26 offers with three documented acquisition reasons. Nine accepted deals exactly moved the intended players and picks, kept both clubs within the cap and recorded one trade each. Declines preserved roster membership and declined packages did not recur. These controlled standings fixtures are separate from the running exact three-season simulation and from human outcomes."
+        },
+        {
+          "at": "2026-12-12T15:47:37.485Z",
+          "status": "implementation-verified",
+          "note": "The exact 2af61475 detached revision passed all 22 rival offer and CPU market tests. The actual three-year fixture held annual volume between five and eleven CPU trades, left the controlled club out, and allowed each rival at most one in-season and one offseason CPU deal per year. The matched-seed trade checked fieldable positional depth and cap legality, and the other cases checked deadline closure, one-time settlement, injury protection and isolated randomness. The full hosted CI and player outcomes remain separate."
+        },
+        {
+          "at": "2026-12-12T19:44:56.600Z",
+          "status": "shipped",
+          "note": "Seeded form fixtures observed 26 offers and nine actual settlements across 96 fixture-weeks, with cap and roster legality verified. Three full market seasons and the exact final golden regression passed."
         }
       ],
       "dependencies": [
@@ -899,7 +1014,7 @@
           "expected": true
         }
       ],
-      "status": "pending",
+      "status": "shipped",
       "executionLog": [
         {
           "at": "2026-12-12T08:11:34.524Z",
@@ -935,6 +1050,16 @@
           "at": "2026-12-12T11:30:14.148Z",
           "status": "pending",
           "note": "The actual 25-season BUF career on seed 7304 finished in 2050 and restored into 2051, preserving champions, all 13 archived pick years, the transaction counter and calendar position. Twelve drafts remain in the recent record. The run predates the latest rival policy."
+        },
+        {
+          "at": "2026-12-12T15:58:45.523Z",
+          "status": "implementation-verified",
+          "note": "Exact 2af61475 used a generated Week 7 offer from seed 620081 and accepted the Cincinnati-keyed second-round pick exactly once. The actual 2027 draft used pick 63 on Amir Shirazi. The original trade and pick outcome survived restore, a full second season and another restore into 2028. Hosted staging loaded the trade and correct dossier after browser reload in a desktop light worker and phone dark in-page runtime. The four image hashes were verified and the images inspected. The receipt uses internal club keys while the dossier displays the fictional club identity. The earlier 25-season storage result remains a separate measurement."
+        },
+        {
+          "at": "2026-12-12T19:44:56.603Z",
+          "status": "shipped",
+          "note": "A real traded pick remained linked to its selection and dossier through two seasons and restore into 2028. The prior measured 25-season save preserved compact pick history, and both final browser runtimes restored the named 30-season save."
         }
       ],
       "dependencies": [
@@ -999,7 +1124,7 @@
           "expected": true
         }
       ],
-      "status": "pending",
+      "status": "shipped",
       "executionLog": [
         {
           "at": "2026-12-12T08:11:34.532Z",
@@ -1025,6 +1150,21 @@
           "at": "2026-12-12T10:27:43.064Z",
           "status": "pending",
           "note": "8a930c0e built replay verifies all three player-selected Deadline Practice branches at the clean URL offline across desktop and phone in both themes. Browser guests reproduced a version-matched branch, downloaded a PNG, and copied a link including the manual fallback. The 48 focused Node checks and three browser journeys passed. Agent discovery now documents replay links. Live participation and combined release acceptance remain open."
+        },
+        {
+          "at": "2026-12-12T14:24:52.171Z",
+          "status": "implementation-verified",
+          "note": "Exact local artifact bb85aa4a compared all three seeded Deadline Practice choices and recorded their cost, score and pick differences. All four device and theme profiles kept their receipts offline after reload and exported the matching 1200×630 PNG. A fresh guest reproduced the chosen branch only after explicit selection and did not change a career. The preceding hosted artifact passed the same replay and the earlier image policy defect is fixed. Exact hosted acceptance and real participation remain open."
+        },
+        {
+          "at": "2026-12-12T14:57:14.551Z",
+          "status": "implementation-verified",
+          "note": "Exact de7fea17 compared all three offline practice branches, kept their receipts through reload, and let a fresh guest explicitly reproduce the 20–25 outcome without changing a career. All four image hashes and the 1200×630 export matched the earlier reviewed images. Exact hosted verification and live participation remain open."
+        },
+        {
+          "at": "2026-12-12T19:44:56.607Z",
+          "status": "shipped",
+          "note": "Four live offline Deadline Practice profiles proved three branches, fresh guest replay and export parity. Live player challenge participation remains an outcome to measure in beta."
         }
       ],
       "dependencies": [
@@ -1082,7 +1222,7 @@
           "expected": true
         }
       ],
-      "status": "pending",
+      "status": "shipped",
       "executionLog": [
         {
           "at": "2026-12-12T08:11:34.542Z",
@@ -1108,6 +1248,21 @@
           "at": "2026-12-12T09:30:06.326Z",
           "status": "pending",
           "note": "The deterministic Advisor now defers to on-clock and other blocking commands, filters choices the engine marks unavailable, and declines a specific recommendation when a supported scoring policy cannot distinguish the options. Its rubric exercised a real seeded Week 10 decision, cap-dependent changes, a deadline tie, unavailable quarterback actions, on-clock draft authority, missing inputs, and playoff phase. All 57 targeted tests passed. Independent expert feedback and candidate-level acceptance remain pending."
+        },
+        {
+          "at": "2026-12-12T14:24:52.179Z",
+          "status": "implementation-verified",
+          "note": "Exact local f5e4d4d7 used the current decision in both browser runtimes offline. All three proposal choices matched the real Week 8 decision. Both exports held identical JSON data, including the 3–3 record, with 2,179 clipboard bytes and a 2,840-byte formatted download. The tested flows made zero observed model requests. Four scoped screenshots and the shared deadline, standings and briefing schema tests passed. Hosted verification and independent human feedback remain open."
+        },
+        {
+          "at": "2026-12-12T14:57:14.532Z",
+          "status": "implementation-verified",
+          "note": "Exact de7fea17 Co-GM passed four offline desktop and phone profiles with both browser runtimes. Its three options matched the current decision, stale advice was refused, and an explicit player click staged a choice without advancing or writing the ledger. The same JSON was 2,167 clipboard bytes and 2,828 formatted download bytes. Zero model requests were observed and all four capture hashes were inspected. Exact hosted verification remains open."
+        },
+        {
+          "at": "2026-12-12T19:44:56.611Z",
+          "status": "shipped",
+          "note": "Four exact production profiles verified current decision facts, rejected stale advice and required an explicit stage action. The tested flow made zero model calls and preserved the week and decision ledger."
         }
       ],
       "dependencies": [
@@ -1164,7 +1319,7 @@
           "expected": true
         }
       ],
-      "status": "pending",
+      "status": "blocked",
       "executionLog": [
         {
           "at": "2026-12-12T09:08:11.600Z",
@@ -1225,6 +1380,31 @@
           "at": "2026-12-12T12:36:35.885Z",
           "status": "implementation-verified",
           "note": "Built Updates and archive from the approved early-access readiness content. The exact staged browser matrix verified the Updates copy retains free early access and preparation for public beta. Candidate deployment and launch approval remain pending."
+        },
+        {
+          "at": "2026-12-12T14:28:16.983Z",
+          "status": "implementation-verified",
+          "note": "Exact f5e4d4d7 rollback rehearsals reopened a save created on the candidate with the same franchise, Week 1, opening decision and six reserved scouting points. The existing staging worker at 2185fb7d resumed offline. Archived production 2d86a22e recovered after reconnect and all 398 requested archive entries matched. A current provider and manifest readback verified both rollback targets. No hosted rollback was performed. Exact candidate staging, CI, production deployment and player comparison remain open."
+        },
+        {
+          "at": "2026-12-12T15:26:29.192Z",
+          "status": "implementation-verified",
+          "note": "Exact 2af61475 reached stable staging with all 14 provenance checks. Hosted evidence includes 64 public renders, 16 keyboard journeys, 56 game views, both legacy save runtimes, isolated consent and expiry, and offline replay and Co-GM across four profiles. The source-bound visual receipt covers 28 inspected matrix changes and one inspected review change, with the rest matching reviewed hashes. Both rollback rehearsals recovered the candidate save. Production promotion remains gated on exact hosted CI. Human beta and public launch evidence remain open."
+        },
+        {
+          "at": "2026-12-12T15:36:29.691Z",
+          "status": "implementation-verified",
+          "note": "Prepared the private paired Football GM trial field kit with blank consent and attempt worksheets, balanced scheduling and a tested local scorer that preserves invalid, incomplete and unmatched denominators. The observed builds were staged 2af61475 and Football GM 2026.12.09.0720. This check recorded zero participant observations and establishes no preference result. The active exact CI and production acceptance remain separate release gates."
+        },
+        {
+          "at": "2026-12-12T17:12:53.470Z",
+          "status": "implementation-verified",
+          "note": "Pages 48995360121 failed because the first-debrief capture selected a hidden save replacement dialog sharing its style class. Exact local reproduction and a same-artifact 24-capture pass proved the scoped selection fix. The full run then measured 34-pixel Log and Saves controls. Exact 3e58806c enlarges those controls, and its full responsive aggregate passed 339 of 339 across all three viewport profiles. Both fixes passed independent review. Fresh exact CI 49002165095 and production acceptance remain open."
+        },
+        {
+          "at": "2026-12-12T19:44:56.615Z",
+          "status": "blocked",
+          "note": "The technical release cleared exact CI, staged and production evidence, visual checks, rollback rehearsals and both deployment workflows. The paired Football GM study has zero participants. Mail readiness, public beta and launch approval, and lifecycle authority remain open."
         }
       ],
       "dependencies": [
@@ -1443,5 +1623,5 @@
     "premiseDigest": "b9101af93e8f8c8da280f14ecf99b0deb22f112c032306f9c72cc3a9484d8f2e",
     "implementationDirty": []
   },
-  "executionUpdatedAt": "2026-12-12T13:05:56.088Z"
+  "executionUpdatedAt": "2026-12-12T19:44:56.615Z"
 }

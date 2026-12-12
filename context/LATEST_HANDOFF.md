@@ -1,40 +1,36 @@
-# Latest Handoff — Session 143 → Session 144
+# Latest Handoff — Session 144 → Session 145
 
-## Session 144 implementation in progress
+## Where We Left Off (Session 144)
 
-Session Intent: Execute the full 12-outcome Football GM comparison plan and then close out, push to main, and verify staging and production. The session is still active.
+Session Intent: Implement the admitted 12-outcome Football GM comparison plan, close out, push main, and deploy on staging and in production. Outcome: Partial. 8 outcomes cleared their acceptance checks and 4 have open readiness evidence. Deploy: verified staging, production Pages and Community API at 3e58806c.
 
-- `docs/AUDIT_2026-12-12.json` is the admitted plan. The timing gate passed before implementation with 27 verified premises. `docs/IMPLEMENT_PLAN.md` records all 12 outcomes in dependency order. The full comparison and focused browser evidence are in the ignored `.cache/audit-144/` workspace folder.
-- Local implementation includes atomic transfer admission and receiving backup and retry, Contact and corrected support copy, a focused mobile opening call, the isolated trade-deadline exercise, archive decision receipts and compact pick outcomes, feedback references and optional context preview, and local Co-GM proposals. Scope-specific candidate proof is recorded in the audit.
-- Chromium verified the mobile first call at 320 and 360 pixels, deadline reload behavior, the feedback preview and context opt-out, and stale and valid Co-GM proposals at a real Week 9 decision. The proposal test blocked external requests and saw only the existing Community Stats snapshot and Census paths. Accepting the suggestion staged the weekly plan without advancing the league. The save-codec benchmark and full Pages smoke suite are queued.
-- Roster, Contracts, inbound trades and Draft share a comparison layout. The Draft shortlist focuses the existing pick action after a keyboard selection. The static boot budget remains green. Keep the screenshot and interaction matrix open for candidate review.
-- Rival offers now distinguish a current-season push from a two-year rebuild and expire across season rollover. Deadline Practice reports four versioned match and roster outcomes. The Dynasty archive requests one season, refreshes it on return and follows a selected pick to the existing player dossier.
-- Quick View uses the live phase and takes the player into and back from the Draft Room. The dynasty archive keeps committed weekly decisions and controlled-club trades after their recent lists roll over. Shared weekly results require acknowledgement and a valid grouped board. The feedback inbox can retrieve a retained note using the player-facing reference.
-- The 25-season simulation is queued. The previous Pages smoke reached the game and failed on a collapsed Refresh control. The replacement checks the opening choice and resume on the candidate. Remaining work includes multi-season rival and save verification, challenge participation, full candidate accessibility and runtime evidence, mailbox delivery and reply identity, the deployed database role, exact deployment proof and player cohorts.
+- Shipped: First scouting decision, the GM workbench, traceable dynasty history, Deadline Practice and local Co-GM.
+- Tests: Exact CI 49002165095 passed 11 jobs, with 3,120 Node and 396 browser passes. The exact local responsive aggregate passed all 339 captures.
 
-## Where We Left Off (Session 143)
-
-Session Intent: run a fresh arc, push directly to main, and deploy to staging and production. Outcome: Achieved for both selected beta fixes and technical deployment. Deploy: 2d86a22e/f1f97ccd on independent staging Pages, production Pages and the production Community Stats API.
-
-- Tests: Exact CI 11/11. 3,082 unit passes, five skips.
+The native implementation goal continued this conversation’s admitted Session 144 audit. Its binding and the active-session history are preserved with the local evidence.
 
 ## What Shipped
 
-- Save transfer validates and confirms before the one-time request. Cancel preserves the typed code and open league. Competing Loads and Imports are disabled during collection, and network requests have a deadline.
-- Today's League shows the saved best only from a valid service acknowledgement. A refused post stays visible beside the public board. The game no longer infers a personal placement from a public callsign or score.
+- Guest onboarding starts with a scouting decision and shows a named, saved consequence. The return path restores that decision on desktop and phone.
+- Deadline Practice replays Buy, Counter and Hold against the same seed. The resulting card and replay link can be shared. Co-GM uses the same league facts and leaves commitment with the player.
+- Rival offers include context from league standings. The archive connects the trade, the pick and the player’s career. Compact indexes preserve older seasons and the browser can reopen a 30-season league.
+- Save collection is atomic and guarded by explicit replacement consent. The game preserves a collected save through a closed panel and can recover the prior league. Contact and Help route people to an in-game feedback reference.
+- The first Pages attempt hit a first-debrief selector collision. The corrected harness then exposed 34-pixel controls. The final release measures at least 44 pixels on the affected controls in both themes across all three viewport sizes.
 
 ## Verification
 
-- CI 48931686185 accepted 11 of 11 required jobs at 2d86a22e. Unit tests 3082 passed, 5 skipped, 0 failed. Focused Chrome 3/3 and route/store 33/33. The local importer cannot represent skipped tests. Required job steps and per-shard logs were checked directly.
-- Exact staging 14/14, production 14/14, backend schema 5 ready. Pages 48931835303, backend 48931837789.
-- Targeted rendered review: 62 capture hashes in docs/visual-qa/LATEST.json. Both themes and breakpoints. Community writes in browser proof used fixtures.
-- The first candidate 6d990e38 failed the hosted studio record checks because accepted items were still marked pending and the S142 truth heading was missing. The corrected candidate has identical application and test source. The recipient's strict premise recorder predates the shared timing schema, so the gate's recorded parent, exact inputs and pre-edit order were verified directly.
-- Rollback targets were read from the production Pages deployment and the image registry for 85572c72. Staging retains its preceding deployment. Staging uses independent Pages with the established shared Community Stats API.
+- Exact source 3e58806cd7aae68927b639d3bfd1428994e3c9ab and artifact 7aae7582a69e028acc408467e6eec06486c4412928054af942df55f7b0921b41. Staging e60baf33-9af2-4767-adce-273323d0fa92. Production f753ffef-0244-4dac-a195-38a1ef0bf627. Pages 49007114536 and Community API 49007116454.
+- CI 49002165095 passed all 11 required jobs. Node had 3,120 passes and 5 skips. Browser had 396 passes and 3 skips. The exact local responsive aggregate passed all 339 captures. Staging and production each passed 14 provenance checks. The API reports schema 5 ready. Four live offline replay and Co-GM profiles and four production opening journeys passed.
+- Hosted staging passed 64 public renders, 16 keyboard journeys, 56 game views and both legacy save paths. The visual receipt binds 38 inspected changes and 26 exact matches. Desktop and phone staged lab LCP measured 332 and 320 ms.
+- The staged rollback rehearsed offline recovery. Reconnect to the archived production application restored the candidate save and verified 396 requested entries. The production support fallback was evaluated on public routes. The write, receipt and consent drill ran in isolated PostgreSQL.
 
-## Open beta readiness
+## Open Acceptance
 
-- Public launch remains on hold for email delivery and reply proof, launch approval and lifecycle authority. Production database role application, concurrent upload admission and quarterback and running-back calibration remain open.
-- The audit documents the contact route and agent-documentation gaps. Current retention, financial outcome and playtester cohort data are unmeasured.
-- Creative Direction Record reviewed. No founder creative direction in this arc.
+- The dedicated production PostgreSQL app still uses its existing elevated role. The replacement role passed authenticated isolation and rollback rehearsals. Production application requires the outstanding bounded authorization.
+- The inbound support address and reply identity are unverified. A named operator and live dispositions are needed for the support loop.
+- The paired comparison kit is ready. Football GM 2026.12.09.0720 remains the observed benchmark. Zero player observations support a preference or comparative outcome.
+- Public lifecycle remains early access. Beta and launch approvals remain open. The Decision Archive renders internal team keys while the player dossier uses the fictional club identity.
 
-Prior S142 recovery and S141 history are retained in context/archive/LATEST_HANDOFF_BEFORE_S143.md.
+CDR reviewed. The founder set Football GM as the comparison target.
+
+The genome dimensions remain unmeasured. The generator found no scored dimension rows in the truth audit.

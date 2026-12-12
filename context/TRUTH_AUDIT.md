@@ -1,3 +1,6 @@
+Overall status: S144 accepted eight selected outcomes. Staging, production Pages and the Community API match 3e58806c. Four acceptance items remain open and public launch remains on hold.
+Last reviewed: 2026-12-12
+
 Overall status: S143 accepted both selected beta fixes. Staging and production verified at 2d86a22e/f1f97ccd. The backend is ready on the same source. Launch hold stands.
 Last reviewed: 2026-12-12
 
@@ -50,12 +53,6 @@ Last reviewed: 2026-12-02
 Overall status: S133 audit outcomes (16 of 16 shipped), the independent-review fixes, the second and third waves, the measurables glossary and the third-wave review fixes, and the matching frontend/API release are verified at aa2eaffc; the About & Press fold, the pre-setup sharing offer and the injury-by-frame measurement are verified at f58cb3af. Census uptake, player response, launch and adoption outcomes remain unmeasured.
 Last reviewed: 2026-11-24
 Public-safe summary only. Sensitive verification notes are maintained privately.
-
-## 2026-12-02 — Session 134 — Exact technical release and bounded findings
-
-All six selected L2 outcomes have dated execution evidence in the fresh S134 sidecar. Exact f8/d144 is deployed on independent staging and production, each14/14, and the API reports f8/schema4ready. Required CI11/11, actual hosted behavior,272 scoped pixel reviews and five-run performance pass are recorded in reports/s134-release-acceptance.json. Hosted raw units2990pass/5historicalskip/0fail and local Studio487/487 are separate; stale local full receipts were not refreshed by partial evidence.
-
-The actual continuous24-season sample is complete and source/baseline/archive lineage verified. The unchanged native report retains career44on-target/17watch/2QBout-of-range, progressionwatch and fail/incomplete numeric integrity after the12M-node cap. Original raw numeric coverage remains unverified; no lossy snapshot scan or raised ceiling was substituted. Admission timing and original capture/smoke failures remain explicit. No public launch, measured user outcomes, financial result or fleet adoption is inferred.
 
 ## 2026-12-02 — Session 135 — Original raw coverage and exact release
 
@@ -114,6 +111,12 @@ Hosted CI at fc72e3f2 covered the two browser journeys and the SQL statement-cov
 ## 2026-12-12 — S143 technical deployment
 
 Exact staging 14/14, production 14/14, backend schema 5 ready. Pages 48931835303, backend 48931837789. Exact hosted CI had all 11 required jobs green. The first candidate failed Studio assertions and did not publish. Targeted browser suites used isolated community fixtures, and staging has no independent Community Stats database.
+
+## 2026-12-12 — S144 staged and production release
+
+3e58806cd7aae68927b639d3bfd1428994e3c9ab and artifact 7aae7582a69e028acc408467e6eec06486c4412928054af942df55f7b0921b41 match both Pages origins. The independently attested Community API matches the revision and is schema 5 ready. Pages 49007114536 and API 49007116454. CI 49002165095 passed all 11 required jobs. Node had 3,120 passes and 5 skips. Browser had 396 passes and 3 skips. The exact local responsive aggregate passed all 339 captures. The original Pages attempt was blocked before publication. Both rollback targets recovered the named save in rehearsal.
+
+Public route, feedback fallback, offline replay, explicit Co-GM and guest opening checks passed. Production database least privilege, mail delivery, live support operation, player preference and launch authority remain unverified. No public superiority claim was made.
 
 <!-- ledger-roll:pointer -->
 ---

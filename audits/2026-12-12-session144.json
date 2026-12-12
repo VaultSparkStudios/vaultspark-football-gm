@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.3",
+  "date": "2026-12-12",
+  "session": 144,
+  "agent": "codex",
+  "project": "franchise-architect-football",
+  "intent": "Complete the Football GM comparison implementation, close out and deploy the selected outcomes.",
+  "intentStatus": "partial",
+  "sourceAudit": "docs/AUDIT_2026-12-12.json",
+  "itemsShipped": 8,
+  "itemsBlocked": 4,
+  "verification": {
+    "ci": "CI 49002165095 passed all 11 required jobs. Node had 3,120 passes and 5 skips. Browser had 396 passes and 3 skips.",
+    "responsiveCaptures": 339,
+    "origins": "14 of 14 staging and production, backend schema 5 ready",
+    "visual": "38 inspected hosted changes and 26 exact matches",
+    "replayProfiles": 4,
+    "coGmProfiles": 4,
+    "openingProfiles": 4,
+    "independentReview": {
+      "verdict": "pass",
+      "findingsFixed": 3,
+      "remaining": 0
+    }
+  },
+  "sil": {
+    "version": "3.0",
+    "score": 679,
+    "max": 1000,
+    "categories": {
+      "devHealth": 89,
+      "creativeAlignment": 94,
+      "momentum": 92,
+      "engagement": 76,
+      "processQuality": 76,
+      "crossRepoCoherence": 60,
+      "securityPosture": 84,
+      "ecosystemIntegration": 24,
+      "capitalEfficiency": 0,
+      "automationCoverage": 84
+    }
+  },
+  "release": {
+    "candidateRevision": "3e58806cd7aae68927b639d3bfd1428994e3c9ab",
+    "artifactDigest": "7aae7582a69e028acc408467e6eec06486c4412928054af942df55f7b0921b41",
+    "stagingDeploymentId": "e60baf33-9af2-4767-adce-273323d0fa92",
+    "productionDeploymentId": "f753ffef-0244-4dac-a195-38a1ef0bf627",
+    "pagesRun": 49007114536,
+    "apiRun": 49007116454,
+    "publicLaunch": "hold",
+    "blockers": [
+      "Restricted database role approval and application",
+      "Mailbox delivery and live support operation",
+      "Paired player trial",
+      "Public beta and launch authority"
+    ]
+  }
+}

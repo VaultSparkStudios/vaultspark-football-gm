@@ -1,5 +1,11 @@
 # Agent Memory
 
+## Session 144 durable patterns
+
+- Run the built responsive release matrix whenever game markup shares modal presentation styles. Select the actual dialog in capture and action checks.
+- A deadline test needs a demonstrably unresolved occurrence at the configured cutoff and a positive control one week later.
+- Bind technical release authority to the observed artifact and keep production database permissions and human beta proof separate.
+
 ## Session 132 durable patterns
 
 - A new browser spec is not evidence until it has run: three GM-career tests had never passed, and one hid a real defect (a hidden attribute overridden by a display rule).
@@ -102,14 +108,6 @@ S126 closeout lesson: canonical handoff headings carry session authority. Preser
 - Async owner actions must capture originating scope and recheck both Inbox scope and dashboard franchise after import and navigation; never resolve another franchise same-key item.
 - Structured deployment receipts need explicit status/count/revision formatting; missing verdict never implies verified.
 - Source-suite acceptance predates final metadata; final staged metadata must receive its own clean-checkout acceptance.
-
-
-## Session 122 durable patterns
-
-- Test generated game actions in a real franchise: active tab, visible target, focused heading and reload.
-- Keep current direct receipt authority separate from matching historical handoff evidence; structured and string rendering must use the same authority. Wrap limitations instead of truncating them.
-- Measure unchanged boot-byte budgets before cutting candidates; hosted Ready /game?resume=tab is a valid observed route.
-- Preserve rejected-candidate and bounded GET observation failures. Technical production evidence never clears independent launch or native closeout publication gates.
 
 <!-- ledger-roll:pointer -->
 ---

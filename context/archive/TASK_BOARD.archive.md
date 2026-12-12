@@ -2,6 +2,22 @@
 
 Append-only archive of entries rolled out of the live ledger. Verbatim; newest first. See `context/TASK_BOARD.md` for the working set.
 
+## S134 Wave status
+
+Session Intent: fresh full arc; audit beta reliability, implement the six selected outcomes, verify staging and production, then close out and push main. Native goal association is retained in the ignored arc binding.
+
+- [x] Wave 1: recover S133 record at a3f46670; start and bind S134; fresh six-outcome audit and candidate admission, premises 6/6 before edits.
+- [x] Wave 2: code/browser acceptance for the six selected implementations, current Studio484/484, focused browser20/20 and required candidate CI11/11. Five final audit outcomes are shipped; the continuous24 outcome remains pending its terminal sample.
+- [x] Wave 3: exact candidate CI11/11, continuous24/24 sample, independent staging14/14, frontend/API production deployment and14/14 readback,272 inspected images and hosted performance verified. Calibration/numeric findings remain separate future work.
+- [x] Wave 4: ordered write-back, six shipped dispositions, memory/intelligence, reviewed visuals, doctor0, current Studio487/487, staged security, independent review, containing main push/readback and signed Ark delivery verified. Final receipt publication is separately read back before native completion.
+
+
+## S134 future follow-ups — unselected
+
+- [ ] [SIL:134] Capture harness reliability: establish paint readiness for long media galleries and use ordinary modal viewport/scroll frames for oversized mobile epilogues. Current evidence was corrected with reviewed retakes/supplements.
+- [x] [S135 resolved] Original raw numeric coverage retained before every checkpoint for a fresh complete24-season sample; bounded resumable passes include warehouse and preserve legacy gaps/failures. S134 original missing data was never reconstructed.
+- [ ] [SIL:134] Evaluate quarterback career calibration from the24-season report: interceptions54.53 versus90 target and rushing yards2420.26 versus1750; preserve measured watch/out-of-range results before choosing changes.
+
 ## S133 Wave status
 
 Session Intent: /start, audit, implement the plan in efficiency order, close out, push to main and deploy.

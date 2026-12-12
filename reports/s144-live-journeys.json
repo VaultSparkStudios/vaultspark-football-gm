@@ -1,0 +1,48 @@
+{
+  "revision": "3e58806cd7aae68927b639d3bfd1428994e3c9ab",
+  "artifact": "7aae7582a69e028acc408467e6eec06486c4412928054af942df55f7b0921b41",
+  "opening": {
+    "profiles": 4,
+    "observedAt": "2026-12-12T19:44:18.365Z"
+  },
+  "deadlineReplay": {
+    "sha256": "9590f159bde3f7783ec734f14a6d50bcb5448e1907266e3ded77886fef39b2a3",
+    "profiles": 4,
+    "score": "20–25 vs. Nashville Comets."
+  },
+  "advisorProfiles": [
+    {
+      "profile": "desktop-dark",
+      "runtime": "worker",
+      "deadline": 10,
+      "externalModelRequestsObserved": 0,
+      "explicitHumanStage": true
+    },
+    {
+      "profile": "desktop-light",
+      "runtime": "in-page",
+      "deadline": 10,
+      "externalModelRequestsObserved": 0,
+      "explicitHumanStage": true
+    },
+    {
+      "profile": "phone-dark",
+      "runtime": "worker",
+      "deadline": 10,
+      "externalModelRequestsObserved": 0,
+      "explicitHumanStage": true
+    },
+    {
+      "profile": "phone-light",
+      "runtime": "in-page",
+      "deadline": 10,
+      "externalModelRequestsObserved": 0,
+      "explicitHumanStage": true
+    }
+  ],
+  "launch": {
+    "routes": 9,
+    "status": "blocked",
+    "blocker": "On-domain email inbound delivery and reply-as-alias are unverified."
+  }
+}

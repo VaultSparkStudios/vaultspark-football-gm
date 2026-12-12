@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0",
+  "sourceRevision": "3e58806cd7aae68927b639d3bfd1428994e3c9ab",
+  "artifactDigest": "7aae7582a69e028acc408467e6eec06486c4412928054af942df55f7b0921b41",
+  "origin": "https://staging.playfranchisearchitect.com",
+  "route": "/",
+  "verified": true,
+  "observedAt": "2026-12-12T17:24:01.437Z",
+  "receipt": "reports/s144-performance-measurement.json",
+  "receiptSha256": "11b68ff36adfc30a2e27af13961259e2060ab57832aa09d8c1619318ba18d126",
+  "profiles": [
+    {
+      "name": "desktop",
+      "runs": 3,
+      "lcpMs": 332,
+      "inpMs": 56,
+      "cls": 0.011
+    },
+    {
+      "name": "mobile",
+      "runs": 3,
+      "lcpMs": 320,
+      "inpMs": 16,
+      "cls": 0.0339
+    }
+  ],
+  "note": "Three hosted lab samples per profile. Field cohorts remain unmeasured.",
+  "sourceReceiptSha256": "5e7a512ee711599d16ff016960c85a8c7b6dc5c53e5841f18d9522c19cc788ae"
+}

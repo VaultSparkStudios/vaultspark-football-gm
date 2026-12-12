@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "hosted-rendered-pixel-review",
+  "sourceRevision": "3e58806cd7aae68927b639d3bfd1428994e3c9ab",
+  "artifactFingerprint": {
+    "algorithm": "sha256",
+    "digest": "7aae7582a69e028acc408467e6eec06486c4412928054af942df55f7b0921b41"
+  },
+  "observedAt": "2026-12-12T17:29:02.3502652Z",
+  "scope": "Reviewed stable staging public and workspace views, save replacement and offline Co-GM",
+  "inspection": {
+    "renderedPixelsReviewed": true,
+    "blockingDefectsOpen": 0,
+    "inspectedCaptures": 38,
+    "identicalCaptures": 26
+  },
+  "manifestSha256": [
+    "c7b2a811022ac1e798bdf369e5009d01b5624a43a9fb7d4d485c392aa24b56a5",
+    "251f046b8438bd60400cb14a2964072ea1a4cd977419dc4d1fd5ada576c79db0",
+    "0ce05c92f6f96216fc66fb709003f05d81713fe5e1bfc74962130260f7835ee5"
+  ],
+  "receiptSha256": "4535d83e6ed2ec28a9bc62479b0cc8008bc759691f670761b252dccff9eec11d"
+}

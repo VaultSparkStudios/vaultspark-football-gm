@@ -1,0 +1,99 @@
+{
+  "revision": "3e58806cd7aae68927b639d3bfd1428994e3c9ab",
+  "runId": 49002165095,
+  "attempt": 1,
+  "counts": [
+    {
+      "lane": "unit",
+      "name": "runtime",
+      "id": 150721225990,
+      "passed": 1474,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "lane": "unit",
+      "name": "core",
+      "id": 150721226015,
+      "passed": 812,
+      "failed": 0,
+      "skipped": 5
+    },
+    {
+      "lane": "unit",
+      "name": "studio",
+      "id": 150721226060,
+      "passed": 509,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "lane": "unit",
+      "name": "sim:contract",
+      "id": 150721226062,
+      "passed": 312,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "lane": "unit",
+      "name": "sim:realism",
+      "id": 150721226126,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "lane": "unit",
+      "name": "long",
+      "id": 150721226214,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "lane": "browser",
+      "name": "1",
+      "id": 150721226183,
+      "passed": 109,
+      "failed": 0,
+      "skipped": 2
+    },
+    {
+      "lane": "browser",
+      "name": "2",
+      "id": 150721226198,
+      "passed": 90,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "lane": "browser",
+      "name": "3",
+      "id": 150721226031,
+      "passed": 130,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "lane": "browser",
+      "name": "4",
+      "id": 150721225692,
+      "passed": 67,
+      "failed": 0,
+      "skipped": 1
+    }
+  ],
+  "totals": {
+    "unit": {
+      "passed": 3120,
+      "failed": 0,
+      "skipped": 5
+    },
+    "browser": {
+      "passed": 396,
+      "failed": 0,
+      "skipped": 3
+    }
+  }
+}

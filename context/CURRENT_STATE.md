@@ -1,5 +1,9 @@
 # Current State
 
+## 2026-12-12 — Session 144 — The first scouting call and the trade deadline
+
+The Football GM comparison led to a playable opening decision, offline deadline replay, traceable dynasty history, and a Co-GM briefing that runs locally. Saves and Backups and Load Log meet the 44-pixel control target. Staging and production serve 3e58806c and the API reports schema 5 ready. Verify the restricted production database role, confirm the support mailbox and operator, and measure the paired Football GM trial before beta or launch approval. See LATEST_HANDOFF for the release identity and evidence.
+
 ## 2026-12-12 — Session 143 — Save transfer and daily score feedback
 
 The game asks before consuming a transfer code and replacing the open league. The daily panel shows the local score, the acknowledged shared best, and the public board separately. On a refused submission it preserves the local result and still shows the public board when available. The score and callsign controls stay hidden when sharing is off.

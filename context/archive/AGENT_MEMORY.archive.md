@@ -2,6 +2,13 @@
 
 Append-only archive of entries rolled out of the live ledger. Verbatim; newest first. See `context/AGENT_MEMORY.md` for the working set.
 
+## Session 122 durable patterns
+
+- Test generated game actions in a real franchise: active tab, visible target, focused heading and reload.
+- Keep current direct receipt authority separate from matching historical handoff evidence; structured and string rendering must use the same authority. Wrap limitations instead of truncating them.
+- Measure unchanged boot-byte budgets before cutting candidates; hosted Ready /game?resume=tab is a valid observed route.
+- Preserve rejected-candidate and bounded GET observation failures. Technical production evidence never clears independent launch or native closeout publication gates.
+
 ## Session 121 durable patterns
 
 - Persist the initial Git HEAD in the actual lock writer; repeated startup must not replace the arc anchor.

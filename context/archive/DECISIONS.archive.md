@@ -1838,3 +1838,15 @@ Pages that repeated other pages were folded into them with 301s rather than kept
 ## 2026-12-02 — S133 recovery — Preserve the stylesheet decision
 
 The owner's 2026-11-29 decision keeps the shipped public stylesheet subset and the full game stylesheet. The per-screen split is closed, not carried. This recovery changes records only; no launch or lifecycle approval is inferred.
+
+## 2026-12-02 — Session 134 — Comparable starts and honest recovery evidence
+
+Weekly starts apply a common Balanced baseline and retain versioned setup provenance. Relevant settings/club changes permanently invalidate ranking eligibility; older unstamped saves remain playable with an explanation. The shared score board remains self-reported.
+
+Cloud storage reuses the existing snapshot codec. Integrity/authentication covers stored bytes;64MiB source and10MB stored limits are separate physical boundaries, with bounded raw fetch for truncated files and a local-export fallback. No new dependency or account system was added.
+
+Long diagnostics preserve one career across source/profile/config-bound checkpoints and retain incomplete progress separately from final reports. The actual24-season result is retained with its calibration misses and incomplete numeric scan. Serialized/rebuilt state is not evidence about unseen original raw numeric values.
+
+Existing action tags were pinned to their observed official commits; explicit registry release-age/integrity checks enforce policy where the installed npm ignores its age setting. Native tooling ownership and a hash-checked nested visual-record adapter preserve this repository's authority. Admission timing limitations and failed capture/smoke observations remain documented rather than re-dated.
+
+S134 conformance closeout: offline scan reports 0 ABSOLUTE gaps and 1 STRONG gap, CANON-045. Existing identity integration remains outside this selection: no new account/auth flow or launch transition was introduced. Keep the gap open for identity/launch readiness; deployment authorization remains bounded to the verified technical candidate. Manual, doctor-owned and portfolio checks are not claimed conformed.

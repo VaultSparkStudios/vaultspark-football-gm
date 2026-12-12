@@ -1,3 +1,27 @@
+## S144 waves
+
+- [x] Audit the guest website and game journeys against Football GM and admit twelve outcomes.
+- [x] Verify the scouting call, decision ledger, mobile workbench, long saves, rival market and dynasty lineage.
+- [x] Verify Deadline Practice and Co-GM through exact production Pages.
+- [x] Push the candidate and verify staging, production Pages and the exact Community API.
+
+## Blocked
+
+- [ ] [S144] Apply and read back the restricted production database role when authorized.
+- [ ] [S144] Verify mailbox delivery, reply identity and live support operation.
+- [ ] [S144] Run the paired Football GM trial and obtain the required beta and launch authority.
+
+## Next
+
+- [ ] [SIL:144] Run the full built responsive aggregate before dispatch whenever game markup or styles change.
+- [ ] [SIL:144] Make the Decision Archive use the displayed fictional club identity for traded-pick receipts.
+
+## Human Action Required
+
+- [ ] **Production database change** — Authorize the scoped role switch and Community API restart.
+- [ ] **Support mailbox** — Confirm the support destination and authorize a delivery and reply test.
+- [ ] **Public beta and launch** — Name the support operator and approve invitations and the applicable lifecycle action when ready.
+
 ## S143 waves
 
 - [x] Wave 1 — Recover the prior write-back and run a fresh beta audit.
@@ -145,22 +169,6 @@ Session Intent: whole-project audit, implement the 22-item plan in order, close 
 
 - [ ] [SIL:135] Serialize build output mutation against Studio checks that read static artifacts; preserve the observed transient preload failure as a regression premise.
 - [ ] [SIL:135] Establish an owner-approved first-party CI evidence trust path with immutable digests, safe extraction and scoped authorization, reducing repeated archive exception friction.
-
-## S134 Wave status
-
-Session Intent: fresh full arc; audit beta reliability, implement the six selected outcomes, verify staging and production, then close out and push main. Native goal association is retained in the ignored arc binding.
-
-- [x] Wave 1: recover S133 record at a3f46670; start and bind S134; fresh six-outcome audit and candidate admission, premises 6/6 before edits.
-- [x] Wave 2: code/browser acceptance for the six selected implementations, current Studio484/484, focused browser20/20 and required candidate CI11/11. Five final audit outcomes are shipped; the continuous24 outcome remains pending its terminal sample.
-- [x] Wave 3: exact candidate CI11/11, continuous24/24 sample, independent staging14/14, frontend/API production deployment and14/14 readback,272 inspected images and hosted performance verified. Calibration/numeric findings remain separate future work.
-- [x] Wave 4: ordered write-back, six shipped dispositions, memory/intelligence, reviewed visuals, doctor0, current Studio487/487, staged security, independent review, containing main push/readback and signed Ark delivery verified. Final receipt publication is separately read back before native completion.
-
-
-## S134 future follow-ups — unselected
-
-- [ ] [SIL:134] Capture harness reliability: establish paint readiness for long media galleries and use ordinary modal viewport/scroll frames for oversized mobile epilogues. Current evidence was corrected with reviewed retakes/supplements.
-- [x] [S135 resolved] Original raw numeric coverage retained before every checkpoint for a fresh complete24-season sample; bounded resumable passes include warehouse and preserve legacy gaps/failures. S134 original missing data was never reconstructed.
-- [ ] [SIL:134] Evaluate quarterback career calibration from the24-season report: interceptions54.53 versus90 target and rushing yards2420.26 versus1750; preserve measured watch/out-of-range results before choosing changes.
 
 <!-- ledger-roll:pointer -->
 ---
