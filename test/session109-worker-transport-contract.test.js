@@ -139,7 +139,11 @@ async function runFixture(request, readWriteVersion) {
   return responses;
 }
 
-test("session109: worker transport yields byte-equal JSON and an exact storage replay", async () => {
+test("session109: worker transport yields byte-equal JSON and an exact storage replay", async (t) => {
+  // Make each backup distinct within a run while sending identical inputs to
+  // the two transports under test, including their slot identifiers.
+  let nonce = 0;
+  t.mock.method(globalThis.crypto, "randomUUID", () => `${(++nonce).toString(16).padStart(8, "0")}-0000-4000-8000-000000000000`);
   // ── in-page runtime ──────────────────────────────────────────────────────
   let restoreClock = installDeterministicClock();
   const inPageStorage = createMemoryStorage();
@@ -152,6 +156,7 @@ test("session109: worker transport yields byte-equal JSON and an exact storage r
   }
 
   // ── worker transport (double) ────────────────────────────────────────────
+  nonce = 0;
   restoreClock = installDeterministicClock();
   const replayStorage = createMemoryStorage();
   const storageOps = [];
