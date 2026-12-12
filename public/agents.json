@@ -33,10 +33,15 @@
   "llms": "https://playfranchisearchitect.com/llms.txt",
   "challengeLinks": {
     "practice": "https://playfranchisearchitect.com/challenges#deadline-practice",
+    "practiceReplay": {
+      "example": "https://playfranchisearchitect.com/challenges?practice=deadline-practice-v1&rules=1.0&branch=hold#deadline-practice",
+      "branches": ["buy", "counter", "hold"],
+      "behavior": "Open the offer and choose a branch to run one seeded game locally. Replay links copied in the game can carry the originating build. A different build is disclosed before play."
+    },
     "weekly": "https://playfranchisearchitect.com/?challenge=weekly",
     "daily": "https://playfranchisearchitect.com/?challenge=daily",
     "code": "https://playfranchisearchitect.com/?challenge={VSFC1 challenge code}",
-    "behavior": "Fills in the start page with that league. The visitor still starts it locally. Shared board scores are sent only with Community Stats enabled.",
+    "behavior": "Daily, weekly, and code links fill in the start page. The visitor starts the league locally. Shared board scores are sent only with Community Stats enabled.",
     "documentation": "https://playfranchisearchitect.com/llms.txt"
   },
   "entrypoints": [

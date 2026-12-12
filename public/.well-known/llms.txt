@@ -37,6 +37,8 @@ Starting a league from a link:
 - /?challenge=<code> - one exact league from a challenge code. A code looks like VSFC1.<base64url JSON>.<4-character checksum>; the JSON holds s (seed), y (start year), t (club id) and, optionally, rs (seasons to a title to beat) and rn (challenger name). A code with a wrong checksum is rejected, not repaired.
 The link fills in the start page and the visitor starts the league locally. Shared board scores are sent only with Community Stats enabled.
 
+For Deadline Practice, /challenges?practice=deadline-practice-v1&rules=1.0&branch=hold#deadline-practice highlights the hold branch. The other branches are buy and counter. Open the offer and choose a branch to run the seeded exercise locally. Copied replay links can include the originating build, and the page discloses build differences before play.
+
 Reading a running franchise (co-gm-briefing, version 1.0):
 From the Desk at /game, open Co-GM Brief to copy or download a briefing. On a phone in Quick View, choose Full View first. The JSON with kind "co-gm-briefing" includes the franchise authority, current command, pressure, architect thesis and recent decisions. It carries only information the player can already see. Export is player-initiated.
 Its JSON Schema: https://playfranchisearchitect.com/schemas/co-gm-briefing-1.0.schema.json

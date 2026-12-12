@@ -86,7 +86,7 @@ test("the replay card and link use a selected branch and the receiving player ch
     await receiver.getByRole("button", { name: "Trade a Round 2 pick" }).click();
     const senderResult = page.locator("#deadlinePracticeReceipts article").filter({ hasText: "Deal accepted" });
     const recipientResult = receiver.locator("#deadlinePracticeReceipts article").filter({ hasText: "Deal accepted" });
-    await expect(recipientResult).toContainText(await senderResult.locator("p").nth(1).textContent(), { timeout: 45_000 });
+    await expect(recipientResult.locator(".deadline-result-score")).toHaveText(await senderResult.locator(".deadline-result-score").textContent(), { timeout: 45_000 });
     await receiver.evaluate(() => Object.defineProperty(navigator, "clipboard", { value: undefined }));
     await receiver.getByRole("button", { name: "Copy replay link" }).click();
     await expect(receiver.getByRole("textbox", { name: "Replay link", exact: true })).toHaveValue(replay.href);

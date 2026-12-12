@@ -45,21 +45,22 @@ function renderOutcomes(selectedChoice = shareChoice.value) {
     card.className = "deadline-result-card";
     const title = document.createElement("h4");
     title.textContent = choice === "counter" && outcome.dealStatus === "accepted" ? "Counter accepted" : RESULT_TITLES[outcome.dealStatus];
+    const score = document.createElement("p");
+    score.className = "deadline-result-score";
+    score.textContent = `${outcome.game.score}–${outcome.game.opponentScore} vs. ${outcome.game.opponent}.`;
     const summary = document.createElement("p");
     summary.textContent = `Cap space ${currency.format(outcome.capAfterDecision)}. ${outcome.pick.year} Round ${outcome.pick.round} pick belongs to ${outcome.pick.owner}.`;
-    const score = document.createElement("p");
-    score.textContent = `${outcome.game.score}–${outcome.game.opponentScore} vs. ${outcome.game.opponent}.`;
     const objectives = document.createElement("ul");
     for (const [key, label] of CHECKS) {
       const row = document.createElement("li");
       row.textContent = `${label} · ${outcome.objectives[key] ? "Yes" : "No"}`;
       objectives.append(row);
     }
-    card.append(title, summary, score, objectives);
+    card.append(title, score, summary, objectives);
     const comparison = compareToHolding(outcome, hold);
     if (comparison) {
       const deltas = document.createElement("p");
-      deltas.className = "small";
+      deltas.className = "deadline-result-delta";
       const signedCurrency = `${comparison.capChange > 0 ? "+" : ""}${currency.format(comparison.capChange)}`;
       deltas.textContent = `Compared with holding · ${signedCurrency} cap room · ${comparison.marginChange > 0 ? "+" : ""}${comparison.marginChange} points of game margin`;
       card.append(deltas);

@@ -5,6 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { inspectPublicFooterContract, PUBLIC_COPYRIGHT, PUBLIC_STUDIO_ORIGIN } from "../scripts/lib/public-footer.mjs";
 import { inspectPublicTruth } from "../scripts/check-public-truth.mjs";
+import { DEADLINE_PRACTICE_BRANCHES, DEADLINE_PRACTICE_CASE, DEADLINE_PRACTICE_CRITERIA, readDeadlineReplay } from "../public/lib/deadlinePracticeContract.js";
 
 const requiredFiles = [
   "../public/about.html",
@@ -42,6 +43,14 @@ test("public Pages bundle has contact, legal, sitemap, and agent metadata source
   const llms = fs.readFileSync(new URL("../public/.well-known/llms.txt", import.meta.url), "utf8");
   assert.match(llms, /Proprietary - All Rights Reserved/);
   assert.match(llms, /football@playfranchisearchitect\.com/);
+  const replay = agents.challengeLinks.practiceReplay;
+  assert.deepEqual(replay.branches, Object.keys(DEADLINE_PRACTICE_BRANCHES));
+  assert.deepEqual(readDeadlineReplay(replay.example), {
+    caseId: DEADLINE_PRACTICE_CASE, criteriaVersion: DEADLINE_PRACTICE_CRITERIA, choice: "hold", revision: null
+  });
+  const { origin, pathname, search, hash } = new URL(replay.example);
+  assert.equal(origin, new URL(agents.canonicalUrl).origin);
+  assert.ok(llms.includes(`${pathname}${search}${hash}`));
 
   const sitemap = fs.readFileSync(new URL("../public/sitemap.xml", import.meta.url), "utf8");
   assert.match(sitemap, /about\.html/, "About & Press is listed");
