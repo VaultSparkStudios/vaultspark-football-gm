@@ -263,10 +263,7 @@ export function renderScouting() {
     setMetricCardValue("scoutingPointsCard", "-", "accent");
     setMetricCardValue("scoutingBoardCard", "-", "accent");
     setMetricCardValue("scoutingLockCard", "-", "warning");
-    const scoutingSpotlight = document.getElementById("scoutingSpotlight");
-    if (scoutingSpotlight) {
-      scoutingSpotlight.innerHTML = `<div class="small">Load the board to compare the public grade and your club's report.</div>`;
-    }
+    renderScoutingSpotlight(false);
     renderPulseChips("scoutingPulseBar", [], "Scouting signals will appear here");
     const insight = document.getElementById("scoutingInsightText");
     if (insight) insight.textContent = "Use the table to scout prospects and build a top-20 board.";
@@ -359,14 +356,19 @@ export function renderScouting() {
   }
 }
 
-export function renderScoutingSpotlight() {
+export function renderScoutingSpotlight(boardLoaded = true) {
   const spotlight = document.getElementById("scoutingSpotlight");
   if (!spotlight) return;
   const scouting = state.scouting;
   const selectedId = document.getElementById("scoutingFocusSelect")?.value;
-  const featured = scouting?.prospects?.find((prospect) => prospect.playerId === selectedId);
+  const featured = boardLoaded && scouting?.prospects?.find((prospect) => prospect.playerId === selectedId);
   if (!featured) {
-    spotlight.innerHTML = `<p class="small">Prospect reports will appear when the next draft class is available.</p>`;
+    const message = document.createElement(boardLoaded ? "p" : "div");
+    message.className = "small";
+    message.textContent = boardLoaded
+      ? "Prospect reports will appear when the next draft class is available."
+      : "Load the board to compare the public grade and your club's report.";
+    spotlight.replaceChildren(message);
     return;
   }
   const { publicOverall, clubOverall, difference } = scoutingGrades(featured.baselineScout, featured.scoutedOverall);

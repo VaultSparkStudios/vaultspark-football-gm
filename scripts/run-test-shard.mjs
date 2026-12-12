@@ -218,6 +218,7 @@ export const SHARDS = {
     "test/league-story-export.test.js",
     "test/challenge-codes.test.js",
     "test/weekly-challenge.test.js",
+    "test/deadline-practice.test.js",
     "test/attribute-categories.test.js",
     "test/coaching-lineage-authority.test.js",
     "test/create-api-client.test.js",

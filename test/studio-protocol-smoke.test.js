@@ -11,6 +11,7 @@ import { parseHumanItems, parseUnifiedItems } from "../scripts/lib/task-board.mj
 import { ensureAges } from "../scripts/lib/human-action-ages.mjs";
 import { classifyBlocker } from "../scripts/lib/blocker-rules.mjs";
 import { SCAN_ROOTS, scanDirectChildProcessImports } from "../scripts/check-windows-hide.mjs";
+import { RESPONSIVE_TABS, responsiveCaptureFailures } from "../scripts/lib/responsive-evidence-contract.mjs";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -47,10 +48,12 @@ test("architecture evidence uses non-mutating, self-validating authorities", () 
   assert.equal(existsSync(join(repoRoot, "scripts", "split-app.mjs")), false);
   assert.equal(existsSync(join(repoRoot, "scripts", "capture-theme.mjs")), false);
   const responsive = readFileSync(join(repoRoot, "scripts", "responsive-evidence.mjs"), "utf8");
+  const responsiveTabIds = new Set(RESPONSIVE_TABS.map(({ id }) => id));
+  assert.match(responsive, /for \(const \{ id: tabId, label \} of RESPONSIVE_TABS\)/);
   for (const tab of ["overviewTab", "rosterTab", "contractsTab", "scoutingTab", "historyTab", "statsTab", "settingsTab"]) {
-    assert.match(responsive, new RegExp(`\\[\\\"${tab}\\\"`));
+    assert.ok(responsiveTabIds.has(tab), `Missing required responsive tab ${tab}`);
   }
-  assert.match(responsive, /required capture missing/);
+  assert.deepEqual(responsiveCaptureFailures([], ["desktop-game-overview-light"]), ["desktop-game-overview-light: required capture missing"]);
   assert.match(responsive, /runtimeErrors/);
 });
 

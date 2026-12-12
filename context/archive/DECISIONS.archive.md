@@ -1804,3 +1804,37 @@ Current C4 follow-through accepted (same S130): source 67ab750b40bad7751a5374b6f
 ## 2026-11-16 — Session 131 — The injury clock counts games served
 
 Regular-season recovery ticks once per elapsed week after that week's games, after both injury sources (generateWeekEvents and rollGameInjuries) have rolled; between weeks, weeksRemaining is the number of team games still to miss under the standard plan, and a bye counts as a served week. Kickoff readiness reads live injury state, with no pre-healed preview. The headless test-only simulator keeps its pre-game tick; the postseason clock is unchanged and is a recorded follow-up. A live Questionable tag (weeksRemaining 0) is a game-time status that does not by itself keep a player out, labelled once in public/lib/injuryStatus.js; other zero-week injuries still read as recovered. Consequences accepted: an elevated player's last injured week now earns an elevation-injury-continuation pension game, and league-wide results drift (golden master s131-v4, S119/S118/S116 byte-identical). Frontend and API source 0c6fa04ca73fe6da1c0415d3a09de686826e245e, artifact d45e55a7; hosted CI 7/7 (run 43801823248); staging 14/14 and 10/10 provenance; production promotion run 43801879516 with 327/327 responsive records; API database ready; release authority verified; doctor 12/12; reports/s131-release-acceptance.json. Technical release only.
+
+## 2026-11-18 — Session 132 — A job on the line, and rivals who can be wrong
+
+A general manager can be dismissed when owner patience reaches the dismissal line at the season review, and then chooses a club from a job market or starts a new league. Sandbox rules and a lobby that two or more general managers share are exempt; Relaxed difficulty warns but never dismisses. Free club switching is a Sandbox capability. The rules live at the command boundary so CPU code paths are unaffected. A league that has used Sandbox rules stays a Sandbox league, a lobby of one is a single-player league, and a general manager without a club cannot simulate, change rules or open a lobby.
+
+Rival clubs draft on a per-club scouted read: the public board value moved toward the truth by the club's scouting accuracy and the prospect's projected round, plus club-specific noise. Accuracy is seed-derived per club plus its real scouting bonus. A delegated pick for the user's club reads the user's own board, so autopilot no longer sees through the fog. Accepted consequence: results after the first draft change (golden master s132-v5).
+
+Feedback notes are sent only on Send, carry a fixed context and no identifier that is stored, and are deleted after 30 days. Error reports need sharing to be on; message text is kept only for the browser's own error types and all quoted text is removed.
+
+The published mounts stay a declared contract; only the nested copies were removed. Minification is build-time only, with authored sources unchanged. No accounts for beta. The release label does not change until beta launch.
+
+## 2026-11-19 — Session 132, second release — What the challenge board may say
+
+The weekly challenge board publishes a count and enough to place one score, and nothing else: no median, no top-decile figure. It gives no figures below five browsers and republishes only when the count has moved by five, so two reads cannot be differenced to recover one browser's score. A browser posts only with Community Stats on, and posts each week's score once.
+
+A staged weekly game plan applies to the next game only and is cleared after every simulated week, including inside a multi-week advance. The dials are bounded so a plan shifts play counts, run share and takeaways by single-digit percentages; results change for leagues that use them (golden master s132-v6).
+
+GM Profile owns career, trophies, share cards and saves; Settings owns settings. Control ids were kept so saved habits and tests carry over. No accounts: the profile is local to the browser.
+
+Barlow and Barlow Semi Condensed are bundled from the fontsource packages (SIL Open Font License). The package-trust gate returned REVIEW 60/100; registry, source, licence and absence of install scripts were checked by hand before install.
+
+The least-privilege database role is prepared but not applied, because the service still runs its own migrations at start and would lose the rights it needs.
+
+## 2026-11-24 — Session 133 — Default-on anonymous counts, and bodies in the sim
+
+Studio decision: anonymous league totals (the Gridiron Census) are on by default with a one-click opt-out, and per-browser detail stays opt-in. The default-on part carries no identifier, stores nothing in the browser except the player's own off switch, honours Global Privacy Control and Do Not Track, and is inert outside a real page. The service keeps one total per metric per day and counts only the live origin. It is named the Gridiron Census because "League Pulse" is already an in-game screen. Several EU states require consent even for cookieless analytics; that is to be checked before launch.
+
+A player's frame changes games through bounded edges against centres measured from the live league each game, never constants, and draws no random numbers. The separate aging curve for physical ratings is deferred, because shifting which ratings absorb development moves overall and needs its own parity window.
+
+Pages that repeated other pages were folded into them with 301s rather than kept as thin destinations. Portraits remain byte-identical to saved looks unless club colours are passed.
+
+## 2026-12-02 — S133 recovery — Preserve the stylesheet decision
+
+The owner's 2026-11-29 decision keeps the shipped public stylesheet subset and the full game stylesheet. The per-screen split is closed, not carried. This recovery changes records only; no launch or lifecycle approval is inferred.

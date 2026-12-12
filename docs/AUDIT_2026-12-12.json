@@ -202,6 +202,11 @@
           "at": "2026-12-12T08:11:34.355Z",
           "status": "pending",
           "note": "Local PostgreSQL 17 fixture applied the project runtime grants and verified managed startup, denied schema creation, 64-file and 256 MiB admission with eight connections, and one-time collection. Chromium proved confirmation, interruption and retry with one collection request, and previous-league restore. Live role and release-candidate recovery are pending."
+        },
+        {
+          "at": "2026-12-12T11:45:05.813Z",
+          "status": "pending",
+          "note": "The actual staged 9c32205b browser used a disposable PostgreSQL fixture through the same-revision HTTP handler. Cancel made no collection request. The encrypted transfer had a 3599-second remaining TTL, received once, recovered the sender league and left a backup of the recipient league. Reusing the code and reading an expired code both returned 404. Forced retention cleanup removed the expired row, and the scoped service role could not create a table. No requests reached the production Community API. This does not establish the deployed production database role."
         }
       ],
       "dependencies": [],
@@ -279,6 +284,21 @@
           "at": "2026-12-12T09:49:46.391Z",
           "status": "pending",
           "note": "The immutable 70aa2166 Pages build passed 64 public renders, 16 keyboard link journeys and 56 active game-tab renders across phone, desktop and both themes. The standard public QA checked 60 captures against generated content-security headers, observed theme and layout. Deployment and live delivery remain pending."
+        },
+        {
+          "at": "2026-12-12T11:45:05.827Z",
+          "status": "pending",
+          "note": "The same staged source and artifact were read before and after the browser matrix. All 64 public renders and 16 keyboard navigation journeys passed across both sizes and themes. The inspected capture set includes Contact, Help, FAQ, release status and media. The gallery was recaptured after lazy image decode and the landing after readiness. Mailbox delivery remains open."
+        },
+        {
+          "at": "2026-12-12T12:16:46.198Z",
+          "status": "pending",
+          "note": "Read-only provider checks show Cloudflare Email Routing enabled and the domain using Cloudflare MX. The available scopes returned HTTP 403 for zone rules, account rules and the catch-all. The connected outbound provider did not list the project domain. The connected Gmail search found no matching inbound or sent-as messages. This checks available configuration and mailbox evidence. Actual inbox delivery and reply identity remain unverified, with no mail sent."
+        },
+        {
+          "at": "2026-12-12T12:36:35.879Z",
+          "status": "implementation-verified",
+          "note": "Built contact route, corrected save guidance and verified canonical and redirect behavior in the exact staged browser matrix. Support inbox delivery and reply identity remain pending."
         }
       ],
       "dependencies": [
@@ -346,6 +366,11 @@
           "at": "2026-12-12T08:27:48.251Z",
           "status": "pending",
           "note": "Chromium confirmed the opening consent summary and Confirm Call both fit at 320×568 and 360×640. Selection survives redraw and reload, and the deferred flow restores keyboard focus. Paired player activation evidence remains pending."
+        },
+        {
+          "at": "2026-12-12T12:08:31.609Z",
+          "status": "pending",
+          "note": "Scripted use of each live guest path from the public landing on desktop and emulated phone found three interactions for the staged first-call choice and six for the Football GM finance change. Football GM saved the scouting expense setting and it survived reload. Franchise Architect invested six points in the named prospect, but the internal opening ID and generic result made the consequence hard to locate, and mobile Quick View omitted it. 1e94ca2c puts the named choice and exact consequence on both views and refreshes Quick View on confirmation. Twenty-two focused Node checks and three browser cases passed, including reload, retained focus and short phones. Eight inspected before/stage and after/source screenshots cover both sizes and themes. This observation uses different default clubs and different kinds of scouting decisions. Human comparison evidence remains open."
         }
       ],
       "dependencies": [
@@ -408,6 +433,11 @@
           "at": "2026-12-12T08:11:34.399Z",
           "status": "pending",
           "note": "Versioned isolated Deadline Practice offers Buy, Counter and Hold through the actual trade authority, simulates a game per branch and stores local results. Engine and browser tests confirm reproducibility and active-save isolation. Real offers write decision receipts into the archive. Later-season scenario continuation is pending."
+        },
+        {
+          "at": "2026-12-12T11:18:09.890Z",
+          "status": "pending",
+          "note": "a8a9d04f verifies a real generated Indianapolis offer accepted exactly once in the shared handler. A repeat was refused, the negotiated pick changed owner, and the recorded reason remained attached. With three actual weekly tactical calls, the offer survived the 2027 draft, codec restore, browser reload and visible archive receipt. Eight local before/after device and theme profiles passed with the new archive view. The targeted offer and archive suite passed 27 tests. Combined release acceptance remains pending."
         }
       ],
       "dependencies": [
@@ -486,6 +516,16 @@
           "at": "2026-12-12T09:44:17.098Z",
           "status": "pending",
           "note": "Release evidence now derives its panel inventory from one shared contract and includes League Log and GM Profile in both themes at every required viewport. Local responsive contract and publication tests passed. Exact full rendered evidence and published QA review remain open."
+        },
+        {
+          "at": "2026-12-12T11:45:05.834Z",
+          "status": "pending",
+          "note": "Exact staged 9c32205b passed 56 game-tab renders across both themes and sizes with labeled visible panels and no horizontal overflow. Keyboard interaction focused the League Log region and confirmed the opening choice summary was visible on phones. The inspected staging screenshots are digest-bound."
+        },
+        {
+          "at": "2026-12-12T12:08:31.618Z",
+          "status": "pending",
+          "note": "1e94ca2c surfaces the persisted opening scouting decision and result above the Quick View decision deck and keeps the full Desktop receipt. Before/after desktop and phone pixels were reviewed in both themes. The local source capture proved the receipt lies in the phone viewport and the bottom actions remain accessible. The one-time Quick View receipt ends after the first game, with later legacy scouting results visible on the Desk."
         }
       ],
       "dependencies": [
@@ -560,6 +600,16 @@
           "at": "2026-12-12T09:08:11.524Z",
           "status": "pending",
           "note": "The operator can now retrieve a retained note by the receipt reference. A scoped local PostgreSQL role submitted a synthetic note and found precisely that note by its reference while a 31-day-old fixture stayed hidden. Chromium verified the feedback form retains text if the receipt is missing and displays the confirmed reference after retry. Live triage and funnel interpretation remain pending."
+        },
+        {
+          "at": "2026-12-12T10:52:19.527Z",
+          "status": "pending",
+          "note": "03c97b34 fixed two issues exposed by end-to-end tests. A checked first-use sharing choice is applied after a successfully created league and before its setup milestone is processed. A refused start and unchecked sharing produced no detailed Community requests in Chromium fixtures. The real feedback transport accepted its exact 202 count and reference from a localhost service backed by disposable PostgreSQL under the scoped runtime role, and operator lookup found one note with that reference. Legacy timestamped 202 responses remain valid during rollout. Focused suites passed 98 Node and 12 Chromium cases, with independent review. The live first-steps service returns no publishable counts for the observed windows. Live triage and paired beta research remain pending."
+        },
+        {
+          "at": "2026-12-12T11:45:05.822Z",
+          "status": "pending",
+          "note": "The actual staged 9c32205b form submitted a synthetic note through the same-revision HTTP handler to an isolated local PostgreSQL database. Its visible receipt reference matched exactly one saved note. The staging fixture forwarded zero requests to the production Community API. Public mailbox delivery, live feedback disposition and paired player uptake remain unmeasured."
         }
       ],
       "dependencies": [
@@ -644,6 +694,36 @@
           "at": "2026-12-12T09:23:39.993Z",
           "status": "pending",
           "note": "A 1,104-retiree, 25-year synthetic stat fixture reproduced every prior Hall of Fame candidate row. Across three repeated scoring passes, the median fell from 234 ms to 44 ms. The simulation-backed Hall test and full 25-season storage measurements remain underway."
+        },
+        {
+          "at": "2026-12-12T10:37:59.076Z",
+          "status": "pending",
+          "note": "cf9776a6 now validates packed statistics without materializing and discarding a full set of live counters on preflight. Eight focused tests passed, and independent review passed without findings. On a generated 31 MB snapshot with 3,600 retirees, the final six-trial Node benchmark reduced the median restore from 1.786 to 1.411 seconds with identical exported snapshot hashes. The input was already decoded. An actual 30-season frozen save was located and its candidate browser proof entered shared capacity. The growing fresh run reached season 19 and archived seven draft years. Full candidate readiness remains pending."
+        },
+        {
+          "at": "2026-12-12T10:38:25.230Z",
+          "status": "pending",
+          "note": "actual frozen 30-season save verified by its input and report hashes, with six interleaved Node restores. Median session rebuild fell from 10.700 to 9.593 seconds and all six exported snapshots had the same SHA-256. The 12.02 MB save took 32.675 seconds in one separate decode on the loaded host. This is a regression test for a real earlier career, with candidate browser load and current-generation career evidence still pending. The broader persistence suite passed 49 checks."
+        },
+        {
+          "at": "2026-12-12T10:52:19.517Z",
+          "status": "pending",
+          "note": "beea99c7 decodes the existing lossless layout format with fewer temporary arrays and preserves both UTF-8 expansion and nesting limits. On the unchanged, hash-verified 12.02 MB 30-season save, isolated decoder medians were 2.460 to 1.482 seconds in Node and 1.189 to 0.969 seconds in Chromium, three trials per version in each runtime. Decoded outputs were byte-identical. Reviewed prototype behavior and budget boundaries independently. The sample measures decode through layout expansion, separate from browser resume. The fresh timed career reached season 20 with eight archived draft years."
+        },
+        {
+          "at": "2026-12-12T11:18:09.911Z",
+          "status": "pending",
+          "note": "On the hash-verified actual 30-season save, all 8992 eligible Hall candidates, ballot and inductions matched the prior category-table projection. Candidate scoring preserved the saved state. Median scoring was 4227 ms for the baseline and 3342 ms for the batched path. The independent simulation-backed test stopped in the shared capacity queue before running; the preserved save supplies a separate actual long-career check."
+        },
+        {
+          "at": "2026-12-12T11:30:14.153Z",
+          "status": "pending",
+          "note": "The final true 25-season checkpoint compressed from 129,643,903 to 10,805,675 bytes in 3,610 ms, then restored through the production Node codec in 5,328 ms. The separate frozen 30-season Node roundtrip compared all 11,930 decoded identities, authored and resolved physical fields, and raw measurement provenance with zero differences. The initial built-browser attempt reported differing raw digests in both modes. 9c32205b compares decoded fields across both supported representations. Its exact built browser rerun is queued."
+        },
+        {
+          "at": "2026-12-12T11:33:38.938Z",
+          "status": "pending",
+          "note": "Exact built candidate 9c32205b passed named IndexedDB load after league replacement and reload in both worker and in-page browsers. Both restored 30 season years, reached 2056 and checked all 11,930 decoded person records, including raw provenance, with no differences or degraded save store warning. Both agree with the frozen input digest 351c3dfa51f8ed965b73360060fc14f024919f9888e1727d784d22a5f38bb7c6. Cold browser boot reachability passed at 640,436 of 730,000 bytes and 51 of 58 modules with zero lazy leaks."
         }
       ],
       "dependencies": [
@@ -727,6 +807,36 @@
           "at": "2026-12-12T10:13:18.476Z",
           "status": "pending",
           "note": "Rivals with at least six games of current standings can shift toward buying this season or conserving young assets. Incoming offers and trade commits now read the same league deadline, and old offers close against that rule. Eight generated leagues tested under three scripted records produced 30 offers over 96 market weeks, covering all three policy reasons. Twelve trades committed through the engine with verified ownership and a single matching transaction. Focused trade, command and scouting coverage passed 24 tests. Seeded golden and live candidate acceptance are pending."
+        },
+        {
+          "at": "2026-12-12T11:18:09.905Z",
+          "status": "pending",
+          "note": "90920f51 preserves the specific 409 deadline reason when a pending inbound offer first expires at the shared closure boundary. The archive and full inbound suite passed all 27 checks. Two observed 2027 market runs from seed 144017 branches produced no eligible offers, including the run that finished and restored into 2028. These outcomes establish a quiet market in those runs. Seeded comparative market depth and candidate golden verification remain open."
+        },
+        {
+          "at": "2026-12-12T11:30:14.127Z",
+          "status": "pending",
+          "note": "13561846 publishes inbound offers only after the calendar reaches an actionable week. The deadline transition expires pending offers before the next decision and retains the specific 409 for stale responses, including legacy offers saved with resolution text alone. The exact release candidate still requires seeded comparative market and golden verification. Independent re-review passed."
+        },
+        {
+          "at": "2026-12-12T11:45:05.805Z",
+          "status": "pending",
+          "note": "Current implementation passed all 26 archive, inbound offer and CPU-market tests, including the three-year market volume and controlled-club exclusion check. Exact six-season golden validation remains separate."
+        },
+        {
+          "at": "2026-12-12T11:50:55.624Z",
+          "status": "pending",
+          "note": "The active six-season golden check failed on the exact staged candidate. The first reference career changed from NYJ, DAL and BAL champions to KC, KC and KC. No historical fixture was rewritten. Four-week matching traces showed equal scores and simulation RNG for the deployed, initial rival, and staged revisions. A draft fix isolates offer decisions in a persisted RNG stream. The new focused test proved this stream saves and resumes, including base seed zero, without consuming simulation state. The architecture intentionally changes old seeded trajectories from week two and requires a justified new baseline with independent verification."
+        },
+        {
+          "at": "2026-12-12T11:52:11.761Z",
+          "status": "pending",
+          "note": "Twelve-week traces showed the staged main RNG first changed immediately after BUF week 7 and CHI week 8, with scores changing in each following week. In exact fe5208fd, matching each reference team for five weeks under forced offer chances versus zero offer chances produced identical scores and simulation state in all ten weeks. Offers were present in nine forced-branch weeks and zero comparison weeks, with no accepted trades. Focused restore and deadline tests and independent review passed. The exact six-season measurement of the isolated stream is running."
+        },
+        {
+          "at": "2026-12-12T12:08:31.623Z",
+          "status": "pending",
+          "note": "The fe5208fd exact independent six-season computation established the intentional game trajectory after separating market draws. BUF champions were KC, ATL and NYG. CHI champions were NYG, DAL and NE. Both scenarios kept the original rule, cap and league-setting digests. f7551547 versions these measured records as v15 while v14 remains byte-identical. Fifteen fixture and history checks passed and fresh independent review confirmed the isolated stream and expected conditional section changes. Active golden verification is queued on the new release candidate."
         }
       ],
       "dependencies": [
@@ -810,6 +920,16 @@
           "at": "2026-12-12T09:49:46.399Z",
           "status": "pending",
           "note": "The League Log now uses the same labels as the Opening Contract and lists exchanged picks and players by sending club. Known receipts have player-facing summaries and technical fields remain in the saved event. The existing Chromium contract, trade, calendar and filter journey passed. Multi-season and final candidate evidence remain open."
+        },
+        {
+          "at": "2026-12-12T11:18:09.900Z",
+          "status": "pending",
+          "note": "a8a9d04f exposes trade receipts ranked below the three featured decisions while keeping one record per displayed trade. A real 2027 draft used the acquired Indianapolis second-round pick on Ethan Okoye. The correct dossier opened from the 2026 volume after browser reload in four viewport and theme profiles, with zero horizontal overflow and no Dynasty hydration errors. A separate branch using the same actual trade retained its linked pick result through a full second season and restore into 2028. The ongoing 25-season proof reached season 24 and archived 12 draft years. Candidate-wide release evidence remains open."
+        },
+        {
+          "at": "2026-12-12T11:30:14.148Z",
+          "status": "pending",
+          "note": "The actual 25-season BUF career on seed 7304 finished in 2050 and restored into 2051, preserving champions, all 13 archived pick years, the transaction counter and calendar position. Twelve drafts remain in the recent record. The run predates the latest rival policy."
         }
       ],
       "dependencies": [
@@ -895,6 +1015,11 @@
           "at": "2026-12-12T09:08:11.547Z",
           "status": "pending",
           "note": "Both shared challenges require all 17 regular-season results. Weekly comparison requires a valid score acknowledgement and a versioned board with complete grouped counts. Chromium verified unconfirmed, suppressed and published states. The local result stays available throughout. Live board and long-season participation evidence remain pending."
+        },
+        {
+          "at": "2026-12-12T10:27:43.064Z",
+          "status": "pending",
+          "note": "8a930c0e built replay verifies all three player-selected Deadline Practice branches at the clean URL offline across desktop and phone in both themes. Browser guests reproduced a version-matched branch, downloaded a PNG, and copied a link including the manual fallback. The 48 focused Node checks and three browser journeys passed. Agent discovery now documents replay links. Live participation and combined release acceptance remain open."
         }
       ],
       "dependencies": [
@@ -1050,6 +1175,51 @@
           "at": "2026-12-12T09:44:17.103Z",
           "status": "pending",
           "note": "The release capture inventory now includes Contact and Challenges, records the theme observed in the browser, and requires the League Log and GM Profile. The Pages smoke checks that a nested 404 reaches Help by keyboard. Updated public, Co-GM schema and responsive contract coverage passed 91 tests. Full staging and rollout remain pending."
+        },
+        {
+          "at": "2026-12-12T10:37:59.099Z",
+          "status": "pending",
+          "note": "Read-only rollout baseline verified independent Cloudflare staging and production deployment IDs against their public manifests. Both report the same deployed source 2d86a22e and artifact f1f97ccd. Production backend health reports the same source with database schema 5 ready, and its exact image tag resolves to a registry digest. This identifies current rollback artifacts. No rollback or candidate promotion was performed."
+        },
+        {
+          "at": "2026-12-12T11:30:14.159Z",
+          "status": "pending",
+          "note": "The detached 9c32205b checkout built successfully and started both actual frozen career browser modes before Pages smoke and the seeded golden gate. The previous frozen browser ran to named load and reload before failing a raw naming-field digest. The production smoke now uses an ephemeral loopback port and isolates local browser writes from the live Community service. Staging and production release outcomes remain pending."
+        },
+        {
+          "at": "2026-12-12T11:33:38.957Z",
+          "status": "pending",
+          "note": "Exact 9c32205b Pages artifact 7e9ac64eb7a728d997e03ade6fc0b2e2d65e426be5e6037a564104eae1064cb7 passed the actual 30-season browser restores in both runtimes in 156 seconds total. Full Pages smoke passed in 40 seconds, including guest onboarding, normal and installed offline recovery and the minified behavior comparison. The seeded golden suite is running on this checkout. No staging promotion, production write or push has occurred."
+        },
+        {
+          "at": "2026-12-12T11:45:05.841Z",
+          "status": "pending",
+          "note": "Stable staging served exact source 9c32205b and artifact 7e9ac64e with 14 of 14 provenance checks. Provider and manifest readback agree, and the previous provider deployment and artifact are recorded for rollback. Exact hosted entry lab performance passed at 360 ms desktop and 384 ms mobile LCP across three runs per profile. The staged 64-public-page and 56-game-tab matrix passed with 52 hash-verified captures. Production Pages and Community API still report 2d86a22e. No production promotion or push has occurred."
+        },
+        {
+          "at": "2026-12-12T11:52:11.781Z",
+          "status": "pending",
+          "note": "The previous stable staging deployment remains a successful provider deployment on the staging project. Its immutable archived URL served the exact prior manifest and rollback artifact. This verifies rollback target readiness without changing the staging alias."
+        },
+        {
+          "at": "2026-12-12T12:08:31.628Z",
+          "status": "pending",
+          "note": "Detached 1e94ca2c is queued for an exact Pages build, both frozen career browser restores, full Pages smoke, the three opening-receipt browser checks, boot budget and the active v15 golden gate. Stable staging still serves 9c32205b and production still serves the previously verified 2d86a22e. The new candidate must pass exact checks before restaging."
+        },
+        {
+          "at": "2026-12-12T12:16:46.243Z",
+          "status": "pending",
+          "note": "Exact 1e94ca2c passed both frozen 30-season browser restores, full Pages smoke, all three opening receipt browser cases, and browser boot reachability at 646,107 of 730,000 bytes with zero lazy leaks. The push-range secret scan covered all 26 commits and found zero matches. The strict registered public-repository scan found zero warnings or critical findings. The supply-chain scan found zero affected repositories for all listed incidents. Active v15 golden verification is the remaining local check. The staging job is live and will admit only this exact revision after the golden gate and prior staging identity match. It will verify provider readback, staged isolated Community paths, hosted browser matrix and entry performance without promoting production."
+        },
+        {
+          "at": "2026-12-12T12:29:49.366Z",
+          "status": "pending",
+          "note": "Exact 1e94ca2c passed all six local gates and 16 golden checks. Independent Cloudflare staging deployment a10cad9d-578e-4354-9f8c-9d5e52c5d51d serves artifact 61182450 with 14 of 14 provenance checks. Hosted checks passed 64 public renders, 16 keyboard journeys and 56 game views. Twenty changed screenshots were visually reviewed and 32 match the prior reviewed hashes. The lab measured desktop/phone LCP of 280/240 ms, INP of 40/32 ms, and CLS of 0.011/0.0339. The exact staged browser used the isolated same-revision PostgreSQL handler for transfer, expiry and feedback. The read-only production rollback rehearsal checked 396 archived entries and restored a candidate-created save on 2d86a22e. The old worker could not start offline but restored the save on reconnect. The prior staging worker also reopened offline. No provider rollback ran. Hosted CI, production workflows and live acceptance remain separate."
+        },
+        {
+          "at": "2026-12-12T12:36:35.885Z",
+          "status": "implementation-verified",
+          "note": "Built Updates and archive from the approved early-access readiness content. The exact staged browser matrix verified the Updates copy retains free early access and preparation for public beta. Candidate deployment and launch approval remain pending."
         }
       ],
       "dependencies": [
@@ -1268,5 +1438,5 @@
     "premiseDigest": "b9101af93e8f8c8da280f14ecf99b0deb22f112c032306f9c72cc3a9484d8f2e",
     "implementationDirty": []
   },
-  "executionUpdatedAt": "2026-12-12T10:13:18.476Z"
+  "executionUpdatedAt": "2026-12-12T12:36:35.885Z"
 }
