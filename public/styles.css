@@ -435,8 +435,27 @@ button.warn {
 #coGmProposal label { display: block; margin-block-start: .65rem; }
 #coGmProposalInput { width: 100%; min-width: 0; resize: vertical; }
 #coGmProposalStatus { overflow-wrap: anywhere; white-space: pre-wrap; }
-.feedback-context-toggle { display: flex; align-items: center; gap: .5rem; }
-#feedbackContextPreview { overflow-wrap: anywhere; }
+#feedbackModal .feedback-context-toggle {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+}
+#feedbackModal .feedback-context-toggle input { width: auto; margin: 0; }
+#feedbackContextPreview { display: flex; flex-wrap: wrap; gap: .2rem 1.25rem; padding: 0; list-style: none; overflow-wrap: anywhere; }
+#feedbackContextPreview [data-context-field="build"] { flex-basis: 100%; }
+.decision-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: .55rem;
+  margin: .55rem 0;
+}
+.decision-facts > div { min-width: 0; padding: .55rem .65rem; border: 1px solid var(--line); border-radius: .55rem; }
+.decision-facts dt { font-size: .8em; font-weight: 600; }
+.decision-facts dd { margin: .18rem 0 0; overflow-wrap: anywhere; }
+.control-spotlight-grid > .decision-facts { grid-column: 1 / -1; margin: 0; }
+.draft-target-card button { min-height: 44px; }
 #franchiseArchitecture { min-height: 205px; }
 #trophyRoadPanel { min-height: 201px; }
 #gmCommitmentBoard { min-height: 152px; }
@@ -4608,29 +4627,10 @@ body.mobile-loop-active .mobile-loop-overlay {
   border: 1px solid var(--line);
   border-radius: 8px;
 }
-.draft-war-room-head {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  align-items: flex-start;
-  margin-bottom: 10px;
-}
-.draft-war-room-head h3 {
-  margin: 2px 0 0;
+#draftWarRoomPanel > h3 {
+  margin: 2px 0 10px;
   font-size: 1rem;
 }
-.draft-pressure-tone {
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  padding: 3px 9px;
-  font-size: 0.68rem;
-  font-weight: 800;
-  text-transform: uppercase;
-}
-.draft-pressure-danger { color: var(--danger); border-color: var(--danger); }
-.draft-pressure-warning { color: var(--warning); border-color: var(--warning); }
-.draft-pressure-accent { color: var(--accent-strong); border-color: var(--accent); }
-.draft-pressure-neutral { color: var(--muted); }
 .draft-pressure-chips {
   display: flex;
   flex-wrap: wrap;

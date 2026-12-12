@@ -461,6 +461,11 @@
           "at": "2026-12-12T08:11:34.408Z",
           "status": "pending",
           "note": "Moved the existing decision deck ahead of longer-term Quick View material and made the opening scout decision visible before optional setup. Deeper roster and market comparison work and full candidate theme/accessibility receipts remain pending."
+        },
+        {
+          "at": "2026-12-12T08:38:28.795Z",
+          "status": "pending",
+          "note": "Roster, Contracts, inbound trade offers and Draft now share a labeled comparison layout. An on-clock shortlist choice moves keyboard focus to the existing draft action. Chromium passed roster, contract, cap carryover and shortlist tests. Desktop and phone captures cover both themes for Roster, Contracts and feedback. Exact candidate trade, draft and phase-state accessibility matrices remain open."
         }
       ],
       "dependencies": [
@@ -1147,5 +1152,5 @@
     "premiseDigest": "b9101af93e8f8c8da280f14ecf99b0deb22f112c032306f9c72cc3a9484d8f2e",
     "implementationDirty": []
   },
-  "executionUpdatedAt": "2026-12-12T08:27:48.278Z"
+  "executionUpdatedAt": "2026-12-12T08:38:28.795Z"
 }

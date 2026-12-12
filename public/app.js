@@ -1370,11 +1370,14 @@ function bindEvents() {
     }, "Submitting user pick...")
   );
 
-  document.getElementById("draftAvailableTable").addEventListener("click", async (event) => {
+  document.getElementById("draftTab").addEventListener("click", async (event) => {
     const selectButton = event.target.closest("button[data-draft-select-id]");
     if (selectButton) {
       state.selectedDraftProspectId = selectButton.dataset.draftSelectId || null;
       renderDraft();
+      const action = document.getElementById("userPickBtn");
+      action.focus({ preventScroll: true });
+      action.scrollIntoView({ block: "center" });
       return;
     }
     const button = event.target.closest("button[data-draft-player-id]");

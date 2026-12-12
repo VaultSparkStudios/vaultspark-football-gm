@@ -24,6 +24,7 @@ test("draft pressure model highlights user on-clock target", () => {
   });
 
   assert.equal(model.status, "You are on the clock");
+  assert.equal(model.isUserPick, true);
   assert.equal(model.tone, "danger");
   assert.equal(model.targets[0].player, "Field Tilt");
   assert.equal(model.targets[0].stealRisk, "critical");
@@ -36,6 +37,7 @@ test("draft pressure model highlights user on-clock target", () => {
 test("draft pressure model is useful before a draft exists", () => {
   const model = buildDraftPressureModel();
   assert.equal(model.status, "No active draft");
+  assert.equal(model.isUserPick, false);
   assert.equal(model.targets.length, 0);
   assert.ok(model.chips.includes("Prepare board"));
 });
@@ -56,6 +58,7 @@ test("draft pressure model can tell the room to wait on a low-risk target", () =
   });
 
   assert.equal(model.status, "6 picks until your room");
+  assert.equal(model.isUserPick, false);
   assert.equal(model.targets[0].stealRisk, "low");
   assert.ok(model.targets[0].urgency < 6);
 });

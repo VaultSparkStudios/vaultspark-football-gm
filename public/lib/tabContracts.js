@@ -2,6 +2,7 @@ import { state, api } from "./appState.js";
 import { closeModal, openModal } from "./modalManager.js";
 import { createEmptyTradeAssets, decoratePlayerColumnFromRows, escapeHtml, fmtDeltaMoney, fmtMoney, formatTransactionDetails, renderPulseChips, renderTable, saveTradeBlockIds, setMetricCardValue, setTradeEvalText, teamByCode, teamCode, tradeAssetKeys, uniqueIds } from "./appCore.js";
 import { activateTab, loadPickAssets } from "./gameFlow.js";
+import { renderDecisionFacts } from "./decisionFacts.js";
 
 let _agentModalPlayerId = null;
 
@@ -309,10 +310,20 @@ export function renderContractsSpotlight() {
   const roster = state.contractRoster || [];
   const expiring = state.contractTools?.expiring || [];
   const cap = state.contractCap || {};
-  const deadCap = cap.deadCap ?? cap.deadCapCurrentYear ?? 0;
+  const deadCap = cap.deadCap ?? cap.deadCapCurrentYear;
+  const loadedCap = Number.isFinite(cap.capSpace);
   const carryoverEstimate = Number.isFinite(cap.rolloverNextYearEstimate)
     ? fmtMoney(cap.rolloverNextYearEstimate) : 'Load cap sheet';
   const blockCount = roster.filter((player) => state.tradeBlockIds.includes(player.id)).length;
+  const currentContract = [
+    Number.isFinite(selected?.contract?.capHit) ? `${fmtMoney(selected.contract.capHit)} cap` : null,
+    Number.isFinite(selected?.contract?.yearsRemaining) ? `${selected.contract.yearsRemaining} years left` : null
+  ].filter(Boolean).join(" · ");
+  const contractAsk = [
+    Number.isFinite(demand?.years) ? `${demand.years} years` : null,
+    Number.isFinite(demand?.salary) ? `${fmtMoney(demand.salary)} per year` : null,
+    Number.isFinite(demand?.askCapHit) ? `${fmtMoney(demand.askCapHit)} cap` : null
+  ].filter(Boolean).join(" · ");
 
   spotlight.innerHTML = `
     <div class="overview-team-mark">
@@ -322,33 +333,23 @@ export function renderContractsSpotlight() {
       </div>
     </div>
     <div class="control-spotlight-grid">
-      <div class="control-spotlight-card">
-        <strong>Selected Player</strong>
-        <div>${escapeHtml(selected ? `${selected.name} (${selected.pos})` : "No player selected")}</div>
-        <div class="small">${escapeHtml(selected ? `Cap ${fmtMoney(selected.contract?.capHit || 0)} | ${selected.contract?.yearsRemaining || 0} years left` : "Pick a row to stage negotiations, trade, or restructure")}</div>
-      </div>
-      <div class="control-spotlight-card">
-        <strong>Negotiation Ask</strong>
-        <div>${escapeHtml(demand ? `${demand.years}y / ${fmtMoney(demand.salary || 0)}` : "No active ask loaded")}</div>
-        <div class="small">${escapeHtml(demand ? `Ask cap ${fmtMoney(demand.askCapHit || 0)}` : "Load negotiations or select a player with leverage")}</div>
-      </div>
+      ${selected ? renderDecisionFacts([
+        ["Current contract", currentContract || "No contract details"],
+        ["Negotiation ask", contractAsk || "No active ask"]
+      ]) : '<p class="small">Select a player to compare their contract with the current ask.</p>'}
       <div class="control-spotlight-card">
         <strong>Cap Posture</strong>
-        <div>${escapeHtml(fmtMoney(cap.capSpace || 0))} space</div>
-        <div class="small">${escapeHtml(`${expiring.length} expiring | ${blockCount} on trade block`)}</div>
-      </div>
-      <div class="control-spotlight-card">
-        <strong>Risk Signal</strong>
-        <div>${escapeHtml(deadCap > (cap.capSpace || 0) ? "Dead cap pressure is elevated" : "Cap sheet is manageable")}</div>
-        <div class="small">${escapeHtml(`Active cap ${fmtMoney(cap.usedCap || 0)} | Dead cap ${fmtMoney(deadCap)}`)}</div>
+        <div>${escapeHtml(loadedCap ? `${fmtMoney(cap.capSpace)} space` : "Load the cap sheet")}</div>
+        ${loadedCap ? `<div class="small">${escapeHtml(`${expiring.length} expiring · ${blockCount} on trade block`)}</div>` : ""}
+        ${loadedCap && Number.isFinite(deadCap) && deadCap > cap.capSpace ? '<div class="small">Dead cap exceeds available room.</div>' : ""}
       </div>
       <div id="contractsCarryoverEstimate" class="control-spotlight-card">
         <strong>Next-year carryover</strong>
         <div>${escapeHtml(`Estimate: ${carryoverEstimate}`)}</div>
-        <div class="small">${escapeHtml(`Current-year carryover: ${fmtMoney(cap.rolloverCurrentYear || 0)}`)}</div>
-        <div class="small">${escapeHtml(cap.rolloverPolicy === 'legacy-fractional-carryover-v1'
+        ${Number.isFinite(cap.rolloverCurrentYear) ? `<div class="small">${escapeHtml(`Current-year carryover ${fmtMoney(cap.rolloverCurrentYear)}`)}</div>` : ""}
+        ${loadedCap ? `<div class="small">${escapeHtml(cap.rolloverPolicy === 'legacy-fractional-carryover-v1'
           ? 'Legacy policy: 48% of unused room, up to $35M. Future moves change this estimate.'
-          : 'Assumes full unused-room election. Future moves change this estimate.')}</div>
+          : 'Assumes full unused-room election. Future moves change this estimate.')}</div>` : ""}
       </div>
     </div>
   `;
@@ -706,10 +707,10 @@ export function renderInboundTradeOffers() {
     return;
   }
   list.innerHTML = offers.slice(0, 6).map((offer) => {
-    const wanted = (offer.requestedPlayers || [])
-      .map((row) => `${escapeHtml(row.name)} (${escapeHtml(row.pos)} · ${row.ovr} OVR)`).join(", ");
+    const playerLabel = (row) => `${row.name} (${row.pos} · ${row.ovr} OVR)`;
+    const wanted = (offer.requestedPlayers || []).map(playerLabel).join(", ") || "No listed players";
     const given = [
-      ...(offer.offeredPlayers || []).map((row) => `${escapeHtml(row.name)} (${escapeHtml(row.pos)} · ${row.ovr} OVR)`),
+      ...(offer.offeredPlayers || []).map(playerLabel),
       ...(offer.offeredPicks || []).map((row) => `${row.year} Round ${row.round} pick`)
     ].join(" + ") || "—";
     const pending = offer.status === "pending";
@@ -726,12 +727,12 @@ export function renderInboundTradeOffers() {
     return `
       <div class="inbound-offer-card ${pending ? "pending" : "resolved"}">
         <div class="inbound-offer-head">
-          <strong>${escapeHtml(offer.fromTeamId)} want ${wanted}</strong>
+          <strong>Offer from ${escapeHtml(offer.fromTeamId)}</strong>
           ${statusChip}
         </div>
         ${offer.gmName ? `<p class="small inbound-offer-gm"><strong>${escapeHtml(offer.gmName)}</strong>, ${escapeHtml(offer.fromTeamId)} GM${offer.gmLine ? ` — ${escapeHtml(offer.gmLine)}` : ""}</p>` : ""}
         <p class="small">${escapeHtml(offer.rationale || "")}</p>
-        <p class="small"><strong>Their package:</strong> ${given}</p>
+        ${renderDecisionFacts([["You send", wanted], ["You receive", given]])}
         ${Number.isFinite(offer.offeredCapSpace) ? `<p class="small"><strong>Cap room at the offer:</strong> ${escapeHtml(fmtMoney(offer.offeredCapSpace))} after the deal. Updated on acceptance.</p>` : ""}
         ${actions}
       </div>`;

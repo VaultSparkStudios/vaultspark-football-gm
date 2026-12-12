@@ -2,6 +2,7 @@ import { state, api } from "./appState.js";
 import { decoratePlayerColumnFromRows, escapeHtml, formatHeight, renderPulseChips, renderTable, setElementTone, setMetricCardValue, teamByCode, teamCode, teamName } from "./appCore.js";
 import { getProspectNarrative, getScoutingRevealTier } from "./prospectNarratives.js";
 import { observeBackgroundTask } from "./clientDiagnostics.js";
+import { renderDecisionFacts } from "./decisionFacts.js";
 
 const MEDICAL_LABELS = { clean: "Medical: clean", monitor: "Medical: monitor", "red-flag": "Medical: RED FLAG" };
 const MAKEUP_LABELS = { positive: "Makeup: positive", neutral: "Makeup: neutral", concern: "Makeup: concern" };
@@ -40,6 +41,7 @@ export function buildDraftPressureModel({ draft = null, scoutingBoard = [], rost
     return {
       status: "No active draft",
       tone: "neutral",
+      isUserPick: false,
       chips: ["Prepare board"],
       targets: [],
       insight: "Prepare the board before draft day so team-fit targets are already staged."
@@ -108,7 +110,6 @@ export function buildDraftPressureModel({ draft = null, scoutingBoard = [], rost
       ? `Acquired from ${teamCode(currentSlot.originalTeamId)}`
       : null;
   const chips = [
-    status,
     ...(provenance ? [provenance] : []),
     `${(draft.available || []).length} prospects left`,
     candidates[0] ? `Steal risk ${candidates[0].stealRisk}` : "Steal risk none",
@@ -120,7 +121,7 @@ export function buildDraftPressureModel({ draft = null, scoutingBoard = [], rost
     ? `${top.player} is the room's pressure target at ${top.pos}: ${top.label.toLowerCase()}, rank ${top.rank}, ${top.stealRisk} steal risk. ${isUserPick ? "Pick or pass now; the model sees this as the highest-leverage board decision." : "Watch the board until the user window arrives."}`
     : "No available prospects are loaded yet.";
 
-  return { status, tone, chips, targets: candidates, insight };
+  return { status, tone, isUserPick, chips, targets: candidates, insight };
 }
 
 export function renderDraft() {
@@ -222,13 +223,7 @@ export function renderDraftWarRoom() {
   const market = state.draftState?.onClockTradeMarket || { active: false, offers: [] };
   panel.hidden = false;
   panel.innerHTML = `
-    <div class="draft-war-room-head">
-      <div>
-        <div class="brand-kicker">Draft War Room</div>
-        <h3>${escapeHtml(model.status)}</h3>
-      </div>
-      <span class="draft-pressure-tone draft-pressure-${escapeHtml(model.tone)}">${escapeHtml(model.tone)}</span>
-    </div>
+    <h3>${escapeHtml(model.status)}</h3>
     <div class="draft-pressure-chips">
       ${model.chips.map((chip) => `<span>${escapeHtml(chip)}</span>`).join("")}
     </div>
@@ -236,9 +231,11 @@ export function renderDraftWarRoom() {
       ${model.targets.length ? model.targets.map((target) => `
         <div class="draft-target-card">
           <strong>${escapeHtml(target.player || target.id)}</strong>
-          <div>${escapeHtml(target.pos || "-")} | ${escapeHtml(target.label)} | Rank ${escapeHtml(target.rank)} | ${escapeHtml(target.stealRisk)} steal risk</div>
+          <div>${escapeHtml(target.pos)}${target.board || target.needGap < 0 ? ` · ${escapeHtml(target.label)}` : ""}</div>
+          ${renderDecisionFacts([["Scout rank", target.rank], ["Risk of waiting", target.stealRisk]])}
           ${target.measurables ? `<div class="draft-target-measurables small">${escapeHtml(target.measurables)}</div>` : ""}
           <div class="draft-target-story">${escapeHtml(target.story || "The room has no background read yet.")}</div>
+          ${model.isUserPick ? `<button type="button" data-draft-select-id="${escapeHtml(target.id)}">Select ${escapeHtml(target.player || target.id)}</button>` : ""}
         </div>`).join("") : `<div class="narrative-empty">No draft targets loaded yet.</div>`}
     </div>
     ${market.active ? `<div data-on-clock-market-mount></div>` : ""}

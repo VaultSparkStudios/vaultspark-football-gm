@@ -1,6 +1,7 @@
 import { state, api } from "./appState.js";
 import { decoratePlayerColumnFromRows, escapeHtml, fmtMoney, renderTable } from "./appCore.js";
 import { injuryStatus } from "./injuryStatus.js";
+import { renderDecisionFacts } from "./decisionFacts.js";
 
 const elevationGameLabel = game => game.seasonType === 'regular' ? `${game.year} Week ${game.week}` : `${game.year} ${game.round.replaceAll('-', ' ')}`;
 
@@ -117,7 +118,14 @@ export function renderRoster() {
   if (windowSummary) {
     const ascending = state.rosterWindow?.ascendingRooms || [];
     const aging = state.rosterWindow?.agingRooms || [];
-    windowSummary.textContent = `Rising: ${ascending.join(", ") || "none"} · Succession watch: ${aging.join(", ") || "none"}`;
+    if (state.rosterWindow) {
+      windowSummary.innerHTML = renderDecisionFacts([
+        ["Rising rooms", ascending.join(", ") || "None flagged"],
+        ["Succession watch", aging.join(", ") || "None flagged"]
+      ]);
+    } else {
+      windowSummary.textContent = "Load a roster to map rising rooms and succession pressure.";
+    }
   }
 }
 

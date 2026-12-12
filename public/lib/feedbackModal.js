@@ -43,8 +43,10 @@ function pressedButtons(name, entries, selected) {
 }
 
 function formMarkup({ category, message, rating, includeContext }, context) {
-  const details = Object.entries(context).map(([key, value]) =>
-    `<li>${escapeHtml(CONTEXT_LABELS[key])} <strong>${escapeHtml(value)}</strong></li>`).join("");
+  const details = Object.entries(context).map(([key, value]) => {
+    const screen = key === "screen" ? document.querySelector(`[role="tab"][aria-controls="${value}"]`)?.textContent.trim() : null;
+    return `<li data-context-field="${key}">${escapeHtml(CONTEXT_LABELS[key])} <strong>${escapeHtml(screen || value)}</strong></li>`;
+  }).join("");
   return `<form class="first-debrief-card" id="feedbackForm" novalidate>
     <div class="first-debrief-kicker">Feedback</div>
     <h2 id="feedbackModalTitle">Tell the Commissioner</h2>

@@ -272,7 +272,7 @@ test("Tell the Commissioner sends a note from the in-game form and keeps the tex
   await expect(dialog.getByRole("button", { name: "Idea", exact: true })).toHaveAttribute("aria-pressed", "true");
   await dialog.locator("#feedbackMessage").fill("Let me sort the draft board by position.");
   await dialog.getByText("Technical details", { exact: true }).click();
-  await expect(dialog.locator("#feedbackContextPreview")).toContainText("Screen settingsTab");
+  await expect(dialog.locator("#feedbackContextPreview")).toContainText("Screen Settings");
   await dialog.getByRole("button", { name: "Send", exact: true }).click();
   await expect(dialog.locator("#feedbackStatus")).toContainText("Could not send your note. Your text is still here.");
   await expect(dialog.locator("#feedbackMessage")).toHaveValue("Let me sort the draft board by position.");
@@ -573,6 +573,7 @@ test("roster window map renders development and succession pressure", async ({ p
 
   // S113: the internal profile version is no longer shown to players.
   await expect(page.locator("#rosterWindowSummary")).toContainText("Succession watch");
+  await expect(page.locator("#rosterWindowSummary .decision-facts dt")).toHaveText(["Rising rooms", "Succession watch"]);
   await expect(page.locator("#rosterWindowSummary")).not.toContainText(PLAYER_DEVELOPMENT_PROFILE.version);
   await expect(page.locator("#rosterWindowTable tr").nth(1)).toBeVisible();
   await expect(page.locator("#rosterWindowTable")).toContainText(/Quarterback|Backfield|Receivers/);
@@ -652,6 +653,7 @@ test("contract controls retain their action while player name links open the sel
   const link = page.locator(`#contractsRosterTable button.link-btn[data-player-id="${playerId}"]`);
   const name = await link.textContent();
   await block.click();
+  await expect(page.locator("#contractsSpotlight .decision-facts dt")).toHaveText(["Current contract", "Negotiation ask"]);
   await expect(page.locator('#tradeBlockTable button[data-contract-action="block"]')).toHaveCount(1);
   await expect(page.locator('#playerModal')).toHaveClass(/hidden/);
   await capturePlayerControlState(page, 'contract', '#contractPreviewText');
@@ -662,6 +664,30 @@ test("contract controls retain their action while player name links open the sel
   await expect(page.locator('#playerModal')).not.toHaveClass(/hidden/);
   await expect(page.locator('#playerModalTitle')).toContainText(name.trim());
   await capturePlayerControlState(page, 'dossier', '#playerModalTitle');
+});
+
+test("a mobile draft shortlist stages a choice and focuses the existing draft action", async ({ page }) => {
+  await createLeagueFromSetup(page, { runtimeMode: "server" });
+  await page.route("**/api/draft", route => route.fulfill({ json: {
+    ok: true,
+    draft: {
+      currentPick: 1, totalPicks: 224, order: ["BUF"], selections: [],
+      available: [{ id: "shortlist-test", name: "Field Tilt", position: "WR", scouting: { rank: 12, projectedRound: 1 } }]
+    }
+  } }));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator("#mlFullViewBtn").click();
+  await page.locator("#mobileNavToggle").click();
+  await page.locator('[data-menu-group="draft"] .menu-group-toggle').click();
+  await page.getByTestId("tab-draft").click();
+  await page.evaluate(async () => (await import("/lib/gameFlow.js")).loadDraftState());
+  const shortlist = page.locator("#draftWarRoomPanel");
+  await expect(shortlist.locator(".decision-facts dt")).toHaveText(["Scout rank", "Risk of waiting"]);
+  const select = shortlist.getByRole("button", { name: "Select Field Tilt" });
+  await select.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#draftSelectedText")).toContainText("Field Tilt");
+  await expect(page.getByTestId("user-pick-btn")).toBeFocused();
 });
 
 test("switching runtime mode reloads setup state", async ({ page }) => {
