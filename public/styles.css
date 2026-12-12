@@ -457,9 +457,13 @@ button.warn {
 .control-spotlight-grid > .decision-facts { grid-column: 1 / -1; margin: 0; }
 .scouting-focus { display: grid; gap: .35rem; margin-block: .65rem; }
 .scouting-focus select { width: 100%; }
+.scouting-hero-panel .decision-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .scouting-visit { margin-top: .65rem; }
 .scouting-visit p { margin-block: .4rem .6rem; }
 .scouting-intel-notes { padding-left: 1.25rem; }
+@media (max-width: 720px) {
+  .scouting-hero-panel .decision-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .draft-target-card button { min-height: 44px; }
 #franchiseArchitecture { min-height: 205px; }
 #trophyRoadPanel { min-height: 201px; }

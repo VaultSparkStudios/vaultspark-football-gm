@@ -722,6 +722,11 @@
           "at": "2026-12-12T10:08:56.399Z",
           "status": "pending",
           "note": "Scouting now compares the public estimate with the club report, shows the last filed week, and prices the next interview or medical read using runtime thresholds. The draft projection carries the controlled club grade without exposing true prospect ratings. A shared runtime fixture proved the read survives lock and reload. Chromium verified a 20-point interview, a 15-point next visit, and a mobile draft shortlist showing both grades. The full rival and release calibration remain pending."
+        },
+        {
+          "at": "2026-12-12T10:13:18.476Z",
+          "status": "pending",
+          "note": "Rivals with at least six games of current standings can shift toward buying this season or conserving young assets. Incoming offers and trade commits now read the same league deadline, and old offers close against that rule. Eight generated leagues tested under three scripted records produced 30 offers over 96 market weeks, covering all three policy reasons. Twelve trades committed through the engine with verified ownership and a single matching transaction. Focused trade, command and scouting coverage passed 24 tests. Seeded golden and live candidate acceptance are pending."
         }
       ],
       "dependencies": [
@@ -1263,5 +1268,5 @@
     "premiseDigest": "b9101af93e8f8c8da280f14ecf99b0deb22f112c032306f9c72cc3a9484d8f2e",
     "implementationDirty": []
   },
-  "executionUpdatedAt": "2026-12-12T10:08:56.399Z"
+  "executionUpdatedAt": "2026-12-12T10:13:18.476Z"
 }

@@ -10,6 +10,7 @@ import { standardElevationRosterRefusal } from '../../domain/standardElevations.
 import { elevationInjuryReleaseRefusal } from '../../domain/elevationInjuryPay.js';
 import { getRivalGmPersona, recordRivalGmMemory } from "../../engine/rivalGmPersona.js";
 import { buildTradeNeedProfile, evaluateTradeValue as evaluateTradeValueDefault, tradeNeedMultiplier } from "../../engine/aiTeamStrategy.js";
+import { tradeWindow } from "../../../public/lib/tradeWindow.js";
 
 export class TradeService {
   constructor(session, strategies = {}) {
@@ -24,14 +25,9 @@ export class TradeService {
    */
   _deadlineRefusal() {
     const session = this.session;
-    const deadlineWeek = Number(session?.league?.settings?.tradeDeadlineWeek);
-    if (!Number.isFinite(deadlineWeek)) return null;
-
     const phase = session?.phase;
-    const week = Number(session?.currentWeek);
-    const closed = phase === "postseason"
-      || (phase === "regular-season" && Number.isFinite(week) && week > deadlineWeek);
-    if (!closed) return null;
+    const { open, deadlineWeek } = tradeWindow({ phase, currentWeek: session?.currentWeek, settings: session?.league?.settings });
+    if (open) return null;
 
     return {
       ok: false,

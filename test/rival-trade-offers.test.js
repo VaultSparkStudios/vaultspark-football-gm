@@ -11,7 +11,6 @@ import {
   respondToInboundTradeOffer,
   getInboundTradeOffers,
   expireInboundTradeOffers,
-  isDeadlineWindow,
   resolveRivalAcquisitionPlan
 } from "../src/engine/rivalTradeOffers.js";
 import { handleTradeOffersRequest } from "../src/runtime/handlers/tradeOffersHandler.js";
@@ -89,7 +88,7 @@ function policyFixture(strategyProfile) {
   return {
     controlledTeamId: "BUF", currentYear: 2026, currentWeek: 9, phase: "regular-season",
     rng: { chance: () => true, int: () => 0 },
-    league: { teams: [{ id: "BUF" }, { id: "MIA", strategyProfile }],
+    league: { settings: { tradeDeadlineWeek: 11 }, teams: [{ id: "BUF" }, { id: "MIA", strategyProfile }],
       players: [
         { id: "target", name: "Left End", teamId: "BUF", position: "DL", status: "active", overall: 82,
           age: 26, contract: { yearsRemaining: 2 } },
@@ -117,6 +116,35 @@ test("rival timelines produce distinct offers through the shared trade gate", ()
   assert.equal(next.offeredCapSpace, 9_000_000);
   assert.equal(resolveRivalAcquisitionPlan({ strategyProfile: "rebuild" },
     { age: 26, contract: { yearsRemaining: 1 } }, 2026), null);
+});
+
+test("balanced rivals reconsider their market plan after six games of current results", () => {
+  const target = { name: "Left End", position: "DL", age: 26, contract: { yearsRemaining: 2 } };
+  const rival = (year, wins, losses, strategyProfile = "balanced") => ({ id: "MIA", strategyProfile, season: { year, wins, losses } });
+  const winning = resolveRivalAcquisitionPlan(rival(2026, 5, 1), target, 2026);
+  const losing = resolveRivalAcquisitionPlan(rival(2026, 1, 5), target, 2026);
+  assert.equal(winning.reasonCode, "contend-this-season");
+  assert.match(winning.rationale, /At 5-1/);
+  assert.equal(losing.reasonCode, "rebuild-with-control");
+  assert.match(losing.rationale, /At 1-5/);
+  assert.equal(resolveRivalAcquisitionPlan(rival(2026, 5, 0), target, 2026).posture, "balanced");
+  assert.equal(resolveRivalAcquisitionPlan(rival(2025, 5, 1), target, 2026).posture, "balanced");
+  assert.equal(resolveRivalAcquisitionPlan(rival(2026, 0, 0, "win-now"), target, 2026).posture, "contender");
+  assert.equal(resolveRivalAcquisitionPlan(rival(2026, 1, 5), { ...target, age: 32 }, 2026), null);
+});
+
+test("incoming offers close with the configured deadline while legacy offer history stays readable", () => {
+  const session = policyFixture("balanced");
+  session.currentWeek = 7;
+  session.league.settings.tradeDeadlineWeek = 7;
+  const offer = generateInboundTradeOffers(session);
+  assert.equal(offer.expiresWeek, 7);
+  assert.equal(offer.deadlineWindow, true);
+  session.currentWeek = 8;
+  assert.equal(generateInboundTradeOffers(session), null);
+  assert.equal(offer.status, "expired");
+  assert.match(offer.resolution, /trade deadline has passed/);
+  assert.equal(getInboundTradeOffers(session).deadlineWindow, false);
 });
 
 test("rivals retire stale offers at rollover and do not repeat declined terms", () => {
@@ -332,10 +360,11 @@ test("the shared handler owns GET/POST semantics for both adapters", async () =>
 });
 
 test("deadline window helper matches the deadline decision window", () => {
-  assert.equal(isDeadlineWindow(8), false);
-  assert.equal(isDeadlineWindow(9), true);
-  assert.equal(isDeadlineWindow(11), true);
-  assert.equal(isDeadlineWindow(12), false);
+  const session = policyFixture("contender");
+  for (const [week, closing] of [[8, false], [9, true], [11, true], [12, false]]) {
+    session.currentWeek = week;
+    assert.equal(getInboundTradeOffers(session).deadlineWindow, closing);
+  }
 });
 
 test("browser runtime serves the trade-offers family end to end", async () => {

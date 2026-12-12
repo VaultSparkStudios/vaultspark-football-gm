@@ -18,29 +18,29 @@
  */
 
 import { getRivalGmPersona, getRivalGmMemory, personaGrudgeLine, recordRivalGmMemory } from "./rivalGmPersona.js";
+import { tradeWindow } from "../../public/lib/tradeWindow.js";
 
 const OFFER_LOG_LIMIT = 20;
 const MAX_PENDING = 2;
-const DEADLINE_START = 9;
-const DEADLINE_END = 11;
+const MIN_GAMES_FOR_MARKET_SHIFT = 6;
 
 function offerList(league) {
   if (!Array.isArray(league.inboundTradeOffers)) league.inboundTradeOffers = [];
   return league.inboundTradeOffers;
 }
 
-export function isDeadlineWindow(week) {
-  return week >= DEADLINE_START && week <= DEADLINE_END;
+function offerTradeWindow(session) {
+  return tradeWindow({ currentWeek: session.currentWeek, phase: session.phase, settings: session.league.settings });
 }
 
-export function expireInboundTradeOffers(session) {
+export function expireInboundTradeOffers(session, window = offerTradeWindow(session)) {
   const league = session.league;
   const expired = [];
   for (const offer of offerList(league)) {
-    if (offer.status === "pending" && (offer.year < session.currentYear || session.currentWeek > offer.expiresWeek)) {
+    if (offer.status === "pending" && (!window.open || offer.year < session.currentYear || session.currentWeek > offer.expiresWeek)) {
       offer.status = "expired";
       offer.resolvedWeek = session.currentWeek;
-      offer.resolution = "The offer window closed without a response.";
+      offer.resolution = window.open ? "The offer window closed without a response." : "The league trade deadline has passed.";
       expired.push(offer);
     }
   }
@@ -84,7 +84,7 @@ function rivalCandidates(session, target) {
       if (upgradeGap < 4) return null;
       const plan = resolveRivalAcquisitionPlan(team, target, session.currentYear);
       if (!plan) return null;
-      const urgency = team.strategyProfile === "contender" ? 1.5 : team.strategyProfile === "rebuild" ? 0.7 : 1;
+      const urgency = plan.posture === "contender" ? 1.5 : plan.posture === "rebuild" ? 0.7 : 1;
       return { team, plan, needSeverity: Math.round(upgradeGap * urgency) };
     })
     .filter(Boolean)
@@ -120,30 +120,52 @@ function rivalOfferablePlayers(session, rival, target, plan) {
     .slice(0, 4);
 }
 
+function rivalMarketPosture(rival, year) {
+  const profile = rival.strategyProfile || "balanced";
+  if (["contender", "win-now"].includes(profile)) return { posture: "contender", form: "" };
+  if (profile === "rebuild") return { posture: profile, form: "" };
+
+  const { year: seasonYear, wins, losses, ties = 0 } = rival.season || {};
+  if (seasonYear !== year || ![wins, losses, ties].every((value) => Number.isInteger(value) && value >= 0)) {
+    return { posture: profile, form: "" };
+  }
+  const games = wins + losses + ties;
+  if (games < MIN_GAMES_FOR_MARKET_SHIFT) return { posture: profile, form: "" };
+  const winRate = (wins + ties / 2) / games;
+  const form = `At ${wins}-${losses}${ties ? `-${ties}` : ""}, `;
+  if (winRate >= 2 / 3) return { posture: "contender", form };
+  if (winRate <= 1 / 3) return { posture: "rebuild", form };
+  return { posture: profile, form: "" };
+}
+
 export function resolveRivalAcquisitionPlan(rival, target, year) {
+  const { posture, form } = rivalMarketPosture(rival, year);
   const runway = target.contract?.yearsRemaining;
-  if (rival.strategyProfile === "rebuild") {
+  if (posture === "rebuild") {
     if (!Number.isFinite(target.age) || target.age > 27 || !Number.isFinite(runway) || runway < 2) return null;
     return {
       reasonCode: "rebuild-with-control",
       throughYear: year + 1,
+      posture,
       minimumPickRound: 3,
       retainYoungPlayers: true,
-      rationale: `${rival.id} see ${target.name} as a ${target.position} upgrade signed through next season. Their rebuild keeps early picks and young players.`
+      rationale: `${form}${rival.id} see ${target.name} as a ${target.position} upgrade signed through next season. Their rebuild keeps early picks and young players.`
     };
   }
-  if (rival.strategyProfile === "contender") {
+  if (posture === "contender") {
     return {
       reasonCode: "contend-this-season",
       throughYear: year,
+      posture,
       minimumPickRound: 1,
       retainYoungPlayers: false,
-      rationale: `${rival.id} are trying to win this season and see ${target.name} as an immediate upgrade at ${target.position}.`
+      rationale: `${form}${rival.id} are trying to win this season and see ${target.name} as an immediate upgrade at ${target.position}.`
     };
   }
   return {
     reasonCode: "upgrade-with-pick-flexibility",
     throughYear: Number.isFinite(runway) && runway >= 2 ? year + 1 : year,
+    posture,
     minimumPickRound: 1,
     retainYoungPlayers: false,
     rationale: `${rival.id} rate ${target.name} as a clear upgrade at ${target.position}.`
@@ -176,12 +198,13 @@ export function generateInboundTradeOffers(session) {
   const league = session.league;
   const rng = session.rng;
   const week = session.currentWeek;
-  expireInboundTradeOffers(session);
-  if (session.phase !== "regular-season") return null;
+  const window = offerTradeWindow(session);
+  expireInboundTradeOffers(session, window);
+  if (session.phase !== "regular-season" || !window.open) return null;
   const offers = offerList(league);
   if (offers.filter((offer) => offer.status === "pending").length >= MAX_PENDING) return null;
 
-  const deadline = isDeadlineWindow(week);
+  const deadline = window.closing;
   const chance = deadline ? 0.6 : 0.22;
   if (!rng.chance(chance)) return null;
 
@@ -245,11 +268,11 @@ export function generateInboundTradeOffers(session) {
         .join(" "),
       acquisitionPlan: { reasonCode: plan.reasonCode, throughYear: plan.throughYear },
       offeredCapSpace: evaluation.capAfter?.[session.controlledTeamId] ?? null,
-      archetype: rival.strategyProfile || "balanced",
+      archetype: plan.posture,
       gmName: getRivalGmPersona(session.league, rival.id).name,
       gmLine: personaGrudgeLine(getRivalGmPersona(session.league, rival.id), getRivalGmMemory(session.league, rival.id)),
       deadlineWindow: deadline,
-      expiresWeek: Math.min(18, week + (deadline ? 1 : 2)),
+      expiresWeek: Math.min(window.deadlineWeek ?? Infinity, session.sportRules?.structure?.regularSeasonWeeks ?? 18, week + (deadline ? 1 : 2)),
       status: "pending",
       createdAt: `${session.currentYear}-W${week}`,
       valuation: evaluation.valuation?.[session.controlledTeamId] || null
@@ -356,10 +379,13 @@ export function respondToInboundTradeOffer(session, { offerId, action } = {}) {
 }
 
 export function getInboundTradeOffers(session) {
-  expireInboundTradeOffers(session);
+  const window = offerTradeWindow(session);
+  expireInboundTradeOffers(session, window);
   return {
     week: session.currentWeek,
-    deadlineWindow: isDeadlineWindow(session.currentWeek),
-    offers: offerList(session.league).slice(0, OFFER_LOG_LIMIT)
+    deadlineWindow: window.closing,
+    offers: offerList(session.league).slice(0, OFFER_LOG_LIMIT).map((offer) =>
+      offer.status === "pending" && window.declared && offer.expiresWeek > window.deadlineWeek
+        ? { ...offer, expiresWeek: window.deadlineWeek } : offer)
   };
 }
