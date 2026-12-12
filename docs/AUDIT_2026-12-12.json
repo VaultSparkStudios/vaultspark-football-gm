@@ -943,6 +943,11 @@
           "at": "2026-12-12T09:23:39.999Z",
           "status": "pending",
           "note": "Chromium installed the Pages worker, followed a clean game URL, then reloaded with the network disabled. The same franchise and opening choice recovered and the local Co-GM briefing opened with no external requests. The expert review rubric and final candidate proof remain open."
+        },
+        {
+          "at": "2026-12-12T09:30:06.326Z",
+          "status": "pending",
+          "note": "The deterministic Advisor now defers to on-clock and other blocking commands, filters choices the engine marks unavailable, and declines a specific recommendation when a supported scoring policy cannot distinguish the options. Its rubric exercised a real seeded Week 10 decision, cap-dependent changes, a deadline tie, unavailable quarterback actions, on-clock draft authority, missing inputs, and playoff phase. All 57 targeted tests passed. Independent expert feedback and candidate-level acceptance remain pending."
         }
       ],
       "dependencies": [
@@ -1228,5 +1233,5 @@
     "premiseDigest": "b9101af93e8f8c8da280f14ecf99b0deb22f112c032306f9c72cc3a9484d8f2e",
     "implementationDirty": []
   },
-  "executionUpdatedAt": "2026-12-12T09:23:40.004Z"
+  "executionUpdatedAt": "2026-12-12T09:30:06.326Z"
 }

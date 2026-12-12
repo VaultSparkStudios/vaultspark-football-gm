@@ -167,9 +167,10 @@ test("owner heat crossing the hot line adds the owner call and hardens the aggre
 test("a bare packet degrades to fewer reasons and never throws", () => {
   for (const packet of [undefined, null, {}, { authority: {} }, { pressure: { capSpace: "not a number" } }, { currentCommand: { action: "choose-gm-decision", choices: "nope" } }]) {
     const advice = buildAdvice(packet);
-    assert.equal(advice.call.kind, "advance-week", JSON.stringify(packet));
+    assert.equal(advice.call.kind, packet?.currentCommand ? "gm-decision" : "review-franchise", JSON.stringify(packet));
+    assert.equal(advice.call.choiceId, null);
     assert.deepEqual(advice.reasons, []);
-    assert.equal(advice.confidence, "firm", "only one candidate: nothing to be unsure between");
+    assert.equal(advice.confidence, "toss-up");
     assert.deepEqual(advice.cites.filter((path) => path.startsWith("pressure.capSpace")), packet?.pressure?.capSpace !== undefined ? ["pressure.capSpace"] : []);
     assert.equal(typeof renderAdvisorCard(advice), "string");
   }
@@ -228,6 +229,7 @@ test("the counterfactual reports both branches and describes what the player act
 test("renderAdvisorCard escapes a hostile team name and carries the contract classes and data attributes", async () => {
   const packet = clone(realPacket());
   packet.authority.teamName = "<script>alert('x')</script> Stallions";
+  packet.pressure.capSpace = 40_000_000;
   packet.currentCommand.choices[0].label = "Buy <b>now</b>";
   const previous = buildAdvice(packet);
   const disagreeingChoice = packet.currentCommand.choices.find(choice => choice.id !== previous.call.choiceId)?.id;
@@ -251,6 +253,48 @@ test("renderAdvisorCard escapes a hostile team name and carries the contract cla
 
   const styles = await readFile(new URL("../public/styles.css", import.meta.url), "utf8");
   assert.match(styles, /\.advisor-card\{[^}]*display:grid/);
+});
+
+test("advisor rubric honors blocking actions, declines unsupported calls and follows the phase", () => {
+  const dashboard = { controlledTeamId: "BUF", currentYear: 2026, currentWeek: 8,
+    phase: "regular-season", cap: { capSpace: -40_000_000 }, injuryReport: Array.from({ length: 20 }, () => ({ teamId: "BUF" })) };
+  const packetFor = (overrides = {}, pendingDecision = null) => buildCoGmBriefingPacket({
+    dashboard: { ...dashboard, ...overrides }, pendingDecision
+  });
+  const qb = { id: "qb-injury", occurrenceKey: "qb-injury-8", label: "Quarterback injury", options: [
+    { id: "fa-qb", label: "Sign a veteran", preview: { availability: "unavailable" } },
+    { id: "start-backup", label: "Promote the backup" }, { id: "trade-qb", label: "Trade for a quarterback" }
+  ] };
+  const qbPacket = packetFor({}, qb);
+  assert.deepEqual(qbPacket.currentCommand.choices.map(({ id }) => id), ["start-backup", "trade-qb"]);
+  assert.equal(buildAdvice(qbPacket).call.kind, "gm-decision");
+  assert.equal(buildAdvice(qbPacket).call.choiceId, null);
+  assert.equal(scoreAgreement(buildAdvice(qbPacket), { status: "committed" }).agreed, null);
+  const draft = packetFor({ phase: "offseason", draft: { controlledTeamOnClock: true } });
+  assert.equal(buildAdvice(draft).call.kind, "draft-clock");
+  const review = packetFor({}, { id: {} });
+  assert.equal(buildAdvice(review).call.kind, "review-franchise");
+  const injury = packetFor({ cap: { capSpace: 9_000_000 } });
+  assert.equal(injury.currentCommand.reasonCode, "injury-depth");
+  const deadline = packetFor({ cap: { capSpace: 9_000_000 }, injuryReport: [], currentWeek: 11, settings: { tradeDeadlineWeek: 12 } });
+  assert.equal(deadline.currentCommand.reasonCode, "deadline-window");
+  const playoffs = packetFor({ cap: {}, injuryReport: [], phase: "postseason", postseasonProgress: { controlledStatus: "active" } });
+  assert.equal(buildAdvice(playoffs).call.title, "Plan playoff game");
+});
+
+test("deadline scoring declines missing evidence and genuine ties regardless of option order", () => {
+  const packet = clone(realPacket());
+  packet.pressure = { ...packet.pressure, capSpace: 4_000_000, ownerHeat: 60, ownerTrend: "falling", controlledTeamInjuries: 3 };
+  assert.equal(buildAdvice(packet).call.choiceId, "hold");
+  packet.pressure.capSpace = 6_000_000;
+  packet.pressure.ownerHeat = 22;
+  assert.equal(buildAdvice(packet).call.choiceId, "buy");
+  packet.pressure.controlledTeamInjuries = 0;
+  assert.equal(buildAdvice(packet).call.choiceId, null);
+  packet.currentCommand.choices.reverse();
+  assert.equal(buildAdvice(packet).call.choiceId, null);
+  packet.pressure.capSpace = null;
+  assert.equal(buildAdvice(packet).call.choiceId, null);
 });
 
 test("ADVISOR_WEIGHTS is the whole table and is frozen", () => {

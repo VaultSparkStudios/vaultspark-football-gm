@@ -171,23 +171,21 @@ test("mobile decision deck prioritizes a pending GM decision before generic pres
   assert.match(cards[0].detail, /Trade deadline closes soon/);
 });
 
-test("mobile overlay refreshes pending GM decisions from the app shell", () => {
+test("mobile overlay reads pending GM decisions from the current dashboard", () => {
   const appSource = fs.readFileSync(new URL("../public/app.js", import.meta.url), "utf8");
-  const stateSource = fs.readFileSync(new URL("../public/lib/appState.js", import.meta.url), "utf8");
+  const mobileSource = fs.readFileSync(new URL("../public/lib/mobileLoop.js", import.meta.url), "utf8");
 
-  assert.match(stateSource, /mobilePendingDecision: null/);
-  assert.match(appSource, /function mobileDecisionSnapshotKey\(\)/);
-  assert.match(appSource, /const decisionSnapshotKey = mobileDecisionSnapshotKey\(\)/);
-  assert.match(appSource, /api\("\/api\/gm-decision"\)/);
-  assert.match(appSource, /decisionSnapshotKey !== mobileDecisionSnapshotKey\(\)/);
-  assert.match(appSource, /state\.mobilePendingDecision = data\?\.decisions\?\.\[0\] \|\| null/);
-  assert.match(appSource, /renderMobileOverlay\(state, advanceFromMobile\)/);
+  assert.match(mobileSource, /pendingDecision: phase === "regular-season" \? d\.gmDecisionQueue\?\.\[0\] \|\| null : null/);
+  assert.doesNotMatch(appSource, /api\("\/api\/gm-decision"\)/);
+  assert.match(appSource, /syncMobileMode\(state, advanceFromMobile\)/);
 });
 
-test("mobile overlay clears stale pending decisions when refresh fails", () => {
-  const appSource = fs.readFileSync(new URL("../public/app.js", import.meta.url), "utf8");
-
-  assert.match(appSource, /observeBackgroundTask\([\s\S]*operation: "pending-gm-decision"[\s\S]*onError: \(\) => \{\s*if \(decisionSnapshotKey !== mobileDecisionSnapshotKey\(\)\) return;\s*state\.mobilePendingDecision = null;\s*if \(isMobileModeEnabled\(\)\) renderMobileOverlay\(state, advanceFromMobile\);/s);
+test("mobile overlay keeps a new occurrence blocking when a prior choice was staged", () => {
+  const decision = { id: "trade-deadline", occurrenceKey: "current", options: [{ id: "hold" }] };
+  const result = buildMobileDecisionDeck({ dashboard: { phase: "regular-season" }, pendingDecision: decision,
+    pendingChoice: { decisionId: decision.id, choiceId: "hold", occurrenceKey: "previous" } });
+  assert.equal(result[0].blocking, true);
+  assert.equal(result[0].selectedChoiceId, null);
 });
 
 test("mobile overlay formats position-shaped roster needs instead of object coercion", () => {

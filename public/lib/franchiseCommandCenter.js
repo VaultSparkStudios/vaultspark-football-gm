@@ -14,8 +14,8 @@ function explainCommand(card) {
   if (card.action === "choose-gm-decision") return { reasonCode: "gm-decision", reason: card.blocking ? "You have a decision to make before the week can advance." : "You can change your choice until you commit the week." };
   if (card.targetTab === "draftTab") return { reasonCode: "draft-authority", reason: card.blocking ? "You are on the clock; the CPU only picks for you if you hand it the pick." : "The draft board is where your roster changes next." };
   if (card.targetTab === "contractsTab") return { reasonCode: "cap-pressure", reason: "You are over the cap, so contracts come before anything optional." };
-  if (card.targetTab === "rosterTab") return { reasonCode: "injury-depth", reason: "Injuries on your roster mean the depth chart needs a look." };
-  if (card.targetTab === "transactionsTab") return { reasonCode: "deadline-window", reason: "The trade deadline is approaching." };
+  if (card.targetId === "depthTable") return { reasonCode: "injury-depth", reason: "Injuries on your roster mean the depth chart needs a look." };
+  if (card.targetId === "tradeDeadlinePanel") return { reasonCode: "deadline-window", reason: "The trade deadline is approaching." };
   if (card.action === "blocked") return { reasonCode: "advance-blocked", reason: "Something more urgent still has to be handled before you can sim." };
   if (card.action === "advance-week") return { reasonCode: "advance-ready", reason: card.detail };
   return { reasonCode: "league-pulse", reason: "Nothing more urgent right now; here is the latest around the league." };

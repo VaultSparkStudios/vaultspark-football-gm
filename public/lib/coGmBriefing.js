@@ -77,7 +77,7 @@ export function buildCoGmBriefingPacket({
     id: decisionId, occurrenceKey: text(sourceDecision.occurrenceKey) || null,
     year: numberOrNull(sourceDecision.year), week: numberOrNull(sourceDecision.week),
     label: text(sourceDecision.label), prompt: text(sourceDecision.prompt), type: text(sourceDecision.type),
-    options: records(sourceDecision.options).filter((option) => text(option.id)).map((option) => ({
+    options: records(sourceDecision.options).filter((option) => text(option.id) && option.preview?.availability !== "unavailable").map((option) => ({
       id: text(option.id), label: text(option.label, option.id), effect: text(option.effect)
     }))
   } : null;

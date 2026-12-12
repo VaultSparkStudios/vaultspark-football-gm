@@ -54,14 +54,10 @@ export const ADVISOR_WEIGHTS = Object.freeze({
     deadlineUrgent: 2,
     trendFalling: 2
   }),
-  // How a GM-decision choice is read. The lexicon maps a choice's own label
-  // and effect text onto a posture; the posture is then priced by the packet.
+  // The deadline catalog defines these postures. Other decisions use their
+  // visible effects for review until they have a decision-specific policy.
   choice: Object.freeze({
-    lexicon: Object.freeze({
-      aggressive: Object.freeze(["buy", "acquire", "sign", "extend", "push", "spend", "upgrade", "chase", "all-in", "all in", "add "]),
-      conservative: Object.freeze(["sell", "stock", "picks", "future", "rebuild", "wait", "decline", "pass", "cut", "clear", "shed"]),
-      steady: Object.freeze(["hold", "stay", "course", "keep", "no trade", "standing", "status quo", "steady"])
-    }),
+    deadlinePosture: Object.freeze({ buy: "aggressive", sell: "conservative", hold: "steady" }),
     capRichAggressive: 3,
     capTightAggressive: -4,
     capNegativeAggressive: -6,
@@ -83,6 +79,7 @@ function isDefined(value) {
 }
 
 function finite(value) {
+  if (typeof value !== "number" && (typeof value !== "string" || value.trim() === "")) return null;
   const n = Number(value);
   return Number.isFinite(n) ? n : null;
 }
@@ -131,15 +128,6 @@ function parseDeadlineWeek(detail) {
   return match ? Number(match[1]) : null;
 }
 
-function classifyChoice(choice) {
-  const haystack = `${choice.label || ""} ${choice.effect || ""} ${choice.id || ""}`.toLowerCase();
-  const { lexicon } = ADVISOR_WEIGHTS.choice;
-  for (const posture of ["aggressive", "conservative", "steady"]) {
-    if (lexicon[posture].some((term) => haystack.includes(term))) return posture;
-  }
-  return "unread";
-}
-
 /**
  * Everything the reasons and the ranking share, read once through the
  * citing reader. Absent fields stay null and every consumer tolerates that.
@@ -156,6 +144,7 @@ function readSignals(read) {
   const phase = read("authority.phase");
   const record = parseRecord(read("authority.record"));
   const commandAction = read("currentCommand.action");
+  const decisionId = read("currentCommand.decisionId");
   const commandReason = read("currentCommand.reasonCode");
   const commandTitle = read("currentCommand.title");
   const commandDetail = read("currentCommand.detail");
@@ -184,6 +173,7 @@ function readSignals(read) {
     phase: typeof phase === "string" ? phase : null,
     record,
     commandAction: typeof commandAction === "string" ? commandAction : null,
+    decisionId,
     commandReason: typeof commandReason === "string" ? commandReason : null,
     commandTitle: typeof commandTitle === "string" ? commandTitle : null,
     commandDetail: typeof commandDetail === "string" ? commandDetail : null,
@@ -230,7 +220,7 @@ function reasonLines(s) {
 
 function scoreChoice(choice, s) {
   const w = ADVISOR_WEIGHTS.choice;
-  const posture = classifyChoice(choice);
+  const posture = w.deadlinePosture[choice.id];
   let score = 0;
   if (posture === "aggressive") {
     if (s.capNegative) score += w.capNegativeAggressive;
@@ -250,11 +240,13 @@ function scoreChoice(choice, s) {
 }
 
 function pickChoice(s) {
-  const scored = s.choices.map((choice, index) => ({ choice, index, ...scoreChoice(choice, s) }));
-  scored.sort((a, b) => b.score - a.score || a.index - b.index);
-  const top = scored[0] || null;
-  const runnerUp = scored[1] || null;
-  return { top, margin: top && runnerUp ? top.score - runnerUp.score : top ? ADVISOR_WEIGHTS.confidence.firmMargin : 0, allUnread: scored.length > 0 && scored.every((row) => row.posture === "unread") };
+  if (s.decisionId !== "trade-deadline" || s.capSpace === null) return null;
+  const scored = s.choices.filter((choice) => Object.hasOwn(ADVISOR_WEIGHTS.choice.deadlinePosture, choice.id))
+    .map((choice) => ({ choice, ...scoreChoice(choice, s) }))
+    .sort((a, b) => b.score - a.score);
+  const [top, runnerUp] = scored;
+  if (!runnerUp || top.score === runnerUp.score) return null;
+  return { top, margin: top.score - runnerUp.score };
 }
 
 function pluralInjuries(n) {
@@ -266,37 +258,38 @@ function pluralInjuries(n) {
  * score; `rank` orders them. A candidate whose driving field is absent is
  * simply not built.
  */
-function collectCandidates(s, teamName) {
+function collectCandidates(s) {
   const base = ADVISOR_WEIGHTS.candidate;
   const mod = ADVISOR_WEIGHTS.modifiers;
   const list = [];
   const push = (entry) => list.push(entry);
 
-  if (s.commandAction === "choose-gm-decision" && s.choices.length) {
-    const { top, margin, allUnread } = pickChoice(s);
-    const label = top ? String(top.choice.label || top.choice.id) : "the staged option";
-    const posture = top ? top.posture : "unread";
+  if (s.commandAction === "choose-gm-decision") {
+    const rankedChoice = pickChoice(s);
+    const option = rankedChoice?.top.choice;
+    const label = option?.label || option?.id;
+    const posture = rankedChoice?.top.posture;
     const why = posture === "aggressive"
-      ? (s.capRich ? `The room can carry salary at ${money(s.capSpace)} of room.` : s.ownerHot ? `Heat ${s.ownerHeat} says the owner wants a move now.` : "Nothing in the numbers argues against adding.")
+      ? `The club has ${money(s.capSpace)} in cap room. Compare an upgrade against keeping your picks.`
       : posture === "conservative"
-        ? (s.capNegative || s.capTight ? `At ${money(s.capSpace)} of room there is nothing to buy with.` : "The numbers give no reason to spend.")
-        : posture === "steady"
-          ? "The numbers favor neither buying nor selling; stand pat."
-          : "The options read as a coin flip from here; pick and own it.";
+        ? `At ${money(s.capSpace)} in cap room, look for future picks before adding salary.`
+        : "Holding preserves the roster and draft capital through the deadline.";
     push({
       kind: "gm-decision",
-      id: `gm-decision:${top ? top.choice.id : "first"}`,
-      choiceId: top ? String(top.choice.id) : null,
+      id: `gm-decision:${option?.id || "review"}`,
+      choiceId: option?.id || null,
       decisionTitle: s.commandTitle,
-      title: `Take "${label}"`,
-      body: `${s.commandTitle ? `${s.commandTitle} is on the desk. ` : ""}${why} Stage it, pick the tactic, commit the week.`,
+      title: label ? `Take "${label}"` : "Review the GM decision",
+      body: option ? `${why} Review the commitment before staging it.` : s.choices.length
+        ? "Compare the available effects and pick the commitment you can carry out."
+        : "No available choice is confirmed. Open the decision to see what is blocking it.",
       score: base["gm-decision"] + (s.commandBlocking ? mod.blockingCommand : 0),
-      choiceMargin: allUnread ? 0 : margin,
+      choiceMargin: rankedChoice?.margin ?? 0,
       risk: posture === "aggressive"
-        ? `A trade that misses is paid twice: on the cap and on the ${s.ownerHeat !== null ? `heat, already ${s.ownerHeat}` : "owner's patience"}.`
+        ? "Price the cap hit and draft assets before making an offer."
         : posture === "conservative"
-          ? "Selling reads as surrender in the room; if the record holds, you have sold a run."
-          : "Holding is a choice the owner will read as no choice."
+          ? "A sale can open a hole in the current lineup."
+          : posture === "steady" ? "Holding rules out a trade through the deadline." : "Check the cost and success criteria for each option."
     });
   }
 
@@ -310,6 +303,7 @@ function collectCandidates(s, teamName) {
       risk: "Drafting for need over the board's read is how a rebuild adds a year."
     });
   }
+  if (s.commandBlocking) return list;
 
   if (s.capNegative || s.commandReason === "cap-pressure") {
     push({
@@ -366,15 +360,10 @@ function collectCandidates(s, teamName) {
     });
   }
 
-  push({
-    kind: "advance-week",
-    id: "advance-week",
-    title: "Advance the week",
-    body: `Nothing on this desk outranks the slate${teamName ? ` for ${teamName}` : ""}. Set the tactic and commit.`,
-    score: base["advance-week"],
-    risk: "A quiet week is only quiet if the depth chart and cap were checked first."
-  });
-
+  if (s.commandAction === "advance-week") {
+    push({ kind: "advance-week", id: "advance-week", title: s.commandTitle,
+      body: s.commandDetail, score: base["advance-week"], risk: "Check the current stage before committing." });
+  }
   return list;
 }
 
@@ -401,15 +390,20 @@ export function buildAdvice(packet = {}, { lastWeekAdvice = null, lastWeekReceip
   const teamNameRaw = read("authority.teamName");
   const teamName = typeof teamNameRaw === "string" ? teamNameRaw : null;
   const signals = readSignals(read);
-  const candidates = collectCandidates(signals, teamName)
+  const candidates = collectCandidates(signals);
+  if (!candidates.length) {
+    candidates.push({ kind: "review-franchise", id: "review-franchise", title: "Review the Desk",
+      body: signals.commandDetail || "Check the current league state before committing.",
+      score: 0, choiceMargin: 0, risk: "Confirm the current decision or phase in the game." });
+  }
+  const ranked = candidates
     .map((candidate, index) => ({ ...candidate, index }))
     .sort((a, b) => b.score - a.score || a.index - b.index)
     .map((candidate, rank) => ({ ...candidate, rank: rank + 1 }));
-  const top = candidates[0];
-  const runnerUp = candidates[1] || null;
+  const top = ranked[0];
+  const runnerUp = ranked[1] || null;
   const callMargin = runnerUp ? top.score - runnerUp.score : ADVISOR_WEIGHTS.confidence.firmMargin;
-  // A GM decision always outranks the desk; its confidence is the choice's.
-  const margin = top.kind === "gm-decision" ? Math.min(callMargin, top.choiceMargin) : callMargin;
+  const margin = Math.min(callMargin, top.choiceMargin ?? callMargin);
 
   const advice = {
     schemaVersion: FRONT_OFFICE_ADVISOR_SCHEMA_VERSION,
@@ -433,7 +427,7 @@ export function buildAdvice(packet = {}, { lastWeekAdvice = null, lastWeekReceip
     reasons: reasonLines(signals).slice(0, MAX_REASONS),
     risk: top.risk,
     confidence: confidenceFrom(margin),
-    ranking: candidates.map(({ id, kind, score, rank }) => ({ id, kind, score: Number(score.toFixed(3)), rank })),
+    ranking: ranked.map(({ id, kind, score, rank }) => ({ id, kind, score: Number(score.toFixed(3)), rank })),
     cites: cites()
   };
 
@@ -478,12 +472,13 @@ export function scoreAgreement(advice = {}, receipt = null) {
     return { agreed: null, basis: status === "deferred" ? "deferred" : "not-committed", advisedId, committedChoiceId };
   }
   if (call.kind === "gm-decision") {
+    if (call.choiceId == null) return { agreed: null, basis: "no-choice-advised", advisedId, committedChoiceId };
     if (receipt.observed?.gmDecisionApplied !== true || !call.decisionId || !call.occurrenceKey ||
         call.decisionId !== receipt.plan?.gmDecision?.decisionId ||
         call.occurrenceKey !== receipt.plan?.gmDecision?.occurrenceKey || committedChoiceId == null) {
       return { agreed: null, basis: "decision-not-observed", advisedId, committedChoiceId };
     }
-    const agreed = call.choiceId !== null && call.choiceId !== undefined && String(committedChoiceId) === String(call.choiceId);
+    const agreed = String(committedChoiceId) === String(call.choiceId);
     return { agreed, basis: "gm-decision-choice", advisedId, committedChoiceId };
   }
   if (call.kind === "advance-week") {
