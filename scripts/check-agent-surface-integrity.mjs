@@ -26,7 +26,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { spawnSync } from './lib/safe-spawn.mjs';
 import { listTree, catFileBatch, resolveRev, unsafePath } from './lib/git-tree-source.mjs';
-import { scanHiddenChars, isAgentSurface, configKind, auditAgentConfig, SEVERITY_RANK, HELPER_KEYS } from './lib/agent-surface-integrity.mjs';
+import { scanHiddenChars, isAgentSurface, configKind, auditAgentConfig, SEVERITY_RANK, HELPER_KEYS, normalizeAppVersions } from './lib/agent-surface-integrity.mjs';
 
 const argv = process.argv.slice(2);
 const KNOWN = new Set(['--root', '--project', '--rev', '--global', '--accept-global', '--json', '--help', '-h']);
@@ -154,10 +154,9 @@ for (const rel of ['.claude/settings.local.json']) {
 // (hashes only — no command text, paths or identity). --accept-global records the
 // current set after the founder or agent has reviewed it.
 const BASELINE = path.join(ROOT, 'portfolio', 'security', 'AGENT_CONFIG_BASELINE.json');
-// Store-installed apps (WindowsApps) embed their version in every path, so each app
-// update would re-fingerprint unchanged config. Normalize only the version segment;
-// the package name and publisher id stay — that directory is not user-writable.
-const normalizeAppVersions = (s) => s.replace(/(WindowsApps[\\/]+[\w.-]+?)_\d+(?:\.\d+)+_/gi, '$1_*_');
+// Store-installed apps embed their version in paths and settings, so each app update would
+// re-fingerprint unchanged config. lib/agent-surface-integrity.mjs normalizeAppVersions masks
+// only what an update rewrites (S442); everything else still counts.
 const fingerprint = (kind, name, value) => createHash('sha256').update(`${kind}\0${name}\0${normalizeAppVersions(JSON.stringify(value))}`).digest('hex').slice(0, 32);
 const globalEntries = [];
 if (GLOBAL || ACCEPT) {

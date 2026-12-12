@@ -57,6 +57,32 @@ export function provenRotationShrink(root, relPath, headContent, diskContent, { 
   return false;
 }
 
+/**
+ * S436 - a "latest" file that is replaced by design (docs/visual-qa/LATEST.json) shrank to a
+ * third when a small receipt replaced a large one, and the closeout stopped. The exemption is a
+ * proof of preservation, never a path or size allowance: the committed content must exist,
+ * byte for byte, in a file in the same folder that is NOT in HEAD (so this change put it
+ * there). An accidental wipe does not come with an exact new copy of what it wiped. Anything
+ * unreadable or undecidable gives no exemption.
+ *
+ * @returns {string|null} the preserving file name, or null
+ */
+export function provenPreservedCopy(root, relPath, headContent, { maxBuffer } = {}) {
+  if (typeof headContent !== 'string' || !headContent.length) return null;
+  const dir = relPath.includes('/') ? relPath.slice(0, relPath.lastIndexOf('/')) : '.';
+  const base = relPath.split('/').pop();
+  const ls = spawnSync('git', ['ls-tree', '--name-only', 'HEAD', `${dir}/`], { cwd: root, encoding: 'utf8', windowsHide: true, maxBuffer });
+  if (ls.error || ls.status !== 0) return null;   // cannot tell which files are new
+  const tracked = new Set(ls.stdout.split('\n').filter(Boolean).map((p) => p.split('/').pop()));
+  let names = [];
+  try { names = readdirSync(join(root, dir), { withFileTypes: true }).filter((e) => e.isFile()).map((e) => e.name); } catch { return null; }
+  for (const name of names.sort()) {
+    if (name === base || tracked.has(name)) continue;
+    try { if (readFileSync(join(root, dir, name), 'utf8') === headContent) return name; } catch { /* unreadable: not a proof */ }
+  }
+  return null;
+}
+
 const WIPE_THRESHOLD = 0.5; // warn/abort if new content < 50% of existing
 
 // The CANON-001 SIL Rolling Status header block is DESIGNED to be overwritten
@@ -496,7 +522,7 @@ export function checkContextFiles(root, opts = {}) {
         continue;
       }
       const ratio = diskContent.length / headContent.length;
-      if (ratio < threshold && !provenRotationShrink(root, relPath, headContent, diskContent, { maxBuffer })) {
+      if (ratio < threshold && !provenRotationShrink(root, relPath, headContent, diskContent, { maxBuffer }) && !provenPreservedCopy(root, relPath, headContent, { maxBuffer })) {
         findings.push({ file: relPath, issue: 'content-wipe', ratio });
       }
     }
@@ -533,7 +559,7 @@ export function checkContextFiles(root, opts = {}) {
           continue;
         }
         const ratio = diskContent.length / headContent.length;
-        if (ratio < threshold && !provenRotationShrink(root, relPath, headContent, diskContent, { maxBuffer })) {
+        if (ratio < threshold && !provenRotationShrink(root, relPath, headContent, diskContent, { maxBuffer }) && !provenPreservedCopy(root, relPath, headContent, { maxBuffer })) {
           findings.push({ file: relPath, issue: 'content-wipe', ratio });
         }
       }

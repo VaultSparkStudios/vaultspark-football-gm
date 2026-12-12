@@ -117,7 +117,7 @@ Load **docs/AGENT_ACTION_REFERENCE.md → Public-facing project requirements** b
 
 ### Closeout — session owner
 
-Use `render-closeout-checklist.mjs` and SESSION_PROTOCOL §3. Preserve ordered write-back and append-only DECISIONS/SIL/CDR; CDR only on explicit creative direction. Validate `silScore == sum(silCategoriesV3)`, ten categories each 0–100, via `write-project-status.mjs --check`. Reconcile wave/task state and background shells. Infrastructure engagement uses the infra rubric. Closeout records partial work honestly; it never turns deferred work into success.
+Follow SESSION_PROTOCOL §3 (Studio Ops also renders `render-closeout-checklist.mjs`, an ops-only tool). Preserve ordered write-back and append-only DECISIONS/SIL/CDR; CDR only on explicit creative direction. Validate `silScore == sum(silCategoriesV3)`, ten categories each 0–100, via `node scripts/lib/write-project-status.mjs --check`. Reconcile wave/task state and background shells. Infrastructure engagement uses the infra rubric. Closeout records partial work honestly; it never turns deferred work into success.
 
 <!-- canon-index:start -->
 <!-- GENERATED from STUDIO_CANON.md by scripts/gen-agents-canon-index.mjs — DO NOT EDIT BY HAND. -->
@@ -180,6 +180,10 @@ Use `render-closeout-checklist.mjs` and SESSION_PROTOCOL §3. Preserve ordered w
 - **CANON-054** · Public Stats Surface: every website reports and analyzes its own numbers
 - **CANON-055** · Surface Follow-Through: every project change reaches the thing people actually touch
 - **CANON-056** · AI + SI Hybrid Terminology: keep AI, add Synthetic Intelligence (SI), never claim superintelligence
+- **CANON-057** · AI-Era Security Baseline: agent surfaces, supply chain, edge, host and people
+- **CANON-058** · American English: U.S. spelling, units and formats in everything the studio writes for people
+- **CANON-059** · Shared Capacity and Live Coordination: heavy work takes turns, running sessions hear each other, the studio learns from every project
+- **CANON-060** · Studio Focus and Residency: one founder-set focus list decides launch order, server memory and what the storefront shows
 
 <!-- canon-index:end -->
 

@@ -47,6 +47,7 @@ export function assertEq(a, b, msg) { assert.deepEqual(a, b, msg); }
 export { assert };
 
 // S276 — failures used to print `err.split('\n')[0]`. Any test that throws a captured
+// (the 139 below is historical, measured: S276 census of scripts/test, commit c2d19c5e6, 2026-08-11)
 // stdout/stderr blob (139 such throws across 53 files) therefore reported its ENTIRE
 // reason as `{`, the first line of pretty-printed JSON. That happened live: a stale
 // workflow-manifest sourceHash was invisible until the validator was re-run by hand.

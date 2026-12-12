@@ -303,3 +303,34 @@ export function auditAgentConfig(doc, kind, where, ctx = {}) {
 }
 
 export const SEVERITY_RANK = { critical: 3, high: 2, warn: 1 };
+
+/**
+ * S442 — what an app UPDATE rewrites in a user-level agent config, masked so that an update
+ * does not read as a changed program. Every other byte still counts toward the fingerprint.
+ *
+ * Measured on this machine at S442: the Codex desktop app rewrites its bundled `node_repl`
+ * MCP block. The block carries the WindowsApps package version, a version directory in the
+ * bundled plugin cache path, BROWSER_USE_CODEX_APP_VERSION and a per-instance UUID in the
+ * computer-use pipe name. Before S442 only the first was masked, so Doctor
+ * `agent-surface-integrity` went critical and a founder re-acceptance (D-S435.8) was owed
+ * after each update. The decision is recorded in DECISIONS (D-S442).
+ *
+ * What stays visible: the command, every argument, every env key, every path outside the
+ * version segment, and any added or removed block. The fingerprint hashes config text, never
+ * file contents, so rewriting the file at a referenced path was already undetectable here;
+ * pointing at another version directory of the same bundled plugin adds no exposure.
+ */
+export function normalizeAppVersions(s) {
+  return String(s)
+    // WindowsApps\<package>_<version>_<arch>__<publisher>: the package directory is not user-writable.
+    .replace(/(WindowsApps[\\/]+[\w.-]+?)_\d+(?:\.\d+)+_/gi, '$1_*_')
+    // .codex/plugins/cache/openai-bundled/<plugin>/<version>/ — only the Codex app's own bundled
+    // plugins. Other plugin caches (~/.claude/plugins/cache) are user-writable and stay exact
+    // (S442 review).
+    .replace(/([\\/]\.codex[\\/]+plugins[\\/]+cache[\\/]+openai-bundled[\\/]+[\w.-]+[\\/]+)\d+(?:\.\d+)+(?=[\\/])/gi, '$1*')
+    // <NAME>_APP_VERSION = "26.1123.101703" (the quotes may be JSON-escaped).
+    .replace(/(_APP_VERSION\s*=\s*\\?["'])\d+(?:\.\d+)+(\\?["'])/g, '$1*$2')
+    // The per-instance pipe UUID, only as the SKY_CUA_NATIVE_PIPE_DIRECTORY value. A pipe of the
+    // same name elsewhere in the config stays exact: anyone can create such a pipe (S442 review).
+    .replace(/(SKY_CUA_NATIVE_PIPE_DIRECTORY\s*=\s*\\?['"][^'"\n]*?codex-computer-use-)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi, '$1*');
+}

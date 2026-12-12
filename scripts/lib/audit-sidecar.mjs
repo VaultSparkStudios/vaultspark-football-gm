@@ -35,6 +35,7 @@
 
 import fs from 'fs';
 import path from 'path';
+import { createHash } from 'crypto';
 import { selectSessionAudit, parseSessionId } from './audit-selector.mjs';
 import { normalizeEntry } from './audit-exec-log.mjs';
 import { validatePremise, VOLATILE_PROBLEM_PREFIX } from './audit-premises.mjs';
@@ -293,18 +294,33 @@ export function validateAuditWriteContract(audit) {
 }
 
 // CANON-028 — founder identity must NEVER be committed. The /audit pipeline was
-// leaking carterglotz@gmail.com into committed sidecars (S142 audit item 3), so
-// every sidecar write is now scrubbed at the source. Substitutions mirror
-// scripts/check-founder-identity-leak.mjs FORBIDDEN_PATTERNS.
+// leaking the founder's personal email into committed sidecars (S142 audit item 3),
+// so every sidecar write is now scrubbed at the source. This file propagates to
+// every project repo, so the address itself is not written here (S445, asked by
+// vaultspark-discovery): any email whose lowercase SHA-256 matches a digest below
+// is replaced. Name substitutions mirror scripts/check-founder-identity-leak.mjs.
+const FOUNDER_EMAIL_SHA256 = new Set([
+  '17c6cc138ab6cd7a72363306819786dc4d6e258c1d3c4e9d65e290da811f0f28',
+]);
+const EMAIL_RE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/g;
 const FOUNDER_IDENTITY_SUBS = [
-  [/carterglotz@gmail\.com/g, 'founder@vaultsparkstudios.com'],
   [/Carter\s+G\.\s+Riven/g, 'the Founder'],
   [/\bCarter\s+Riven\b/g, 'the Founder'],
 ];
 
+export function redactEmailsByDigest(text, digests, replacement = 'founder@vaultsparkstudios.com') {
+  return text.replace(EMAIL_RE, (addr) =>
+    digests.has(createHash('sha256').update(addr.toLowerCase()).digest('hex')) ? replacement : addr);
+}
+export const FOUNDER_EMAIL_DIGEST_COUNT = FOUNDER_EMAIL_SHA256.size;
+
+function redactFounderEmails(text) {
+  return redactEmailsByDigest(text, FOUNDER_EMAIL_SHA256);
+}
+
 function redactFounderIdentity(value) {
   if (typeof value === 'string') {
-    let out = value;
+    let out = redactFounderEmails(value);
     for (const [re, sub] of FOUNDER_IDENTITY_SUBS) out = out.replace(re, sub);
     return out;
   }

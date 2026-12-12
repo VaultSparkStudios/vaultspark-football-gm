@@ -24,6 +24,10 @@ export const PROTOCOL_SCRIPTS = [
   'scripts/check-agent-surface-integrity.mjs',
   'scripts/check-supply-chain-baseline.mjs',
   'scripts/install-hooks.mjs',
+  // S445 (vaultspark-discovery r3): pre-push rule 4 runs this checker, so a new
+  // project's first push failed when it had not been shipped. It travels with the hook.
+  'scripts/check-model-router-adherence.mjs',
+  'scripts/lib/shared-policies.mjs',
   // Scope references travel with their runtime consumer and compact AGENTS entrypoint.
   'docs/EXECUTION_CONTRACT.md',
   'docs/AGENT_ACTION_REFERENCE.md',
