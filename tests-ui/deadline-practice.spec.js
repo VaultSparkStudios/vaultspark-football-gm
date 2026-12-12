@@ -66,9 +66,17 @@ test("the replay card and link use a selected branch and the receiving player ch
   expect(replay.searchParams.get("build")).toBe(buildRevision);
   expect(replay.searchParams.get("league")).toBeNull();
 
-  const downloaded = page.waitForEvent("download");
-  await page.getByRole("button", { name: "Download replay card" }).click();
-  const card = await downloaded;
+  // The dev server does not apply the Pages image policy.
+  await page.evaluate(() => {
+    const policy = document.createElement("meta");
+    policy.httpEquiv = "Content-Security-Policy";
+    policy.content = "img-src 'self' data:";
+    document.head.append(policy);
+  });
+  const [card] = await Promise.all([
+    page.waitForEvent("download", { timeout: 15_000 }),
+    page.getByRole("button", { name: "Download replay card" }).click()
+  ]);
   expect(card.suggestedFilename()).toBe("deadline-practice-v1-buy.png");
   const png = await readFile(await card.path());
   expect(png.readUInt32BE(16)).toBe(1200);

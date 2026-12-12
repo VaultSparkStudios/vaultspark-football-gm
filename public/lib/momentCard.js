@@ -159,38 +159,30 @@ export function buildMomentCardSvg({
  */
 export function rasterizeMomentCard(svg, { width = CARD_WIDTH, height = CARD_HEIGHT } = {}) {
   return new Promise((resolve, reject) => {
-    let url = null;
-    try {
-      const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
-      url = URL.createObjectURL(blob);
-      const img = new Image();
-      img.onload = () => {
-        try {
-          const canvas = document.createElement("canvas");
-          canvas.width = width;
-          canvas.height = height;
-          const ctx = canvas.getContext("2d");
-          if (!ctx) throw new Error("2D canvas context unavailable");
-          ctx.drawImage(img, 0, 0, width, height);
-          canvas.toBlob((pngBlob) => {
-            if (url) URL.revokeObjectURL(url);
-            if (pngBlob) resolve(pngBlob);
-            else reject(new Error("Canvas toBlob returned null"));
-          }, "image/png");
-        } catch (err) {
-          if (url) URL.revokeObjectURL(url);
-          reject(err);
-        }
-      };
-      img.onerror = () => {
-        if (url) URL.revokeObjectURL(url);
-        reject(new Error("Moment card SVG failed to rasterize"));
-      };
-      img.src = url;
-    } catch (err) {
-      if (url) URL.revokeObjectURL(url);
-      reject(err);
-    }
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) throw new Error("2D canvas context unavailable");
+        ctx.drawImage(img, 0, 0, width, height);
+        canvas.toBlob((pngBlob) => {
+          if (pngBlob) resolve(pngBlob);
+          else reject(new Error("Canvas toBlob returned null"));
+        }, "image/png");
+      } catch (err) {
+        reject(err);
+      }
+    };
+    img.onerror = () => reject(new Error("Moment card SVG failed to rasterize"));
+
+    // Pages allows data: images under its Content Security Policy.
+    const source = new FileReader();
+    source.onload = () => { img.src = source.result; };
+    source.onerror = () => reject(source.error);
+    source.readAsDataURL(new Blob([svg], { type: "image/svg+xml;charset=utf-8" }));
   });
 }
 
