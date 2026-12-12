@@ -21,8 +21,7 @@ const RETIRED_MOUNTS = [
   "/games/franchise-architect-football/"
 ];
 const host = "127.0.0.1";
-const port = 4310;
-const baseUrl = `http://${host}:${port}/`;
+let baseUrl;
 
 const contentTypes = {
   ".html": "text/html; charset=utf-8",
@@ -51,7 +50,7 @@ async function fileExists(filePath) {
 
 function fetchStaticText(pathname) {
   return new Promise((resolve, reject) => {
-    http.get(`http://${host}:${port}${pathname}`, (res) => {
+    http.get(new URL(pathname, baseUrl), (res) => {
       let body = "";
       res.setEncoding("utf8");
       res.on("data", (chunk) => { body += chunk; });
@@ -89,7 +88,7 @@ async function createServer() {
   }
 
   return http.createServer(async (req, res) => {
-    const url = new URL(req.url || "/", `http://${host}:${port}`);
+    const url = new URL(req.url || "/", `http://${host}`);
     let relativePath = url.pathname.replace(/^\/+/, "");
     if (url.pathname.startsWith(`${mountPath}/`)) {
       relativePath = url.pathname.slice(mountPath.length).replace(/^\/+/, "");
@@ -229,14 +228,17 @@ async function main() {
   try {
     await new Promise((resolve, reject) => {
       server.once("error", reject);
-      server.listen(port, host, resolve);
+      server.listen(0, host, resolve);
     });
+    baseUrl = `http://${host}:${server.address().port}/`;
     // The independent engine work overlaps the browser journey. The exact
     // authored/shipped samples are unchanged; all workers are awaited below.
     parityPromise = checkMinifiedEngineParity({ signal: controller.signal });
     parityPromise.catch(() => {}); // observed at the contract gate, or cancelled on an earlier browser failure
     browser = await chromium.launch({ headless: true, ...(process.env.PLAYWRIGHT_CHANNEL ? { channel: process.env.PLAYWRIGHT_CHANNEL } : {}) });
     const page = await browser.newPage();
+    await page.route("https://api-franchise-architect-football.vaultsparkstudios.com/**", (route) =>
+      route.request().method() === "GET" ? route.continue() : route.fulfill({ status: 202, json: { ok: true } }));
     await page.goto(baseUrl, { waitUntil: "networkidle" });
     await page.evaluate(() => window.localStorage.clear());
     await page.goto(baseUrl, { waitUntil: "networkidle" });

@@ -3,6 +3,8 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { decodeSnapshot } from '../src/adapters/persistence/snapshotCodec.js';
+import { expandSnapshotIdentityMetadata } from '../src/runtime/identityMetadataSnapshot.js';
+import { expandSnapshotMeasurementProvenance } from '../src/runtime/measurementProvenanceSnapshot.js';
 import { playerAppearance, playerFrame } from '../src/domain/playerIdentity.js';
 import { resolvePlayerMeasurements } from '../src/domain/playerMeasurements.js';
 import { startStaticClientHost, configureClient, createClientLeague, assertRuntime, readClient, waitGameReady } from './helpers/static-client.js';
@@ -14,9 +16,17 @@ const inputFile = process.env.MANAGED_CAREER_INPUT;
 // service worker must not intercept that test-only URL before the route does.
 test.use({ serviceWorkers: 'block' });
 test.skip(!inputFile, 'Requires the actual managed-career save/report input; run separately with MANAGED_CAREER_INPUT.');
+test.beforeEach(async ({ page }) => {
+  await page.route('https://api-franchise-architect-football.vaultsparkstudios.com/**', route =>
+    route.request().method() === 'GET' ? route.continue() : route.fulfill({ status: 202, json: { ok: true } }));
+});
 let host, snapshot, encoded, input, expected, output;
 const sha = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 const pool = league => [...league.players, ...league.retiredPlayers, ...(league.pendingDraft?.available || [])];
+const physicalFields = [
+  'heightInches', 'weightLbs', 'armLengthInches', 'wingspanInches', 'handSizeInches', 'handLengthInches',
+  'measurements', 'measurementProvenance', 'physicalState'
+];
 function canonical(value) {
   if (Array.isArray(value)) return value.map(canonical);
   if (value && typeof value === 'object') return Object.fromEntries(Object.keys(value).sort().map(key => [key, canonical(value[key])]));
@@ -26,7 +36,7 @@ function personRecords(players) {
   return players.map(player => ({
     id: player.id,
     profile: Object.fromEntries(Object.entries(player.profile || {}).filter(([key]) => key.endsWith('Recipe') || key === 'grooming' || key === 'identity')),
-    physical: Object.fromEntries(['heightInches', 'weightLbs', 'armLengthInches', 'wingspanInches', 'handSizeInches', 'handLengthInches', 'measurements', 'physicalState'].filter(key => Object.hasOwn(player, key)).map(key => [key, player[key]])),
+    physical: Object.fromEntries(physicalFields.filter(key => Object.hasOwn(player, key)).map(key => [key, player[key]])),
     resolvedAppearance: playerAppearance(player),
     resolvedFrame: playerFrame(player),
     resolvedMeasurements: resolvePlayerMeasurements(player)
@@ -45,7 +55,8 @@ test.beforeAll(async () => {
   expect(snapshot.league.history.length).toBeGreaterThanOrEqual(20);
   expect(snapshot.league.history.length).toBeLessThanOrEqual(30);
   expect(snapshot.league.history.length).toBe(input.completedSeasonsInSavedHistory);
-  const players = pool(snapshot.league);
+  const expanded = expandSnapshotMeasurementProvenance(expandSnapshotIdentityMetadata(snapshot));
+  const players = pool(expanded.league);
   expect(new Set(players.map(player => player.id)).size).toBe(players.length);
   expected = { people: players.length, personSha256: sha(JSON.stringify(canonical(personRecords(players)))) };
   output = path.resolve(process.env.MANAGED_CAREER_OUTPUT || '.cache/managed-career-browser');
@@ -99,12 +110,15 @@ for (const worker of [true, false]) test(`actual managed career restores measure
   await page.reload();
   await waitGameReady(page);
   await assertRuntime(page, worker);
-  const evidence = await page.evaluate(async () => {
+  const evidence = await page.evaluate(async (physicalFields) => {
     const { api } = await import('./lib/appState.js');
     const { snapshot } = await api('/api/snapshot/export');
+    const { expandSnapshotIdentityMetadata } = await import('/src/runtime/identityMetadataSnapshot.js');
+    const { expandSnapshotMeasurementProvenance } = await import('/src/runtime/measurementProvenanceSnapshot.js');
     const { playerAppearance, playerFrame } = await import('/src/domain/playerIdentity.js');
     const { resolvePlayerMeasurements } = await import('/src/domain/playerMeasurements.js');
-    const players = [...snapshot.league.players, ...snapshot.league.retiredPlayers, ...(snapshot.league.pendingDraft?.available || [])];
+    const { league } = expandSnapshotMeasurementProvenance(expandSnapshotIdentityMetadata(snapshot));
+    const players = [...league.players, ...league.retiredPlayers, ...(league.pendingDraft?.available || [])];
     function canonical(value) {
       if (Array.isArray(value)) return value.map(canonical);
       if (value && typeof value === 'object') return Object.fromEntries(Object.keys(value).sort().map(key => [key, canonical(value[key])]));
@@ -113,7 +127,7 @@ for (const worker of [true, false]) test(`actual managed career restores measure
     const records = players.map(player => ({
       id: player.id,
       profile: Object.fromEntries(Object.entries(player.profile || {}).filter(([key]) => key.endsWith('Recipe') || key === 'grooming' || key === 'identity')),
-      physical: Object.fromEntries(['heightInches', 'weightLbs', 'armLengthInches', 'wingspanInches', 'handSizeInches', 'handLengthInches', 'measurements', 'physicalState'].filter(key => Object.hasOwn(player, key)).map(key => [key, player[key]])),
+      physical: Object.fromEntries(physicalFields.filter(key => Object.hasOwn(player, key)).map(key => [key, player[key]])),
       resolvedAppearance: playerAppearance(player),
       resolvedFrame: playerFrame(player),
       resolvedMeasurements: resolvePlayerMeasurements(player)
@@ -121,7 +135,7 @@ for (const worker of [true, false]) test(`actual managed career restores measure
     const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(canonical(records))));
     return { year: snapshot.currentYear, historyYears: snapshot.league.history.map(row => row.year), people: players.length,
       personSha256: [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('') };
-  });
+  }, physicalFields);
   expect(evidence.year).toBe(snapshot.currentYear);
   expect(evidence.historyYears).toEqual(snapshot.league.history.map(row => row.year));
   expect(evidence.people).toBe(expected.people);
