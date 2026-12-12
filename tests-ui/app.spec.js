@@ -396,12 +396,12 @@ test("contracts, trade, calendar, and transaction log are operational", async ({
   await page.click("#loadTxBtn");
   await waitGameReady(page);
   await expect(page.locator("#txTable tr").nth(1)).toBeVisible();
-  await expect(page.locator("#txTable tr:nth-child(2) td:last-child")).not.toContainText("{");
+  await expect(page.locator("#txTable tr:nth-child(2) td:first-child")).toContainText("->");
 
   await page.selectOption("#txTypeFilter", "trade");
   await page.click("#loadTxBtn");
   await waitGameReady(page);
-  await expect(page.locator("#txTable tr").nth(1)).toBeVisible();
+  await expect(page.locator("#txTable tr:nth-child(2) td:first-child")).toContainText(/sent .+ sent /);
 });
 
 test("compare and player history flows use search-driven selection", async ({ page }) => {

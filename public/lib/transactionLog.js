@@ -78,12 +78,12 @@ export function formatTransactionDetails(entry) {
 
 export function renderTransactionLog(rows) {
   renderTable("txTable", rows.map((entry) => ({
+    details: formatTransactionDetails(entry),
+    type: humanizeId(entry.type),
+    team: [entry.teamId || entry.teamA, entry.teamB].filter(Boolean).map(teamCode).join(" / "),
     year: entry.year,
     week: entry.week,
     phase: humanizeId(entry.phase),
-    type: humanizeId(entry.type),
-    team: [entry.teamId || entry.teamA, entry.teamB].filter(Boolean).map(teamCode).join(" / "),
-    player: entry.playerName || (entry.playerId ? "Name unavailable" : ""),
-    details: formatTransactionDetails(entry)
+    player: entry.playerName || (entry.playerId ? "Name unavailable" : "")
   })));
 }

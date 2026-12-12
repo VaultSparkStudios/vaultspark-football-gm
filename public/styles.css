@@ -544,6 +544,18 @@ th {
   top: 0;
 }
 
+#txTable td:first-child {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 720px) {
+  #txTable td:first-child {
+    width: 12rem;
+    min-width: 12rem;
+  }
+}
+
 /* ── SETUP / MAIN MENU ─────────────────────────────────────────────── */
 
 .setup-wrap {
