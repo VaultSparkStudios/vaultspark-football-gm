@@ -176,12 +176,39 @@ test("rival offers arrive through the weekly advance, endorsed by TradeService",
     "the rival puts real assets on the table"
   );
   assert.ok(offer.rationale.includes(offer.fromTeamId), "rationale names the rival");
+  assert.equal(offer.week, session.currentWeek, "the offer arrives in the displayed decision week");
+  assert.equal(getInboundTradeOffers(session).offers.find(({ id }) => id === offer.id)?.status, "pending");
   assert.ok(offer.expiresWeek >= offer.week, "offers expire forward in time");
   // The announcement reached the Priority Inbox pipeline.
   assert.ok(
     (session.league.newsLog || []).some((item) => item.type === "trade-offer"),
     "offer announces itself through the newsLog"
   );
+});
+
+test("simulating the deadline week clears offers before the next decision point", () => {
+  const { session, offer } = firstSessionWithOffer(620084, { withinTradeWindow: true });
+  assert.ok(offer);
+  session.updateLeagueSettings({ tradeDeadlineWeek: session.currentWeek });
+  const deadline = Number(session.getLeagueSettings().tradeDeadlineWeek);
+  assert.equal(session.currentWeek, deadline);
+  const offersBefore = session.league.inboundTradeOffers.map(({ id }) => id);
+  const newsBefore = new Set(session.league.newsLog.filter(row => row.type === "trade-offer").map(({ id }) => id));
+
+  const result = session.advanceWeek();
+  assert.equal(result.ok, true);
+  assert.equal(session.currentWeek, deadline + 1);
+  assert.equal(offer.status, "expired", "the advance synchronizes the market before players open it");
+  assert.deepEqual(session.league.inboundTradeOffers.map(({ id }) => id), offersBefore);
+  assert.ok(session.league.newsLog.filter(row => row.type === "trade-offer").every(({ id }) => newsBefore.has(id)),
+    "the completed deadline week must not announce a new offer");
+  assert.equal(offer.resolutionReasonCode, "trade-deadline-closed");
+  const staleResponse = respondToInboundTradeOffer(session, { offerId: offer.id, action: "accept" });
+  assert.equal(staleResponse.reasonCode, "trade-deadline-closed");
+  assert.equal(staleResponse.status, 409);
+  // Earlier saves kept the deadline resolution text only.
+  delete offer.resolutionReasonCode;
+  assert.equal(respondToInboundTradeOffer(session, { offerId: offer.id, action: "accept" }).reasonCode, "trade-deadline-closed");
 });
 
 test("same seed produces the identical offer stream (deterministic)", () => {

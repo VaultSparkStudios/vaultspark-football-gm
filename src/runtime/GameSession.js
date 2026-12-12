@@ -6485,12 +6485,6 @@ export class GameSession {
     // The rest of the league acts too. The market proposes only CPU-to-CPU
     // packages; TradeService rechecks and commits every accepted swap.
     runCpuTradeMarket(this);
-    // Rival GMs act on the player: bounded, deterministic inbound trade
-    // offers arrive through the news/inbox pipeline (S62).
-    const inboundOffer = generateInboundTradeOffers(this);
-    if (inboundOffer) {
-      reportInboundTradeOffer(this.league, inboundOffer);
-    }
     // ─────────────────────────────────────────────────────────────────────
 
     // Archive first: gameArchive is the box-score authority every consumer
@@ -6509,6 +6503,12 @@ export class GameSession {
       this.enterNextCalendarPhase();
       this.initializePostseasonRoundFlow();
       this.preparePostseasonControlledGate();
+    }
+    // The offer arrives at the next decision point, after the calendar has
+    // confirmed that the player can still act before the deadline.
+    const inboundOffer = generateInboundTradeOffers(this);
+    if (inboundOffer) {
+      reportInboundTradeOffer(this.league, inboundOffer);
     }
     resolveGmDecisionCommitments(this);
     // Owner confidence drifts from this week's observable results and any

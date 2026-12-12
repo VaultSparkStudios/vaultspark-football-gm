@@ -23,6 +23,8 @@ import { tradeWindow } from "../../public/lib/tradeWindow.js";
 const OFFER_LOG_LIMIT = 20;
 const MAX_PENDING = 2;
 const MIN_GAMES_FOR_MARKET_SHIFT = 6;
+const DEADLINE_REASON = "trade-deadline-closed";
+const DEADLINE_RESOLUTION = "The league trade deadline has passed.";
 
 function offerList(league) {
   if (!Array.isArray(league.inboundTradeOffers)) league.inboundTradeOffers = [];
@@ -40,7 +42,8 @@ export function expireInboundTradeOffers(session, window = offerTradeWindow(sess
     if (offer.status === "pending" && (!window.open || offer.year < session.currentYear || session.currentWeek > offer.expiresWeek)) {
       offer.status = "expired";
       offer.resolvedWeek = session.currentWeek;
-      offer.resolution = window.open ? "The offer window closed without a response." : "The league trade deadline has passed.";
+      offer.resolution = window.open ? "The offer window closed without a response." : DEADLINE_RESOLUTION;
+      if (!window.open) offer.resolutionReasonCode = DEADLINE_REASON;
       expired.push(offer);
     }
   }
@@ -294,10 +297,12 @@ export function respondToInboundTradeOffer(session, { offerId, action } = {}) {
   const offer = offers.find((row) => row.id === offerId);
   if (!offer) return { ok: false, status: 404, error: "Trade offer not found." };
   const window = offerTradeWindow(session);
-  const expired = expireInboundTradeOffers(session, window);
+  expireInboundTradeOffers(session, window);
   if (offer.status !== "pending") {
-    if (!window.open && expired.includes(offer)) {
-      return { ok: false, status: 409, reasonCode: "trade-deadline-closed", error: offer.resolution, offer };
+    const expiredAtDeadline = offer.status === "expired" &&
+      (offer.resolutionReasonCode === DEADLINE_REASON || offer.resolution === DEADLINE_RESOLUTION);
+    if (!window.open && expiredAtDeadline) {
+      return { ok: false, status: 409, reasonCode: DEADLINE_REASON, error: offer.resolution, offer };
     }
     return { ok: false, status: 409, reasonCode: "offer-not-pending", error: `This offer is already ${offer.status}.`, offer };
   }
