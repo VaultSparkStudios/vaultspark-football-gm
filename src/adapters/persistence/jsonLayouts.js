@@ -48,12 +48,25 @@ export function unpackJsonLayouts(envelope, { maxBytes = Infinity } = {}) {
     if (!Number.isInteger(tag) || tag < 0 || tag > layouts.length) invalid();
     if (tag === 0) {
       if (layoutBytes) charge(2 + Math.max(0, value.length - 2));
-      return value.slice(1).map(entry => unpack(entry, depth + 1));
+      const entries = new Array(value.length - 1);
+      for (let index = 0; index < entries.length; index++) entries[index] = unpack(value[index + 1], depth + 1);
+      return entries;
     }
     const keys = layouts[tag - 1];
     if (value.length !== keys.length + 1) invalid();
     if (layoutBytes) charge(layoutBytes[tag - 1]);
-    return Object.fromEntries(keys.map((key, index) => [key, unpack(value[index + 1], depth + 1)]));
+    const record = {};
+    for (let index = 0; index < keys.length; index++) {
+      const key = keys[index];
+      const entry = unpack(value[index + 1], depth + 1);
+      // Treat inherited names as data fields, including the legacy prototype setter.
+      if (key in Object.prototype) {
+        Object.defineProperty(record, key, { value: entry, writable: true, enumerable: true, configurable: true });
+      } else {
+        record[key] = entry;
+      }
+    }
+    return record;
   }
   return unpack(envelope.data);
 }

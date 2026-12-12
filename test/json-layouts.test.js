@@ -25,6 +25,15 @@ test('JSON layouts preserve reserved own keys without changing prototypes', () =
   assert.equal({}.polluted, undefined);
 });
 
+test('nested layouts restore the same JSON under an exact UTF-8 budget', () => {
+  const data = JSON.parse('{"é":[[null,{"__proto__":{"mark":"é🏈"},"constructor":42}],{"2":0,"1":false}],"line":"a\\nb"}');
+  const original = JSON.stringify(data);
+  const packed = packJsonLayouts(data);
+  const maxBytes = new TextEncoder().encode(original).byteLength;
+  assert.equal(JSON.stringify(unpackJsonLayouts(packed, { maxBytes })), original);
+  assert.throws(() => unpackJsonLayouts(packed, { maxBytes: maxBytes - 1 }), /expands beyond/);
+});
+
 test('malformed dictionaries, tags and arities fail closed', async () => {
   const invalid = [
     { format: 'other', layouts: [], data: null },
