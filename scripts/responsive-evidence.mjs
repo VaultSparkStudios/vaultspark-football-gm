@@ -785,7 +785,8 @@ async function runEvidence() {
           const selectors = tabId === "overviewTab"
             ? ["#advanceWeekBtn", "#advance4WeeksBtn", "#advanceSeasonBtn", "#themeToggleBtn", "#gmPersonaTier"]
             : ["#themeToggleBtn", ...(tabId === "logTab" ? ["#loadTxBtn"] : []),
-              ...(tabId === "gmProfileTab" ? ["#exportSnapshotBtn", "#saveTransferBtn"] : [])];
+              ...(tabId === "gmProfileTab" ? ["#saveBtn", "#loadBtn", "#deleteSaveBtn", "#exportSnapshotBtn",
+                "#importSnapshotBtn", "#saveTransferBtn"] : [])];
           await capture(page, outputDir, `${viewport.name}-game-${label}-${theme}`, selectors, records);
           if (tabId === "overviewTab") {
             await captureElement(page, outputDir, `${viewport.name}-cap-pressure-${theme}`, ".overview-summary-cards", records);
