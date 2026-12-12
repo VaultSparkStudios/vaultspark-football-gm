@@ -123,6 +123,10 @@ A synthetic save went through the production transfer route and came back equal,
 
 Not verified: a save transfer or a daily score made from a real browser (the live check ran from node; no tests-ui spec); a daily score post against production; how much of each calibration movement is the lever and how much is run-to-run variation, with one run on each side; which of the three levers caused the two figures that got worse; the effect on leagues already in progress; a complete local run of every shard on the released commit (hosted CI is the full receipt); any player-facing effect; any independent review of the diff. Launch remains on hold for the founder-run items.
 
+## 2026-12-11 — S142 recovery
+
+Hosted CI at fc72e3f2 covered the two browser journeys and the SQL statement-coverage change. Production role application remained unverified.
+
 <!-- ledger-roll:pointer -->
 ---
 

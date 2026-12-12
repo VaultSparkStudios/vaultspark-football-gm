@@ -440,8 +440,14 @@
       "recipe": "Read the submission acknowledgement and show the saved best separately from the local run. Retain rejection feedback while showing a readable board and drop inferred private placement.",
       "acceptanceEvidence": "Browser proves a higher saved best, a failed post with a visible board, sharing off and a callsign update.",
       "tier": "🔥",
-      "status": "pending",
-      "executionLog": [],
+      "status": "shipped",
+      "executionLog": [
+        {
+          "at": "2026-12-12T04:21:51.327Z",
+          "status": "shipped",
+          "note": "Chrome proved an acknowledged best, rejected submission with a visible board, sharing off, and a callsign update. Reviewed staging pixels cover desktop, mobile and both themes. Git candidate and isolated staging accepted; production promotion tracked separately. no core-loop files touched."
+        }
+      ],
       "readinessArea": "core journeys and product correctness",
       "stageRationale": "Protect an existing first-season or returning-player journey.",
       "premise": "Report the daily submission and saved best accurately",
@@ -484,8 +490,14 @@
       "recipe": "Ask for confirmation before making the one-time request. Keep the code and active league on cancel and serialize transfer controls.",
       "acceptanceEvidence": "Browser proves cancel does not consume the code or change the league, then confirms once from a different active league.",
       "tier": "🔥",
-      "status": "pending",
-      "executionLog": [],
+      "status": "shipped",
+      "executionLog": [
+        {
+          "at": "2026-12-12T04:21:50.611Z",
+          "status": "shipped",
+          "note": "Chrome proved that cancel preserves the code and destination, then confirmation imports a distinct franchise once. Reviewed staging pixels cover desktop, mobile and both themes. Git candidate and isolated staging accepted; production promotion tracked separately. no core-loop files touched."
+        }
+      ],
       "readinessArea": "backup, recovery and rollback",
       "stageRationale": "Protect an existing first-season or returning-player journey.",
       "premise": "Confirm replacement before consuming a save-transfer code",
@@ -535,5 +547,6 @@
     "unverified": 0,
     "openContradicted": 0,
     "scope": "Native strict premise observation; timing proof is separate. Initial S134 pre-edit hashes are in reports/s134-premise-gate.json."
-  }
+  },
+  "executionUpdatedAt": "2026-12-12T04:21:51.327Z"
 }

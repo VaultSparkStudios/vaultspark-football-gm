@@ -49,5 +49,5 @@ Combined priority: **119.2**.
 
 | Item | Status | Evidence |
 |---|---|---|
-| report-daily-score-receipt | pending | — |
-| confirm-save-transfer | pending | — |
+| report-daily-score-receipt | shipped | — |
+| confirm-save-transfer | shipped | — |
