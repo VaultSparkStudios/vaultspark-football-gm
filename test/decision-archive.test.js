@@ -24,6 +24,7 @@ test("Decision Archive selects a requested prior volume without upgrading sparse
   assert.equal(model.volume.turningPointCount, 3);
   assert.equal(model.volume.status, "complete");
   assert.match(model.disclaimer, /not causal proof/);
+  assert.doesNotMatch(renderDecisionArchiveHtml(model), /More trade decisions/, "a featured trade is shown once");
 });
 
 test("Decision Archive HTML escapes receipts and states the non-causal boundary", () => {
@@ -60,4 +61,33 @@ test("Decision Archive can list years carried outside the selected volume payloa
   const html = renderDecisionArchiveHtml(model);
   assert.match(html, /Exchange with MIA/);
   assert.match(html, /data-player-id="rookie&lt;12">View A. Runner's career/);
+});
+
+test("trades below the featured decisions retain their reasons and later career links", () => {
+  const model = buildDecisionArchiveModel({
+    dashboard: {
+      currentYear: 2028,
+      controlledTeamId: "BUF",
+      architectLedger: [4, 6, 8].map(week => ({
+        id: `plan-${week}`, teamId: "BUF", year: 2027, week,
+        intent: { tactic: { label: "Run-heavy" } }, outcome: { result: "win", score: "24–17" }
+      }))
+    },
+    selectedYear: 2027,
+    transactions: [
+      { id: "first", type: "trade", year: 2027, week: 2, teamA: "BUF", teamB: "MIA", details: {
+        picksFromB: [{ id: "pick", year: 2028, round: 2 }], offerDecision: { action: "accept", rationale: "Add a younger defender." }
+      } },
+      { id: "later", type: "trade-offer-decision", year: 2027, week: 9, teamA: "BUF", teamB: "NYJ",
+        details: { offerDecision: { action: "decline", rationale: "Need a starter this year." } } }
+    ],
+    pickOutcomes: [{ pickId: "pick", year: 2028, pick: 46, teamId: "BUF", playerId: "rookie", player: "A. Corner", position: "DB" }]
+  });
+  assert.ok(model.volume.turningPoints.every(point => point.source === "weekly-command"));
+  assert.deepEqual(model.volume.otherTrades.map(point => point.id), ["later", "first"]);
+  const html = renderDecisionArchiveHtml(model);
+  assert.match(html, /<summary>More trade decisions \(2\)<\/summary>/);
+  assert.match(html, /Rival rationale: Add a younger defender\. BUF used pick 46 in 2028 on A\. Corner \(DB\)\./);
+  assert.match(html, /data-player-id="rookie">View A\. Corner's career/);
+  assert.equal((html.match(/Accepted the offer from MIA/g) || []).length, 1);
 });

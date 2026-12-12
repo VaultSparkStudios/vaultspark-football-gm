@@ -113,6 +113,7 @@ export function buildArchitectCut({ seasonYear, teamId, architectLedger = [], tr
     draftCalls: draft.length
   };
   const missingSources = Object.entries(sources).filter(([, count]) => count === 0).map(([source]) => source);
+  const featured = candidates.slice(0, 3);
   return {
     schemaVersion: "1.0",
     kind: "architect-cut",
@@ -121,11 +122,12 @@ export function buildArchitectCut({ seasonYear, teamId, architectLedger = [], tr
     candidatesObserved: candidates.length,
     sources,
     missingSources,
-    turningPoints: candidates.slice(0, 3).map((candidate, index) => ({
+    turningPoints: featured.map((candidate, index) => ({
       ...candidate,
       rank: index + 1,
       whyRanked: "Ranked by how big the decision was and how much was recorded, not by claimed impact."
     })),
+    otherTrades: trades.filter((trade) => !featured.includes(trade)).sort((left, right) => right.week - left.week),
     disclaimer: "Architect's Cut joins declared intent to stored outcomes in sequence. It is an editorial evidence review, not a causal model. Gaps in the record stay gaps."
   };
 }

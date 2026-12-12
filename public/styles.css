@@ -2297,6 +2297,10 @@ body[data-theme="light"] .btn-primary:not(:disabled) {
   margin: 0.85rem;
 }
 
+.decision-archive-trades .history-gallery {
+  margin: 0.75rem;
+}
+
 .overview-team-card strong {
   color: var(--section-accent-strong);
 }

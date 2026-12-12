@@ -32,7 +32,8 @@ export function buildDecisionAnthology({
       headline: cut.turningPoints[0]?.title || "No recorded turning point",
       sourceCoverage: Object.values(cut.sources).filter((count) => count > 0).length,
       missingSources: cut.missingSources,
-      turningPoints: cut.turningPoints
+      turningPoints: cut.turningPoints,
+      otherTrades: cut.otherTrades
     };
   });
   return {
