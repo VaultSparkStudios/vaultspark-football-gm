@@ -35,6 +35,7 @@ export function feedbackFailureMessage(reason) {
   if (reason === "offline") return "You appear to be offline, so your note was not sent. Your text is still here.";
   if (reason === "http-429") return "Too many notes were sent from this connection in a short time, so this one was not sent. Your text is still here.";
   if (reason === "invalid") return "Write a short message first.";
+  if (reason === "unconfirmed") return "The feedback inbox could not confirm delivery. Your text is still here.";
   return "Could not send your note. Your text is still here.";
 }
 
@@ -85,7 +86,7 @@ function thanksMarkup(reference) {
   return `<div class="first-debrief-card first-debrief-confirmation">
     <div class="first-debrief-kicker">Feedback</div>
     <h2 id="feedbackModalTitle">Thanks. Your note was sent.</h2>
-    <p class="first-debrief-lede" role="status">It went straight to the team. Notes are kept for 30 days and then deleted.</p>
+    <p class="first-debrief-lede" role="status">Your note reached the feedback inbox. Notes are kept for 30 days and then deleted.</p>
     ${reference ? `<p>Reference <strong>#${escapeHtml(reference)}</strong>. Include it if you <a href="./contact.html">contact us</a> about this note.</p>` : ""}
     <div class="first-debrief-actions"><a href="./status.html#known-issues">Known issues</a><button type="button" class="btn btn-primary" id="feedbackDone">Done</button></div>
   </div>`;

@@ -10,7 +10,7 @@ const cors = { "access-control-allow-origin": "*", "access-control-allow-headers
  * The community service is replaced by a fixture: no request leaves the test
  * machine. `board(week)` decides what the shared board says.
  */
-async function communityFixture(page, board) {
+async function communityFixture(page, board, scoreReceipt = (entry) => ({ ok: true, accepted: 1, best: entry.score })) {
   const requests = [];
   await page.route("**/community/v1/**", async (route) => {
     const request = route.request();
@@ -21,12 +21,43 @@ async function communityFixture(page, board) {
     requests.push({ method: request.method(), path, search: url.search, body });
     const json = (status, payload) => route.fulfill({ status, headers: cors, contentType: "application/json", body: JSON.stringify(payload) });
     if (path === "capability") return json(201, { ok: true, capability: "fixture-challenge-capability", expiresAt: new Date(Date.now() + 600_000).toISOString(), remainingUses: 16 });
-    if (path === "challenge/score") return json(202, { ok: true, accepted: 1, best: body.entry.score });
+    if (path === "challenge/score") return json(202, scoreReceipt(body.entry));
     if (path === "challenge/board") return json(200, board(url.searchParams.get("week")));
     return json(202, { ok: true, accepted: 0, duplicates: 0 });
   });
   return requests;
 }
+
+test("an unconfirmed weekly result stays local until the service acknowledges it", async ({ page }) => {
+  let accepted = false;
+  let published = false;
+  const requests = await communityFixture(page, (week) => {
+    const objective = weeklyObjective(week);
+    return summarizeChallengeBoard(week, Array(published ? 12 : 4).fill(objective.min));
+  }, (entry) => accepted ? { ok: true, accepted: 1, best: entry.score } : { ok: true });
+  await startWeeklyLeague(page, { sharing: true });
+  await page.route("**/api/speedrun/status", async (route) => {
+    const response = await route.fetch();
+    const payload = await response.json();
+    const meta = payload.leagueMeta;
+    meta.firstSeason = { teamId: meta.controlledTeamId, wins: 11, losses: 6, ties: 0, pointsFor: 400, pointsAgainst: 300, capSpace: 10_000_000 };
+    await route.fulfill({ response, json: payload });
+  });
+  const refresh = () => page.evaluate(async () => (await import("./lib/weeklyChallengePanel.js")).syncWeeklyChallenge());
+  const board = page.getByTestId("weekly-challenge-board");
+  const share = page.getByTestId("weekly-challenge-share-text");
+  await refresh();
+  await expect(board).toContainText("could not confirm your score");
+  await expect(share).not.toHaveValue(/Estimated ahead/);
+  accepted = true;
+  await refresh();
+  await expect(board).toContainText("Not enough scores yet.");
+  await expect(share).not.toHaveValue(/Estimated ahead/);
+  published = true;
+  await refresh();
+  await expect(share).toHaveValue(/Estimated ahead of \d+% of posted scores/);
+  expect(requests.filter((request) => request.path === "challenge/score")).toHaveLength(2);
+});
 
 async function startWeeklyLeague(page, { sharing }) {
   if (sharing) {
@@ -213,7 +244,9 @@ test("the weekly league states its goal, scores the first season the same in two
     expect(await scoreLine(privatePanel), "same league, same results, same score").toBe(sharedScore);
 
     // The sharing browser: one post, carrying the week, the goal and the score and nothing else.
-    await expect(sharingPanel.getByTestId("weekly-challenge-board")).toContainText(/You beat \d+% of GMs this week\. 12 GMs have posted a score/);
+    await expect(sharingPanel.getByTestId("weekly-challenge-board")).toContainText(
+      /Estimated ahead of \d+% of posted scores this week\. The board groups browser-reported scores from 12 participants/
+    );
     const posts = sharingRequests.filter((request) => request.path === "challenge/score");
     expect(posts).toHaveLength(1);
     expect(Object.keys(posts[0].body).sort()).toEqual(["capability", "entry", "participantId", "schemaVersion"]);
@@ -232,7 +265,7 @@ test("the weekly league states its goal, scores the first season the same in two
     expect(lines[1]).toBe(`Goal: ${objective.goal}`);
     expect(lines[2]).toBe(sharedScore);
     expect([...lines[3]]).toHaveLength(5);
-    expect(lines[4]).toMatch(/^Beat \d+% of GMs$/);
+    expect(lines[4]).toMatch(/^Estimated ahead of \d+% of posted scores$/);
     expect(lines[5]).toMatch(/^Same league, same club: http.*\?challenge=VSFC1\./);
     expect(lines).toHaveLength(6);
 

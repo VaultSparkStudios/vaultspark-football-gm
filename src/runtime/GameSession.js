@@ -171,6 +171,7 @@ import { RNGStreams } from "../utils/rngStreams.js";
 import { createSessionModules } from "./modules/sessionModules.js";
 import { createServices } from "./services/index.js";
 import { architectLedgerForTeam } from "./architectLedger.js";
+import { archivedDecisionVolumes, archiveTradeDecision, involvesClub, isDecisionTrade } from "./dynastyDecisionArchive.js";
 import { getArchitectThesis, setArchitectThesis } from "../engine/architectThesis.js";
 import { buildArchitectMasteryPortfolio } from "../engine/architectMasteryPortfolio.js";
 import {
@@ -6898,9 +6899,9 @@ export class GameSession {
       this.league.draftHistory = completedDrafts.slice(0, 12);
       for (const draft of completedDrafts.slice(12)) {
         const selections = (draft.selections || [])
-          .filter((selection) => !selection.compensatory && selection.originalTeamId)
-          .map(({ originalTeamId, round, pick, teamId, playerId, player, pos }) =>
-            ({ originalTeamId, round, pick, teamId, playerId, player, pos }));
+          .filter((selection) => selection?.playerId || selection?.player)
+          .map(({ originalTeamId, round, pick, teamId, playerId, player, pos, userSelected, compensatory }) =>
+            ({ originalTeamId, round, pick, teamId, playerId, player, pos, userSelected, ...(compensatory && { compensatory }) }));
         if (!selections.length) continue;
         this.league.archivedDraftPicks = [
           { year: draft.year, selections },
@@ -7276,9 +7277,12 @@ export class GameSession {
       ...pickDefined({ teamId, teamA, teamB, playerId, playerName }),
       details
     };
+    if (isDecisionTrade(entry)) entry.decisionTeamId = involvesClub(entry, this.controlledTeamId) ? this.controlledTeamId : null;
     this.league.transactionLog.push(entry);
     if (this.league.transactionLog.length > 5000) {
-      this.league.transactionLog = this.league.transactionLog.slice(-5000);
+      for (const expired of this.league.transactionLog.splice(0, this.league.transactionLog.length - 5000)) {
+        archiveTradeDecision(this.league, expired, this.controlledTeamId);
+      }
     }
     this.appendEvent("transaction", entry);
     return entry;
@@ -7327,20 +7331,24 @@ export class GameSession {
 
   getDecisionArchiveData(requestedYear) {
     const teamId = this.controlledTeamId;
-    const relevantTypes = new Set(["trade", "draft-trade", "trade-offer-decision"]);
     const transactions = this.league.transactionLog.filter((entry) =>
-      relevantTypes.has(entry.type) && (entry.teamA === teamId || entry.teamB === teamId));
+      isDecisionTrade(entry) && involvesClub(entry, teamId));
     const architectLedger = architectLedgerForTeam(this.league, teamId, 40);
+    const archives = archivedDecisionVolumes(this.league, teamId);
     const drafts = [...this.league.draftHistory, ...this.league.archivedDraftPicks];
     const pending = this.league.pendingDraft;
     if (pending?.selections?.length && !drafts.some((draft) => draft.year === pending.year)) drafts.push(pending);
     const ownDrafts = drafts.filter((draft) => draft.selections?.some((selection) => selection.teamId === teamId));
-    const years = [...new Set([...transactions, ...architectLedger, ...ownDrafts]
-      .map((entry) => Number(entry.year))
-      .filter((year) => Number.isInteger(year) && year > 0 && year <= this.currentYear))]
+    const recentYears = [...transactions, ...architectLedger, ...ownDrafts].map((entry) => Number(entry.year));
+    const years = [...new Set([...archives.keys(), ...recentYears])]
+      .filter((year) => Number.isInteger(year) && year > 0 && year <= this.currentYear)
       .sort((left, right) => right - left);
     const year = years.includes(requestedYear) ? requestedYear : years[0] ?? null;
-    const selectedTransactions = transactions.filter((entry) => Number(entry.year) === year);
+    const selected = archives.get(year);
+    const selectedTransactions = [
+      ...(selected?.trades || []).filter((entry) => involvesClub(entry, teamId)),
+      ...transactions.filter((entry) => Number(entry.year) === year)
+    ];
     return {
       year,
       years,
@@ -7349,7 +7357,10 @@ export class GameSession {
       draftHistory: ownDrafts.filter((entry) => Number(entry.year) === year).map((draft) => ({
         year, selections: draft.selections.filter((selection) => selection.teamId === teamId)
       })),
-      architectLedger: architectLedger.filter((entry) => Number(entry.year) === year)
+      architectLedger: [
+        ...architectLedger.filter((entry) => Number(entry.year) === year),
+        ...(selected?.weekly || []).filter((entry) => entry?.teamId === teamId).reverse()
+      ]
     };
   }
 

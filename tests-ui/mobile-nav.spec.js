@@ -31,6 +31,51 @@ test("desktop keeps the sidebar and shows no hamburger", async ({ page }) => {
   await expect(page.locator("#sideMenu")).toBeVisible();
 });
 
+test("Quick View follows the live decision and returns from the draft workspace", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await startFranchise(page);
+  const primary = page.locator("#mlAdvanceWeekBtn");
+  await expect(primary).toHaveText("Advance the week");
+  const gmReads = [];
+  page.on("request", (request) => {
+    if (new URL(request.url()).pathname === "/api/gm-decision") gmReads.push(request.url());
+  });
+  await page.evaluate(async () => {
+    const { state } = await import("/lib/appState.js");
+    const { renderMobileOverlay } = await import("/lib/mobileLoop.js");
+    state.dashboard = { ...state.dashboard, phase: "regular-season", gmDecisionQueue: [
+      { id: "deadline", occurrenceKey: "test-week-9", year: state.dashboard.currentYear,
+        week: 9, label: "Deadline posture", options: [{ id: "hold", label: "Hold the picks" }] }
+    ] };
+    renderMobileOverlay(state, () => { throw new Error("Review should not advance the league"); });
+  });
+  await expect(primary).toHaveText("Review GM decision");
+  await primary.press("Enter");
+  const choice = page.getByRole("button", { name: "Hold the picks" });
+  await expect(choice).toBeFocused();
+  await choice.press("Enter");
+  await expect(choice).toBeFocused();
+  await expect(choice).toHaveAttribute("aria-pressed", "true");
+  await expect(primary).toHaveText("Commit Plan & Advance");
+  expect(gmReads).toEqual([]);
+  await page.evaluate(async () => {
+    const { state } = await import("/lib/appState.js");
+    const { renderMobileOverlay } = await import("/lib/mobileLoop.js");
+    state.dashboard = { ...state.dashboard, phase: "offseason", offseasonPipeline: { stage: "draft" },
+      draft: { currentPick: 18, controlledTeamOnClock: true, userActionRequired: true }, gmDecisionQueue: [] };
+    renderMobileOverlay(state, () => { throw new Error("Open Draft Room should not advance the league"); });
+  });
+  await expect(primary).toHaveText("Open Draft Room");
+  await primary.press("Enter");
+  await expect(page.locator("#draftTab")).toHaveClass(/active/);
+  await expect(page.locator("#mobileLoopOverlay")).toBeHidden();
+  const returnButton = page.getByRole("button", { name: "Quick View", exact: true });
+  await returnButton.press("Enter");
+  await expect(primary).toBeFocused();
+  await expect(primary).toHaveText("Open Draft Room");
+  await expect(returnButton).toBeHidden();
+});
+
 test("the tablet band gets a drawer instead of a nav stack above content", async ({ page }) => {
   // 768px previously fell in the gap: too wide for the deck, too narrow for the
   // sidebar, so it stacked a two-column nav strip over the game.

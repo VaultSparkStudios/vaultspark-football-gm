@@ -52,6 +52,12 @@ function count(value) {
   return value != null && value !== "" && Number.isInteger(number) && number >= 0 ? number : null;
 }
 
+export function hasCompleteChallengeSeason(result) {
+  const record = [count(result?.wins), count(result?.losses), count(result?.ties ?? 0)];
+  return record.every((games) => games !== null) &&
+    record.reduce((games, played) => games + played, 0) === CHALLENGE_SEASON_GAMES;
+}
+
 function clamp(value, min, max) {
   return Math.max(min, Math.min(max, value));
 }
@@ -111,7 +117,8 @@ export function weeklyChallengeStanding(league, teamIds = [], now = Date.now()) 
   if (!week.asSetUp) return standing;
   const season = league.firstSeason;
   if (!season) return { ...standing, state: Number(league.currentYear) > Number(league.startYear) ? "unscored" : "playing" };
-  const score = String(season.teamId || "").toUpperCase() === week.teamId ? scoreWeeklyChallenge(objective.id, season) : null;
+  const score = String(season.teamId || "").toUpperCase() === week.teamId && hasCompleteChallengeSeason(season)
+    ? scoreWeeklyChallenge(objective.id, season) : null;
   return score == null ? { ...standing, state: "unscored" } : { ...standing, state: "scored", score };
 }
 
@@ -204,9 +211,27 @@ export function summarizeChallengeBoard(weekKey, scores) {
   return { ...base, status: "live", gms, buckets: buckets.map(({ min, max, count: gmsInBucket }) => ({ min, max, count: gmsInBucket })) };
 }
 
+export function isWeeklyChallengeBoard(board, week) {
+  const objective = weeklyObjective(week);
+  if (!objective || board?.schemaVersion !== CHALLENGE_SCORE_SCHEMA_VERSION ||
+    board.week !== week || board.objective !== objective.id) return false;
+  if (board.status === "not-enough-scores") return !Object.hasOwn(board, "gms") && !Object.hasOwn(board, "buckets");
+  if (board.status !== "live" || !Array.isArray(board.buckets) || !Number.isSafeInteger(board.gms) ||
+    board.gms < CHALLENGE_BOARD_MIN_GMS) return false;
+  let nextMinimum = objective.min;
+  let browsers = 0;
+  for (const bucket of board.buckets) {
+    if (bucket?.min !== nextMinimum || !Number.isInteger(bucket.max) || bucket.max < bucket.min ||
+      bucket.max > objective.max || !Number.isSafeInteger(bucket.count) || bucket.count < CHALLENGE_BOARD_MIN_GMS) return false;
+    nextMinimum = bucket.max + 1;
+    browsers += bucket.count;
+  }
+  return nextMinimum === objective.max + 1 && browsers === board.gms;
+}
+
 /**
- * The share of GMs a score beat, as a whole percent from 0 to 99, read off the
- * board's buckets. Null when the board has no figures yet.
+ * An estimate from grouped scores, as a whole percent from 0 to 99.
+ * Null when the board has no figures yet.
  */
 export function challengePercentile(board, score) {
   const value = Number(score);
@@ -233,7 +258,7 @@ export function buildChallengeShareText({ week, objectiveId, score, link = "", p
     `My score: ${formatChallengeScore(objective.id, score)}`,
     challengeScoreBlocks(objective.id, score)
   ];
-  if (Number.isInteger(percentile)) lines.push(`Beat ${percentile}% of GMs`);
+  if (Number.isInteger(percentile)) lines.push(`Estimated ahead of ${percentile}% of posted scores`);
   if (link) lines.push(`Same league, same club: ${link}`);
   return lines.join("\n");
 }

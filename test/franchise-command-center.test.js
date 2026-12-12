@@ -24,7 +24,7 @@ test("controlled draft agency outranks every optional franchise command", () => 
       controlledTeamId: "BUF",
       phase: "offseason",
       currentWeek: 1,
-      draft: { available: [{ id: "p1" }], controlledTeamOnClock: true, userActionRequired: true },
+      draft: { currentPick: 24, controlledTeamOnClock: true, userActionRequired: true },
       injuryReport: [],
       rosterNeeds: [{ pos: "WR" }],
       cap: { capSpace: 5_000_000 }
@@ -38,6 +38,25 @@ test("controlled draft agency outranks every optional franchise command", () => 
   assert.equal(cards[0].blocking, true);
   assert.equal(cards.at(-1).action, "blocked");
   assert.equal(hasBlockingFranchiseCommand(cards), true);
+});
+
+test("the shared action names the real phase and rejects a staged choice from a prior occurrence", () => {
+  for (const [dashboard, expected] of [
+    [{ phase: "regular-season", controlledOnBye: true }, "Advance bye week"],
+    [{ phase: "postseason", postseasonProgress: { controlledStatus: "active" } }, "Plan playoff game"],
+    [{ phase: "postseason" }, "Advance playoffs"],
+    [{ phase: "season-awards" }, "Continue to offseason"],
+    [{ phase: "offseason" }, "Advance offseason"]
+  ]) {
+    assert.equal(buildFranchiseCommandStack({ dashboard }).at(-1).title, expected);
+  }
+  const cards = buildFranchiseCommandStack({
+    dashboard: { phase: "regular-season" },
+    pendingDecision: { id: "decision", occurrenceKey: "new-occurrence", options: [{ id: "hold", label: "Hold" }] },
+    pendingChoice: { decisionId: "decision", occurrenceKey: "old-occurrence", choiceId: "hold" }
+  });
+  assert.equal(cards[0].blocking, true);
+  assert.equal(cards[0].selectedChoiceId, null);
 });
 
 test("a pending GM decision becomes nonblocking only after an explicit staged choice", () => {

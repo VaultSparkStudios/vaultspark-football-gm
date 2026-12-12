@@ -7,13 +7,13 @@
  * { week, objective, score }: no club, no names, no save data.
  */
 import { capabilityMutation, getCommunityParticipation, participantId, statsEndpoint } from "./communityTelemetry.js";
-import { challengeObjective, isChallengeWeekKey, normalizeChallengeScore } from "./weeklyChallengeScoreContract.js";
+import { CHALLENGE_SCORE_SCHEMA_VERSION, challengeObjective, isChallengeWeekKey, isWeeklyChallengeBoard, normalizeChallengeScore } from "./weeklyChallengeScoreContract.js";
 
 const REQUEST_TIMEOUT_MS = 10_000;
 // What this browser has already posted, per browser identifier and week, so a
 // score is posted once and not again on every page load. Remembered in this
 // browser where storage allows; the service keeps the best either way.
-const POSTED_KEY = "franchise-architect-challenge-posted:v1";
+const POSTED_KEY = "franchise-architect-challenge-posted:v2";
 const posted = new Map();
 // Posts under way, so two refreshes at the same moment share one request.
 const inFlight = new Map();
@@ -49,9 +49,15 @@ export async function submitChallengeScore({ week, objective, score } = {}, { no
   const admitted = () => stillCurrent() && getCommunityParticipation() && participantId() === browserId;
   const flight = (async () => {
     try {
-      const { response } = await capabilityMutation("challenge/score", browserId, { schemaVersion: "1.0", participantId: browserId, entry }, {}, admitted);
+      const { response, body: receipt } = await capabilityMutation("challenge/score", browserId,
+        { schemaVersion: CHALLENGE_SCORE_SCHEMA_VERSION, participantId: browserId, entry }, {}, admitted);
       if (!response?.ok) return { status: "failed", reason: `http-${response?.status || "unknown"}` };
-      rememberPosted(key, entry.score);
+      if (receipt?.ok !== true || receipt.accepted !== 1 || !Number.isInteger(receipt.best) ||
+        receipt.best < entry.score || receipt.best > challengeObjective(entry.objective).max) {
+        return { status: "failed", reason: "invalid-receipt" };
+      }
+      if (!admitted()) return { status: "off" };
+      rememberPosted(key, Math.max(posted.get(key) ?? entry.score, receipt.best));
       return { status: "sent" };
     } catch {
       return { status: "failed", reason: "unavailable" };
@@ -73,7 +79,7 @@ export async function fetchChallengeBoard(week) {
     const response = await fetch(statsEndpoint(`challenge/board?week=${encodeURIComponent(week)}`), { mode: "cors", credentials: "omit", signal: controller.signal });
     if (!response.ok) return null;
     const board = await response.json();
-    if (board?.week !== week || !challengeObjective(board.objective) || (board.status !== "live" && board.status !== "not-enough-scores")) return null;
+    if (!isWeeklyChallengeBoard(board, week)) return null;
     return board;
   } catch {
     return null;

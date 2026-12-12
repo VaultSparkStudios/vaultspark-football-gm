@@ -127,7 +127,7 @@ export function renderFranchiseCommandCenter() {
   const cards = buildFranchiseCommandStack({
     dashboard: state.dashboard || {},
     newsRows: state.newsRows || [],
-    pendingDecision: state.mobilePendingDecision || state.dashboard?.gmDecisionQueue?.[0] || null,
+    pendingDecision: state.dashboard?.gmDecisionQueue?.[0] || null,
     pendingChoice: state.mobilePendingDecisionChoice || null
   });
   const planReceipt = describeWeeklyPlanReceipt(state.weeklyPlanReceipt);
@@ -176,7 +176,7 @@ export function renderFranchiseArchitecture() {
   const commands = buildFranchiseCommandStack({
     dashboard: state.dashboard || {},
     newsRows: state.newsRows || [],
-    pendingDecision: state.mobilePendingDecision || state.dashboard?.gmDecisionQueue?.[0] || null,
+    pendingDecision: state.dashboard?.gmDecisionQueue?.[0] || null,
     pendingChoice: state.mobilePendingDecisionChoice || null
   });
   const rawLedger = state.dashboard?.architectLedger || [];

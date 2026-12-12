@@ -208,6 +208,19 @@ async function assertNoNestedMounts(publishedMounts) {
   }
 }
 
+async function readOpeningCall(page) {
+  return page.evaluate(async () => {
+    const { api } = await import("/lib/appState.js");
+    const dashboard = await api("/api/state");
+    return {
+      franchiseId: dashboard.franchiseId,
+      team: dashboard.controlledTeamId,
+      call: dashboard.startScenarioReceipt?.selections?.firstCall,
+      reservedScouting: dashboard.startScenarioReceipt?.effects?.scouting?.pointsReserved
+    };
+  });
+}
+
 async function main() {
   const server = await createServer();
   const controller = new AbortController();
@@ -239,14 +252,18 @@ async function main() {
 
     await page.click("#createLeagueBtn");
     await page.waitForURL(`**/game.html?resume=tab`, { timeout: 15000 });
-    await page.waitForSelector("#refreshBtn");
-    await page.waitForFunction(() => {
-      const text = document.getElementById("topMetaText")?.textContent || "";
-      return text.includes("Team:") && !text.includes("Loading");
-    });
+    await page.getByRole("button", { name: /Request More Scouting/ }).click();
+    await page.getByRole("button", { name: "Confirm Call" }).click();
+    await page.locator(".tutorial-overlay").waitFor({ state: "detached" });
+    const opened = await readOpeningCall(page);
+    if (!opened.franchiseId || !opened.team || opened.call !== "wait-more-info" || opened.reservedScouting !== 6) {
+      throw new Error("The opening scouting choice did not reserve six points for the new franchise.");
+    }
 
     await page.goto(`${baseUrl}game.html`, { waitUntil: "networkidle" });
-    await page.waitForSelector("#refreshBtn");
+    await page.waitForFunction(() => document.getElementById("statusChip")?.textContent === "Ready");
+    const resumed = await readOpeningCall(page);
+    if (JSON.stringify(resumed) !== JSON.stringify(opened)) throw new Error("Pages did not recover the same franchise and opening choice.");
 
     await page.goto(`${baseUrl}missing-route`, { waitUntil: "networkidle" });
     await page.waitForSelector("#notFoundHomeLink");

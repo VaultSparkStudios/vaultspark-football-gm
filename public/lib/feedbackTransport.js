@@ -95,7 +95,8 @@ export async function sendFeedback({ category, message, rating = null, context =
     if (!sent.ok) return { ok: false, reason: `http-${sent.status}` };
     let acknowledgement;
     try { acknowledgement = await sent.json(); }
-    catch { return { ok: true }; } // An older service can accept a note without a JSON receipt.
+    catch { return { ok: false, reason: "unconfirmed" }; }
+    if (acknowledgement?.ok !== true || acknowledgement.accepted !== 1) return { ok: false, reason: "unconfirmed" };
     const reference = typeof acknowledgement?.reference === "string" && /^[1-9]\d{0,18}$/.test(acknowledgement.reference) ? acknowledgement.reference : null;
     return reference ? { ok: true, reference } : { ok: true };
   } catch {

@@ -8,6 +8,7 @@ import {
   challengePercentile,
   challengeScoreBlocks,
   formatChallengeScore,
+  isWeeklyChallengeBoard,
   normalizeChallengeScore,
   openChallengeWeeks,
   scoreWeeklyChallenge,
@@ -92,6 +93,7 @@ test("two browsers on the same weekly league with the same results reach the sam
 
   assert.equal(weeklyChallengeStanding(meta({ currentYear: challenge.startYear, firstSeason: null }), TEAMS, NOW).state, "playing");
   assert.equal(weeklyChallengeStanding(meta({ firstSeason: null }), TEAMS, NOW).state, "unscored");
+  assert.equal(weeklyChallengeStanding(meta({ firstSeason: { ...SEASON, teamId: challenge.teamId, wins: 10 } }), TEAMS, NOW).state, "unscored");
   assert.equal(weeklyChallengeStanding(meta({ firstSeason: { teamId: challenge.teamId, wins: 9, losses: 8, ties: 0, pointsFor: null, pointsAgainst: null, capSpace: null } }), TEAMS, NOW).state,
     first.objective.id === "most-wins" ? "scored" : "unscored");
   const otherClub = TEAMS.find((id) => id !== challenge.teamId);
@@ -155,7 +157,7 @@ test("no order statistic is published: a median would be one browser's exact sco
   assert.equal(JSON.stringify(board).includes(String(secret)), false, "the middle score appears nowhere on the board");
 });
 
-test("the share of GMs beaten is read off the board", () => {
+test("the shared comparison is estimated from privacy-preserving score buckets", () => {
   const objective = weeklyObjective(WEEK);
   const low = objective.min + objective.bucket;
   const high = objective.min + objective.bucket * 9;
@@ -172,6 +174,20 @@ test("the share of GMs beaten is read off the board", () => {
   assert.equal(challengePercentile(null, 5), null);
 });
 
+test("the board only accepts correctly versioned aggregate buckets or a suppressed result", () => {
+  const objective = weeklyObjective(WEEK);
+  const published = summarizeChallengeBoard(WEEK, Array(10).fill(objective.min));
+  const suppressed = summarizeChallengeBoard(WEEK, Array(4).fill(objective.min));
+  assert.equal(isWeeklyChallengeBoard(published, WEEK), true);
+  assert.equal(isWeeklyChallengeBoard(suppressed, WEEK), true);
+  assert.equal(isWeeklyChallengeBoard(null, WEEK), false);
+  assert.equal(isWeeklyChallengeBoard({ ...suppressed, gms: 4 }, WEEK), false);
+  assert.equal(isWeeklyChallengeBoard({ ...published, schemaVersion: "2.0" }, WEEK), false);
+  assert.equal(isWeeklyChallengeBoard({ ...published, buckets: [{ ...published.buckets[0], count: 4 }] }, WEEK), false);
+  assert.equal(isWeeklyChallengeBoard({ ...published, buckets: [{ ...published.buckets[0], min: objective.min + 1 }] }, WEEK), false);
+  assert.equal(isWeeklyChallengeBoard({ ...published, objective: CHALLENGE_OBJECTIVES.find((goal) => goal !== objective).id }, WEEK), false);
+});
+
 test("the share text states the week, the goal, the result and the link, and nothing about the league", () => {
   const text = buildChallengeShareText({ week: WEEK, objectiveId: "most-wins", score: 23, link: "https://playfranchisearchitect.com/?challenge=VSFC1.abc.0000", percentile: 62 });
   const lines = text.split("\n");
@@ -180,7 +196,7 @@ test("the share text states the week, the goal, the result and the link, and not
   assert.equal(lines[2], "My score: 11.5 wins");
   assert.equal([...lines[3]].length, 5);
   assert.match(lines[3], /^[\u{1F7E9}⬜]+$/u);
-  assert.equal(lines[4], "Beat 62% of GMs");
+  assert.equal(lines[4], "Estimated ahead of 62% of posted scores");
   assert.equal(lines[5], "Same league, same club: https://playfranchisearchitect.com/?challenge=VSFC1.abc.0000");
   assert.equal(buildChallengeShareText({ week: WEEK, objectiveId: "most-wins", score: 23 }).split("\n").length, 4, "no board line and no link when there is none");
   assert.equal(buildChallengeShareText({ week: WEEK, objectiveId: "nope", score: 23 }), "");
@@ -375,7 +391,7 @@ test("with sharing on a score is posted once, as week, goal and score only", asy
     const board = summarizeChallengeBoard(entry.week, Array(7).fill(entry.score));
     h.respond = (call) => {
       if (call.path === "capability") return new Response(JSON.stringify({ capability: "fixture-capability-for-score-test", expiresAt: new Date(Date.now() + 60_000).toISOString(), remainingUses: 8 }), { status: 201 });
-      if (call.path === "challenge/score") return new Response(JSON.stringify({ ok: true, accepted: 1, best: entry.score }), { status: 202 });
+      if (call.path === "challenge/score") return new Response(JSON.stringify({ ok: true, accepted: 1, best: call.body.entry.score }), { status: 202 });
       if (call.path === "challenge/board") return new Response(JSON.stringify(board), { status: 200 });
       return new Response("{}", { status: 404 });
     };
@@ -396,6 +412,20 @@ test("with sharing on a score is posted once, as week, goal and score only", asy
     assert.equal(read.search, `?week=${entry.week}`);
     assert.equal(read.body, null, "reading the board sends nothing about this browser");
     assert.equal(read.credentials, "omit");
+  });
+});
+
+test("a successful HTTP status without a confirmed score stays eligible for retry", async () => {
+  await browser([[CONSENT, "participating"], [PARTICIPANT, "browser-with-unconfirmed-post"]], async (h) => {
+    const entry = currentEntry();
+    let receipt = { ok: true };
+    h.respond = (call) => call.path === "capability"
+      ? new Response(JSON.stringify({ capability: "fixture-capability-for-score-test", expiresAt: new Date(Date.now() + 60_000).toISOString(), remainingUses: 8 }), { status: 201 })
+      : new Response(JSON.stringify(receipt), { status: 202 });
+    assert.deepEqual(await h.module.submitChallengeScore(entry), { status: "failed", reason: "invalid-receipt" });
+    receipt = { ok: true, accepted: 1, best: entry.score };
+    assert.deepEqual(await h.module.submitChallengeScore(entry), { status: "sent" });
+    assert.equal(h.calls.filter((call) => call.path === "challenge/score").length, 2);
   });
 });
 

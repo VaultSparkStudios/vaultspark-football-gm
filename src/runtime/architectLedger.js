@@ -1,4 +1,5 @@
 import { tacticDefinition } from "../../public/lib/tacticalFilmRoom.js";
+import { archiveWeeklyDecision } from "./dynastyDecisionArchive.js";
 
 const MAX_ARCHITECT_LEDGER = 40;
 
@@ -86,7 +87,9 @@ export function appendArchitectLedger(session, input = {}) {
   const existing = session.league.architectLedger.findIndex((candidate) => candidate.id === entry.id);
   if (existing >= 0) session.league.architectLedger.splice(existing, 1);
   session.league.architectLedger.unshift(entry);
-  session.league.architectLedger = session.league.architectLedger.slice(0, MAX_ARCHITECT_LEDGER);
+  for (const expired of session.league.architectLedger.splice(MAX_ARCHITECT_LEDGER)) {
+    archiveWeeklyDecision(session.league, expired);
+  }
   return entry;
 }
 

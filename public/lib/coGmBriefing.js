@@ -88,7 +88,7 @@ export function buildCoGmBriefingPacket({
     ["year", "week"].every((key) => sourceChoice[key] === undefined ||
       (numberOrNull(sourceChoice[key]) !== null && numberOrNull(sourceChoice[key]) === pendingDecision[key])) &&
     pendingDecision.options.some((option) => option.id === choiceId);
-  const pendingChoice = choiceMatches ? { choiceId } : null;
+  const pendingChoice = choiceMatches ? { choiceId, decisionId: pendingDecision.id, occurrenceKey: pendingDecision.occurrenceKey } : null;
   const team = record(dashboard.controlledTeam);
   const owner = [team.owner?.expectation, dashboard.owner?.expectation, dashboard.ownerState?.expectation].find(isRecord) || {};
   const controlledTeamId = text(dashboard.controlledTeamId) || text(team.id) || "unknown";

@@ -241,6 +241,7 @@ test("Tell the Commissioner sends a note from the in-game form and keeps the tex
   // The feedback service is replaced by a fixture: no request leaves the test machine.
   const posted = [];
   let feedbackStatus = 404;
+  let feedbackAcknowledged = false;
   const cors = { "access-control-allow-origin": "*", "access-control-allow-headers": "Content-Type", "access-control-allow-methods": "POST,OPTIONS" };
   await page.route("**/community/v1/**", async (route) => {
     const request = route.request();
@@ -251,7 +252,8 @@ test("Tell the Commissioner sends a note from the in-game form and keeps the tex
     if (path === "capability") {
       return route.fulfill({ status: 201, headers: cors, contentType: "application/json", body: JSON.stringify({ ok: true, capability: "fixture-feedback-capability", expiresAt: new Date(Date.now() + 60_000).toISOString() }) });
     }
-    return route.fulfill({ status: feedbackStatus, headers: cors, contentType: "application/json", body: JSON.stringify({ ok: feedbackStatus < 300 }) });
+    return route.fulfill({ status: feedbackStatus, headers: cors, contentType: "application/json",
+      body: JSON.stringify({ ok: feedbackStatus < 300, ...(feedbackAcknowledged && { accepted: 1, reference: "321" }) }) });
   });
   await page.addInitScript(() => { window.open = () => { globalThis.__feedbackWindowOpened = true; return null; }; });
   await createLeagueFromSetup(page);
@@ -290,7 +292,12 @@ test("Tell the Commissioner sends a note from the in-game form and keeps the tex
   await dialog.getByText("Technical details", { exact: true }).click();
   await dialog.getByLabel("Include the fields below").uncheck();
   await dialog.getByRole("button", { name: "Send", exact: true }).click();
+  await expect(dialog.locator("#feedbackStatus")).toContainText("could not confirm delivery");
+  await expect(dialog.locator("#feedbackMessage")).toHaveValue("Let me sort the draft board by position.");
+  feedbackAcknowledged = true;
+  await dialog.getByRole("button", { name: "Send", exact: true }).click();
   await expect(dialog).toContainText("Thanks. Your note was sent.");
+  await expect(dialog).toContainText("Reference #321");
   await dialog.getByRole("button", { name: "Done" }).click();
   await expect(dialog).toHaveCount(0);
 

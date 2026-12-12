@@ -44,7 +44,7 @@ export function currentCoGmBriefingPacket() {
   return buildCoGmBriefingPacket({
     dashboard: state.dashboard || {},
     newsRows: state.newsRows || [],
-    pendingDecision: state.mobilePendingDecision || state.dashboard?.gmDecisionQueue?.[0] || null,
+    pendingDecision: state.dashboard?.gmDecisionQueue?.[0] || null,
     pendingChoice: state.mobilePendingDecisionChoice || null
   });
 }

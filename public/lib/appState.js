@@ -9,7 +9,6 @@ export const state = {
   brandOverride: null,
   dashboard: null,
   hydrationAuthority: { epoch: 0, identity: "uninitialized", staleResponsesDiscarded: 0 },
-  mobilePendingDecision: null,
   mobilePendingDecisionChoice: null,
   weeklyPlanReceipt: null,
   roster: [],

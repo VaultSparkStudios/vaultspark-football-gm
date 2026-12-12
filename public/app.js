@@ -5,10 +5,11 @@ import { initPressRoomPanel } from "./lib/pressRoomPanel.js";
 import { initCoachingMarketPanel } from "./lib/coachingMarketActions.js";
 import {
   initMobileLoop,
-  isMobileModeEnabled,
-  renderMobileOverlay,
-  setMobileModeEnabled
+  setMobileModeEnabled,
+  setMobileWorkspaceOpen,
+  syncMobileMode
 } from "./lib/mobileLoop.js";
+import { matchingGmDecisionOption } from "./lib/franchiseCommandCenter.js";
 import { getSavedToken, saveToken, getSavedGistId, saveGistId } from "./lib/gistCredentials.js";
 
 import { state, api } from "./lib/appState.js";
@@ -386,6 +387,10 @@ async function collectAcceleratedStrategyPolicy(scope) {
 
 async function submitMobileGmDecisionChoice(choice) {
   if (!choice?.decisionId || !choice?.choiceId) return { staged: false };
+  if (!matchingGmDecisionOption(state.dashboard?.gmDecisionQueue?.[0], choice)) {
+    showToast("This decision has changed. Review the current decision before advancing.");
+    return { staged: false };
+  }
   state.mobilePendingDecisionChoice = { ...choice };
   syncMobileLoopOverlay();
   showToast("GM choice staged — choose a tactic, then commit the weekly plan.");
@@ -394,10 +399,12 @@ async function submitMobileGmDecisionChoice(choice) {
 
 async function collectWeeklyCommandIntent({ gmDecisionChoice = null } = {}) {
   const standingTactic = standingTacticFromDashboard(state.dashboard || {});
+  const proposedChoice = gmDecisionChoice || state.mobilePendingDecisionChoice;
+  const presetDecisionChoice = matchingGmDecisionOption(state.dashboard?.gmDecisionQueue?.[0], proposedChoice) ? proposedChoice : null;
   return composeWeeklyPlan({
     phase: state.dashboard?.phase || "unknown",
     postseasonPlanRequired: state.dashboard?.postseasonProgress?.controlledStatus === "active",
-    presetDecisionChoice: gmDecisionChoice || state.mobilePendingDecisionChoice || null,
+    presetDecisionChoice,
     onBye: state.dashboard?.controlledOnBye === true,
     openingWeek: state.dashboard?.currentWeek === 1 && !state.dashboard?.seasonsSimulated,
     collectDecision: checkAndShowGmDecision,
@@ -534,28 +541,14 @@ function advanceFromMobileLoop() {
   });
 }
 
-function mobileDecisionSnapshotKey() {
-  const dashboard = state.dashboard || {};
-  return [
-    dashboard.phase || "",
-    dashboard.currentYear || "",
-    dashboard.currentWeek || "",
-    dashboard.controlledTeamId || ""
-  ].join(":");
-}
-
 function syncMobileLoopOverlay() {
   const overlay = document.getElementById("mobileLoopOverlay");
   if (!overlay) return;
-  const active = isMobileModeEnabled();
-  overlay.classList.toggle("hidden", !active);
-  const toggle = document.getElementById("mobileLoopToggle");
-  if (toggle) toggle.checked = active;
   const advanceFromMobile = advanceFromMobileLoop;
   if (!overlay.dataset.mobileGmChoiceBound) {
     overlay.dataset.mobileGmChoiceBound = "1";
     const openMobileExactSurface = (detail = {}) => {
-      setMobileModeEnabled(false);
+      setMobileWorkspaceOpen(true);
       overlay.classList.add("hidden");
       return navigateToExactSurface(detail, {
         activateTab,
@@ -563,6 +556,11 @@ function syncMobileLoopOverlay() {
         missingMessage: ({ targetTab, label }) => `Opened ${targetTab}; the exact ${label || "decision surface"} is unavailable.`
       });
     };
+    document.getElementById("returnQuickViewBtn")?.addEventListener("click", () => {
+      setMobileWorkspaceOpen(false);
+      syncMobileLoopOverlay();
+      document.getElementById("mlAdvanceWeekBtn")?.focus();
+    });
     overlay.addEventListener("vsfgm:mobile-decision", (event) => {
       if (event.detail?.action === "choose-gm-decision") {
         checkAndShowGmDecision()
@@ -582,32 +580,9 @@ function syncMobileLoopOverlay() {
       submitMobileGmDecisionChoice(event.detail).catch(presentActionError);
     });
   }
-  if (active) {
-    const decisionSnapshotKey = mobileDecisionSnapshotKey();
-    renderMobileOverlay(state, advanceFromMobile);
-    if (state.dashboard?.phase === "regular-season") {
-      observeBackgroundTask(
-        () => api("/api/gm-decision"),
-        {
-          surface: "mobile-loop",
-          operation: "pending-gm-decision",
-          authorityKey: decisionSnapshotKey,
-          onSuccess: (data) => {
-            if (!isMobileModeEnabled() || decisionSnapshotKey !== mobileDecisionSnapshotKey()) return;
-            state.mobilePendingDecision = data?.decisions?.[0] || null;
-            renderMobileOverlay(state, advanceFromMobile);
-          },
-          onError: () => {
-            if (decisionSnapshotKey !== mobileDecisionSnapshotKey()) return;
-            state.mobilePendingDecision = null;
-            if (isMobileModeEnabled()) renderMobileOverlay(state, advanceFromMobile);
-          }
-        }
-      );
-    } else {
-      state.mobilePendingDecision = null;
-    }
-  }
+  const active = syncMobileMode(state, advanceFromMobile);
+  const toggle = document.getElementById("mobileLoopToggle");
+  if (toggle) toggle.checked = active;
 }
 
 

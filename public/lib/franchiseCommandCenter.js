@@ -17,8 +17,27 @@ function explainCommand(card) {
   if (card.targetTab === "rosterTab") return { reasonCode: "injury-depth", reason: "Injuries on your roster mean the depth chart needs a look." };
   if (card.targetTab === "transactionsTab") return { reasonCode: "deadline-window", reason: "The trade deadline is approaching." };
   if (card.action === "blocked") return { reasonCode: "advance-blocked", reason: "Something more urgent still has to be handled before you can sim." };
-  if (card.action === "advance-week") return { reasonCode: "advance-ready", reason: "Nothing is blocking the week. You are clear to advance." };
+  if (card.action === "advance-week") return { reasonCode: "advance-ready", reason: card.detail };
   return { reasonCode: "league-pulse", reason: "Nothing more urgent right now; here is the latest around the league." };
+}
+
+function phaseAdvance(phase, dashboard) {
+  if (phase === "season-awards") return ["Continue to offseason", "Close the season review and open the offseason."];
+  if (phase === "offseason") return ["Advance offseason", "Continue the current offseason stage."];
+  if (phase === "postseason") {
+    return dashboard.postseasonProgress?.controlledStatus === "active"
+      ? ["Plan playoff game", "Set the game plan before playing the next playoff game."]
+      : ["Advance playoffs", "Play the next postseason round."];
+  }
+  if (dashboard.controlledOnBye) return ["Advance bye week", "Your club rests while the league plays the next slate."];
+  return ["Advance the week", "Sim the next slate when your plan is set."];
+}
+
+export function matchingGmDecisionOption(decision, choice) {
+  if (!decision || !choice) return null;
+  if (choice.decisionId != null && choice.decisionId !== decision.id) return null;
+  if (decision.occurrenceKey && choice.occurrenceKey !== decision.occurrenceKey) return null;
+  return decision.options?.find((option) => option.id === choice.choiceId) || null;
 }
 export function buildFranchiseCommandStack({
   dashboard = {},
@@ -33,8 +52,9 @@ export function buildFranchiseCommandStack({
   const rosterNeeds = (dashboard.rosterNeeds || []).map((need) => need.pos || need.position || need).filter(Boolean);
   const topNeed = rosterNeeds[0] || "depth";
   const draft = dashboard.draft || dashboard.draftState || {};
-  const draftActive = phase.includes("draft") || Boolean(draft.available?.length);
   const controlledPickBlocking = draft.controlledTeamOnClock === true || draft.userActionRequired === true;
+  const draftActive = controlledPickBlocking || phase.includes("draft") || Boolean(draft.available?.length) ||
+    (phase === "offseason" && dashboard.offseasonPipeline?.stage === "draft" && draft.completed !== true);
   const week = Number(dashboard.currentWeek || 0);
   const deadline = tradeWindow(dashboard);
   const newsHead = newsRows[0]?.headline || "";
@@ -42,15 +62,15 @@ export function buildFranchiseCommandStack({
 
   if (pendingDecision?.id) {
     const optionCount = Array.isArray(pendingDecision.options) ? pendingDecision.options.length : 0;
-    const stagedOption = (pendingDecision.options || []).find((option) => option.id === pendingChoice?.choiceId) || null;
+    const stagedOption = matchingGmDecisionOption(pendingDecision, pendingChoice);
     cards.push({
-      kicker: pendingChoice ? "Weekly plan staged" : "GM decision",
+      kicker: stagedOption ? "Weekly plan staged" : "GM decision",
       title: pendingDecision.label || pendingDecision.type || "Decision required",
       detail: stagedOption
         ? (stagedOption.label || stagedOption.id) + " selected. Choose a tactic, then Commit Plan & Advance."
         : pendingDecision.prompt || (optionCount || "Multiple") + " options waiting before you advance.",
       action: "choose-gm-decision",
-      selectedChoiceId: pendingChoice?.choiceId || null,
+      selectedChoiceId: stagedOption?.id || null,
       decisionId: pendingDecision.id,
       type: pendingDecision.type,
       year: pendingDecision.year,
@@ -66,7 +86,7 @@ export function buildFranchiseCommandStack({
       targetTab: null,
       tone: "danger",
       lane: "Now",
-      blocking: !pendingChoice
+      blocking: !stagedOption
     });
   }
 
@@ -146,10 +166,11 @@ export function buildFranchiseCommandStack({
   }
 
   const hasBlockingAction = cards.some((card) => card.blocking);
+  const [advanceTitle, advanceDetail] = phaseAdvance(phase, dashboard);
   cards.push({
-    kicker: hasBlockingAction ? "Advance locked" : "Next snap",
-    title: hasBlockingAction ? "Resolve the decision first" : "Advance the week",
-    detail: hasBlockingAction ? "The franchise will not advance through a controlled blocking choice." : "Sim the next slate when your plan is set.",
+    kicker: hasBlockingAction ? "Advance locked" : "Next step",
+    title: hasBlockingAction ? "Resolve the decision first" : advanceTitle,
+    detail: hasBlockingAction ? "The franchise will not advance through a controlled blocking choice." : advanceDetail,
     action: hasBlockingAction ? "blocked" : "advance-week",
     targetTab: null,
     tone: hasBlockingAction ? "muted" : cards.length ? "neutral" : "primary",

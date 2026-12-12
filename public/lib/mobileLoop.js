@@ -5,7 +5,7 @@
  * swallowing tablet navigation. Wider viewports retain the full shell.
  */
 
-import { buildFranchiseCommandStack, hasBlockingFranchiseCommand } from "./franchiseCommandCenter.js";
+import { buildFranchiseCommandStack } from "./franchiseCommandCenter.js";
 import { tradeWindow } from "./tradeWindow.js";
 import { gameplaySurface } from "./gameplayNavigation.js";
 import { teamCodeFrom } from "./teamDisplay.js";
@@ -17,6 +17,7 @@ import { browserStorage } from "./browserStorage.js";
 const MOBILE_PREF_KEY = "vsfgm_mobile_loop";
 // An explicit choice must work for this tab even when persistence is denied.
 let tabPreference = null;
+let workspaceOpen = false;
 
 // Mode detection
 
@@ -24,6 +25,7 @@ let tabPreference = null;
 export const MOBILE_AUTO_MAX_WIDTH = 640;
 
 export function isMobileModeEnabled(width = null) {
+  if (workspaceOpen) return false;
   if (tabPreference !== null) return tabPreference;
   let stored = null;
   try { stored = browserStorage()?.getItem(MOBILE_PREF_KEY); } catch { /* use viewport default */ }
@@ -34,9 +36,17 @@ export function isMobileModeEnabled(width = null) {
 }
 
 export function setMobileModeEnabled(enabled) {
+  setMobileWorkspaceOpen(false);
   tabPreference = Boolean(enabled);
   try { browserStorage()?.setItem(MOBILE_PREF_KEY, tabPreference ? "1" : "0"); } catch { /* this tab keeps the choice */ }
   _applyBodyClass(tabPreference);
+}
+
+export function setMobileWorkspaceOpen(open) {
+  workspaceOpen = open === true;
+  const returnButton = document.getElementById("returnQuickViewBtn");
+  if (returnButton) returnButton.hidden = !workspaceOpen;
+  if (workspaceOpen) _applyBodyClass(false);
 }
 
 function _applyBodyClass(enabled) {
@@ -50,6 +60,10 @@ function _applyBodyClass(enabled) {
 export function renderMobileOverlay(state, onAdvanceWeek) {
   const overlay = document.getElementById("mobileLoopOverlay");
   if (!overlay) return;
+  const focused = document.activeElement;
+  const focusId = overlay.contains(focused) ? focused.id : "";
+  const focusChoice = overlay.contains(focused) ? focused.dataset.mobileDecisionChoiceOption : null;
+  const focusDecision = overlay.contains(focused) ? focused.dataset.mobileDecisionChoiceIndex : null;
 
   const d = state.dashboard;
   if (!d) {
@@ -88,9 +102,15 @@ export function renderMobileOverlay(state, onAdvanceWeek) {
   const decisionDeck = buildMobileDecisionDeck({
     dashboard: d,
     newsRows: state.newsRows || [],
-    pendingDecision: state.mobilePendingDecision || null,
+    pendingDecision: phase === "regular-season" ? d.gmDecisionQueue?.[0] || null : null,
     pendingChoice: state.mobilePendingDecisionChoice || null
   });
+  const blockingIndex = decisionDeck.findIndex((card) => card.blocking);
+  const blocker = decisionDeck[blockingIndex];
+  const advance = decisionDeck.at(-1);
+  const primaryLabel = blocker?.action === "choose-gm-decision" ? "Review GM decision"
+    : blocker?.targetTab === "draftTab" ? "Open Draft Room"
+    : blocker?.title || (decisionDeck.some((card) => card.selectedChoiceId) ? "Commit Plan & Advance" : advance.title);
   const mastery = d.gmLegacy?.mastery || null;
   const objective = buildThreeHorizonBlueprint({
     dashboard: d,
@@ -99,7 +119,6 @@ export function renderMobileOverlay(state, onAdvanceWeek) {
     trophyRoad: deriveTrophyRoad({ dashboard: d, recentBoxScores: state.recentBoxScores || [], earned: readEarnedAchievements() }, 3)
   }).find((lane) => lane.id === "legacy");
 
-  const blockingCommand = hasBlockingFranchiseCommand(decisionDeck);
   overlay.innerHTML = `
     <div class="ml-card">
       <div class="ml-header">
@@ -130,7 +149,7 @@ export function renderMobileOverlay(state, onAdvanceWeek) {
       ${needs ? `<div class="ml-needs"><strong>Roster Needs:</strong> ${_esc(needs)}</div>` : ""}
 
       <div class="ml-decision-deck" aria-label="General Manager decision deck">
-        ${decisionDeck.map((card, index) => renderDecisionCard(card, index)).join("")}
+        ${decisionDeck.slice(0, -1).map((card, index) => renderDecisionCard(card, index)).join("")}
       </div>
 
       ${objective ? `<button type="button" class="ml-architect-objective" data-mobile-objective data-target-tab="${_escAttr(objective.targetTab)}" data-target-id="${_escAttr(objective.targetId)}">
@@ -153,17 +172,31 @@ export function renderMobileOverlay(state, onAdvanceWeek) {
       <section class="ml-trophy-road" aria-label="Trophy Road"><div id="mobileTrophyRoadContent"></div></section>
 
       <div class="ml-actions">
-        <button class="ml-btn primary" id="mlAdvanceWeekBtn" ${blockingCommand ? "disabled aria-disabled=\"true\"" : ""}>${blockingCommand ? "Resolve Decision First" : state.mobilePendingDecisionChoice ? "Commit Plan & Advance" : "⏭ Advance Week"}</button>
+        <button class="ml-btn primary" id="mlAdvanceWeekBtn" type="button">${_esc(primaryLabel)}</button>
         <button class="ml-btn" id="mlFullViewBtn">Full View</button>
       </div>
     </div>
   `;
 
   renderTrophyRoad({ dashboard: d, recentBoxScores: state.recentBoxScores || [] });
+  if (focusId) document.getElementById(focusId)?.focus({ preventScroll: true });
+  else if (focusChoice != null && focusDecision != null) {
+    overlay.querySelector(`[data-mobile-decision-choice-index="${focusDecision}"][data-mobile-decision-choice-option="${focusChoice}"]`)
+      ?.focus({ preventScroll: true });
+  }
 
-  // Bind advance week
   document.getElementById("mlAdvanceWeekBtn")?.addEventListener("click", () => {
-    if (typeof onAdvanceWeek === "function") onAdvanceWeek();
+    if (!blocker) {
+      onAdvanceWeek?.();
+      return;
+    }
+    const firstChoice = overlay.querySelector(`[data-mobile-decision-choice-index="${blockingIndex}"]`);
+    if (firstChoice) {
+      firstChoice.focus({ preventScroll: true });
+      firstChoice.scrollIntoView({ block: "center" });
+      return;
+    }
+    overlay.dispatchEvent(new CustomEvent("vsfgm:mobile-decision", { detail: blocker }));
   });
 
   overlay.querySelectorAll("[data-mobile-decision-index]").forEach((btn) => {
@@ -171,10 +204,6 @@ export function renderMobileOverlay(state, onAdvanceWeek) {
       const index = Number(btn.dataset.mobileDecisionIndex || 0);
       const decision = decisionDeck[index];
       if (!decision) return;
-      if (decision.action === "advance-week" && typeof onAdvanceWeek === "function") {
-        onAdvanceWeek();
-        return;
-      }
       overlay.dispatchEvent(new CustomEvent("vsfgm:mobile-decision", { detail: decision }));
     });
   });

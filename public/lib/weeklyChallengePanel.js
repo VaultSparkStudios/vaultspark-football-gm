@@ -64,11 +64,12 @@ async function copyShareText(element) {
 
 function boardLine(contract, standing, board, sharing, submission) {
   if (!sharing) return "Turn on Community Stats in Settings to post this score and see how other GMs did. Nothing is sent while it is off.";
-  if (!board) return submission?.status === "failed" ? "Could not reach the shared board. Your score is still yours; it will be posted next time." : "Could not reach the shared board right now.";
+  if (submission?.status === "failed") return "The shared board could not confirm your score. Your local result is still available.";
+  if (!board) return "Could not read the shared board right now.";
   const percentile = contract.challengePercentile(board, standing.score);
-  if (percentile == null) return "Not enough scores yet. The board opens once five GMs have posted one.";
+  if (percentile == null) return "Not enough scores yet. The board opens once five participating browsers have posted one.";
   const when = isoWeek()?.key === standing.week.key ? "this week" : `in Week ${standing.week.week}`;
-  return `You beat ${percentile}% of GMs ${when}. ${board.gms} GMs have posted a score.`;
+  return `Estimated ahead of ${percentile}% of posted scores ${when}. The board groups browser-reported scores from ${board.gms} participants.`;
 }
 
 async function render(meta) {
@@ -140,7 +141,8 @@ async function render(meta) {
   if (!current()) return;
   const line = element.querySelector("#weeklyChallengeBoardLine");
   if (line) line.textContent = boardLine(contract, standing, board, sharing, submission);
-  const percentile = board ? contract.challengePercentile(board, standing.score) : null;
+  const percentile = board && (submission?.status === "sent" || submission?.status === "already-sent")
+    ? contract.challengePercentile(board, standing.score) : null;
   if (percentile != null && box.isConnected) box.value = shareText(percentile);
 }
 

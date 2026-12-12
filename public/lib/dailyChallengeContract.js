@@ -14,7 +14,7 @@
 import { fnv1a } from "./challengeCodes.js";
 import { CHALLENGE_SETUP_VERSION } from "./challengeCodes.js";
 import { dailyChallenge, utcDayKey } from "./weeklyChallenge.js";
-import { CHALLENGE_OBJECTIVES, scoreWeeklyChallenge } from "./weeklyChallengeScoreContract.js";
+import { CHALLENGE_OBJECTIVES, hasCompleteChallengeSeason, scoreWeeklyChallenge } from "./weeklyChallengeScoreContract.js";
 
 export const DAILY_SCORE_SCHEMA_VERSION = "1.0";
 export const DAILY_BOARD_SIZE = 25;
@@ -102,7 +102,8 @@ export function dailyChallengeStanding(league, teamIds = [], now = Date.now()) {
   if (!day.asSetUp) return standing;
   const season = league.firstSeason;
   if (!season) return { ...standing, state: Number(league.currentYear) > Number(league.startYear) ? "unscored" : "playing" };
-  const score = String(season.teamId || "").toUpperCase() === day.teamId ? scoreWeeklyChallenge(objective.id, season) : null;
+  const score = String(season.teamId || "").toUpperCase() === day.teamId && hasCompleteChallengeSeason(season)
+    ? scoreWeeklyChallenge(objective.id, season) : null;
   return score == null ? { ...standing, state: "unscored" } : { ...standing, state: "scored", score };
 }
 

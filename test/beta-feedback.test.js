@@ -175,7 +175,7 @@ test("sending feedback asks for a feedback-only capability with a throwaway iden
   const { sendFeedback, buildFeedbackContext } = await import("../public/lib/feedbackTransport.js");
   const { calls, fetchImpl } = recordingFetch({
     capability: () => okJson({ capability: "feedback-lease" }, 201),
-    feedback: () => okJson({ ok: true, reference: "1234" }, 202)
+    feedback: () => okJson({ ok: true, accepted: 1, reference: "1234" }, 202)
   });
   const context = buildFeedbackContext({
     dashboard: { currentYear: 2031, currentWeek: 7, controlledTeam: { name: "Secret Franchise" }, players: [{ name: "Secret Player" }] },
@@ -210,6 +210,8 @@ test("an older service without the feedback route, a refusal, or a network failu
   assert.deepEqual(limited.calls.map((call) => call.path), ["capability"], "no note is posted without a capability");
   const badLease = recordingFetch({ capability: () => okJson({ capability: 42 }, 201) });
   assert.deepEqual(await sendFeedback(note, transportOptions(badLease.fetchImpl)), { ok: false, reason: "unavailable" });
+  const unconfirmed = recordingFetch({ capability: () => okJson({ capability: "lease" }, 201), feedback: () => okJson({ ok: true }, 202) });
+  assert.deepEqual(await sendFeedback(note, transportOptions(unconfirmed.fetchImpl)), { ok: false, reason: "unconfirmed" });
   const down = async () => { throw new TypeError("Failed to fetch"); };
   assert.deepEqual(await sendFeedback(note, transportOptions(down)), { ok: false, reason: "unavailable" });
   assert.deepEqual(await sendFeedback(note, transportOptions(down, { build: async () => { throw new Error("no health file"); } })), { ok: false, reason: "unavailable" });
