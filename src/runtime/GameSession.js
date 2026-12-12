@@ -8681,25 +8681,10 @@ export class GameSession {
   getHallOfFameCandidates() {
     const settings = this.getLeagueSettings();
     const yearsRetiredMin = Number(settings.hallOfFameYearsRetiredMin ?? 0);
-    const candidates = [];
-    // Career AV uses full-league seasonal contexts. Share the authoritative
-    // table within this pass instead of rebuilding it for every retiree.
-    // Keep this local so later stats, awards and archive changes are visible.
-    const careerValuesByCategory = new Map();
-    for (const player of this.league.retiredPlayers) {
-      const retiredYear = Number(player.retiredYear || this.currentYear);
-      if (this.currentYear - retiredYear < yearsRetiredMin) continue;
-      const category = primaryCategoryForPosition(player.position);
-      if (!careerValuesByCategory.has(category)) {
-        careerValuesByCategory.set(category, new Map(
-          this.statBook.getPlayerCareerTable(category, { seasonType: "all" })
-            .map((row) => [row.playerId, row.av || 0])
-        ));
-      }
-      const careerAv = careerValuesByCategory.get(category).get(player.id) || 0;
-      candidates.push(this.scoreHallOfFameCandidate(player, { careerAv }));
-    }
-    return candidates;
+    const eligible = this.league.retiredPlayers.filter((player) =>
+      this.currentYear - Number(player.retiredYear || this.currentYear) >= yearsRetiredMin);
+    const values = this.statBook.getPrimaryCareerValues(eligible, (player) => primaryCategoryForPosition(player.position));
+    return eligible.map((player) => this.scoreHallOfFameCandidate(player, { careerAv: values.get(player.id) || 0 }));
   }
 
   refreshHallOfFame({ candidates = null } = {}) {

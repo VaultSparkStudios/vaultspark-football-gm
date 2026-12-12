@@ -564,6 +564,31 @@ export class StatBook {
     return rows.sort((a, b) => (b[sortKey] || 0) - (a[sortKey] || 0) || (b[tieBreakKey] || 0) - (a[tieBreakKey] || 0));
   }
 
+  careerValueScorer(players, seasonType) {
+    const contextByYear = new Map();
+    return (player) => {
+      for (const yearKey of Object.keys(player.seasonStats || {})) {
+        const year = Number(yearKey);
+        if (!contextByYear.has(year)) {
+          contextByYear.set(year, buildApproximateValueContext(this.league, this.teamSeasonArchive, players, year, seasonType));
+        }
+      }
+      return playerCareerApproximateValue(player, seasonType, contextByYear);
+    };
+  }
+
+  getPrimaryCareerValues(players, categoryForPlayer) {
+    const values = new Map();
+    if (!players.length) return values;
+    const score = this.careerValueScorer(this.allPlayers(), "all");
+    for (const player of players) {
+      if (hasCategoryVolume(this.statSchema, player.careerStats, categoryForPlayer(player))) {
+        values.set(player.id, score(player));
+      }
+    }
+    return values;
+  }
+
   getPlayerCareerTable(category, filters = {}) {
     const schema = this.statSchema;
     // A career table for an undeclared category has always shown the schema's
@@ -571,16 +596,7 @@ export class StatBook {
     const definition = schema.categories[category] || schema.categories[schema.careerFallbackCategory] || null;
     const seasonType = normalizeSeasonType(filters.seasonType, "all");
     const players = this.allPlayers();
-    const avContexts = new Map();
-    const ensureContext = (year) => {
-      if (!avContexts.has(year)) {
-        avContexts.set(
-          year,
-          buildApproximateValueContext(this.league, this.teamSeasonArchive, players, year, seasonType)
-        );
-      }
-      return avContexts.get(year);
-    };
+    const careerValue = this.careerValueScorer(players, seasonType);
 
     const rows = players
       .filter((p) => (filters.position ? p.position === filters.position : true))
@@ -596,8 +612,7 @@ export class StatBook {
       .filter(({ careerView }) => hasCategoryVolume(schema, careerView.stats, category))
       .map(({ player, careerView }) => {
         const stats = careerView.stats;
-        for (const yearKey of Object.keys(player.seasonStats || {})) ensureContext(Number(yearKey));
-        const av = playerCareerApproximateValue(player, seasonType, avContexts);
+        const av = careerValue(player);
         const base = {
           playerId: player.id,
           player: player.name,

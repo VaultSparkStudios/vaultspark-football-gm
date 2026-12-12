@@ -84,14 +84,7 @@ export function renderMobileOverlay(state, onAdvanceWeek) {
     .filter(Boolean)
     .join(", ");
 
-  // Next game from current week schedule
-  const games   = d.currentWeekSchedule?.games || [];
-  const nextGame = games.find(
-    (g) => g.homeTeamId === d.controlledTeamId || g.awayTeamId === d.controlledTeamId
-  );
-  const nextGameText = nextGame
-    ? `${teamCodeFrom(state?.dashboard?.teams, nextGame.homeTeamId)} vs ${teamCodeFrom(state?.dashboard?.teams, nextGame.awayTeamId)}`
-    : "No game this week";
+  const phaseContext = mobilePhaseContext(d);
 
   // Injury count
   const injuredCount = (d.injuryReport || []).filter((e) => e.teamId === d.controlledTeamId).length;
@@ -108,6 +101,7 @@ export function renderMobileOverlay(state, onAdvanceWeek) {
   const blockingIndex = decisionDeck.findIndex((card) => card.blocking);
   const blocker = decisionDeck[blockingIndex];
   const advance = decisionDeck.at(-1);
+  const showHeadline = newsHead && ![...decisionDeck, ...pressureStack].some((card) => card.detail === newsHead);
   const primaryLabel = blocker?.action === "choose-gm-decision" ? "Review GM decision"
     : blocker?.targetTab === "draftTab" ? "Open Draft Room"
     : blocker?.title || (decisionDeck.some((card) => card.selectedChoiceId) ? "Commit Plan & Advance" : advance.title);
@@ -129,7 +123,7 @@ export function renderMobileOverlay(state, onAdvanceWeek) {
         ${_esc(phase.replace(/-/g, " "))} · Year ${d.currentYear} · Week ${d.currentWeek}
       </div>
 
-      ${newsHead ? `<div class="ml-news-ticker">${_esc(newsHead)}</div>` : ""}
+      ${showHeadline ? `<div class="ml-news-ticker">${_esc(newsHead)}</div>` : ""}
 
       <div class="ml-stats-row">
         <div class="ml-stat">
@@ -137,8 +131,8 @@ export function renderMobileOverlay(state, onAdvanceWeek) {
           <div class="ml-stat-value">${_fmtMoney(capSpace)}</div>
         </div>
         <div class="ml-stat">
-          <div class="ml-stat-label">Next Game</div>
-          <div class="ml-stat-value">${_esc(nextGameText)}</div>
+          <div class="ml-stat-label">${_esc(phaseContext.label)}</div>
+          <div class="ml-stat-value">${_esc(phaseContext.value)}</div>
         </div>
         ${injuredCount ? `<div class="ml-stat">
           <div class="ml-stat-label">Injured</div>
@@ -296,6 +290,25 @@ export function initMobileLoop(state, onAdvanceWeek) {
 
 // Helpers
 
+function displayWords(value) {
+  return String(value).replaceAll("-", " ").replace(/^./, (letter) => letter.toUpperCase());
+}
+
+export function mobilePhaseContext(dashboard) {
+  const { phase, postseasonProgress, controlledTeamId, teams } = dashboard;
+  if (phase === "offseason") {
+    const stage = dashboard.offseasonPipeline?.stage;
+    return { label: "Offseason", value: stage ? displayWords(stage) : "Preparing next season" };
+  }
+  if (phase === "season-awards") return { label: "Season review", value: `${dashboard.currentYear} complete` };
+  const game = phase === "postseason" ? postseasonProgress?.nextGame
+    : dashboard.currentWeekSchedule?.games?.find(({ homeTeamId, awayTeamId }) => homeTeamId === controlledTeamId || awayTeamId === controlledTeamId);
+  if (game) return { label: phase === "postseason" ? "Playoff game" : "Next game",
+    value: `${teamCodeFrom(teams, game.homeTeamId)} vs ${teamCodeFrom(teams, game.awayTeamId)}` };
+  if (phase === "postseason") return { label: "Postseason", value: "No game scheduled" };
+  return { label: "Next game", value: dashboard.controlledOnBye ? "Bye week" : "No game scheduled" };
+}
+
 export function buildMobilePressureStack({ dashboard = {}, newsRows = [] } = {}) {
   const controlledTeamId = dashboard.controlledTeamId;
   const team = dashboard.controlledTeam || {};
@@ -313,7 +326,7 @@ export function buildMobilePressureStack({ dashboard = {}, newsRows = [] } = {})
   if (expectation.ultimatum?.active) {
     cards.push({
       kicker: "Owner mandate",
-      title: expectation.mandate || "Ultimatum active",
+      title: displayWords(expectation.mandate || "Ultimatum active"),
       detail: `${expectation.ultimatum.weeksLeft ?? "?"} week${expectation.ultimatum.weeksLeft === 1 ? "" : "s"} left: ${expectation.ultimatum.consequence || "results required"}.`,
       targetTab: "overviewTab",
       targetId: "ownerUltimatumBanner",
@@ -323,7 +336,7 @@ export function buildMobilePressureStack({ dashboard = {}, newsRows = [] } = {})
     const heat = Number.isFinite(expectation.heat) ? expectation.heat : null;
     cards.push({
       kicker: "Owner pressure",
-      title: expectation.mandate || "Build trust",
+      title: displayWords(expectation.mandate || "Build trust"),
       detail: heat == null
         ? "Mandate is active; keep the plan aligned before advancing."
         : `Heat ${heat}/100${expectation.trend ? `, ${expectation.trend}` : ""}.`,

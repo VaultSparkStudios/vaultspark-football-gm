@@ -265,6 +265,18 @@ async function main() {
     const resumed = await readOpeningCall(page);
     if (JSON.stringify(resumed) !== JSON.stringify(opened)) throw new Error("Pages did not recover the same franchise and opening choice.");
 
+    await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
+    await page.context().setOffline(true);
+    try {
+      await page.reload({ waitUntil: "load" });
+      await page.waitForFunction(() => document.getElementById("statusChip")?.textContent === "Ready");
+      if (JSON.stringify(await readOpeningCall(page)) !== JSON.stringify(opened)) {
+        throw new Error("The installed Pages build did not recover the same franchise and choice offline.");
+      }
+    } finally {
+      await page.context().setOffline(false);
+    }
+
     await page.goto(`${baseUrl}missing-route`, { waitUntil: "networkidle" });
     await page.waitForSelector("#notFoundHomeLink");
     await assertStaticPath(`/about.html`, /football@playfranchisearchitect\.com/);

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { createSession } from "../src/runtime/bootstrap.js";
 
-test("Hall candidate batches preserve individual scores, ballots and state while sharing career tables", () => {
+test("Hall candidate batches preserve individual scores, ballots and state without building career tables", () => {
   const session = createSession({ seed: 20260306, startYear: 2026, controlledTeamId: "BUF" });
   session.simulateOneSeason({ runOffseasonAfter: false });
   const positions = ["QB", "RB", "WR", "TE", "OL", "DL", "LB", "DB", "K", "P"];
@@ -36,16 +36,19 @@ test("Hall candidate batches preserve individual scores, ballots and state while
   assert.ok(expected.some(row => row.careerAv > 0), "exercise actual nonzero season values");
   const before = JSON.stringify(session.toSnapshot());
   const getTable = session.statBook.getPlayerCareerTable.bind(session.statBook);
-  const calls = [];
-  session.statBook.getPlayerCareerTable = (category, filters) => {
-    calls.push({ category, filters });
-    return getTable(category, filters);
+  session.statBook.getPlayerCareerTable = () => assert.fail("the Hall needs values for eligible players, not full category tables");
+  const scoreValues = session.statBook.careerValueScorer.bind(session.statBook);
+  const batches = [];
+  session.statBook.careerValueScorer = (players, seasonType) => {
+    batches.push({ players, seasonType });
+    return scoreValues(players, seasonType);
   };
   const actual = session.getHallOfFameCandidates();
   assert.deepEqual(actual, expected);
   assert.equal(JSON.stringify(session.toSnapshot()), before, "scoring must preserve state and random streams");
-  assert.deepEqual(calls.map(call => call.category).sort(), ["passing", "rushing", "receiving", "blocking", "defense", "kicking", "punting"].sort());
-  assert.ok(calls.every(call => call.filters.seasonType === "all"));
+  assert.equal(batches.length, 1);
+  assert.equal(batches[0].seasonType, "all");
+  assert.equal(batches[0].players.length, session.league.players.length + session.league.retiredPlayers.length);
   assert.equal(actual.find(row => row.player.id === zero.id).careerAv, 0);
   assert.ok(!actual.some(row => row.player.id === notYetEligible.id));
 
@@ -59,9 +62,9 @@ test("Hall candidate batches preserve individual scores, ballots and state while
   const season = Object.values(qb.seasonStats)[0];
   season.passing.td += 30;
   qb.careerStats.passing.td += 30;
-  calls.length = 0;
+  batches.length = 0;
   const refreshed = session.getHallOfFameCandidates();
-  assert.equal(calls.length, 7);
+  assert.equal(batches.length, 1);
   session.statBook.getPlayerCareerTable = getTable;
   assert.deepEqual(refreshed, eligible.map(player => session.scoreHallOfFameCandidate(player)));
   assert.notEqual(refreshed.find(row => row.player.id === qb.id).inductionScore,
@@ -71,5 +74,6 @@ test("Hall candidate batches preserve individual scores, ballots and state while
 test("an empty eligible Hall cohort does not build career tables", () => {
   const session = createSession({ seed: 47, startYear: 2026, controlledTeamId: "BUF" });
   session.statBook.getPlayerCareerTable = () => assert.fail("no eligible candidates need no career table");
+  session.statBook.careerValueScorer = () => assert.fail("no eligible candidates need no scorer");
   assert.deepEqual(session.getHallOfFameCandidates(), []);
 });

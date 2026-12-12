@@ -2,7 +2,17 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-import { buildMobileDecisionDeck } from "../public/lib/mobileLoop.js";
+import { buildMobileDecisionDeck, mobilePhaseContext } from "../public/lib/mobileLoop.js";
+
+test("the deck uses phase evidence instead of a regular game carried into the offseason", () => {
+  const oldSchedule = { games: [{ homeTeamId: "BUF", awayTeamId: "MIA" }] };
+  const offseason = mobilePhaseContext({ phase: "offseason", offseasonPipeline: { stage: "draft" },
+    controlledTeamId: "BUF", currentWeekSchedule: oldSchedule });
+  assert.deepEqual(offseason, { label: "Offseason", value: "Draft" });
+  const postseason = mobilePhaseContext({ phase: "postseason", controlledTeamId: "BUF", currentWeekSchedule: oldSchedule,
+    postseasonProgress: { nextGame: { homeTeamId: "BUF", awayTeamId: "KC" } } });
+  assert.deepEqual(postseason, { label: "Playoff game", value: "BUF vs KC" });
+});
 
 test("mobile GM selection is staged visibly before the weekly command", () => {
   const decision = {

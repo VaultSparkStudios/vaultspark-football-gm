@@ -624,6 +624,11 @@
           "at": "2026-12-12T09:08:11.532Z",
           "status": "pending",
           "note": "The recent logs remain capped at 40 weekly decisions and 5,000 transactions. A 25-year calendar fixture recorded 425 weekly plans, aged the oldest out of the recent list, and restored the first volume from under a 220 KB raw archive bound. Real simulated save growth and candidate resume measurements remain pending."
+        },
+        {
+          "at": "2026-12-12T09:23:39.993Z",
+          "status": "pending",
+          "note": "A 1,104-retiree, 25-year synthetic stat fixture reproduced every prior Hall of Fame candidate row. Across three repeated scoring passes, the median fell from 234 ms to 44 ms. The simulation-backed Hall test and full 25-season storage measurements remain underway."
         }
       ],
       "dependencies": [
@@ -933,6 +938,11 @@
           "at": "2026-12-12T09:08:11.592Z",
           "status": "pending",
           "note": "Desk, Quick View and Co-GM now read the same dashboard decision queue. Chromium reverified the Week 9 proposal and observed only the existing snapshot and Census endpoints. A stale staged occurrence leaves the new decision blocking. Candidate offline play and expert-rubric evidence remain open."
+        },
+        {
+          "at": "2026-12-12T09:23:39.999Z",
+          "status": "pending",
+          "note": "Chromium installed the Pages worker, followed a clean game URL, then reloaded with the network disabled. The same franchise and opening choice recovered and the local Co-GM briefing opened with no external requests. The expert review rubric and final candidate proof remain open."
         }
       ],
       "dependencies": [
@@ -995,6 +1005,11 @@
           "at": "2026-12-12T09:08:11.600Z",
           "status": "pending",
           "note": "The prior queued Pages smoke reached the game but timed out on a Refresh control that is normally collapsed. The smoke journey now confirms a guest scouting choice, checks its effect and verifies the identical franchise and receipt after reload. Exact candidate gate and deployment are pending."
+        },
+        {
+          "at": "2026-12-12T09:23:40.004Z",
+          "status": "pending",
+          "note": "The Pages smoke now includes an installed-worker offline reload and verifies the same opening receipt before continuing. Worker policy tests cover clean URLs, unmodified online redirects, scoped offline navigation and network-only service endpoints. The exact candidate gate remains pending."
         }
       ],
       "dependencies": [
@@ -1213,5 +1228,5 @@
     "premiseDigest": "b9101af93e8f8c8da280f14ecf99b0deb22f112c032306f9c72cc3a9484d8f2e",
     "implementationDirty": []
   },
-  "executionUpdatedAt": "2026-12-12T09:08:11.600Z"
+  "executionUpdatedAt": "2026-12-12T09:23:40.004Z"
 }

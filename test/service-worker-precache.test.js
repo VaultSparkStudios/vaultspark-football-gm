@@ -41,8 +41,9 @@ test("evidence and freshness surfaces are never precached", () => {
     assert.equal(shouldPrecache(excluded), false, `${excluded} must stay network-only`);
   }
   assert.equal(shouldPrecache("lib/gameFlow.js"), true);
-  assert.equal(shouldPrecache("game.html"), false, "redirected HTML alias must never be precached");
-  assert.equal(shouldPrecache("index.html"), false, "document navigations use the browser network path");
+  assert.equal(shouldPrecache("game.html"), true, "the exact game shell is available when the network is down");
+  assert.equal(shouldPrecache("index.html"), true, "the exact landing shell can reopen a local league");
+  assert.equal(shouldPrecache("contact.html"), false, "public information stays on the network");
   assert.equal(shouldPrecache("src/runtime/GameSession.js"), true);
   assert.equal(shouldPrecache("photo.bin"), false, "unknown binaries stay out of the manifest");
   assert.equal(shouldPrecache("styles.css"), false, "plain styles.css duplicates the hashed stylesheet (S70)");
@@ -62,7 +63,7 @@ test("manifest is deterministic, content-versioned, and byte-accounted", async (
   const first = await buildPrecacheManifest(dir);
   const second = await buildPrecacheManifest(dir);
   assert.deepEqual(first, second, "same content, same manifest");
-  assert.equal(first.assetCount, 4, "two js + hashed CSS + hashed Community Pulse (HTML navigations and plain assets excluded)");
+  assert.equal(first.assetCount, 5, "two js + hashed CSS + hashed Community Pulse + the landing shell");
   assert.ok(!first.assets.some((asset) => asset.url === "./styles.css"), "plain styles.css never precached twice");
   assert.ok(!first.assets.some((asset) => asset.url === "./community-stats.js"), "plain Community Pulse module is never precached");
   assert.ok(first.totalBytes > 0);
@@ -83,37 +84,12 @@ test("rendered worker is dependency-free with the right cache policy", async () 
   assert.match(source, /precache incomplete/, "failed precache URLs are logged, not swallowed");
   assert.doesNotMatch(source, /cache\.addAll\(/, "atomic addAll retired — it silently disabled offline on any 404");
   assert.match(source, /caches\.delete\(name\)/, "activate swaps old caches atomically");
-  assert.match(source, /\/api\\\//, "API routes are network-only");
   assert.match(source, /_health\$/, "health stays network-only");
-  assert.match(source, /request\.mode === "navigate"\) return;/, "the browser owns redirecting document navigation");
+  assert.match(source, /fetch\(request\)\.catch\(\(\) => offlineAppResponse\(shell\)\)/, "the app navigates from the network first");
   assert.doesNotMatch(source, /import |require\(/, "worker is dependency-free");
   assert.doesNotMatch(source, /https?:\/\//, "worker makes no hard-coded external requests");
   const written = JSON.parse(await fs.readFile(path.join(dir, "precache-manifest.json"), "utf8"));
   assert.equal(written.version, manifest.version);
-});
-
-test("redirecting game navigation remains browser-owned under an active worker", () => {
-  const listeners = new Map();
-  const source = renderServiceWorker({ version: "fixture", assets: [] });
-  vm.runInNewContext(source, {
-    URL,
-    console,
-    self: {
-      location: { origin: "https://playfranchisearchitect.com" },
-      addEventListener: (name, handler) => listeners.set(name, handler)
-    }
-  });
-  let intercepted = false;
-  listeners.get("fetch")({
-    request: {
-      method: "GET",
-      mode: "navigate",
-      redirect: "manual",
-      url: "https://playfranchisearchitect.com/game.html"
-    },
-    respondWith() { intercepted = true; }
-  });
-  assert.equal(intercepted, false, "browser must follow the clean-URL redirect instead of receiving a cached redirected response");
 });
 
 test("registration snippet is scoped, resilient, and update-aware", () => {
@@ -133,20 +109,24 @@ function workerHarness(version, assets, network) {
     if (!stores.has(name)) stores.set(name, new Map());
     const store = stores.get(name);
     return Promise.resolve({
-      add: async (request) => { store.set(String(request.url || request).replace(/^\.\//, "/"), await network(String(request.url || request))); },
+      add: async (request) => {
+        const pathname = new URL(request.url || request, "https://example.test").pathname;
+        store.set(pathname, await network(pathname));
+      },
       put: async (request, response) => { store.set(new URL(request.url).pathname, response); },
-      match: async (request) => store.get(new URL(request.url).pathname)
+      match: async (request) => store.get(new URL(request.url || request).pathname)
     });
   };
   const state = { skipped: 0, claimed: 0 };
   const scope = {
-    URL, console: { warn() {} }, Promise,
+    URL, Headers, console: { warn() {} }, Promise,
     Request: class { constructor(url, init) { this.url = url; this.cache = init?.cache; } },
-    Response: { error: () => ({ error: true }) },
+    Response,
     caches: { open, keys: async () => [...stores.keys()], delete: async (name) => stores.delete(name) },
     fetch: async (request) => network(new URL(request.url).pathname),
     self: {
       location: { origin: "https://example.test" },
+      registration: { scope: "https://example.test/" },
       addEventListener: (name, handler) => listeners.set(name, handler),
       skipWaiting: () => { state.skipped += 1; },
       clients: { claim: async () => { state.claimed += 1; } }
@@ -157,6 +137,50 @@ function workerHarness(version, assets, network) {
   return { run, stores, state };
 }
 const body = (text) => ({ ok: true, text, clone() { return this; } });
+
+test("game navigation preserves online redirects and uses the same shell for offline aliases", async () => {
+  let online = true;
+  const redirected = { redirected: true, url: "https://example.test/game", status: 200,
+    headers: { "Content-Type": "text/html", "Content-Security-Policy": "default-src 'self'",
+      "Content-Encoding": "gzip", "Content-Length": "45" }, body: "installed shell" };
+  const networkRedirect = { type: "opaqueredirect" };
+  const worker = workerHarness("offline-fixture", [{ url: "./game.html" }], async (pathname) => {
+    if (!online) throw new Error("offline");
+    return pathname === "/game.html" ? redirected : networkRedirect;
+  });
+  await worker.run("install");
+  const navigate = (pathname) => worker.run("fetch", {
+    request: { method: "GET", mode: "navigate", redirect: "manual", url: `https://example.test${pathname}` }
+  });
+  assert.equal(await navigate("/game"), networkRedirect, "online redirects pass through unchanged");
+  online = false;
+  for (const pathname of ["/game", "/game.html?resume=tab&runtime=client"]) {
+    const offline = await navigate(pathname);
+    assert.equal(await offline.text(), "installed shell");
+    assert.equal(offline.redirected, false);
+    assert.equal(offline.headers.get("Content-Security-Policy"), "default-src 'self'");
+    assert.equal(offline.headers.has("Content-Encoding"), false);
+  }
+  assert.equal(await navigate("/contact"), undefined);
+  assert.equal(await navigate("/_health"), undefined);
+  redirected.url = "https://foreign.test/game";
+  assert.equal((await navigate("/game")).type, "error");
+});
+
+test("local runtime modules inside an api directory are cached while actual API requests stay network-only", async () => {
+  const asset = "/lib/api/createApiClient.js";
+  let online = true;
+  const worker = workerHarness("runtime-fixture", [{ url: `.${asset}` }], async () => {
+    if (!online) throw new Error("offline");
+    return body("installed browser runtime");
+  });
+  await worker.run("install");
+  online = false;
+  const read = (pathname) => worker.run("fetch", { request: { method: "GET", mode: "cors", url: `https://example.test${pathname}` } });
+  assert.equal((await read(asset)).text, "installed browser runtime");
+  assert.equal(await read("/api/state"), undefined, "live API state is never cached");
+  assert.equal(await read("/community/v1/snapshot"), undefined, "live community results are never cached");
+});
 
 test("a new build installs without taking over, and takes over only when asked", async () => {
   const worker = workerHarness("v2", [{ url: "./app.js" }], async () => body("v2"));
