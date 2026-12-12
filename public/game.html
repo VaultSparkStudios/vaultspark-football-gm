@@ -690,10 +690,12 @@
           <div class="panel control-hero-panel scouting-hero-panel">
             <div class="control-hero-grid">
               <div class="control-hero-copy">
-                <div class="brand-kicker">Draft Intelligence</div>
                 <h2>Scouting Room</h2>
+                <label class="scouting-focus" for="scoutingFocusSelect">Prospect to review
+                  <select id="scoutingFocusSelect" disabled><option value="">No draft class loaded</option></select>
+                </label>
                 <div id="scoutingSpotlight" class="control-spotlight">
-                  <div class="small">Load the board to surface confidence, scheme fit, and board pressure.</div>
+                  <div class="small">Load the board to compare the public grade and your club's report.</div>
                 </div>
               </div>
               <div class="control-hero-side">
@@ -701,7 +703,6 @@
                   <article><h3>Weekly Points</h3><p id="scoutingPointsCard">-</p></article>
                   <article><h3>Board Slots</h3><p id="scoutingBoardCard">-</p></article>
                   <article><h3>Board State</h3><p id="scoutingLockCard">-</p></article>
-                  <article><h3>Top Prospect</h3><p id="scoutingTopProspectCard">-</p></article>
                 </div>
                 <div id="scoutingPulseBar" class="control-pulse-bar"></div>
               </div>
@@ -716,12 +717,11 @@
               <span id="scoutingLockText" class="chip">Board: Unlocked</span>
             </div>
             <div class="row">
-              <label>Points <input id="scoutPointsInput" type="number" value="10" /></label>
+              <label>Points per visit <input id="scoutPointsInput" type="number" min="1" max="60" value="10" /></label>
               <span id="scoutingBoardText" class="chip">Board: 0 / 20</span>
               <button id="lockBoardBtn" data-testid="lock-board-btn">Lock Board</button>
             </div>
-            <div class="small">Use the table buttons to scout prospects and build a top-20 board without typing raw IDs.</div>
-            <div id="scoutingInsightText" class="small">Load the board to surface fit, confidence, and weekly scouting guidance.</div>
+            <div id="scoutingInsightText" class="small">Use the table to scout prospects and build a top-20 board.</div>
             <div class="table-wrap"><table id="scoutingTable" data-testid="scouting-table"></table></div>
             <h3>Weekly Scouting Report</h3>
             <div class="table-wrap"><table id="scoutingReportTable" data-testid="scouting-report-table"></table></div>

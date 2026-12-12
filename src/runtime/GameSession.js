@@ -4892,6 +4892,7 @@ export class GameSession {
       points: state.points || 0,
       locked: state.locked === true,
       board: state.board || [],
+      reportThresholds: { interview: SCOUTING_INTERVIEW_THRESHOLD, medical: SCOUTING_MEDICAL_THRESHOLD },
       weeklyReports: state.weeklyReports.slice(-120).reverse(),
       prospects
     };
@@ -6998,6 +6999,7 @@ export class GameSession {
   getDraftState() {
     const draft = this.league.pendingDraft;
     if (!draft || draft.scoutingOnly === true) return null;
+    const scouting = this.league.scouting?.teams?.[this.controlledTeamId];
     return {
       ...draft,
       // S108 — the draft surface used to ship every prospect's true overall
@@ -7008,7 +7010,15 @@ export class GameSession {
       // so one is derived here from a keyed generator — off the main RNG
       // stream, so no seeded league's draws move, and stable per prospect so
       // a reload does not re-roll the fog.
-      available: (draft.available || []).map((prospect) => scoutedProspectView(prospect, draft.year)),
+      available: (draft.available || []).map((prospect) => {
+        const view = scoutedProspectView(prospect, draft.year);
+        const clubOverall = scouting?.evaluations?.[prospect.id];
+        if (Number.isFinite(clubOverall)) {
+          view.scouting.clubOverall = clubOverall;
+          view.scouting.clubPointsSpent = scouting.effort?.[prospect.id] || 0;
+        }
+        return view;
+      }),
       onClockTradeMarket: this.getOnClockTradeMarket()
     };
   }

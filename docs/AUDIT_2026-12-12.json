@@ -717,6 +717,11 @@
           "at": "2026-12-12T08:50:55.944Z",
           "status": "pending",
           "note": "The persona suite’s three-season realism guard passed, including continued inbound activity within its trade-frequency boundaries. The inbound suite independently passed all 12 tests after isolating offer expiry from the transaction deadline fixture. Multi-seed market and scout calibration remain pending."
+        },
+        {
+          "at": "2026-12-12T10:08:56.399Z",
+          "status": "pending",
+          "note": "Scouting now compares the public estimate with the club report, shows the last filed week, and prices the next interview or medical read using runtime thresholds. The draft projection carries the controlled club grade without exposing true prospect ratings. A shared runtime fixture proved the read survives lock and reload. Chromium verified a 20-point interview, a 15-point next visit, and a mobile draft shortlist showing both grades. The full rival and release calibration remain pending."
         }
       ],
       "dependencies": [
@@ -1258,5 +1263,5 @@
     "premiseDigest": "b9101af93e8f8c8da280f14ecf99b0deb22f112c032306f9c72cc3a9484d8f2e",
     "implementationDirty": []
   },
-  "executionUpdatedAt": "2026-12-12T09:49:46.399Z"
+  "executionUpdatedAt": "2026-12-12T10:08:56.399Z"
 }

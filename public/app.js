@@ -349,8 +349,8 @@ const {
   "queueTradePlayer", "renderTradeWorkspace", "renderCapCasualtyPanel", "renderCapProjectionPanel",
   "openAgentModal", "closeAgentModal", "submitAgentOffer", "applyCounterPrefill"
 ]);
-const { renderDraft, renderScouting, renderCombineResults, showDraftPickReveal } = loadedIslandActions(
-  "draft", ["renderDraft", "renderScouting", "renderCombineResults", "showDraftPickReveal"]
+const { renderDraft, renderScouting, renderScoutingSpotlight, renderCombineResults, showDraftPickReveal } = loadedIslandActions(
+  "draft", ["renderDraft", "renderScouting", "renderScoutingSpotlight", "renderCombineResults", "showDraftPickReveal"]
 );
 const { updateStatsControls, applyStatsSort, renderCompareSearchResults } = loadedIslandActions(
   "stats", ["updateStatsControls", "applyStatsSort", "renderCompareSearchResults"]
@@ -1418,20 +1418,27 @@ function bindEvents() {
       await loadScouting();
     }, "Locking board...")
   );
-  document.getElementById("scoutingTable").addEventListener("click", (event) => {
+  document.getElementById("scoutingFocusSelect").addEventListener("change", () => renderScoutingSpotlight());
+  document.getElementById("scoutingTab").addEventListener("click", (event) => {
     const scoutButton = event.target.closest("button[data-scout-player-id]");
     if (scoutButton) {
+      const wasFocused = scoutButton === document.activeElement;
       runAction(async () => {
         await api("/api/scouting/allocate", {
           method: "POST",
           body: {
             teamId: state.dashboard?.controlledTeamId,
             playerId: scoutButton.dataset.scoutPlayerId,
-            points: Number(document.getElementById("scoutPointsInput").value || 10)
+            points: Number(scoutButton.dataset.scoutSpend || document.getElementById("scoutPointsInput").value || 10)
           }
         });
         await loadScouting();
-      }, "Scouting prospect...");
+      }, "Scouting prospect...", { key: "scout-visit", controls: ["scoutSpotlightBtn", "scoutingFocusSelect", "scoutPointsInput"] }).then(() => {
+        if (!wasFocused || document.activeElement !== document.body || state.activeTab !== "scoutingTab") return;
+        const replacement = [...document.querySelectorAll("#scoutingTab button[data-scout-player-id]")]
+          .find((button) => button.id === scoutButton.id && button.dataset.scoutPlayerId === scoutButton.dataset.scoutPlayerId);
+        (replacement || document.getElementById("scoutingFocusSelect"))?.focus();
+      });
       return;
     }
 

@@ -455,6 +455,11 @@ button.warn {
 .decision-facts dt { font-size: .8em; font-weight: 600; }
 .decision-facts dd { margin: .18rem 0 0; overflow-wrap: anywhere; }
 .control-spotlight-grid > .decision-facts { grid-column: 1 / -1; margin: 0; }
+.scouting-focus { display: grid; gap: .35rem; margin-block: .65rem; }
+.scouting-focus select { width: 100%; }
+.scouting-visit { margin-top: .65rem; }
+.scouting-visit p { margin-block: .4rem .6rem; }
+.scouting-intel-notes { padding-left: 1.25rem; }
 .draft-target-card button { min-height: 44px; }
 #franchiseArchitecture { min-height: 205px; }
 #trophyRoadPanel { min-height: 201px; }

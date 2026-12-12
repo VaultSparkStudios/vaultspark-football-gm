@@ -1,8 +1,9 @@
 import { state, api } from "./appState.js";
-import { decoratePlayerColumnFromRows, escapeHtml, formatHeight, renderPulseChips, renderTable, setElementTone, setMetricCardValue, teamByCode, teamCode, teamName } from "./appCore.js";
-import { getProspectNarrative, getScoutingRevealTier } from "./prospectNarratives.js";
+import { decoratePlayerColumnFromRows, escapeHtml, formatHeight, renderPulseChips, renderTable, setElementTone, setMetricCardValue, setSelectOptions, teamCode, teamName } from "./appCore.js";
+import { getProspectNarrative } from "./prospectNarratives.js";
 import { observeBackgroundTask } from "./clientDiagnostics.js";
 import { renderDecisionFacts } from "./decisionFacts.js";
+import { lastFiledScoutingReport, nextScoutingVisit, scoutingGrades } from "./scoutingEvidence.js";
 
 const MEDICAL_LABELS = { clean: "Medical: clean", monitor: "Medical: monitor", "red-flag": "Medical: RED FLAG" };
 const MAKEUP_LABELS = { positive: "Makeup: positive", neutral: "Makeup: neutral", concern: "Makeup: concern" };
@@ -86,6 +87,7 @@ export function buildDraftPressureModel({ draft = null, scoutingBoard = [], rost
         value,
         story: narrative.backstory,
         pressureTrait: narrative.pressureTrait,
+        grades: scoutingGrades(prospect.scouting?.scoutedOverall, prospect.scouting?.clubOverall),
         measurables: [
           Number.isFinite(Number(prospect.workout?.forty)) ? `${Number(prospect.workout.forty).toFixed(2)} forty` : null,
           Number.isFinite(Number(prospect.measurements?.wingspanInches)) ? `${Number(prospect.measurements.wingspanInches).toFixed(1)}″ wingspan` : null,
@@ -185,7 +187,8 @@ export function renderDraft() {
     forty: Number.isFinite(Number(prospect.workout?.forty)) ? Number(prospect.workout.forty).toFixed(2) : "-",
     // S108 — the scout's read, not the answer key. True OVR/POT stay with the
     // engine; the board sells the reveal and this table no longer undercuts it.
-    scoutOvr: prospect.scouting?.scoutedOverall ?? "-",
+    publicOvr: prospect.scouting?.scoutedOverall ?? "-",
+    clubOvr: prospect.scouting?.clubOverall ?? "-",
     scoutPot: prospect.scouting?.scoutedPotential ?? "-",
     // S137: how sure the room is. The potential read is within this many points.
     scoutRead: prospect.scouting?.scoutSplit ? `${prospect.scouting.scoutSplit.label.replace("Scouts ", "")} ±${prospect.scouting.scoutSplit.band}` : "-",
@@ -232,7 +235,7 @@ export function renderDraftWarRoom() {
         <div class="draft-target-card">
           <strong>${escapeHtml(target.player || target.id)}</strong>
           <div>${escapeHtml(target.pos)}${target.board || target.needGap < 0 ? ` · ${escapeHtml(target.label)}` : ""}</div>
-          ${renderDecisionFacts([["Scout rank", target.rank], ["Risk of waiting", target.stealRisk]])}
+          ${renderDecisionFacts([["Public grade", target.grades.publicOverall ?? "—"], ["Club report", target.grades.clubOverall ?? "—"], ["Scout rank", target.rank], ["Board urgency", target.stealRisk]])}
           ${target.measurables ? `<div class="draft-target-measurables small">${escapeHtml(target.measurables)}</div>` : ""}
           <div class="draft-target-story">${escapeHtml(target.story || "The room has no background read yet.")}</div>
           ${model.isUserPick ? `<button type="button" data-draft-select-id="${escapeHtml(target.id)}">Select ${escapeHtml(target.player || target.id)}</button>` : ""}
@@ -246,8 +249,11 @@ export function renderDraftWarRoom() {
 
 export function renderScouting() {
   const scouting = state.scouting;
-  if (!scouting) {
+  const focus = document.getElementById("scoutingFocusSelect");
+  if (!scouting?.active && !scouting?.prospects?.length) {
     state.scoutingBoardDraft = [];
+    setSelectOptions("scoutingFocusSelect", [{ value: "", label: "No draft class loaded" }]);
+    if (focus) focus.disabled = true;
     document.getElementById("scoutingPointsText").textContent = "Points: 0";
     document.getElementById("scoutingLockText").textContent = "Board: Unlocked";
     document.getElementById("scoutingBoardText").textContent = "Board: 0 / 20";
@@ -257,14 +263,13 @@ export function renderScouting() {
     setMetricCardValue("scoutingPointsCard", "-", "accent");
     setMetricCardValue("scoutingBoardCard", "-", "accent");
     setMetricCardValue("scoutingLockCard", "-", "warning");
-    setMetricCardValue("scoutingTopProspectCard", "-", "accent");
     const scoutingSpotlight = document.getElementById("scoutingSpotlight");
     if (scoutingSpotlight) {
-      scoutingSpotlight.innerHTML = `<div class="small">Load the board to surface confidence, scheme fit, and board pressure.</div>`;
+      scoutingSpotlight.innerHTML = `<div class="small">Load the board to compare the public grade and your club's report.</div>`;
     }
     renderPulseChips("scoutingPulseBar", [], "Scouting signals will appear here");
     const insight = document.getElementById("scoutingInsightText");
-    if (insight) insight.textContent = "Load the board to surface fit, confidence, and weekly scouting guidance.";
+    if (insight) insight.textContent = "Use the table to scout prospects and build a top-20 board.";
     renderTable("scoutingTable", []);
     renderTable("scoutingReportTable", []);
     return;
@@ -293,15 +298,13 @@ export function renderScouting() {
     rank: prospect.rank,
     projRnd: prospect.projectedRound,
     forty: prospect.combine40,
-    scoutOvr: prospect.scoutedOverall ?? "-",
-    baseline: prospect.baselineScout ?? "-",
+    publicOvr: prospect.baselineScout ?? "-",
+    clubOvr: prospect.scoutedOverall ?? "-",
     fit: prospect.fitLabel ? `${prospect.fitLabel} (${prospect.schemeFit ?? "-"})` : prospect.schemeFit ?? "-",
-    reveal: `${getScoutingRevealTier(prospect).label} (${getScoutingRevealTier(prospect).range})`,
-    confidence: `${prospect.confidence ?? 0}%`,
+    coverage: Number.isFinite(prospect.confidence) ? `${prospect.confidence}/100` : "-",
     intel: formatScoutingFlags(prospect.flags),
-    story: getProspectNarrative(prospect).flag,
     board: state.scoutingBoardDraft.indexOf(prospect.playerId) >= 0 ? state.scoutingBoardDraft.indexOf(prospect.playerId) + 1 : "-",
-    action: scouting.locked ? "Locked" : "Scout / Board"
+    action: "Scout / Board"
   }));
   renderTable("scoutingTable", rows);
   decoratePlayerColumnFromRows("scoutingTable", rows, { idKeys: ["playerId"] });
@@ -311,11 +314,7 @@ export function renderScouting() {
     const cell = tr.lastElementChild;
     if (!prospect || !cell) return;
     const onBoard = state.scoutingBoardDraft.includes(prospect.playerId);
-    if (scouting.locked) {
-      cell.textContent = "Locked";
-      return;
-    }
-    const boardButtons = onBoard
+    const boardButtons = scouting.locked ? [] : onBoard
       ? [
           `<button data-board-move="up" data-player-id="${escapeHtml(prospect.playerId)}">Up</button>`,
           `<button data-board-move="down" data-player-id="${escapeHtml(prospect.playerId)}">Down</button>`,
@@ -339,7 +338,7 @@ export function renderScouting() {
         pos: evaluation.pos,
         revealed: evaluation.revealed,
         delta: evaluation.delta,
-        confidence: `${evaluation.confidence ?? 0}%`,
+        coverage: Number.isFinite(evaluation.confidence) ? `${evaluation.confidence}/100` : "-",
         points: evaluation.pointsSpent
       }))
     )
@@ -348,86 +347,58 @@ export function renderScouting() {
   decoratePlayerColumnFromRows("scoutingReportTable", reportRows, { idKeys: ["playerId"] });
   const insight = document.getElementById("scoutingInsightText");
   if (insight) {
-    const featuredId = state.scoutingBoardDraft[0];
-    const featured = (scouting.prospects || []).find((prospect) => prospect.playerId === featuredId) || scouting.prospects?.[0] || null;
-    const latestReport = scouting.weeklyReports?.[0]?.evaluations?.[0] || null;
-    const lines = [];
-    if (featured) {
-      lines.push(
-        `Top board fit: ${featured.player} (${featured.pos}) is ${featured.fitLabel || "neutral"} for this scheme at ${featured.schemeFit ?? "-"} with ${featured.confidence ?? 0}% confidence.`
-      );
-    }
-    if (latestReport) {
-      lines.push(
-        `Latest report: ${latestReport.player} changed by ${latestReport.delta >= 0 ? "+" : ""}${latestReport.delta || 0} OVR with ${latestReport.confidence ?? 0}% confidence.`
-      );
-    }
-    lines.push(scouting.locked ? "Board is locked; scouting now only updates the live report." : `Board room remaining: ${Math.max(0, 20 - state.scoutingBoardDraft.length)} slots.`);
-    insight.textContent = lines.join(" ");
+    const boardLead = state.scoutingBoardDraft[0] || scouting.prospects?.[0]?.playerId;
+    const options = rows.map((prospect) => ({ value: prospect.playerId, label: `${prospect.player} (${prospect.pos})` }));
+    setSelectOptions("scoutingFocusSelect", options, availableSet.has(focus?.value) ? focus.value : boardLead);
+    if (focus) focus.disabled = options.length === 0;
+    insight.textContent = scouting.locked ? "Scouting updates reports while the board order stays locked." : "Add prospects to build your draft board.";
     setMetricCardValue("scoutingPointsCard", String(scouting.points || 0), (scouting.points || 0) > 0 ? "positive" : "warning");
     setMetricCardValue("scoutingBoardCard", `${state.scoutingBoardDraft.length} / 20`, state.scoutingBoardDraft.length >= 20 ? "warning" : "accent");
     setMetricCardValue("scoutingLockCard", scouting.locked ? "Locked" : "Open", scouting.locked ? "warning" : "positive");
-    setMetricCardValue("scoutingTopProspectCard", featured ? featured.player : "-", featured ? "accent" : null);
-    renderScoutingSpotlight(featured, latestReport);
+    renderScoutingSpotlight();
   }
 }
 
-export function renderScoutingSpotlight(featured = null, latestReport = null) {
+export function renderScoutingSpotlight() {
   const spotlight = document.getElementById("scoutingSpotlight");
   if (!spotlight) return;
-  const teamId = state.dashboard?.controlledTeamId || null;
-  const team = teamByCode(teamId) || null;
-  const scouting = state.scouting || {};
-  const fitText = featured?.fitLabel ? `${featured.fitLabel} (${featured.schemeFit ?? "-"})` : "No fit read yet";
-  const revealTier = featured ? getScoutingRevealTier(featured) : null;
-  const narrative = featured ? getProspectNarrative(featured) : null;
-  const reportText = latestReport
-    ? `${latestReport.player} ${latestReport.delta >= 0 ? "+" : ""}${latestReport.delta || 0} OVR | ${latestReport.confidence ?? 0}% confidence`
-    : "No weekly report yet";
+  const scouting = state.scouting;
+  const selectedId = document.getElementById("scoutingFocusSelect")?.value;
+  const featured = scouting?.prospects?.find((prospect) => prospect.playerId === selectedId);
+  if (!featured) {
+    spotlight.innerHTML = `<p class="small">Prospect reports will appear when the next draft class is available.</p>`;
+    return;
+  }
+  const { publicOverall, clubOverall, difference } = scoutingGrades(featured.baselineScout, featured.scoutedOverall);
+  const report = lastFiledScoutingReport(scouting.weeklyReports, featured.playerId);
+  const visit = nextScoutingVisit(featured, scouting);
+  const differenceLabel = difference === null ? "No comparison yet" : difference === 0 ? "Same grade" : `${difference > 0 ? "+" : ""}${difference} OVR`;
+  const visitDetail = visit.spend === 0 ? "Earn more scouting points to file another report."
+    : visit.milestone && visit.spend >= visit.required ? `Unlock the ${visit.milestone} and update the club report.`
+      : visit.milestone ? `Put ${visit.spend} points toward the ${visit.milestone}. It needs ${visit.required} more.`
+        : "File another club report before setting the draft board.";
+  const notes = [featured.flags?.makeup?.note, featured.flags?.medical?.note].filter(Boolean);
 
   spotlight.innerHTML = `
-    <div class="overview-team-mark">
-      <div class="overview-team-label">${escapeHtml(team?.name || teamId || "Scouting")}</div>
-      <div class="overview-team-meta">
-        ${escapeHtml(team?.abbrev || teamId || "-")} | ${escapeHtml(scouting.locked ? "Board locked for draft prep" : "Board open for weekly allocation")}
-      </div>
+    ${renderDecisionFacts([
+      ["Public grade", publicOverall ?? "—"], ["Club report", clubOverall ?? "Awaiting report"], ["Grade difference", differenceLabel],
+      ["Staff coverage", Number.isFinite(featured.confidence) ? `${featured.confidence}/100` : "—"],
+      ["Points invested", featured.pointsSpent ?? 0], ["Last filed report", report ? `${report.year} · Week ${report.week}` : "—"]
+    ])}
+    <div class="control-spotlight-card scouting-visit">
+      <strong>Next visit</strong>
+      <p class="small">${escapeHtml(visitDetail)}</p>
+      ${visit.spend > 0 ? `<button id="scoutSpotlightBtn" type="button" data-scout-player-id="${escapeHtml(featured.playerId)}" data-scout-spend="${visit.spend}">Spend ${visit.spend} scouting point${visit.spend === 1 ? "" : "s"}</button>` : ""}
     </div>
-    <div class="control-spotlight-grid">
-      <div class="control-spotlight-card">
-        <strong>Top Board Target</strong>
-        <div>${escapeHtml(featured ? `${featured.player} (${featured.pos})` : "No target selected")}</div>
-        <div class="small">${escapeHtml(featured ? `Projected Round ${featured.projectedRound || "-"} | ${fitText} | ${revealTier.label} ${revealTier.range}` : "Build a board to surface your best team-fit targets.")}</div>
-        ${narrative ? `<div class="prospect-origin-note">${escapeHtml(narrative.origin)}</div>` : ""}
-      </div>
-      <div class="control-spotlight-card">
-        <strong>Weekly Read</strong>
-        <div>${escapeHtml(reportText)}</div>
-        <div class="small">${escapeHtml(featured ? `Combine ${featured.combine40 || "-"} | Scout OVR ${featured.scoutedOverall ?? "-"} | Staff flag: ${narrative.flag}` : "Scouting reports update after spending points or advancing weeks.")}</div>
-      </div>
-      <div class="control-spotlight-card">
-        <strong>Room Pressure</strong>
-        <div>${escapeHtml(`${Math.max(0, 20 - state.scoutingBoardDraft.length)} slots left`)}</div>
-        <div class="small">${escapeHtml(`${scouting.points || 0} weekly points | ${scouting.locked ? "Locked board" : "Board can still move"}`)}</div>
-      </div>
-      <div class="control-spotlight-card">
-        <strong>Deep Dive Intel</strong>
-        <div>${escapeHtml(formatScoutingFlags(featured?.flags))}</div>
-        <div class="small">${escapeHtml(
-          featured?.flags?.makeup?.note || featured?.flags?.medical?.note ||
-          "Interview reads unlock at 20 invested points; medical reads unlock at 35."
-        )}</div>
-      </div>
-    </div>
+    ${notes.length ? `<ul class="scouting-intel-notes">${notes.map((note) => `<li>${escapeHtml(note)}</li>`).join("")}</ul>` : ""}
   `;
 
   renderPulseChips(
     "scoutingPulseBar",
     [
-      featured?.fitLabel ? `Fit ${featured.fitLabel}` : null,
-      featured?.confidence != null ? `Confidence ${featured.confidence}%` : null,
-      latestReport ? `Latest delta ${latestReport.delta >= 0 ? "+" : ""}${latestReport.delta || 0}` : null,
-      scouting.locked ? "Board locked" : "Board open",
-      `${Math.max(0, 20 - state.scoutingBoardDraft.length)} slots left`
+      featured.fitLabel ? `Scheme fit ${featured.fitLabel}` : null,
+      featured.projectedRound ? `Projected round ${featured.projectedRound}` : null,
+      notes.length ? formatScoutingFlags(featured.flags) : null
     ],
     "Scouting signals will appear here"
   );

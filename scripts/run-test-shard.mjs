@@ -375,6 +375,7 @@ export const SHARDS = {
     "test/new-systems.test.js",
     "test/player-agent-negotiation.test.js",
     "test/scouting-skill-reveal.test.js",
+    "test/scouting-decision-evidence.test.js",
     "test/session-actions.test.js",
     "test/snap-allocation.test.js",
     "test/session20-features.test.js",

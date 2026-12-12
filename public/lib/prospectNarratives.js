@@ -47,7 +47,6 @@ const FLAGS = {
 export function narrativeSeed(value = "") {
   return String(value).split("").reduce((sum, char) => ((sum << 5) - sum + char.charCodeAt(0)) | 0, 0);
 }
-
 export function getProspectNarrative(prospect = {}) {
   const id = prospect.playerId || prospect.id || prospect.name || prospect.player || "prospect";
   const seed = Math.abs(narrativeSeed(id));
@@ -73,12 +72,4 @@ export function getProspectNarrative(prospect = {}) {
     risk,
     line: `${backstory} Staff flag: ${flag}. ${risk}`
   };
-}
-
-export function getScoutingRevealTier(prospect = {}) {
-  const confidence = Number(prospect.confidence ?? prospect.scoutingConfidence ?? 0);
-  if (confidence >= 82) return { label: "Full reveal", className: "scout-reveal-elite", range: "±1 OVR" };
-  if (confidence >= 64) return { label: "Strong read", className: "scout-reveal-strong", range: "±3 OVR" };
-  if (confidence >= 38) return { label: "Partial read", className: "scout-reveal-partial", range: "±6 OVR" };
-  return { label: "Blind spot", className: "scout-reveal-blind", range: "??" };
 }

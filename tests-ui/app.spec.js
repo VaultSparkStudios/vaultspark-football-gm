@@ -628,6 +628,17 @@ test("scouting lock persists across save and load", async ({ page }) => {
   await page.click("#lockBoardBtn");
   await waitGameReady(page);
   await expect(page.locator("#scoutingLockText")).toContainText("Locked");
+  const focusSelect = page.getByLabel("Prospect to review");
+  await focusSelect.selectOption(idsToLock[0]);
+  await expect(page.locator("#scoutingSpotlight")).toContainText("Awaiting report");
+  const visit = page.getByRole("button", { name: "Spend 20 scouting points", exact: true });
+  await visit.focus();
+  await visit.press("Enter");
+  const scoutFact = (label) => page.locator("#scoutingSpotlight").getByText(label, { exact: true }).locator("xpath=following-sibling::dd");
+  await expect(scoutFact("Points invested")).toHaveText("20");
+  await expect(scoutFact("Last filed report")).toHaveText(/\d{4} · Week \d+/);
+  await expect(page.getByRole("button", { name: "Spend 15 scouting points", exact: true })).toBeFocused();
+  await expect(page.locator("#scoutingLockText")).toContainText("Locked");
 
   await page.click('[data-testid="tab-gm-profile"]');
   const slot = `pw-lock-${Date.now()}`;
@@ -648,6 +659,8 @@ test("scouting lock persists across save and load", async ({ page }) => {
   await waitGameReady(page);
   await expect(page.locator("#scoutingLockText")).toContainText("Locked");
   await expect(page.locator("#scoutingBoardText")).toContainText(`Board: ${idsToLock.length} / 20`);
+  await page.getByLabel("Prospect to review").selectOption(idsToLock[0]);
+  await expect(scoutFact("Points invested")).toHaveText("20");
 });
 
 test("contract controls retain their action while player name links open the selected dossier", async ({ page }) => {
@@ -679,7 +692,7 @@ test("a mobile draft shortlist stages a choice and focuses the existing draft ac
     ok: true,
     draft: {
       currentPick: 1, totalPicks: 224, order: ["BUF"], selections: [],
-      available: [{ id: "shortlist-test", name: "Field Tilt", position: "WR", scouting: { rank: 12, projectedRound: 1 } }]
+      available: [{ id: "shortlist-test", name: "Field Tilt", position: "WR", scouting: { rank: 12, projectedRound: 1, scoutedOverall: 77, clubOverall: 81 } }]
     }
   } }));
   await page.setViewportSize({ width: 390, height: 844 });
@@ -689,7 +702,9 @@ test("a mobile draft shortlist stages a choice and focuses the existing draft ac
   await page.getByTestId("tab-draft").click();
   await page.evaluate(async () => (await import("/lib/gameFlow.js")).loadDraftState());
   const shortlist = page.locator("#draftWarRoomPanel");
-  await expect(shortlist.locator(".decision-facts dt")).toHaveText(["Scout rank", "Risk of waiting"]);
+  await expect(shortlist.locator(".decision-facts dt")).toHaveText(["Public grade", "Club report", "Scout rank", "Board urgency"]);
+  await expect(shortlist.locator(".decision-facts dd").first()).toHaveText("77");
+  await expect(shortlist.locator(".decision-facts dd").nth(1)).toHaveText("81");
   const select = shortlist.getByRole("button", { name: "Select Field Tilt" });
   await select.focus();
   await page.keyboard.press("Enter");
