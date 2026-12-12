@@ -10,7 +10,7 @@ import { assertApiContractParity } from "./check-api-contract-parity.mjs";
 import { assertPublicFooterContract } from "./lib/public-footer.mjs";
 import { assertPublicTruth, engineModuleCount } from "./check-public-truth.mjs";
 import { emitEdgeSecurityPolicy } from "./lib/edge-security-policy.mjs";
-import { emitServiceWorker, SW_REGISTRATION_SNIPPET } from "./lib/service-worker.mjs";
+import { emitServiceWorker, OFFLINE_SHELLS, SW_REGISTRATION_SNIPPET } from "./lib/service-worker.mjs";
 import { compactArtifactFingerprint, fingerprintArtifactDirectory } from "./lib/artifact-fingerprint.mjs";
 import { staticGraphFor } from "./check-browser-boot-budget.mjs";
 import { replaceSimulationAnchor, SIMULATION_ANCHOR_START } from "./lib/simulation-methodology.mjs";
@@ -408,7 +408,7 @@ function injectHtmlDefaults(html, pagePath) {
   // Precache service worker (S62): registered only in built app shells, never
   // in dev public/. Mount-relative scope; the edge policy hashes this inline
   // snippet like every other.
-  if (["./", "index.html", "game.html"].includes(pagePath) && !next.includes("navigator.serviceWorker.register")) {
+  if ((pagePath === "./" || OFFLINE_SHELLS.includes(pagePath)) && !next.includes("navigator.serviceWorker.register")) {
     next = next.replace("</body>", `${SW_REGISTRATION_SNIPPET}\n</body>`);
   }
   return next;

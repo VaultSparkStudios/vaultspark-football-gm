@@ -33,7 +33,7 @@ export const PRECACHE_EXCLUDES = Object.freeze([
 // .woff2: the game shell renders in the self-hosted faces, so an offline boot
 // needs them the same way it needs the stylesheet.
 const PRECACHE_EXTENSIONS = new Set([".js", ".css", ".json", ".svg", ".png", ".ico", ".webmanifest", ".txt", ".woff2"]);
-const OFFLINE_SHELLS = new Set(["index.html", "game.html"]);
+export const OFFLINE_SHELLS = Object.freeze(["index.html", "game.html", "challenges.html"]);
 
 export function shouldPrecache(relativePath) {
   const normalized = relativePath.replace(/\\/g, "/");
@@ -48,7 +48,7 @@ export function shouldPrecache(relativePath) {
   if (normalized === "images/cover.png" || normalized.startsWith("images/screens/")) return false;
   // Per-page share cards are read by link-preview crawlers only.
   if (normalized.startsWith("og/")) return false;
-  return OFFLINE_SHELLS.has(normalized) || PRECACHE_EXTENSIONS.has(path.extname(normalized).toLowerCase());
+  return OFFLINE_SHELLS.includes(normalized) || PRECACHE_EXTENSIONS.has(path.extname(normalized).toLowerCase());
 }
 
 async function walkFiles(rootDir, current = rootDir, results = []) {
@@ -98,14 +98,15 @@ const CACHE_NAME = "vsfgm-precache-${version}";
 const PRECACHE_URLS = ${JSON.stringify(urls)};
 const RUNTIME_NAME = CACHE_NAME.replace("vsfgm-precache-", "vsfgm-runtime-");
 const SCOPE = new URL(self.registration.scope);
+const OFFLINE_SHELLS = ${JSON.stringify(OFFLINE_SHELLS)};
 const NETWORK_ONLY = [/^api(?:\\/|$)/, /^community\\/v1(?:\\/|$)/, /_health$/, /deploy-manifest\\.json$/, /edge-policy-receipt\\.json$/];
 
 function offlineShell(url) {
   if (url.origin !== SCOPE.origin || !url.pathname.startsWith(SCOPE.pathname)) return null;
   const document = url.pathname.slice(SCOPE.pathname.length);
-  if (document === "" || document === "index.html") return new URL("index.html", SCOPE);
-  if (document === "game" || document === "game.html") return new URL("game.html", SCOPE);
-  return null;
+  if (document === "") return new URL("index.html", SCOPE);
+  const shell = OFFLINE_SHELLS.find(file => document === file || (file !== "index.html" && document === file.slice(0, -5)));
+  return shell ? new URL(shell, SCOPE) : null;
 }
 
 async function offlineAppResponse(shell) {

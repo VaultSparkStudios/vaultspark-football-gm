@@ -43,6 +43,7 @@ test("evidence and freshness surfaces are never precached", () => {
   assert.equal(shouldPrecache("lib/gameFlow.js"), true);
   assert.equal(shouldPrecache("game.html"), true, "the exact game shell is available when the network is down");
   assert.equal(shouldPrecache("index.html"), true, "the exact landing shell can reopen a local league");
+  assert.equal(shouldPrecache("challenges.html"), true, "private challenge practice can reopen offline");
   assert.equal(shouldPrecache("contact.html"), false, "public information stays on the network");
   assert.equal(shouldPrecache("src/runtime/GameSession.js"), true);
   assert.equal(shouldPrecache("photo.bin"), false, "unknown binaries stay out of the manifest");
@@ -180,6 +181,24 @@ test("local runtime modules inside an api directory are cached while actual API 
   assert.equal((await read(asset)).text, "installed browser runtime");
   assert.equal(await read("/api/state"), undefined, "live API state is never cached");
   assert.equal(await read("/community/v1/snapshot"), undefined, "live community results are never cached");
+});
+
+test("the installed practice shell accepts both replay URLs and keeps live scores on the network", async () => {
+  let online = true;
+  const worker = workerHarness("practice-fixture", [{ url: "./challenges.html" }], async () => {
+    if (!online) throw new Error("offline");
+    return body("installed practice shell");
+  });
+  await worker.run("install");
+  online = false;
+  const request = (pathname, mode = "navigate") => worker.run("fetch", {
+    request: { method: "GET", mode, url: `https://example.test${pathname}` }
+  });
+  for (const route of ["/challenges", "/challenges.html"]) {
+    assert.equal((await request(`${route}?practice=deadline-practice-v1&rules=1.0&branch=buy`)).text, "installed practice shell");
+  }
+  assert.equal(await request("/challenges/unpublished"), undefined);
+  assert.equal(await request("/community/v1/weekly-challenge", "cors"), undefined);
 });
 
 test("a new build installs without taking over, and takes over only when asked", async () => {

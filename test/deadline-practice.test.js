@@ -3,6 +3,18 @@ import { test } from "node:test";
 import { createSession } from "../src/runtime/bootstrap.js";
 import { runDeadlinePractice } from "../src/runtime/deadlinePractice.js";
 import { createLocalApiRuntime } from "../src/app/api/localApiRuntime.js";
+import { compareToHolding, deadlineReplayUrl, readDeadlineReplay } from "../public/lib/deadlinePracticeContract.js";
+
+test("replay links preserve the fixed case, rule version and branch without carrying the current page's other data", () => {
+  const build = "abcd".repeat(10);
+  const link = new URL(deadlineReplayUrl("https://play.example/challenges?league=private&runtime=client#other", "counter", build));
+  assert.deepEqual([...link.searchParams.keys()], ["practice", "rules", "branch", "build"]);
+  assert.equal(link.hash, "#deadline-practice");
+  assert.deepEqual(readDeadlineReplay(link.href), { caseId: "deadline-practice-v1", criteriaVersion: "1.0", choice: "counter", revision: build });
+  link.searchParams.append("branch", "hold");
+  assert.equal(readDeadlineReplay(link.href), null);
+  assert.throws(() => deadlineReplayUrl(link.href, "advance", build), /Choose a deadline branch/);
+});
 
 test("deadline choices use real trade terms and seeded results in separate leagues", () => {
   const create = options => createSession(options);
@@ -29,6 +41,9 @@ test("deadline choices use real trade terms and seeded results in separate leagu
     keptSecondRoundPick: true, keptCapRoom: true
   });
   assert.deepEqual(hold.game, counter.game);
+  assert.deepEqual(compareToHolding(counter, hold), { capChange: 0, marginChange: 0 });
+  assert.equal(compareToHolding(buy, hold).capChange, briefing.capWithOffer - briefing.capBefore);
+  assert.equal(compareToHolding(hold, hold), null);
   assert.deepEqual(runDeadlinePractice(options => createSession(options), "buy").receipt, buy);
   assert.equal(runDeadlinePractice(create, "force-trade").ok, false);
 });

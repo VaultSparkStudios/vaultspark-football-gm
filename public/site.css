@@ -244,6 +244,8 @@
 .deadline-result-card { background: var(--card-grad); border: 1px solid var(--line); border-radius: .6rem; padding: .85rem; }
 .deadline-result-card h4 { margin: 0 0 .45rem; }
 .deadline-result-card ul { margin: .5rem 0 0; padding-inline-start: 1.15rem; }
+.deadline-actions { margin-block-start: 1rem; }
+#deadlineReplayLink { width: 100%; }
 .site-fact { display: grid; grid-template-columns: minmax(140px, 0.32fr) minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .site-fact:last-child { border-bottom: 0; }
 .site-fact dt { font-weight: 700; color: var(--ink); }

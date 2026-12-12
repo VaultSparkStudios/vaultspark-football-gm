@@ -1,13 +1,12 @@
+import { DEADLINE_PRACTICE_BRANCHES, DEADLINE_PRACTICE_CASE, DEADLINE_PRACTICE_CRITERIA } from "../../public/lib/deadlinePracticeContract.js";
+
 const SETUP = Object.freeze({ seed: 1442026, startYear: 2026, controlledTeamId: "BUF", mode: "drive" });
 const TARGET_ID = "P2026-KC-DL-82492164";
-const CASE_ID = "deadline-practice-v1";
-const CRITERIA_VERSION = "1.0";
-const CHOICES = new Set(["buy", "counter", "hold"]);
 const resultsByEngine = new WeakMap();
 
 /** A versioned, isolated exercise using the same trade authority and simulation as a franchise. */
 export function runDeadlinePractice(createSession, choice = null) {
-  if (choice !== null && !CHOICES.has(choice)) {
+  if (choice !== null && (typeof choice !== "string" || !Object.hasOwn(DEADLINE_PRACTICE_BRANCHES, choice))) {
     return { ok: false, error: "Choose Buy, Counter, or Hold." };
   }
   let cached = resultsByEngine.get(createSession);
@@ -41,8 +40,8 @@ function calculateDeadlinePractice(createSession, choice) {
   if (!offered.ok) return { ok: false, error: "The original offer no longer passes this engine version's trade rules." };
   const publicPlayer = player => ({ name: player.name, position: player.position, age: player.age, overall: player.overall });
   const briefing = {
-    caseId: CASE_ID,
-    criteriaVersion: CRITERIA_VERSION,
+    caseId: DEADLINE_PRACTICE_CASE,
+    criteriaVersion: DEADLINE_PRACTICE_CRITERIA,
     team: session.getTeamById(teamId).name,
     rival: session.getTeamById(target.teamId).name,
     player: publicPlayer(target),
@@ -82,7 +81,7 @@ function calculateDeadlinePractice(createSession, choice) {
   return {
     ok: true, briefing,
     receipt: {
-      id: `${CASE_ID}-${choice}`, choice, dealStatus, capAfterDecision, criteriaVersion: CRITERIA_VERSION,
+      id: `${DEADLINE_PRACTICE_CASE}-${choice}`, choice, dealStatus, capAfterDecision, criteriaVersion: DEADLINE_PRACTICE_CRITERIA,
       pick: { year: pick.year, round: pick.round, owner: pickOwner },
       objectives: {
         addedDefender,

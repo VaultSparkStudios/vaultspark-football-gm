@@ -25,6 +25,7 @@
         <div id="deadlinePracticeOffer" hidden>
           <h3 id="deadlinePracticeTeams" tabindex="-1"></h3>
           <p id="deadlinePracticeBriefing"></p>
+          <p id="deadlineReplayNotice" class="small" hidden></p>
           <div class="row" role="group" aria-label="Your trade decision">
             <button type="button" class="btn-primary" data-deadline-choice="buy"></button>
             <button type="button" data-deadline-choice="counter"></button>
@@ -34,6 +35,14 @@
             <h3 id="deadlineResultsHeading" tabindex="-1">Your comparison</h3>
             <p>Every branch starts from the same seed and plays one game. Compare the result and the resources left for later. These results stay in practice.</p>
             <div id="deadlinePracticeReceipts" class="deadline-result-grid"></div>
+            <div class="row deadline-actions">
+              <button type="button" id="runRemainingDeadlineBranches">Run the other branches</button>
+              <label for="deadlineShareChoice">Branch to share <select id="deadlineShareChoice"></select></label>
+              <button type="button" id="copyDeadlineReplayLink">Copy replay link</button>
+              <button type="button" id="downloadDeadlineReplayCard">Download replay card</button>
+            </div>
+            <p role="status" id="deadlineShareStatus"></p>
+            <label id="deadlineReplayFallback" hidden>Replay link <input id="deadlineReplayLink" type="url" readonly /></label>
           </section>
         </div>
       </section>
