@@ -33,6 +33,14 @@ async function makeLeague(runtime, { seed = 9001, advanceWeeks = 0 } = {}) {
   }
 }
 
+function advanceWithDecision(runtime, decision, choiceId) {
+  const { id, type, year, week, teamId, occurrenceKey } = decision;
+  return runtime.request("/api/advance-week", {
+    method: "POST",
+    body: { count: 1, gmDecisionChoice: { decisionId: id, choiceId, type, year, week, teamId, occurrenceKey } }
+  });
+}
+
 // ── /api/season-arcs ──────────────────────────────────────────────────────────
 
 test("GET /api/season-arcs returns arcs array at week 1", async () => {
@@ -96,7 +104,7 @@ test("GET /api/season-arcs arcs each have required fields", async () => {
 
 // ── /api/gm-decision ─────────────────────────────────────────────────────────
 
-test("GET /api/gm-decision returns empty array during preseason week 1", async () => {
+test("GET /api/gm-decision does not show the trade deadline when a league opens", async () => {
   const rt = makeRuntime();
   await makeLeague(rt, { seed: 9010 });
 
@@ -104,41 +112,42 @@ test("GET /api/gm-decision returns empty array during preseason week 1", async (
   assert.equal(res.status, 200);
   assert.equal(res.payload.ok, true);
   assert.ok(Array.isArray(res.payload.decisions));
-  // Preseason / week 1 — no trade deadline yet
   const tradeDeadline = res.payload.decisions.find((d) => d.type === "TRADE_DEADLINE");
-  assert.equal(tradeDeadline, undefined, "trade deadline must not fire before week 9");
+  assert.equal(tradeDeadline, undefined, "the trade deadline does not fire when a league opens");
 });
 
-test("GET /api/gm-decision returns TRADE_DEADLINE decision in week 10", async () => {
+test("GET /api/gm-decision shows the decision through the league trade deadline", async () => {
   const rt = makeRuntime();
-  await makeLeague(rt, { seed: 9011, advanceWeeks: 10 });
+  await makeLeague(rt, { seed: 9011, advanceWeeks: 8 });
 
   const session = rt.getSession();
-  // Only fires during regular-season phase; skip if we've advanced past it
-  if (session.phase !== "regular-season") return;
+  assert.equal(session.phase, "regular-season");
+  assert.equal(session.currentWeek, 9);
+  session.updateLeagueSettings({ tradeDeadlineWeek: 9 });
 
   const res = await rt.request("/api/gm-decision");
   assert.equal(res.status, 200);
 
   const tradeDecision = res.payload.decisions.find((d) => d.type === "TRADE_DEADLINE");
-  if (session.currentWeek >= 9 && session.currentWeek <= 11) {
-    assert.ok(tradeDecision, "TRADE_DEADLINE decision expected at weeks 9-11");
-    assert.ok(tradeDecision.prompt.includes("Week"));
-    assert.ok(Array.isArray(tradeDecision.options));
-    assert.equal(tradeDecision.options.length, 3);
-    const ids = tradeDecision.options.map((o) => o.id);
-    assert.ok(ids.includes("buy"));
-    assert.ok(ids.includes("sell"));
-    assert.ok(ids.includes("hold"));
-  }
+  assert.ok(tradeDecision, "trade deadline decision expected in the last open week");
+  assert.match(tradeDecision.prompt, /Week 9\b/);
+  assert.deepEqual(tradeDecision.options.map(({ id }) => id), ["buy", "sell", "hold"]);
+
+  const advance = await advanceWithDecision(rt, tradeDecision, "hold");
+  assert.equal(advance.status, 200, advance.payload.error);
+  assert.equal(rt.getSession().currentWeek, 10);
+  const closed = await rt.request("/api/gm-decision");
+  assert.equal(closed.status, 200);
+  assert.ok(closed.payload.decisions.every(({ type }) => type !== "TRADE_DEADLINE"), "the decision closes after Week 9");
 });
 
 test("GET /api/gm-decision each decision has required shape", async () => {
   const rt = makeRuntime();
-  await makeLeague(rt, { seed: 9012, advanceWeeks: 10 });
+  await makeLeague(rt, { seed: 9012, advanceWeeks: 8 });
 
   const res = await rt.request("/api/gm-decision");
   assert.equal(res.status, 200);
+  assert.ok(res.payload.decisions.length > 0);
   for (const d of res.payload.decisions) {
     assert.ok(d.id, "decision.id required");
     assert.ok(d.type, "decision.type required");
@@ -155,27 +164,12 @@ test("GET /api/gm-decision each decision has required shape", async () => {
 
 test("POST /api/advance-week applies a GM decision choice to state and ledgers", async () => {
   const rt = makeRuntime();
-  await makeLeague(rt, { seed: 9013, advanceWeeks: 10 });
+  await makeLeague(rt, { seed: 9013, advanceWeeks: 8 });
 
   const decisions = await rt.request("/api/gm-decision");
   const tradeDecision = decisions.payload.decisions.find((d) => d.id === "trade-deadline");
-  if (!tradeDecision) return;
-
-  const res = await rt.request("/api/advance-week", {
-    method: "POST",
-    body: {
-      count: 1,
-      gmDecisionChoice: {
-        decisionId: tradeDecision.id,
-        choiceId: "buy",
-        type: tradeDecision.type,
-        year: tradeDecision.year,
-        week: tradeDecision.week,
-        teamId: tradeDecision.teamId,
-        occurrenceKey: tradeDecision.occurrenceKey
-      }
-    }
-  });
+  assert.ok(tradeDecision, "trade deadline decision required for this advance");
+  const res = await advanceWithDecision(rt, tradeDecision, "buy");
 
   assert.equal(res.status, 200);
   assert.equal("committedSession" in res.payload, false);
