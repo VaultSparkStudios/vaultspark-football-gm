@@ -134,6 +134,7 @@ const basePath = normalizeBasePath(process.env.VITE_APP_BASE_PATH || "/");
 // valid at the origin root and under a GitHub Pages project path.
 const assetBasePath = "./";
 const canonicalBase = process.env.VITE_CANONICAL_URL || `https://playfranchisearchitect.com${basePath}`;
+const sourceRevision = String(process.env.SOURCE_REVISION || process.env.GITHUB_SHA || process.env.VERCEL_GIT_COMMIT_SHA || "local-worktree").trim();
 const ogImageUrl = process.env.VITE_OG_IMAGE_URL || `https://playfranchisearchitect.com${basePath}images/cover.png`;
 // One copy of the site ships. The paths it used to be copied under are served
 // as redirects (see emitRetiredRouteRedirects), so they are not mounts.
@@ -315,6 +316,9 @@ function injectHtmlDefaults(html, pagePath) {
   }
   if (!next.includes("<base ")) {
     next = next.replace("<head>", `<head>\n    <base href=\"${assetBasePath}\" />`);
+  }
+  if (["challenges.html", "game.html"].includes(pagePath) && /^[a-f0-9]{40}$/i.test(sourceRevision)) {
+    next = next.replace("</title>", `</title>\n    <meta name="vsfgm-source-revision" content="${sourceRevision}" />`);
   }
   if (next.includes('meta name="vsfgm-runtime-default"')) {
     next = next.replace(
@@ -674,9 +678,6 @@ async function measureBootPayload() {
 
 async function emitDeployEvidence(edgePolicy, artifactFingerprint) {
   const identity = JSON.parse(await fs.readFile(path.join(publicDir, "public-identity.json"), "utf8"));
-  const sourceRevision = String(
-    process.env.SOURCE_REVISION || process.env.GITHUB_SHA || process.env.VERCEL_GIT_COMMIT_SHA || "local-worktree"
-  ).trim();
   const generatedAt = new Date().toISOString();
   const deployManifest = {
     schemaVersion: "1.1",
@@ -757,9 +758,6 @@ async function main() {
   if (!builtVocabulary.ok) {
     throw new Error(`built public pages leak internal vocabulary:\n- ${builtVocabulary.problems.join("\n- ")}`);
   }
-  const sourceRevision = String(
-    process.env.SOURCE_REVISION || process.env.GITHUB_SHA || process.env.VERCEL_GIT_COMMIT_SHA || "local-worktree"
-  ).trim();
   const redirects = await emitRetiredRouteRedirects();
   console.log(`retired routes served as 301s: ${redirects}`);
   const sitemap = await stampSitemapLastmod();

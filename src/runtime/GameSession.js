@@ -1545,6 +1545,7 @@ function ensureLeagueRuntime(league) {
   if (!league.pendingDraft) league.pendingDraft = null;
   for (const prospect of league.pendingDraft?.available || []) ensurePlayerVisualIdentity(prospect);
   if (!Array.isArray(league.draftHistory)) league.draftHistory = [];
+  if (!Array.isArray(league.archivedDraftPicks)) league.archivedDraftPicks = [];
   if (!league.transactionLog) league.transactionLog = [];
   if (!Number.isFinite(league.transactionSeq)) league.transactionSeq = league.transactionLog.length;
   if (!league.scouting) league.scouting = { teams: {}, weeklyPoints: 12 };
@@ -6890,10 +6891,22 @@ export class GameSession {
         completed: true,
         selections: previousDraft.selections.map((selection) => ({ ...selection }))
       };
-      this.league.draftHistory = [
+      const completedDrafts = [
         receipt,
         ...this.league.draftHistory.filter((entry) => Number(entry.year) !== receipt.year)
-      ].slice(0, 12);
+      ];
+      this.league.draftHistory = completedDrafts.slice(0, 12);
+      for (const draft of completedDrafts.slice(12)) {
+        const selections = (draft.selections || [])
+          .filter((selection) => !selection.compensatory && selection.originalTeamId)
+          .map(({ originalTeamId, round, pick, teamId, playerId, player, pos }) =>
+            ({ originalTeamId, round, pick, teamId, playerId, player, pos }));
+        if (!selections.length) continue;
+        this.league.archivedDraftPicks = [
+          { year: draft.year, selections },
+          ...(this.league.archivedDraftPicks || []).filter((entry) => entry.year !== draft.year)
+        ];
+      }
     }
     if (Number(previousDraft?.year) === draftYear) {
       // Archive a completed board even when retaining the same-year class.
@@ -7299,6 +7312,7 @@ export class GameSession {
     if (!wanted.size) return outcomes;
     const drafts = [...(this.league.draftHistory || [])];
     if (this.league.pendingDraft && !drafts.some(draft => draft.year === this.league.pendingDraft.year)) drafts.push(this.league.pendingDraft);
+    drafts.push(...(this.league.archivedDraftPicks || []));
     for (const draft of drafts) {
       for (const selection of draft.selections || []) {
         if (selection.compensatory || !selection.originalTeamId) continue;
@@ -7306,6 +7320,7 @@ export class GameSession {
         if (!wanted.delete(pickId)) continue;
         outcomes.push({ pickId, year: draft.year, pick: selection.pick, teamId: selection.teamId, playerId: selection.playerId, player: selection.player, position: selection.pos });
       }
+      if (!wanted.size) break;
     }
     return outcomes;
   }

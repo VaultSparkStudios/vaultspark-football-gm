@@ -331,6 +331,11 @@
           "at": "2026-12-12T08:11:34.389Z",
           "status": "pending",
           "note": "Opening Contract leads with the scouting call, exposes editable club defaults, and has a single confirmation. Chromium verified phone viewport, local reload, keyboard dismissal focus and setup/resume behavior. Comparable player activation evidence remains pending."
+        },
+        {
+          "at": "2026-12-12T08:27:48.251Z",
+          "status": "pending",
+          "note": "Chromium confirmed the opening consent summary and Confirm Call both fit at 320×568 and 360×640. Selection survives redraw and reload, and the deferred flow restores keyboard focus. Paired player activation evidence remains pending."
         }
       ],
       "dependencies": [
@@ -520,6 +525,11 @@
           "at": "2026-12-12T08:11:34.417Z",
           "status": "pending",
           "note": "Feedback acknowledgements now carry a version-compatible note reference and link to known issues without widening the submitted fields. Transport tests pass. Live triage and consented player-funnel measurements remain pending."
+        },
+        {
+          "at": "2026-12-12T08:27:48.261Z",
+          "status": "pending",
+          "note": "Chromium confirmed the feedback form previews the technical context and can send an idea with the context object empty after consent is cleared. The displayed email fallback preserves the draft. Live triage and consented player-funnel measurements remain pending."
         }
       ],
       "dependencies": [
@@ -715,6 +725,11 @@
           "at": "2026-12-12T08:11:34.524Z",
           "status": "pending",
           "note": "Decision Archive links a traded pick to the real selection for standard and on-clock draft transactions, including after a snapshot restore. Legacy evidence remains sparse where lineage was not stored. A compact long-career archive and candidate-length migration proof are pending."
+        },
+        {
+          "at": "2026-12-12T08:27:48.269Z",
+          "status": "pending",
+          "note": "When a draft ages out of the twelve detailed seasons, compact pick ownership and selection records preserve traded-pick lookup. A snapshot round-trip recovered an aged-out pick without retaining ratings. The full 25-season storage benchmark is queued. Long-career archive paging and the career follow-through readout remain open."
         }
       ],
       "dependencies": [
@@ -785,6 +800,11 @@
           "at": "2026-12-12T08:11:34.532Z",
           "status": "pending",
           "note": "Challenges provides locally stored, build-scoped deadline branches and direct daily/weekly discovery. The guest Chromium flow exercised Buy, Hold, comparison and reload. Scenario content expansion, eligible scoring and full beta evidence remain pending."
+        },
+        {
+          "at": "2026-12-12T08:27:48.274Z",
+          "status": "pending",
+          "note": "Chromium verified that a known source revision restores deadline branches and an unidentified build still runs without build discovery or persistence. Versioned scoring and eligible-board evidence remain open."
         }
       ],
       "dependencies": [
@@ -848,6 +868,11 @@
           "at": "2026-12-12T08:11:34.542Z",
           "status": "pending",
           "note": "The copied Co-GM JSON uses compact serialization without losing schema data. The formatted download remains, and schema and semantic-equality tests pass. Proposal preview, accuracy review and exact browser network evidence remain pending."
+        },
+        {
+          "at": "2026-12-12T08:27:48.278Z",
+          "status": "pending",
+          "note": "A focused proposal request reuses the Desk decision and publishes its schema. Chromium rejected a stale proposal at a real Week 9 decision and required an ordinary option click to stage the valid suggestion. It blocked all off-origin traffic and observed only the existing snapshot and Census endpoints. Candidate offline play and expert-rubric evidence remain open."
         }
       ],
       "dependencies": [
@@ -1122,5 +1147,5 @@
     "premiseDigest": "b9101af93e8f8c8da280f14ecf99b0deb22f112c032306f9c72cc3a9484d8f2e",
     "implementationDirty": []
   },
-  "executionUpdatedAt": "2026-12-12T08:11:34.542Z"
+  "executionUpdatedAt": "2026-12-12T08:27:48.278Z"
 }

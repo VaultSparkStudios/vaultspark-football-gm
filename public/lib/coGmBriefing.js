@@ -156,6 +156,50 @@ export function serializeCoGmBriefingPacket(packet, { compact = false } = {}) {
   return JSON.stringify(packet, null, compact ? undefined : 2);
 }
 
+const PROPOSAL_VERSION = "1.0";
+const PROPOSAL_KIND = "co-gm-proposal";
+const PROPOSAL_FIELDS = ["schemaVersion", "kind", "context", "choiceId"];
+const CONTEXT_FIELDS = ["teamId", "year", "week", "phase", "decisionId", "occurrenceKey"];
+
+function proposalContext(packet) {
+  const { teamId, year, week, phase } = packet.authority;
+  const { action, decisionId, occurrenceKey } = packet.currentCommand;
+  if (action !== "choose-gm-decision" || !decisionId || !occurrenceKey || year === null || week === null) return null;
+  return { teamId, year, week, phase, decisionId, occurrenceKey };
+}
+
+function hasExactFields(value, fields) {
+  return isRecord(value) && Object.keys(value).length === fields.length &&
+    fields.every((field) => Object.hasOwn(value, field));
+}
+
+export function coGmProposalRequest(packet) {
+  const context = proposalContext(packet);
+  if (!context || !packet.currentCommand.choices.length) return null;
+  const { title, detail, reasonCode, choices } = packet.currentCommand;
+  const response = { schemaVersion: PROPOSAL_VERSION, kind: PROPOSAL_KIND, context, choiceId: "<replace with one choice id>" };
+  return `Recommend one choice for this football decision. Return only this JSON object with the selected choice id and unchanged context.\n${JSON.stringify(response)}\n${JSON.stringify({ title, detail, reasonCode, choices, pressure: packet.pressure })}`;
+}
+
+export function previewCoGmProposal(input, packet) {
+  if (typeof input !== "string" || input.length > 4096) throw new Error("Paste a proposal of up to 4,096 characters.");
+  let proposal;
+  try { proposal = JSON.parse(input); }
+  catch { throw new Error("Paste the proposal as plain JSON."); }
+  if (!hasExactFields(proposal, PROPOSAL_FIELDS) || !hasExactFields(proposal.context, CONTEXT_FIELDS) ||
+    proposal.schemaVersion !== PROPOSAL_VERSION || proposal.kind !== PROPOSAL_KIND ||
+    typeof proposal.choiceId !== "string") {
+    throw new Error("Use the current proposal format and its exact fields.");
+  }
+  const context = proposalContext(packet);
+  if (!context || CONTEXT_FIELDS.some((field) => context[field] !== proposal.context[field])) {
+    throw new Error("This proposal is for a different decision or week. Copy a fresh request.");
+  }
+  const choice = packet.currentCommand.choices.find((option) => option.id === proposal.choiceId);
+  if (!choice) throw new Error("The proposed choice is unavailable for this decision.");
+  return { context, choice };
+}
+
 export function coGmBriefingFilename(packet = {}) {
   const team = text(packet.authority?.teamId, "franchise").replace(/[^a-z0-9_-]+/gi, "-").toLowerCase();
   const year = packet.authority?.year ?? "year";

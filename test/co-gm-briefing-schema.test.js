@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { buildCoGmBriefingPacket, CO_GM_BRIEFING_SCHEMA_VERSION } from "../public/lib/coGmBriefing.js";
+import { buildCoGmBriefingPacket, CO_GM_BRIEFING_SCHEMA_VERSION, coGmProposalRequest, previewCoGmProposal } from "../public/lib/coGmBriefing.js";
 
 const schema = JSON.parse(readFileSync(new URL("../public/schemas/co-gm-briefing-1.0.schema.json", import.meta.url), "utf8"));
 const agents = JSON.parse(readFileSync(new URL("../public/agents.json", import.meta.url), "utf8"));
@@ -77,4 +77,33 @@ test("the schema, the module and the agent manifest name the same version", () =
   assert.equal(agents.liveStateContract.schemaVersion, CO_GM_BRIEFING_SCHEMA_VERSION);
   assert.equal(agents.liveStateContract.schema, schema.$id);
   assert.match(schema.$id, new RegExp(`co-gm-briefing-${CO_GM_BRIEFING_SCHEMA_VERSION.replace(".", "\\.")}\\.schema\\.json$`));
+});
+
+test("a proposal can preview only known choices from the exact Desk context", () => {
+  const proposalSchema = JSON.parse(readFileSync(new URL("../public/schemas/co-gm-proposal-1.0.schema.json", import.meta.url), "utf8"));
+  const packet = buildCoGmBriefingPacket({
+    dashboard: fullDashboard(),
+    pendingDecision: { id: "deadline", occurrenceKey: "franchise:deadline", year: 2028, week: 9,
+      options: [{ id: "hold", label: "Hold picks", effect: "Preserve draft capital" }] }
+  });
+  const request = coGmProposalRequest(packet);
+  const proposal = { ...JSON.parse(request.split("\n")[1]), choiceId: "hold" };
+  assert.equal(agents.liveStateContract.proposal.schema, proposalSchema.$id);
+  assert.deepEqual(violations(proposalSchema, proposal), []);
+  assert.deepEqual(previewCoGmProposal(JSON.stringify(proposal), packet).choice, packet.currentCommand.choices[0]);
+  assert.match(request, /"reasonCode":"gm-decision"/);
+  assert.equal(coGmProposalRequest(buildCoGmBriefingPacket()), null);
+  for (const invalid of [
+    { ...proposal, rationale: "<img src=x>" },
+    { ...proposal, choiceId: "release-entire-roster" },
+    { ...proposal, schemaVersion: "2.0" },
+    { ...proposal, context: { ...proposal.context, week: 8 } },
+    { ...proposal, context: { ...proposal.context, occurrenceKey: "another-franchise:deadline" } },
+    { ...proposal, context: { ...proposal.context, teamId: "MIA" } },
+    { ...proposal, context: { ...proposal.context, phase: "draft" } },
+    { ...proposal, context: { ...proposal.context, extra: null } }
+  ]) {
+    assert.throws(() => previewCoGmProposal(JSON.stringify(invalid), packet));
+  }
+  assert.throws(() => previewCoGmProposal("x".repeat(4097), packet), /4,096 characters/);
 });

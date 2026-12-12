@@ -226,7 +226,7 @@ test("feedback never reads or writes browser storage and never uses the Communit
 
 test("the form states exactly what is sent and turns a prompt's ratings into editable text", async () => {
   const { FEEDBACK_SENT_LINE, FEEDBACK_DISCUSS_URL, describePromptNote, feedbackFailureMessage } = await import("../public/lib/feedbackModal.js");
-  assert.match(FEEDBACK_SENT_LINE, /your message.*and: screen, season and week, app version, screen size and theme/);
+  assert.match(FEEDBACK_SENT_LINE, /your message.*technical details shown below if selected/);
   assert.doesNotMatch(FEEDBACK_SENT_LINE, /receipt|cohort|shard|canon/i);
   assert.match(FEEDBACK_DISCUSS_URL, /^https:\/\/github\.com\/.+\/discussions\//);
   assert.equal(

@@ -54,3 +54,14 @@ test("the deferred contract restores keyboard focus to its Desk action", async (
   await page.keyboard.press("Escape");
   await expect(declare).toBeFocused();
 });
+
+test("short mobile screens show the active defaults alongside Confirm Call", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto("/game.html?runtime=client");
+  await expect(page.getByRole("dialog", { name: "Make your first scouting call" })).toBeVisible();
+  for (const size of [{ width: 320, height: 568 }, { width: 360, height: 640 }]) {
+    await page.setViewportSize(size);
+    await expect(page.locator("#tutorialAppliedSetup")).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole("button", { name: "Confirm Call" })).toBeInViewport({ ratio: 1 });
+  }
+});

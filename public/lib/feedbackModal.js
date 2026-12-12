@@ -9,17 +9,18 @@
 import { state } from "./appState.js";
 import { escapeHtml } from "./appCore.js";
 import { openModal, closeModal } from "./modalManager.js";
-import { FEEDBACK_CATEGORIES, FEEDBACK_MESSAGE_LIMIT, cleanFeedbackMessage } from "./communityFeedbackContract.js";
+import { FEEDBACK_CATEGORIES, FEEDBACK_MESSAGE_LIMIT, cleanFeedbackMessage, normalizeFeedbackContext } from "./communityFeedbackContract.js";
 import { FEEDBACK_EMAIL, buildFeedbackContext, sendFeedback } from "./feedbackTransport.js";
 
 export const FEEDBACK_DISCUSS_URL = "https://github.com/VaultSparkStudios/vaultspark-football-gm/discussions/new?category=feedback";
-export const FEEDBACK_SENT_LINE = "Sent with your note: the kind of note, your message, your rating if you give one, and: screen, season and week, app version, screen size and theme. Nothing else. Your save and any names in it stay on this device.";
+export const FEEDBACK_SENT_LINE = "The team receives the kind of note, your message, your rating if you give one, and the technical details shown below if selected. Your save and any names in it stay on this device.";
 
 const CATEGORY_LABELS = Object.freeze({ bug: "Bug", idea: "Idea", confusing: "Confusing", praise: "Praise" });
 const RATING_LABELS = Object.freeze({ clarity: "Clarity", agency: "Agency", pace: "Pace", returnIntent: "Another session" });
+const CONTEXT_LABELS = Object.freeze({ build: "App version", screen: "Screen", season: "Season", week: "Week", viewport: "Screen size", theme: "Theme" });
 
 // An unsent note survives Cancel or Escape for as long as the page is open.
-let draft = { category: "bug", message: "", rating: null };
+let draft = { category: "bug", message: "", rating: null, includeContext: true };
 
 /** Turn a prompt's ratings and note into the text the player will see and can edit before sending. */
 export function describePromptNote({ note = "", ratings = {}, moment = "" } = {}) {
@@ -41,7 +42,9 @@ function pressedButtons(name, entries, selected) {
   return entries.map(([value, text]) => `<button type="button" class="btn${String(selected) === String(value) ? " btn-primary" : ""}" data-feedback-${name}="${escapeHtml(value)}" aria-pressed="${String(selected) === String(value)}">${escapeHtml(text)}</button>`).join("");
 }
 
-function formMarkup({ category, message }) {
+function formMarkup({ category, message, rating, includeContext }, context) {
+  const details = Object.entries(context).map(([key, value]) =>
+    `<li>${escapeHtml(CONTEXT_LABELS[key])} <strong>${escapeHtml(value)}</strong></li>`).join("");
   return `<form class="first-debrief-card" id="feedbackForm" novalidate>
     <div class="first-debrief-kicker">Feedback</div>
     <h2 id="feedbackModalTitle">Tell the Commissioner</h2>
@@ -55,9 +58,14 @@ function formMarkup({ category, message }) {
     </label>
     <div role="group" aria-labelledby="feedbackRatingLabel" class="first-debrief-note">
       <span id="feedbackRatingLabel">How is the game so far? 1 is poor, 5 is great (optional)</span>
-      <div class="row compact" style="flex-wrap:wrap;gap:8px">${pressedButtons("rating", [1, 2, 3, 4, 5].map((value) => [value, String(value)]), draft.rating)}</div>
+      <div class="row compact" style="flex-wrap:wrap;gap:8px">${pressedButtons("rating", [1, 2, 3, 4, 5].map((value) => [value, String(value)]), rating)}</div>
     </div>
     <p class="first-debrief-privacy" id="feedbackSentLine">${escapeHtml(FEEDBACK_SENT_LINE)}</p>
+    ${details ? `<details class="first-debrief-privacy">
+      <summary>Technical details</summary>
+      <label class="feedback-context-toggle"><input type="checkbox" id="feedbackIncludeContext"${includeContext ? " checked" : ""} /> Include the fields below</label>
+      <ul id="feedbackContextPreview">${details}</ul>
+    </details>` : ""}
     <p class="first-debrief-error" id="feedbackStatus" role="alert"></p>
     <div class="first-debrief-actions" id="feedbackFallback" style="display:none">
       <button type="button" class="btn" id="feedbackCopy">Copy message</button>
@@ -113,7 +121,11 @@ export function openFeedbackModal({ category = null, message = null, panel = nul
   overlay.setAttribute("role", "dialog");
   overlay.setAttribute("aria-modal", "true");
   overlay.setAttribute("aria-labelledby", "feedbackModalTitle");
-  overlay.innerHTML = formMarkup(draft);
+  const context = normalizeFeedbackContext(buildFeedbackContext({
+    dashboard: state.dashboard, activeTab: state.activeTab,
+    build: document.querySelector('meta[name="vsfgm-source-revision"]')?.content
+  }));
+  overlay.innerHTML = formMarkup(draft, context);
   document.body.append(overlay);
 
   const form = overlay.querySelector("#feedbackForm");
@@ -127,6 +139,10 @@ export function openFeedbackModal({ category = null, message = null, panel = nul
     closeModal(overlay);
     overlay.remove();
   };
+
+  overlay.querySelector("#feedbackIncludeContext")?.addEventListener("change", (event) => {
+    draft = { ...draft, includeContext: event.target.checked };
+  });
 
   overlay.addEventListener("click", (event) => {
     const choice = event.target.closest?.("[data-feedback-category], [data-feedback-rating]");
@@ -176,19 +192,19 @@ export function openFeedbackModal({ category = null, message = null, panel = nul
         category: draft.category,
         message,
         rating: draft.rating,
-        context: buildFeedbackContext({ dashboard: state.dashboard, activeTab: state.activeTab })
-      });
+        context: draft.includeContext ? context : {}
+      }, { build: () => null });
     } catch {
       result = { ok: false, reason: "unavailable" };
     }
     sending = false;
     if (!overlay.isConnected) {
       // Closed while sending: a sent note must not come back as a draft.
-      if (result?.ok) draft = { category: "bug", message: "", rating: null };
+      if (result?.ok) draft = { ...draft, category: "bug", message: "", rating: null };
       return;
     }
     if (result?.ok) {
-      draft = { category: "bug", message: "", rating: null };
+      draft = { ...draft, category: "bug", message: "", rating: null };
       panel?.querySelector?.('[data-context-action="dismiss"]')?.click();
       closeModal(overlay);
       overlay.innerHTML = thanksMarkup(result.reference);

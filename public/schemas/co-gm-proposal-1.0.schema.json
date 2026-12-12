@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://playfranchisearchitect.com/schemas/co-gm-proposal-1.0.schema.json",
+  "title": "Co-GM proposal",
+  "description": "A recommendation for one current Desk decision. Copy the context from the request and fill in exactly one available choice ID.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "kind", "context", "choiceId"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "kind": { "const": "co-gm-proposal" },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["teamId", "year", "week", "phase", "decisionId", "occurrenceKey"],
+      "properties": {
+        "teamId": { "type": "string" },
+        "year": { "type": "number" },
+        "week": { "type": "number" },
+        "phase": { "type": "string" },
+        "decisionId": { "type": "string" },
+        "occurrenceKey": { "type": "string" }
+      }
+    },
+    "choiceId": { "type": "string" }
+  }
+}

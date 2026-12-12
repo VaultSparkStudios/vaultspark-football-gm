@@ -202,6 +202,18 @@
                 <button id="coGmDownloadBtn" type="button" class="btn-sm">Download brief</button>
               </div>
               <p class="small muted">Paste this into any AI chat for a second opinion. It contains only your franchise summary: no save file, passwords, full ratings, personal details, or hidden simulation data. The game itself never calls an AI service.</p>
+              <details id="coGmProposal" hidden>
+                <summary>Review an assistant proposal</summary>
+                <p class="small">Copy the request, then paste the assistant's JSON reply to compare it with the live decision.</p>
+                <button id="coGmRequestBtn" type="button" class="btn-sm">Copy proposal request</button>
+                <label class="small" for="coGmProposalInput">Proposal JSON</label>
+                <textarea id="coGmProposalInput" rows="4" maxlength="4096" spellcheck="false"></textarea>
+                <div class="row compact">
+                  <button id="coGmPreviewBtn" type="button" class="btn-sm">Preview proposal</button>
+                  <button id="coGmReviewBtn" type="button" class="btn-sm" hidden>Open decision</button>
+                </div>
+                <p id="coGmProposalStatus" role="status" class="small"></p>
+              </details>
             </section>
           </details>
           </section>

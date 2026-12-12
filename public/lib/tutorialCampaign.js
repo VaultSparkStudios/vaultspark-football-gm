@@ -151,10 +151,12 @@ export function openingContractMarkup(selections = defaultOpeningSelections()) {
           ${group(identity)}
           ${group(pressure)}
         </details>
-        <p class="tutorial-group-body" id="tutorialAppliedSetup">${setupSummary(selections)}</p>
         <div class="tutorial-actions">
-          <button type="button" class="btn-ghost tutorial-skip" id="tutSkipBtn">Skip for now</button>
-          <button type="button" class="btn-primary tutorial-next" id="tutNextBtn" aria-describedby="tutorialAppliedSetup">Confirm Call</button>
+          <p class="tutorial-group-body" id="tutorialAppliedSetup">${setupSummary(selections)}</p>
+          <div class="tutorial-action-row">
+            <button type="button" class="btn-ghost tutorial-skip" id="tutSkipBtn">Skip for now</button>
+            <button type="button" class="btn-primary tutorial-next" id="tutNextBtn" aria-describedby="tutorialAppliedSetup">Confirm Call</button>
+          </div>
         </div>
       </div>`;
 }

@@ -368,21 +368,27 @@ export function closeFranchiseMomentModal() {
 let _pendingDecisionResolve = null;
 let _activeDecision = null;
 
-export async function checkAndShowGmDecision() {
+export async function checkAndShowGmDecision({ proposal } = {}) {
   const data = await api("/api/gm-decision");
-  if (!data?.decisions?.length) return { status: "none", decision: null, choice: null };
-  const decision = data.decisions[0];
+  const decision = data?.decisions?.[0];
+  if (proposal && (!decision || decision.occurrenceKey !== proposal.context.occurrenceKey ||
+    decision.year !== proposal.context.year || decision.week !== proposal.context.week ||
+    decision.teamId !== proposal.context.teamId || decision.id !== proposal.context.decisionId ||
+    !decision.options?.some((option) => option.id === proposal.choice.id))) {
+    throw new Error("This decision changed. Copy a fresh request to review a proposal.");
+  }
+  if (!decision) return { status: "none", decision: null, choice: null };
   return new Promise((resolve) => {
     _pendingDecisionResolve = (choice) => {
       resolve(choice
         ? { status: "chosen", decision, choice }
         : { status: "deferred", decision, choice: null });
     };
-    showGmDecisionModal(decision);
+    showGmDecisionModal(decision, { suggestedChoice: proposal?.choice.id });
   });
 }
 
-export function showGmDecisionModal(decision) {
+export function showGmDecisionModal(decision, { suggestedChoice } = {}) {
   const modal = document.getElementById("gmDecisionModal");
   if (!modal) return;
   _activeDecision = decision;
@@ -399,7 +405,7 @@ export function showGmDecisionModal(decision) {
         : "";
       return `
       <button class="gm-decision-option" data-choice="${escapeHtml(opt.id)}">
-        <div class="gm-decision-opt-label">${escapeHtml(opt.label)}</div>
+        <div class="gm-decision-opt-label">${escapeHtml(opt.label)}${opt.id === suggestedChoice ? ' <span class="small muted">Assistant suggestion</span>' : ""}</div>
         <div class="gm-decision-opt-effect">${escapeHtml(opt.effect)}</div>
         <div class="gm-decision-opt-boundary" aria-label="Choice boundary">
           ${subject}

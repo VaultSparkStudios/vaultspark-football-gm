@@ -5,6 +5,8 @@ import { decoratePlayerColumnFromRows, escapeHtml, renderPulseChips, renderTable
 import { hallOfFameCeremonyButton, openHallOfFameCeremony } from "./hallOfFameCeremony.js";
 import { orientWinnerFirst } from "./scoreline.js";
 
+let archiveRequest = 0;
+
 export function setHistoryView(view) {
   const allowed = new Set(["season-awards", "hall-of-fame", "decision-archive"]);
   state.historyView = allowed.has(view) ? view : "season-awards";
@@ -17,25 +19,39 @@ export function setHistoryView(view) {
   if (seasonPanel) seasonPanel.classList.toggle("hidden", state.historyView !== "season-awards");
   if (hallPanel) hallPanel.classList.toggle("hidden", state.historyView !== "hall-of-fame");
   if (decisionPanel) decisionPanel.classList.toggle("hidden", state.historyView !== "decision-archive");
-  if (state.historyView === "decision-archive") return renderDecisionArchive();
+  if (state.historyView === "decision-archive") return renderDecisionArchive({ refresh: true });
 }
 
-export async function renderDecisionArchive() {
+export async function renderDecisionArchive({ refresh = false } = {}) {
   const content = document.getElementById("decisionArchiveContent");
-  const authorityKey = dashboardAuthorityKey(state.dashboard);
+  const yearSelect = document.getElementById("decisionArchiveYearSelect");
+  const dashboard = state.dashboard;
+  const authorityKey = dashboardAuthorityKey(dashboard);
+  const request = ++archiveRequest;
+  const current = () => request === archiveRequest && dashboard === state.dashboard;
   const archive = import("./decisionArchive.js");
-  if (state.decisionArchiveAuthorityKey !== authorityKey) {
+  if (refresh || state.decisionArchiveAuthorityKey !== authorityKey) {
+    state.decisionArchiveAuthorityKey = null;
     if (content) content.textContent = "Loading recorded decisions…";
+    if (yearSelect) yearSelect.disabled = true;
     const query = new URLSearchParams({ limit: "500", includePickOutcomes: "1" });
     if (state.dashboard?.controlledTeamId) query.set("team", state.dashboard.controlledTeamId);
-    const [payload] = await Promise.all([api(`/api/transactions?${query}`), archive]);
-    if (authorityKey !== dashboardAuthorityKey(state.dashboard)) return;
-    state.decisionArchiveTransactions = payload.transactions || [];
-    state.decisionArchivePickOutcomes = payload.pickOutcomes || [];
-    state.decisionArchiveAuthorityKey = authorityKey;
+    try {
+      const [payload] = await Promise.all([api(`/api/transactions?${query}`), archive]);
+      if (!current()) return;
+      state.decisionArchiveTransactions = payload.transactions || [];
+      state.decisionArchivePickOutcomes = payload.pickOutcomes || [];
+      state.decisionArchiveAuthorityKey = authorityKey;
+    } catch (error) {
+      if (!current()) return;
+      if (content) content.textContent = "Decision history is unavailable. Select Decision Archive to retry.";
+      throw error;
+    } finally {
+      if (current() && yearSelect) yearSelect.disabled = false;
+    }
   }
   const { buildDecisionArchiveModel, renderDecisionArchiveHtml } = await archive;
-  if (authorityKey !== dashboardAuthorityKey(state.dashboard)) return;
+  if (!current()) return;
   const model = buildDecisionArchiveModel({
     dashboard: state.dashboard || {},
     transactions: state.decisionArchiveTransactions,

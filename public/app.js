@@ -713,6 +713,23 @@ function bindEvents() {
     resolveClientDiagnostic({ surface: "action", operation: "co-gm-export" });
     setStatus("Ready");
   }).catch((error) => presentActionError({ message: formatActionError(error), reasonCode: "co-gm-export" }));
+  document.getElementById("coGmProposal")?.addEventListener("click", (event) => {
+    const button = event.target.closest?.("button");
+    if (!button || button.disabled) return;
+    import("./lib/coGmBriefPanel.js").then(({ handleCoGmProposalClick }) =>
+      handleCoGmProposalClick(button.id, async (proposal) => {
+        const result = await checkAndShowGmDecision({ proposal });
+        if (result.status === "chosen") {
+          await submitMobileGmDecisionChoice(result.choice);
+          renderOverview();
+        }
+      })
+    ).catch(presentActionError);
+  });
+  document.getElementById("coGmProposalInput")?.addEventListener("input", () => {
+    document.getElementById("coGmReviewBtn").hidden = true;
+    document.getElementById("coGmProposalStatus").textContent = "";
+  });
   document.getElementById("coGmCopyBtn")?.addEventListener("click", coGmAction(async () => {
     const [{ currentCoGmBriefingPacket }, { serializeCoGmBriefingPacket }] = await loadCoGmBrief();
     const serialized = serializeCoGmBriefingPacket(currentCoGmBriefingPacket(), { compact: true });

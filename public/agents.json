@@ -13,7 +13,11 @@
     "schema": "https://playfranchisearchitect.com/schemas/co-gm-briefing-1.0.schema.json",
     "ui": "https://playfranchisearchitect.com/game.html#coGmBriefPanel",
     "activation": "Player-initiated copy or download",
-    "privacy": "Only franchise information already visible in the game; excludes save payloads, credentials, personal identifiers, and hidden simulation state"
+    "privacy": "Only franchise information already visible in the game; excludes save payloads, credentials, personal identifiers, and hidden simulation state",
+    "proposal": {
+      "schema": "https://playfranchisearchitect.com/schemas/co-gm-proposal-1.0.schema.json",
+      "activation": "Player pastes a proposal for the current eligible decision and opens the live decision to review it. The regular weekly plan controls commitment."
+    }
   },
   "agentPlay": {
     "protocol": "model-context-protocol",

@@ -432,6 +432,11 @@ button.warn {
    cannot shift the page under a mid-read player (docs/performance/GAME_SHELL_DIAGNOSTIC.json). */
 #franchiseCommandCenter { min-height: 154px; }
 #coGmBriefPanel { min-height: 246px; }
+#coGmProposal label { display: block; margin-block-start: .65rem; }
+#coGmProposalInput { width: 100%; min-width: 0; resize: vertical; }
+#coGmProposalStatus { overflow-wrap: anywhere; white-space: pre-wrap; }
+.feedback-context-toggle { display: flex; align-items: center; gap: .5rem; }
+#feedbackContextPreview { overflow-wrap: anywhere; }
 #franchiseArchitecture { min-height: 205px; }
 #trophyRoadPanel { min-height: 201px; }
 #gmCommitmentBoard { min-height: 152px; }
@@ -6324,7 +6329,8 @@ html[data-theme="light"] .bg-layer {
     .tutorial-group .tutorial-choice.selected .choice-tip { display: block; }
     .tutorial-settings > summary { color: var(--ink-strong); cursor: pointer; padding-block: .55rem; min-height: 44px; }
     .tutorial-settings .tutorial-group { margin-block: .65rem 1rem; }
-    .tutorial-single .tutorial-actions { position: sticky; bottom: 0; z-index: 1; margin: 0 -2rem; padding: .75rem 2rem 1rem; border-top: 1px solid var(--line); background: var(--panel, var(--surface)); }
+    .tutorial-single .tutorial-actions { position: sticky; bottom: 0; z-index: 1; display: grid; gap: .55rem; margin: 0 -2rem; padding: .65rem 2rem .8rem; border-top: 1px solid var(--line); background: var(--panel, var(--surface)); }
+    .tutorial-action-row { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
     @media (max-width: 640px) {
       .tutorial-group .tutorial-choices { grid-template-columns: 1fr; }
       .tutorial-single { padding-inline: 1rem; padding-top: 1rem; gap: .75rem; }

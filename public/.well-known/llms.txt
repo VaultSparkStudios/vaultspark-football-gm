@@ -40,6 +40,7 @@ The link fills in the start page; the visitor still presses Create League. Nothi
 Reading a running franchise (co-gm-briefing, version 1.0):
 The player can copy or download a briefing of their franchise from the in-game Co-GM panel (/game.html#coGmBriefPanel). It is JSON with kind "co-gm-briefing" and these top-level fields: authority (teamId, teamName, year, week, phase, record), currentCommand (the decision the game is waiting on), pressure (ownerMandate, ownerTrend, ownerHeat, capSpace, controlledTeamInjuries, rosterNeeds, leagueHeadline), architectThesis (the player's stated plan and any pending adaptation) and a record of recent decisions. It carries only what the player can already see in the game: no save data, no hidden ratings, no personal details. Nothing is exported unless the player asks.
 Its JSON Schema: https://playfranchisearchitect.com/schemas/co-gm-briefing-1.0.schema.json
+When a decision is pending, the Co-GM panel can copy a focused request. Return the request's context and one listed choice ID using https://playfranchisearchitect.com/schemas/co-gm-proposal-1.0.schema.json. The player previews the proposal and chooses in the regular weekly plan. A pasted proposal by itself changes no game state.
 
 Headless simulation (for developers and agents with the source):
 node src/index.js --years <seasons> --seed <integer> --startYear <year> --export --outDir <folder>

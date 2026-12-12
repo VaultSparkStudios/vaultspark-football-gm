@@ -263,7 +263,7 @@ test("Tell the Commissioner sends a note from the in-game form and keeps the tex
   await expect(dialog).toBeVisible();
   await expect(dialog).toHaveAttribute("aria-modal", "true");
   await expect(dialog.locator("#feedbackSentLine")).toContainText("your message");
-  await expect(dialog.locator("#feedbackSentLine")).toContainText("and: screen, season and week, app version, screen size and theme");
+  await expect(dialog.locator("#feedbackSentLine")).toContainText("technical details shown below if selected");
   await expect(dialog.locator("#feedbackMessage")).toBeFocused();
   await expect(dialog.getByRole("link", { name: "Discuss on GitHub" })).toBeVisible();
 
@@ -271,6 +271,8 @@ test("Tell the Commissioner sends a note from the in-game form and keeps the tex
   await dialog.getByRole("button", { name: "Idea", exact: true }).click();
   await expect(dialog.getByRole("button", { name: "Idea", exact: true })).toHaveAttribute("aria-pressed", "true");
   await dialog.locator("#feedbackMessage").fill("Let me sort the draft board by position.");
+  await dialog.getByText("Technical details", { exact: true }).click();
+  await expect(dialog.locator("#feedbackContextPreview")).toContainText("Screen settingsTab");
   await dialog.getByRole("button", { name: "Send", exact: true }).click();
   await expect(dialog.locator("#feedbackStatus")).toContainText("Could not send your note. Your text is still here.");
   await expect(dialog.locator("#feedbackMessage")).toHaveValue("Let me sort the draft board by position.");
@@ -285,6 +287,8 @@ test("Tell the Commissioner sends a note from the in-game form and keeps the tex
 
   feedbackStatus = 202;
   await dialog.getByRole("button", { name: "4", exact: true }).click();
+  await dialog.getByText("Technical details", { exact: true }).click();
+  await dialog.getByLabel("Include the fields below").uncheck();
   await dialog.getByRole("button", { name: "Send", exact: true }).click();
   await expect(dialog).toContainText("Thanks. Your note was sent.");
   await dialog.getByRole("button", { name: "Done" }).click();
@@ -296,7 +300,8 @@ test("Tell the Commissioner sends a note from the in-game form and keeps the tex
   expect(sent.feedback.category).toBe("idea");
   expect(sent.feedback.rating).toBe(4);
   expect(sent.feedback.message).toBe("Let me sort the draft board by position.");
-  for (const key of Object.keys(sent.feedback.context)) expect(["build", "screen", "season", "week", "viewport", "theme"]).toContain(key);
+  expect(sent.feedback.context).toEqual({});
+  expect(posted.filter((entry) => entry.path === "feedback")[0].body.feedback.context.screen).toBe("settingsTab");
   expect(posted.filter((entry) => entry.path === "capability").every((entry) => entry.body.purpose === "feedback")).toBe(true);
   expect(await page.evaluate(() => localStorage.getItem("fa:community-participant:v1"))).toBeNull();
   expect(await page.evaluate(() => globalThis.__feedbackWindowOpened === true)).toBe(false);

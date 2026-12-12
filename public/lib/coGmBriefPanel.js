@@ -1,7 +1,44 @@
 // S113 lazy island: the Co-GM Brief drawer and the packet its copy/download buttons export.
 import { state } from "./appState.js";
 import { escapeHtml, humanizeId } from "./appCore.js";
-import { buildCoGmBriefingPacket } from "./coGmBriefing.js";
+import { buildCoGmBriefingPacket, coGmProposalRequest, previewCoGmProposal } from "./coGmBriefing.js";
+
+const proposalButtons = new Set(["coGmRequestBtn", "coGmPreviewBtn", "coGmReviewBtn"]);
+
+export async function handleCoGmProposalClick(buttonId, reviewDecision) {
+  if (!proposalButtons.has(buttonId)) return;
+  const status = document.getElementById("coGmProposalStatus");
+  const review = document.getElementById("coGmReviewBtn");
+  if (buttonId === "coGmReviewBtn" && review.disabled) return;
+  const packet = currentCoGmBriefingPacket();
+  try {
+    if (buttonId === "coGmRequestBtn") {
+      const request = coGmProposalRequest(packet);
+      if (!request) throw new Error("There is no current decision to send.");
+      try {
+        await navigator.clipboard.writeText(request);
+        status.textContent = "Proposal request copied.";
+      } catch {
+        status.textContent = request;
+      }
+      return;
+    }
+    const input = document.getElementById("coGmProposalInput");
+    const proposal = previewCoGmProposal(input.value, packet);
+    const { label, effect } = proposal.choice;
+    status.textContent = effect ? `${label}. ${effect}` : label;
+    review.hidden = false;
+    if (buttonId === "coGmReviewBtn") {
+      review.disabled = true;
+      await reviewDecision(proposal);
+    }
+  } catch (error) {
+    status.textContent = error.message;
+    review.hidden = true;
+  } finally {
+    review.disabled = false;
+  }
+}
 
 export function currentCoGmBriefingPacket() {
   return buildCoGmBriefingPacket({
@@ -20,6 +57,17 @@ export function renderCoGmBriefingPanel() {
   const receipts = packet.recentDecisionReceipts;
   const status = document.getElementById("coGmBriefStatus");
   const content = document.getElementById("coGmBriefContent");
+  const proposal = document.getElementById("coGmProposal");
+  const available = command.action === "choose-gm-decision" && Boolean(command.occurrenceKey) && command.choices.length > 0;
+  if (proposal) proposal.hidden = !available;
+  const context = available ? JSON.stringify([packet.authority.week, packet.authority.phase, command.occurrenceKey]) : "";
+  if (proposal && proposal.dataset.context !== context) {
+    proposal.dataset.context = context;
+    const review = document.getElementById("coGmReviewBtn");
+    if (review) review.hidden = true;
+    const preview = document.getElementById("coGmProposalStatus");
+    if (preview) preview.textContent = "";
+  }
   if (status) status.textContent = `${packet.authority.teamName} · ${packet.authority.year ?? "—"} W${packet.authority.week ?? "—"}`;
   if (content) content.innerHTML = `
     <div class="history-card-grid">
