@@ -122,6 +122,7 @@ test("retired routes do not resurface as pages", async ({ page }) => {
 // run a save may already exist and the S70 hero has branched to Continue. Take
 // whichever entry point the hero is actually offering.
 async function startFranchise(page) {
+  await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/");
   await expect(page.locator("#setupStatus")).toContainText("Ready", { timeout: 20_000 });
   for (const id of ["#continueActiveBtn", "#resumeLatestBtn", "#instantStartBtn"]) {
@@ -132,15 +133,16 @@ async function startFranchise(page) {
     }
   }
   await expect(page).toHaveURL(/game\.html/, { timeout: 60_000 });
-  await expect(page.locator("#tab-overview")).toBeVisible({ timeout: 60_000 });
   // Onboarding mounts before the product releases its boot overlay. The shell
   // tab can exist sooner; isVisible() does not wait for a later tutorial mount.
+  await expect(page.locator("#statusChip")).toContainText("Ready", { timeout: 60_000 });
   await expect(page.locator('body')).not.toHaveClass(/game-booting/, { timeout: 60_000 });
   const skip = page.locator("#tutSkipBtn");
   if (await skip.isVisible()) {
     await skip.click();
     await expect(page.locator(".tutorial-overlay")).toHaveCount(0);
   }
+  await expect(page.locator("#overviewTab")).toBeVisible();
 }
 
 test("the Boardroom is a real surface and the owner economy lives there", async ({ page }) => {

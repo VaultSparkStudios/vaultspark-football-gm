@@ -235,39 +235,42 @@ test("first-run tutorial follows light theme readability tokens", async ({ page 
   await expect(page.locator(".tutorial-modal")).toBeVisible({ timeout: 60_000 });
 
   const metrics = await page.evaluate(() => {
-    const luminance = (raw) => {
-      const text = String(raw || "");
-      let match = text.match(/#([0-9a-fA-F]{6})/);
-      let r, g, b;
-      if (match) {
-        const n = parseInt(match[1], 16);
-        r = (n >> 16) & 255;
-        g = (n >> 8) & 255;
-        b = n & 255;
-      } else {
-        match = text.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/);
-        if (!match) return null;
-        r = Number(match[1]);
-        g = Number(match[2]);
-        b = Number(match[3]);
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 1;
+    const pixel = canvas.getContext("2d", { willReadFrequently: true });
+    const luminance = (...layers) => {
+      pixel.clearRect(0, 0, 1, 1);
+      for (const color of layers) {
+        if (!CSS.supports("color", color)) throw new Error(`Unreadable CSS color ${color}`);
+        pixel.fillStyle = color;
+        pixel.fillRect(0, 0, 1, 1);
       }
+      const [r, g, b] = pixel.getImageData(0, 0, 1, 1).data;
       return 0.2126 * r + 0.7152 * g + 0.0722 * b;
     };
-    const styleOf = (selector) => getComputedStyle(document.querySelector(selector));
-    const modal = styleOf(".tutorial-modal");
-    const choice = styleOf(".tutorial-choice");
-    const label = styleOf(".choice-label");
+    const backgroundColors = (style) => style.backgroundImage.match(/(?:rgba?|color)\([^()]+\)/g) || [style.backgroundColor];
+    const modal = document.querySelector(".tutorial-modal");
+    const modalColors = backgroundColors(getComputedStyle(modal));
+    const choices = [...modal.querySelectorAll(".tutorial-choice")].filter(choice => choice.getClientRects().length);
     return {
       theme: document.documentElement.dataset.theme,
-      modalSurface: luminance(modal.backgroundImage || modal.backgroundColor),
-      choiceSurface: luminance(choice.backgroundImage || choice.backgroundColor),
-      labelText: luminance(label.color)
+      modalSurface: Math.min(...modalColors.map(color => luminance(color))),
+      choices: choices.map(choice => ({
+        selected: choice.classList.contains("selected"),
+        surface: Math.min(...backgroundColors(getComputedStyle(choice)).flatMap(color => modalColors.map(modalColor => luminance(modalColor, color)))),
+        labelText: luminance(getComputedStyle(choice.querySelector(".choice-label")).color)
+      }))
     };
   });
 
   expect(metrics.theme).toBe("light");
   expect(metrics.modalSurface, "light tutorial modal surface").toBeGreaterThan(180);
-  expect(metrics.choiceSurface, "light tutorial choice surface").toBeGreaterThan(180);
-  expect(metrics.labelText, "light tutorial label text").toBeLessThan(110);
-  expect(metrics.modalSurface - metrics.labelText, "tutorial modal/text contrast gap").toBeGreaterThan(120);
+  expect(metrics.choices.some(choice => choice.selected)).toBe(true);
+  expect(metrics.choices.some(choice => !choice.selected)).toBe(true);
+  for (const choice of metrics.choices) {
+    expect(choice.surface, "light tutorial choice surface").toBeGreaterThan(180);
+    expect(choice.labelText, "light tutorial label text").toBeLessThan(110);
+    expect(metrics.modalSurface - choice.labelText, "tutorial modal/text contrast gap").toBeGreaterThan(120);
+    expect(choice.surface - choice.labelText, "tutorial choice/text contrast gap").toBeGreaterThan(120);
+  }
 });

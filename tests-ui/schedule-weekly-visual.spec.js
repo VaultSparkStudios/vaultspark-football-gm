@@ -18,7 +18,9 @@ for(const scenario of WEEKLY_SCENARIOS) test(`generated ${scenario.name} guidanc
     const mobileLoop=page.locator('#mobileLoopOverlay');
     if(viewport==='mobile') {
       await expect(mobileLoop).toBeVisible();
-      await expect(mobileLoop).toContainText(scenario.onBye?'No game this week':/Next game/i);
+      const nextGame=mobileLoop.locator('.ml-stat').filter({has:page.getByText('Next game',{exact:true})}).locator('.ml-stat-value');
+      if(scenario.onBye) await expect(nextGame).toHaveText('Bye week');
+      else await expect(nextGame).toHaveText(/^[A-Z0-9]{2,4} vs [A-Z0-9]{2,4}$/);
     } else await expect(mobileLoop).toBeHidden();
     for(const theme of ['dark','light']) {
       await page.evaluate(async value=>(await import('/lib/themeCustomizer.js')).applyTheme(value),theme);
