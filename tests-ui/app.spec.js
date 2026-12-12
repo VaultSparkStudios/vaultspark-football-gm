@@ -713,6 +713,7 @@ test("a mobile draft shortlist stages a choice and focuses the existing draft ac
 });
 
 test("Decision Archive loads only the selected volume and refreshes it on return", async ({ page }) => {
+  await page.route(/api-franchise-architect-football\.vaultsparkstudios\.com/, route => route.abort());
   await createLeagueFromSetup(page, { runtimeMode: "server" });
   const firstRead = await page.request.get("/api/decision-archive");
   expect(firstRead.ok()).toBe(true);
@@ -747,6 +748,11 @@ test("Decision Archive loads only the selected volume and refreshes it on return
   expect(reads).toEqual([2026, 1998, 1998]);
   await content.getByRole("button", { name: `View ${player.name}'s career` }).click();
   await expect(page.locator("#playerModalTitle")).toContainText(player.name);
+  const historyFailures = await page.evaluate(async () => {
+    const { getClientDiagnosticsSnapshot } = await import("./lib/clientDiagnostics.js");
+    return getClientDiagnosticsSnapshot().entries.filter(entry => ["historyTab", "history-island", "history:view"].includes(entry.operation));
+  });
+  expect(historyFailures).toEqual([]);
 });
 
 test("switching runtime mode reloads setup state", async ({ page }) => {

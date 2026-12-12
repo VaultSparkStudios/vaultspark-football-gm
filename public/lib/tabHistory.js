@@ -3,6 +3,7 @@ import { observeBackgroundTask } from "./clientDiagnostics.js";
 import { decoratePlayerColumnFromRows, escapeHtml, renderPulseChips, renderTable, setElementTone, setSelectOptions, teamCode, teamName } from "./appCore.js";
 import { hallOfFameCeremonyButton, openHallOfFameCeremony } from "./hallOfFameCeremony.js";
 import { orientWinnerFirst } from "./scoreline.js";
+import { dashboardAuthorityKey } from "./franchiseScope.js";
 
 let archiveRequest = 0;
 
