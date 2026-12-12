@@ -5,7 +5,7 @@
 > Suggest: `node ../vaultspark-studio-ops/scripts/check-canon-adoption.mjs --project . --suggest` uses conformance evidence to pre-fill safe suggestions.
 > Mark each: **adopted** · **pending** · **review** · **exempt (reason)**. This file is maintained, not auto-trusted.
 
-Audience: public-unlaunched · Live ACTIVE canons: 57 · Pending review: 4
+Audience: public-unlaunched · Live ACTIVE canons: 59 · Pending review: 6
 
 | Canon | Title | Status | Evidence / note |
 |---|---|---|---|
@@ -66,4 +66,6 @@ Audience: public-unlaunched · Live ACTIVE canons: 57 · Pending review: 4
 | CANON-056 | AI + SI Hybrid Terminology: keep AI, add Synthetic Intellige | adopted (suggested) | Conformance checker passed: 175 public content file(s) · no CANON-056 findings |
 | CANON-057 | AI-Era Security Baseline: agent surfaces, supply chain, edge | adopted (suggested) | Conformance checker passed: agent surfaces clean · supply-chain baseline holds |
 | CANON-058 | American English: U.S. spelling, units and formats in everyt | review |  |
+| CANON-059 | Shared Capacity and Live Coordination: heavy work takes turn | review |  |
+| CANON-060 | Studio Focus and Residency: one founder-set focus list decid | review |  |
 

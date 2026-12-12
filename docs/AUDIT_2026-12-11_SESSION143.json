@@ -1,0 +1,539 @@
+{
+  "schemaVersion": "1.0",
+  "date": "2026-12-11",
+  "session": 143,
+  "project": {
+    "slug": "franchise-architect-football",
+    "name": "Franchise Architect: Football",
+    "type": "game"
+  },
+  "profile": {
+    "type": "game",
+    "audience": "public-unlaunched",
+    "rubric": "product",
+    "staging": "independent Cloudflare Pages",
+    "source": "project status and repo workflow"
+  },
+  "lifecycleFocus": {
+    "stage": "FB",
+    "recordedStage": "FB",
+    "display": "FORGE · BETA",
+    "audience": "public-unlaunched",
+    "health": "yellow",
+    "releaseTarget": null,
+    "mode": "public-beta-hardening",
+    "readiness": true,
+    "areas": [
+      "core journeys and product correctness",
+      "onboarding and identity/access",
+      "accessibility, mobile parity and every supported theme",
+      "performance and capacity",
+      "security, privacy, data integrity and abuse controls",
+      "backup, recovery and rollback",
+      "email and notifications where used",
+      "observability and actionable analytics",
+      "feedback, support and issue triage",
+      "branding, legal, contact and rights/provenance",
+      "human and agent access where applicable",
+      "staging, release evidence and truthful beta/release communication"
+    ],
+    "stageConflict": null,
+    "statusSource": "project-status",
+    "stageSource": "project-status"
+  },
+  "readinessAssessment": [
+    {
+      "area": "core journeys and product correctness",
+      "status": "fail",
+      "evidence": "Transfer replaces the active league on the first click; the daily panel can infer rank for an absent or tied score.",
+      "nextAcceptanceCheck": "Exercise both corrected journeys through Chromium.",
+      "owner": "Project maintainer",
+      "sourceRevision": "0c6bfc77101d542fbb6790f8ee5ddc1b13ebab2b",
+      "observedAt": "2026-12-12T04:07:06.789Z"
+    },
+    {
+      "area": "onboarding and identity/access",
+      "status": "partial",
+      "evidence": "Setup supports first play and resume without an account; no account flow is present.",
+      "nextAcceptanceCheck": "Check first boot and resume on the candidate.",
+      "owner": "Project maintainer",
+      "sourceRevision": "0c6bfc77101d542fbb6790f8ee5ddc1b13ebab2b",
+      "observedAt": "2026-12-12T04:07:06.789Z"
+    },
+    {
+      "area": "accessibility, mobile parity and every supported theme",
+      "status": "stale",
+      "evidence": "S141 image receipts cover the previous artifact and lack new transfer and daily states.",
+      "nextAcceptanceCheck": "Inspect the changed panel states in both themes on desktop and mobile.",
+      "owner": "Project maintainer",
+      "sourceRevision": "0c6bfc77101d542fbb6790f8ee5ddc1b13ebab2b",
+      "observedAt": "2026-12-12T04:07:06.789Z"
+    },
+    {
+      "area": "performance and capacity",
+      "status": "partial",
+      "evidence": "Transfer and daily modules load on demand; the previous lab result is for S141.",
+      "nextAcceptanceCheck": "Run browser boot budgets and measure the staging candidate.",
+      "owner": "Project maintainer",
+      "sourceRevision": "0c6bfc77101d542fbb6790f8ee5ddc1b13ebab2b",
+      "observedAt": "2026-12-12T04:07:06.789Z"
+    },
+    {
+      "area": "security, privacy, data integrity and abuse controls",
+      "status": "partial",
+      "evidence": "Transfer uses sealed bytes and atomic one-time collection. The database role is unverified; upload admission and insertion use separate queries.",
+      "nextAcceptanceCheck": "Prove cancellation and retained application behavior, then independently test database role and concurrency.",
+      "owner": "Project maintainer",
+      "sourceRevision": "0c6bfc77101d542fbb6790f8ee5ddc1b13ebab2b",
+      "observedAt": "2026-12-12T04:07:06.789Z"
+    },
+    {
+      "area": "backup, recovery and rollback",
+      "status": "fail",
+      "evidence": "Transfer collection consumes the code and then directly swaps the league. File export and manual saves already exist.",
+      "nextAcceptanceCheck": "Prove cancellation preserves both the active franchise and code.",
+      "owner": "Project maintainer",
+      "sourceRevision": "0c6bfc77101d542fbb6790f8ee5ddc1b13ebab2b",
+      "observedAt": "2026-12-12T04:07:06.789Z"
+    },
+    {
+      "area": "email and notifications where used",
+      "status": "unknown",
+      "evidence": "The prior release records no verified contact delivery or reply.",
+      "nextAcceptanceCheck": "Verify incoming mail and reply identity with the mailbox owner.",
+      "owner": "Mailbox owner",
+      "sourceRevision": "0c6bfc77101d542fbb6790f8ee5ddc1b13ebab2b",
+      "observedAt": "2026-12-12T04:07:06.789Z"
+    },
+    {
+      "area": "observability and actionable analytics",
+      "status": "partial",
+      "evidence": "Health and release manifests are observable; the daily panel ignores the server acknowledgement.",
+      "nextAcceptanceCheck": "Show the run, acknowledged best and public board separately.",
+      "owner": "Project maintainer",
+      "sourceRevision": "0c6bfc77101d542fbb6790f8ee5ddc1b13ebab2b",
+      "observedAt": "2026-12-12T04:07:06.789Z"
+    },
+    {
+      "area": "feedback, support and issue triage",
+      "status": "partial",
+      "evidence": "Feedback and error intake are implemented; timely triage is unmeasured.",
+      "nextAcceptanceCheck": "Exercise feedback intake and validate the owner before launch.",
+      "owner": "Project maintainer",
+      "sourceRevision": "0c6bfc77101d542fbb6790f8ee5ddc1b13ebab2b",
+      "observedAt": "2026-12-12T04:07:06.789Z"
+    },
+    {
+      "area": "branding, legal, contact and rights/provenance",
+      "status": "partial",
+      "evidence": "Privacy, terms and owner credit respond. The contact address is published under About; /contact returns 404.",
+      "nextAcceptanceCheck": "Verify a stable contact route and actual delivery before launch.",
+      "owner": "Project maintainer",
+      "sourceRevision": "0c6bfc77101d542fbb6790f8ee5ddc1b13ebab2b",
+      "observedAt": "2026-12-12T04:07:06.789Z"
+    },
+    {
+      "area": "human and agent access where applicable",
+      "status": "partial",
+      "evidence": "Agent discovery and briefing schema exist. Daily score documentation needs a follow-up.",
+      "nextAcceptanceCheck": "Check hosted discovery and a representative export.",
+      "owner": "Project maintainer",
+      "sourceRevision": "0c6bfc77101d542fbb6790f8ee5ddc1b13ebab2b",
+      "observedAt": "2026-12-12T04:07:06.789Z"
+    },
+    {
+      "area": "staging, release evidence and truthful beta/release communication",
+      "status": "fail",
+      "evidence": "Doctor observed staging and production at 85572c72 while main includes newer commits. Staging Pages uses the shared community API.",
+      "nextAcceptanceCheck": "Check exact candidate parity and rollback, using isolated fixtures for writes.",
+      "owner": "Project maintainer",
+      "sourceRevision": "0c6bfc77101d542fbb6790f8ee5ddc1b13ebab2b",
+      "observedAt": "2026-12-12T04:07:06.789Z"
+    }
+  ],
+  "axes": {
+    "features-depth": 1.5,
+    "ui-ux-feedback": 3,
+    "gamification-immersion": 5,
+    "ai-intelligence": 1.5,
+    "security": 3,
+    "speed-organization-efficiency": 2,
+    "token-cost": 1,
+    "observability-honesty": 3,
+    "sil-debt": 1
+  },
+  "axisCoverage": {
+    "features-depth": {
+      "surviving": [
+        "confirm-save-transfer"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "import-validator",
+          "premise": "Compatibility inspection is absent.",
+          "evidence": "Transfer already calls /api/snapshot/inspect."
+        },
+        {
+          "slug": "direct-import-ui",
+          "premise": "File import supplies an existing confirmation.",
+          "evidence": "gameFlow.js switches immediately after inspection."
+        }
+      ]
+    },
+    "ui-ux-feedback": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "transfer-browser-test",
+          "premise": "Transfer panel browser coverage is absent.",
+          "evidence": "tests-ui/save-transfer.spec.js opens the panel and round-trips the save."
+        },
+        {
+          "slug": "daily-mobile-entry",
+          "premise": "Daily requires a separate navigation surface.",
+          "evidence": "The setup button and Settings panel already expose it."
+        }
+      ]
+    },
+    "gamification-immersion": {
+      "surviving": [
+        "report-daily-score-receipt"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "shared-daily-loop",
+          "premise": "The daily challenge needs a shared board.",
+          "evidence": "Existing daily routes and panel already provide it."
+        },
+        {
+          "slug": "client-place",
+          "premise": "Tied scores can identify the player’s rank.",
+          "evidence": "dailyBoardPlace finds the first matching score."
+        }
+      ]
+    },
+    "ai-intelligence": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "co-gm-model",
+          "premise": "A hosted model is required to obtain agent-readable game context.",
+          "evidence": "The briefing export has its own schema."
+        },
+        {
+          "slug": "daily-model-judge",
+          "premise": "The challenge needs a model to compute result.",
+          "evidence": "The shared deterministic score contract handles the result."
+        }
+      ]
+    },
+    "security": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "add-transfer-encryption",
+          "premise": "Transfer saves are readable on the service.",
+          "evidence": "The client seals compressed data before sending."
+        },
+        {
+          "slug": "atomic-collection",
+          "premise": "Collection uses a separate read and delete.",
+          "evidence": "The store uses delete-returning."
+        }
+      ]
+    },
+    "speed-organization-efficiency": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "defer-transfer-module",
+          "premise": "Transfer is imported during app boot.",
+          "evidence": "app.js imports it inside the transfer-button handler."
+        },
+        {
+          "slug": "defer-daily-module",
+          "premise": "Daily board is part of the boot graph.",
+          "evidence": "weeklyChallengePanel.js imports it on demand."
+        }
+      ]
+    },
+    "token-cost": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "remove-model-cost",
+          "premise": "Daily score consumes metered model calls.",
+          "evidence": "The challenge score is local deterministic logic."
+        },
+        {
+          "slug": "server-crypto-worker",
+          "premise": "A new worker is needed to offload transfer crypto.",
+          "evidence": "Browser Web Crypto and streams already provide the operations."
+        }
+      ]
+    },
+    "observability-honesty": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "add-manifest",
+          "premise": "The live deployment needs an identity manifest feature.",
+          "evidence": "Both Pages origins already expose deploy-manifest.json."
+        },
+        {
+          "slug": "callsign-identification",
+          "premise": "A public callsign identifies the player’s row.",
+          "evidence": "The generated vocabulary admits collisions and omits participant IDs."
+        }
+      ]
+    },
+    "sil-debt": {
+      "surviving": [],
+      "rejectedOnVerify": [
+        {
+          "slug": "extend-grants",
+          "premise": "Daily and transfer SQL grants are missing.",
+          "evidence": "fc72e3f2 adds grants and statement coverage."
+        },
+        {
+          "slug": "calibration-from-one-run",
+          "premise": "A single diagnostic run proves the quarterback target.",
+          "evidence": "S141 audit item 6 documents incompatible era data."
+        }
+      ]
+    }
+  },
+  "gameLoopReview": {
+    "loopTightness": 8,
+    "progression": 8,
+    "sessionEngagement": 7,
+    "retention": 7,
+    "soulFidelity": 8,
+    "overall": 7.6,
+    "evidence": "Engineering judgment from live game paths and browser specs. Current playtest and player-retention evidence unavailable."
+  },
+  "futureCandidates": [
+    {
+      "slug": "recoverable-transfer-custody",
+      "evidence": "Collection precedes local import.",
+      "next": "Design browser recovery after a consumed code."
+    },
+    {
+      "slug": "participant-placement-receipt",
+      "evidence": "Public board does not identify participant rows.",
+      "next": "Explore private server-backed tie placement."
+    },
+    {
+      "slug": "atomic-transfer-admission",
+      "evidence": "CommunityStore.putSaveTransfer checks held limits separately from insertion.",
+      "next": "Prove cross-connection admission under the deployed role."
+    },
+    {
+      "slug": "stable-contact-route",
+      "evidence": "Both live origins return /contact 404; About publishes the contact address.",
+      "next": "Add a stable route and measure mail delivery and reply before launch."
+    }
+  ],
+  "preverifiedSkips": [
+    {
+      "slug": "import-validator",
+      "premise": "Compatibility inspection is absent.",
+      "evidence": "Transfer already calls /api/snapshot/inspect."
+    },
+    {
+      "slug": "direct-import-ui",
+      "premise": "File import supplies an existing confirmation.",
+      "evidence": "gameFlow.js switches immediately after inspection."
+    },
+    {
+      "slug": "transfer-browser-test",
+      "premise": "Transfer panel browser coverage is absent.",
+      "evidence": "tests-ui/save-transfer.spec.js opens the panel and round-trips the save."
+    },
+    {
+      "slug": "daily-mobile-entry",
+      "premise": "Daily requires a separate navigation surface.",
+      "evidence": "The setup button and Settings panel already expose it."
+    },
+    {
+      "slug": "shared-daily-loop",
+      "premise": "The daily challenge needs a shared board.",
+      "evidence": "Existing daily routes and panel already provide it."
+    },
+    {
+      "slug": "client-place",
+      "premise": "Tied scores can identify the player’s rank.",
+      "evidence": "dailyBoardPlace finds the first matching score."
+    },
+    {
+      "slug": "co-gm-model",
+      "premise": "A hosted model is required to obtain agent-readable game context.",
+      "evidence": "The briefing export has its own schema."
+    },
+    {
+      "slug": "daily-model-judge",
+      "premise": "The challenge needs a model to compute result.",
+      "evidence": "The shared deterministic score contract handles the result."
+    },
+    {
+      "slug": "add-transfer-encryption",
+      "premise": "Transfer saves are readable on the service.",
+      "evidence": "The client seals compressed data before sending."
+    },
+    {
+      "slug": "atomic-collection",
+      "premise": "Collection uses a separate read and delete.",
+      "evidence": "The store uses delete-returning."
+    },
+    {
+      "slug": "defer-transfer-module",
+      "premise": "Transfer is imported during app boot.",
+      "evidence": "app.js imports it inside the transfer-button handler."
+    },
+    {
+      "slug": "defer-daily-module",
+      "premise": "Daily board is part of the boot graph.",
+      "evidence": "weeklyChallengePanel.js imports it on demand."
+    },
+    {
+      "slug": "remove-model-cost",
+      "premise": "Daily score consumes metered model calls.",
+      "evidence": "The challenge score is local deterministic logic."
+    },
+    {
+      "slug": "server-crypto-worker",
+      "premise": "A new worker is needed to offload transfer crypto.",
+      "evidence": "Browser Web Crypto and streams already provide the operations."
+    },
+    {
+      "slug": "add-manifest",
+      "premise": "The live deployment needs an identity manifest feature.",
+      "evidence": "Both Pages origins already expose deploy-manifest.json."
+    },
+    {
+      "slug": "callsign-identification",
+      "premise": "A public callsign identifies the player’s row.",
+      "evidence": "The generated vocabulary admits collisions and omits participant IDs."
+    },
+    {
+      "slug": "extend-grants",
+      "premise": "Daily and transfer SQL grants are missing.",
+      "evidence": "fc72e3f2 adds grants and statement coverage."
+    },
+    {
+      "slug": "calibration-from-one-run",
+      "premise": "A single diagnostic run proves the quarterback target.",
+      "evidence": "S141 audit item 6 documents incompatible era data."
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "rank": 1,
+      "slug": "report-daily-score-receipt",
+      "title": "Report the daily submission and saved best accurately",
+      "axis": "gamification-immersion",
+      "category": "gamification-immersion",
+      "impact": 8,
+      "innovation": 5,
+      "effortHours": 2.5,
+      "recipe": "Read the submission acknowledgement and show the saved best separately from the local run. Retain rejection feedback while showing a readable board and drop inferred private placement.",
+      "acceptanceEvidence": "Browser proves a higher saved best, a failed post with a visible board, sharing off and a callsign update.",
+      "tier": "🔥",
+      "status": "pending",
+      "executionLog": [],
+      "readinessArea": "core journeys and product correctness",
+      "stageRationale": "Protect an existing first-season or returning-player journey.",
+      "premise": "Report the daily submission and saved best accurately",
+      "premises": [
+        {
+          "claim": "Report the daily submission and saved best accurately",
+          "adapter": "file-content",
+          "target": "public/lib/dailyChallengePanel.js",
+          "pattern": "Yours places",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "priority": 92.2,
+      "ladder": {
+        "L1": {
+          "effortHours": 0.5,
+          "recipe": "Remove inferred placement."
+        },
+        "L2": {
+          "effortHours": 2.5,
+          "recipe": "Read the submission acknowledgement and show the saved best separately from the local run. Retain rejection feedback while showing a readable board and drop inferred private placement."
+        },
+        "L3": {
+          "effortHours": 8,
+          "recipe": "Return a server-backed participant rank without identifying public rows."
+        }
+      }
+    },
+    {
+      "id": 2,
+      "rank": 2,
+      "slug": "confirm-save-transfer",
+      "title": "Confirm replacement before consuming a save-transfer code",
+      "axis": "features-depth",
+      "category": "features-depth",
+      "impact": 9,
+      "innovation": 4,
+      "effortHours": 2,
+      "recipe": "Ask for confirmation before making the one-time request. Keep the code and active league on cancel and serialize transfer controls.",
+      "acceptanceEvidence": "Browser proves cancel does not consume the code or change the league, then confirms once from a different active league.",
+      "tier": "🔥",
+      "status": "pending",
+      "executionLog": [],
+      "readinessArea": "backup, recovery and rollback",
+      "stageRationale": "Protect an existing first-season or returning-player journey.",
+      "premise": "Confirm replacement before consuming a save-transfer code",
+      "premises": [
+        {
+          "claim": "Confirm replacement before consuming a save-transfer code",
+          "adapter": "file-content",
+          "target": "public/lib/saveTransfer.js",
+          "pattern": "const snapshot = await receiveSnapshot(input.value, { endpoint });",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "priority": 27,
+      "ladder": {
+        "L1": {
+          "effortHours": 0.5,
+          "recipe": "Warn about replacement near the button."
+        },
+        "L2": {
+          "effortHours": 2,
+          "recipe": "Ask for confirmation before making the one-time request. Keep the code and active league on cancel and serialize transfer controls."
+        },
+        "L3": {
+          "effortHours": 8,
+          "recipe": "Design a recoverable transfer custody protocol."
+        }
+      }
+    }
+  ],
+  "totals": {
+    "count": 2,
+    "priority": 119.2,
+    "top3": [
+      "report-daily-score-receipt",
+      "confirm-save-transfer"
+    ]
+  },
+  "summary": {
+    "combinedPriority": 119.2
+  },
+  "premiseGate": {
+    "recordedAt": "2026-12-12T04:07:14.234Z",
+    "sourceRevision": "0325569cb811328ca4ca62dfa04bae38ddfe50cc",
+    "premiseDigest": "6430cec35fb54d90dffee8fe776ea934d7d21bca535fc1320963436af226747d",
+    "verified": 2,
+    "unverified": 0,
+    "openContradicted": 0,
+    "scope": "Native strict premise observation; timing proof is separate. Initial S134 pre-edit hashes are in reports/s134-premise-gate.json."
+  }
+}

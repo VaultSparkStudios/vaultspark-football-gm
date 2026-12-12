@@ -12,7 +12,7 @@ import { showToast } from "./appCore.js";
 import { recordClientDiagnostic } from "./clientDiagnostics.js";
 import { capabilityMutation, getCommunityParticipation, participantId, statsEndpoint } from "./communityTelemetry.js";
 import { challengeObjective, challengeScoreBlocks, formatChallengeScore } from "./weeklyChallengeScoreContract.js";
-import { dailyBoardPlace, dailyChallengeStanding, dailyHandleFrom, isDailyHandle, isDayKey, normalizeDailyScore } from "./dailyChallengeContract.js";
+import { dailyChallengeStanding, dailyHandleFrom, isDailyHandle, isDayKey, normalizeDailyScore } from "./dailyChallengeContract.js";
 
 const HANDLE_KEY = "franchise-architect-daily-handle:v1";
 const POSTED_KEY = "franchise-architect-daily-posted:v1";
@@ -54,24 +54,33 @@ export async function submitDailyScore(entryInput, { now = Date.now(), admitted:
   const browserId = participantId();
   if (!browserId) return { status: "off" };
   const key = `${browserId}:${entry.day}`;
-  if (postedScore(key) === `${entry.score}:${entry.handle}`) return { status: "already-sent" };
+  const objective = challengeObjective(entry.objective);
+  const validBest = (best) => Number.isInteger(best) && best >= entry.score && best <= objective.max;
+  const posted = postedScore(key);
+  if (posted?.score === entry.score && posted.handle === entry.handle && validBest(posted.best)) {
+    return { status: "already-sent", best: posted.best };
+  }
   if (typeof fetch !== "function" || globalThis.navigator?.onLine === false) return { status: "failed", reason: "offline" };
   try {
     const admitted = () => stillCurrent() && getCommunityParticipation() && participantId() === browserId;
-    const { response } = await capabilityMutation("daily/score", browserId, { schemaVersion: "1.0", participantId: browserId, entry }, {}, admitted);
+    const { response, body: receipt } = await capabilityMutation("daily/score", browserId, { schemaVersion: "1.0", participantId: browserId, entry }, {}, admitted);
+    if (!admitted()) return { status: "off" };
     if (!response?.ok) return { status: "failed", reason: `http-${response?.status || "unknown"}` };
-    rememberPosted(key, `${entry.score}:${entry.handle}`);
-    return { status: "sent" };
+    if (receipt?.ok !== true || !validBest(receipt.best)) return { status: "failed", reason: "invalid-receipt" };
+    rememberPosted(key, { score: entry.score, handle: entry.handle, best: receipt.best });
+    return { status: "sent", best: receipt.best };
   } catch { return { status: "failed", reason: "unavailable" }; }
 }
 
 /** The day's board, or null when sharing is off or it cannot be reached. */
-export async function fetchDailyBoard(day) {
+export async function fetchDailyBoard(day, { fresh = false } = {}) {
   if (!getCommunityParticipation() || !isDayKey(day) || typeof fetch !== "function") return null;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
   try {
-    const response = await fetch(statsEndpoint(`daily/board?day=${encodeURIComponent(day)}`), { mode: "cors", credentials: "omit", signal: controller.signal });
+    const response = await fetch(statsEndpoint(`daily/board?day=${encodeURIComponent(day)}`), {
+      mode: "cors", credentials: "omit", cache: fresh ? "reload" : "default", signal: controller.signal
+    });
     if (!response.ok) return null;
     const board = await response.json();
     if (board?.day !== day || !challengeObjective(board.objective) || !Array.isArray(board.top)) return null;
@@ -94,8 +103,8 @@ function line(testid, text) {
   return el("p", { class: "small", dataset: { testid }, text });
 }
 
-function boardTable(board, handle) {
-  const body = el("tbody", {}, board.top.map((row) => el("tr", row.handle === handle ? { class: "is-user" } : {}, [
+function boardTable(board) {
+  const body = el("tbody", {}, board.top.map((row) => el("tr", {}, [
     el("td", { text: String(row.rank) }), el("td", { text: row.handle }), el("td", { text: formatChallengeScore(board.objective, row.score) })
   ])));
   return el("table", { class: "table", dataset: { testid: "daily-challenge-board" } }, [
@@ -127,37 +136,48 @@ export async function renderDailyChallenge(meta, element, { teamIds = [], curren
 
   const scoreText = formatChallengeScore(standing.objective.id, standing.score);
   const result = el("div", { class: "speedrun-stat", dataset: { testid: "daily-challenge-result" } }, [el("strong", { text: "Your score: " }), `${scoreText} `, el("span", { "aria-hidden": "true", text: challengeScoreBlocks(standing.objective.id, standing.score) })]);
+  const postLine = line("daily-challenge-post-line", "");
+  postLine.setAttribute("aria-live", "polite");
   const boardLine = line("daily-challenge-board-line", "");
   boardLine.setAttribute("aria-live", "polite");
   const boardHost = el("div");
   const callsign = el("strong", { dataset: { testid: "daily-challenge-handle" } });
   const reroll = el("button", { class: "btn btn-sm", type: "button", dataset: { testid: "daily-challenge-reroll" }, text: "New Callsign" });
-  const identity = el("div", { class: "row compact small" }, ["Listed as ", callsign, reroll]);
-  element.replaceChildren(goal, result, identity, boardLine, boardHost);
+  const identity = el("div", {}, [el("div", { class: "row compact small" }, ["Your callsign: ", callsign, reroll])]);
+  element.replaceChildren(goal, result, identity, postLine, boardLine, boardHost);
 
   const refresh = async ({ rerollHandle = false } = {}) => {
+    if (!current()) return;
     const handle = dailyHandle({ reroll: rerollHandle });
     callsign.textContent = handle;
     if (!getCommunityParticipation()) {
       identity.hidden = true;
+      postLine.textContent = "";
       boardHost.replaceChildren();
       boardLine.textContent = "Turn on Community Stats in Settings to post this score under a callsign and see the day's board. Nothing is sent while it is off.";
       return;
     }
     identity.hidden = false;
+    postLine.textContent = "Checking your shared score…";
     boardLine.textContent = "Checking the day's board…";
-    const submission = await submitDailyScore({ day: standing.day, objective: standing.objective.id, score: standing.score, handle }, { admitted: current });
-    if (!current()) return;
-    const board = await fetchDailyBoard(standing.day);
-    if (!current()) return;
-    if (!board) {
-      boardHost.replaceChildren();
-      boardLine.textContent = submission.status === "failed" ? "Could not reach the shared board. Your score is still yours; it will be posted next time." : "Could not reach the shared board right now.";
-      return;
+    reroll.disabled = true;
+    try {
+      const browserId = participantId();
+      const admitted = () => current() && getCommunityParticipation() && participantId() === browserId;
+      const submission = await submitDailyScore({ day: standing.day, objective: standing.objective.id, score: standing.score, handle }, { admitted });
+      if (!admitted()) return;
+      postLine.textContent = Number.isInteger(submission.best)
+        ? `Your best shared score: ${formatChallengeScore(standing.objective.id, submission.best)} under ${handle}.`
+        : "This score could not be confirmed on the shared board. The game will try again next time.";
+      const board = await fetchDailyBoard(standing.day, { fresh: submission.status === "sent" });
+      if (!admitted()) return;
+      boardLine.textContent = board
+        ? `${board.gms} ${board.gms === 1 ? "GM has" : "GMs have"} posted a score for ${standing.day}. Scores are reported by each browser and are not verified.`
+        : "Could not reach the shared board right now.";
+      boardHost.replaceChildren(...(board ? [boardTable(board)] : []));
+    } finally {
+      reroll.disabled = false;
     }
-    const place = dailyBoardPlace(board, standing.score);
-    boardLine.textContent = `${board.gms} ${board.gms === 1 ? "GM has" : "GMs have"} posted a score for ${standing.day}.${place ? ` Yours places ${place}.` : ""} Scores are reported by each browser and are not verified.`;
-    boardHost.replaceChildren(boardTable(board, handle));
   };
   reroll.addEventListener("click", () => {
     refresh({ rerollHandle: true }).catch((error) => recordClientDiagnostic({ surface: "challenge", operation: "daily-challenge-reroll", error, severity: "warning" }));

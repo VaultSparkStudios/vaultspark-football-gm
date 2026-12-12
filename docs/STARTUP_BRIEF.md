@@ -1,14 +1,14 @@
 <!-- generated-by: scripts/render-startup-brief.mjs v3.1 -->
-<!-- generated-at: 2026-12-10 (Session 141 closeout) -->
+<!-- generated-at: 2026-12-12 (Session 142 closeout) -->
 <!-- fast-boot-valid-until: next session if within 24h -->
 <!-- brief-coherent: true -->
 <!-- lifecycle-authority-fingerprint: 06c3f662e849c4b7 -->
 <!-- genius-authority-fingerprint: 40f22690f36377ed -->
-<!-- session-authority: committed=S141 · SIL=S141 · status=S141 · handoff=S141; divergent=false -->
+<!-- session-authority: committed=S142 · SIL=S142 · status=S142 · handoff=S142; divergent=false -->
 
 # Startup Brief — Franchise Architect: Football
 
-> **Fast-boot brief** — generated at Session 141 closeout · 2026-12-10.
+> **Fast-boot brief** — generated at Session 142 closeout · 2026-12-12.
 > Valid for next session if started within 24h. For sessions >24h later, load context files fresh (start.md §3).
 
 ---
@@ -17,12 +17,12 @@
 ╔════════════════════════════════════════════════════════════════╗
 ║  🎮 FRANCHISE ARCHITECT: FOOTBALL                                ║
 ║  game · deployed/public-unlaunched · FORGE                       ║
-║  Session 142 · 2026-12-10 · BUILDER MODE                         ║
+║  Session 143 · 2026-12-12 · BUILDER MODE                         ║
 ║  Owner: VaultSpark Studios                                       ║
 ╚════════════════════════════════════════════════════════════════╝
 
-╔══ LAST SESSION (S141) - WHAT SHIPPED ══════════════════════════╗
-║  S141: save transfer by one-time code and a shared daily board   ║
+╔══ LAST SESSION (S142) - WHAT SHIPPED ══════════════════════════╗
+║  S142 recovered the prior follow-up: hosted CI and local commun  ║
 ║  Tests Unverified for this session                               ║
 ║  Deploy —                                                        ║
 ╚════════════════════════════════════════════════════════════════╝
@@ -34,15 +34,15 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ PROJECT PROFILE ═════════════════════════════════════════════╗
-║  Profile · game · cache stale 7d · refresh required              ║
+║  Profile · game · cache stale 9d · refresh required              ║
 ║  ✓ Lifecycle authority · local FORGE · registry FORGE            ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ SCORE ═══════════════════════════════════════════════════════╗
 ║                                                                  ║
 ║    652/1000   ███████████████░░░░░░░░░   65%                     ║
-║    SIL v3.0  ·  Avg3: 649.3  ·  Velocity 3→                      ║
-║    Active 0d · closeout 0d · source: newest SIL/status/handoff   ║
+║    SIL v3.0  ·  Avg3: 650.7  ·  Velocity 2→                      ║
+║    Active 1d · closeout 1d · source: newest SIL/status/handoff   ║
 ║    Trend  ▁▁▁▁▁  →  (last 5 sessions)                            ║
 ║                                                                  ║
 ║    Category         Score  Bar        Spark   Δ                  ║
@@ -60,27 +60,27 @@
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
-╔══ WHERE WE LEFT OFF  ·  Session 141 ═══════════════════════════╗
-║  Shipped:  S141: 22-item plan at 15 full, 4 reduced, 2 dropped,  ║
+╔══ WHERE WE LEFT OFF  ·  Session 142 ═══════════════════════════╗
+║  Shipped:  S142 recovered the post-closeout follow-up. Browser   ║
 ║  Tests: Unverified for this session                              ║
 ║  Deploy: Exact 85572c72/c685540f staging, production and backen  ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ CONTEXT METER ═══════════════════════════════════════════════╗
-║  ✓  ░░░░░░░░░░░░░░░░░░░░░░░░    2% used                          ║
-║     3,085 / 200,000 tok  ·  unknown/default  ·  heuristic        ║
-║     ~1,543 tok/turn  ·  cache 50%  ·  117 turns to compact       ║
+║  ✓  █░░░░░░░░░░░░░░░░░░░░░░░    2% used                          ║
+║     5,589 / 272,000 tok  ·  codex/codex-272k  ·  heuristic       ║
+║     ~2,795 tok/turn  ·  cache 50%  ·  87 turns to compact        ║
 ║     Verdict: CONTINUE                                            ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ SIGNALS ═════════════════════════════════════════════════════╗
 ║  ⚠ Tests STALE · current unverified; historical 441/441          ║
 ║  (2026-11-13)                                                    ║
-║  ✓  Velocity      3   ·  Debt: ↑                                 ║
+║  ✓  Velocity      2   ·  Debt: ↑                                 ║
 ║  ⚠  Runway        not tracked                                    ║
-║  ✓  Context age   0d                                             ║
-║  ⚠  IGNIS         42204 FORGE  ·  8d old                         ║
-║  ⛔  Truth         S141 plan at 15 full, 4 reduced, 2 dropped, 1  ║
+║  ✓  Context age   1d                                             ║
+║  ⚠  IGNIS         42204 FORGE  ·  10d old                        ║
+║  ⛔  Truth         S142 recovery verified fc72e3f2 test and gran  ║
 ║  ✓  Compliance   37/37 (100%) · status source                    ║
 ║  ✓  Genome dims   all stable  (0/25)                             ║
 ║  ✓  Entropy       0.177  (healthy)                               ║
@@ -89,7 +89,7 @@
 ║  ✓  Templates     v3.3 aligned                                   ║
 ║  —  Revenue sig.  prelaunch · not applicable                     ║
 ║  ✓  Deploy gaps   no gaps (run: ops deploy-gaps)                 ║
-║  ⚠  Doctor        6/12 (50%)  ·  6 warn                          ║
+║  ⛔  Doctor        11/12 (92%)  ·  1 failing                      ║
 ║  ✓  Cost          Max flat-rate · $0.00/7d notional · no alarm   ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -107,13 +107,13 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ MOMENTUM METER ══════════════════════════════════════════════╗
-║  Velocity:   ▁▁▁▁▁  3→  (last 5 sessions)                        ║
-║  Intent:     ?% achieved last 5                                  ║
-║  Streak:     — (last intent not achieved)                        ║
+║  Velocity:   ▁▁▁▁▁  2→  (last 5 sessions)                        ║
+║  Intent:     20% achieved last 5                                 ║
+║  Streak:     ✓ 1 consecutive achieved-intent session             ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ SIL FORECAST (next session) ═════════════════════════════════╗
-║  Projected:  653/1000  (↑1 vs current 652)                       ║
+║  Projected:  650/1000  (↓2 vs current 652)                       ║
 ║  All categories forecast stable or rising.                       ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -141,5 +141,5 @@
 
 ---
 
-*Generated by `scripts/render-startup-brief.mjs v3.1` · Session 141 closeout · 2026-12-10*
+*Generated by `scripts/render-startup-brief.mjs v3.1` · Session 142 closeout · 2026-12-12*
 *Run `node scripts/ops.mjs doctor` for live health check · `node scripts/ops.mjs genius-list` to refresh hit list*

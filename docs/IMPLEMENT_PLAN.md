@@ -1,10 +1,14 @@
-<!-- Session 135 · source: docs/AUDIT_2026-12-02_SESSION135.json -->
-# S135 Implementation Plan
+<!-- Session 143 · source: docs/AUDIT_2026-12-11_SESSION143.json -->
+# Beta-hardening implementation plan
 
-Stage FORGE/FB from local project status, yellow, beta hardening. Select both outcomes at L2.
+Select both outcomes at L2 for the project's FORGE/FB beta.
 
-1. **bounded-raw-integrity** — security, privacy, data integrity and abuse controls. Replace recursive traversal with a resumable explicit stack over the same raw object graph. Preserve root scope, finite-number detection, issue paths, cycles and hard per-pass/total ceilings. Invalid budgets must refuse. Tests cover corruption after an early pass, deep nesting, cycles, exact limits and exhausted total budget. The default one-shot API remains bounded; realism consumes bounded passes with a finite total ceiling.
+## Confirm replacement before consuming a save-transfer code
 
-2. **checkpoint-raw-coverage** — observability and actionable analytics. Scan each completed raw season before checkpoint serialization, including warehouse. Carry contiguous per-season receipts into source/config-bound checkpoints, preserve fail/incomplete across resume, and explicitly mark legacy missing coverage incomplete. Validate receipt shape/sequence before restoration. Tests inject raw non-finite state lost by JSON and omitted warehouse data, resume with no further seasons, reject malformed coverage, and compare uninterrupted/resumed football and RNG results. Run a fresh continuous 24-season hosted diagnostic and retain its actual integrity/calibration findings.
+Ask for confirmation before making the one-time request. Keep the code and active league on cancel and serialize transfer controls. Browser proves cancel does not consume the code or change the league, then confirms once from a different active league.
 
-Wave 1: startup and fresh audit. Wave 2: both implementations and independent review. Wave 3: exact staging/production release and ordered closeout. Stop after both outcomes and release/closeout proof.
+## Report the daily submission and saved best accurately
+
+Read the submission acknowledgement and show the saved best separately from the local run. Retain rejection feedback while showing a readable board and drop inferred private placement. Browser proves a higher saved best, a failed post with a visible board, sharing off and a callsign update.
+
+Review desktop and mobile in both themes. Verify independent staging, exact candidate CI, and both production Pages and API readback.

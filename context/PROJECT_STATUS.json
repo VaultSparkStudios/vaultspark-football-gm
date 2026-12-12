@@ -121,49 +121,19 @@
   "silHealth": 652,
   "silHealthMax": 1000,
   "doctorScore": {
-    "blockingFailing": 0,
+    "blockingFailing": 1,
     "total": 12,
-    "failing": 0,
-    "score": 50,
-    "date": "2026-12-10",
-    "passing": 6,
-    "warning": 6,
+    "failing": 1,
+    "score": 92,
+    "date": "2026-12-12",
+    "passing": 11,
+    "warning": 0,
     "checks": [
       {
-        "id": "release-authority-live-staging-observed",
-        "status": "warning",
-        "blocking": false,
-        "detail": "stable staging unknown: The operation was aborted due to timeout"
-      },
-      {
-        "id": "release-authority-live-production-observed",
-        "status": "warning",
-        "blocking": false,
-        "detail": "production unknown: The operation was aborted due to timeout"
-      },
-      {
-        "id": "release-authority-checked-staging-current",
-        "status": "warning",
-        "blocking": false,
-        "detail": "checked 85572c72c6f06efd7a71e369fe1df145ab88f670 · live unknown"
-      },
-      {
-        "id": "release-authority-checked-publication-current",
-        "status": "warning",
-        "blocking": false,
-        "detail": "checked 85572c72c6f06efd7a71e369fe1df145ab88f670 · live unknown"
-      },
-      {
-        "id": "release-authority-release-source-current",
-        "status": "warning",
-        "blocking": false,
-        "detail": "release source 85572c72c6f06efd7a71e369fe1df145ab88f670 · live staging unknown"
-      },
-      {
         "id": "release-authority-git-head-covered-by-publication",
-        "status": "warning",
-        "blocking": false,
-        "detail": "HEAD 332caf2967d43879fbe1ecc74c1c41a2185e638a is not covered by live production unknown"
+        "status": "failing",
+        "blocking": true,
+        "detail": "HEAD 0325569cb811328ca4ca62dfa04bae38ddfe50cc is not covered by live production 85572c72c6f06efd7a71e369fe1df145ab88f670"
       }
     ]
   },

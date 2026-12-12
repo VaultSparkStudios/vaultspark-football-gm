@@ -29,10 +29,12 @@ async function startFranchise(page) {
   if (await fullView.isVisible().catch(() => false)) await fullView.click();
 }
 
-test("a league is sent under a one-time code and received back through the panel", async ({ page }) => {
+test("receiving a one-time transfer requires consent before replacing a different league", async ({ page }) => {
   test.setTimeout(240_000);
   const held = new Map();
   const seen = [];
+  const collectionGate = Promise.withResolvers();
+  const countRequests = (method) => seen.filter((entry) => entry.startsWith(`${method} `)).length;
   await page.route("**/community/v1/transfer/*", async (route) => {
     const request = route.request();
     const id = new URL(request.url()).pathname.split("/").pop();
@@ -43,6 +45,7 @@ test("a league is sent under a one-time code and received back through the panel
       held.set(id, request.postDataBuffer());
       return route.fulfill({ status: 201, headers: cors, contentType: "application/json", body: JSON.stringify({ expiresAt: "2099-01-01T00:00:00.000Z", ttlSeconds: 3600 }) });
     }
+    if (countRequests("GET") === 1) await collectionGate.promise;
     const payload = held.get(id);
     held.delete(id);
     if (!payload) return route.fulfill({ status: 404, headers: cors, contentType: "application/json", body: JSON.stringify({ error: "No save is waiting under that code. Codes work once and last an hour." }) });
@@ -75,18 +78,69 @@ test("a league is sent under a one-time code and received back through the panel
   const typed = (await code.textContent()).trim();
   expect(id).not.toContain(typed.replace(/-/g, "").toLowerCase());
 
-  // Receive: the same code, typed in lower case, brings the league back and is used up.
-  await panel.locator("#saveTransferCodeInput").fill(typed.toLowerCase());
-  await panel.locator('[data-testid="save-transfer-receive"]').click();
+  await page.evaluate(async () => {
+    const { api } = await import("./lib/appState.js");
+    await api("/api/new-league", { method: "POST", body: { seed: 118, startYear: 2026, controlledTeamId: "MIA", mode: "play" } });
+    await (await import("./lib/gameFlow.js")).loadState();
+  });
+  const activeTeam = () => page.evaluate(async () => {
+    const { api } = await import("./lib/appState.js");
+    return (await api("/api/state")).controlledTeamId;
+  });
+  expect(await activeTeam()).toBe("MIA");
+
+  const input = panel.locator("#saveTransferCodeInput");
+  const receive = panel.getByTestId("save-transfer-receive");
+  const confirmation = panel.locator("#saveTransferConfirmation");
+  const cancel = confirmation.getByRole("button", { name: "Cancel" });
+  const confirm = confirmation.getByRole("button", { name: "Replace League" });
+
+  await input.fill("invalid");
+  await receive.click();
+  await expect(input).toHaveAttribute("aria-invalid", "true");
+  await expect(confirmation).toBeHidden();
+  await expect(input).toBeFocused();
+  expect(countRequests("GET")).toBe(0);
+
+  // Cancel through the safe default focus without sending the one-time request.
+  await input.fill(typed.toLowerCase());
+  await receive.click();
+  await expect(confirmation).toContainText("Replace the open league?");
+  await expect(cancel).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(confirmation).toBeHidden();
+  await expect(receive).toBeFocused();
+  await expect(input).toHaveValue(typed.toLowerCase());
+  expect(countRequests("GET")).toBe(0);
+  expect(held.size).toBe(1);
+  expect(await activeTeam()).toBe("MIA");
+
+  await receive.click();
+  await confirm.click();
+  try {
+    await expect.poll(() => countRequests("GET")).toBe(1);
+    await expect(receive).toBeDisabled();
+    await expect(input).toBeDisabled();
+    await expect(panel.getByTestId("save-transfer-send")).toBeDisabled();
+    await expect(profile.getByTestId("save-transfer-btn")).toBeDisabled();
+    await expect(profile.getByTestId("load-btn")).toBeDisabled();
+    await expect(profile.locator("#importSnapshotBtn")).toBeDisabled();
+  } finally {
+    collectionGate.resolve();
+  }
   await expect(panel.locator("#saveTransferStatus")).toContainText("League received", { timeout: 120_000 });
   expect(held.size).toBe(0);
-  expect(seen.filter((entry) => entry.startsWith("POST")).length).toBe(1);
-  expect(seen.filter((entry) => entry.startsWith("GET")).length).toBe(1);
+  expect(countRequests("POST")).toBe(1);
+  expect(countRequests("GET")).toBe(1);
   await expect(page.locator("#statusChip")).toContainText("Ready", { timeout: 60_000 });
+  expect(await activeTeam()).toBe("BUF");
 
   // A second use of the code finds nothing and the panel does not claim success.
-  await panel.locator("#saveTransferCodeInput").fill(typed);
-  await panel.locator('[data-testid="save-transfer-receive"]').click();
-  await expect.poll(() => seen.filter((entry) => entry.startsWith("GET")).length, { timeout: 60_000 }).toBe(2);
-  await expect(panel.locator("#saveTransferCodeInput")).toHaveValue(typed);
+  await input.fill(typed);
+  await receive.click();
+  await confirm.click();
+  await expect(panel.locator("#saveTransferStatus")).toContainText("No save is waiting under that code");
+  expect(countRequests("GET")).toBe(2);
+  await expect(input).toHaveValue(typed);
+  expect(await activeTeam()).toBe("BUF");
 });
