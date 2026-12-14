@@ -107,14 +107,28 @@ export function renderRoster() {
   const table = document.getElementById("rosterTable");
   const tr = table.querySelectorAll("tr");
   for (let i = 1; i < tr.length; i += 1) {
+    const cell = tr[i].lastElementChild;
+    if (!ownClub) {
+      cell.textContent = "View only";
+      continue;
+    }
     const player = rows[i - 1];
     const source = visible[i - 1], pending = Boolean(source.standardElevation?.pending);
     const isSelected = player.id === state.selectedDesignationPlayerId;
-    const id = escapeHtml(player.id);
-    const move = (act, label) => `<button data-act="${act}" data-id="${id}" ${pending ? 'disabled' : ''} ${act === 'release' ? 'class="warn"' : ''}>${label}</button>`;
-    const actions = [`<button data-designation-select="${id}">${isSelected ? 'Selected' : 'Select'}</button>`, move('release', 'Release')];
+    const id = player.id;
+    const move = (act, label) => {
+      const button = Object.assign(document.createElement("button"), { type: "button", textContent: label, disabled: pending });
+      button.dataset.act = act;
+      button.dataset.id = id;
+      if (act === 'release') button.className = 'warn';
+      return button;
+    };
+    const select = Object.assign(document.createElement("button"), { type: "button", textContent: isSelected ? 'Selected' : 'Select' });
+    select.dataset.designationSelect = id;
+    const actions = [select, move('release', 'Release')];
     if (source.rosterSlot === 'practice') actions.push(move('active', 'To Active'), move('elevate', pending ? 'Elevation pending' : 'Elevate for Game'));
-    tr[i].lastElementChild.innerHTML = ownClub ? actions.join(" ") : "View only";
+    cell.replaceChildren();
+    for (const button of actions) cell.append(button, " ");
   }
   decoratePlayerColumnFromRows("rosterTable", rows, { idKeys: ["id"] });
   if (table.closest(".tab-panel.active")) {

@@ -160,14 +160,29 @@ function renderDepthComparison() {
   const dashboard = state.dashboard;
   lineupBrief = buildLineupBrief({ year: dashboard.currentYear, week: dashboard.currentWeek,
     team: document.getElementById("depthTeamSelect").selectedOptions[0]?.textContent || "", position, options });
-  const row = (label, value) => `<tr><th scope="row">${escapeHtml(label)}</th>${lineupBrief.options.map(option => `<td>${escapeHtml(value(option) ?? "–")}</td>`).join("")}</tr>`;
-  const headings = lineupBrief.options.map(option => `<th scope="col"><button type="button" class="link-btn" data-player-id="${escapeHtml(option.id)}">${escapeHtml(option.name)}</button></th>`);
-  output.innerHTML = `<table aria-label="Player comparison"><thead><tr><td></td>${headings.join("")}</tr></thead><tbody>
-    ${row("Availability", option => option.status)}
-    ${row("Cap hit", option => option.capHit == null ? null : fmtMoney(option.capHit))}
-    ${exclusive ? "" : row("Saved snap share", option => formatDepthSharePercent(option.snapShare))}
-    ${lineupBrief.ratingLabels.map((label, index) => row(label, option => option.grades[index])).join("")}
-    </tbody></table>`;
+  const table = document.createElement("table");
+  table.setAttribute("aria-label", "Player comparison");
+  const headings = table.createTHead().insertRow();
+  headings.insertCell();
+  for (const option of lineupBrief.options) {
+    const header = document.createElement("th");
+    header.scope = "col";
+    const button = Object.assign(document.createElement("button"), { type: "button", className: "link-btn", textContent: option.name });
+    button.dataset.playerId = option.id;
+    header.append(button);
+    headings.append(header);
+  }
+  const body = table.createTBody();
+  const addRow = (label, value) => {
+    const row = body.insertRow();
+    row.append(Object.assign(document.createElement("th"), { scope: "row", textContent: label }));
+    for (const option of lineupBrief.options) row.insertCell().textContent = value(option) ?? "–";
+  };
+  addRow("Availability", option => option.status);
+  addRow("Cap hit", option => option.capHit == null ? null : fmtMoney(option.capHit));
+  if (!exclusive) addRow("Saved snap share", option => formatDepthSharePercent(option.snapShare));
+  lineupBrief.ratingLabels.forEach((label, index) => addRow(label, option => option.grades[index]));
+  output.replaceChildren(table);
 }
 
 export function renderDepthBoard() {
@@ -524,11 +539,12 @@ function bindDepthBoard(table) {
     const order = [...state.depthOrder].sort((a, b) => score(b) - score(a));
     suggestion = { order, previous: state.depthOrder.join("|") };
     const players = new Map(state.depthRoster.map(row => [row.id, row]));
-    document.getElementById("depthSuggestionOrder").innerHTML = order.map(id => {
+    const suggestionList = order.map(id => {
       const row = rows.get(id);
       const player = players.get(id);
-      return `<li>${escapeHtml(player?.name || row?.player || "Player")} · ${escapeHtml(depthStatus(player, row).text)}</li>`;
-    }).join("");
+      return Object.assign(document.createElement("li"), { textContent: `${player?.name || row?.player || "Player"} · ${depthStatus(player, row).text}` });
+    });
+    document.getElementById("depthSuggestionOrder").replaceChildren(...suggestionList);
     preview.hidden = false;
     document.getElementById("depthApplySuggestion").focus();
   });

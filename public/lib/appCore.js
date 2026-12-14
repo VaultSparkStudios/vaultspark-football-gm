@@ -1144,7 +1144,9 @@ export function decoratePlayerColumnFromRows(tableId, rows, { nameKey = "player"
     if (!playerId || !playerName) continue;
     const td = tr[i].children[nameIndex];
     if (!td) continue;
-    td.innerHTML = `<button class="link-btn" data-player-id="${escapeHtml(playerId)}">${escapeHtml(playerName)}</button>`;
+    const button = Object.assign(document.createElement("button"), { type: "button", className: "link-btn", textContent: playerName });
+    button.dataset.playerId = playerId;
+    td.replaceChildren(button);
   }
 }
 

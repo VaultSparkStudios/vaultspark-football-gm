@@ -706,7 +706,9 @@ export async function loadDepthChart() {
   const token = beginHydration("depth-chart", key);
   if (key !== state.depthLoadedKey) {
     state.depthLoadedKey = null;
-    document.getElementById("depthTable").innerHTML = "<tr><td>Loading this position…</td></tr>";
+    const table = document.getElementById("depthTable");
+    table.replaceChildren();
+    table.insertRow().insertCell().textContent = "Loading this position…";
     document.getElementById("depthCompare").hidden = true;
     document.getElementById("depthRoomSummary").textContent = "";
     for (const id of ["depthBestLineupBtn", "saveDepthBtn", "depthUndoBtn"]) document.getElementById(id).hidden = true;

@@ -811,6 +811,8 @@ async function runEvidence() {
             await captureElement(page, outputDir, `${viewport.name}-prediction-receipt-${theme}`, "#weeklyPredictionsPanel", records);
           }
           if (tabId === "rosterTab") {
+            const outlook = page.locator("#rosterOutlook");
+            if (!(await outlook.evaluate(details => details.open))) await outlook.locator("summary").click();
             await captureElement(page, outputDir, `${viewport.name}-roster-window-${theme}`, "#rosterWindowTable", records);
             await captureElement(page, outputDir, `${viewport.name}-mentorship-${theme}`, "#mentorshipPanel", records);
           }

@@ -580,6 +580,7 @@ test("roster window map renders development and succession pressure", async ({ p
   await waitGameReady(page);
 
   // S113: the internal profile version is no longer shown to players.
+  await page.locator("#rosterOutlook > summary").click();
   await expect(page.locator("#rosterWindowSummary")).toContainText("Succession watch");
   await expect(page.locator("#rosterWindowSummary .decision-facts dt")).toHaveText(["Rising rooms", "Succession watch"]);
   await expect(page.locator("#rosterWindowSummary")).not.toContainText(PLAYER_DEVELOPMENT_PROFILE.version);

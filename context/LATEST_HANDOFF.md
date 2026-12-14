@@ -1,4 +1,4 @@
-# Latest Handoff — Session 145
+# Session 145 Closeout
 
 ## Where We Left Off (Session 145)
 

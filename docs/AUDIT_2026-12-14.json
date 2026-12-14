@@ -322,6 +322,11 @@
           "at": "2026-12-14T08:42:35.578Z",
           "status": "blocked",
           "note": "The browser replacement test preserved the open club after cancel and created a backup before switching. Exact service role and write readback needs the outstanding scope approval."
+        },
+        {
+          "at": "2026-12-14T08:53:42.251Z",
+          "status": "implementation-verified",
+          "note": "The replacement confirmation, restore point, and retained save were verified in the native browser. Production restricted-role application remains blocked on explicit authorization."
         }
       ],
       "ladder": {
@@ -373,6 +378,11 @@
           "at": "2026-12-14T08:42:35.585Z",
           "status": "source-shipped",
           "note": "Position grades lead all ten roles in targeted unit tests. Prospect redaction, empty denominators and historical production passed. Desktop and phone dossiers rendered and Escape returned to the originating row. Hosted acceptance is pending."
+        },
+        {
+          "at": "2026-12-14T08:53:42.260Z",
+          "status": "implementation-verified",
+          "note": "All ten roles, missing samples, and prospect redaction passed focused unit coverage. Desktop and phone render position facts and return focus after Escape."
         }
       ],
       "ladder": {
@@ -475,6 +485,11 @@
           "at": "2026-12-14T08:42:35.672Z",
           "status": "source-shipped",
           "note": "Local browser covered position-room keyboard and touch movement, ordering, save and undo. Both themes show aligned comparison ratings. Suggestion previews require an explicit commit. Exact hosted proof is pending."
+        },
+        {
+          "at": "2026-12-14T08:53:42.266Z",
+          "status": "implementation-verified",
+          "note": "Desktop and phone captured the default roster and room comparison. Pointer and keyboard order changes were browser-tested, and the undo case passed three repeats after a reload fix."
         }
       ],
       "ladder": {
@@ -577,6 +592,11 @@
           "at": "2026-12-14T08:42:35.683Z",
           "status": "source-shipped",
           "note": "Home, Features, Updates, FAQ, Privacy and Contact were aligned to the role of each surface. Existing aliases and exact staged public truth still require an artifact run."
+        },
+        {
+          "at": "2026-12-14T08:53:42.272Z",
+          "status": "implementation-verified",
+          "note": "The configured Pages build and built-browser smoke passed. Updated claims and URLs rendered in local desktop and phone. Exact hosted verification remains open."
         }
       ],
       "ladder": {
@@ -830,6 +850,11 @@
           "at": "2026-12-14T08:42:35.709Z",
           "status": "source-shipped",
           "note": "Real lineup usage and coaching survived transaction and game pruning plus save reload. Traded picks and team history use fictional identities. Exact candidate golden checks remain pending."
+        },
+        {
+          "at": "2026-12-14T08:53:42.367Z",
+          "status": "implementation-verified",
+          "note": "Local tests verify fictional identities, picks after compaction, and the game and coaching receipt after pruning and reloading."
         }
       ],
       "ladder": {
@@ -881,6 +906,11 @@
           "at": "2026-12-14T08:42:35.716Z",
           "status": "blocked",
           "note": "No cohort outcomes or beta/launch authority. Technical promotion has a separate evidence trail."
+        },
+        {
+          "at": "2026-12-14T08:53:42.373Z",
+          "status": "implementation-verified",
+          "note": "Candidate commit, exact build, focused browser acceptance, and staged provider preflight were exercised. The beta support, trial and approval requirements remain open."
         }
       ],
       "ladder": {
@@ -1130,5 +1160,5 @@
     "premiseDigest": "6d3ed853b7a764952c2e622ad1b707c969a15f1d7aff03b7c3078e9ef2b0933e",
     "implementationDirty": []
   },
-  "executionUpdatedAt": "2026-12-14T08:42:35.732Z"
+  "executionUpdatedAt": "2026-12-14T08:53:42.373Z"
 }
