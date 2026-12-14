@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0",
+  "sourceRevision": "3f5172676c9cea32df9af16570904c61ff87ac75",
+  "artifactDigest": "f60309a2fe5ba60bc655dc7c00ed125cc74f6a44f4ace0ce2b72bd425f8051e9",
+  "origin": "https://staging.playfranchisearchitect.com",
+  "route": "/",
+  "verified": false,
+  "observedAt": "2026-12-14T17:42:54.159Z",
+  "receipt": "reports/s145-player-card-performance.json",
+  "receiptSha256": "67ef7b8050687101c35db94695504709f3eeeb60a65ab64959dbdf97078e9a74",
+  "profiles": [
+    {
+      "name": "desktop",
+      "runs": 7,
+      "lcpMs": 3204,
+      "inpMs": 24,
+      "cls": 0.0124
+    },
+    {
+      "name": "mobile",
+      "runs": 7,
+      "lcpMs": 3084,
+      "inpMs": 16,
+      "cls": 0.0487
+    }
+  ],
+  "note": "Hosted lab measurements. Field outcomes remain unmeasured. The staged homepage exceeded the 1.8-second lab target. A separate set of four paired phone-width navigations measured median Largest Contentful Paint of 4498 ms on staging and 3938 ms on the prior live build. Both origins served identical homepage bytes in all eight navigations. The beta performance check remains open."
+}

@@ -24,6 +24,16 @@ Exact staging verified the desktop worker and phone-width in-page runtime. In ea
 
 The browser advanced through the first season review to the retirements stage and reopened that exact state after reload.
 
+## Scouting-card and roster repair
+
+Downloaded scouting cards show the player silhouette and fictional club name. Four desktop and phone-width exports across dark and light themes matched the staged pixels in production. Roster player thumbnails now draw even when the browser repeatedly offers short idle slots, while foreground simulation and dossier work retain priority. The staged trade updated the club kit and preserved the face, body recipe and phone-width dossier after save export, import and reload.
+
+Pages 3f517267 passed 11 required CI jobs, 339 responsive captures and 14 provenance checks on each Pages origin. The Community API independently returned HTTP 200 with schema 5 ready on 2c9f8ded. The staged homepage exceeded the 1.8-second lab target. A separate set of four paired phone-width navigations measured median Largest Contentful Paint of 4498 ms on staging and 3938 ms on the prior live build. Both origins served identical homepage bytes in all eight navigations. The beta performance check remains open.
+
+Five matched browser pairs per profile. Median timings for the desktop worker were 419 to 420 ms for the dossier, 1456 to 1501 ms for a guarded week advance, and 10925 to 10948 ms for reopening the 30-season save. Median timings for the phone-width in-page runtime were 391 to 392 ms for the dossier, 1469 to 1457 ms for a guarded week advance, and 10825 to 11390 ms for reopening the 30-season save.
+
+[Exact release evidence](../reports/s145-player-card-release.json)
+
 ## Remaining acceptance
 
 Production database role verification, mailbox delivery and reply, a named support operator, blinded portrait recognition, paired Football GM playtests, and public-beta or launch authority remain open. Wider desk redesign and agent proposal benchmarking retain their audit acceptance.

@@ -89,6 +89,10 @@ Exact 2c9f8ded went live on staging, production Pages and the Community API. CI 
 
 Roster portraits now yield to keyboard and pointer actions, guarded simulation, and pending or open player dossiers. The cached roster resumes with the same rendered portraits. Pages source 28fd6369 passed all 11 required CI jobs in run 49302415016 and 339 responsive captures in workflow 49303731697. Staging and production each passed 14 provenance checks. Community API source 2c9f8ded returned HTTP 200 with schema 5 ready. Matched pre-audit and final dossier medians were 824 ms and 419 ms desktop and 780 ms and 388 ms at phone width. Guarded week medians were 1433 ms and 1467 ms desktop and 1472 ms and 1485 ms at phone width.
 
+## 2026-12-14 — S145 scouting-card and roster release
+
+Downloaded scouting cards show the player silhouette and fictional club name. Four desktop and phone-width exports across dark and light themes matched the staged pixels in production. Roster player thumbnails now draw even when the browser repeatedly offers short idle slots, while foreground simulation and dossier work retain priority. The staged trade updated the club kit and preserved the face, body recipe and phone-width dossier after save export, import and reload. Pages 3f517267 passed 11 required CI jobs, 339 responsive captures and 14 provenance checks on each Pages origin. The Community API independently returned HTTP 200 with schema 5 ready on 2c9f8ded. The staged homepage exceeded the 1.8-second lab target. A separate set of four paired phone-width navigations measured median Largest Contentful Paint of 4498 ms on staging and 3938 ms on the prior live build. Both origins served identical homepage bytes in all eight navigations. The beta performance check remains open.
+
 <!-- ledger-roll:pointer -->
 ---
 

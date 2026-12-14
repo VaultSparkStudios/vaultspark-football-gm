@@ -1,0 +1,626 @@
+{
+  "revision": "3f5172676c9cea32df9af16570904c61ff87ac75",
+  "artifact": "f60309a2fe5ba60bc655dc7c00ed125cc74f6a44f4ace0ce2b72bd425f8051e9",
+  "verifiedAt": "2026-12-14T19:18:29.700Z",
+  "origins": [
+    {
+      "label": "staging",
+      "deploymentId": "3cb8754b-2169-4a98-948a-6a1480fe019b",
+      "revision": "3f5172676c9cea32df9af16570904c61ff87ac75",
+      "artifact": "f60309a2fe5ba60bc655dc7c00ed125cc74f6a44f4ace0ce2b72bd425f8051e9",
+      "provenance": {
+        "status": "verified",
+        "checksPassed": 14,
+        "checksTotal": 14
+      }
+    },
+    {
+      "label": "production",
+      "deploymentId": "493d33c5-fd2b-4f78-a298-456511c85f28",
+      "revision": "3f5172676c9cea32df9af16570904c61ff87ac75",
+      "artifact": "f60309a2fe5ba60bc655dc7c00ed125cc74f6a44f4ace0ce2b72bd425f8051e9",
+      "provenance": {
+        "status": "verified",
+        "checksPassed": 14,
+        "checksTotal": 14
+      }
+    }
+  ],
+  "ci": {
+    "runId": 49350088101,
+    "attempt": 1,
+    "requiredJobs": 11
+  },
+  "runs": {
+    "Deploy Pages": {
+      "conclusion": "success",
+      "databaseId": 49351798769,
+      "event": "workflow_dispatch",
+      "headSha": "3f5172676c9cea32df9af16570904c61ff87ac75",
+      "name": "Deploy Pages",
+      "status": "completed",
+      "url": "https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/49351798769"
+    },
+    "Deploy Backend Runtime": {
+      "conclusion": "success",
+      "databaseId": 49277127118,
+      "event": "workflow_dispatch",
+      "headSha": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+      "name": "Deploy Backend Runtime",
+      "status": "completed",
+      "url": "https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/49277127118"
+    }
+  },
+  "backend": {
+    "status": 200,
+    "sourceRevision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+    "ready": true,
+    "schemaVersion": 5
+  },
+  "responsiveness": {
+    "runId": 49351798769,
+    "sourceRevision": "3f5172676c9cea32df9af16570904c61ff87ac75",
+    "jobId": 151939917966,
+    "captures": 339,
+    "profiles": 3,
+    "complete": true,
+    "archive": {
+      "id": 16800480157,
+      "digest": "sha256:35955d8fd897418e7f206b321440dc803eb6b5326269c690c4aacafdef5beef2",
+      "bytes": 98257971,
+      "name": "responsive-evidence-49351798769-1-aggregate"
+    }
+  },
+  "journeys": {
+    "revision": "3f5172676c9cea32df9af16570904c61ff87ac75",
+    "artifact": "f60309a2fe5ba60bc655dc7c00ed125cc74f6a44f4ace0ce2b72bd425f8051e9",
+    "observedAt": "2026-12-14T19:22:43.765Z",
+    "stagingRenders": 52,
+    "productionRenders": 52,
+    "replayPreservedCareer": true,
+    "modelOriginsObservedInTestedJourney": 0,
+    "rollbackPreservedSaveAndPortrait": true,
+    "rollbackResavePreservedWeek": true,
+    "stagingFeedbackFallback": true,
+    "liveMailboxAttempted": false,
+    "launchEvidence": {
+      "status": "blocked",
+      "routesOk": true,
+      "emailForwardingVerified": false,
+      "originEvidenceVerified": true,
+      "blocker": "On-domain email inbound delivery and reply-as-alias are unverified."
+    },
+    "edgePolicyApplied": true,
+    "hostedPerformanceStatus": "blocked"
+  },
+  "previousPagesRevision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
+  "result": {
+    "savedPlayerSilhouetteVisible": true,
+    "fictionalClubNameOnCard": true,
+    "rosterPortraitsPaintUnderShortIdleSlots": true,
+    "policyBroadening": false
+  },
+  "cardRenders": {
+    "before": [
+      {
+        "theme": "light",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "pixels": {
+          "width": 1200,
+          "height": 630,
+          "silhouetteColors": 5
+        },
+        "sha256": "e7c59e60aaa6751618d93e8f645ca54322788466e1c04cb45b0f08a8255b6813"
+      },
+      {
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "pixels": {
+          "width": 1200,
+          "height": 630,
+          "silhouetteColors": 5
+        },
+        "sha256": "e7c59e60aaa6751618d93e8f645ca54322788466e1c04cb45b0f08a8255b6813"
+      },
+      {
+        "theme": "light",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "pixels": {
+          "width": 1200,
+          "height": 630,
+          "silhouetteColors": 5
+        },
+        "sha256": "e7c59e60aaa6751618d93e8f645ca54322788466e1c04cb45b0f08a8255b6813"
+      },
+      {
+        "theme": "dark",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "pixels": {
+          "width": 1200,
+          "height": 630,
+          "silhouetteColors": 5
+        },
+        "sha256": "e7c59e60aaa6751618d93e8f645ca54322788466e1c04cb45b0f08a8255b6813"
+      }
+    ],
+    "staging": [
+      {
+        "theme": "light",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "pixels": {
+          "width": 1200,
+          "height": 630,
+          "silhouetteColors": 205
+        },
+        "sha256": "ae3d7a959933db1e223561ab7aa22481aa2acaf0a6cc869e2463b9263eda1237"
+      },
+      {
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "pixels": {
+          "width": 1200,
+          "height": 630,
+          "silhouetteColors": 205
+        },
+        "sha256": "ae3d7a959933db1e223561ab7aa22481aa2acaf0a6cc869e2463b9263eda1237"
+      },
+      {
+        "theme": "light",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "pixels": {
+          "width": 1200,
+          "height": 630,
+          "silhouetteColors": 205
+        },
+        "sha256": "ae3d7a959933db1e223561ab7aa22481aa2acaf0a6cc869e2463b9263eda1237"
+      },
+      {
+        "theme": "dark",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "pixels": {
+          "width": 1200,
+          "height": 630,
+          "silhouetteColors": 205
+        },
+        "sha256": "ae3d7a959933db1e223561ab7aa22481aa2acaf0a6cc869e2463b9263eda1237"
+      }
+    ],
+    "production": [
+      {
+        "theme": "light",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "pixels": {
+          "width": 1200,
+          "height": 630,
+          "silhouetteColors": 205
+        },
+        "sha256": "ae3d7a959933db1e223561ab7aa22481aa2acaf0a6cc869e2463b9263eda1237"
+      },
+      {
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "pixels": {
+          "width": 1200,
+          "height": 630,
+          "silhouetteColors": 205
+        },
+        "sha256": "ae3d7a959933db1e223561ab7aa22481aa2acaf0a6cc869e2463b9263eda1237"
+      },
+      {
+        "theme": "light",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "pixels": {
+          "width": 1200,
+          "height": 630,
+          "silhouetteColors": 205
+        },
+        "sha256": "ae3d7a959933db1e223561ab7aa22481aa2acaf0a6cc869e2463b9263eda1237"
+      },
+      {
+        "theme": "dark",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "pixels": {
+          "width": 1200,
+          "height": 630,
+          "silhouetteColors": 205
+        },
+        "sha256": "ae3d7a959933db1e223561ab7aa22481aa2acaf0a6cc869e2463b9263eda1237"
+      }
+    ]
+  },
+  "rosterRenders": [
+    {
+      "phase": "before",
+      "revision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
+      "artifact": "8bc6e1abb754eb94347df887e66b0233ae8ad452233c72de0ff2c0129fdadac4",
+      "captures": [
+        {
+          "theme": "dark",
+          "viewport": {
+            "width": 1440,
+            "height": 950
+          },
+          "portraitPainted": false,
+          "shortIdleCalls": 157,
+          "sha256": "9c4efc34d65e79d26c5a5497e85e2c5a277944a608e53671eb3efce3b2a3df57"
+        },
+        {
+          "theme": "light",
+          "viewport": {
+            "width": 1440,
+            "height": 950
+          },
+          "portraitPainted": false,
+          "shortIdleCalls": 157,
+          "sha256": "d4b3591bc331befa3e4612ae171c1b3ec2e956e614ad28dc837b75ecced38a17"
+        },
+        {
+          "theme": "dark",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "portraitPainted": false,
+          "shortIdleCalls": 174,
+          "sha256": "fcf58d0eb68218d7beb012f3c86c3cb3645db89dcd69e5e69e892ea470fce719"
+        },
+        {
+          "theme": "light",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "portraitPainted": false,
+          "shortIdleCalls": 174,
+          "sha256": "379caba129e7e98d3b2a7ba7efe2ba5bec859bd9c05b6888f508c6fd6899bbcb"
+        }
+      ]
+    },
+    {
+      "phase": "after",
+      "revision": "3f5172676c9cea32df9af16570904c61ff87ac75",
+      "artifact": "f60309a2fe5ba60bc655dc7c00ed125cc74f6a44f4ace0ce2b72bd425f8051e9",
+      "captures": [
+        {
+          "theme": "dark",
+          "viewport": {
+            "width": 1440,
+            "height": 950
+          },
+          "portraitPainted": true,
+          "shortIdleCalls": 114,
+          "sha256": "903c2a79736019cb8cf2a3d6a521dc0f056faa1c3839a5b8b55c27e8fa380357"
+        },
+        {
+          "theme": "light",
+          "viewport": {
+            "width": 1440,
+            "height": 950
+          },
+          "portraitPainted": true,
+          "shortIdleCalls": 114,
+          "sha256": "c17dbe0e7938a4a117f7570699b6a0536fcd2b878bc7421c7c02839e79124e0b"
+        },
+        {
+          "theme": "dark",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "portraitPainted": true,
+          "shortIdleCalls": 121,
+          "sha256": "f42bb688896f24fc11f99a1c09ff3dbbdbec348d24f60e20dd49d144fc1f2df2"
+        },
+        {
+          "theme": "light",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "portraitPainted": true,
+          "shortIdleCalls": 121,
+          "sha256": "493ddc738f1ac269062c0b94a4c738b1937f65b1a9650bb7601ba41d9432a17a"
+        }
+      ]
+    },
+    {
+      "phase": "production",
+      "revision": "3f5172676c9cea32df9af16570904c61ff87ac75",
+      "artifact": "f60309a2fe5ba60bc655dc7c00ed125cc74f6a44f4ace0ce2b72bd425f8051e9",
+      "captures": [
+        {
+          "theme": "dark",
+          "viewport": {
+            "width": 1440,
+            "height": 950
+          },
+          "portraitPainted": true,
+          "shortIdleCalls": 102,
+          "sha256": "903c2a79736019cb8cf2a3d6a521dc0f056faa1c3839a5b8b55c27e8fa380357"
+        },
+        {
+          "theme": "light",
+          "viewport": {
+            "width": 1440,
+            "height": 950
+          },
+          "portraitPainted": true,
+          "shortIdleCalls": 102,
+          "sha256": "d2b5c8caeec05472e2e8e905e767bc1a5c6888003a345902873b5d468bd60815"
+        },
+        {
+          "theme": "dark",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "portraitPainted": true,
+          "shortIdleCalls": 117,
+          "sha256": "dd07bbf7903919e648f222e18eeab1071507e469597940d00f0d1865e0f38937"
+        },
+        {
+          "theme": "light",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "portraitPainted": true,
+          "shortIdleCalls": 117,
+          "sha256": "493ddc738f1ac269062c0b94a4c738b1937f65b1a9650bb7601ba41d9432a17a"
+        }
+      ]
+    }
+  ],
+  "matchedLocalBrowser": {
+    "fixtureSha256": "8b88adccea9f371c8a9a11d9b58e972619c3fb638fdbd689afe5b55743d290ec",
+    "fixtureSeasons": 30,
+    "pairsPerProfile": 5,
+    "profiles": [
+      {
+        "profile": "desktop-worker",
+        "releases": [
+          {
+            "revision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
+            "runs": 5,
+            "scores": {
+              "coldReadyMs": {
+                "p50": 1378,
+                "p75": 1399
+              },
+              "startLeagueMs": {
+                "p50": 1711,
+                "p75": 1726
+              },
+              "rosterVisibleMs": {
+                "p50": 95,
+                "p75": 97
+              },
+              "portraitVisibleMs": {
+                "p50": 419,
+                "p75": 420
+              },
+              "advanceWeekMs": {
+                "p50": 1456,
+                "p75": 1463
+              },
+              "warmResumeMs": {
+                "p50": 2615,
+                "p75": 2627
+              },
+              "longNamedLoadMs": {
+                "p50": 10925,
+                "p75": 10998
+              },
+              "longEncodedBytes": {
+                "p50": 11890511,
+                "p75": 11890511
+              },
+              "longRawBytes": {
+                "p50": 147015553,
+                "p75": 147015556
+              }
+            }
+          },
+          {
+            "revision": "3f5172676c9cea32df9af16570904c61ff87ac75",
+            "runs": 5,
+            "scores": {
+              "coldReadyMs": {
+                "p50": 1391,
+                "p75": 1412
+              },
+              "startLeagueMs": {
+                "p50": 1693,
+                "p75": 1706
+              },
+              "rosterVisibleMs": {
+                "p50": 97,
+                "p75": 113
+              },
+              "portraitVisibleMs": {
+                "p50": 420,
+                "p75": 421
+              },
+              "advanceWeekMs": {
+                "p50": 1501,
+                "p75": 1506
+              },
+              "warmResumeMs": {
+                "p50": 2619,
+                "p75": 2621
+              },
+              "longNamedLoadMs": {
+                "p50": 10948,
+                "p75": 10950
+              },
+              "longEncodedBytes": {
+                "p50": 11890511,
+                "p75": 11890515
+              },
+              "longRawBytes": {
+                "p50": 147015556,
+                "p75": 147015556
+              }
+            }
+          }
+        ]
+      },
+      {
+        "profile": "phone-viewport-in-page",
+        "releases": [
+          {
+            "revision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
+            "runs": 5,
+            "scores": {
+              "coldReadyMs": {
+                "p50": 1396,
+                "p75": 1416
+              },
+              "startLeagueMs": {
+                "p50": 1497,
+                "p75": 1498
+              },
+              "rosterVisibleMs": {
+                "p50": 91,
+                "p75": 119
+              },
+              "portraitVisibleMs": {
+                "p50": 391,
+                "p75": 402
+              },
+              "advanceWeekMs": {
+                "p50": 1469,
+                "p75": 1498
+              },
+              "warmResumeMs": {
+                "p50": 2629,
+                "p75": 2633
+              },
+              "longNamedLoadMs": {
+                "p50": 10825,
+                "p75": 11273
+              },
+              "longEncodedBytes": {
+                "p50": 11890515,
+                "p75": 11890515
+              },
+              "longRawBytes": {
+                "p50": 147015556,
+                "p75": 147015556
+              }
+            }
+          },
+          {
+            "revision": "3f5172676c9cea32df9af16570904c61ff87ac75",
+            "runs": 5,
+            "scores": {
+              "coldReadyMs": {
+                "p50": 1403,
+                "p75": 1410
+              },
+              "startLeagueMs": {
+                "p50": 1494,
+                "p75": 1502
+              },
+              "rosterVisibleMs": {
+                "p50": 89,
+                "p75": 108
+              },
+              "portraitVisibleMs": {
+                "p50": 392,
+                "p75": 405
+              },
+              "advanceWeekMs": {
+                "p50": 1457,
+                "p75": 1482
+              },
+              "warmResumeMs": {
+                "p50": 2613,
+                "p75": 2621
+              },
+              "longNamedLoadMs": {
+                "p50": 11390,
+                "p75": 11467
+              },
+              "longEncodedBytes": {
+                "p50": 11890507,
+                "p75": 11890511
+              },
+              "longRawBytes": {
+                "p50": 147015556,
+                "p75": 147015556
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "tradeContinuity": {
+    "origin": "https://staging.playfranchisearchitect.com",
+    "revision": "3f5172676c9cea32df9af16570904c61ff87ac75",
+    "artifact": "f60309a2fe5ba60bc655dc7c00ed125cc74f6a44f4ace0ce2b72bd425f8051e9",
+    "observedAt": "2026-12-14T17:46:03.732Z",
+    "humanRecognitionParticipants": 0,
+    "tradedPlayers": 2,
+    "appearancesPreserved": true,
+    "bodyRecipesPreserved": true,
+    "sameRenderedFaceInRosterBustAndBody": true,
+    "matchedAcrossThemes": true,
+    "clubKitChanged": true,
+    "exportedPngCards": 2,
+    "saveFileReimportedInFreshBrowser": true,
+    "reloadedDossierMatchedAtPhoneWidth": true,
+    "hashedCaptureCount": 11
+  },
+  "homepagePerformance": {
+    "status": "blocked",
+    "entryControl": {
+      "status": "blocked",
+      "candidatePerformanceSha256": "67ef7b8050687101c35db94695504709f3eeeb60a65ab64959dbdf97078e9a74",
+      "matchedEntryDiagnosticSha256": "929064ae3bdb86ebaecee9174ee955d256a89380cb52a793d7d9d55f013d512d",
+      "sameReleasedEntry": true,
+      "medians": {
+        "live": 3938,
+        "staging": 4498
+      },
+      "reviewScope": "scouting card and roster display"
+    }
+  }
+}

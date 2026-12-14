@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "capturedAt": "2026-12-14T13:56:40.652Z",
-  "sourceRevision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
+  "capturedAt": "2026-12-14T17:42:23.423Z",
+  "sourceRevision": "3f5172676c9cea32df9af16570904c61ff87ac75",
   "artifactFingerprint": {
     "algorithm": "sha256",
-    "digest": "8bc6e1abb754eb94347df887e66b0233ae8ad452233c72de0ff2c0129fdadac4"
+    "digest": "f60309a2fe5ba60bc655dc7c00ed125cc74f6a44f4ace0ce2b72bd425f8051e9"
   },
   "baseline": {
-    "sourceRevision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+    "sourceRevision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
     "artifactFingerprint": {
       "algorithm": "sha256",
-      "digest": "c04177db5bfa0c4d5f83e4a8367f5aebdb883850be2fcc8b593d6f06fed1539e"
+      "digest": "8bc6e1abb754eb94347df887e66b0233ae8ad452233c72de0ff2c0129fdadac4"
     }
   },
   "scope": [
-    "Populated roster after idle portraits paint",
-    "Open dossier for the same seeded player"
+    "Downloaded scouting card",
+    "Roster with short browser idle slots"
   ],
   "themes": [
     "dark",
@@ -23,93 +23,9 @@
   ],
   "captures": [
     {
-      "file": "s145-priority-before-desktop-worker-dark-populated-roster.png",
-      "page": "populated-roster",
       "phase": "before",
-      "theme": "dark",
-      "viewport": {
-        "width": 1440,
-        "height": 900
-      },
-      "sourceRevision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
-      "artifactDigest": "c04177db5bfa0c4d5f83e4a8367f5aebdb883850be2fcc8b593d6f06fed1539e",
-      "sha256": "08b8b9ac6329e9c78b8169bc3ff5d7fdb24492cbc745e9140cc4fb9f9d591560",
-      "playerId": "P2026-KC-DL-44028562"
-    },
-    {
-      "file": "s145-priority-before-desktop-worker-dark-open-player-dossier.png",
-      "page": "open-player-dossier",
-      "phase": "before",
-      "theme": "dark",
-      "viewport": {
-        "width": 1440,
-        "height": 900
-      },
-      "sourceRevision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
-      "artifactDigest": "c04177db5bfa0c4d5f83e4a8367f5aebdb883850be2fcc8b593d6f06fed1539e",
-      "sha256": "72dcc2029a9645c0228c155862289e09421f7cf7869337d46a22319e0aec6477",
-      "playerId": "P2026-KC-DL-44028562"
-    },
-    {
-      "file": "s145-priority-after-desktop-worker-dark-populated-roster.png",
-      "page": "populated-roster",
-      "phase": "after",
-      "theme": "dark",
-      "viewport": {
-        "width": 1440,
-        "height": 900
-      },
-      "sourceRevision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
-      "artifactDigest": "8bc6e1abb754eb94347df887e66b0233ae8ad452233c72de0ff2c0129fdadac4",
-      "sha256": "37ea2351c6c40f08fe2c07021b1c9352bf6c92aa50ff0bf5c7254d7ebfe7264e",
-      "playerId": "P2026-KC-DL-44028562"
-    },
-    {
-      "file": "s145-priority-after-desktop-worker-dark-open-player-dossier.png",
-      "page": "open-player-dossier",
-      "phase": "after",
-      "theme": "dark",
-      "viewport": {
-        "width": 1440,
-        "height": 900
-      },
-      "sourceRevision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
-      "artifactDigest": "8bc6e1abb754eb94347df887e66b0233ae8ad452233c72de0ff2c0129fdadac4",
-      "sha256": "363973e3484c3fad50a275283fc079fb12f0f7822d9cc594a87762c29864578c",
-      "playerId": "P2026-KC-DL-44028562"
-    },
-    {
-      "file": "s145-priority-before-desktop-worker-light-populated-roster.png",
-      "page": "populated-roster",
-      "phase": "before",
-      "theme": "light",
-      "viewport": {
-        "width": 1440,
-        "height": 900
-      },
-      "sourceRevision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
-      "artifactDigest": "c04177db5bfa0c4d5f83e4a8367f5aebdb883850be2fcc8b593d6f06fed1539e",
-      "sha256": "8088f12463f7401df0f0af0e2307ab6a6725c4600fa211dae577639650ecc8b8",
-      "playerId": "P2026-KC-DL-44028562"
-    },
-    {
-      "file": "s145-priority-before-desktop-worker-light-open-player-dossier.png",
-      "page": "open-player-dossier",
-      "phase": "before",
-      "theme": "light",
-      "viewport": {
-        "width": 1440,
-        "height": 900
-      },
-      "sourceRevision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
-      "artifactDigest": "c04177db5bfa0c4d5f83e4a8367f5aebdb883850be2fcc8b593d6f06fed1539e",
-      "sha256": "e7bea98a6ca28d32b8c5c82334b7b3e29bca259e92734f86f5fc5a2423a86dcd",
-      "playerId": "P2026-KC-DL-44028562"
-    },
-    {
-      "file": "s145-priority-after-desktop-worker-light-populated-roster.png",
-      "page": "populated-roster",
-      "phase": "after",
+      "file": "s145-scouting-card-before.png",
+      "page": "Downloaded scouting card",
       "theme": "light",
       "viewport": {
         "width": 1440,
@@ -117,111 +33,25 @@
       },
       "sourceRevision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
       "artifactDigest": "8bc6e1abb754eb94347df887e66b0233ae8ad452233c72de0ff2c0129fdadac4",
-      "sha256": "8088f12463f7401df0f0af0e2307ab6a6725c4600fa211dae577639650ecc8b8",
-      "playerId": "P2026-KC-DL-44028562"
+      "sha256": "e7c59e60aaa6751618d93e8f645ca54322788466e1c04cb45b0f08a8255b6813"
     },
     {
-      "file": "s145-priority-after-desktop-worker-light-open-player-dossier.png",
-      "page": "open-player-dossier",
-      "phase": "after",
-      "theme": "light",
+      "phase": "before",
+      "file": "s145-scouting-card-before.png",
+      "page": "Downloaded scouting card",
+      "theme": "dark",
       "viewport": {
         "width": 1440,
         "height": 900
       },
       "sourceRevision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
       "artifactDigest": "8bc6e1abb754eb94347df887e66b0233ae8ad452233c72de0ff2c0129fdadac4",
-      "sha256": "0243decf557f6cc2cb242d106442bff52950e3057d1fe854fe0c8ab95bf9016b",
-      "playerId": "P2026-KC-DL-44028562"
+      "sha256": "e7c59e60aaa6751618d93e8f645ca54322788466e1c04cb45b0f08a8255b6813"
     },
     {
-      "file": "s145-priority-before-phone-viewport-in-page-dark-populated-roster.png",
-      "page": "populated-roster",
       "phase": "before",
-      "theme": "dark",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "sourceRevision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
-      "artifactDigest": "c04177db5bfa0c4d5f83e4a8367f5aebdb883850be2fcc8b593d6f06fed1539e",
-      "sha256": "801e4dc4ef66a47eb3c3cb6cef87f5d0df9c651a035f963e8bd0f0c52831efcb",
-      "playerId": "P2026-KC-DL-44028562"
-    },
-    {
-      "file": "s145-priority-before-phone-viewport-in-page-dark-open-player-dossier.png",
-      "page": "open-player-dossier",
-      "phase": "before",
-      "theme": "dark",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "sourceRevision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
-      "artifactDigest": "c04177db5bfa0c4d5f83e4a8367f5aebdb883850be2fcc8b593d6f06fed1539e",
-      "sha256": "574c10ec23a17fa183a304b1d67a374450358415ac58799863936a698bde041d",
-      "playerId": "P2026-KC-DL-44028562"
-    },
-    {
-      "file": "s145-priority-after-phone-viewport-in-page-dark-populated-roster.png",
-      "page": "populated-roster",
-      "phase": "after",
-      "theme": "dark",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "sourceRevision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
-      "artifactDigest": "8bc6e1abb754eb94347df887e66b0233ae8ad452233c72de0ff2c0129fdadac4",
-      "sha256": "cf56f45ab5c48f7b3a286efdcb99b07e6add0e05efafe34eb993a798118976e9",
-      "playerId": "P2026-KC-DL-44028562"
-    },
-    {
-      "file": "s145-priority-after-phone-viewport-in-page-dark-open-player-dossier.png",
-      "page": "open-player-dossier",
-      "phase": "after",
-      "theme": "dark",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "sourceRevision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
-      "artifactDigest": "8bc6e1abb754eb94347df887e66b0233ae8ad452233c72de0ff2c0129fdadac4",
-      "sha256": "bee07496dc5dfdb0dcb7b1e4efb7cd19f6825fad981428800845876fe82b5be2",
-      "playerId": "P2026-KC-DL-44028562"
-    },
-    {
-      "file": "s145-priority-before-phone-viewport-in-page-light-populated-roster.png",
-      "page": "populated-roster",
-      "phase": "before",
-      "theme": "light",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "sourceRevision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
-      "artifactDigest": "c04177db5bfa0c4d5f83e4a8367f5aebdb883850be2fcc8b593d6f06fed1539e",
-      "sha256": "6d43916587f306c368f5a78ffbc13812822ef6f90504314fedc885a5ef140f04",
-      "playerId": "P2026-KC-DL-44028562"
-    },
-    {
-      "file": "s145-priority-before-phone-viewport-in-page-light-open-player-dossier.png",
-      "page": "open-player-dossier",
-      "phase": "before",
-      "theme": "light",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "sourceRevision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
-      "artifactDigest": "c04177db5bfa0c4d5f83e4a8367f5aebdb883850be2fcc8b593d6f06fed1539e",
-      "sha256": "5bbcdd9043a78fb0c99a5ed9f8e8d8ef29009fea668c33a84ef14414e3121d76",
-      "playerId": "P2026-KC-DL-44028562"
-    },
-    {
-      "file": "s145-priority-after-phone-viewport-in-page-light-populated-roster.png",
-      "page": "populated-roster",
-      "phase": "after",
+      "file": "s145-scouting-card-before.png",
+      "page": "Downloaded scouting card",
       "theme": "light",
       "viewport": {
         "width": 390,
@@ -229,13 +59,116 @@
       },
       "sourceRevision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
       "artifactDigest": "8bc6e1abb754eb94347df887e66b0233ae8ad452233c72de0ff2c0129fdadac4",
-      "sha256": "6d43916587f306c368f5a78ffbc13812822ef6f90504314fedc885a5ef140f04",
-      "playerId": "P2026-KC-DL-44028562"
+      "sha256": "e7c59e60aaa6751618d93e8f645ca54322788466e1c04cb45b0f08a8255b6813"
     },
     {
-      "file": "s145-priority-after-phone-viewport-in-page-light-open-player-dossier.png",
-      "page": "open-player-dossier",
+      "phase": "before",
+      "file": "s145-scouting-card-before.png",
+      "page": "Downloaded scouting card",
+      "theme": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sourceRevision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
+      "artifactDigest": "8bc6e1abb754eb94347df887e66b0233ae8ad452233c72de0ff2c0129fdadac4",
+      "sha256": "e7c59e60aaa6751618d93e8f645ca54322788466e1c04cb45b0f08a8255b6813"
+    },
+    {
       "phase": "after",
+      "file": "s145-scouting-card-after.png",
+      "page": "Downloaded scouting card",
+      "theme": "light",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "sourceRevision": "3f5172676c9cea32df9af16570904c61ff87ac75",
+      "artifactDigest": "f60309a2fe5ba60bc655dc7c00ed125cc74f6a44f4ace0ce2b72bd425f8051e9",
+      "sha256": "ae3d7a959933db1e223561ab7aa22481aa2acaf0a6cc869e2463b9263eda1237"
+    },
+    {
+      "phase": "after",
+      "file": "s145-scouting-card-after.png",
+      "page": "Downloaded scouting card",
+      "theme": "dark",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "sourceRevision": "3f5172676c9cea32df9af16570904c61ff87ac75",
+      "artifactDigest": "f60309a2fe5ba60bc655dc7c00ed125cc74f6a44f4ace0ce2b72bd425f8051e9",
+      "sha256": "ae3d7a959933db1e223561ab7aa22481aa2acaf0a6cc869e2463b9263eda1237"
+    },
+    {
+      "phase": "after",
+      "file": "s145-scouting-card-after.png",
+      "page": "Downloaded scouting card",
+      "theme": "light",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sourceRevision": "3f5172676c9cea32df9af16570904c61ff87ac75",
+      "artifactDigest": "f60309a2fe5ba60bc655dc7c00ed125cc74f6a44f4ace0ce2b72bd425f8051e9",
+      "sha256": "ae3d7a959933db1e223561ab7aa22481aa2acaf0a6cc869e2463b9263eda1237"
+    },
+    {
+      "phase": "after",
+      "file": "s145-scouting-card-after.png",
+      "page": "Downloaded scouting card",
+      "theme": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sourceRevision": "3f5172676c9cea32df9af16570904c61ff87ac75",
+      "artifactDigest": "f60309a2fe5ba60bc655dc7c00ed125cc74f6a44f4ace0ce2b72bd425f8051e9",
+      "sha256": "ae3d7a959933db1e223561ab7aa22481aa2acaf0a6cc869e2463b9263eda1237"
+    },
+    {
+      "phase": "before",
+      "file": "s145-roster-idle-before-1440-dark.png",
+      "page": "Roster with short browser idle slots",
+      "theme": "dark",
+      "viewport": {
+        "width": 1440,
+        "height": 950
+      },
+      "sourceRevision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
+      "artifactDigest": "8bc6e1abb754eb94347df887e66b0233ae8ad452233c72de0ff2c0129fdadac4",
+      "sha256": "9c4efc34d65e79d26c5a5497e85e2c5a277944a608e53671eb3efce3b2a3df57"
+    },
+    {
+      "phase": "before",
+      "file": "s145-roster-idle-before-1440-light.png",
+      "page": "Roster with short browser idle slots",
+      "theme": "light",
+      "viewport": {
+        "width": 1440,
+        "height": 950
+      },
+      "sourceRevision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
+      "artifactDigest": "8bc6e1abb754eb94347df887e66b0233ae8ad452233c72de0ff2c0129fdadac4",
+      "sha256": "d4b3591bc331befa3e4612ae171c1b3ec2e956e614ad28dc837b75ecced38a17"
+    },
+    {
+      "phase": "before",
+      "file": "s145-roster-idle-before-390-dark.png",
+      "page": "Roster with short browser idle slots",
+      "theme": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sourceRevision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
+      "artifactDigest": "8bc6e1abb754eb94347df887e66b0233ae8ad452233c72de0ff2c0129fdadac4",
+      "sha256": "fcf58d0eb68218d7beb012f3c86c3cb3645db89dcd69e5e69e892ea470fce719"
+    },
+    {
+      "phase": "before",
+      "file": "s145-roster-idle-before-390-light.png",
+      "page": "Roster with short browser idle slots",
       "theme": "light",
       "viewport": {
         "width": 390,
@@ -243,19 +176,72 @@
       },
       "sourceRevision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
       "artifactDigest": "8bc6e1abb754eb94347df887e66b0233ae8ad452233c72de0ff2c0129fdadac4",
-      "sha256": "23c9cbb4d46327936d80585509963bb03ddfd5dcbe0ab8bc95ebabfd7a9f245e",
-      "playerId": "P2026-KC-DL-44028562"
+      "sha256": "379caba129e7e98d3b2a7ba7efe2ba5bec859bd9c05b6888f508c6fd6899bbcb"
+    },
+    {
+      "phase": "after",
+      "file": "s145-roster-idle-after-1440-dark.png",
+      "page": "Roster with short browser idle slots",
+      "theme": "dark",
+      "viewport": {
+        "width": 1440,
+        "height": 950
+      },
+      "sourceRevision": "3f5172676c9cea32df9af16570904c61ff87ac75",
+      "artifactDigest": "f60309a2fe5ba60bc655dc7c00ed125cc74f6a44f4ace0ce2b72bd425f8051e9",
+      "sha256": "903c2a79736019cb8cf2a3d6a521dc0f056faa1c3839a5b8b55c27e8fa380357"
+    },
+    {
+      "phase": "after",
+      "file": "s145-roster-idle-after-1440-light.png",
+      "page": "Roster with short browser idle slots",
+      "theme": "light",
+      "viewport": {
+        "width": 1440,
+        "height": 950
+      },
+      "sourceRevision": "3f5172676c9cea32df9af16570904c61ff87ac75",
+      "artifactDigest": "f60309a2fe5ba60bc655dc7c00ed125cc74f6a44f4ace0ce2b72bd425f8051e9",
+      "sha256": "c17dbe0e7938a4a117f7570699b6a0536fcd2b878bc7421c7c02839e79124e0b"
+    },
+    {
+      "phase": "after",
+      "file": "s145-roster-idle-after-390-dark.png",
+      "page": "Roster with short browser idle slots",
+      "theme": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sourceRevision": "3f5172676c9cea32df9af16570904c61ff87ac75",
+      "artifactDigest": "f60309a2fe5ba60bc655dc7c00ed125cc74f6a44f4ace0ce2b72bd425f8051e9",
+      "sha256": "f42bb688896f24fc11f99a1c09ff3dbbdbec348d24f60e20dd49d144fc1f2df2"
+    },
+    {
+      "phase": "after",
+      "file": "s145-roster-idle-after-390-light.png",
+      "page": "Roster with short browser idle slots",
+      "theme": "light",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sourceRevision": "3f5172676c9cea32df9af16570904c61ff87ac75",
+      "artifactDigest": "f60309a2fe5ba60bc655dc7c00ed125cc74f6a44f4ace0ce2b72bd425f8051e9",
+      "sha256": "493ddc738f1ac269062c0b94a4c738b1937f65b1a9650bb7601ba41d9432a17a"
     }
   ],
   "inspection": {
     "renderedPixelsReviewed": true,
     "reviewer": "S145 session agent",
+    "blockingDefectsOpen": 0,
     "findings": [
-      "The before and after roster and dossier show the same selected athlete, portraits and layout across both viewport classes and themes."
+      "The prior PNG displayed the scouting measurements beside a blank area. The fixed PNG shows the player in the fictional club kit with the club name, height and reach scale. Each build produced identical card bytes across phone and desktop in both themes.",
+      "The prior roster left the visible player thumbnail blank with constrained idle time. The staged roster filled the same thumbnail across both themes and widths."
     ],
     "fixesApplied": [
-      "Roster portrait drawing yields to foreground input, the active simulation, and pending or open dossier work. Cached tabs resume painting when visible again."
-    ],
-    "blockingDefectsOpen": 0
+      "Load the silhouette through an image format the existing Pages policy permits and print the current club name.",
+      "Bound the roster thumbnail wait across short idle slots while preserving foreground priority."
+    ]
   }
 }

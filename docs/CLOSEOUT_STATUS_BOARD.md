@@ -10,11 +10,11 @@
 ║  Live:  preview  →  https://playfranchisearchitect.com/          ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ WHAT SHIPPED · last 5 commits ═══════════════════════════════╗
-║  ✓ fix: yield roster portraits to guarded week actions           ║
-║  ✓ fix: yield roster portraits to foreground work                ║
-║  ✓ docs: record the verified player and lineup release           ║
-║  ✓ fix: meet the mobile setup touch-target minimum               ║
-║  ✓ fix: preserve malformed portrait import errors                ║
+║  ✓ fix: keep roster portraits and scouting cards reliable        ║
+║  ✓ fix: restore silhouettes in downloaded player cards           ║
+║  ✓ docs: record staged save recovery and first offseason         ║
+║  ✓ docs: verify the released lineup brief export                 ║
+║  ✓ docs: record the verified roster performance release          ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ SCORES · SIL 682/1000 ═══════════════════════════════════════╗
 ║    Dev Health         89   █████████░                            ║
@@ -41,7 +41,7 @@
 ║  · agent memory (~/.codex or ~/.claude project memory)           ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ GIT STATUS ══════════════════════════════════════════════════╗
-║  Changes: 30 files  ·  M:12 A:0 D:0 ?:18                         ║
+║  Changes: 25 files  ·  M:12 A:0 D:0 ?:13                         ║
 ║  Ahead: 0  ·  Behind: 0                                          ║
 ║  Branch: main                                                    ║
 ╚════════════════════════════════════════════════════════════════╝
@@ -54,7 +54,7 @@
 ║  Compliance:    37/37                                            ║
 ║  Tests:         441/441 · STALE                                  ║
 ║  IGNIS:         3d ago                                           ║
-║  Truth:         Browser priority release 28fd6369 verified. Pub  ║
+║  Truth:         Scouting-card release 3f517267 verified on both  ║
 ║  Sanitization:  13d ago                                          ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ NEXT SESSION ════════════════════════════════════════════════╗

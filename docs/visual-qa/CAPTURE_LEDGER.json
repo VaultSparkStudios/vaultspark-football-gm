@@ -43055,6 +43055,56 @@
       "bytes": 114596,
       "session": 145
     },
+    "s145-roster-idle-after-1440-dark.png": {
+      "sha256": "903c2a79736019cb8cf2a3d6a521dc0f056faa1c3839a5b8b55c27e8fa380357",
+      "bytes": 499874,
+      "session": 145
+    },
+    "s145-roster-idle-after-1440-light.png": {
+      "sha256": "c17dbe0e7938a4a117f7570699b6a0536fcd2b878bc7421c7c02839e79124e0b",
+      "bytes": 421220,
+      "session": 145
+    },
+    "s145-roster-idle-after-390-dark.png": {
+      "sha256": "f42bb688896f24fc11f99a1c09ff3dbbdbec348d24f60e20dd49d144fc1f2df2",
+      "bytes": 129918,
+      "session": 145
+    },
+    "s145-roster-idle-after-390-light.png": {
+      "sha256": "493ddc738f1ac269062c0b94a4c738b1937f65b1a9650bb7601ba41d9432a17a",
+      "bytes": 117064,
+      "session": 145
+    },
+    "s145-roster-idle-before-1440-dark.png": {
+      "sha256": "9c4efc34d65e79d26c5a5497e85e2c5a277944a608e53671eb3efce3b2a3df57",
+      "bytes": 495381,
+      "session": 145
+    },
+    "s145-roster-idle-before-1440-light.png": {
+      "sha256": "d4b3591bc331befa3e4612ae171c1b3ec2e956e614ad28dc837b75ecced38a17",
+      "bytes": 414328,
+      "session": 145
+    },
+    "s145-roster-idle-before-390-dark.png": {
+      "sha256": "fcf58d0eb68218d7beb012f3c86c3cb3645db89dcd69e5e69e892ea470fce719",
+      "bytes": 124898,
+      "session": 145
+    },
+    "s145-roster-idle-before-390-light.png": {
+      "sha256": "379caba129e7e98d3b2a7ba7efe2ba5bec859bd9c05b6888f508c6fd6899bbcb",
+      "bytes": 110235,
+      "session": 145
+    },
+    "s145-scouting-card-after.png": {
+      "sha256": "ae3d7a959933db1e223561ab7aa22481aa2acaf0a6cc869e2463b9263eda1237",
+      "bytes": 571580,
+      "session": 145
+    },
+    "s145-scouting-card-before.png": {
+      "sha256": "e7c59e60aaa6751618d93e8f645ca54322788466e1c04cb45b0f08a8255b6813",
+      "bytes": 618035,
+      "session": 145
+    },
     "s69-desktop-gm-persona-dark.png": {
       "sha256": "6fceb8a7121d7c6ebe4d5bb955fd2be60b49d247dc97b43bcc00860a909a5bc5",
       "bytes": 52906,
