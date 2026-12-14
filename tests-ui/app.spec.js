@@ -651,6 +651,7 @@ test("scouting lock persists across save and load", async ({ page }) => {
   await page.click("#backSetupBtn");
   await expect(page).toHaveURL(/\/$/, { timeout: 20_000 });
   await waitSetupReady(page);
+  await page.locator("#manageSavesBtn").click();
   await page.click("#refreshSavesBtn");
   await page.locator("#savesTable button[data-resume]").first().click();
 

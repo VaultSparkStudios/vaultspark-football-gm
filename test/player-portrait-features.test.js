@@ -108,9 +108,12 @@ test("actual new v3 player appearance and v2 legacy identity survive snapshot re
   const before = playerAppearance(player);
   assert.equal(before.version, "portrait-identity-v3");
   const snapshot = JSON.parse(JSON.stringify(session.toSnapshot()));
+  assert.equal(snapshot.league.players[0].profile.appearanceRecipe.sculpt, undefined);
+  assert.equal(snapshot.league.players[0].profile.appearanceSculpt, PORTRAIT_SCULPT_VERSION);
+  assert.deepEqual(playerAppearance(snapshot.league.players[0]), before);
   snapshot.league.players[1].profile.appearanceRecipe.version = "portrait-identity-v2";
   assert.throws(() => playerAppearance(snapshot.league.players[1]), /unsupported portrait sculpt/);
-  delete snapshot.league.players[1].profile.appearanceRecipe.sculpt;
+  delete snapshot.league.players[1].profile.appearanceSculpt;
   const v2 = playerAppearance(snapshot.league.players[1]);
   const restored = createSessionFromSnapshot(snapshot);
   assert.deepEqual(playerAppearance(restored.league.players[0]), before);

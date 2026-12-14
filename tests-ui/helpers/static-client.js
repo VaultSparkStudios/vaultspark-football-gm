@@ -181,7 +181,9 @@ export async function assertRuntime(page, worker) {
 
 export async function createClientLeague(page, origin, scenario = CLIENT_SCENARIO) {
   await prepareClientSetup(page, origin, scenario);
+  const replacingOpenFranchise = await page.locator("#continueActiveBtn").isVisible();
   await page.locator("#createLeagueBtn").click();
+  if (replacingOpenFranchise) await page.getByRole("dialog").getByRole("button", { name: "Start the new franchise", exact: true }).click();
   await waitGameReady(page);
   const identity = await readIdentity(page);
   expect(identity).toMatchObject({ franchiseId: `fa-${scenario.seed}-${scenario.team}`, team: scenario.team, startYear: scenario.year, year: scenario.year, week: 1, mode: scenario.mode });

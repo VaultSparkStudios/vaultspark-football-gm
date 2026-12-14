@@ -45,10 +45,15 @@ const visualSeed = player => String(player?.profile?.faceSeed || player?.id || p
 
 export function resolveAppearanceRecipe(player) {
   const family = resolvePlayerFamily(player);
-  const stored = player?.profile?.appearanceRecipe;
+  const profile = player?.profile || {};
+  const stored = profile.appearanceRecipe;
+  const hasSnapshotSculpt = Object.hasOwn(profile, "appearanceSculpt");
   if (stored !== undefined) {
     checkRecipe(stored, [APPEARANCE_RECIPE_VERSION, CURRENT_APPEARANCE_RECIPE_VERSION], ["version", "seed", "complexionBand", "sculpt"]);
-    if (Object.hasOwn(stored, "sculpt") && (stored.sculpt !== PORTRAIT_SCULPT_VERSION || stored.version !== CURRENT_APPEARANCE_RECIPE_VERSION)) invalid("unsupported portrait sculpt");
+    const hasRecipeSculpt = Object.hasOwn(stored, "sculpt");
+    const sculpt = hasSnapshotSculpt ? profile.appearanceSculpt : stored.sculpt;
+    if ((hasRecipeSculpt || hasSnapshotSculpt) && (sculpt !== PORTRAIT_SCULPT_VERSION || stored.version !== CURRENT_APPEARANCE_RECIPE_VERSION
+      || (hasRecipeSculpt && stored.sculpt !== sculpt))) invalid("unsupported portrait sculpt");
     const band = stored.complexionBand;
     if (!Array.isArray(band) || band.length !== 2 || !band.every(value => typeof value === "number" && Number.isFinite(value))
       || band[0] < 0 || band[1] > 1 || band[0] > band[1]) invalid("malformed complexion band");
@@ -56,8 +61,9 @@ export function resolveAppearanceRecipe(player) {
       const expected=stored.seed===family.appearanceSeed?family.anchorComplexionBand:family.complexionBand;
       if (band.some((value,i)=>value!==expected[i])) invalid('appearance disagrees with saved family complexion');
     }
-    return { ...stored, complexionBand: [...band] };
+    return { ...stored, complexionBand: [...band], ...(hasSnapshotSculpt && { sculpt }) };
   }
+  if (hasSnapshotSculpt) invalid("portrait sculpt requires an appearance recipe");
   const seed=visualSeed(player),familyBand=family?(seed===family.appearanceSeed?family.anchorComplexionBand:family.complexionBand):null;
   return { version: APPEARANCE_RECIPE_VERSION, seed, complexionBand: [...(familyBand || bands[player?.profile?.identity?.surveyCategory] || [0, 1])] };
 }

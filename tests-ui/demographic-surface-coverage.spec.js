@@ -95,8 +95,8 @@ test('same-background actual players open through roster, scouting and draft pro
     for(const [i,p]of pair.entries()){
      await page.locator(`#${table} .link-btn[data-player-id="${p.id}"]`).click({timeout:12000});await expect(page.locator('#playerModal')).toBeVisible();
      if(surface!=='roster'){
-      await expect(page.locator('#playerModal .profile-badge-row')).toContainText('Unsigned Prospect');
-      await expect(page.locator('#playerModal .profile-badge-row')).toContainText('(scouted)');
+      await expect(page.locator('#playerModalMeta')).toContainText('Draft prospect');
+      await expect(page.locator('#playerModalMeta')).toContainText('(scouted)');
       await expect(page.locator('#playerModal .player-story-card--bio')).toContainText('Scouting estimates');
      }
      const portrait=page.locator('#playerModal .player-portrait-svg').first();await portrait.scrollIntoViewIfNeeded();await expect(portrait).toBeVisible();

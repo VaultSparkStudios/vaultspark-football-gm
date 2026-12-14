@@ -137,6 +137,7 @@ test("persisted draft prospects freeze legacy recipes and reject unsupported app
   const snapshot = json(session.toSnapshot());
   const prospect = snapshot.league.pendingDraft.available[0];
   delete prospect.profile.appearanceRecipe;
+  delete prospect.profile.appearanceSculpt;
   delete prospect.profile.facialPigmentRecipe;
   delete prospect.profile.skeletonRecipe;
   const before = playerAppearance(prospect), skeleton = estimatePlayerSkeleton(prospect);

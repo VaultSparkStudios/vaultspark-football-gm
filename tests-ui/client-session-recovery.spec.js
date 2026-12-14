@@ -70,12 +70,14 @@ for (const worker of [true, false]) {
       await revealTable(page, "#savesTable");
       await expect(page.locator('[data-resume="newer-slot"]')).toBeVisible();
       await page.locator('[data-resume="opening-slot"]').click();
+      await page.getByRole("dialog").getByRole("button", { name: "Open this save", exact: true }).click();
       await waitGameReady(page);
       expect(await readIdentity(page)).toEqual(opening);
       await openSetup(page);
       await revealTable(page, "#backupsTable");
       await page.locator("#refreshBackupsBtn").click();
       await page.locator(`[data-backup-resume="${backup.slot}"]`).click();
+      await page.getByRole("dialog").getByRole("button", { name: "Restore this backup", exact: true }).click();
       await waitGameReady(page);
       expect(await readIdentity(page)).toEqual(advanced);
     });
@@ -177,6 +179,7 @@ for (const worker of [true, false]) {
       await revealTable(page, "#savesTable");
       await expect(page.locator('[data-resume="quota-newer"]')).toBeVisible();
       await page.locator('[data-resume="quota-opening"]').click();
+      await page.getByRole("dialog").getByRole("button", { name: "Open this save", exact: true }).click();
       await waitGameReady(page);
       expect(await readIdentity(page)).toEqual(opening);
       expect(await checkpointSummary(page)).toMatchObject({ kind: "save-reference", slot: "quota-opening", loadRoute: "/api/saves/load", pending: false });
