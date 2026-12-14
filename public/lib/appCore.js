@@ -1170,13 +1170,16 @@ export async function loadPlayerModal(playerId) {
   const request = ++playerProfileRequest;
   const newPlayer = state.activePlayerId !== playerId;
   const seasonType = normalizeSeasonType(document.getElementById("playerSeasonTypeFilter")?.value, selectedSeasonType());
+  state.playerProfilePending = true;
   const [payload, { formatTransactionDetails }] = await Promise.all([
     api(`/api/player?playerId=${encodeURIComponent(playerId)}&seasonType=${encodeURIComponent(seasonType)}`),
-    import("./transactionLog.js")
-  ]);
+    import("./transactionLog.js"),
+    ensurePortraitRenderer()
+  ]).finally(() => {
+    if (request === playerProfileRequest) state.playerProfilePending = false;
+  });
   const profile = payload.profile;
   const player = profile.player;
-  await ensurePortraitRenderer();
   if (request !== playerProfileRequest) return false;
   state.activePlayerId = playerId;
   document.getElementById("playerSeasonTypeFilter").value = profile.seasonType || seasonType;
@@ -1267,6 +1270,7 @@ async function attachPlayerMentorshipBadge(player, request) {
 
 export function closePlayerModal() {
   playerProfileRequest++;
+  state.playerProfilePending = false;
   playerMovementCleanup?.();playerMovementCleanup=null;
   state.activePlayerId = null;
   document.getElementById("playerModal").classList.add("hidden");

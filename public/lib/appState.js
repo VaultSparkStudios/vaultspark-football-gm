@@ -84,6 +84,7 @@ export const state = {
   activeTab: "overviewTab",
   statsHiddenColumns: [],
   activePlayerId: null,
+  playerProfilePending: false,
   recentBoxScores: [],
   whatIfReplay: null,
   activeBoxScoreId: null,

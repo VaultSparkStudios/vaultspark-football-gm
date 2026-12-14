@@ -1,0 +1,69 @@
+import { expect, test } from "@playwright/test";
+import { createPlayScenario } from "./helpers/weekly-scenarios.js";
+
+test("roster portraits resume in the cached tab and yield to pending dossier work", async ({ page }) => {
+  await createPlayScenario(page);
+  for (const id of ["#firstDebriefDecline", "#tutSkipBtn"]) {
+    const overlay = page.locator(id);
+    if (await overlay.isVisible()) await overlay.click();
+  }
+
+  await page.evaluate(async () => {
+    const { state } = await import("/lib/appState.js");
+    state.simControl.active = true;
+    window.rosterIdleOpportunities = 0;
+    const requestIdle = window.requestIdleCallback.bind(window);
+    window.requestIdleCallback = (callback, options) => requestIdle(deadline => {
+      window.rosterIdleOpportunities += 1;
+      callback(deadline);
+    }, options);
+  });
+  await page.getByTestId("tab-roster").click();
+  await page.locator("#loadRosterBtn").click();
+  const firstRow = page.locator("#rosterTable button[data-player-id]").first();
+  const firstId = await firstRow.getAttribute("data-player-id");
+  const slot = firstRow.locator(".roster-portrait");
+  await expect(slot).toHaveAttribute("data-portrait-id", firstId);
+  await expect.poll(() => page.evaluate(() => window.rosterIdleOpportunities)).toBeGreaterThanOrEqual(3);
+  await expect(slot.locator("svg")).toHaveCount(0);
+
+  await slot.evaluate(element => { window.originalRosterPortraitSlot = element; });
+  const opportunities = await page.evaluate(() => window.rosterIdleOpportunities);
+  await page.getByTestId("tab-overview").click();
+  await expect.poll(() => page.evaluate(() => window.rosterIdleOpportunities)).toBeGreaterThan(opportunities);
+  await page.getByTestId("tab-roster").click();
+  expect(await slot.evaluate(element => element === window.originalRosterPortraitSlot)).toBe(true);
+
+  let releaseProfile;
+  const heldProfile = new Promise(resolve => { releaseProfile = resolve; });
+  await page.route("**/api/player?*", async route => {
+    await heldProfile;
+    await route.continue();
+  }, { times: 1 });
+  await page.evaluate(async () => {
+    const { state } = await import("/lib/appState.js");
+    state.simControl.active = false;
+  });
+  try {
+    await Promise.all([page.waitForRequest(request => new URL(request.url()).pathname === "/api/player"), firstRow.click()]);
+    const before = await page.evaluate(() => window.rosterIdleOpportunities);
+    await expect.poll(() => page.evaluate(() => window.rosterIdleOpportunities)).toBeGreaterThanOrEqual(before + 3);
+    await expect(slot.locator("svg")).toHaveCount(0);
+  } finally {
+    releaseProfile();
+  }
+  await expect(page.getByTestId("player-modal")).toBeVisible();
+  await expect(slot.locator("svg")).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(slot.locator(".player-portrait-svg")).toBeVisible({ timeout: 10000 });
+  const samePortrait = await slot.evaluate(async (element, id) => {
+    const [{ state }, { buildPlayerPortraitSvg }] = await Promise.all([
+      import("/lib/appState.js"), import("/lib/playerPortrait.js")
+    ]);
+    const player = state.roster.find(row => row.id === id);
+    const expected = document.createElement("span");
+    expected.innerHTML = buildPlayerPortraitSvg({ ...player, visualFrame: {} }, { headOnly: true, idSuffix: "-rosterTable" });
+    return element.innerHTML === expected.innerHTML;
+  }, firstId);
+  expect(samePortrait).toBe(true);
+});
