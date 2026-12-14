@@ -47,12 +47,12 @@ export function playerCardLines(player = {}) {
 
 function loadSvgImage(svgMarkup) {
   return new Promise((resolve, reject) => {
-    const markup = /xmlns=/.test(svgMarkup) ? svgMarkup : svgMarkup.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"');
-    const url = URL.createObjectURL(new Blob([markup], { type: "image/svg+xml" }));
+    const markup = /^<svg\b[^>]*\sxmlns\s*=/.test(svgMarkup) ? svgMarkup : svgMarkup.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"');
     const image = new Image();
-    image.onload = () => { URL.revokeObjectURL(url); resolve(image); };
-    image.onerror = () => { URL.revokeObjectURL(url); reject(new Error("silhouette unavailable")); };
-    image.src = url;
+    image.onload = () => resolve(image);
+    image.onerror = () => reject(new Error("silhouette unavailable"));
+    // The Pages image policy permits data URLs, including the portrait inside this SVG.
+    image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(markup)}`;
   });
 }
 

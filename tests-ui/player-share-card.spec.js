@@ -1,14 +1,21 @@
 import { test, expect } from "@playwright/test";
 import fs from "node:fs/promises";
+import { configureClient, prepareClientSetup, startStaticClientHost, waitGameReady } from "./helpers/static-client.js";
+
+let host;
+test.beforeAll(async () => { host = await startStaticClientHost(); });
+test.afterAll(async () => { await host?.close(); });
+test.use({ serviceWorkers: "block" });
 
 // S133: the dossier's "Download player card" builds a 1200x630 PNG in the page,
 // with the game-kit silhouette drawn on the left and the scout numbers beside it.
 test("the player card downloads as a PNG with the silhouette and numbers drawn", async ({ page }) => {
   test.setTimeout(180000);
-  await page.goto("/"); await expect(page.locator("#setupStatus")).toContainText("Ready");
-  await page.evaluate(() => document.querySelectorAll("details").forEach((e) => { e.open = true; }));
-  await page.fill("#seedInput", "20260306"); await page.selectOption("#teamSelect", "BUF"); await page.click("#createLeagueBtn"); await page.waitForURL(/game\.html$/);
-  await expect(page.locator("#statusChip")).toContainText("Ready", { timeout: 60000 });
+  // Use the compiled Pages headers, which allow data images and disallow blob images.
+  await configureClient(page, false);
+  await prepareClientSetup(page, host.origin, { seed: 20260306, year: 2026, team: "BUF", mode: "play" });
+  await page.click("#createLeagueBtn");
+  await waitGameReady(page);
   for (const id of ["#firstDebriefDecline", "#tutSkipBtn"]) if (await page.locator(id).isVisible()) await page.locator(id).click();
   await page.click('[data-testid="tab-roster"]'); await page.click("#loadRosterBtn"); await page.locator("#rosterTable button[data-player-id]").first().click();
   const button = page.locator("[data-player-card]").first();
