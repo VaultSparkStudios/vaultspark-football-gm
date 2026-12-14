@@ -1,5 +1,3 @@
-## 2026-12-14 — Session 145 — Candidate source and readiness evidence
-
 Overall status: S145 candidate work is in local verification. The public lifecycle is early access. Current hosted baseline is 3e58806c. The new candidate requires exact CI, artifact verification on independent staging, and production readback. Production restricted-role application, mailbox delivery and reply, a named support operator, blinded recognition and paired playtesting, and beta or launch approval remain open.
 Last reviewed: 2026-12-14
 
@@ -122,6 +120,10 @@ Exact staging 14/14, production 14/14, backend schema 5 ready. Pages 48931835303
 3e58806cd7aae68927b639d3bfd1428994e3c9ab and artifact 7aae7582a69e028acc408467e6eec06486c4412928054af942df55f7b0921b41 match both Pages origins. The independently attested Community API matches the revision and is schema 5 ready. Pages 49007114536 and API 49007116454. CI 49002165095 passed all 11 required jobs. Node had 3,120 passes and 5 skips. Browser had 396 passes and 3 skips. The exact local responsive aggregate passed all 339 captures. The original Pages attempt was blocked before publication. Both rollback targets recovered the named save in rehearsal.
 
 Public route, feedback fallback, offline replay, explicit Co-GM and guest opening checks passed. Production database least privilege, mail delivery, live support operation, player preference and launch authority remain unverified. No public superiority claim was made.
+
+## 2026-12-14 — Session 145 — Candidate source and readiness evidence
+
+Local smoke verified the Pages build, and the candidate opened the 30-season fixture in both browser runtimes. The exact-candidate checks found an HTML-write ceiling violation and a responsive disclosure selector. The source restores the original ceiling and the selector follows the visible roster workflow. Exact hosted proof remains open.
 
 <!-- ledger-roll:pointer -->
 ---
