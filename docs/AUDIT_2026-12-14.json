@@ -327,6 +327,11 @@
           "at": "2026-12-14T08:53:42.251Z",
           "status": "implementation-verified",
           "note": "The replacement confirmation, restore point, and retained save were verified in the native browser. Production restricted-role application remains blocked on explicit authorization."
+        },
+        {
+          "at": "2026-12-14T13:11:27.302Z",
+          "status": "blocked",
+          "note": "Same-browser rollback and both 30-season restore paths passed. The dedicated production role application and write readback still require the scoped approval."
         }
       ],
       "ladder": {
@@ -372,7 +377,7 @@
       "readinessArea": "core journeys and product correctness",
       "stageRationale": "Supports core journeys and product correctness in beta preparation. All ten positions, own and rival visibility, prospects, no samples and legacy saves render without hidden facts. Screen opens at the intended summary and returns focus to its row.",
       "planOutcome": 2,
-      "status": "pending",
+      "status": "shipped",
       "executionLog": [
         {
           "at": "2026-12-14T08:42:35.585Z",
@@ -383,6 +388,11 @@
           "at": "2026-12-14T08:53:42.260Z",
           "status": "implementation-verified",
           "note": "All ten roles, missing samples, and prospect redaction passed focused unit coverage. Desktop and phone render position facts and return focus after Escape."
+        },
+        {
+          "at": "2026-12-14T13:11:27.307Z",
+          "status": "shipped",
+          "note": "All ten position lenses, prospect redaction and missing samples passed. Both hosted origins exercised ratings and production, physical profile, and keyboard focus return."
         }
       ],
       "ladder": {
@@ -434,6 +444,11 @@
           "at": "2026-12-14T08:42:35.667Z",
           "status": "blocked",
           "note": "Reviewed a 96-player gallery across both themes and three cohorts, with stable versioned appearance on existing saves. The 90% blinded recognition bar needs participant evidence."
+        },
+        {
+          "at": "2026-12-14T13:11:27.310Z",
+          "status": "blocked",
+          "note": "New faces, geometry and complexions rendered in a 96-player sample. Prior saves preserved faces. Blinded recognition and cohort acceptance are unmeasured."
         }
       ],
       "ladder": {
@@ -479,7 +494,7 @@
       "readinessArea": "core journeys and product correctness",
       "stageRationale": "Supports core journeys and product correctness in beta preparation. At phone and desktop width a guest finds a specific starter, compares two replacements, updates the legal lineup and gets a persisted result with keyboard or touch.",
       "planOutcome": 4,
-      "status": "pending",
+      "status": "shipped",
       "executionLog": [
         {
           "at": "2026-12-14T08:42:35.672Z",
@@ -490,6 +505,11 @@
           "at": "2026-12-14T08:53:42.266Z",
           "status": "implementation-verified",
           "note": "Desktop and phone captured the default roster and room comparison. Pointer and keyboard order changes were browser-tested, and the undo case passed three repeats after a reload fix."
+        },
+        {
+          "at": "2026-12-14T13:11:27.314Z",
+          "status": "shipped",
+          "note": "Player comparison, controlled-club defaults, keyboard and touch reorder, save and undo passed. Staging and production showed aligned comparison across both viewports."
         }
       ],
       "ladder": {
@@ -541,6 +561,11 @@
           "at": "2026-12-14T08:42:35.678Z",
           "status": "blocked",
           "note": "Fresh, resume, direct challenge, backup and cancel cases passed browser exercises. Unassisted player pilot remains open."
+        },
+        {
+          "at": "2026-12-14T13:11:27.316Z",
+          "status": "blocked",
+          "note": "Hosted fresh start and named return passed without guest loss. The unassisted player pilot remains open."
         }
       ],
       "ladder": {
@@ -586,7 +611,7 @@
       "readinessArea": "branding, legal, contact and rights/provenance",
       "stageRationale": "Supports branding, legal, contact and rights/provenance in beta preparation. All public claims agree with the corresponding build or service scope. Existing URLs keep working and current screens are visible in both themes.",
       "planOutcome": 6,
-      "status": "pending",
+      "status": "shipped",
       "executionLog": [
         {
           "at": "2026-12-14T08:42:35.683Z",
@@ -597,6 +622,11 @@
           "at": "2026-12-14T08:53:42.272Z",
           "status": "implementation-verified",
           "note": "The configured Pages build and built-browser smoke passed. Updated claims and URLs rendered in local desktop and phone. Exact hosted verification remains open."
+        },
+        {
+          "at": "2026-12-14T13:11:27.319Z",
+          "status": "shipped",
+          "note": "Exact staging verified 16 HTML and five machine-readable routes and three intentional 404s, with production provenance. Canonical public claims reflect free early access."
         }
       ],
       "ladder": {
@@ -648,6 +678,11 @@
           "at": "2026-12-14T08:42:35.688Z",
           "status": "blocked",
           "note": "In-game report still previews consent-scoped data and can download a local copy. Live verified mail and a named operator remain open."
+        },
+        {
+          "at": "2026-12-14T13:11:27.322Z",
+          "status": "blocked",
+          "note": "The staged fallback preserved the scoped preview and offered a local copy. Inbound delivery, reply and live support triage remain unverified."
         }
       ],
       "ladder": {
@@ -698,6 +733,11 @@
           "at": "2026-12-14T08:42:35.694Z",
           "status": "source-shipped",
           "note": "Full body loads on demand and visible roster rows request portraits. Boot measured 647081 bytes and zero lazy leaks during implementation. Staging and same-task historical performance are not yet compared."
+        },
+        {
+          "at": "2026-12-14T13:11:27.325Z",
+          "status": "implementation-verified",
+          "note": "Browser boot remains under budget. Both final browser runtimes restored the 30-season career. Staged lab LCP was 492 ms desktop and 480 ms phone across 7 runs per profile. Matched week-time, storage growth and field outcomes are open."
         }
       ],
       "ladder": {
@@ -743,12 +783,17 @@
       "readinessArea": "human and agent access where applicable",
       "stageRationale": "Supports human and agent access where applicable in beta preparation. Normal play and local Co-GM make zero hosted model requests. All supported roles see the same allowed evidence and human approval remains authoritative.",
       "planOutcome": 9,
-      "status": "pending",
+      "status": "shipped",
       "executionLog": [
         {
           "at": "2026-12-14T08:42:35.699Z",
           "status": "source-shipped",
           "note": "The comparison uses the displayed, redaction-aware grades. Optional export includes two selected players and has no commit authority. Hosted request observation and valid external proposals remain open."
+        },
+        {
+          "at": "2026-12-14T13:11:27.327Z",
+          "status": "shipped",
+          "note": "Shared redaction-aware decision evidence passed all ten position lenses. Four exact staged offline profiles made zero model requests and required explicit human staging. Week and ledger were unchanged."
         }
       ],
       "ladder": {
@@ -799,6 +844,11 @@
           "at": "2026-12-14T08:42:35.704Z",
           "status": "source-shipped",
           "note": "Both choices generated repeatable football outcomes against the same seeded opponent. Practice kept the guest save active and versioned links warned on a mismatched build. Player explanation and hosted proof remain open."
+        },
+        {
+          "at": "2026-12-14T13:11:27.330Z",
+          "status": "implementation-verified",
+          "note": "Exact hosted seeded comparison and versioned replay yielded real starter usage and preserved the open career. Unassisted player explanation and return remain unmeasured."
         }
       ],
       "ladder": {
@@ -844,7 +894,7 @@
       "readinessArea": "core journeys and product correctness",
       "stageRationale": "Supports core journeys and product correctness in beta preparation. Older saves, relocation or renaming and transferred draft choices retain a readable trail. Deterministic simulation golden checks pass.",
       "planOutcome": 11,
-      "status": "pending",
+      "status": "shipped",
       "executionLog": [
         {
           "at": "2026-12-14T08:42:35.709Z",
@@ -855,6 +905,11 @@
           "at": "2026-12-14T08:53:42.367Z",
           "status": "implementation-verified",
           "note": "Local tests verify fictional identities, picks after compaction, and the game and coaching receipt after pruning and reloading."
+        },
+        {
+          "at": "2026-12-14T13:11:27.333Z",
+          "status": "shipped",
+          "note": "Fictional team identities, trade and lineup links, and observed usage persist after archive pruning and reload. The exact hosted simulation contract passed."
         }
       ],
       "ladder": {
@@ -911,6 +966,11 @@
           "at": "2026-12-14T08:53:42.373Z",
           "status": "implementation-verified",
           "note": "Candidate commit, exact build, focused browser acceptance, and staged provider preflight were exercised. The beta support, trial and approval requirements remain open."
+        },
+        {
+          "at": "2026-12-14T13:11:27.335Z",
+          "status": "blocked",
+          "note": "Technical publication is verified. The paired study, support readiness, beta authority, and public launch remain open."
         }
       ],
       "ladder": {
@@ -961,6 +1021,11 @@
           "at": "2026-12-14T08:42:35.722Z",
           "status": "source-shipped",
           "note": "Features has a static read-only sample; the build injects fictional data with no guest state. Visitor understanding and index promotion remain unmeasured."
+        },
+        {
+          "at": "2026-12-14T13:11:27.338Z",
+          "status": "implementation-verified",
+          "note": "The Features sample is deployed read-only and uses fixed fictional results. Visitor understanding and standalone index promotion remain unmeasured."
         }
       ],
       "ladder": {
@@ -1012,6 +1077,11 @@
           "at": "2026-12-14T08:42:35.726Z",
           "status": "source-shipped",
           "note": "Thirty cases across ten roles had exact lineup fact parity. The maximum packet measured 700 bytes. Both tokenizers report about 60% fewer tokens when unrelated franchise facts are omitted, and 5–6% from the format alone. External agent decision quality and proposal acceptance remain unmeasured."
+        },
+        {
+          "at": "2026-12-14T13:11:27.341Z",
+          "status": "implementation-verified",
+          "note": "Thirty cases across ten positions preserved lineup facts and used at most 700 bytes per comparison. External model choice quality and proposal acceptance remain unmeasured."
         }
       ],
       "ladder": {
@@ -1063,6 +1133,11 @@
           "at": "2026-12-14T08:42:35.732Z",
           "status": "source-shipped",
           "note": "The Club Chronicle displays recorded draft, trade, coaching and lineup evidence. Return engagement and expansion criteria remain unmeasured."
+        },
+        {
+          "at": "2026-12-14T13:11:27.343Z",
+          "status": "implementation-verified",
+          "note": "Club Chronicle is deployed with actual draft, trade, coaching and lineup evidence. Return engagement and a shared catalog remain to be evaluated."
         }
       ],
       "ladder": {
@@ -1160,5 +1235,5 @@
     "premiseDigest": "6d3ed853b7a764952c2e622ad1b707c969a15f1d7aff03b7c3078e9ef2b0933e",
     "implementationDirty": []
   },
-  "executionUpdatedAt": "2026-12-14T08:53:42.373Z"
+  "executionUpdatedAt": "2026-12-14T13:11:27.343Z"
 }

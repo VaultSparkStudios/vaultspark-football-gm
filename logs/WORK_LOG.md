@@ -81,6 +81,10 @@ Fresh arc accepted both beta fixes and deployed 2d86a22e/f1f97ccd to staging and
 
 Football GM audit and eight accepted outcomes. Exact 3e58806c released to staging, production Pages 49007114536 and API 49007116454. CI 49002165095 passed all 11 required jobs. Node had 3,120 passes and 5 skips. Browser had 396 passes and 3 skips. Role, mailbox, support operation and human trial evidence remain open.
 
+## 2026-12-14 — S145 technical release
+
+Exact 2c9f8ded went live on staging, production Pages and the Community API. CI 49264788776 passed all 11 required jobs. The exact build passed 339 responsive captures across desktop, tablet and phone. Production database role verification, mailbox delivery and reply, a named support operator, blinded portrait recognition, paired Football GM playtests, and public-beta or launch authority remain open. Wider desk redesign and agent proposal benchmarking retain their audit acceptance.
+
 <!-- ledger-roll:pointer -->
 ---
 

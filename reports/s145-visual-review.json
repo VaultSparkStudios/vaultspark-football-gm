@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "hosted-rendered-pixel-review",
+  "sourceRevision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+  "artifactFingerprint": {
+    "algorithm": "sha256",
+    "digest": "c04177db5bfa0c4d5f83e4a8367f5aebdb883850be2fcc8b593d6f06fed1539e"
+  },
+  "observedAt": "2026-12-14T10:32:19.633Z",
+  "scope": [
+    "home",
+    "sample",
+    "updates",
+    "contact",
+    "about",
+    "faq",
+    "privacy",
+    "roster",
+    "dossier",
+    "physical",
+    "depth",
+    "compare",
+    "practice"
+  ],
+  "inspection": {
+    "renderedPixelsReviewed": true,
+    "blockingDefectsOpen": 0,
+    "inspectedCaptures": 52
+  },
+  "manifestSha256": [
+    "4424c1d54a905a2185645edb73ac947845688d2ab834b37622654196f5ce6c9d",
+    "399fbabfdb23858137bfa824a4101e85f1e53d9430b6e360aaac816381980e42",
+    "4fad5f5113732a749f71e421993794af5096a19ba822f721dd88f4a267003d54",
+    "9d0bff29f62c77a10d7729d90c639321d0dc75430f7551abda7edcc6c9c40959",
+    "369e18848663e83c53d33c8162e52a610772d43e110ac6c6cf860d59c3007f0e",
+    "2636d2a0f8704c5d7604a5f30a84e6c129a29ea450156dd94006fba1adbb591a"
+  ],
+  "receiptSha256": "8213ba7e7bfca9079438670a5f481754b684222c72583eae73a9a9747d45b55e"
+}

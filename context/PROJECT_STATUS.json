@@ -4,12 +4,12 @@
   "name": "Franchise Architect: Football",
   "status": "active",
   "health": "yellow",
-  "currentFocus": "S145 player dossier, roster, lineup and setup candidate in verification.",
-  "nextMilestone": "Verify exact hosted source, then complete outstanding scoped role, support and human readiness checks.",
+  "currentFocus": "S145 position-first roster and player release verified at 2c9f8ded.",
+  "nextMilestone": "Production database role verification, mailbox delivery and reply, a named support operator, blinded portrait recognition, paired Football GM playtests, and public-beta or launch authority remain open. Wider desk redesign and agent proposal benchmarking retain their audit acceptance.",
   "blockers": [
     "Launch HOLD — email-delivery-unverified, founder-approval-unverified, lifecycle-authority-unverified."
   ],
-  "lastUpdated": "2026-12-12",
+  "lastUpdated": "2026-12-14",
   "lifecycle": "deployed",
   "audience": "public-unlaunched",
   "type": "game",
@@ -22,12 +22,12 @@
     "protocol": "oidc-authorization-code-s256-pkce",
     "migrationPosture": "passport-v1-artifacts-removed; relying-party registration and end-to-end verification still required"
   },
-  "truthAuditStatus": "Source results recorded. Hosted candidate and public-beta acceptance pending.",
+  "truthAuditStatus": "Technical release verified. Public lifecycle remains free early access.",
   "truthAuditLastRun": "2026-12-14",
   "ignisScore": 41796,
   "ignisGrade": "FORGE",
   "ignisLastComputed": "2026-12-12",
-  "testSuiteStatus": "CI 49002165095 passed all 11 required jobs. Node had 3,120 passes and 5 skips. Browser had 396 passes and 3 skips. The exact local responsive aggregate passed all 339 captures.",
+  "testSuiteStatus": "CI 49264788776 passed all 11 required jobs. The exact build passed 339 responsive captures across desktop, tablet and phone.",
   "testsPassing": null,
   "testsTotal": null,
   "session8Summary": {
@@ -188,13 +188,13 @@
   "complianceScore": 37,
   "complianceTotal": 37,
   "sanitizationLastCleared": "2026-12-02",
-  "lastVerificationAt": "2026-12-12",
+  "lastVerificationAt": "2026-12-14",
   "stagingType": "cloudflare-pages",
   "stagingUrl": "https://staging.playfranchisearchitect.com",
   "runtimeUrl": "https://playfranchisearchitect.com/",
   "entropyScore": 0.177,
   "entropyLastComputed": "2026-12-12",
-  "lastSessionSummary": "S145 candidate work is in verification. Technical release and human beta checks remain open.",
+  "lastSessionSummary": "5 outcomes accepted. 5 blocked outcomes and 5 with open acceptance. Position-specific player evaluations lead with ratings and recorded production. New recruits and rosters use more varied fictional portraits. The full-body view stays available on demand and existing careers preserve their faces. A GM can compare two players, preview a lineup change, and find the actual result in Club Chronicle.",
   "testingSurfaces": [
     {
       "type": "local",
@@ -212,7 +212,7 @@
       "type": "staging",
       "label": "Cloudflare Pages",
       "url": "https://staging.playfranchisearchitect.com",
-      "lastChecked": "2026-12-12"
+      "lastChecked": "2026-12-14"
     }
   ],
   "lastSession": 145,
@@ -250,27 +250,27 @@
     }
   ],
   "backendDeployment": {
-    "sourceRevision": "3e58806cd7aae68927b639d3bfd1428994e3c9ab",
+    "sourceRevision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
     "verified": true,
-    "verifiedAt": "2026-12-12T19:40:44.592Z",
+    "verifiedAt": "2026-12-14T13:09:50.324Z",
     "schemaVersion": 5,
-    "health": "reports/s144-backend-health.json",
-    "workflowRun": 49007116454
+    "health": "reports/s145-backend-health.json",
+    "workflowRun": 49277127118
   },
   "releaseEvidence": {
     "schemaVersion": "1.1",
     "kind": "structured-release-evidence",
     "source": "scripts/launch-evidence-report.mjs",
-    "receiptSha256": "cbaf62155c8255a14957db430c2dfd9b28b01d0ba8fb95bb5a1033e4e1314cbf",
-    "checkedAt": "2026-12-12T19:43:42.919Z",
+    "receiptSha256": "4ba7e1a89db8aa0a8a20e8b6351c28c4d946289bc26e7f620d73586553e87227",
+    "checkedAt": "2026-12-14T13:09:50.684Z",
     "evidenceWindow": {
-      "observedAt": "2026-12-12T19:43:42.919Z",
+      "observedAt": "2026-12-14T13:09:50.684Z",
       "maxAgeMs": 86400000,
-      "expiresAt": "2026-12-13T19:43:42.919Z",
+      "expiresAt": "2026-12-15T13:09:50.684Z",
       "statusAtIssue": "current"
     },
     "runtimeUrl": "https://playfranchisearchitect.com",
-    "deployedRevision": "3e58806cd7aae68927b639d3bfd1428994e3c9ab",
+    "deployedRevision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
     "routes": {
       "verified": true,
       "checked": 9
@@ -291,7 +291,7 @@
     },
     "exactRevision": {
       "verified": true,
-      "expected": "3e58806cd7aae68927b639d3bfd1428994e3c9ab"
+      "expected": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9"
     },
     "independentStaging": {
       "verified": true
@@ -312,92 +312,91 @@
   },
   "stagingAuthority": {
     "schemaVersion": "1.0",
-    "receiptSha256": "cc0fe7b339bcacaa47a3622279cfe1b4b450416b4103b3defc6b10ba06e4218b",
-    "sourceRevision": "3e58806cd7aae68927b639d3bfd1428994e3c9ab",
+    "receiptSha256": "2f2fedb4e19d08ea1f7017ab4f0670efffb16029b5ca5a958a7dcad195816dc6",
+    "sourceRevision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
     "artifactFingerprint": {
       "algorithm": "sha256",
-      "digest": "7aae7582a69e028acc408467e6eec06486c4412928054af942df55f7b0921b41",
-      "files": 490,
+      "digest": "c04177db5bfa0c4d5f83e4a8367f5aebdb883850be2fcc8b593d6f06fed1539e",
+      "files": 496,
       "exclusions": [
         "_health",
         "deploy-manifest.json",
         "edge-policy-receipt.json"
       ]
     },
-    "deploymentId": "e60baf33-9af2-4767-adce-273323d0fa92",
+    "deploymentId": "32194ebe-7661-4333-95f5-a12deb50c73b",
     "stableUrl": "https://staging.playfranchisearchitect.com",
     "domainStatus": "active",
     "provenance": {
       "status": "verified",
       "checksPassed": 14,
       "checksTotal": 14,
-      "checkedAt": "2026-12-12T17:24:04.179Z"
+      "checkedAt": "2026-12-14T10:26:52.859Z"
     },
     "rollback": {
-      "previousDeploymentId": "6ae46b0f-4a2a-42b1-8679-86ecfa245399",
+      "previousDeploymentId": "5a9ed34e-20a9-4660-8cd4-b20cfc8b03ad",
       "available": true
     },
     "verified": true,
-    "observedAt": "2026-12-12T17:24:05.048Z"
+    "observedAt": "2026-12-14T10:26:52.859Z"
   },
-  "lastCloseoutAt": "2026-12-12T19:44:56.562Z",
+  "lastCloseoutAt": "2026-12-14T13:09:50.324Z",
   "performanceAuthority": {
     "schemaVersion": "1.0",
-    "sourceRevision": "3e58806cd7aae68927b639d3bfd1428994e3c9ab",
-    "artifactDigest": "7aae7582a69e028acc408467e6eec06486c4412928054af942df55f7b0921b41",
+    "sourceRevision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+    "artifactDigest": "c04177db5bfa0c4d5f83e4a8367f5aebdb883850be2fcc8b593d6f06fed1539e",
     "origin": "https://staging.playfranchisearchitect.com",
     "route": "/",
     "verified": true,
-    "observedAt": "2026-12-12T17:24:01.437Z",
-    "receipt": "reports/s144-performance-measurement.json",
-    "receiptSha256": "11b68ff36adfc30a2e27af13961259e2060ab57832aa09d8c1619318ba18d126",
+    "observedAt": "2026-12-14T10:31:56.277Z",
+    "receipt": "reports/s145-performance-summary.json",
+    "receiptSha256": "cac655c99b728c9cf1e58984e12d17f90523d17ee3ae241d919092b885d73ff4",
     "profiles": [
       {
         "name": "desktop",
-        "runs": 3,
-        "lcpMs": 332,
-        "inpMs": 56,
-        "cls": 0.011
+        "runs": 7,
+        "lcpMs": 492,
+        "inpMs": 24,
+        "cls": 0.0124
       },
       {
         "name": "mobile",
-        "runs": 3,
-        "lcpMs": 320,
+        "runs": 7,
+        "lcpMs": 480,
         "inpMs": 16,
-        "cls": 0.0339
+        "cls": 0.0487
       }
     ],
-    "note": "Three hosted lab samples per profile. Field cohorts remain unmeasured.",
-    "sourceReceiptSha256": "5e7a512ee711599d16ff016960c85a8c7b6dc5c53e5841f18d9522c19cc788ae"
+    "note": "Hosted lab measurements. Field outcomes remain unmeasured."
   },
   "releaseAuthority": {
     "schemaVersion": "1.0",
     "kind": "unified-release-authority",
-    "observedAt": "2026-12-12T19:47:40.010Z",
+    "observedAt": "2026-12-14T13:11:27.375Z",
     "status": "verified",
-    "sourceRevision": "3e58806cd7aae68927b639d3bfd1428994e3c9ab",
-    "publicationRevision": "3e58806cd7aae68927b639d3bfd1428994e3c9ab",
+    "sourceRevision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+    "publicationRevision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
     "publicationDelta": null,
     "artifactFingerprint": {
       "algorithm": "sha256",
-      "digest": "7aae7582a69e028acc408467e6eec06486c4412928054af942df55f7b0921b41"
+      "digest": "c04177db5bfa0c4d5f83e4a8367f5aebdb883850be2fcc8b593d6f06fed1539e"
     },
     "identities": {
       "staging": {
-        "sourceRevision": "3e58806cd7aae68927b639d3bfd1428994e3c9ab",
-        "artifactDigest": "7aae7582a69e028acc408467e6eec06486c4412928054af942df55f7b0921b41"
+        "sourceRevision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+        "artifactDigest": "c04177db5bfa0c4d5f83e4a8367f5aebdb883850be2fcc8b593d6f06fed1539e"
       },
       "production": {
-        "sourceRevision": "3e58806cd7aae68927b639d3bfd1428994e3c9ab",
-        "artifactDigest": "7aae7582a69e028acc408467e6eec06486c4412928054af942df55f7b0921b41"
+        "sourceRevision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+        "artifactDigest": "c04177db5bfa0c4d5f83e4a8367f5aebdb883850be2fcc8b593d6f06fed1539e"
       },
       "visual": {
-        "sourceRevision": "3e58806cd7aae68927b639d3bfd1428994e3c9ab",
-        "artifactDigest": "7aae7582a69e028acc408467e6eec06486c4412928054af942df55f7b0921b41"
+        "sourceRevision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+        "artifactDigest": "c04177db5bfa0c4d5f83e4a8367f5aebdb883850be2fcc8b593d6f06fed1539e"
       },
       "performance": {
-        "sourceRevision": "3e58806cd7aae68927b639d3bfd1428994e3c9ab",
-        "artifactDigest": "7aae7582a69e028acc408467e6eec06486c4412928054af942df55f7b0921b41"
+        "sourceRevision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+        "artifactDigest": "c04177db5bfa0c4d5f83e4a8367f5aebdb883850be2fcc8b593d6f06fed1539e"
       }
     },
     "checks": [
@@ -438,17 +437,17 @@
       "lifecycle-authority-unverified"
     ],
     "backendAuthority": {
-      "sourceRevision": "3e58806cd7aae68927b639d3bfd1428994e3c9ab",
-      "verifiedAt": "2026-12-12T19:40:44.592Z",
+      "sourceRevision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+      "verifiedAt": "2026-12-14T13:09:50.324Z",
       "note": "Backend runtime is independently attested and is not collapsed into the static artifact identity."
     },
     "receipts": {
-      "stagingSha256": "a71a7d53fca58f881b30c58388ed25d0649a4f36c7d548d9c443f52bcd11c54b",
-      "productionSha256": "9784d3440b2e2d1fef0a66cd0466d041e6fe0f59cddedfb7a435a425125ac7f2",
-      "visualSha256": "e5c290346bc324989f93cad65ef24e162df75455866b8d40418b296a9d1a6ac4",
-      "performanceSha256": "1bb7db528293368f9b4cf698b6760e7fc8f97730313a638e71cf13e148164025"
+      "stagingSha256": "47328da2f6b3daebb22b2263b356843b7359071870a6a7495215314060ad1e26",
+      "productionSha256": "78745b17ad2219867065b2939d1c50b3fbd8c0f757ab9a41fab5d637bc22ff74",
+      "visualSha256": "8bed34e62cd8447833911b8162c6e127907876bfc9cbe5b55f9888e40319cdbb",
+      "performanceSha256": "213870b93f27f49d02e5b5580f08b1f573afc3c6db1ab81bce0035b71b7cbe0c"
     },
-    "receiptSha256": "e6f9ac2affdb653a5211417a46284e4246924c64c994d9e98befb32b95c25e96"
+    "receiptSha256": "69ade4eea3e1d51abf8853e710442ad55a6c7cf2c3134ae7a3587cd77666ea47"
   },
   "launchReady": false,
   "sil": {
@@ -480,9 +479,9 @@
   "sessionState": {
     "version": 1,
     "durableSession": 145,
-    "currentFocus": "S145 player dossier, roster, lineup and setup candidate in verification.",
-    "nextMilestone": "Verify exact hosted source, then complete outstanding scoped role, support and human readiness checks.",
-    "lastSessionSummary": "S145 candidate work is in verification. Technical release and human beta checks remain open."
+    "currentFocus": "S145 position-first roster and player release verified at 2c9f8ded.",
+    "nextMilestone": "Production database role verification, mailbox delivery and reply, a named support operator, blinded portrait recognition, paired Football GM playtests, and public-beta or launch authority remain open. Wider desk redesign and agent proposal benchmarking retain their audit acceptance.",
+    "lastSessionSummary": "5 outcomes accepted. 5 blocked outcomes and 5 with open acceptance. Position-specific player evaluations lead with ratings and recorded production. New recruits and rosters use more varied fictional portraits. The full-body view stays available on demand and existing careers preserve their faces. A GM can compare two players, preview a lineup change, and find the actual result in Club Chronicle."
   },
   "partialCloseout": {
     "session": 117,

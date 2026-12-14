@@ -3,11 +3,11 @@
 - [x] Audit public destinations, guest entry, and all 14 game workspaces.
 - [x] Produce a locally verified dossier, appearance and lineup candidate.
 - [x] Compare two seeded lineups and retain the resulting snaps through archive pruning and save reload.
-- [ ] Bind exact hosted CI, independent staging, and production Pages and Community API readback to this candidate.
+- [x] Bind exact hosted CI, independent staging, and production Pages and Community API readback to this candidate.
 - [ ] Verify the intended production role and supported routes after the scoped role change is authorized.
 - [ ] Confirm support delivery and the named operator. Run the blinded portrait and paired Football GM tasks with authorized participants.
 - [ ] Complete beta and launch admission after the required evidence and approval.
-- [ ] [SIL:145] Capture exact staged phone comparisons and deep links before production promotion.
+- [x] [SIL:145] Capture exact staged phone comparisons and deep links before production promotion.
 
 ## S144 waves
 

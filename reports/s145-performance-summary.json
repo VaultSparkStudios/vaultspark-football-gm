@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0",
+  "sourceRevision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+  "artifactDigest": "c04177db5bfa0c4d5f83e4a8367f5aebdb883850be2fcc8b593d6f06fed1539e",
+  "origin": "https://staging.playfranchisearchitect.com",
+  "route": "/",
+  "verified": true,
+  "observedAt": "2026-12-14T10:31:56.277Z",
+  "receipt": "reports/s145-performance-summary.json",
+  "receiptSha256": "cac655c99b728c9cf1e58984e12d17f90523d17ee3ae241d919092b885d73ff4",
+  "profiles": [
+    {
+      "name": "desktop",
+      "runs": 7,
+      "lcpMs": 492,
+      "inpMs": 24,
+      "cls": 0.0124
+    },
+    {
+      "name": "mobile",
+      "runs": 7,
+      "lcpMs": 480,
+      "inpMs": 16,
+      "cls": 0.0487
+    }
+  ],
+  "note": "Hosted lab measurements. Field outcomes remain unmeasured."
+}

@@ -1,0 +1,53 @@
+{
+  "revision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+  "artifact": "c04177db5bfa0c4d5f83e4a8367f5aebdb883850be2fcc8b593d6f06fed1539e",
+  "observedAt": "2026-12-14T13:10:52.758Z",
+  "stagingRenders": 52,
+  "productionRenders": 52,
+  "replayPreservedCareer": true,
+  "modelOriginsObservedInTestedJourney": 0,
+  "rollbackPreservedSaveAndPortrait": true,
+  "rollbackResavePreservedWeek": true,
+  "stagingFeedbackFallback": true,
+  "liveMailboxAttempted": false,
+  "launchEvidence": {
+    "status": "blocked",
+    "routesOk": true,
+    "emailForwardingVerified": false,
+    "originEvidenceVerified": true,
+    "blocker": "On-domain email inbound delivery and reply-as-alias are unverified."
+  },
+  "edgePolicyApplied": true,
+  "work": "CI 49264788776 passed all 11 required jobs. The exact build passed 339 responsive captures across desktop, tablet and phone.",
+  "frozenBrowserPaths": 2,
+  "offlineCoGmProfiles": [
+    {
+      "profile": "desktop-dark",
+      "runtime": "worker",
+      "explicitHumanStage": true,
+      "weekAndLedgerUnchanged": true,
+      "externalModelRequestsObserved": 0
+    },
+    {
+      "profile": "desktop-light",
+      "runtime": "in-page",
+      "explicitHumanStage": true,
+      "weekAndLedgerUnchanged": true,
+      "externalModelRequestsObserved": 0
+    },
+    {
+      "profile": "phone-dark",
+      "runtime": "worker",
+      "explicitHumanStage": true,
+      "weekAndLedgerUnchanged": true,
+      "externalModelRequestsObserved": 0
+    },
+    {
+      "profile": "phone-light",
+      "runtime": "in-page",
+      "explicitHumanStage": true,
+      "weekAndLedgerUnchanged": true,
+      "externalModelRequestsObserved": 0
+    }
+  ]
+}

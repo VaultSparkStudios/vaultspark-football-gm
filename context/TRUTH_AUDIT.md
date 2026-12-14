@@ -125,6 +125,12 @@ Public route, feedback fallback, offline replay, explicit Co-GM and guest openin
 
 Local smoke verified the Pages build, and the candidate opened the 30-season fixture in both browser runtimes. The exact-candidate checks found an HTML-write ceiling violation and a responsive disclosure selector. The source restores the original ceiling and the selector follows the visible roster workflow. Exact hosted proof remains open.
 
+## 2026-12-14 — S145 staged and production release
+
+Exact 2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9 and artifact c04177db5bfa0c4d5f83e4a8367f5aebdb883850be2fcc8b593d6f06fed1539e match independent staging and production Pages. The API reports schema 5 ready and the same source. CI 49264788776 passed all 11 required jobs. The exact build passed 339 responsive captures across desktop, tablet and phone. Staged lab LCP was 492 ms desktop and 480 ms phone across 7 runs per profile.
+
+Production database role verification, mailbox delivery and reply, a named support operator, blinded portrait recognition, paired Football GM playtests, and public-beta or launch authority remain open. Wider desk redesign and agent proposal benchmarking retain their audit acceptance. The public lifecycle remains free early access.
+
 <!-- ledger-roll:pointer -->
 ---
 

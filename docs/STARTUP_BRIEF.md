@@ -1,14 +1,14 @@
 <!-- generated-by: scripts/render-startup-brief.mjs v3.1 -->
-<!-- generated-at: 2026-12-14 (Session 144 closeout) -->
+<!-- generated-at: 2026-12-14 (Session 145 closeout) -->
 <!-- fast-boot-valid-until: next session if within 24h -->
 <!-- brief-coherent: true -->
 <!-- lifecycle-authority-fingerprint: 06c3f662e849c4b7 -->
-<!-- genius-authority-fingerprint: 1ca5b8ab5219d244 -->
-<!-- session-authority: committed=S144 · SIL=S144 · status=S144 · handoff=S144; divergent=false -->
+<!-- genius-authority-fingerprint: 0f3c9f46328318a5 -->
+<!-- session-authority: committed=S145 · SIL=S145 · status=S145 · handoff=S145; divergent=false -->
 
 # Startup Brief — Franchise Architect: Football
 
-> **Fast-boot brief** — generated at Session 144 closeout · 2026-12-14.
+> **Fast-boot brief** — generated at Session 145 closeout · 2026-12-14.
 > Valid for next session if started within 24h. For sessions >24h later, load context files fresh (start.md §3).
 
 ---
@@ -17,16 +17,14 @@
 ╔════════════════════════════════════════════════════════════════╗
 ║  🎮 FRANCHISE ARCHITECT: FOOTBALL                                ║
 ║  game · deployed/public-unlaunched · FORGE                       ║
-║  Session 145 · 2026-12-14 · BUILDER MODE                         ║
+║  Session 146 · 2026-12-14 · BUILDER MODE                         ║
 ║  Owner: VaultSpark Studios                                       ║
 ╚════════════════════════════════════════════════════════════════╝
 
-╔══ LAST SESSION (S144) - WHAT SHIPPED ══════════════════════════╗
-║  S144 verified eight outcomes and deployed 3e58806c. Four accep  ║
-║  Tests Exact CI 49002165095 passed 11 jobs, with 3,120 Node and  ║
-║  396 browser passes. The exact local responsive aggregate        ║
-║  passed all 339 captures.                                        ║
-║  Deploy verified 14/14 checks @3e58806c                          ║
+╔══ STALE LAST SESSION SUMMARY ══════════════════════════════════╗
+║  Expected S145; PROJECT_STATUS summary says S?.                  ║
+║  S145 position-first roster and player release verified at 2c9f  ║
+║  Repair: update PROJECT_STATUS.lastSessionSummary at closeout.   ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ WHERE TO TEST · Franchise Architect: Football ═══════════════╗
@@ -42,38 +40,36 @@
 
 ╔══ SCORE ═══════════════════════════════════════════════════════╗
 ║                                                                  ║
-║    679/1000   ████████████████░░░░░░░░   68%                     ║
-║    SIL v3.0  ·  Avg3: 662.7  ·  Velocity 8→                      ║
-║    Active 2d · closeout 2d · source: newest SIL/status/handoff   ║
+║    682/1000   ████████████████░░░░░░░░   68%                     ║
+║    SIL v3.0  ·  Avg3: 672.7  ·  Velocity 8→                      ║
+║    Active 0d · closeout 0d · source: newest SIL/status/handoff   ║
 ║    Trend  ▁▁▁▁▁  →  (last 5 sessions)                            ║
 ║                                                                  ║
 ║    Category         Score  Bar        Spark   Δ                  ║
 ║    ─────────────── ────── ────────── ──────── ─                  ║
 ║    Dev Health        89    █████████░  ▇▇▇▇▇▇▇▇ →                ║
-║    Alignment         94    █████████░  ▇▇▇▇▇▇▇▇ →                ║
-║    Momentum          92    █████████░  ▆▆▇▆▆▆▇▇ →                ║
-║    Engagement        76    ████████░░  ▅▅▆▆▆▆▆▆ →                ║
-║    Process Qual      76    ████████░░  ▅▅▅▅▅▅▅▆ →                ║
+║    Alignment         95    ██████████  ▇▇▇▇▇▇▇▇ →                ║
+║    Momentum          92    █████████░  ▆▇▆▆▆▇▇▇ →                ║
+║    Engagement        76    ████████░░  ▅▆▆▆▆▆▆▆ →                ║
+║    Process Qual      77    ████████░░  ▅▅▅▅▅▅▆▆ →                ║
 ║    Coherence         60    ██████░░░░  ········ →                ║
-║    Security          84    ████████░░  ········ →                ║
+║    Security          85    █████████░  ········ →                ║
 ║    Ecosystem         24    ██░░░░░░░░  ········ →                ║
 ║    Capital            0    ░░░░░░░░░░  ········ →                ║
 ║    Automation        84    ████████░░  ········ →                ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
-╔══ WHERE WE LEFT OFF  ·  Session 144 ═══════════════════════════╗
-║  Shipped:  First scouting decision, the GM workbench, traceable  ║
-║  Tests: Exact CI 49002165095 passed 11 jobs, with 3,120 Node     ║
-║  and 396 browser passes. The exact local responsive aggregate    ║
-║  passed all 339 captures.                                        ║
+╔══ WHERE WE LEFT OFF  ·  Session 145 ═══════════════════════════╗
+║  Shipped:  S145 position-first roster and player release verifi  ║
+║  Tests: Unverified for this session                              ║
 ║  Deploy: Exact 85572c72/c685540f staging, production and backen  ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ CONTEXT METER ═══════════════════════════════════════════════╗
-║  ✓  ░░░░░░░░░░░░░░░░░░░░░░░░    2% used                          ║
-║     4,880 / 272,000 tok  ·  codex/codex-272k  ·  heuristic       ║
-║     ~2,440 tok/turn  ·  cache 50%  ·  100 turns to compact       ║
+║  ✓  ██░░░░░░░░░░░░░░░░░░░░░░    8% used                          ║
+║     22,572 / 272,000 tok  ·  codex/codex-272k  ·  heuristic      ║
+║     ~11,286 tok/turn  ·  cache 50%  ·  20 turns to compact       ║
 ║     Verdict: CONTINUE                                            ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -82,9 +78,9 @@
 ║  (2026-11-13)                                                    ║
 ║  ✓  Velocity      8   ·  Debt: →                                 ║
 ║  ⚠  Runway        not tracked                                    ║
-║  ✓  Context age   2d                                             ║
+║  ✓  Context age   0d                                             ║
 ║  ✓  IGNIS         41796 FORGE  ·  2d old                         ║
-║  ⛔  Truth         S144 accepted eight selected outcomes. Stagin  ║
+║  ⛔  Truth         S145 candidate work is in local verification.  ║
 ║  ✓  Compliance   37/37 (100%) · status source                    ║
 ║  ✓  Genome dims   all stable  (0/25)                             ║
 ║  ✓  Entropy       0.177  (healthy)                               ║
@@ -123,24 +119,27 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ SIL FORECAST (next session) ═════════════════════════════════╗
-║  Projected:  653/1000  (↑1 vs current 652)                       ║
+║  Projected:  698/1000  (↑16 vs current 682)                      ║
 ║  All categories forecast stable or rising.                       ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ GENIUS HIT LIST ═════════════════════════════════════════════╗
-║  ✓ cache source: AUDIT_2026-12-12.json                           ║
+║  ✓ cache source: AUDIT_2026-12-14.json                           ║
 ║                                                                  ║
-║  #1 · 🔥 · trust-and-recovery                                    ║
-║  Trust and recovery                                              ║
+║  #1 · 🔥 · save-community-trust                                  ║
+║  Prove save and community-service trust                          ║
 ║                                                                  ║
-║  #2 · 🔥 · public-claims-and-contact                             ║
-║  Public claims, navigation and contact                           ║
+║  #3 · 🔥 · recognizable-players                                  ║
+║  Make players recognizable across portraits and full-body views  ║
 ║                                                                  ║
-║  #6 · 🔥 · feedback-and-release-evidence                         ║
-║  Feedback and launch evidence                                    ║
+║  #5 · 🔥 · one-start-resume-flow                                 ║
+║  Simplify start, resume and recovery                             ║
 ║                                                                  ║
-║  #12 · 🔥 · beta-and-stable-admission                            ║
-║  Beta and stable release admission                               ║
+║  #7 · 🔥 · feedback-to-resolution                                ║
+║  Get beta feedback into a real disposition loop                  ║
+║                                                                  ║
+║  #8 · ⚡ · fast-visual-workspaces                                 ║
+║  Budget the actual browser work                                  ║
 ║                                                                  ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -148,5 +147,5 @@
 
 ---
 
-*Generated by `scripts/render-startup-brief.mjs v3.1` · Session 144 closeout · 2026-12-14*
+*Generated by `scripts/render-startup-brief.mjs v3.1` · Session 145 closeout · 2026-12-14*
 *Run `node scripts/ops.mjs doctor` for live health check · `node scripts/ops.mjs genius-list` to refresh hit list*

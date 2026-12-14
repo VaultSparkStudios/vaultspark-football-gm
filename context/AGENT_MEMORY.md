@@ -115,6 +115,12 @@ S126 closeout lesson: canonical handoff headings carry session authority. Preser
 - Structured deployment receipts need explicit status/count/revision formatting; missing verdict never implies verified.
 - Source-suite acceptance predates final metadata; final staged metadata must receive its own clean-checkout acceptance.
 
+## Session 145 release patterns
+
+- Validate saved appearance extensions against the previous production reader in the same browser before promoting.
+- Rehearse the named checkpoint in both browser runtimes. Bind public, browser and performance proof to the same artifact.
+- Report scoped export savings separately from format-only savings and from external model decision quality.
+
 <!-- ledger-roll:pointer -->
 ---
 

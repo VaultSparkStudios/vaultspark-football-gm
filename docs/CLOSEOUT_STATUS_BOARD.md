@@ -1,47 +1,47 @@
 <!-- generated-by: scripts/render-closeout-board.mjs v1.0 -->
-<!-- generated-at: 2026-12-12 (Session 143 closeout) -->
+<!-- generated-at: 2026-12-14 (Session 145 closeout) -->
 
 # Closeout Status Board — Franchise Architect: Football
 
 ```
-╔══ SESSION CLOSEOUT · Franchise Architect: Football · S143 ═════╗
-║  Date: 2026-12-12 · SIL: 657/1000 · Velocity: 2                  ║
+╔══ SESSION CLOSEOUT · Franchise Architect: Football · S145 ═════╗
+║  Date: 2026-12-14  ·  SIL: 682/1000  ·  Velocity: 3 Two measure  ║
 ║  Mode: BUILDER  ·  Agent: codex                                  ║
 ║  Live:  preview  →  https://playfranchisearchitect.com/          ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ WHAT SHIPPED · last 5 commits ═══════════════════════════════╗
-║  ✓ docs: record accepted S143 outcomes and restore recovery led  ║
-║  ✓ fix: protect save transfer and report confirmed daily scores  ║
-║  ✓ [SIL] S142: recover the post-closeout follow-up               ║
-║  ✓ docs: record the quarterback rushing era finding for audit i  ║
-║  ✓ [SIL] S141: record the post-closeout follow-up in the handof  ║
+║  ✓ fix: meet the mobile setup touch-target minimum               ║
+║  ✓ fix: preserve malformed portrait import errors                ║
+║  ✓ fix: make static release controls and DOM links explicit      ║
+║  ✓ test: scope portrait assertions to the player dossier         ║
+║  ✓ fix: let the rollback build open new portrait saves           ║
 ╚════════════════════════════════════════════════════════════════╝
-╔══ SCORES · SIL 657/1000 ═══════════════════════════════════════╗
-║    Dev Health         87   █████████░                            ║
-║    Alignment          91   █████████░                            ║
-║    Momentum           88   █████████░                            ║
+╔══ SCORES · SIL 682/1000 ═══════════════════════════════════════╗
+║    Dev Health         89   █████████░                            ║
+║    Alignment          95   ██████████                            ║
+║    Momentum           92   █████████░                            ║
 ║    Engagement         76   ████████░░                            ║
-║    Process Qual       72   ███████░░░                            ║
+║    Process Qual       77   ████████░░                            ║
 ║    Coherence          60   ██████░░░░                            ║
-║    Security           81   ████████░░                            ║
+║    Security           85   █████████░                            ║
 ║    Ecosystem          24   ██░░░░░░░░                            ║
 ║    Capital            0    ░░░░░░░░░░                            ║
-║    Automation         78   ████████░░                            ║
+║    Automation         84   ████████░░                            ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ WRITE-BACK STATUS ═══════════════════════════════════════════╗
 ║  ✓ context/CURRENT_STATE.md                                      ║
 ║  ✓ context/TASK_BOARD.md                                         ║
 ║  ✓ context/LATEST_HANDOFF.md                                     ║
 ║  ✓ logs/WORK_LOG.md                                              ║
-║  ✓ context/DECISIONS.md                                          ║
-║  ✓ context/SELF_IMPROVEMENT_LOOP.md                              ║
+║  · context/DECISIONS.md                                          ║
+║  · context/SELF_IMPROVEMENT_LOOP.md                              ║
 ║  · docs/CREATIVE_DIRECTION_RECORD.md                             ║
 ║  ✓ context/TRUTH_AUDIT.md                                        ║
 ║  ✓ context/PROJECT_STATUS.json                                   ║
 ║  · agent memory (~/.codex or ~/.claude project memory)           ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ GIT STATUS ══════════════════════════════════════════════════╗
-║  Changes: 32 files  ·  M:13 A:0 D:0 ?:19                         ║
+║  Changes: 22 files  ·  M:14 A:0 D:0 ?:8                          ║
 ║  Ahead: 0  ·  Behind: 0                                          ║
 ║  Branch: main                                                    ║
 ╚════════════════════════════════════════════════════════════════╝
@@ -52,17 +52,14 @@
 ╔══ POST-SESSION SIGNALS ════════════════════════════════════════╗
 ║  Doctor:        12/12                                            ║
 ║  Compliance:    37/37                                            ║
-║  Tests:         CI 11/11 · 3082 passed, 5 skipped                ║
-║  SCAFFOLD:      4 waves · 4 complete · 0 open                    ║
-║  Shells:        30 started · 30 closed · 0 running               ║
-║  IGNIS:         0d ago                                           ║
-║  Truth:         S143 exact technical release verified at 2d86a2  ║
-║  Sanitization:  10d ago                                          ║
+║  Tests:         441/441 · STALE                                  ║
+║  IGNIS:         3d ago                                           ║
+║  Truth:         Technical release verified. Public lifecycle re  ║
+║  Sanitization:  13d ago                                          ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ NEXT SESSION ════════════════════════════════════════════════╗
-║  #1: Latest audit exhausted; run /audit for a fresh live-code p  ║
-║      Latest audit has no open ranked items; run /audit for a ne  ║
-║      ↳ node scripts/ops.mjs genius-list                          ║
+║  #1: save-community-trust — Reuse the atomic transfer and restr  ║
+║      security                                                    ║
 ╚════════════════════════════════════════════════════════════════╝
 ```
 

@@ -1,5 +1,5 @@
 # LATEST_HANDOFF (compact)
 
-S144 released exact 3e58806c to staging, production Pages and the Community API. CI 49002165095 passed all 11 required jobs. Node had 3,120 passes and 5 skips. Browser had 396 passes and 3 skips. The exact local responsive aggregate passed all 339 captures. The scouting call, offline deadline replay, Co-GM and traceable dynasty journeys were verified. Eight outcomes shipped and four have open acceptance.
+S145 technical release 2c9f8ded is live on independent staging, production Pages and Community API. CI 49264788776 passed all 11 required jobs. The exact build passed 339 responsive captures across desktop, tablet and phone. Position-specific player evaluations lead with ratings and recorded production. New recruits and rosters use more varied fictional portraits. The full-body view stays available on demand and existing careers preserve their faces. A GM can compare two players, preview a lineup change, and find the actual result in Club Chronicle.
 
-Verify the restricted production database role, confirm the support mailbox and operator, and measure the paired Football GM trial before beta or launch approval. Public status remains free early access. See LATEST_HANDOFF and the S144 audit for evidence.
+Production database role verification, mailbox delivery and reply, a named support operator, blinded portrait recognition, paired Football GM playtests, and public-beta or launch authority remain open. Wider desk redesign and agent proposal benchmarking retain their audit acceptance. Public state remains free early access.

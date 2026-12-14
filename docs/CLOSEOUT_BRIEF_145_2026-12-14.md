@@ -1,28 +1,13 @@
 # Closeout Brief — Franchise Architect: Football — 145
 
-> Position-first player profiles and verified local lineup decisions. Release evidence is pending.
+Position-specific player evaluations lead with ratings and recorded production. New recruits and rosters use more varied fictional portraits. The full-body view stays available on demand and existing careers preserve their faces. A GM can compare two players, preview a lineup change, and find the actual result in Club Chronicle.
 
-## Shipped
+## Technical release
 
-- No shipped items recorded.
+Staging, production Pages and the Community API serve 2c9f8ded. CI 49264788776 passed all 11 required jobs. The exact build passed 339 responsive captures across desktop, tablet and phone. Staged lab LCP was 492 ms desktop and 480 ms phone across 7 runs per profile.
 
-## Follow-ups
+## Remaining acceptance
 
-- **Position-specific dossier and lineup comparison**: Twenty position, practice and archive unit cases passed. Twenty of 21 tests in the broader browser run passed. The remaining undo case passed three targeted repeats after its reload guard was added.
-- **Durable football receipts**: Both practice branches replay the same opening matchup. Recorded usage survived archive pruning and save reload.
+Production database role verification, mailbox delivery and reply, a named support operator, blinded portrait recognition, paired Football GM playtests, and public-beta or launch authority remain open. Wider desk redesign and agent proposal benchmarking retain their audit acceptance.
 
-## Blockers
-
-- **Release currency**: Current hosted baseline is 3e58806c. The new candidate requires exact CI, artifact verification on independent staging, and production readback.
-- **Readiness gates**: Production restricted-role application, mailbox delivery and reply, a named support operator, blinded recognition and paired playtesting, and beta or launch approval remain open.
-
-## Honesty Ledger
-
-- No declined or rejected items recorded.
-
-## Proof
-
-- Files changed: n/a
-- Insertions: n/a
-- Deletions: n/a
-- Suite: Position, practice and archive unit tests 20/20. Browser 20/21 before the reload fix and 3/3 targeted repeats afterward.
+[Ranked audit](AUDIT_2026-12-14.md)
