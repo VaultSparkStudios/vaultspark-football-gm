@@ -1,7 +1,7 @@
 import { actionCoordinator } from "./actionCoordinator.js";
 import { state } from "./appState.js";
 import { hasOpenModal } from "./modalManager.js";
-import { buildPlayerPortraitSvg } from "./playerPortrait.js";
+import { buildPlayerPortraitSvg } from "./playerPortraitFace.js";
 
 const tables = new WeakMap();
 const QUIET_MS = 350;
@@ -10,7 +10,9 @@ const MAX_IDLE_WAIT_MS = 400;
 export function mountRosterPortraits(table, players) {
   tables.get(table)?.();
   const visible = () => table.closest(".tab-panel.active");
-  if (!globalThis.IntersectionObserver || !visible()) return;
+  // The player can leave the tab while this module loads. Observe the cached
+  // rows anyway so returning can paint them without loading the roster again.
+  if (!globalThis.IntersectionObserver || !table.isConnected) return;
   const roster = new Map(players.map(player => [player.id, player]));
   const pending = new Set();
   let quietUntil = performance.now() + QUIET_MS;

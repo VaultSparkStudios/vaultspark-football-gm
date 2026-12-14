@@ -1,6 +1,80 @@
 import { expect, test } from "@playwright/test";
 import { createPlayScenario } from "./helpers/weekly-scenarios.js";
 
+test("cached roster still gets portraits when the table is hidden as the module finishes loading", async ({ page }) => {
+  let releasePortraits;
+  const heldPortraits = new Promise(resolve => { releasePortraits = resolve; });
+  await page.route("**/lib/rosterPortraits.js", async route => {
+    await heldPortraits;
+    await route.continue();
+  }, { times: 1 });
+
+  try {
+    await createPlayScenario(page);
+    for (const id of ["#firstDebriefDecline", "#tutSkipBtn"]) {
+      const overlay = page.locator(id);
+      if (await overlay.isVisible()) await overlay.click();
+    }
+
+    const requested = page.waitForRequest(request => new URL(request.url()).pathname === "/lib/rosterPortraits.js");
+    await page.getByTestId("tab-roster").click();
+    await requested;
+    const firstRow = page.locator("#rosterTable button[data-player-id]").first();
+    const slot = firstRow.locator(".roster-portrait");
+    await expect(firstRow).toBeVisible();
+    await expect(slot).toHaveCount(0);
+    await firstRow.evaluate(element => { window.firstRosterPlayerButton = element; });
+
+    await page.getByTestId("tab-overview").click();
+    await expect(firstRow).toBeHidden();
+    releasePortraits();
+    await page.evaluate(async () => { await import("/lib/rosterPortraits.js"); });
+
+    await page.getByTestId("tab-roster").click();
+    await expect(firstRow).toBeVisible();
+    expect(await firstRow.evaluate(element => element === window.firstRosterPlayerButton)).toBe(true);
+    await expect(slot.locator(".player-portrait-svg")).toBeVisible();
+  } finally {
+    releasePortraits();
+  }
+});
+
+test("cached roster gets portraits when its first response arrives offscreen", async ({ page }) => {
+  await createPlayScenario(page);
+  for (const id of ["#firstDebriefDecline", "#tutSkipBtn"]) {
+    const overlay = page.locator(id);
+    if (await overlay.isVisible()) await overlay.click();
+  }
+
+  let releaseRoster;
+  const heldRoster = new Promise(resolve => { releaseRoster = resolve; });
+  const portraitRoster = request => new URL(request.url()).pathname === "/api/roster"
+    && new URL(request.url()).searchParams.get("portraits") === "1";
+  await page.route(url => url.pathname === "/api/roster" && url.searchParams.get("portraits") === "1", async route => {
+    await heldRoster;
+    await route.continue();
+  }, { times: 1 });
+
+  try {
+    const requested = page.waitForRequest(portraitRoster);
+    await page.getByTestId("tab-roster").click();
+    await requested;
+    await page.getByTestId("tab-overview").click();
+    const firstRow = page.locator("#rosterTable button[data-player-id]").first();
+    await expect(firstRow).toHaveCount(0);
+    releaseRoster();
+    await expect(firstRow).toBeAttached();
+    await expect(firstRow).toBeHidden();
+    await firstRow.evaluate(element => { window.firstRosterPlayerButton = element; });
+    await page.getByTestId("tab-roster").click();
+    await expect(firstRow).toBeVisible();
+    expect(await firstRow.evaluate(element => element === window.firstRosterPlayerButton)).toBe(true);
+    await expect(firstRow.locator(".roster-portrait .player-portrait-svg")).toBeVisible();
+  } finally {
+    releaseRoster();
+  }
+});
+
 test("roster portraits resume with short idle slots and yield to pending dossier work", async ({ page }) => {
   await createPlayScenario(page);
   for (const id of ["#firstDebriefDecline", "#tutSkipBtn"]) {

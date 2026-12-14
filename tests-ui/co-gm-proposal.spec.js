@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { createPlayScenario, readDashboard } from "./helpers/weekly-scenarios.js";
 import { formatRecord } from "../src/stats/teamRecord.js";
 
-test("the Co-GM proposal is reviewed locally and can only stage a human choice", async ({ page, context, baseURL }) => {
+test("an AI Advisor proposal is reviewed locally and can only stage a human choice", async ({ page, context, baseURL }) => {
   test.setTimeout(120_000);
   const appOrigin = new URL(baseURL).origin;
   const outside = [];
@@ -39,7 +39,7 @@ test("the Co-GM proposal is reviewed locally and can only stage a human choice",
   if (await decline.isVisible()) await decline.click();
   await page.getByRole("button", { name: "Full View" }).click();
 
-  await page.getByText("Co-GM Brief", { exact: false }).filter({ hasText: "Bring your own AI" }).click();
+  await page.getByText("AI Advisor Brief", { exact: true }).click();
   await page.getByText("Review an assistant proposal", { exact: true }).click();
   const status = page.locator("#coGmProposalStatus");
   await page.getByRole("button", { name: "Copy proposal request" }).click();

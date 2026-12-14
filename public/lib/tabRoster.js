@@ -131,10 +131,8 @@ export function renderRoster() {
     for (const button of actions) cell.append(button, " ");
   }
   decoratePlayerColumnFromRows("rosterTable", rows, { idKeys: ["id"] });
-  if (table.closest(".tab-panel.active")) {
-    observeBackgroundTask(() => import("./rosterPortraits.js").then(({ mountRosterPortraits }) => mountRosterPortraits(table, visible)),
-      { surface: "ui-island", operation: "roster:player-portraits" });
-  }
+  observeBackgroundTask(() => import("./rosterPortraits.js").then(({ mountRosterPortraits }) => mountRosterPortraits(table, visible)),
+    { surface: "ui-island", operation: "roster:player-portraits" });
 
   renderTable("rosterWindowTable", (state.rosterWindow?.groups || []).map((group) => ({
     room: group.room,

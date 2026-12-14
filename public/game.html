@@ -191,10 +191,10 @@
             <div id="tradeDeadlineFrenzy"></div>
           </div>
           <details class="panel desk-more">
-            <summary><span class="brand-kicker">Bring your own AI</span> Co-GM Brief</summary>
+            <summary>AI Advisor Brief</summary>
             <section id="coGmBriefPanel" aria-labelledby="coGmBriefTitle">
               <div class="franchise-command-head">
-                <div><h3 id="coGmBriefTitle">Co-GM Brief</h3></div>
+                <div><h3 id="coGmBriefTitle">Get a second opinion</h3></div>
                 <span id="coGmBriefStatus" class="small">Your franchise this week</span>
               </div>
               <div id="coGmBriefContent" aria-live="polite"></div>
@@ -202,7 +202,7 @@
                 <button id="coGmCopyBtn" type="button" class="btn-sm">Copy for your AI assistant</button>
                 <button id="coGmDownloadBtn" type="button" class="btn-sm">Download brief</button>
               </div>
-              <p class="small muted">Paste this into any AI chat for a second opinion. It contains only your franchise summary: no save file, passwords, full ratings, personal details, or hidden simulation data. The game itself never calls an AI service.</p>
+              <p class="small muted">Copy the brief into an AI chat you already use. It shares only the franchise facts you can see in the game. You make all decisions here, and the game never sends the brief for you.</p>
               <details id="coGmProposal" hidden>
                 <summary>Review an assistant proposal</summary>
                 <p class="small">Copy the request, then paste the assistant's JSON reply to compare it with the live decision.</p>
@@ -487,7 +487,7 @@
               <summary>Compare two players</summary>
               <div class="row compact"><label>First player <select id="depthCompareFirst"></select></label><label>Second player <select id="depthCompareSecond"></select></label></div>
               <div id="depthCompareResult" class="depth-comparison" aria-live="polite"></div>
-              <button type="button" id="copyLineupBrief">Copy lineup brief for Co-GM</button>
+              <button type="button" id="copyLineupBrief">Copy lineup brief for an AI chat</button>
               <p class="small" id="lineupBriefStatus" role="status"></p>
               <label id="lineupBriefFallback" hidden>Lineup brief <textarea readonly rows="3" id="lineupBriefText"></textarea></label>
             </details>

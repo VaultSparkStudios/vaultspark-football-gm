@@ -40,9 +40,9 @@ The link fills in the start page and the visitor starts the league locally. Shar
 For Deadline Practice, /challenges?practice=deadline-practice-v1&rules=1.0&branch=hold#deadline-practice highlights the hold branch. The other branches are buy and counter. Open the offer and choose a branch to run the seeded exercise locally. Copied replay links can include the originating build, and the page discloses build differences before play.
 
 Reading a running franchise (co-gm-briefing, version 1.0):
-From the Desk at /game, open Co-GM Brief to copy or download a briefing. On a phone in Quick View, choose Full View first. The JSON with kind "co-gm-briefing" includes the franchise authority, current command, pressure, architect thesis and recent decisions. It carries only information the player can already see. Export is player-initiated.
+From the Desk at /game, open AI Advisor Brief to copy or download a briefing. On a phone in Quick View, choose Full View first. The JSON with kind "co-gm-briefing" includes the franchise authority, current command, pressure, architect thesis and recent decisions. It carries only information the player can already see. Export is player-initiated.
 Its JSON Schema: https://playfranchisearchitect.com/schemas/co-gm-briefing-1.0.schema.json
-When a decision is pending, the Co-GM panel can copy a focused request. Return the request's context and one listed choice ID using https://playfranchisearchitect.com/schemas/co-gm-proposal-1.0.schema.json. The player previews the proposal and chooses in the regular weekly plan. A pasted proposal by itself changes no game state.
+When a decision is pending, AI Advisor Brief can copy a focused request. Return the request's context and one listed choice ID using https://playfranchisearchitect.com/schemas/co-gm-proposal-1.0.schema.json. The player previews the proposal and chooses in the regular weekly plan. A pasted proposal by itself changes no game state.
 
 From Team, open Depth Chart and Compare two players to copy a lineup briefing. The payload contains the two visible candidates, availability, cap hits, saved shares when available, and grades indexed by ratingLabels. The player applies changes in the game. Schema: https://playfranchisearchitect.com/schemas/co-gm-lineup-briefing-1.0.schema.json
 

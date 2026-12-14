@@ -12,7 +12,7 @@
     "schemaVersion": "1.0",
     "schema": "https://playfranchisearchitect.com/schemas/co-gm-briefing-1.0.schema.json",
     "ui": "https://playfranchisearchitect.com/game",
-    "navigation": "On the Desk, open Co-GM Brief. On a phone in Quick View, choose Full View first.",
+    "navigation": "On the Desk, open AI Advisor Brief. On a phone in Quick View, choose Full View first.",
     "activation": "Player-initiated copy or download",
     "privacy": "Only franchise information already visible in the game; excludes save payloads, credentials, personal identifiers, and hidden simulation state",
     "lineupComparison": {
