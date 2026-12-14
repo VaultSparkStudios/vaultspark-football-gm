@@ -6,6 +6,7 @@ import { loadDepthChart } from "./gameFlow.js";
 import { bindDepthReorder } from "./depthReorder.js";
 import { injuryStatus } from "./injuryStatus.js";
 import { buildLineupBrief } from "./lineupBrief.js";
+import { observeBackgroundTask } from "./clientDiagnostics.js";
 
 export function depthManualShareMap(position) {
   return state.depthManualShares?.[position] || {};
@@ -246,7 +247,10 @@ export function renderDepthBoard() {
   })
   .join("")}
   `;
-  if (table.closest(".tab-panel.active")) import("./rosterPortraits.js").then(({ mountRosterPortraits }) => mountRosterPortraits(table, state.depthRoster)).catch(() => {});
+  if (table.closest(".tab-panel.active")) {
+    observeBackgroundTask(() => import("./rosterPortraits.js").then(({ mountRosterPortraits }) => mountRosterPortraits(table, state.depthRoster)),
+      { surface: "ui-island", operation: "depth:player-portraits" });
+  }
   // A reload after saving re-renders on a later tick (the chart is loaded on
   // demand), so the save confirmation is handed to the render that follows it.
   const savedStatus = statusAfterReload?.key === state.depthLoadedKey ? statusAfterReload.text : null;

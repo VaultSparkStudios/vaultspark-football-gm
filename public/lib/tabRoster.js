@@ -2,6 +2,7 @@ import { state, api } from "./appState.js";
 import { decoratePlayerColumnFromRows, escapeHtml, fmtMoney, renderTable } from "./appCore.js";
 import { injuryStatus } from "./injuryStatus.js";
 import { renderDecisionFacts } from "./decisionFacts.js";
+import { observeBackgroundTask } from "./clientDiagnostics.js";
 
 const elevationGameLabel = game => game.seasonType === 'regular' ? `${game.year} Week ${game.week}` : `${game.year} ${game.round.replaceAll('-', ' ')}`;
 
@@ -116,7 +117,10 @@ export function renderRoster() {
     tr[i].lastElementChild.innerHTML = ownClub ? actions.join(" ") : "View only";
   }
   decoratePlayerColumnFromRows("rosterTable", rows, { idKeys: ["id"] });
-  if (table.closest(".tab-panel.active")) import("./rosterPortraits.js").then(({ mountRosterPortraits }) => mountRosterPortraits(table, visible)).catch(() => {});
+  if (table.closest(".tab-panel.active")) {
+    observeBackgroundTask(() => import("./rosterPortraits.js").then(({ mountRosterPortraits }) => mountRosterPortraits(table, visible)),
+      { surface: "ui-island", operation: "roster:player-portraits" });
+  }
 
   renderTable("rosterWindowTable", (state.rosterWindow?.groups || []).map((group) => ({
     room: group.room,
