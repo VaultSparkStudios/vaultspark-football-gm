@@ -23,8 +23,9 @@ test("player profile identity renders at desktop and mobile in both themes", asy
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.locator("#rosterTable button[data-player-id]").first().click();
   await expect(page.locator("#playerModal")).not.toHaveClass(/hidden/);
-  await expect(page.locator(".player-portrait-svg")).toBeVisible();
-  await expect(page.locator('.player-portrait-svg')).toHaveAttribute('data-head-renderer','shared-head-3d-v1');
+  const portrait = page.locator("#playerModal .player-portrait-card .player-portrait-svg");
+  await expect(portrait).toBeVisible();
+  await expect(portrait).toHaveAttribute('data-head-renderer','shared-head-3d-v1');
   await expect(page.locator('.player-portrait-card .player-shared-head-image')).toHaveAttribute('data-blink-pose','0');
   const currentPortrait=await page.evaluate(async()=>{
     const {api,state}=await import('/lib/appState.js');
@@ -51,11 +52,11 @@ test("player profile identity renders at desktop and mobile in both themes", asy
         const { applyTheme } = await import("/lib/themeCustomizer.js");
         applyTheme(value);
       }, theme);
-      await expect(page.locator(".player-portrait-svg")).toBeInViewport();
-      await expect(page.locator(".player-portrait-svg")).toHaveAttribute("data-hairstyle", /.+/);
+      await expect(portrait).toBeInViewport();
+      await expect(portrait).toHaveAttribute("data-hairstyle", /.+/);
       await page.screenshot({ path: `output/playwright/s117-${phase}-${label}-player-profile-${theme}.png` });
       const physique = page.locator(".player-physique");
-      await physique.locator(":scope > summary").click();
+      await page.getByRole("button", { name: "Physical profile", exact: true }).click();
       await expect(physique.locator(".player-physique-svg")).toBeVisible();
       await expect(physique).toContainText("Arm length");
       await expect(physique).toContainText("estimated");
@@ -78,7 +79,7 @@ test("player profile identity renders at desktop and mobile in both themes", asy
       await expect(page.locator('#closePlayerModalBtn')).toBeInViewport();
       await physique.locator('.player-physique-side summary').click();
       await physique.locator(":scope > summary").click();
-      await page.locator(".player-portrait-svg").first().scrollIntoViewIfNeeded();
+      await portrait.scrollIntoViewIfNeeded();
       await expect(page.locator("#closePlayerModalBtn")).toBeVisible();
     }
   }

@@ -73,9 +73,9 @@ test('a generated player retains saved hair part and fibers on actual dossier an
   expect(profile.player.profile.hairArrangementRecipe.version).toBe('hair-arrangement-v1');
   await page.click('[data-testid="tab-roster"]');await page.click('#loadRosterBtn');
   await page.locator(`#rosterTable button[data-player-id="${playerId}"]`).click();
-  await expect(page.locator('.player-portrait-svg')).toHaveAttribute('data-head-renderer','shared-head-3d-v1');
+  await expect(page.locator('#playerModal .player-portrait-card .player-portrait-svg')).toHaveAttribute('data-head-renderer','shared-head-3d-v1');
   await expect(page.locator('.player-portrait-card .player-shared-head-image')).toHaveAttribute('data-blink-pose','0');
-  await page.locator('.player-physique > summary').click();
+  await page.getByRole('button',{name:'Physical profile',exact:true}).click();
   await page.locator('.player-physique-side > summary').click();
   await expect(page.locator('.player-physique-side-svg')).toHaveAttribute('data-character-renderer','shared-3d');
   await page.locator('.player-movement > summary').click();

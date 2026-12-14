@@ -25,7 +25,7 @@ test('real generated long, afro and parted dossiers retain identity across coher
  for(const {style,id}of cases){
   const before=(await(await page.request.get(`/api/player?playerId=${id}`)).json()).profile.player;
   await page.evaluate(async id=>(await import('/lib/appCore.js')).loadPlayerModal(id),id);
-  await expect(page.locator('.player-portrait-svg')).toHaveAttribute('data-hairstyle',style);
+  await expect(page.locator('#playerModal .player-portrait-card .player-portrait-svg')).toHaveAttribute('data-hairstyle',style);
   for(const [size,width,height]of[['desktop',1440,1000],['mobile',390,844]]){
    await page.setViewportSize({width,height});
    // The production resize listener applies its gate after a 150ms debounce.
@@ -53,7 +53,7 @@ test('real generated long, afro and parted dossiers retain identity across coher
       const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=Math.max(120,r.top+Math.min(r.height/2,200));
       return Boolean(document.elementFromPoint(x,y)?.closest('#playerModal'));
      })).toBe(true);
-     expect(await page.locator('.player-portrait-svg').getAttribute('data-hairstyle')).toBe(style);
+     expect(await page.locator('#playerModal .player-portrait-card .player-portrait-svg').getAttribute('data-hairstyle')).toBe(style);
      const file=`output/playwright/${prefix}-${phase}-${style}-${size}-${theme}-${state}.png`;
      await page.screenshot({path:file});report.captures.push({file,style,id,size,width,height,theme,state});
     }
