@@ -649,6 +649,8 @@ th {
   margin-bottom: 0.8rem;
 }
 
+.setup-hero-actions > :is(button, select) { min-height: 44px; }
+
 .setup-secondary-actions { justify-content: center; flex-wrap: wrap; }
 .setup-secondary-actions button { min-height: 44px; }
 .setup-replace-dialog {
