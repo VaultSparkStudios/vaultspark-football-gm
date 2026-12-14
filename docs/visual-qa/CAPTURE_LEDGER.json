@@ -42975,6 +42975,86 @@
       "bytes": 174642,
       "session": 141
     },
+    "s145-homepage-encoding-after-1440-dark-image.png": {
+      "sha256": "d8934c84cd620037ae678621bf43685b30947dcc3273e411f2296a5ca980cc7a",
+      "bytes": 293615,
+      "session": 145
+    },
+    "s145-homepage-encoding-after-1440-dark-page.png": {
+      "sha256": "a0ba61fa371810ea1d80dc3ccfa345494fb812783cf174929885863e6a64fcf7",
+      "bytes": 999644,
+      "session": 145
+    },
+    "s145-homepage-encoding-after-1440-light-image.png": {
+      "sha256": "7c76af88182876de8ec25151b12a07929b500a83b3608713ee3042a14fae4f1c",
+      "bytes": 292270,
+      "session": 145
+    },
+    "s145-homepage-encoding-after-1440-light-page.png": {
+      "sha256": "7191684fba121bc9428d25ec91b2cef82ff7466d5be60bdff2b6c637cb20227f",
+      "bytes": 936315,
+      "session": 145
+    },
+    "s145-homepage-encoding-after-390-dark-image.png": {
+      "sha256": "5133cb18f49c091b9148574ea1969cb537c261dcf69c2a5561a7c682df66aecb",
+      "bytes": 70739,
+      "session": 145
+    },
+    "s145-homepage-encoding-after-390-dark-page.png": {
+      "sha256": "defc6a2459a3efcc6ed91fd1d6b2f0ca24b38db7ee993eccdc2760082f3acad7",
+      "bytes": 303527,
+      "session": 145
+    },
+    "s145-homepage-encoding-after-390-light-image.png": {
+      "sha256": "fd915fed6de671314e6bee8d1a917703a975c7db093ba4ba51c4a9084ac9a8b0",
+      "bytes": 70754,
+      "session": 145
+    },
+    "s145-homepage-encoding-after-390-light-page.png": {
+      "sha256": "ce0463b382507f080151fa30aa44da3f9dfdc6874cf7d7debf2d35d52b5a3490",
+      "bytes": 230128,
+      "session": 145
+    },
+    "s145-homepage-encoding-before-1440-dark-image.png": {
+      "sha256": "f52646dd7324c2524008c751548fca820df8b0d2362a2d0555a2e2b5941a5cb6",
+      "bytes": 277896,
+      "session": 145
+    },
+    "s145-homepage-encoding-before-1440-dark-page.png": {
+      "sha256": "14f3876faa2bb7e0a157e94f6c1fb69597a2e1f2a506b0c0c8ab54f809e64e5a",
+      "bytes": 986390,
+      "session": 145
+    },
+    "s145-homepage-encoding-before-1440-light-image.png": {
+      "sha256": "a68f2e6d7633d8b648161716b0c7f875611c303f0e21895f0d7ab4dc72d0d4a0",
+      "bytes": 276894,
+      "session": 145
+    },
+    "s145-homepage-encoding-before-1440-light-page.png": {
+      "sha256": "2acb4904a1e31ae1d7882afd077ed6dd9f373de75d4fd93f39bcd924637c3e16",
+      "bytes": 923307,
+      "session": 145
+    },
+    "s145-homepage-encoding-before-390-dark-image.png": {
+      "sha256": "85382b8f8e245b55d00427b49adb1a61c5f5e266df6d3806f44c0e22d40e9321",
+      "bytes": 64028,
+      "session": 145
+    },
+    "s145-homepage-encoding-before-390-dark-page.png": {
+      "sha256": "9e0c3bc9e761f3bdd363ca25b19f89a5c63f0d6c2dc789b38e1a83e7cb95b9fc",
+      "bytes": 301594,
+      "session": 145
+    },
+    "s145-homepage-encoding-before-390-light-image.png": {
+      "sha256": "ce61a4edd0433c6de7b8c97bb7cc5ef65254c4da7377f0543e25c4ad951aff96",
+      "bytes": 64181,
+      "session": 145
+    },
+    "s145-homepage-encoding-before-390-light-page.png": {
+      "sha256": "8d75f30dec63e3c71b42c6be10363a63f32a4ed7c67611b212916467d17e1c80",
+      "bytes": 228164,
+      "session": 145
+    },
     "s145-priority-after-desktop-worker-dark-open-player-dossier.png": {
       "sha256": "363973e3484c3fad50a275283fc079fb12f0f7822d9cc594a87762c29864578c",
       "bytes": 358864,

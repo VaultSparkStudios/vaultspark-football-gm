@@ -4,7 +4,7 @@
   "name": "Franchise Architect: Football",
   "status": "active",
   "health": "yellow",
-  "currentFocus": "Release truth is receipt-derived: 9 production routes, origin health at 3f5172676c9cea32df9af16570904c61ff87ac75, required edge headers verified; evidence current through 2026-12-15T19:22:25.197Z. Launch remains HOLD; independent gates are not collapsed.",
+  "currentFocus": "Release truth is receipt-derived: 9 production routes, origin health at 32befa2a72c1abe0189fe8829e770b8fff4fc535, required edge headers verified; evidence current through 2026-12-15T21:42:42.407Z. Launch remains HOLD; independent gates are not collapsed.",
   "nextMilestone": "Prove delivered on-domain email and reply identity; record founder approval bound to the candidate; reconcile authoritative lifecycle state before any launch flip.",
   "blockers": [
     "Launch HOLD — email-delivery-unverified, founder-approval-unverified, lifecycle-authority-unverified."
@@ -22,12 +22,12 @@
     "protocol": "oidc-authorization-code-s256-pkce",
     "migrationPosture": "passport-v1-artifacts-removed; relying-party registration and end-to-end verification still required"
   },
-  "truthAuditStatus": "Scouting-card release 3f517267 verified on both Pages origins. Public lifecycle remains free early access. The staged homepage exceeded the 1.8-second lab target. A separate set of four paired phone-width navigations measured median Largest Contentful Paint of 4498 ms on staging and 3938 ms on the prior live build. Both origins served identical homepage bytes in all eight navigations. The beta performance check remains open.",
+  "truthAuditStatus": "Homepage transfer release 32befa2a verified on both Pages origins. On staging, seven cold runs per profile measured median Largest Contentful Paint at 4468 ms on desktop and 4356 ms at phone width. The homepage performance gate remains open. Direct HTTP probes from the workstation measured median first-byte times of 2210 ms on staging and 1941 ms on the Pages alias serving the same bytes. Field results remain unmeasured.",
   "truthAuditLastRun": "2026-12-14",
   "ignisScore": 41796,
   "ignisGrade": "FORGE",
   "ignisLastComputed": "2026-12-12",
-  "testSuiteStatus": "Exact CI 49350088101 passed all 11 required jobs. Exact Pages 49351798769 passed the responsive matrix.",
+  "testSuiteStatus": "Exact CI 49375391906 passed all 11 required jobs. Pages 49376850501 passed the exact responsive matrix.",
   "testsPassing": null,
   "testsTotal": null,
   "session8Summary": {
@@ -194,7 +194,7 @@
   "runtimeUrl": "https://playfranchisearchitect.com/",
   "entropyScore": 0.177,
   "entropyLastComputed": "2026-12-12",
-  "lastSessionSummary": "Downloaded scouting cards show the player silhouette and fictional club name. Four desktop and phone-width exports across dark and light themes matched the staged pixels in production. Roster player thumbnails now draw even when the browser repeatedly offers short idle slots, while foreground simulation and dossier work retain priority. Pages 3f517267 passed 11 required CI jobs, 339 responsive captures and 14 provenance checks on each Pages origin. The Community API independently returned HTTP 200 with schema 5 ready on 2c9f8ded. Public beta acceptance remains open.",
+  "lastSessionSummary": "The homepage embeds a full-size WebP of its current screenshot. The compressed HTML fell from 154,414 to 98,312 bytes in the like-for-like gzip measurement, a 36% reduction. Staging and production delivered fewer homepage bytes at desktop and phone widths and retained the original public JPEG URL. Pages 32befa2a passed all 11 required CI jobs, the 339-capture responsive run and 14 provenance checks on each Pages origin. The independent Community API returned HTTP 200 and reported schema 5 ready on 2c9f8ded.",
   "testingSurfaces": [
     {
       "type": "local",
@@ -252,7 +252,7 @@
   "backendDeployment": {
     "sourceRevision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
     "verified": true,
-    "verifiedAt": "2026-12-14T19:18:29.700Z",
+    "verifiedAt": "2026-12-14T21:42:42.132Z",
     "schemaVersion": 5,
     "health": "reports/s145-backend-health.json",
     "workflowRun": 49277127118
@@ -261,16 +261,16 @@
     "schemaVersion": "1.1",
     "kind": "structured-release-evidence",
     "source": "scripts/launch-evidence-report.mjs",
-    "receiptSha256": "e3f1613295621e3784a53a552d718d8b206b1f297f86ad94e3251f4927e30523",
-    "checkedAt": "2026-12-14T19:22:25.197Z",
+    "receiptSha256": "5d70b3bb67f36225b568dae81262f9a0ea6e0ebc2f1fe6ec38bfbb22da94623a",
+    "checkedAt": "2026-12-14T21:42:42.407Z",
     "evidenceWindow": {
-      "observedAt": "2026-12-14T19:22:25.197Z",
+      "observedAt": "2026-12-14T21:42:42.407Z",
       "maxAgeMs": 86400000,
-      "expiresAt": "2026-12-15T19:22:25.197Z",
+      "expiresAt": "2026-12-15T21:42:42.407Z",
       "statusAtIssue": "current"
     },
     "runtimeUrl": "https://playfranchisearchitect.com",
-    "deployedRevision": "3f5172676c9cea32df9af16570904c61ff87ac75",
+    "deployedRevision": "32befa2a72c1abe0189fe8829e770b8fff4fc535",
     "routes": {
       "verified": true,
       "checked": 9
@@ -291,7 +291,7 @@
     },
     "exactRevision": {
       "verified": true,
-      "expected": "3f5172676c9cea32df9af16570904c61ff87ac75"
+      "expected": "32befa2a72c1abe0189fe8829e770b8fff4fc535"
     },
     "independentStaging": {
       "verified": true
@@ -312,11 +312,11 @@
   },
   "stagingAuthority": {
     "schemaVersion": "1.0",
-    "receiptSha256": "23300b5a2c238615b5f29c761e2852d93e040776f92c7c2a02f56bc03ba2acc1",
-    "sourceRevision": "3f5172676c9cea32df9af16570904c61ff87ac75",
+    "receiptSha256": "06b7a526604d4d0c66a58004947c6c4875fe2a94c01635902962f74cd927df25",
+    "sourceRevision": "32befa2a72c1abe0189fe8829e770b8fff4fc535",
     "artifactFingerprint": {
       "algorithm": "sha256",
-      "digest": "f60309a2fe5ba60bc655dc7c00ed125cc74f6a44f4ace0ce2b72bd425f8051e9",
+      "digest": "0e598d4dfc0f4705f5782cf4f97582a7d2566618fb3bd611def12bce0be52185",
       "files": 496,
       "exclusions": [
         "_health",
@@ -324,55 +324,55 @@
         "edge-policy-receipt.json"
       ]
     },
-    "deploymentId": "3cb8754b-2169-4a98-948a-6a1480fe019b",
+    "deploymentId": "cf0a028b-b5e0-4770-8bca-8d63cef6296b",
     "stableUrl": "https://staging.playfranchisearchitect.com",
     "domainStatus": "active",
     "provenance": {
       "status": "verified",
       "checksPassed": 14,
       "checksTotal": 14,
-      "checkedAt": "2026-12-14T17:39:41.347Z"
+      "checkedAt": "2026-12-14T19:42:12.912Z"
     },
     "rollback": {
-      "previousDeploymentId": "161a9326-520e-46fe-b2b4-ee80a38685bf",
+      "previousDeploymentId": "3cb8754b-2169-4a98-948a-6a1480fe019b",
       "available": true
     },
     "verified": true,
-    "observedAt": "2026-12-14T17:39:41.347Z"
+    "observedAt": "2026-12-14T19:42:12.912Z"
   },
-  "lastCloseoutAt": "2026-12-14T19:18:29.700Z",
+  "lastCloseoutAt": "2026-12-14T21:42:42.132Z",
   "performanceAuthority": {
     "schemaVersion": "1.0",
-    "sourceRevision": "3f5172676c9cea32df9af16570904c61ff87ac75",
-    "artifactDigest": "f60309a2fe5ba60bc655dc7c00ed125cc74f6a44f4ace0ce2b72bd425f8051e9",
+    "sourceRevision": "32befa2a72c1abe0189fe8829e770b8fff4fc535",
+    "artifactDigest": "0e598d4dfc0f4705f5782cf4f97582a7d2566618fb3bd611def12bce0be52185",
     "origin": "https://staging.playfranchisearchitect.com",
     "route": "/",
     "verified": false,
-    "observedAt": "2026-12-14T17:42:54.159Z",
-    "receipt": "reports/s145-player-card-performance.json",
-    "receiptSha256": "67ef7b8050687101c35db94695504709f3eeeb60a65ab64959dbdf97078e9a74",
+    "observedAt": "2026-12-14T19:46:38.987Z",
+    "receipt": "reports/s145-homepage-transfer-performance.json",
+    "receiptSha256": "45545115ec466e55f72bf7fc732a8b1a567d9386455f80f799243d736e0d5530",
     "profiles": [
       {
         "name": "desktop",
         "runs": 7,
-        "lcpMs": 3204,
+        "lcpMs": 4468,
         "inpMs": 24,
         "cls": 0.0124
       },
       {
         "name": "mobile",
         "runs": 7,
-        "lcpMs": 3084,
+        "lcpMs": 4356,
         "inpMs": 16,
         "cls": 0.0487
       }
     ],
-    "note": "Hosted lab measurements. Field outcomes remain unmeasured. The staged homepage exceeded the 1.8-second lab target. A separate set of four paired phone-width navigations measured median Largest Contentful Paint of 4498 ms on staging and 3938 ms on the prior live build. Both origins served identical homepage bytes in all eight navigations. The beta performance check remains open."
+    "note": "On staging, seven cold runs per profile measured median Largest Contentful Paint at 4468 ms on desktop and 4356 ms at phone width. The homepage performance gate remains open. Direct HTTP probes from the workstation measured median first-byte times of 2210 ms on staging and 1941 ms on the Pages alias serving the same bytes. Field results remain unmeasured."
   },
   "releaseAuthority": {
     "schemaVersion": "1.0",
     "kind": "unified-release-authority",
-    "observedAt": "2026-12-14T19:24:33.500Z",
+    "observedAt": "2026-12-14T22:03:40.764Z",
     "status": "blocked",
     "sourceRevision": null,
     "publicationRevision": null,
@@ -380,20 +380,20 @@
     "artifactFingerprint": null,
     "identities": {
       "staging": {
-        "sourceRevision": "3f5172676c9cea32df9af16570904c61ff87ac75",
-        "artifactDigest": "f60309a2fe5ba60bc655dc7c00ed125cc74f6a44f4ace0ce2b72bd425f8051e9"
+        "sourceRevision": "32befa2a72c1abe0189fe8829e770b8fff4fc535",
+        "artifactDigest": "0e598d4dfc0f4705f5782cf4f97582a7d2566618fb3bd611def12bce0be52185"
       },
       "production": {
-        "sourceRevision": "3f5172676c9cea32df9af16570904c61ff87ac75",
-        "artifactDigest": "f60309a2fe5ba60bc655dc7c00ed125cc74f6a44f4ace0ce2b72bd425f8051e9"
+        "sourceRevision": "32befa2a72c1abe0189fe8829e770b8fff4fc535",
+        "artifactDigest": "0e598d4dfc0f4705f5782cf4f97582a7d2566618fb3bd611def12bce0be52185"
       },
       "visual": {
-        "sourceRevision": "3f5172676c9cea32df9af16570904c61ff87ac75",
-        "artifactDigest": "f60309a2fe5ba60bc655dc7c00ed125cc74f6a44f4ace0ce2b72bd425f8051e9"
+        "sourceRevision": "32befa2a72c1abe0189fe8829e770b8fff4fc535",
+        "artifactDigest": "0e598d4dfc0f4705f5782cf4f97582a7d2566618fb3bd611def12bce0be52185"
       },
       "performance": {
-        "sourceRevision": "3f5172676c9cea32df9af16570904c61ff87ac75",
-        "artifactDigest": "f60309a2fe5ba60bc655dc7c00ed125cc74f6a44f4ace0ce2b72bd425f8051e9"
+        "sourceRevision": "32befa2a72c1abe0189fe8829e770b8fff4fc535",
+        "artifactDigest": "0e598d4dfc0f4705f5782cf4f97582a7d2566618fb3bd611def12bce0be52185"
       }
     },
     "checks": [
@@ -436,16 +436,16 @@
     ],
     "backendAuthority": {
       "sourceRevision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
-      "verifiedAt": "2026-12-14T19:18:29.700Z",
+      "verifiedAt": "2026-12-14T21:42:42.132Z",
       "note": "Backend runtime is independently attested and is not collapsed into the static artifact identity."
     },
     "receipts": {
-      "stagingSha256": "91b295b16ead2753b44a66e94d593a56732d94fa7d356145acb24b33d5bacbf5",
-      "productionSha256": "26165a7816061c9c813345f8ae3a46a1e5c4cca7cac361b5e8a934446f14f706",
-      "visualSha256": "5e2f9af72718f4fc97b1ada470d3fe2ef42ff2009fe4e346b87da8c11a30d57b",
-      "performanceSha256": "afe0e8775777834b74e7779c49274916a03a9f142963f75655a042ba3c9bcd09"
+      "stagingSha256": "b56914dc4f789852993ef629e589248e1429ceea08e675fe8a5bae2b2a16a4f8",
+      "productionSha256": "ab64e223572a899f43ab9078890f1739ecd8e429c56af3bf98df860d41d0b812",
+      "visualSha256": "3cdb2c061524a38a6d020a73e8b192cbabb7abae7122b8fc292c7e8873eb8052",
+      "performanceSha256": "96982bd1b98cf03879f10f314ee2d48fd2c7fb1bf4c42cea93d3998246232c58"
     },
-    "receiptSha256": "54faa7e18f08d0812036c1c870b4c8360592992d75c5de86c2fb80f839d825e8"
+    "receiptSha256": "377014ccb29cc3846ee8c60ba230d754c14da79c85d13a48960db95638b27497"
   },
   "launchReady": false,
   "sil": {
@@ -477,9 +477,9 @@
   "sessionState": {
     "version": 1,
     "durableSession": 145,
-    "currentFocus": "Release truth is receipt-derived: 9 production routes, origin health at 3f5172676c9cea32df9af16570904c61ff87ac75, required edge headers verified; evidence current through 2026-12-15T19:22:25.197Z. Launch remains HOLD; independent gates are not collapsed.",
+    "currentFocus": "Release truth is receipt-derived: 9 production routes, origin health at 32befa2a72c1abe0189fe8829e770b8fff4fc535, required edge headers verified; evidence current through 2026-12-15T21:42:42.407Z. Launch remains HOLD; independent gates are not collapsed.",
     "nextMilestone": "Prove delivered on-domain email and reply identity; record founder approval bound to the candidate; reconcile authoritative lifecycle state before any launch flip.",
-    "lastSessionSummary": "Downloaded scouting cards show the player silhouette and fictional club name. Four desktop and phone-width exports across dark and light themes matched the staged pixels in production. Roster player thumbnails now draw even when the browser repeatedly offers short idle slots, while foreground simulation and dossier work retain priority. Pages 3f517267 passed 11 required CI jobs, 339 responsive captures and 14 provenance checks on each Pages origin. The Community API independently returned HTTP 200 with schema 5 ready on 2c9f8ded. Public beta acceptance remains open."
+    "lastSessionSummary": "The homepage embeds a full-size WebP of its current screenshot. The compressed HTML fell from 154,414 to 98,312 bytes in the like-for-like gzip measurement, a 36% reduction. Staging and production delivered fewer homepage bytes at desktop and phone widths and retained the original public JPEG URL. Pages 32befa2a passed all 11 required CI jobs, the 339-capture responsive run and 14 provenance checks on each Pages origin. The independent Community API returned HTTP 200 and reported schema 5 ready on 2c9f8ded."
   },
   "partialCloseout": {
     "session": 117,

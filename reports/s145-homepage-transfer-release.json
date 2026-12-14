@@ -1,0 +1,665 @@
+{
+  "revision": "32befa2a72c1abe0189fe8829e770b8fff4fc535",
+  "artifact": "0e598d4dfc0f4705f5782cf4f97582a7d2566618fb3bd611def12bce0be52185",
+  "verifiedAt": "2026-12-14T21:42:42.132Z",
+  "origins": [
+    {
+      "label": "staging",
+      "deploymentId": "cf0a028b-b5e0-4770-8bca-8d63cef6296b",
+      "revision": "32befa2a72c1abe0189fe8829e770b8fff4fc535",
+      "artifact": "0e598d4dfc0f4705f5782cf4f97582a7d2566618fb3bd611def12bce0be52185",
+      "provenance": {
+        "status": "verified",
+        "checksPassed": 14,
+        "checksTotal": 14
+      }
+    },
+    {
+      "label": "production",
+      "deploymentId": "801a2f8d-2c63-4080-941c-907e2de602a9",
+      "revision": "32befa2a72c1abe0189fe8829e770b8fff4fc535",
+      "artifact": "0e598d4dfc0f4705f5782cf4f97582a7d2566618fb3bd611def12bce0be52185",
+      "provenance": {
+        "status": "verified",
+        "checksPassed": 14,
+        "checksTotal": 14
+      }
+    }
+  ],
+  "ci": {
+    "runId": 49375391906,
+    "attempt": 1,
+    "requiredJobs": 11
+  },
+  "runs": {
+    "Deploy Pages": {
+      "conclusion": "success",
+      "databaseId": 49376850501,
+      "event": "workflow_dispatch",
+      "headSha": "32befa2a72c1abe0189fe8829e770b8fff4fc535",
+      "name": "Deploy Pages",
+      "status": "completed",
+      "url": "https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/49376850501"
+    },
+    "Deploy Backend Runtime": {
+      "conclusion": "success",
+      "databaseId": 49277127118,
+      "event": "workflow_dispatch",
+      "headSha": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+      "name": "Deploy Backend Runtime",
+      "status": "completed",
+      "url": "https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/49277127118"
+    }
+  },
+  "backend": {
+    "status": 200,
+    "sourceRevision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+    "ready": true,
+    "schemaVersion": 5
+  },
+  "responsive": {
+    "runId": 49376850501,
+    "sourceRevision": "32befa2a72c1abe0189fe8829e770b8fff4fc535",
+    "jobId": 152044539327,
+    "captures": 339,
+    "profiles": 3,
+    "complete": true,
+    "archive": {
+      "id": 16812697569,
+      "digest": "sha256:9601df0f8a33db9607b50afe5e6f6c70d95b5560e54d396d26654e49c91b0df2",
+      "bytes": 99643393,
+      "name": "responsive-evidence-49376850501-1-aggregate"
+    }
+  },
+  "journeys": {
+    "revision": "32befa2a72c1abe0189fe8829e770b8fff4fc535",
+    "artifact": "0e598d4dfc0f4705f5782cf4f97582a7d2566618fb3bd611def12bce0be52185",
+    "observedAt": "2026-12-14T22:03:29.901Z",
+    "stagingRenders": 52,
+    "productionRenders": 52,
+    "replayPreservedCareer": true,
+    "dedicatedLiveReplay": true,
+    "modelOriginsObservedInTestedJourney": 0,
+    "rollbackPreservedSaveAndPortrait": true,
+    "rollbackResavePreservedWeek": true,
+    "stagingFeedbackFallback": true,
+    "liveMailboxAttempted": false,
+    "launchEvidence": {
+      "status": "blocked",
+      "routesOk": true,
+      "emailForwardingVerified": false,
+      "originEvidenceVerified": true,
+      "blocker": "On-domain email inbound delivery and reply-as-alias are unverified."
+    },
+    "edgePolicyApplied": true,
+    "hostedPerformanceStatus": "blocked"
+  },
+  "hostedPerformance": {
+    "status": "blocked",
+    "profiles": [
+      {
+        "name": "desktop",
+        "runs": 7,
+        "lcpMs": 4468,
+        "inpMs": 24,
+        "cls": 0.0124
+      },
+      {
+        "name": "mobile",
+        "runs": 7,
+        "lcpMs": 4356,
+        "inpMs": 16,
+        "cls": 0.0487
+      }
+    ],
+    "receiptSha256": "45545115ec466e55f72bf7fc732a8b1a567d9386455f80f799243d736e0d5530",
+    "transportEvidence": {
+      "originBound": true,
+      "method": "Sequential direct HTTPS requests from the workstation before promotion.",
+      "results": {
+        "staging-canonical": {
+          "samples": 4,
+          "medianFirstByteMs": 2210,
+          "medianTlsMs": 1492,
+          "medianResponseMs": 4529
+        },
+        "staging-provider-alias": {
+          "samples": 4,
+          "medianFirstByteMs": 1941,
+          "medianTlsMs": 1305,
+          "medianResponseMs": 3851
+        },
+        "live-canonical": {
+          "samples": 4,
+          "medianFirstByteMs": 1517,
+          "medianTlsMs": 1020,
+          "medianResponseMs": 3065
+        }
+      }
+    }
+  },
+  "additionalLiveProbe": {
+    "rivalRosterThumbnailTimedOut": true,
+    "affectedApplicationSourceChangedInRelease": false
+  },
+  "staged": {
+    "revision": "32befa2a72c1abe0189fe8829e770b8fff4fc535",
+    "artifact": "0e598d4dfc0f4705f5782cf4f97582a7d2566618fb3bd611def12bce0be52185",
+    "phase": "staged",
+    "previousPagesRevision": "3f5172676c9cea32df9af16570904c61ff87ac75",
+    "originalHash": "cd21897623c45fd794afe68a2a615e36278fe7ffc479a08eaa2963d524fb82ca",
+    "homeEntrySmaller": true,
+    "identicalOutsideHeroEncoding": true,
+    "imageDimensions": [
+      1440,
+      900
+    ],
+    "comparableCompressedHtmlBytes": {
+      "previous": 154414,
+      "candidate": 98312
+    },
+    "browserEncodedHtmlBytes": {
+      "previous": [
+        154885,
+        154885,
+        154885,
+        155171
+      ],
+      "candidate": [
+        97333,
+        97372,
+        97372,
+        97372
+      ]
+    },
+    "matchedSimulation": {
+      "conditions": {
+        "bytesPerSecond": 100000,
+        "timeToFirstByteMs": 330
+      },
+      "medians": [
+        {
+          "name": "desktop",
+          "trials": {
+            "baseline": {
+              "medianLcp": 3184,
+              "medianDocumentEnd": 3160,
+              "medianSetupReady": 3483,
+              "paint": [
+                "hero-screenshot",
+                "hero-screenshot",
+                "hero-screenshot",
+                "hero-screenshot",
+                "hero-screenshot"
+              ]
+            },
+            "candidate": {
+              "medianLcp": 2464,
+              "medianDocumentEnd": 2454,
+              "medianSetupReady": 2773,
+              "paint": [
+                "hero-screenshot",
+                "hero-screenshot",
+                "hero-screenshot",
+                "hero-screenshot",
+                "hero-screenshot"
+              ]
+            }
+          }
+        },
+        {
+          "name": "phone",
+          "trials": {
+            "baseline": {
+              "medianLcp": 1560,
+              "medianDocumentEnd": 3145,
+              "medianSetupReady": 3437,
+              "paint": [
+                "H1",
+                "H1",
+                "H1",
+                "H1",
+                "H1"
+              ]
+            },
+            "candidate": {
+              "medianLcp": 1556,
+              "medianDocumentEnd": 2462,
+              "medianSetupReady": 2746,
+              "paint": [
+                "H1",
+                "H1",
+                "H1",
+                "H1",
+                "H1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "captures": [
+      {
+        "surface": "Homepage",
+        "theme": "light",
+        "viewport": {
+          "width": 1440,
+          "height": 1000
+        },
+        "details": {
+          "mime": "data:image/webp",
+          "naturalWidth": 1440,
+          "naturalHeight": 900,
+          "width": 775,
+          "asShownHeight": 485,
+          "encodedBytes": 97333,
+          "firstByteMs": 2437,
+          "responseEndMs": 4175,
+          "alt": "The franchise Desk in mid-season: your club, its competitive window and needs, cap space, standing orders and the controls to advance the week"
+        },
+        "sha256": "7191684fba121bc9428d25ec91b2cef82ff7466d5be60bdff2b6c637cb20227f"
+      },
+      {
+        "surface": "Homepage screenshot",
+        "theme": "light",
+        "viewport": {
+          "width": 1440,
+          "height": 1000
+        },
+        "details": {
+          "mime": "data:image/webp",
+          "naturalWidth": 1440,
+          "naturalHeight": 900,
+          "width": 775,
+          "asShownHeight": 485,
+          "encodedBytes": 97333,
+          "firstByteMs": 2437,
+          "responseEndMs": 4175,
+          "alt": "The franchise Desk in mid-season: your club, its competitive window and needs, cap space, standing orders and the controls to advance the week"
+        },
+        "sha256": "7c76af88182876de8ec25151b12a07929b500a83b3608713ee3042a14fae4f1c"
+      },
+      {
+        "surface": "Homepage",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 1000
+        },
+        "details": {
+          "mime": "data:image/webp",
+          "naturalWidth": 1440,
+          "naturalHeight": 900,
+          "width": 775,
+          "asShownHeight": 485,
+          "encodedBytes": 97372,
+          "firstByteMs": 2351,
+          "responseEndMs": 3845,
+          "alt": "The franchise Desk in mid-season: your club, its competitive window and needs, cap space, standing orders and the controls to advance the week"
+        },
+        "sha256": "a0ba61fa371810ea1d80dc3ccfa345494fb812783cf174929885863e6a64fcf7"
+      },
+      {
+        "surface": "Homepage screenshot",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 1000
+        },
+        "details": {
+          "mime": "data:image/webp",
+          "naturalWidth": 1440,
+          "naturalHeight": 900,
+          "width": 775,
+          "asShownHeight": 485,
+          "encodedBytes": 97372,
+          "firstByteMs": 2351,
+          "responseEndMs": 3845,
+          "alt": "The franchise Desk in mid-season: your club, its competitive window and needs, cap space, standing orders and the controls to advance the week"
+        },
+        "sha256": "d8934c84cd620037ae678621bf43685b30947dcc3273e411f2296a5ca980cc7a"
+      },
+      {
+        "surface": "Homepage",
+        "theme": "light",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "details": {
+          "mime": "data:image/webp",
+          "naturalWidth": 1440,
+          "naturalHeight": 900,
+          "width": 318,
+          "asShownHeight": 199,
+          "encodedBytes": 97372,
+          "firstByteMs": 2226,
+          "responseEndMs": 3376,
+          "alt": "The franchise Desk in mid-season: your club, its competitive window and needs, cap space, standing orders and the controls to advance the week"
+        },
+        "sha256": "ce0463b382507f080151fa30aa44da3f9dfdc6874cf7d7debf2d35d52b5a3490"
+      },
+      {
+        "surface": "Homepage screenshot",
+        "theme": "light",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "details": {
+          "mime": "data:image/webp",
+          "naturalWidth": 1440,
+          "naturalHeight": 900,
+          "width": 318,
+          "asShownHeight": 199,
+          "encodedBytes": 97372,
+          "firstByteMs": 2226,
+          "responseEndMs": 3376,
+          "alt": "The franchise Desk in mid-season: your club, its competitive window and needs, cap space, standing orders and the controls to advance the week"
+        },
+        "sha256": "fd915fed6de671314e6bee8d1a917703a975c7db093ba4ba51c4a9084ac9a8b0"
+      },
+      {
+        "surface": "Homepage",
+        "theme": "dark",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "details": {
+          "mime": "data:image/webp",
+          "naturalWidth": 1440,
+          "naturalHeight": 900,
+          "width": 318,
+          "asShownHeight": 199,
+          "encodedBytes": 97372,
+          "firstByteMs": 2297,
+          "responseEndMs": 4075,
+          "alt": "The franchise Desk in mid-season: your club, its competitive window and needs, cap space, standing orders and the controls to advance the week"
+        },
+        "sha256": "defc6a2459a3efcc6ed91fd1d6b2f0ca24b38db7ee993eccdc2760082f3acad7"
+      },
+      {
+        "surface": "Homepage screenshot",
+        "theme": "dark",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "details": {
+          "mime": "data:image/webp",
+          "naturalWidth": 1440,
+          "naturalHeight": 900,
+          "width": 318,
+          "asShownHeight": 199,
+          "encodedBytes": 97372,
+          "firstByteMs": 2297,
+          "responseEndMs": 4075,
+          "alt": "The franchise Desk in mid-season: your club, its competitive window and needs, cap space, standing orders and the controls to advance the week"
+        },
+        "sha256": "5133cb18f49c091b9148574ea1969cb537c261dcf69c2a5561a7c682df66aecb"
+      }
+    ],
+    "checkedAt": "2026-12-14T19:43:48.569Z"
+  },
+  "production": {
+    "revision": "32befa2a72c1abe0189fe8829e770b8fff4fc535",
+    "artifact": "0e598d4dfc0f4705f5782cf4f97582a7d2566618fb3bd611def12bce0be52185",
+    "phase": "production",
+    "previousPagesRevision": "3f5172676c9cea32df9af16570904c61ff87ac75",
+    "originalHash": "cd21897623c45fd794afe68a2a615e36278fe7ffc479a08eaa2963d524fb82ca",
+    "homeEntrySmaller": true,
+    "identicalOutsideHeroEncoding": true,
+    "imageDimensions": [
+      1440,
+      900
+    ],
+    "comparableCompressedHtmlBytes": {
+      "previous": 154414,
+      "candidate": 98312
+    },
+    "browserEncodedHtmlBytes": {
+      "previous": [
+        154885,
+        154885,
+        154885,
+        155171
+      ],
+      "candidate": [
+        97372,
+        97372,
+        97372,
+        97372
+      ]
+    },
+    "matchedSimulation": {
+      "conditions": {
+        "bytesPerSecond": 100000,
+        "timeToFirstByteMs": 330
+      },
+      "medians": [
+        {
+          "name": "desktop",
+          "trials": {
+            "baseline": {
+              "medianLcp": 3184,
+              "medianDocumentEnd": 3160,
+              "medianSetupReady": 3483,
+              "paint": [
+                "hero-screenshot",
+                "hero-screenshot",
+                "hero-screenshot",
+                "hero-screenshot",
+                "hero-screenshot"
+              ]
+            },
+            "candidate": {
+              "medianLcp": 2464,
+              "medianDocumentEnd": 2454,
+              "medianSetupReady": 2773,
+              "paint": [
+                "hero-screenshot",
+                "hero-screenshot",
+                "hero-screenshot",
+                "hero-screenshot",
+                "hero-screenshot"
+              ]
+            }
+          }
+        },
+        {
+          "name": "phone",
+          "trials": {
+            "baseline": {
+              "medianLcp": 1560,
+              "medianDocumentEnd": 3145,
+              "medianSetupReady": 3437,
+              "paint": [
+                "H1",
+                "H1",
+                "H1",
+                "H1",
+                "H1"
+              ]
+            },
+            "candidate": {
+              "medianLcp": 1556,
+              "medianDocumentEnd": 2462,
+              "medianSetupReady": 2746,
+              "paint": [
+                "H1",
+                "H1",
+                "H1",
+                "H1",
+                "H1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "captures": [
+      {
+        "surface": "Homepage",
+        "theme": "light",
+        "viewport": {
+          "width": 1440,
+          "height": 1000
+        },
+        "details": {
+          "mime": "data:image/webp",
+          "naturalWidth": 1440,
+          "naturalHeight": 900,
+          "width": 775,
+          "asShownHeight": 485,
+          "encodedBytes": 97372,
+          "firstByteMs": 4478,
+          "responseEndMs": 6517,
+          "alt": "The franchise Desk in mid-season: your club, its competitive window and needs, cap space, standing orders and the controls to advance the week"
+        },
+        "sha256": "3361e15972c0c84016eb61298c2edfd5c700eef029264c23b400d5ba00c6f391"
+      },
+      {
+        "surface": "Homepage screenshot",
+        "theme": "light",
+        "viewport": {
+          "width": 1440,
+          "height": 1000
+        },
+        "details": {
+          "mime": "data:image/webp",
+          "naturalWidth": 1440,
+          "naturalHeight": 900,
+          "width": 775,
+          "asShownHeight": 485,
+          "encodedBytes": 97372,
+          "firstByteMs": 4478,
+          "responseEndMs": 6517,
+          "alt": "The franchise Desk in mid-season: your club, its competitive window and needs, cap space, standing orders and the controls to advance the week"
+        },
+        "sha256": "7c76af88182876de8ec25151b12a07929b500a83b3608713ee3042a14fae4f1c"
+      },
+      {
+        "surface": "Homepage",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 1000
+        },
+        "details": {
+          "mime": "data:image/webp",
+          "naturalWidth": 1440,
+          "naturalHeight": 900,
+          "width": 775,
+          "asShownHeight": 485,
+          "encodedBytes": 97372,
+          "firstByteMs": 4619,
+          "responseEndMs": 9630,
+          "alt": "The franchise Desk in mid-season: your club, its competitive window and needs, cap space, standing orders and the controls to advance the week"
+        },
+        "sha256": "67a8a459aeaebad3243ceb35655fe79f11588725b1e99cc11e998aeced09bb22"
+      },
+      {
+        "surface": "Homepage screenshot",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 1000
+        },
+        "details": {
+          "mime": "data:image/webp",
+          "naturalWidth": 1440,
+          "naturalHeight": 900,
+          "width": 775,
+          "asShownHeight": 485,
+          "encodedBytes": 97372,
+          "firstByteMs": 4619,
+          "responseEndMs": 9630,
+          "alt": "The franchise Desk in mid-season: your club, its competitive window and needs, cap space, standing orders and the controls to advance the week"
+        },
+        "sha256": "d8934c84cd620037ae678621bf43685b30947dcc3273e411f2296a5ca980cc7a"
+      },
+      {
+        "surface": "Homepage",
+        "theme": "light",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "details": {
+          "mime": "data:image/webp",
+          "naturalWidth": 1440,
+          "naturalHeight": 900,
+          "width": 318,
+          "asShownHeight": 199,
+          "encodedBytes": 97372,
+          "firstByteMs": 4320,
+          "responseEndMs": 6478,
+          "alt": "The franchise Desk in mid-season: your club, its competitive window and needs, cap space, standing orders and the controls to advance the week"
+        },
+        "sha256": "ce0463b382507f080151fa30aa44da3f9dfdc6874cf7d7debf2d35d52b5a3490"
+      },
+      {
+        "surface": "Homepage screenshot",
+        "theme": "light",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "details": {
+          "mime": "data:image/webp",
+          "naturalWidth": 1440,
+          "naturalHeight": 900,
+          "width": 318,
+          "asShownHeight": 199,
+          "encodedBytes": 97372,
+          "firstByteMs": 4320,
+          "responseEndMs": 6478,
+          "alt": "The franchise Desk in mid-season: your club, its competitive window and needs, cap space, standing orders and the controls to advance the week"
+        },
+        "sha256": "fd915fed6de671314e6bee8d1a917703a975c7db093ba4ba51c4a9084ac9a8b0"
+      },
+      {
+        "surface": "Homepage",
+        "theme": "dark",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "details": {
+          "mime": "data:image/webp",
+          "naturalWidth": 1440,
+          "naturalHeight": 900,
+          "width": 318,
+          "asShownHeight": 199,
+          "encodedBytes": 97372,
+          "firstByteMs": 4234,
+          "responseEndMs": 8312,
+          "alt": "The franchise Desk in mid-season: your club, its competitive window and needs, cap space, standing orders and the controls to advance the week"
+        },
+        "sha256": "63c541e7bd061be9450def8aaba55c62c00b4534451b195b5de55bb50fa83ab2"
+      },
+      {
+        "surface": "Homepage screenshot",
+        "theme": "dark",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "details": {
+          "mime": "data:image/webp",
+          "naturalWidth": 1440,
+          "naturalHeight": 900,
+          "width": 318,
+          "asShownHeight": 199,
+          "encodedBytes": 97372,
+          "firstByteMs": 4234,
+          "responseEndMs": 8312,
+          "alt": "The franchise Desk in mid-season: your club, its competitive window and needs, cap space, standing orders and the controls to advance the week"
+        },
+        "sha256": "5133cb18f49c091b9148574ea1969cb537c261dcf69c2a5561a7c682df66aecb"
+      }
+    ],
+    "checkedAt": "2026-12-14T21:47:13.497Z"
+  }
+}

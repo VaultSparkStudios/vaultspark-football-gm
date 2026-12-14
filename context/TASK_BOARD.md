@@ -5,7 +5,9 @@
 - [x] Compare two seeded lineups and retain the resulting snaps through archive pruning and save reload.
 - [x] Verify the staged and live Pages source 28fd6369 and independently verify the Community API on 2c9f8ded.
 - [x] Verify scouting-card downloads and roster portraits across both themes and widths on the staged and live Pages build 3f517267.
+- [x] Reduce cold homepage transfer and verify the full-size screenshot on both Pages origins for 32befa2a.
 - [ ] Bring the hosted homepage lab measurement below 1.8 seconds before beta admission.
+- [ ] Reproduce and diagnose a visible rival-roster thumbnail that timed out in a live browser probe.
 - [ ] Verify the intended production role and supported routes after the scoped role change is authorized.
 - [ ] Confirm support delivery and the named operator. Run the blinded portrait and paired Football GM tasks with authorized participants.
 - [ ] Complete beta and launch admission after the required evidence and approval.

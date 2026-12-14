@@ -464,6 +464,11 @@
           "at": "2026-12-14T19:24:33.513Z",
           "status": "blocked",
           "note": "Downloaded scouting cards show the player silhouette and fictional club name. Four desktop and phone-width exports across dark and light themes matched the staged pixels in production. Roster player thumbnails now draw even when the browser repeatedly offers short idle slots, while foreground simulation and dossier work retain priority. The staged trade updated the club kit and preserved the face, body recipe and phone-width dossier after save export, import and reload. The blinded pilot still has zero human observations."
+        },
+        {
+          "at": "2026-12-14T22:04:31.078Z",
+          "status": "blocked",
+          "note": "An independent live rival-roster probe timed out waiting for one visible player thumbnail. The homepage release uses the same application source as its predecessor. The 52 production viewport captures and separate live guest replay passed. Thumbnail reliability and blinded recognition remain open."
         }
       ],
       "ladder": {
@@ -768,6 +773,11 @@
           "at": "2026-12-14T19:24:33.527Z",
           "status": "blocked",
           "note": "The staged homepage exceeded the 1.8-second lab target. A separate set of four paired phone-width navigations measured median Largest Contentful Paint of 4498 ms on staging and 3938 ms on the prior live build. Both origins served identical homepage bytes in all eight navigations. The beta performance check remains open."
+        },
+        {
+          "at": "2026-12-14T22:03:40.778Z",
+          "status": "blocked",
+          "note": "The homepage embeds a full-size WebP of its current screenshot. The compressed HTML fell from 154,414 to 98,312 bytes in the like-for-like gzip measurement, a 36% reduction. Staging and production delivered fewer homepage bytes at desktop and phone widths and retained the original public JPEG URL. In five paired local browser runs per viewport with homepage transfer limited to 100 KB/s, the desktop median largest paint was 3184 ms before and 2464 ms after. Median time to the setup-ready state was 3483 to 2773 ms on desktop and 3437 to 2746 ms at phone width. Phone-width largest paint measured 1560 and 1556 ms. On staging, seven cold runs per profile measured median Largest Contentful Paint at 4468 ms on desktop and 4356 ms at phone width. The homepage performance gate remains open. Direct HTTP probes from the workstation measured median first-byte times of 2210 ms on staging and 1941 ms on the Pages alias serving the same bytes. Field results remain unmeasured."
         }
       ],
       "ladder": {
@@ -1111,7 +1121,7 @@
       "readinessArea": "human and agent access where applicable",
       "stageRationale": "Supports human and agent access where applicable in beta preparation. Fixed tokenizer and decision corpus show smaller packets with equal material factors and valid proposed actions.",
       "planOutcome": 14,
-      "status": "pending",
+      "status": "shipped",
       "executionLog": [
         {
           "at": "2026-12-14T08:42:35.726Z",
@@ -1132,6 +1142,11 @@
           "at": "2026-12-14T16:15:27.243Z",
           "status": "implementation-verified",
           "note": "The exact Pages release copied 18 visible comparisons across two browser profiles, including two rival-club comparisons. The largest captured browser payload was 696 bytes. The desktop test captured the clipboard write in an isolated tab. The phone-width test forced clipboard denial and verified the selected fallback text. No copy made a network request or changed the lineup or game week. The 30 exact-source local rule cases preserved the same outcomes and token counts. Outside-model decision quality is still unmeasured."
+        },
+        {
+          "at": "2026-12-14T20:00:37.487Z",
+          "status": "shipped",
+          "note": "On the exact 30-case fictional lineup corpus, GPT-6.2 Sol selected the same starter or abstained for each full and compact pair. Both formats matched all recorded eligibility checks and cited ratings, and both preserved valid game-command outcomes. The compact side used 20,521 input tokens against 29,383, a 30.16% reduction with the same model and prompt. Input and output combined fell 28.88%. The fixed cl100k_base tokenizer measured 5,715 versus 14,643 tokens for the packet content. Normal game play runs its local Co-GM without hosted model calls."
         }
       ],
       "ladder": {
@@ -1285,5 +1300,5 @@
     "premiseDigest": "6d3ed853b7a764952c2e622ad1b707c969a15f1d7aff03b7c3078e9ef2b0933e",
     "implementationDirty": []
   },
-  "executionUpdatedAt": "2026-12-14T19:24:33.527Z"
+  "executionUpdatedAt": "2026-12-14T22:04:31.078Z"
 }

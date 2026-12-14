@@ -1,0 +1,74 @@
+{
+  "measuredAt": "2026-12-14T20:00:37.476Z",
+  "comparedSource": "32befa2a72c1abe0189fe8829e770b8fff4fc535",
+  "comparedArtifact": "0e598d4dfc0f4705f5782cf4f97582a7d2566618fb3bd611def12bce0be52185",
+  "previouslyPublishedApplicationSource": "3f5172676c9cea32df9af16570904c61ff87ac75",
+  "applicationSourceMatches": true,
+  "corpusSha256": "63866a0f608f3532caf14b0a93016ebccb981c28a49b18c828e0b00ec936bd36",
+  "fixture": {
+    "cases": 30,
+    "fictionalTeams": 3,
+    "positions": [
+      "DB",
+      "DL",
+      "K",
+      "LB",
+      "OL",
+      "P",
+      "QB",
+      "RB",
+      "TE",
+      "WR"
+    ]
+  },
+  "model": "gpt-6.2-sol",
+  "reasoningEffort": "medium",
+  "testedVia": "ChatGPT subscription sign-in",
+  "productionInvocations": 0,
+  "instruction": "Choose the eligible positional starter with the highest mean of the recorded grades, then break ties by cap hit and player ID. Abstain if the lineup lacks an eligible option.",
+  "compact": {
+    "usage": {
+      "input_tokens": 20521,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1397,
+      "reasoning_output_tokens": 131
+    },
+    "validatedChoices": 30,
+    "validatedFacts": 30,
+    "gameAcceptedOrCorrectlyAbstained": 30
+  },
+  "full": {
+    "usage": {
+      "input_tokens": 29383,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1434,
+      "reasoning_output_tokens": 168
+    },
+    "validatedChoices": 30,
+    "validatedFacts": 30,
+    "gameAcceptedOrCorrectlyAbstained": 30
+  },
+  "actualModelInputReduction": 0.3016,
+  "actualModelInputAndOutputReduction": 0.2888,
+  "sameStarterOrAbstentionInEveryCase": true,
+  "fixedTokenizer": {
+    "version": "0.13.0",
+    "encodings": {
+      "cl100k_base": {
+        "scoped": 5715,
+        "equivalent": 5973,
+        "fullWithSameFacts": 14643
+      },
+      "o200k_base": {
+        "scoped": 5693,
+        "equivalent": 5912,
+        "fullWithSameFacts": 14532
+      }
+    },
+    "maxCompactPacketBytes": 694
+  },
+  "testedAction": "Apply and revert eligible lineup proposals through the game command on disposable fictional leagues.",
+  "boundary": "One paired run of a fixed, synthetic decision task. Broader proposal quality and human outcomes remain unmeasured."
+}

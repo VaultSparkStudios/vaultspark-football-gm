@@ -3,7 +3,7 @@
 <!-- fast-boot-valid-until: next session if within 24h -->
 <!-- brief-coherent: true -->
 <!-- lifecycle-authority-fingerprint: 06c3f662e849c4b7 -->
-<!-- genius-authority-fingerprint: 0f3c9f46328318a5 -->
+<!-- genius-authority-fingerprint: 7b77eaeab5966e10 -->
 <!-- session-authority: committed=S145 · SIL=S145 · status=S145 · handoff=S145; divergent=false -->
 
 # Startup Brief — Franchise Architect: Football
@@ -34,7 +34,7 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ PROJECT PROFILE ═════════════════════════════════════════════╗
-║  Profile · game · cache stale 11d · refresh required             ║
+║  Profile · game · cache stale 12d · refresh required             ║
 ║  ✓ Lifecycle authority · local FORGE · registry FORGE            ║
 ╚════════════════════════════════════════════════════════════════╝
 

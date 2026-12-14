@@ -6,7 +6,7 @@ Session Intent: Implement the admitted 15-outcome plan, push main, and deploy th
 
 Outcome: Partial. Position-specific player evaluations lead with ratings and recorded production. New recruits and rosters use more varied fictional portraits. The full-body view stays available on demand and existing careers preserve their faces. A GM can compare two players, preview a lineup change, and find the actual result in Club Chronicle.
 
-Deploy: Staging and production Pages serve 3f5172676c9cea32df9af16570904c61ff87ac75. Artifact f60309a2fe5ba60bc655dc7c00ed125cc74f6a44f4ace0ce2b72bd425f8051e9. The Community API serves 2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9, verified independently in workflow 49277127118.
+Deploy: Staging and production Pages serve 32befa2a72c1abe0189fe8829e770b8fff4fc535. Artifact 0e598d4dfc0f4705f5782cf4f97582a7d2566618fb3bd611def12bce0be52185. The Community API serves 2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9, verified independently in workflow 49277127118.
 
 This native implementation goal continued the admitted Session 145 audit. The association is in the local session evidence.
 
@@ -32,9 +32,17 @@ Downloaded scouting cards show the player silhouette and fictional club name. Fo
 
 Five matched browser pairs per profile. Median timings for the desktop worker were 419 to 420 ms for the dossier, 1456 to 1501 ms for a guarded week advance, and 10925 to 10948 ms for reopening the 30-season save. Median timings for the phone-width in-page runtime were 391 to 392 ms for the dossier, 1469 to 1457 ms for a guarded week advance, and 10825 to 11390 ms for reopening the 30-season save.
 
+## Homepage transfer
+
+The homepage embeds a full-size WebP of its current screenshot. The compressed HTML fell from 154,414 to 98,312 bytes in the like-for-like gzip measurement, a 36% reduction. Staging and production delivered fewer homepage bytes at desktop and phone widths and retained the original public JPEG URL. Pages 32befa2a passed all 11 required CI jobs, the 339-capture responsive run and 14 provenance checks on each Pages origin. The independent Community API returned HTTP 200 and reported schema 5 ready on 2c9f8ded.
+
+In five paired local browser runs per viewport with homepage transfer limited to 100 KB/s, the desktop median largest paint was 3184 ms before and 2464 ms after. Median time to the setup-ready state was 3483 to 2773 ms on desktop and 3437 to 2746 ms at phone width. Phone-width largest paint measured 1560 and 1556 ms.
+
+On staging, seven cold runs per profile measured median Largest Contentful Paint at 4468 ms on desktop and 4356 ms at phone width. The homepage performance gate remains open. Direct HTTP probes from the workstation measured median first-byte times of 2210 ms on staging and 1941 ms on the Pages alias serving the same bytes. Field results remain unmeasured.
+
 ## Open Acceptance
 
-Production database role verification, mailbox delivery and reply, a named support operator, blinded portrait recognition, paired Football GM playtests, and public-beta or launch authority remain open. Wider desk redesign and agent proposal benchmarking retain their audit acceptance.
+Production database role verification, mailbox delivery and reply, a named support operator, blinded portrait recognition, paired Football GM playtests, and public-beta or launch authority remain open. The separate live rival-roster probe timed out on one visible player thumbnail. The wider desk redesign retains its audit acceptance. The outside-agent benchmark passed the fixed lineup corpus.
 
 ## Impact Summary (Session 145)
 

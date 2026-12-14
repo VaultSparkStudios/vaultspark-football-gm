@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "capturedAt": "2026-12-14T17:42:23.423Z",
-  "sourceRevision": "3f5172676c9cea32df9af16570904c61ff87ac75",
+  "capturedAt": "2026-12-14T19:44:46.012Z",
+  "sourceRevision": "32befa2a72c1abe0189fe8829e770b8fff4fc535",
   "artifactFingerprint": {
     "algorithm": "sha256",
-    "digest": "f60309a2fe5ba60bc655dc7c00ed125cc74f6a44f4ace0ce2b72bd425f8051e9"
+    "digest": "0e598d4dfc0f4705f5782cf4f97582a7d2566618fb3bd611def12bce0be52185"
   },
   "baseline": {
-    "sourceRevision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
+    "sourceRevision": "3f5172676c9cea32df9af16570904c61ff87ac75",
     "artifactFingerprint": {
       "algorithm": "sha256",
-      "digest": "8bc6e1abb754eb94347df887e66b0233ae8ad452233c72de0ff2c0129fdadac4"
+      "digest": "f60309a2fe5ba60bc655dc7c00ed125cc74f6a44f4ace0ce2b72bd425f8051e9"
     }
   },
   "scope": [
-    "Downloaded scouting card",
-    "Roster with short browser idle slots"
+    "Homepage",
+    "Homepage screenshot"
   ],
   "themes": [
     "dark",
@@ -24,190 +24,99 @@
   "captures": [
     {
       "phase": "before",
-      "file": "s145-scouting-card-before.png",
-      "page": "Downloaded scouting card",
+      "file": "s145-homepage-encoding-before-1440-light-page.png",
+      "page": "Homepage",
       "theme": "light",
       "viewport": {
         "width": 1440,
-        "height": 900
+        "height": 1000
       },
-      "sourceRevision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
-      "artifactDigest": "8bc6e1abb754eb94347df887e66b0233ae8ad452233c72de0ff2c0129fdadac4",
-      "sha256": "e7c59e60aaa6751618d93e8f645ca54322788466e1c04cb45b0f08a8255b6813"
+      "sourceRevision": "3f5172676c9cea32df9af16570904c61ff87ac75",
+      "artifactDigest": "f60309a2fe5ba60bc655dc7c00ed125cc74f6a44f4ace0ce2b72bd425f8051e9",
+      "sha256": "2acb4904a1e31ae1d7882afd077ed6dd9f373de75d4fd93f39bcd924637c3e16"
     },
     {
       "phase": "before",
-      "file": "s145-scouting-card-before.png",
-      "page": "Downloaded scouting card",
-      "theme": "dark",
+      "file": "s145-homepage-encoding-before-1440-light-image.png",
+      "page": "Homepage screenshot",
+      "theme": "light",
       "viewport": {
         "width": 1440,
-        "height": 900
+        "height": 1000
       },
-      "sourceRevision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
-      "artifactDigest": "8bc6e1abb754eb94347df887e66b0233ae8ad452233c72de0ff2c0129fdadac4",
-      "sha256": "e7c59e60aaa6751618d93e8f645ca54322788466e1c04cb45b0f08a8255b6813"
+      "sourceRevision": "3f5172676c9cea32df9af16570904c61ff87ac75",
+      "artifactDigest": "f60309a2fe5ba60bc655dc7c00ed125cc74f6a44f4ace0ce2b72bd425f8051e9",
+      "sha256": "a68f2e6d7633d8b648161716b0c7f875611c303f0e21895f0d7ab4dc72d0d4a0"
     },
     {
       "phase": "before",
-      "file": "s145-scouting-card-before.png",
-      "page": "Downloaded scouting card",
-      "theme": "light",
+      "file": "s145-homepage-encoding-before-1440-dark-page.png",
+      "page": "Homepage",
+      "theme": "dark",
       "viewport": {
-        "width": 390,
-        "height": 844
+        "width": 1440,
+        "height": 1000
       },
-      "sourceRevision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
-      "artifactDigest": "8bc6e1abb754eb94347df887e66b0233ae8ad452233c72de0ff2c0129fdadac4",
-      "sha256": "e7c59e60aaa6751618d93e8f645ca54322788466e1c04cb45b0f08a8255b6813"
+      "sourceRevision": "3f5172676c9cea32df9af16570904c61ff87ac75",
+      "artifactDigest": "f60309a2fe5ba60bc655dc7c00ed125cc74f6a44f4ace0ce2b72bd425f8051e9",
+      "sha256": "14f3876faa2bb7e0a157e94f6c1fb69597a2e1f2a506b0c0c8ab54f809e64e5a"
     },
     {
       "phase": "before",
-      "file": "s145-scouting-card-before.png",
-      "page": "Downloaded scouting card",
-      "theme": "dark",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "sourceRevision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
-      "artifactDigest": "8bc6e1abb754eb94347df887e66b0233ae8ad452233c72de0ff2c0129fdadac4",
-      "sha256": "e7c59e60aaa6751618d93e8f645ca54322788466e1c04cb45b0f08a8255b6813"
-    },
-    {
-      "phase": "after",
-      "file": "s145-scouting-card-after.png",
-      "page": "Downloaded scouting card",
-      "theme": "light",
-      "viewport": {
-        "width": 1440,
-        "height": 900
-      },
-      "sourceRevision": "3f5172676c9cea32df9af16570904c61ff87ac75",
-      "artifactDigest": "f60309a2fe5ba60bc655dc7c00ed125cc74f6a44f4ace0ce2b72bd425f8051e9",
-      "sha256": "ae3d7a959933db1e223561ab7aa22481aa2acaf0a6cc869e2463b9263eda1237"
-    },
-    {
-      "phase": "after",
-      "file": "s145-scouting-card-after.png",
-      "page": "Downloaded scouting card",
+      "file": "s145-homepage-encoding-before-1440-dark-image.png",
+      "page": "Homepage screenshot",
       "theme": "dark",
       "viewport": {
         "width": 1440,
-        "height": 900
+        "height": 1000
       },
       "sourceRevision": "3f5172676c9cea32df9af16570904c61ff87ac75",
       "artifactDigest": "f60309a2fe5ba60bc655dc7c00ed125cc74f6a44f4ace0ce2b72bd425f8051e9",
-      "sha256": "ae3d7a959933db1e223561ab7aa22481aa2acaf0a6cc869e2463b9263eda1237"
-    },
-    {
-      "phase": "after",
-      "file": "s145-scouting-card-after.png",
-      "page": "Downloaded scouting card",
-      "theme": "light",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "sourceRevision": "3f5172676c9cea32df9af16570904c61ff87ac75",
-      "artifactDigest": "f60309a2fe5ba60bc655dc7c00ed125cc74f6a44f4ace0ce2b72bd425f8051e9",
-      "sha256": "ae3d7a959933db1e223561ab7aa22481aa2acaf0a6cc869e2463b9263eda1237"
-    },
-    {
-      "phase": "after",
-      "file": "s145-scouting-card-after.png",
-      "page": "Downloaded scouting card",
-      "theme": "dark",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "sourceRevision": "3f5172676c9cea32df9af16570904c61ff87ac75",
-      "artifactDigest": "f60309a2fe5ba60bc655dc7c00ed125cc74f6a44f4ace0ce2b72bd425f8051e9",
-      "sha256": "ae3d7a959933db1e223561ab7aa22481aa2acaf0a6cc869e2463b9263eda1237"
+      "sha256": "f52646dd7324c2524008c751548fca820df8b0d2362a2d0555a2e2b5941a5cb6"
     },
     {
       "phase": "before",
-      "file": "s145-roster-idle-before-1440-dark.png",
-      "page": "Roster with short browser idle slots",
-      "theme": "dark",
+      "file": "s145-homepage-encoding-before-390-light-page.png",
+      "page": "Homepage",
+      "theme": "light",
       "viewport": {
-        "width": 1440,
-        "height": 950
+        "width": 390,
+        "height": 844
       },
-      "sourceRevision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
-      "artifactDigest": "8bc6e1abb754eb94347df887e66b0233ae8ad452233c72de0ff2c0129fdadac4",
-      "sha256": "9c4efc34d65e79d26c5a5497e85e2c5a277944a608e53671eb3efce3b2a3df57"
+      "sourceRevision": "3f5172676c9cea32df9af16570904c61ff87ac75",
+      "artifactDigest": "f60309a2fe5ba60bc655dc7c00ed125cc74f6a44f4ace0ce2b72bd425f8051e9",
+      "sha256": "8d75f30dec63e3c71b42c6be10363a63f32a4ed7c67611b212916467d17e1c80"
     },
     {
       "phase": "before",
-      "file": "s145-roster-idle-before-1440-light.png",
-      "page": "Roster with short browser idle slots",
+      "file": "s145-homepage-encoding-before-390-light-image.png",
+      "page": "Homepage screenshot",
       "theme": "light",
       "viewport": {
-        "width": 1440,
-        "height": 950
+        "width": 390,
+        "height": 844
       },
-      "sourceRevision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
-      "artifactDigest": "8bc6e1abb754eb94347df887e66b0233ae8ad452233c72de0ff2c0129fdadac4",
-      "sha256": "d4b3591bc331befa3e4612ae171c1b3ec2e956e614ad28dc837b75ecced38a17"
+      "sourceRevision": "3f5172676c9cea32df9af16570904c61ff87ac75",
+      "artifactDigest": "f60309a2fe5ba60bc655dc7c00ed125cc74f6a44f4ace0ce2b72bd425f8051e9",
+      "sha256": "ce61a4edd0433c6de7b8c97bb7cc5ef65254c4da7377f0543e25c4ad951aff96"
     },
     {
       "phase": "before",
-      "file": "s145-roster-idle-before-390-dark.png",
-      "page": "Roster with short browser idle slots",
+      "file": "s145-homepage-encoding-before-390-dark-page.png",
+      "page": "Homepage",
       "theme": "dark",
       "viewport": {
         "width": 390,
         "height": 844
       },
-      "sourceRevision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
-      "artifactDigest": "8bc6e1abb754eb94347df887e66b0233ae8ad452233c72de0ff2c0129fdadac4",
-      "sha256": "fcf58d0eb68218d7beb012f3c86c3cb3645db89dcd69e5e69e892ea470fce719"
+      "sourceRevision": "3f5172676c9cea32df9af16570904c61ff87ac75",
+      "artifactDigest": "f60309a2fe5ba60bc655dc7c00ed125cc74f6a44f4ace0ce2b72bd425f8051e9",
+      "sha256": "9e0c3bc9e761f3bdd363ca25b19f89a5c63f0d6c2dc789b38e1a83e7cb95b9fc"
     },
     {
       "phase": "before",
-      "file": "s145-roster-idle-before-390-light.png",
-      "page": "Roster with short browser idle slots",
-      "theme": "light",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "sourceRevision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
-      "artifactDigest": "8bc6e1abb754eb94347df887e66b0233ae8ad452233c72de0ff2c0129fdadac4",
-      "sha256": "379caba129e7e98d3b2a7ba7efe2ba5bec859bd9c05b6888f508c6fd6899bbcb"
-    },
-    {
-      "phase": "after",
-      "file": "s145-roster-idle-after-1440-dark.png",
-      "page": "Roster with short browser idle slots",
-      "theme": "dark",
-      "viewport": {
-        "width": 1440,
-        "height": 950
-      },
-      "sourceRevision": "3f5172676c9cea32df9af16570904c61ff87ac75",
-      "artifactDigest": "f60309a2fe5ba60bc655dc7c00ed125cc74f6a44f4ace0ce2b72bd425f8051e9",
-      "sha256": "903c2a79736019cb8cf2a3d6a521dc0f056faa1c3839a5b8b55c27e8fa380357"
-    },
-    {
-      "phase": "after",
-      "file": "s145-roster-idle-after-1440-light.png",
-      "page": "Roster with short browser idle slots",
-      "theme": "light",
-      "viewport": {
-        "width": 1440,
-        "height": 950
-      },
-      "sourceRevision": "3f5172676c9cea32df9af16570904c61ff87ac75",
-      "artifactDigest": "f60309a2fe5ba60bc655dc7c00ed125cc74f6a44f4ace0ce2b72bd425f8051e9",
-      "sha256": "c17dbe0e7938a4a117f7570699b6a0536fcd2b878bc7421c7c02839e79124e0b"
-    },
-    {
-      "phase": "after",
-      "file": "s145-roster-idle-after-390-dark.png",
-      "page": "Roster with short browser idle slots",
+      "file": "s145-homepage-encoding-before-390-dark-image.png",
+      "page": "Homepage screenshot",
       "theme": "dark",
       "viewport": {
         "width": 390,
@@ -215,20 +124,111 @@
       },
       "sourceRevision": "3f5172676c9cea32df9af16570904c61ff87ac75",
       "artifactDigest": "f60309a2fe5ba60bc655dc7c00ed125cc74f6a44f4ace0ce2b72bd425f8051e9",
-      "sha256": "f42bb688896f24fc11f99a1c09ff3dbbdbec348d24f60e20dd49d144fc1f2df2"
+      "sha256": "85382b8f8e245b55d00427b49adb1a61c5f5e266df6d3806f44c0e22d40e9321"
     },
     {
       "phase": "after",
-      "file": "s145-roster-idle-after-390-light.png",
-      "page": "Roster with short browser idle slots",
+      "file": "s145-homepage-encoding-after-1440-light-page.png",
+      "page": "Homepage",
+      "theme": "light",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "sourceRevision": "32befa2a72c1abe0189fe8829e770b8fff4fc535",
+      "artifactDigest": "0e598d4dfc0f4705f5782cf4f97582a7d2566618fb3bd611def12bce0be52185",
+      "sha256": "7191684fba121bc9428d25ec91b2cef82ff7466d5be60bdff2b6c637cb20227f"
+    },
+    {
+      "phase": "after",
+      "file": "s145-homepage-encoding-after-1440-light-image.png",
+      "page": "Homepage screenshot",
+      "theme": "light",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "sourceRevision": "32befa2a72c1abe0189fe8829e770b8fff4fc535",
+      "artifactDigest": "0e598d4dfc0f4705f5782cf4f97582a7d2566618fb3bd611def12bce0be52185",
+      "sha256": "7c76af88182876de8ec25151b12a07929b500a83b3608713ee3042a14fae4f1c"
+    },
+    {
+      "phase": "after",
+      "file": "s145-homepage-encoding-after-1440-dark-page.png",
+      "page": "Homepage",
+      "theme": "dark",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "sourceRevision": "32befa2a72c1abe0189fe8829e770b8fff4fc535",
+      "artifactDigest": "0e598d4dfc0f4705f5782cf4f97582a7d2566618fb3bd611def12bce0be52185",
+      "sha256": "a0ba61fa371810ea1d80dc3ccfa345494fb812783cf174929885863e6a64fcf7"
+    },
+    {
+      "phase": "after",
+      "file": "s145-homepage-encoding-after-1440-dark-image.png",
+      "page": "Homepage screenshot",
+      "theme": "dark",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "sourceRevision": "32befa2a72c1abe0189fe8829e770b8fff4fc535",
+      "artifactDigest": "0e598d4dfc0f4705f5782cf4f97582a7d2566618fb3bd611def12bce0be52185",
+      "sha256": "d8934c84cd620037ae678621bf43685b30947dcc3273e411f2296a5ca980cc7a"
+    },
+    {
+      "phase": "after",
+      "file": "s145-homepage-encoding-after-390-light-page.png",
+      "page": "Homepage",
       "theme": "light",
       "viewport": {
         "width": 390,
         "height": 844
       },
-      "sourceRevision": "3f5172676c9cea32df9af16570904c61ff87ac75",
-      "artifactDigest": "f60309a2fe5ba60bc655dc7c00ed125cc74f6a44f4ace0ce2b72bd425f8051e9",
-      "sha256": "493ddc738f1ac269062c0b94a4c738b1937f65b1a9650bb7601ba41d9432a17a"
+      "sourceRevision": "32befa2a72c1abe0189fe8829e770b8fff4fc535",
+      "artifactDigest": "0e598d4dfc0f4705f5782cf4f97582a7d2566618fb3bd611def12bce0be52185",
+      "sha256": "ce0463b382507f080151fa30aa44da3f9dfdc6874cf7d7debf2d35d52b5a3490"
+    },
+    {
+      "phase": "after",
+      "file": "s145-homepage-encoding-after-390-light-image.png",
+      "page": "Homepage screenshot",
+      "theme": "light",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sourceRevision": "32befa2a72c1abe0189fe8829e770b8fff4fc535",
+      "artifactDigest": "0e598d4dfc0f4705f5782cf4f97582a7d2566618fb3bd611def12bce0be52185",
+      "sha256": "fd915fed6de671314e6bee8d1a917703a975c7db093ba4ba51c4a9084ac9a8b0"
+    },
+    {
+      "phase": "after",
+      "file": "s145-homepage-encoding-after-390-dark-page.png",
+      "page": "Homepage",
+      "theme": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sourceRevision": "32befa2a72c1abe0189fe8829e770b8fff4fc535",
+      "artifactDigest": "0e598d4dfc0f4705f5782cf4f97582a7d2566618fb3bd611def12bce0be52185",
+      "sha256": "defc6a2459a3efcc6ed91fd1d6b2f0ca24b38db7ee993eccdc2760082f3acad7"
+    },
+    {
+      "phase": "after",
+      "file": "s145-homepage-encoding-after-390-dark-image.png",
+      "page": "Homepage screenshot",
+      "theme": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sourceRevision": "32befa2a72c1abe0189fe8829e770b8fff4fc535",
+      "artifactDigest": "0e598d4dfc0f4705f5782cf4f97582a7d2566618fb3bd611def12bce0be52185",
+      "sha256": "5133cb18f49c091b9148574ea1969cb537c261dcf69c2a5561a7c682df66aecb"
     }
   ],
   "inspection": {
@@ -236,12 +236,10 @@
     "reviewer": "S145 session agent",
     "blockingDefectsOpen": 0,
     "findings": [
-      "The prior PNG displayed the scouting measurements beside a blank area. The fixed PNG shows the player in the fictional club kit with the club name, height and reach scale. Each build produced identical card bytes across phone and desktop in both themes.",
-      "The prior roster left the visible player thumbnail blank with constrained idle time. The staged roster filled the same thumbnail across both themes and widths."
+      "The 1440 × 900 screenshot retains the same placement, crop and visible lettering at desktop and phone widths in both themes."
     ],
     "fixesApplied": [
-      "Load the silhouette through an image format the existing Pages policy permits and print the current club name.",
-      "Bound the roster thumbnail wait across short idle slots while preserving foreground priority."
+      "The homepage embeds a reviewed WebP derivative of its current screenshot and preserves the original JPEG URL."
     ]
   }
 }

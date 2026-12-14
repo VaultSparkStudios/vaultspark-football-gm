@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0",
+  "sourceRevision": "32befa2a72c1abe0189fe8829e770b8fff4fc535",
+  "artifactDigest": "0e598d4dfc0f4705f5782cf4f97582a7d2566618fb3bd611def12bce0be52185",
+  "origin": "https://staging.playfranchisearchitect.com",
+  "route": "/",
+  "verified": false,
+  "observedAt": "2026-12-14T19:46:38.987Z",
+  "receipt": "reports/s145-homepage-transfer-performance.json",
+  "receiptSha256": "45545115ec466e55f72bf7fc732a8b1a567d9386455f80f799243d736e0d5530",
+  "profiles": [
+    {
+      "name": "desktop",
+      "runs": 7,
+      "lcpMs": 4468,
+      "inpMs": 24,
+      "cls": 0.0124
+    },
+    {
+      "name": "mobile",
+      "runs": 7,
+      "lcpMs": 4356,
+      "inpMs": 16,
+      "cls": 0.0487
+    }
+  ],
+  "note": "On staging, seven cold runs per profile measured median Largest Contentful Paint at 4468 ms on desktop and 4356 ms at phone width. The homepage performance gate remains open. Direct HTTP probes from the workstation measured median first-byte times of 2210 ms on staging and 1941 ms on the Pages alias serving the same bytes. Field results remain unmeasured."
+}

@@ -34,8 +34,24 @@ Five matched browser pairs per profile. Median timings for the desktop worker we
 
 [Exact release evidence](../reports/s145-player-card-release.json)
 
+## Outside-agent lineup benchmark
+
+On the exact 30-case fictional lineup corpus, GPT-6.2 Sol selected the same starter or abstained for each full and compact pair. Both formats matched all recorded eligibility checks and cited ratings, and both preserved valid game-command outcomes. The compact side used 20,521 input tokens against 29,383, a 30.16% reduction with the same model and prompt. Input and output combined fell 28.88%. The fixed cl100k_base tokenizer measured 5,715 versus 14,643 tokens for the packet content. Normal game play runs its local Co-GM without hosted model calls.
+
+[Paired model and game evidence](../reports/s145-compact-brief-model-comparison.json)
+
+## Homepage transfer
+
+The homepage embeds a full-size WebP of its current screenshot. The compressed HTML fell from 154,414 to 98,312 bytes in the like-for-like gzip measurement, a 36% reduction. Staging and production delivered fewer homepage bytes at desktop and phone widths and retained the original public JPEG URL. Pages 32befa2a passed all 11 required CI jobs, the 339-capture responsive run and 14 provenance checks on each Pages origin. The independent Community API returned HTTP 200 and reported schema 5 ready on 2c9f8ded.
+
+In five paired local browser runs per viewport with homepage transfer limited to 100 KB/s, the desktop median largest paint was 3184 ms before and 2464 ms after. Median time to the setup-ready state was 3483 to 2773 ms on desktop and 3437 to 2746 ms at phone width. Phone-width largest paint measured 1560 and 1556 ms.
+
+On staging, seven cold runs per profile measured median Largest Contentful Paint at 4468 ms on desktop and 4356 ms at phone width. The homepage performance gate remains open. Direct HTTP probes from the workstation measured median first-byte times of 2210 ms on staging and 1941 ms on the Pages alias serving the same bytes. Field results remain unmeasured.
+
+[Homepage release evidence](../reports/s145-homepage-transfer-release.json)
+
 ## Remaining acceptance
 
-Production database role verification, mailbox delivery and reply, a named support operator, blinded portrait recognition, paired Football GM playtests, and public-beta or launch authority remain open. Wider desk redesign and agent proposal benchmarking retain their audit acceptance.
+Production database role verification, mailbox delivery and reply, a named support operator, blinded portrait recognition, paired Football GM playtests, and public-beta or launch authority remain open. A live probe timed out waiting for one visible rival-roster thumbnail. The homepage release carries the same game code as its predecessor. The wider desk redesign remains open.
 
 [Ranked audit](AUDIT_2026-12-14.md)
