@@ -12,6 +12,7 @@ async function waitSetupReady(page) {
 async function createLeague(page) {
   await page.goto("/");
   await waitSetupReady(page);
+  await page.locator("#openLeagueOptionsBtn").click();
   await page.selectOption("#teamSelect", "BUF");
   await page.click("#createLeagueBtn");
   await expect(page).toHaveURL(/\/game\.html$/, { timeout: 90_000 });
@@ -229,6 +230,7 @@ test("first-run tutorial follows light theme readability tokens", async ({ page 
 
   await page.goto("/");
   await waitSetupReady(page);
+  await page.locator("#openLeagueOptionsBtn").click();
   await page.selectOption("#teamSelect", "BUF");
   await page.click("#createLeagueBtn");
   await expect(page).toHaveURL(/\/game\.html$/, { timeout: 90_000 });

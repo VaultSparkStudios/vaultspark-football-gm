@@ -55,7 +55,9 @@ test('instancing preserves direct strand geometry and endpoints without applying
 });
 test('supported continuous saves without optional fine-face details retain nonempty fallback fibers',()=>{
  for(const version of ['portrait-identity-v2','portrait-identity-v3']){
-  const person=structuredClone(p);person.profile.appearanceRecipe.version=version;delete person.profile.fineFaceRecipe;
+  const person=structuredClone(p);person.profile.appearanceRecipe.version=version;
+  delete person.profile.appearanceRecipe.sculpt;
+  delete person.profile.fineFaceRecipe;
   const natural=playerAppearance(person);
   for(const hairstyle of ['buzz','crew','afro']){
    const svg=buildPlayerPortraitSvg({...person,appearance:{...natural,hairstyle,hairTexturePosition:2.5},visualFrame:frame},{headOnly:true});

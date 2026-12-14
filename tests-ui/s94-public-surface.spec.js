@@ -24,7 +24,7 @@ test("the root page argues the case, below the one-click start rather than in fr
   const whyBox = await why.boundingBox();
   expect(startBox.y).toBeLessThan(whyBox.y);
 
-  await expect(page.locator("#why .why-card")).toHaveCount(9);
+  await expect(page.locator("#why .why-card")).toHaveCount(3);
   await expect(page.locator('#why a[href$="simulation.html"]')).toBeVisible();
 });
 

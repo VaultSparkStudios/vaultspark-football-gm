@@ -31,11 +31,12 @@ test("player card shows who he plays like, links through, and the luck report an
   // The card never prints a potential for another club's player.
   await expect(card).not.toContainText(/potential/i);
 
-  const before = await page.locator(".player-nameplate strong").textContent();
+  const title = page.locator("#playerModalTitle");
+  const before = await title.textContent();
   const target = (await rows.first().locator("button[data-player-id]").textContent()).trim();
   await rows.first().locator("button[data-player-id]").click();
-  await expect(page.locator(".player-nameplate strong")).toHaveText(target);
-  expect(target).not.toBe(before);
+  await expect(title).toContainText(`${target} (`);
+  expect(before.startsWith(`${target} (`)).toBe(false);
 
   const luck = await page.evaluate(async () => {
     const { api } = await import("/lib/appState.js");

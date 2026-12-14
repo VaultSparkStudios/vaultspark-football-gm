@@ -83,6 +83,7 @@ test('fine face imports validate active, retired and prospective recipes before 
 test('an optional fine recipe on v2/v3 imports has complete SVG resources with or without natural detail',()=>{
   for(const version of ['portrait-identity-v2','portrait-identity-v3'])for(const detail of [false,true]){
     const p=base();p.profile.appearanceRecipe.version=version;
+    delete p.profile.appearanceRecipe.sculpt;
     if(!detail)delete p.profile.appearanceDetailRecipe;
     validateSnapshotVisualIdentity({league:{players:[p]}});p.appearance=playerAppearance(p);
     for(const svg of [buildPlayerPortraitSvg(p),buildPlayerPortraitSvg(p,{headOnly:true}),buildPlayerSideHead(p)]){

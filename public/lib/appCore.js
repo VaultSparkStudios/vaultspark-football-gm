@@ -80,7 +80,7 @@ export function renderFrameStrip(player) {
   return frameStripRenderer ? frameStripRenderer(player) : "";
 }
 
-function bindPlayerPhysique(host, player) {
+function bindPlayerPhysique(host, player, animatedPlayer) {
   const details = host.querySelector(".player-physique");
   if (!details) return;
   details.addEventListener("toggle", () => {
@@ -91,7 +91,9 @@ function bindPlayerPhysique(host, player) {
     full.firstElementChild.remove();
     details.append(...full.childNodes);
     details.dataset.loaded = "true";
-    playerMovementCleanup = mountMovement?.(details, { ...player, kitColor: TEAM_THEME_MAP[String(player.teamId || "").toUpperCase()]?.primary || null });
+    const stopPortrait = playerMovementCleanup;
+    const stopPhysique = mountMovement?.(details, animatedPlayer);
+    playerMovementCleanup = () => { stopPortrait?.(); stopPhysique?.(); };
   });
 }
 
@@ -1187,7 +1189,9 @@ export async function loadPlayerModal(playerId) {
   playerMovementCleanup = null;
   const summary = document.getElementById("playerProfileSummary");
   summary.innerHTML = renderPlayerProfileHero(profile);
-  bindPlayerPhysique(summary, player);
+  const animatedPlayer = { ...player, kitColor: TEAM_THEME_MAP[String(player.teamId || "").toUpperCase()]?.primary || null };
+  playerMovementCleanup = mountMovement?.(summary.querySelector(".player-portrait-card"), animatedPlayer);
+  bindPlayerPhysique(summary, player, animatedPlayer);
   attachPlayerMentorshipBadge(player, request);
 
   const keyRatings = new Map(profile.evaluation?.ratings.map((row, index) => [row.key, { ...row, index }]) || []);

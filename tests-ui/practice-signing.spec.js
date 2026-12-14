@@ -47,6 +47,10 @@ test('practice signing is available in the actual free-agent workspace', async (
         await page.click(tab==='rosterTab'?'#loadRosterBtn':'#loadFaBtn');
         await expect(page.locator(`#${table} button[data-act]`).first()).toBeVisible();
         if(phase==='after') {
+          if(tab==='rosterTab') {
+            const designations=page.locator('details:has(#practiceRosterGuidance)');
+            if(!(await designations.evaluate(el=>el.open))) await designations.locator('summary').click();
+          }
           await expect(page.locator(tab==='rosterTab'?'#practiceRosterGuidance':'#practiceSigningGuidance')).toBeVisible();
           if(tab==='faTab') await expect(page.locator('#faTable button[data-act="sign-practice"]').first()).toBeVisible();
         }

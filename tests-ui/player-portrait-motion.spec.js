@@ -5,7 +5,14 @@ test('actual portrait blinks, honors reduced motion, cleans up and recovers its 
  test.setTimeout(120000);page.setDefaultTimeout(20000);const id='P2026-BUF-LB-33468504';
  // Target the shared offscreen portrait cache. The dossier also creates body
  // contexts; losing whichever context happened to be created last tests those.
- await page.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(kind,...args){const result=original.call(this,kind,...args);if(kind==='webgl'&&result&&this.width===440&&this.height===880){window.portraitTestGL=result;window.portraitTestCanvas=this;}return result;};});
+ await page.addInitScript(()=>{
+  const Observer=window.IntersectionObserver;
+  // Keep this cache assertion scoped to the selected player's real dossier.
+  window.IntersectionObserver=class extends Observer {
+   observe(node){if(!node.matches('.roster-portrait'))super.observe(node);}
+  };
+  const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(kind,...args){const result=original.call(this,kind,...args);if(kind==='webgl'&&result&&this.width===440&&this.height===880){window.portraitTestGL=result;window.portraitTestCanvas=this;}return result;};
+ });
  await page.emulateMedia({reducedMotion:'reduce'});await createPlayScenario(page);
  for(const close of['#firstDebriefDecline','#tutSkipBtn'])if(await page.locator(close).isVisible())await page.locator(close).click();
  const before=(await(await page.request.get(`/api/player?playerId=${id}`)).json()).profile.player;

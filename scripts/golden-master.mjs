@@ -75,7 +75,10 @@ export const S140_V13_GOLDEN_MASTER_FIXTURE = path.join(ROOT, "test", "fixtures"
 export const S141_V14_GOLDEN_MASTER_FIXTURE = path.join(ROOT, "test", "fixtures", "football-golden-master.s141-v14.json");
 // S144: inbound offers use their own saved random stream. Removing those
 // draws from the shared game stream changes seeded scores from Week 2.
-export const GOLDEN_MASTER_FIXTURE = path.join(ROOT, "test", "fixtures", "football-golden-master.s144-v15.json");
+export const S144_V15_GOLDEN_MASTER_FIXTURE = path.join(ROOT, "test", "fixtures", "football-golden-master.s144-v15.json");
+// S145: versioned fictional portraits and fictional names for recorded draft choices.
+// Schedules, champions, box scores, statistics, and the next gameplay draw match v15.
+export const GOLDEN_MASTER_FIXTURE = path.join(ROOT, "test", "fixtures", "football-golden-master.s145-v16.json");
 export const GOLDEN_MASTER_SCENARIOS = Object.freeze([
   Object.freeze({ id: "drive-20260306-BUF", seed: 20260306, mode: "drive", controlledTeamId: "BUF", seasons: 3 }),
   Object.freeze({ id: "play-4113-CHI", seed: 4113, mode: "play", controlledTeamId: "CHI", seasons: 3 })

@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { createHash } from "node:crypto";
-import { computeGoldenMaster, diffGoldenMaster, GOLDEN_MASTER_FIXTURE, HISTORICAL_GOLDEN_MASTER_FIXTURE, S118_GOLDEN_MASTER_FIXTURE, S119_GOLDEN_MASTER_FIXTURE, S131_GOLDEN_MASTER_FIXTURE, S132_V5_GOLDEN_MASTER_FIXTURE, S132_V6_GOLDEN_MASTER_FIXTURE, S132_V7_GOLDEN_MASTER_FIXTURE, S133_V8_GOLDEN_MASTER_FIXTURE, S133_V9_GOLDEN_MASTER_FIXTURE, S137_V10_GOLDEN_MASTER_FIXTURE, S138_V11_GOLDEN_MASTER_FIXTURE, S139_V12_GOLDEN_MASTER_FIXTURE, S140_V13_GOLDEN_MASTER_FIXTURE, S141_V14_GOLDEN_MASTER_FIXTURE, GOLDEN_MASTER_SCENARIOS } from "../scripts/golden-master.mjs";
+import { computeGoldenMaster, diffGoldenMaster, GOLDEN_MASTER_FIXTURE, HISTORICAL_GOLDEN_MASTER_FIXTURE, S118_GOLDEN_MASTER_FIXTURE, S119_GOLDEN_MASTER_FIXTURE, S131_GOLDEN_MASTER_FIXTURE, S132_V5_GOLDEN_MASTER_FIXTURE, S132_V6_GOLDEN_MASTER_FIXTURE, S132_V7_GOLDEN_MASTER_FIXTURE, S133_V8_GOLDEN_MASTER_FIXTURE, S133_V9_GOLDEN_MASTER_FIXTURE, S137_V10_GOLDEN_MASTER_FIXTURE, S138_V11_GOLDEN_MASTER_FIXTURE, S139_V12_GOLDEN_MASTER_FIXTURE, S140_V13_GOLDEN_MASTER_FIXTURE, S141_V14_GOLDEN_MASTER_FIXTURE, S144_V15_GOLDEN_MASTER_FIXTURE, GOLDEN_MASTER_SCENARIOS } from "../scripts/golden-master.mjs";
 
 // S116 Phase 0: every multi-sport extraction step must leave football byte-identical.
 // A mismatch names the drifted sections. Regenerate the fixture only for an
@@ -234,7 +234,7 @@ test("S144 market baseline preserves v14 and keeps the cap, rules and league set
   const previousBytes = fs.readFileSync(S141_V14_GOLDEN_MASTER_FIXTURE);
   assert.equal(createHash("sha256").update(previousBytes).digest("hex"), "61e80ee97b9b04ee566f73c29791a8d5121008b08fc7eba41f6388ce48ec9c3a");
   const previous = JSON.parse(previousBytes);
-  const current = JSON.parse(fs.readFileSync(GOLDEN_MASTER_FIXTURE));
+  const current = JSON.parse(fs.readFileSync(S144_V15_GOLDEN_MASTER_FIXTURE));
   assert.deepEqual(Object.keys(current.scenarios).sort(), Object.keys(previous.scenarios).sort());
   for (const [id, oldScenario] of Object.entries(previous.scenarios)) {
     const next = current.scenarios[id];
@@ -244,6 +244,19 @@ test("S144 market baseline preserves v14 and keeps the cap, rules and league set
     assert.notEqual(next.sections["league.inboundTradeOffers"], oldScenario.sections["league.inboundTradeOffers"], `${id} offer history changes`);
     assert.notEqual(next.sections["league.gameArchive"], oldScenario.sections["league.gameArchive"], `${id} game trajectory changes`);
     assert.ok(next.sections["league.archivedDraftPicks"], `${id} has a digest for retained pick lineage`);
+  }
+});
+
+test("S145 presentation baseline adds portrait and club identity facts while preserving the seeded football results", () => {
+  const previousBytes = fs.readFileSync(S144_V15_GOLDEN_MASTER_FIXTURE);
+  assert.equal(createHash("sha256").update(previousBytes).digest("hex"), "40a5807d24e56074aa8f06b5b865a5c532a44916f1059754e91ba17566634fe3");
+  const previous = JSON.parse(previousBytes);
+  const current = JSON.parse(fs.readFileSync(GOLDEN_MASTER_FIXTURE));
+  const presentation = ["dashboard", "league.draftHistory", "league.pendingDraft", "league.players", "league.retiredPlayers"];
+  const expectedChanges = Object.keys(previous.scenarios).flatMap(id => presentation.map(section => `${id}: ${section} changed`));
+  assert.deepEqual(diffGoldenMaster(previous, current), expectedChanges);
+  for (const [id, scenario] of Object.entries(previous.scenarios)) {
+    assert.deepEqual(current.scenarios[id].summary, scenario.summary, id);
   }
 });
 
