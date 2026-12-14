@@ -17,7 +17,7 @@ import { replaceSimulationAnchor, SIMULATION_ANCHOR_START } from "./lib/simulati
 import { ensurePageMetadata, inspectIndexFooter, linkDocumentFragments, renderChangelogFeed, renderPublicChrome, splitStatusNotes, stripXmlComments } from "./lib/public-chrome.mjs";
 import { applyClaimBlocks, findUnfilledMarkers, loadClaims } from "./lib/public-claims.mjs";
 import { inspectBuiltPublicVocabulary } from "./check-public-truth.mjs";
-import { inlinePublicEntry } from "./lib/inline-public-entry.mjs";
+import { inlinePublicEntry, loadHomepageHeroWebp } from "./lib/inline-public-entry.mjs";
 import { collectSiteCorpus, corpusVocabulary, subsetStylesheet } from "./lib/site-stylesheet-subset.mjs";
 // CANON-016: never the raw module — safe-spawn forces windowsHide so a build
 // does not flash a console window per git call on Windows.
@@ -448,12 +448,16 @@ async function writeHtml(pageName) {
     if (leftover.length) throw new Error(`${name} shipped unfilled claims markers: ${leftover.join(", ")}`);
     let servedHtml = html;
     if (name === "index.html") {
+      const heroJpeg = await fs.readFile(path.join(outDir, "images", "screens", "hero.jpg"));
+      // The reviewed WebP is a build input, keyed by its source JPEG. When a new
+      // screenshot is supplied, serve that JPEG until its own derivative is reviewed.
+      const heroWebp = await loadHomepageHeroWebp(path.join(__dirname, "assets"), heroJpeg);
       const entry = inlinePublicEntry({
         pageName: name, html,
         themeBoot: await fs.readFile(path.join(outDir, "lib", "themeBoot.js"), "utf8"),
         styles: await fs.readFile(path.join(outDir, hashedPublicStyleHref), "utf8"),
         siteStyles: await fs.readFile(path.join(outDir, hashedSiteStyleHref), "utf8"),
-        heroJpeg: await fs.readFile(path.join(outDir, "images", "screens", "hero.jpg")),
+        heroJpeg, heroWebp,
         styleHref: hashedPublicStyleHref, siteStyleHref: hashedSiteStyleHref,
         // Embedded is the default because it measured faster. Phone viewport,
         // 4x CPU slowdown, medians of 5 interleaved cold loads (2026-11-20):

@@ -1,8 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { createHash } from "node:crypto";
-import { inlinePublicEntry, PUBLIC_ENTRY_MAX_BYTES, PUBLIC_ENTRY_MAX_TRANSFER_RATIO } from "../scripts/lib/inline-public-entry.mjs";
+import { inlinePublicEntry, loadHomepageHeroWebp, PUBLIC_ENTRY_MAX_BYTES, PUBLIC_ENTRY_MAX_TRANSFER_RATIO } from "../scripts/lib/inline-public-entry.mjs";
 import { inspectHtmlForEdgePolicy, inspectInlineStyleHashes, buildEdgeHeaders } from "../scripts/lib/edge-security-policy.mjs";
 import { renderPublicChrome, ensurePageMetadata } from "../scripts/lib/public-chrome.mjs";
 import { applyClaimBlocks, loadClaims } from "../scripts/lib/public-claims.mjs";
@@ -44,6 +46,35 @@ test("real cold entry stays below fixed decoded and comparable gzip/brotli budge
   assert.ok(built.metrics.decodedBytes < PUBLIC_ENTRY_MAX_BYTES);
   for (const sample of Object.values(built.metrics.encodings)) assert.ok(sample.afterBytes <= sample.beforeBytes * PUBLIC_ENTRY_MAX_TRANSFER_RATIO);
   t.diagnostic(JSON.stringify(built.metrics));
+});
+
+test("a reviewed WebP is embedded as-is, and a JPEG without a matching derivative is still embedded", async (t) => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "franchise-homepage-hero-"));
+  const id = sha(heroJpeg).slice(0, 16);
+  const webpPath = path.join(directory, `homepage-hero-${id}.webp`);
+  t.after(() => {
+    fs.unlinkSync(webpPath);
+    fs.rmdirSync(directory);
+  });
+  const webpFixture = Buffer.from("UklGRiwAAABXRUJQVlA4ICAAAABQAQCdASoIAAUAAgA0JYwABAAAAP75+ut/3N4OIwAAAA==", "base64");
+  fs.writeFileSync(webpPath, webpFixture);
+  const heroWebp = await loadHomepageHeroWebp(directory, heroJpeg);
+  const updatedJpeg = Buffer.concat([heroJpeg, Buffer.from([0xff, 0xd9])]);
+  const unmatched = await loadHomepageHeroWebp(directory, updatedJpeg);
+  assert.equal(unmatched, null);
+  const fallback = inlinePublicEntry({ ...fixture, heroJpeg: updatedJpeg, heroWebp: unmatched });
+  assert.ok(fallback.html.includes(`data:image/jpeg;base64,${updatedJpeg.toString("base64")}`));
+  const result = inlinePublicEntry({ ...fixture, heroWebp });
+  const encoded = result.html.match(/src="data:image\/webp;base64,([^"]+)"/)[1];
+  assert.deepEqual(Buffer.from(encoded, "base64"), webpFixture);
+  assert.equal(result.html.replace(`data:image/webp;base64,${encoded}`, dataUrl), built.html);
+  for (const encoding of ['gzip', 'brotli']) {
+    assert.ok(result.metrics.encodings[encoding].afterBytes < built.metrics.encodings[encoding].afterBytes);
+  }
+  const preloaded = inlinePublicEntry({ ...fixture, heroWebp, heroMode: 'preload' });
+  assert.doesNotMatch(preloaded.html, /data:image\/(?:webp|jpeg);base64/);
+  assert.ok(preloaded.metrics.encodings.gzip.afterBytes > heroJpeg.length);
+  assert.throws(() => inlinePublicEntry({ ...fixture, heroWebp: heroWebp.subarray(0, 20) }), /Invalid WebP/);
 });
 
 test("native CSP mechanism exact-hashes the inserted bodies without broadening policy", () => {

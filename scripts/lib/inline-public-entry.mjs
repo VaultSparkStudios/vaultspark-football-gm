@@ -1,4 +1,6 @@
 import { createHash } from "node:crypto";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { gzipSync, brotliCompressSync, constants } from "node:zlib";
 
 export const PUBLIC_ENTRY_MAX_BYTES = 512 * 1024;
@@ -7,6 +9,16 @@ export const PUBLIC_ENTRY_MAX_TRANSFER_RATIO = 1.05;
 const normalize = (value) => String(value).replace(/\r\n/g, "\n");
 const sha = (value) => createHash("sha256").update(value).digest("hex");
 const escaped = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+export async function loadHomepageHeroWebp(assetDir, heroJpeg) {
+  const sourceHash = sha(heroJpeg).slice(0, 16);
+  try {
+    return await readFile(path.join(assetDir, `homepage-hero-${sourceHash}.webp`));
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+    return null;
+  }
+}
 
 function trustedBody(value, label) {
   if (typeof value !== "string" || !value.trim()) throw new Error(`${label}: nonempty trusted text required`);
@@ -53,18 +65,18 @@ function compressed(bytes, encoding) {
 // The old cold path transfers HTML, script, both CSS bodies, and identity JPEG.
 // Compare both compression families with identical settings; this is a byte
 // budget, not a substitute for native hosted performance measurements.
-export function publicEntryTransferMetrics(beforeHtml, afterHtml, bodies, heroJpeg) {
+export function publicEntryTransferMetrics(beforeHtml, afterHtml, bodies, heroJpeg, externalHeroBytes = 0) {
   const decodedBytes = Buffer.byteLength(afterHtml);
   const encodings = {};
   for (const encoding of ["gzip", "brotli"]) {
     const beforeBytes = [beforeHtml, ...bodies].reduce((sum, body) => sum + compressed(body, encoding), heroJpeg.length);
-    const afterBytes = compressed(afterHtml, encoding);
+    const afterBytes = compressed(afterHtml, encoding) + externalHeroBytes;
     encodings[encoding] = { beforeBytes, afterBytes, ratio: afterBytes / beforeBytes };
   }
   return { decodedBytes, decodedLimitBytes: PUBLIC_ENTRY_MAX_BYTES, maxTransferRatio: PUBLIC_ENTRY_MAX_TRANSFER_RATIO, encodings };
 }
 
-export function inlinePublicEntry({ pageName, html, themeBoot, styles, siteStyles, heroJpeg, styleHref, siteStyleHref, heroMode = "inline" }) {
+export function inlinePublicEntry({ pageName, html, themeBoot, styles, siteStyles, heroJpeg, heroWebp = null, styleHref, siteStyleHref, heroMode = "inline" }) {
   if (heroMode !== "inline" && heroMode !== "preload") throw new Error("heroMode: inline or preload required");
   if (typeof html !== "string") throw new Error("Entry HTML must be text");
   if (pageName !== "index.html") return { html, metrics: null };
@@ -76,6 +88,8 @@ export function inlinePublicEntry({ pageName, html, themeBoot, styles, siteStyle
   }
   if (!Buffer.isBuffer(heroJpeg) || heroJpeg.length < 4 || heroJpeg[0] !== 0xff || heroJpeg[1] !== 0xd8
     || heroJpeg.at(-2) !== 0xff || heroJpeg.at(-1) !== 0xd9) throw new Error("Exact existing JPEG bytes required");
+  if (heroWebp !== null && (!Buffer.isBuffer(heroWebp) || heroWebp.length < 20 || heroWebp.toString("ascii", 0, 4) !== "RIFF"
+    || heroWebp.toString("ascii", 8, 12) !== "WEBP" || heroWebp.readUInt32LE(4) !== heroWebp.length - 8)) throw new Error("Invalid WebP bytes");
   const scriptTag = '<script src="./lib/themeBoot.js">';
   // Preserve the classic script's position and execution semantics, including
   // its empty external-script body, rather than replacing a module/async tag.
@@ -95,11 +109,11 @@ export function inlinePublicEntry({ pageName, html, themeBoot, styles, siteStyle
     if (next.split("</head>").length !== 2) throw new Error("hero preload: one </head> required");
     next = next.replace("</head>", () => '<link rel="preload" as="image" href="./images/screens/hero.jpg" fetchpriority="high" />\n  </head>');
   } else {
-    const dataUrl = `data:image/jpeg;base64,${heroJpeg.toString("base64")}`;
+    const dataUrl = heroWebp ? `data:image/webp;base64,${heroWebp.toString("base64")}` : `data:image/jpeg;base64,${heroJpeg.toString("base64")}`;
     next = replaceTag(next, "img", "src", "./images/screens/hero.jpg", (tag) =>
       tag.replace(new RegExp(`(\\ssrc\\s*=\\s*)(["'])${escaped("./images/screens/hero.jpg")}\\2`, "i"), (_, prefix, quote) => `${prefix}${quote}${dataUrl}${quote}`));
   }
-  const metrics = publicEntryTransferMetrics(before, next, [script, css, siteCss], heroJpeg);
+  const metrics = publicEntryTransferMetrics(before, next, [script, css, siteCss], heroJpeg, heroMode === "preload" ? heroJpeg.length : 0);
   if (metrics.decodedBytes > PUBLIC_ENTRY_MAX_BYTES) throw new Error("Public entry exceeds decoded 512 KiB budget");
   if (Object.values(metrics.encodings).some(({ ratio }) => ratio > PUBLIC_ENTRY_MAX_TRANSFER_RATIO)) {
     throw new Error("Public entry exceeds comparable cold-transfer budget");
