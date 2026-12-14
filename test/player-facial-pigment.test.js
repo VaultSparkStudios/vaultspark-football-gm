@@ -87,7 +87,15 @@ test('actual session and draft snapshots preserve pigment recipes/dyes and corru
   const r=restore(structuredClone(snapshot));assert.deepEqual(playerAppearance(r.league.players.find(q=>q.id===p.id)),playerAppearance(p));
   assert.deepEqual(playerAppearance(r.league.pendingDraft.available[0]),playerAppearance(prospect));
  }
- for(const corrupt of [q=>q.profile.facialPigmentRecipe={version:'facial-pigment-v1',seed:7},q=>q.profile.facialPigmentRecipe='future',q=>q.profile.facialPigmentRecipe={version:'facial-pigment-v1',seed:'valid',extra:true},q=>delete q.profile.appearanceRecipe,q=>q.profile.grooming={version:'player-grooming-v2',dyedBrowColor:'#151210'}]){
+ const corruptions=[
+  q=>q.profile.facialPigmentRecipe={version:'facial-pigment-v1',seed:7},
+  q=>q.profile.facialPigmentRecipe='future',
+  q=>q.profile.facialPigmentRecipe={version:'facial-pigment-v1',seed:'valid',extra:true},
+  q=>delete q.profile.appearanceRecipe,
+  q=>q.profile.appearanceRecipe.sculpt='conflicts-with-stored-sculpt',
+  q=>q.profile.grooming={version:'player-grooming-v2',dyedBrowColor:'#151210'}
+ ];
+ for(const corrupt of corruptions){
   const bad=structuredClone(snapshot);corrupt(bad.league.pendingDraft.available[0]);const original=structuredClone(bad);
   assert.equal(inspectSnapshotCompatibility(bad).reasonCode,'SNAPSHOT_VISUAL_IDENTITY_INVALID');
   assert.throws(()=>createSessionFromSnapshot(bad),e=>e.reasonCode==='SNAPSHOT_VISUAL_IDENTITY_INVALID');

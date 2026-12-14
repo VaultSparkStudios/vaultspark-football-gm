@@ -14,7 +14,8 @@ function unpackPortraitRecipe(profile){
   if(!Object.hasOwn(profile,'appearanceSculpt'))return profile;
   const {appearanceSculpt,...rest}=profile;
   const recipe=rest.appearanceRecipe;
-  if(!object(recipe)||(Object.hasOwn(recipe,'sculpt')&&recipe.sculpt!==appearanceSculpt))invalid('conflicting portrait sculpt');
+  // Keep malformed data intact so the visual identity validator reports its existing error.
+  if(!object(recipe)||(Object.hasOwn(recipe,'sculpt')&&recipe.sculpt!==appearanceSculpt))return profile;
   return {...rest,appearanceRecipe:{...recipe,sculpt:appearanceSculpt}};
 }
 function transform(snapshot,convert,portraitRecipe){
