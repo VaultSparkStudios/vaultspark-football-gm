@@ -77,20 +77,21 @@ test("completed draft receipts archive, filter to the controlled team, and survi
     details: { picksFromA: [{ id: "PICK-2027-BUF-R1", year: 2027, round: 1 }] } }];
   const pickOutcomes = restored.getTradedPickOutcomes(transactions);
   assert.equal(pickOutcomes[0].playerId, "rookie-mia");
+  const rivalName = restored.getTeamById("MIA").name;
   const cut = buildArchitectCut({ seasonYear: 2026, teamId: "BUF", transactions, pickOutcomes });
-  assert.match(cut.turningPoints[0].observedEvidence, /MIA used pick 13 in 2027 on M\. Rival/);
+  assert.ok(cut.turningPoints[0].observedEvidence.includes(`${rivalName} used pick 13 in 2027 on M. Rival`));
   const draftTrades = [{ type: "draft-trade", year: 2027, teamA: "BUF", teamB: "MIA",
     details: { livePick: { id: "PICK-2027-BUF-R1", year: 2027, round: 1 }, picksToControlledTeam: [] } }];
   const draftCut = buildArchitectCut({ seasonYear: 2027, teamId: "BUF", transactions: draftTrades,
     pickOutcomes: restored.getTradedPickOutcomes(draftTrades) });
-  assert.match(draftCut.turningPoints[0].observedEvidence, /MIA used pick 13 in 2027 on M\. Rival/);
+  assert.ok(draftCut.turningPoints[0].observedEvidence.includes(`${rivalName} used pick 13 in 2027 on M. Rival`));
 });
 
 test("a traded pick remains traceable after its detailed draft ages out", () => {
   const session = createSession({ seed: 7304, startYear: 2051, controlledTeamId: "BUF" });
   session.league.draftHistory = Array.from({ length: 12 }, (_, index) => ({
     year: 2051 - index,
-    selections: [{ originalTeamId: "BUF", round: 1, pick: 7, teamId: "MIA", playerId: `prospect-${index}`,
+    selections: [{ originalTeamId: "BUF", round: 1, pick: 7, teamId: "MIA", teamName: "Historic Club", playerId: `prospect-${index}`,
       player: `Prospect ${index}`, pos: "OT", overall: 80, potential: 90, userSelected: true }]
   }));
   session.league.pendingDraft = { year: 2052, completed: true, selections: [{ teamId: "BUF" }] };
@@ -102,7 +103,7 @@ test("a traded pick remains traceable after its detailed draft ages out", () => 
   assert.equal(Object.hasOwn(stored.selections[0], "overall"), false);
   const restored = createSessionFromSnapshot(JSON.parse(JSON.stringify(session.toSnapshot())));
   const [outcome] = restored.getTradedPickOutcomes([{ type: "trade", details: { picksFromA: [{ id: "PICK-2040-BUF-R1" }] } }]);
-  assert.deepEqual(outcome, { pickId: "PICK-2040-BUF-R1", year: 2040, pick: 7, teamId: "MIA",
+  assert.deepEqual(outcome, { pickId: "PICK-2040-BUF-R1", year: 2040, pick: 7, teamId: "MIA", teamName: "Historic Club",
     playerId: "prospect-11", player: "Prospect 11", position: "OT" });
 
   restored.league.transactionLog = [

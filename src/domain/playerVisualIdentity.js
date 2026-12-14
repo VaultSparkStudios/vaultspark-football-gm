@@ -3,6 +3,7 @@
 import { resolvePlayerFamily } from './playerFamilyIdentity.js';
 export const APPEARANCE_RECIPE_VERSION = "portrait-identity-v2";
 export const CURRENT_APPEARANCE_RECIPE_VERSION = "portrait-identity-v3";
+export const PORTRAIT_SCULPT_VERSION = "broadcast-sculpt-v1";
 export const SKELETON_RECIPE_VERSION = "fictional-physique-v1";
 export const GROOMING_VERSION = "player-grooming-v1";
 export const CURRENT_GROOMING_VERSION = "player-grooming-v2";
@@ -46,7 +47,8 @@ export function resolveAppearanceRecipe(player) {
   const family = resolvePlayerFamily(player);
   const stored = player?.profile?.appearanceRecipe;
   if (stored !== undefined) {
-    checkRecipe(stored, [APPEARANCE_RECIPE_VERSION, CURRENT_APPEARANCE_RECIPE_VERSION], ["version", "seed", "complexionBand"]);
+    checkRecipe(stored, [APPEARANCE_RECIPE_VERSION, CURRENT_APPEARANCE_RECIPE_VERSION], ["version", "seed", "complexionBand", "sculpt"]);
+    if (Object.hasOwn(stored, "sculpt") && (stored.sculpt !== PORTRAIT_SCULPT_VERSION || stored.version !== CURRENT_APPEARANCE_RECIPE_VERSION)) invalid("unsupported portrait sculpt");
     const band = stored.complexionBand;
     if (!Array.isArray(band) || band.length !== 2 || !band.every(value => typeof value === "number" && Number.isFinite(value))
       || band[0] < 0 || band[1] > 1 || band[0] > band[1]) invalid("malformed complexion band");
@@ -147,7 +149,10 @@ export function resolveHairTextureRecipe(player) {
 export function ensurePlayerVisualIdentity(player, { newPlayer = false } = {}) {
   // Resolve everything before mutating, including on legacy/imported records.
   const appearanceRecipe = resolveAppearanceRecipe(player);
-  if (newPlayer && player?.profile?.appearanceRecipe === undefined) appearanceRecipe.version = CURRENT_APPEARANCE_RECIPE_VERSION;
+  if (newPlayer && player?.profile?.appearanceRecipe === undefined) {
+    appearanceRecipe.version = CURRENT_APPEARANCE_RECIPE_VERSION;
+    appearanceRecipe.sculpt = PORTRAIT_SCULPT_VERSION;
+  }
   const skeletonRecipe = resolveSkeletonRecipe(player);
   const hairTextureRecipe = resolveHairTextureRecipe(player)
     || (newPlayer ? { version: HAIR_TEXTURE_VERSION, seed: appearanceRecipe.seed } : null);

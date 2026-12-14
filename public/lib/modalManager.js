@@ -72,6 +72,7 @@ const FOCUSABLE_SELECTOR = [
   "textarea:not([disabled])",
   "input:not([disabled])",
   "select:not([disabled])",
+  "details > summary:first-of-type",
   "[tabindex]:not([tabindex='-1'])"
 ].join(",");
 
@@ -80,6 +81,8 @@ function getFocusableElements(modalEl) {
     (el) => !el.hasAttribute("hidden")
       && el.getAttribute("aria-hidden") !== "true"
       && el.getAttribute("tabindex") !== "-1"
+      && !el.closest?.("[hidden], [inert], [aria-hidden='true'], .hidden")
+      && (!el.getClientRects || el.getClientRects().length > 0)
   );
 }
 

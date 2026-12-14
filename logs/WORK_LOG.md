@@ -85,3 +85,10 @@ Football GM audit and eight accepted outcomes. Exact 3e58806c released to stagin
 ---
 
 Older entries are retained verbatim in `logs/archive/WORK_LOG.archive.md`. Nothing is summarised or removed on the way; the live file holds the working set only (newest 10 entries), so a reader does not pay for the whole project's history to learn what is true this week.
+
+
+## 2026-12-14 — Session 145
+
+The dossier prioritizes position ratings and recorded production. Portraits use more varied face shapes and complexions, with full body available on demand. The team workspace compares two players, previews lineup order and records usage in the Club Chronicle. New leagues and returning careers have distinct entry points. The public sample and lineup exercise run without writing a guest franchise.
+
+Twenty position, practice and archive unit cases passed. Twenty of 21 tests in the broader browser run passed. The remaining undo case passed three targeted repeats after its reload guard was added. Reviewed a 96-player appearance gallery and 40 local viewport/theme captures. Current hosted baseline is 3e58806c. The new candidate requires exact CI, artifact verification on independent staging, and production readback. Production restricted-role application, mailbox delivery and reply, a named support operator, blinded recognition and paired playtesting, and beta or launch approval remain open.

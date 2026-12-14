@@ -31,7 +31,6 @@ import {
   portraitChoice,
   playerBodyTypeLabel,
   buildPlayerPortraitSvg,
-  buildProfileLatestSeasonSummary,
   renderPlayerProfileHero,
   setStatus,
   appendAvLast,
@@ -240,7 +239,7 @@ function openManagedModal(modalId, onClose) {
 
 async function loadPlayerModal(...args) {
   const result = await loadPlayerModalContent(...args);
-  openManagedModal("playerModal", closePlayerModal);
+  if (result) openManagedModal("playerModal", closePlayerModal);
   return result;
 }
 
@@ -2042,6 +2041,15 @@ function bindEvents() {
 
   document.getElementById("closePlayerModalBtn").addEventListener("click", () => {
     closePlayerModal();
+  });
+  document.querySelectorAll("[data-player-section]").forEach(button => {
+    button.addEventListener("click", () => {
+      const section = document.getElementById(button.dataset.playerSection);
+      if (!section) return;
+      if (section.tagName === "DETAILS") section.open = true;
+      section.scrollIntoView({ block: "start" });
+      (section.querySelector(":scope > summary") || section).focus({ preventScroll: true });
+    });
   });
   document.getElementById("closeBoxScoreModalBtn").addEventListener("click", () => {
     closeBoxScoreModal();

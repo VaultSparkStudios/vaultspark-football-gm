@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://playfranchisearchitect.com/schemas/co-gm-lineup-briefing-1.0.schema.json",
+  "title": "Franchise Architect lineup comparison",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "kind", "year", "week", "team", "position", "rule", "ratingLabels", "options"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "kind": { "const": "co-gm-lineup-briefing" },
+    "year": { "type": "integer" },
+    "week": { "type": "integer" },
+    "team": { "type": "string" },
+    "position": { "enum": ["QB", "RB", "WR", "TE", "OL", "DL", "LB", "DB", "K", "P"] },
+    "rule": { "type": "string" },
+    "ratingLabels": { "type": "array", "items": { "type": "string" }, "maxItems": 10, "uniqueItems": true },
+    "options": {
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "name", "available", "status", "capHit", "snapShare", "grades"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "available": { "type": "boolean" },
+          "status": { "type": "string" },
+          "capHit": { "type": ["number", "null"] },
+          "snapShare": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+          "grades": { "description": "The value at each index corresponds to ratingLabels at the same index.", "type": "array", "items": { "type": ["number", "null"] }, "maxItems": 10 }
+        }
+      }
+    }
+  }
+}

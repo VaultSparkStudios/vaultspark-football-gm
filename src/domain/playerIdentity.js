@@ -232,7 +232,7 @@ function weightedPalette(rng, palette, weights, complexion, lightFrom) {
 export function playerAppearance(player) {
   // Frozen v2 decoder: don't change its channel names, ranges or palette
   // weights when adding another version. Stored recipes preserve old faces.
-  const { seed, version, complexionBand: band } = resolveAppearanceRecipe(player);
+  const { seed, version, complexionBand: band, sculpt } = resolveAppearanceRecipe(player);
   const family = resolvePlayerFamily(player);
   const familyChannels = new Set(['hair-color','eye-color','texture','undertone-v3']);
   const channel = key => derivedRng(`appearance:${family && familyChannels.has(key) ? family.appearanceSeed : seed}:${key}`);
@@ -290,6 +290,22 @@ export function playerAppearance(player) {
       lipCurve: channel("lip-curve-v3").float(-1, 1),
       earShape: channel("ear-shape-v3").float(.8, 1.2),
       facialAsymmetry: channel("asymmetry-v3").float(-1, 1)
+    });
+  }
+  if (sculpt) {
+    // Spread the proportions viewers see at roster size using independent
+    // channels. Keep the previously saved face and the football RNG intact.
+    const shape = (feature, low, high) => channel(`${sculpt}:${feature}`).float(low, high);
+    Object.assign(appearance, {
+      sculpt,
+      faceWidth: shape("face width", .83, 1.16),
+      jawWidth: shape("jaw width", .76, 1.22),
+      faceLength: shape("face length", .91, 1.11),
+      chinWidth: shape("chin width", .77, 1.23),
+      cheekFullness: shape("cheeks", .73, 1.28),
+      noseWidth: shape("nose width", .77, 1.23),
+      eyeSpacing: shape("eye spacing", .86, 1.12),
+      lipWidth: shape("lip width", .83, 1.17)
     });
   }
   const detail = resolveAppearanceDetailRecipe(player);

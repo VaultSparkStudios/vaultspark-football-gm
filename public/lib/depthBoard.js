@@ -5,6 +5,7 @@ import { escapeHtml, fmtMoney, formatActionError, formatHeight } from "./appCore
 import { loadDepthChart } from "./gameFlow.js";
 import { bindDepthReorder } from "./depthReorder.js";
 import { injuryStatus } from "./injuryStatus.js";
+import { buildLineupBrief } from "./lineupBrief.js";
 
 export function depthManualShareMap(position) {
   return state.depthManualShares?.[position] || {};
@@ -15,6 +16,7 @@ export function depthDefaultShares(position) {
 }
 
 export function formatDepthSharePercent(value) {
+  if (value == null) return "–";
   const numeric = Number(value);
   if (!Number.isFinite(numeric)) return "-";
   return `${Math.round(numeric * 100)}%`;
@@ -127,6 +129,46 @@ function depthPlayerMeta(player) {
   ].filter(Boolean).join(" · ");
 }
 
+let lineupBrief = null;
+
+function renderDepthComparison() {
+  const compare = document.getElementById("depthCompare");
+  const first = document.getElementById("depthCompareFirst");
+  const second = document.getElementById("depthCompareSecond");
+  const output = document.getElementById("depthCompareResult");
+  const room = state.depthOrder.map(id => state.depthRoster.find(player => player.id === id)).filter(Boolean);
+  compare.hidden = room.length < 2;
+  lineupBrief = null;
+  document.getElementById("lineupBriefFallback").hidden = true;
+  document.getElementById("lineupBriefStatus").textContent = "";
+  if (compare.hidden) return;
+  const defaults = [room[0].id, room[1].id];
+  for (const [index, select] of [first, second].entries()) {
+    const selected = select.value;
+    select.replaceChildren(...room.map(player => new Option(player.name, player.id)));
+    select.value = room.some(player => player.id === selected) ? selected : defaults[index];
+  }
+  const { position } = depthSelection();
+  const shares = state.depthSnapShare?.[position] || [];
+  const exclusive = ["QB", "K", "P"].includes(position);
+  const options = [first, second].map(select => {
+    const player = room.find(row => row.id === select.value);
+    const snapshot = shares.find(row => row.playerId === player.id);
+    return { player, status: depthStatus(player, snapshot), share: exclusive ? null : snapshot?.snapShare };
+  });
+  const dashboard = state.dashboard;
+  lineupBrief = buildLineupBrief({ year: dashboard.currentYear, week: dashboard.currentWeek,
+    team: document.getElementById("depthTeamSelect").selectedOptions[0]?.textContent || "", position, options });
+  const row = (label, value) => `<tr><th scope="row">${escapeHtml(label)}</th>${lineupBrief.options.map(option => `<td>${escapeHtml(value(option) ?? "–")}</td>`).join("")}</tr>`;
+  const headings = lineupBrief.options.map(option => `<th scope="col"><button type="button" class="link-btn" data-player-id="${escapeHtml(option.id)}">${escapeHtml(option.name)}</button></th>`);
+  output.innerHTML = `<table aria-label="Player comparison"><thead><tr><td></td>${headings.join("")}</tr></thead><tbody>
+    ${row("Availability", option => option.status)}
+    ${row("Cap hit", option => option.capHit == null ? null : fmtMoney(option.capHit))}
+    ${exclusive ? "" : row("Saved snap share", option => formatDepthSharePercent(option.snapShare))}
+    ${lineupBrief.ratingLabels.map((label, index) => row(label, option => option.grades[index])).join("")}
+    </tbody></table>`;
+}
+
 export function renderDepthBoard() {
   const position = document.getElementById("depthPositionSelect")?.value;
   const exclusiveRole = ["QB", "K", "P"].includes(position);
@@ -139,6 +181,14 @@ export function renderDepthBoard() {
   const resolvedShares = resolveDepthShareValues(ids, defaults, manualShares);
   const table = document.getElementById("depthTable");
   if (!table) return;
+  const canEdit = canEditDepthChart();
+  for (const id of ["depthBestLineupBtn", "saveDepthBtn"]) document.getElementById(id).hidden = !canEdit;
+  if (!canEdit || !ids.length) document.getElementById("depthUndoBtn").hidden = true;
+  const ready = ids.filter(id => !depthStatus(rosterById.get(id), shareRowById.get(id)).out);
+  const firstReady = rosterById.get(ready[0])?.name || shareRowById.get(ready[0])?.player;
+  const access = canEdit ? "Changes save automatically." : "Viewing another club’s lineup.";
+  document.getElementById("depthRoomSummary").textContent = `${firstReady ? `${firstReady} leads available ${position} players. ` : "No eligible player is listed. "}${ready.length} of ${ids.length} available. ${access}`;
+  renderDepthComparison();
   if (!ids.length) {
     table.innerHTML = "<tr><td>No players loaded for this position</td></tr>";
     document.getElementById("depthStatusText").textContent = "No players loaded for this position";
@@ -166,10 +216,10 @@ export function renderDepthBoard() {
   <tr data-depth-row="${id}" class="${status.out ? "depth-row--out" : ""}">
   <td class="depth-grip-cell">
   <div class="depth-action-group">
-  <button type="button" class="depth-grip" data-depth-grip="${id}" aria-label="Move ${escapeHtml(name)}. Drag, or press the up and down arrow keys." title="Drag to reorder">⠿</button>
+  <button type="button" class="depth-grip" data-depth-grip="${id}" aria-label="Move ${escapeHtml(name)}. Drag, or press the up and down arrow keys." title="Drag to reorder" ${canEdit ? "" : "disabled"}>⠿</button>
   <span class="depth-steps">
-  <button type="button" class="depth-step" data-depth-move="up" data-depth-player-id="${id}" aria-label="Move ${escapeHtml(name)} up" ${index === 0 ? "disabled" : ""}>▲</button>
-  <button type="button" class="depth-step" data-depth-move="down" data-depth-player-id="${id}" aria-label="Move ${escapeHtml(name)} down" ${index === ids.length - 1 ? "disabled" : ""}>▼</button>
+  <button type="button" class="depth-step" data-depth-move="up" data-depth-player-id="${id}" aria-label="Move ${escapeHtml(name)} up" ${!canEdit || index === 0 ? "disabled" : ""}>▲</button>
+  <button type="button" class="depth-step" data-depth-move="down" data-depth-player-id="${id}" aria-label="Move ${escapeHtml(name)} down" ${!canEdit || index === ids.length - 1 ? "disabled" : ""}>▼</button>
   </span>
   </div>
   </td>
@@ -187,21 +237,23 @@ export function renderDepthBoard() {
   <td data-label="Snap share">
   <div class="depth-share-cell">
   <input class="depth-share-input" type="number" min="0" max="100" step="1" aria-label="Snap share for ${escapeHtml(name)}"
-  value="${escapeHtml(Math.round(effectiveShare * 100))}" data-depth-share-input="${id}" ${exclusiveRole ? "disabled" : ""} />
+  value="${escapeHtml(Math.round(effectiveShare * 100))}" data-depth-share-input="${id}" ${exclusiveRole || !canEdit ? "disabled" : ""} />
   <span class="small">%</span>
-  <button data-depth-share-reset="${id}" title="Use the automatic share (${escapeHtml(formatDepthSharePercent(defaultShare))})" ${exclusiveRole || !Number.isFinite(manualShare) ? "disabled" : ""}>Auto</button>
+  <button data-depth-share-reset="${id}" title="Use the automatic share (${escapeHtml(formatDepthSharePercent(defaultShare))})" ${exclusiveRole || !canEdit || !Number.isFinite(manualShare) ? "disabled" : ""}>Auto</button>
   </div>
   </td>
   </tr>`;
   })
   .join("")}
   `;
+  if (table.closest(".tab-panel.active")) import("./rosterPortraits.js").then(({ mountRosterPortraits }) => mountRosterPortraits(table, state.depthRoster)).catch(() => {});
   // A reload after saving re-renders on a later tick (the chart is loaded on
   // demand), so the save confirmation is handed to the render that follows it.
-  document.getElementById("depthStatusText").textContent = statusAfterReload || (exclusiveRole
+  const savedStatus = statusAfterReload?.key === state.depthLoadedKey ? statusAfterReload.text : null;
+  document.getElementById("depthStatusText").textContent = savedStatus || (exclusiveRole
     ? `The healthy ${position}1 plays every snap. The next ready player steps in if he is hurt.`
     : `Drag a row to reorder. Snap shares set themselves from the order unless you type one.`);
-  statusAfterReload = null;
+  if (savedStatus) statusAfterReload = null;
 }
 
 let statusAfterReload = null;
@@ -213,6 +265,15 @@ function depthSelection() {
   };
 }
 
+function selectionKey({ teamId, position }) {
+  return `${teamId}:${position}`;
+}
+
+function canEditDepthChart() {
+  const selection = depthSelection();
+  return selection.teamId === state.dashboard?.controlledTeamId && selectionKey(selection) === state.depthLoadedKey;
+}
+
 function setDepthStatus(text) {
   const status = document.getElementById("depthStatusText");
   if (status) status.textContent = text;
@@ -221,11 +282,13 @@ function setDepthStatus(text) {
 // Snap shares typed since the last save started. A reload replaces the chart
 // from the saved league, so anything typed while one is in flight is put back
 // afterwards instead of being lost.
-const pendingShares = new Map();
+const pendingSharesByRoom = new Map();
 
-function restorePendingShares() {
-  if (!pendingShares.size) return false;
-  const { position } = depthSelection();
+function restorePendingShares(selection) {
+  const { teamId, position } = depthSelection();
+  if (teamId !== selection.teamId || position !== selection.position || !canEditDepthChart()) return false;
+  const pendingShares = pendingSharesByRoom.get(selectionKey(selection));
+  if (!pendingShares?.size) return false;
   for (const [playerId, value] of pendingShares) updateDepthShare(position, playerId, value);
   renderDepthBoard();
   queueDepthAutosave();
@@ -234,14 +297,17 @@ function restorePendingShares() {
 
 function postDepthChart({ teamId, position }) {
   // Everything typed so far is in this payload.
-  pendingShares.clear();
+  const key = selectionKey({ teamId, position });
+  if (state.depthLoadedKey !== key) return Promise.reject(new Error("This position is still loading. Try again when its players appear."));
+  pendingSharesByRoom.delete(key);
+  const playerIds = [...state.depthOrder];
   return api("/api/depth-chart", {
     method: "POST",
     body: {
       teamId,
       position,
-      playerIds: state.depthOrder,
-      snapShares: state.depthOrder.reduce((acc, playerId) => {
+      playerIds,
+      snapShares: playerIds.reduce((acc, playerId) => {
         const manualShare = state.depthManualShares?.[position]?.[playerId];
         if (Number.isFinite(manualShare)) acc[playerId] = manualShare;
         return acc;
@@ -257,14 +323,18 @@ function notifySaved() {
   document.getElementById("depthTable")?.dispatchEvent(new CustomEvent("depth-saved"));
 }
 
-/** The explicit Save button: works for any club the player may edit. */
+/** The explicit Save button retries or commits the controlled club's order. */
 export async function saveDepthBoard() {
+  if (!canEditDepthChart()) return;
+  const selection = depthSelection();
   clearTimeout(autosaveTimer);
   queuedSelection = null;
   autosaveRun += 1;
-  await postDepthChart(depthSelection());
+  await postDepthChart(selection);
+  const current = depthSelection();
+  if (current.teamId !== selection.teamId || current.position !== selection.position) return;
   await loadDepthChart();
-  restorePendingShares();
+  restorePendingShares(selection);
   notifySaved();
 }
 
@@ -289,7 +359,7 @@ function flushDepthAutosave() {
 
 function queueDepthAutosave() {
   const selection = depthSelection();
-  if (selection.teamId !== state.dashboard?.controlledTeamId) return;
+  if (!canEditDepthChart()) return;
   clearTimeout(autosaveTimer);
   const run = ++autosaveRun;
   queuedSelection = selection;
@@ -305,9 +375,9 @@ function queueDepthAutosave() {
         notifySaved();
         return;
       }
-      statusAfterReload = "Depth chart saved.";
+      statusAfterReload = { key: selectionKey(selection), text: "Depth chart saved." };
       await loadDepthChart();
-      restorePendingShares();
+      restorePendingShares(selection);
       notifySaved();
     } catch (error) {
       setDepthStatus(`Depth chart not saved: ${formatActionError(error)}`);
@@ -327,6 +397,7 @@ function moveWithinList(ids, id, delta) {
 }
 
 function applyDepthOrder(ids, { focusId = null, announce = null } = {}) {
+  if (!canEditDepthChart()) return;
   const table = document.getElementById("depthTable");
   const undo = document.getElementById("depthUndoBtn");
   if (ids.join("|") === state.depthOrder.join("|")) {
@@ -335,6 +406,7 @@ function applyDepthOrder(ids, { focusId = null, announce = null } = {}) {
   }
   state.depthUndoOrder = [...state.depthOrder];
   state.depthOrder = ids;
+  state.depthEditEpoch = (state.depthEditEpoch || 0) + 1;
   renderDepthBoard();
   if (undo) undo.hidden = false;
   if (focusId) table?.querySelector(`[data-depth-grip="${CSS.escape(focusId)}"]`)?.focus({ preventScroll: true });
@@ -356,12 +428,44 @@ function stepDepthPlayer(playerId, delta) {
 function bindDepthBoard(table) {
   if (table.dataset.depthBoard) return;
   table.dataset.depthBoard = "ready";
+  const preview = document.getElementById("depthSuggestion");
+  const suggest = document.getElementById("depthBestLineupBtn");
+  let suggestion = null;
+  function closeSuggestion() {
+    suggestion = null;
+    preview.hidden = true;
+  }
   // Capture phase, so the pending save is sent before the handlers that load
   // the next chart run. The selects have already changed value by then, which
   // is why the queued save remembers its own club and position.
   for (const [id, type] of [["depthTeamSelect", "change"], ["depthPositionSelect", "change"], ["loadDepthBtn", "click"]]) {
-    document.getElementById(id)?.addEventListener(type, flushDepthAutosave, true);
+    document.getElementById(id)?.addEventListener(type, () => {
+      closeSuggestion();
+      if (type === "change") state.depthUndoOrder = null;
+      if (type === "change") document.getElementById("depthUndoBtn").hidden = true;
+      flushDepthAutosave();
+    }, true);
   }
+  for (const id of ["depthCompareFirst", "depthCompareSecond"]) document.getElementById(id).addEventListener("change", renderDepthComparison);
+  document.getElementById("copyLineupBrief").addEventListener("click", async () => {
+    if (!lineupBrief || lineupBrief.options[0].id === lineupBrief.options[1].id) {
+      document.getElementById("lineupBriefStatus").textContent = "Choose two different players first.";
+      return;
+    }
+    const payload = JSON.stringify(lineupBrief);
+    const status = document.getElementById("lineupBriefStatus");
+    try {
+      await navigator.clipboard.writeText(payload);
+      status.textContent = "Copied the visible comparison. You choose whether to share it.";
+    } catch {
+      const text = document.getElementById("lineupBriefText");
+      document.getElementById("lineupBriefFallback").hidden = false;
+      text.value = payload;
+      text.focus();
+      text.select();
+      status.textContent = "Select and copy the brief above.";
+    }
+  });
   bindDepthReorder(table, {
     onReorder: (ids, movedId) => {
       applyDepthOrder(ids, { focusId: movedId });
@@ -377,6 +481,7 @@ function bindDepthBoard(table) {
     }
     const reset = event.target.closest("button[data-depth-share-reset]");
     if (!reset) return;
+    state.depthEditEpoch = (state.depthEditEpoch || 0) + 1;
     delete state.depthManualShares?.[depthSelection().position]?.[reset.dataset.depthShareReset];
     renderDepthBoard();
     queueDepthAutosave();
@@ -390,8 +495,12 @@ function bindDepthBoard(table) {
     // save stays remembered for flushing; only its timer and reload are held.
     clearTimeout(autosaveTimer);
     autosaveRun += 1;
-    pendingShares.set(input.dataset.depthShareInput, input.value);
-    updateDepthShare(depthSelection().position, input.dataset.depthShareInput, input.value);
+    state.depthEditEpoch = (state.depthEditEpoch || 0) + 1;
+    const selection = depthSelection();
+    const key = selectionKey(selection);
+    if (!pendingSharesByRoom.has(key)) pendingSharesByRoom.set(key, new Map());
+    pendingSharesByRoom.get(key).set(input.dataset.depthShareInput, input.value);
+    updateDepthShare(selection.position, input.dataset.depthShareInput, input.value);
   });
   table.addEventListener("change", (event) => {
     const input = event.target.closest("input[data-depth-share-input]");
@@ -400,17 +509,37 @@ function bindDepthBoard(table) {
     renderDepthBoard();
     queueDepthAutosave();
   });
-  document.getElementById("depthBestLineupBtn")?.addEventListener("click", () => {
+  suggest?.addEventListener("click", () => {
+    if (!canEditDepthChart()) return;
     const rows = new Map((state.depthSnapShare?.[depthSelection().position] || []).map((row) => [row.playerId, row]));
     const score = (playerId) => {
       const row = rows.get(playerId);
       return (row?.available === false ? -1000 : 0) + Number(row?.meritScore || 0);
     };
     // A stable sort keeps your order between players the staff grade equally.
-    applyDepthOrder([...state.depthOrder].sort((a, b) => score(b) - score(a)), {
-      announce: "Best lineup set: healthy players ordered by the staff's grade."
-    });
+    const order = [...state.depthOrder].sort((a, b) => score(b) - score(a));
+    suggestion = { order, previous: state.depthOrder.join("|") };
+    const players = new Map(state.depthRoster.map(row => [row.id, row]));
+    document.getElementById("depthSuggestionOrder").innerHTML = order.map(id => {
+      const row = rows.get(id);
+      const player = players.get(id);
+      return `<li>${escapeHtml(player?.name || row?.player || "Player")} · ${escapeHtml(depthStatus(player, row).text)}</li>`;
+    }).join("");
+    preview.hidden = false;
+    document.getElementById("depthApplySuggestion").focus();
   });
+  document.getElementById("depthApplySuggestion").addEventListener("click", () => {
+    const selected = suggestion;
+    closeSuggestion();
+    suggest.focus();
+    if (!selected || state.depthOrder.join("|") !== selected.previous) {
+      setDepthStatus("The chart changed. Request a new suggestion.");
+      return;
+    }
+    applyDepthOrder(selected.order, { announce: "Best lineup set: eligible players ordered by the staff’s grade." });
+    if (selected.order.join("|") === selected.previous) setDepthStatus("Your lineup already matches the staff’s suggestion.");
+  });
+  document.getElementById("depthCancelSuggestion").addEventListener("click", () => { closeSuggestion(); suggest.focus(); });
   document.getElementById("depthUndoBtn")?.addEventListener("click", (event) => {
     if (!state.depthUndoOrder) return;
     applyDepthOrder(state.depthUndoOrder, { announce: "Last change undone." });

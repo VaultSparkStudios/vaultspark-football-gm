@@ -61,8 +61,10 @@ let mountMovement;
 let playerMovementCleanup=null;
 let portraitRendererPromise;
 let frameStripRenderer;
+let evaluationRenderer;
+let playerProfileRequest = 0;
 async function ensurePortraitRenderer() {
-  portraitRendererPromise ||= Promise.all([import("./playerPortrait.js"), import("./playerFrameCard.js")]).then(([portrait, frame]) => { frameStripRenderer = frame.renderFrameStrip; physiqueSectionRenderer = frame.renderPlayerPhysique; return portrait; });
+  portraitRendererPromise ||= Promise.all([import("./playerPortrait.js"), import("./playerFrameCard.js")]).then(([portrait, frame]) => { frameStripRenderer = frame.renderFrameStrip; physiqueSectionRenderer = frame.renderPlayerPhysique; evaluationRenderer = frame.renderPlayerEvaluation; return portrait; });
   const module = await portraitRendererPromise;
   portraitRenderer = module.buildPlayerPortraitSvg;
   mountMovement = module.mountPlayerMovement;
@@ -78,8 +80,19 @@ export function renderFrameStrip(player) {
   return frameStripRenderer ? frameStripRenderer(player) : "";
 }
 
-function renderPlayerPhysique(player) {
-  return physiqueSectionRenderer ? physiqueSectionRenderer(player) : "";
+function bindPlayerPhysique(host, player) {
+  const details = host.querySelector(".player-physique");
+  if (!details) return;
+  details.addEventListener("toggle", () => {
+    if (!details.isConnected || !details.open || details.dataset.loaded) return;
+    const content = document.createElement("template");
+    content.innerHTML = physiqueSectionRenderer(player);
+    const full = content.content.firstElementChild;
+    full.firstElementChild.remove();
+    details.append(...full.childNodes);
+    details.dataset.loaded = "true";
+    playerMovementCleanup = mountMovement?.(details, { ...player, kitColor: TEAM_THEME_MAP[String(player.teamId || "").toUpperCase()]?.primary || null });
+  });
 }
 
 function renderPotentialRevision(revision) {
@@ -89,41 +102,17 @@ function renderPotentialRevision(revision) {
     <ul>${revision.reasons.map(reason => `<li>${escapeHtml(reason)}</li>`).join("")}</ul></div>`;
 }
 
-export function buildProfileLatestSeasonSummary(position, entry) {
-  if (!entry) return "No season production recorded yet.";
-  const stats = entry.stats || {};
-  const games = stats.games || 0;
-  if (position === "QB") {
-    return `${entry.year}: ${stats.passing?.yards || 0} pass yds, ${stats.passing?.td || 0} TD, ${stats.passing?.int || 0} INT in ${games} G.`;
-  }
-  if (position === "RB") {
-    return `${entry.year}: ${stats.rushing?.yards || 0} rush yds, ${stats.rushing?.td || 0} rush TD, ${stats.receiving?.yards || 0} rec yds in ${games} G.`;
-  }
-  if (position === "WR" || position === "TE") {
-    return `${entry.year}: ${stats.receiving?.rec || 0} rec, ${stats.receiving?.yards || 0} yds, ${stats.receiving?.td || 0} TD in ${games} G.`;
-  }
-  if (position === "OL") {
-    return `${entry.year}: ${stats.gamesStarted || 0} starts across ${games} games played.`;
-  }
-  if (position === "K" || position === "P") {
-    return `${entry.year}: ${stats.kicking?.fgm || 0}/${stats.kicking?.fga || 0} FG, ${stats.kicking?.xpm || 0}/${stats.kicking?.xpa || 0} XP, ${stats.punting?.in20 || 0} punts inside the 20.`;
-  }
-  return `${entry.year}: ${stats.defense?.tackles || 0} tackles, ${stats.defense?.sacks || 0} sacks, ${stats.defense?.int || 0} INT in ${games} G.`;
-}
-
 export function renderPlayerProfileHero(profile) {
   const player = profile.player || {};
   const outlook = profile.developmentOutlook || {};
   const careerSummary = buildProfileCareerRow(profile)?.[0] || {};
   const awardsCount = (profile.awardsHistory || []).length;
-  const latestSeason = (profile.timeline || []).slice().sort((a, b) => (b.year || 0) - (a.year || 0))[0] || null;
   const latestSeasonRow = buildProfileSeasonRows(profile).slice().sort((a, b) => (b.season || 0) - (a.season || 0))[0] || null;
   const latestAv = latestSeasonRow?.av ?? 0;
   const contract = player.contract || {};
   const contractLabel = contract.yearsRemaining
     ? `${fmtMoney(contract.salary || 0)} salary | ${contract.yearsRemaining} yrs left`
     : "No active long-term deal";
-  const latestSeasonSummary = buildProfileLatestSeasonSummary(player.position, latestSeason);
   const narrative = buildPlayerProfileNarrative(profile);
   const identity = player.profile?.identity;
   const identityFacts = identity ? [
@@ -131,29 +120,16 @@ export function renderPlayerProfileHero(profile) {
     identity.footballUpbringing ? `Football upbringing: ${identity.footballUpbringing}` : null,
     identity.heritage?.length ? `Family heritage: ${identity.heritage.join(" · ")}` : "Family heritage not disclosed"
   ].filter(Boolean) : [];
-  const rosterSlot = typeof player.rosterSlot === "string" && player.rosterSlot.trim() ? player.rosterSlot : null;
-  const rosterStatus = typeof player.status === "string" && player.status.trim() ? player.status : rosterSlot || "Unknown";
-  const badges = [
-    `${teamCode(player.teamId)} ${player.position}`,
-    `#${player.jerseyNumber ?? "--"}`,
-    `OVR ${player.overall ?? "-"}${player.overallIsEstimate ? " (scouted)" : ""}`,
-    `Potential ${player.potential ?? "-"}${player.isDraftProspect || (player.teamId && player.teamId !== state.dashboard?.controlledTeamId && player.status !== "retired") ? " (scouted)" : ""}`,
-    `${player.developmentTrait || "Steady"} Dev`,
-    player.isDraftProspect ? "Unsigned Prospect" : rosterSlot ? `${rosterSlot} Slot` : "Roster slot unknown"
-  ];
-
   return `
     <div class="player-hero">
       <div class="player-visuals"><div class="player-portrait-card">${buildPlayerPortraitSvg(player)}</div></div>
       <div class="player-overview">
         <div class="player-nameplate">
-          <div class="brand-kicker">Player Dossier</div>
-          <strong>${escapeHtml(player.name || "Player")}</strong>
-          <div>${escapeHtml(teamDisplayFromId(player.teamId) || player.teamName || player.teamId || "-")} | ${escapeHtml(player.position || "-")} | Experience ${escapeHtml(player.experience || 0)}</div>
+          <strong>${escapeHtml(player.playingStyle?.label || (player.isDraftProspect ? "Scouting report" : "Player evaluation"))}</strong>
+          <div class="small">${escapeHtml(narrative.availability)}</div>
+          <div class="small">${escapeHtml(contractLabel)}${contract.yearsRemaining ? ` · ${escapeHtml(fmtMoney(contract.capHit))} cap hit` : ""}</div>
         </div>
-        <div class="profile-badge-row">
-          ${badges.map((badge) => `<span class="profile-badge">${escapeHtml(badge)}</span>`).join("")}
-        </div>
+        ${evaluationRenderer?.(profile.evaluation) || ""}
         ${renderFrameStrip(player)}
         <div class="player-meta-grid">
           <div class="player-meta-card">
@@ -174,19 +150,9 @@ export function renderPlayerProfileHero(profile) {
             ${renderPotentialRevision(player.potentialRevision)}
           </div>
           <div class="player-meta-card">
-            <strong>Availability</strong>
-            <div>${escapeHtml(narrative.availability)}</div>
-            <div class="small">Status ${escapeHtml(rosterStatus)} | Morale ${escapeHtml(player.morale || "-")}</div>
-          </div>
-          <div class="player-meta-card">
             <strong>Career Resume</strong>
             <div>Seasons ${escapeHtml(profile.timeline?.length || 0)} | Awards ${escapeHtml(awardsCount)}</div>
             <div class="small">Career AV ${escapeHtml(careerSummary.av ?? 0)} | Latest AV ${escapeHtml(latestAv)}</div>
-          </div>
-          <div class="player-meta-card">
-            <strong>Latest Season</strong>
-            <div class="player-statline">${escapeHtml(latestSeasonSummary)}</div>
-            <div class="small">${escapeHtml(profile.seasonType === "playoffs" ? "Filtered to playoffs" : "Regular-season lens with career context below")}</div>
           </div>
         </div>
         <div class="player-story-grid">
@@ -225,7 +191,7 @@ export function renderPlayerProfileHero(profile) {
           Focus ratings: ${escapeHtml((outlook.focusRatings || []).map((rating) => toTitleCaseKey(rating)).join(", ") || "-")}
         </div>
       </div>
-      ${renderPlayerPhysique(player)}
+      <details id="playerPhysicalProfile" class="player-physique"><summary>Physical profile &amp; measurables</summary></details>
     </div>
   `;
 }
@@ -1197,7 +1163,8 @@ export function decoratePlayerColumnByIds(tableId, playerIds, playerColumnIndex 
 }
 
 export async function loadPlayerModal(playerId) {
-  state.activePlayerId = playerId;
+  const request = ++playerProfileRequest;
+  const newPlayer = state.activePlayerId !== playerId;
   const seasonType = normalizeSeasonType(document.getElementById("playerSeasonTypeFilter")?.value, selectedSeasonType());
   const [payload, { formatTransactionDetails }] = await Promise.all([
     api(`/api/player?playerId=${encodeURIComponent(playerId)}&seasonType=${encodeURIComponent(seasonType)}`),
@@ -1206,19 +1173,25 @@ export async function loadPlayerModal(playerId) {
   const profile = payload.profile;
   const player = profile.player;
   await ensurePortraitRenderer();
+  if (request !== playerProfileRequest) return false;
+  state.activePlayerId = playerId;
   document.getElementById("playerSeasonTypeFilter").value = profile.seasonType || seasonType;
 
   document.getElementById("playerModalTitle").textContent = `${player.name} (${player.position})`;
+  const team = player.isDraftProspect ? "Draft prospect" : player.status === "retired" ? "Retired" : player.teamId === "FA" || !player.teamId ? "Free agent" : teamDisplayFromId(player.teamId);
   document.getElementById("playerModalMeta").textContent =
-      `${teamCode(player.teamId)} | #${player.jerseyNumber ?? "--"} | OVR ${player.overall} | POT ${player.potential ?? "-"}${player.teamId && player.teamId !== state.dashboard?.controlledTeamId && player.status !== "retired" ? " (scouted)" : ""} | Age ${player.age} | ${formatHeight(player.heightInches)} ${player.weightLbs || "-"} lbs | Dev ${player.developmentTrait} | Injury ${player.injury?.type || "Healthy"}`;
+      `${team} · ${player.jerseyNumber == null ? "" : `#${player.jerseyNumber} · `}Age ${player.age} · OVR ${player.overall ?? "–"}${player.overallIsEstimate ? " (scouted)" : ""} · POT ${player.potential ?? "–"}${player.isDraftProspect || (player.teamId && player.teamId !== state.dashboard?.controlledTeamId && player.status !== "retired") ? " (scouted)" : ""}`;
   playerMovementCleanup?.();
-  document.getElementById("playerProfileSummary").innerHTML = renderPlayerProfileHero(profile);
-  playerMovementCleanup=mountMovement?.(document.getElementById("playerProfileSummary"), { ...profile.player, kitColor: TEAM_THEME_MAP[String(profile.player?.teamId || "").toUpperCase()]?.primary || null });
-  attachPlayerMentorshipBadge(player);
+  playerMovementCleanup = null;
+  const summary = document.getElementById("playerProfileSummary");
+  summary.innerHTML = renderPlayerProfileHero(profile);
+  bindPlayerPhysique(summary, player);
+  attachPlayerMentorshipBadge(player, request);
 
+  const keyRatings = new Map(profile.evaluation?.ratings.map((row, index) => [row.key, { ...row, index }]) || []);
   const ratingRows = Object.entries(player.ratings || {})
-    .sort((a, b) => a[0].localeCompare(b[0]))
-    .map(([rating, value]) => ({ rating: toTitleCaseKey(rating), value }));
+    .sort(([a], [b]) => (keyRatings.get(a)?.index ?? Infinity) - (keyRatings.get(b)?.index ?? Infinity) || a.localeCompare(b))
+    .map(([rating, value]) => ({ rating: keyRatings.get(rating)?.label || toTitleCaseKey(rating), value }));
   renderTable("playerRatingsTable", ratingRows);
 
   renderTable("playerContractTable", [
@@ -1251,14 +1224,17 @@ export async function loadPlayerModal(playerId) {
     }))
   );
 
-  document.getElementById("playerModal").classList.remove("hidden");
+  const modal = document.getElementById("playerModal");
+  modal.classList.remove("hidden");
+  if (newPlayer) modal.querySelector(".player-modal-card").scrollTop = 0;
+  return true;
 }
 
 // Mentorship badge on the player profile hero (S70): the built-but-unwired
 // buildMentorshipBadge affordance finally renders where players are inspected.
 let mentorshipBadgeCache = { authorityKey: null, pairs: [] };
 
-async function attachPlayerMentorshipBadge(player) {
+async function attachPlayerMentorshipBadge(player, request) {
   const host = document.getElementById("playerProfileSummary");
   if (!host || !player?.id) return;
   try {
@@ -1273,7 +1249,7 @@ async function attachPlayerMentorshipBadge(player) {
     const html = buildMentorshipBadge(player, mentorshipBadgeCache.pairs);
     if (!html) return;
     // The modal may already show a different player by the time the fetch lands.
-    if (!document.getElementById("playerModalTitle")?.textContent?.startsWith(player.name)) return;
+    if (request !== playerProfileRequest || state.activePlayerId !== player.id) return;
     if (host.querySelector(".mentorship-badge")) return;
     const wrapper = document.createElement("div");
     wrapper.innerHTML = html;
@@ -1284,6 +1260,7 @@ async function attachPlayerMentorshipBadge(player) {
 }
 
 export function closePlayerModal() {
+  playerProfileRequest++;
   playerMovementCleanup?.();playerMovementCleanup=null;
   state.activePlayerId = null;
   document.getElementById("playerModal").classList.add("hidden");

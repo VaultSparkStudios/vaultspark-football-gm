@@ -175,6 +175,18 @@ export function groupRatingsByCategory(position, ratings) {
   return groups;
 }
 
+export function visiblePositionRatings(position, ratings) {
+  if (!Object.values(ratings || {}).some(Number.isFinite)) return [];
+  return Object.keys(positionRatingWeights(position) || {}).flatMap((key) => {
+    const recorded = Number.isFinite(ratings?.[key]);
+    const bucket = DEPTH_BUCKETS[key];
+    const source = bucket?.[0] === "qb" ? "throwAccuracy" : "coverage";
+    if (!recorded && (!bucket || !Number.isFinite(ratings?.[source]))) return [];
+    const value = readRating(ratings, key);
+    return value == null ? [] : [{ key, label: abilityLabel(key, position), value, derived: !recorded }];
+  });
+}
+
 /** One compact summary object, the shape every player list attaches. */
 export function playerAttributeSummary(position, ratings) {
   return {

@@ -30,6 +30,7 @@ async function openDepthChart(page, position) {
   await page.selectOption("#depthPositionSelect", position);
   await page.click("#loadDepthBtn");
   await expect(page.locator("#depthTable tr[data-depth-row]").first()).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator("#statusChip")).toHaveText("Ready");
 }
 
 const names = (page) => page.locator("#depthTable tr[data-depth-row] [data-depth-player-name] .link-btn").allTextContents();
@@ -120,6 +121,9 @@ test("Best Lineup puts unavailable players last and the highest-graded healthy p
   await dragRow(page, 0, 3);
   await expect.poll(async () => (await names(page))[0]).not.toBe(before[0]);
   await page.click("#depthBestLineupBtn");
+  await expect(page.locator("#depthSuggestion")).toBeVisible();
+  expect((await names(page))[0]).not.toBe(before[0]);
+  await page.click("#depthApplySuggestion");
   await expect(page.locator("#depthStatusText")).toContainText("Best lineup set");
   await expect.poll(async () => (await names(page))[0]).toBe(before[0]);
 });

@@ -1,3 +1,6 @@
+Overall status: S145 candidate work is in local verification. The public lifecycle is early access. Current hosted baseline is 3e58806c. The new candidate requires exact CI, artifact verification on independent staging, and production readback. Production restricted-role application, mailbox delivery and reply, a named support operator, blinded recognition and paired playtesting, and beta or launch approval remain open.
+Last reviewed: 2026-12-14
+
 Overall status: S144 accepted eight selected outcomes. Staging, production Pages and the Community API match 3e58806c. Four acceptance items remain open and public launch remains on hold.
 Last reviewed: 2026-12-12
 

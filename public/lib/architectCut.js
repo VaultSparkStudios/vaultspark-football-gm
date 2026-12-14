@@ -42,14 +42,14 @@ function tradeCandidate(entry, seasonYear, teamId, pickOutcomes) {
     ? fromA : fromB;
   const incoming = entry.teamA === teamId
     ? fromB : fromA;
-  const rival = entry.teamA === teamId ? entry.teamB : entry.teamA;
+  const rival = entry.teamA === teamId ? entry.teamBName || entry.teamB : entry.teamAName || entry.teamA;
   const isTrade = entry.type === "trade" || onClock;
   const action = decision?.action === "counter" ? "Opened a counter" : decision?.action === "decline" ? "Declined the offer" : "Accepted the offer";
   const observed = isTrade
     ? `Sent ${assetNames(outgoing).join(", ") || "no named assets"}; received ${assetNames(incoming).join(", ") || "no named assets"}.`
     : "No players or picks moved in this action.";
   const linkedPicks = [...outgoing, ...incoming].map(asset => pickOutcomes.get(asset.id)).filter(Boolean);
-  const lineage = linkedPicks.map(row => `${row.teamId} used pick ${row.pick} in ${row.year} on ${row.player}${row.position ? ` (${row.position})` : ""}.`);
+  const lineage = linkedPicks.map(row => `${row.teamName || row.teamId} used pick ${row.pick} in ${row.year} on ${row.player}${row.position ? ` (${row.position})` : ""}.`);
   return {
     id: decision?.offerId || entry.id || `trade-${seasonYear}-${entry.seq || 0}`,
     source: "trade",

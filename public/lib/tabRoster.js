@@ -65,7 +65,22 @@ export function setSelectedDesignationPlayer(playerId) {
 }
 
 export function renderRoster() {
-  const rows = state.roster.map((player) => ({
+  const ownClub = document.getElementById("rosterTeamSelect").value === state.dashboard?.controlledTeamId;
+  const focus = document.getElementById("rosterFocus");
+  const urgent = state.rosterWindow?.agingRooms?.[0];
+  focus.textContent = urgent ? `Roster outlook: find the next starter in ${urgent.toLowerCase()}.` : "Review players by position, then set their order in Depth Chart.";
+  document.getElementById("rosterPlayerActions").hidden = !ownClub;
+  const needle = document.getElementById("rosterPlayerSearch").value.trim().toLocaleLowerCase();
+  const availability = document.getElementById("rosterAvailabilityFilter").value;
+  const visible = state.roster.filter(player => {
+    if (!player.name.toLocaleLowerCase().includes(needle)) return false;
+    if (!availability) return true;
+    if (availability === "practice") return player.rosterSlot === "practice" || player.reserveStatus?.kind === "ps-injured";
+    const out = player.rosterSlot !== "active" || player.suspensionWeeks > 0 || injuryStatus(player.injury)?.state === "out" ||
+      Object.values(player.designations || {}).some(flag => flag === true);
+    return availability === "out" ? out : !out;
+  });
+  const rows = visible.map((player) => ({
     id: player.id,
     player: player.name,
     pos: player.pos,
@@ -92,15 +107,16 @@ export function renderRoster() {
   const tr = table.querySelectorAll("tr");
   for (let i = 1; i < tr.length; i += 1) {
     const player = rows[i - 1];
-    const source = state.roster[i - 1], pending = Boolean(source.standardElevation?.pending);
+    const source = visible[i - 1], pending = Boolean(source.standardElevation?.pending);
     const isSelected = player.id === state.selectedDesignationPlayerId;
     const id = escapeHtml(player.id);
     const move = (act, label) => `<button data-act="${act}" data-id="${id}" ${pending ? 'disabled' : ''} ${act === 'release' ? 'class="warn"' : ''}>${label}</button>`;
     const actions = [`<button data-designation-select="${id}">${isSelected ? 'Selected' : 'Select'}</button>`, move('release', 'Release')];
     if (source.rosterSlot === 'practice') actions.push(move('active', 'To Active'), move('elevate', pending ? 'Elevation pending' : 'Elevate for Game'));
-    tr[i].lastElementChild.innerHTML = actions.join(" ");
+    tr[i].lastElementChild.innerHTML = ownClub ? actions.join(" ") : "View only";
   }
   decoratePlayerColumnFromRows("rosterTable", rows, { idKeys: ["id"] });
+  if (table.closest(".tab-panel.active")) import("./rosterPortraits.js").then(({ mountRosterPortraits }) => mountRosterPortraits(table, visible)).catch(() => {});
 
   renderTable("rosterWindowTable", (state.rosterWindow?.groups || []).map((group) => ({
     room: group.room,

@@ -38,7 +38,7 @@
     },
     {
       "label": "Accounts",
-      "value": "None. No account and no install. Saves live in the browser, with optional export and GitHub Gist sync."
+      "value": "None. Your league saves in this browser. Move it with a one-time transfer code, a save file, or optional GitHub Gist sync."
     },
     {
       "label": "League",
@@ -88,7 +88,7 @@
       "title": "Thirty-one front offices that remember you",
       "teaser": "Every rival general manager has a way of valuing players and a memory of your last deal.",
       "description": "Every rival club is run by a general manager with an archetype. A win-now club accepts a wider price than a rebuilding one. A player at their real need carries a premium and a surplus position a discount, and the offer tells you which applied. Rivals remember the deals you have done together, including the ones they are still annoyed about, and they call on draft day to buy your pick.",
-      "index": true,
+      "index": false,
       "image": {
         "src": "./images/screens/trade.webp",
         "alt": "The trade desk with a player staged on each side, the fairness score, both clubs' cap change and the verdict on the deal"
@@ -111,7 +111,7 @@
       "title": "An owner you answer to",
       "teaser": "Facilities cost real money and upkeep, ticket prices meet a market, and the owner's patience runs out.",
       "description": "The Boardroom holds your owner, your facilities, your coaching staff and your franchise identity. Facilities are building projects paid from the owner's cash, and every wing you own costs upkeep each year. Ticket prices answer to a market that punishes greed. You hire from a coaching market whose staff age and move on. The owner's patience is shown as a meter, and it can run out.",
-      "index": true,
+      "index": false,
       "image": {
         "src": "./images/screens/boardroom.webp",
         "alt": "The Boardroom: the owner's mandate and finances, ticket price and staff budget, and the head coach market"
@@ -147,7 +147,7 @@
       "title": "Set the plan, then watch it play out",
       "teaser": "A weekly tactical plan that changes how your team plays, and Sim-Watch replays of the key plays.",
       "description": "Before kickoff you choose the week's tactical focus, and it changes how your team plays. Sim-Watch replays a game's key plays as a broadcast, with play-by-play, a speed control and a final reel. The simulation runs in the background on browsers that support it, so the game stays responsive while a season simulates.",
-      "index": true,
+      "index": false,
       "image": {
         "src": "./images/screens/sim-watch.webp",
         "alt": "Sim-Watch replaying a finished game: the score, a field diagram, the speed control and the scoring plays in order"
@@ -158,7 +158,7 @@
       "title": "The league writes its own history",
       "teaser": "Awards, records, a Dynasty timeline and a Hall of Fame with an induction ceremony.",
       "description": "Season awards, league and franchise records, retired numbers, a Dynasty timeline, and a Hall of Fame with a ballot and an induction ceremony. Beat reporters, press conferences and League News remember what happened, so your franchise builds a history it can tell back to you.",
-      "index": true,
+      "index": false,
       "image": {
         "src": "./images/screens/history.webp",
         "alt": "The Dynasty screen after one season: the legacy ledger, the latest champion, the franchise records board and the season awards"
@@ -262,7 +262,7 @@
       "title": "A career, not a save file",
       "teaser": "Six GM legacy tiers, from Young Gun to Immortal, earned from results.",
       "description": "Your record follows you across every franchise in this browser through six legacy tiers, from Young Gun to Immortal. Tiers are earned only from results the game can verify you produced.",
-      "index": true,
+      "index": false,
       "image": {
         "src": "./images/screens/career.webp",
         "alt": "The GM Legacy card on the Desk after one season: legacy score, tier progress and what the market thinks of you"
@@ -284,7 +284,7 @@
       "title": "Saves that protect themselves",
       "teaser": "Local saves, rolling backups, a rewind ledger, exports and optional Gist sync.",
       "description": "Your league saves in this browser, with rolling automatic backups and rewind points for recent major decisions. You can export a save file at any time, or sync it to a GitHub Gist with a token you supply. That token is sent only to GitHub and is kept only for the current tab.",
-      "index": true,
+      "index": false,
       "image": {
         "src": "./images/screens/saves.webp",
         "alt": "The Rewind Timeline and Saves panels: snapshots, save slots, export and import, and optional GitHub Gist sync"

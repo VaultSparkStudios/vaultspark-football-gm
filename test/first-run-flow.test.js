@@ -65,7 +65,9 @@ test("the hero offers one team picker beside one primary start button", () => {
   assert.ok(hero.indexOf('id="heroTeamSelect"') < hero.indexOf('id="instantStartBtn"'), "the picker sits next to the start button");
   assert.equal((index.match(/id="heroTeamSelect"/g) || []).length, 1);
   assert.equal((hero.match(/id="instantStartBtn"/g) || []).length, 1, "still one start button for a new visitor");
-  assert.equal((hero.match(/class="btn-primary btn-lg"/g) || []).length, 2, "start, plus the Continue button shown instead of it");
+  assert.equal((hero.match(/class="btn-primary btn-lg"/g) || []).length, 3, "one primary button for each save state");
+  assert.match(setup, /resumeBtn\.hidden = hasActive \|\| !hasSaves/);
+  assert.match(setup, /continueBtn\.hidden = !hasActive/);
 
   assert.match(setup, /from "\.\/lib\/setupTeamChoice\.js"/);
   assert.match(setup, /hero\.innerHTML = teamOptionsHtml\(state\.teams, "Team: Surprise me"\)/, "the hero reuses the loaded club list");

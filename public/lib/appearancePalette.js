@@ -21,10 +21,13 @@ export function bodyClothStops(color) {
   return `<stop stop-color="${shade}"/><stop offset=".28" stop-color="${color}"/><stop offset=".56" stop-color="${highlight}"/><stop offset=".80" stop-color="${color}"/><stop offset="1" stop-color="${shade}"/>`;
 }
 export function appearanceSkinColor(a) {
-  const base=blendAppearanceColor('#f0ceb4','#593629',a.complexion);
+  const tone=clamp(Number(a.complexion)||0,0,1);
+  const base=a.sculpt==='broadcast-sculpt-v1'
+    ? tone<.5 ? blendAppearanceColor('#f2d4c0','#b07a55',tone*2) : blendAppearanceColor('#b07a55','#42271f',(tone-.5)*2)
+    : blendAppearanceColor('#f0ceb4','#593629',a.complexion);
   if(a.version!=='portrait-identity-v3')return base;
   const undertone=clamp(Number(a.skinUndertone)||0,-1,1);
-  return blendAppearanceColor(base,undertone<0?'#967894':'#bc704b',Math.abs(undertone)*.12);
+  return blendAppearanceColor(base,undertone<0?'#967894':'#bc704b',Math.abs(undertone)*(a.sculpt==='broadcast-sculpt-v1'?.17:.12));
 }
 export function appearanceHairColors(a,age) {
   const grayShare=clamp(((Number(age)||25)-(a.grayOnsetAge||38))/24,0,.65);

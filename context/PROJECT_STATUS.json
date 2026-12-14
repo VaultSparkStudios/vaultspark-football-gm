@@ -4,8 +4,8 @@
   "name": "Franchise Architect: Football",
   "status": "active",
   "health": "yellow",
-  "currentFocus": "S144 decision-led Football GM audit and technical release verified at 3e58806c.",
-  "nextMilestone": "Verify the restricted production database role, confirm the support mailbox and operator, and measure the paired Football GM trial before beta or launch approval.",
+  "currentFocus": "S145 player dossier, roster, lineup and setup candidate in verification.",
+  "nextMilestone": "Verify exact hosted source, then complete outstanding scoped role, support and human readiness checks.",
   "blockers": [
     "Launch HOLD — email-delivery-unverified, founder-approval-unverified, lifecycle-authority-unverified."
   ],
@@ -22,8 +22,8 @@
     "protocol": "oidc-authorization-code-s256-pkce",
     "migrationPosture": "passport-v1-artifacts-removed; relying-party registration and end-to-end verification still required"
   },
-  "truthAuditStatus": "S144 technical release verified on independent staging, production Pages and the Community API.",
-  "truthAuditLastRun": "2026-12-12",
+  "truthAuditStatus": "Source results recorded. Hosted candidate and public-beta acceptance pending.",
+  "truthAuditLastRun": "2026-12-14",
   "ignisScore": 41796,
   "ignisGrade": "FORGE",
   "ignisLastComputed": "2026-12-12",
@@ -68,20 +68,20 @@
   "silRubricVersion": "3.0",
   "silMax": 1000,
   "silScoreLegacy500": null,
-  "silScore": 679,
+  "silScore": 682,
   "silCategoriesV3": {
     "devHealth": 89,
-    "creativeAlignment": 94,
+    "creativeAlignment": 95,
     "momentum": 92,
     "engagement": 76,
-    "processQuality": 76,
+    "processQuality": 77,
     "crossRepoCoherence": 60,
-    "securityPosture": 84,
+    "securityPosture": 85,
     "ecosystemIntegration": 24,
     "capitalEfficiency": 0,
     "automationCoverage": 84
   },
-  "currentSession": 144,
+  "currentSession": 145,
   "lastAgent": "codex",
   "sessionMode": "builder",
   "lastVerification": {
@@ -124,14 +124,14 @@
   },
   "silImpact": 0,
   "silImpactMax": 1000,
-  "silHealth": 679,
+  "silHealth": 682,
   "silHealthMax": 1000,
   "doctorScore": {
     "blockingFailing": 0,
     "total": 12,
     "failing": 0,
     "score": 100,
-    "date": "2026-12-12",
+    "date": "2026-12-14",
     "passing": 12,
     "warning": 0,
     "checks": [
@@ -194,7 +194,7 @@
   "runtimeUrl": "https://playfranchisearchitect.com/",
   "entropyScore": 0.177,
   "entropyLastComputed": "2026-12-12",
-  "lastSessionSummary": "S144 verified eight outcomes and deployed 3e58806c. Four acceptance items remain open.",
+  "lastSessionSummary": "S145 candidate work is in verification. Technical release and human beta checks remain open.",
   "testingSurfaces": [
     {
       "type": "local",
@@ -215,8 +215,8 @@
       "lastChecked": "2026-12-12"
     }
   ],
-  "lastSession": 144,
-  "silLastSession": 144,
+  "lastSession": 145,
+  "silLastSession": 145,
   "bootAmortization": {
     "ratio": 6.78,
     "verdict": "excellent",
@@ -479,10 +479,10 @@
   "session112Summary": "S112 completed ten audit items and five second-order outcomes. Correction source f8b640b3774390f0dc74692b7bc7f71e7563f1e9, artifact dc8f15e50f56f251a0d26b3075fdec6248c0dc4555d27a0796b440ad6f18191a: fresh six-shard suite 1702/1702, CI https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/36896631492 success (89 browser passes, 1 intentional skip), 222 reviewed images (147 fresh, 75 exact-byte inherited), staging 14/14, production 10/10 via https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/36903401555; Doctor 0 blocking and 1 warning. The October1 release note is verified on both origins. Public launch remains HOLD.",
   "sessionState": {
     "version": 1,
-    "durableSession": 144,
-    "currentFocus": "S144 decision-led Football GM audit and technical release verified at 3e58806c.",
-    "nextMilestone": "Verify the restricted production database role, confirm the support mailbox and operator, and measure the paired Football GM trial before beta or launch approval.",
-    "lastSessionSummary": "S144 verified eight outcomes and deployed 3e58806c. Four acceptance items remain open."
+    "durableSession": 145,
+    "currentFocus": "S145 player dossier, roster, lineup and setup candidate in verification.",
+    "nextMilestone": "Verify exact hosted source, then complete outstanding scoped role, support and human readiness checks.",
+    "lastSessionSummary": "S145 candidate work is in verification. Technical release and human beta checks remain open."
   },
   "partialCloseout": {
     "session": 117,

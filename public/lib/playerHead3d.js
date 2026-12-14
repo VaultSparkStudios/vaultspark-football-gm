@@ -24,7 +24,8 @@ export function hairControls3d(a={}){
 }
 
 export function faceControls3d(a={}){
- return{length:value(a,'faceLength',1,.92,1.09),eyeTilt:value(a,'eyeTilt',0,-2,2),crease:value(a,'eyelidCrease',.6,.2,1),
+ const sculpt=a.sculpt==='broadcast-sculpt-v1';
+ return{length:value(a,'faceLength',1,sculpt?.91:.92,sculpt?1.11:1.09),eyeTilt:value(a,'eyeTilt',0,-2,2),crease:value(a,'eyelidCrease',.6,.2,1),
   browWeight:value(a,'browWeight',1,.75,1.35),browArch:value(a,'browArch',1,.7,1.35),browAngle:value(a,'browAngle',0,-2,2),
   lipCurve:value(a,'lipCurve',0,-1,1),asymmetry:value(a,'facialAsymmetry',0,-1,1),
   chinProjection:value(a,'chinProjection',0,-.7,.7),foreheadSlope:value(a,'foreheadSlope',0,-.7,.7),
@@ -40,12 +41,13 @@ export function hairMaterial3d(a={},colors={},identitySeed){
 }
 
 export function headAnatomy3d(a={}){
+ const sculpt=a.sculpt==='broadcast-sculpt-v1';
  const face=faceControls3d(a),toY=y=>141+(y-141)*face.length;
- const g={width:59*value(a,'faceWidth',1,.88,1.10),jaw:47.5*value(a,'jawWidth',1,.8,1.16),
-  chin:31*value(a,'chinWidth',1,.8,1.2),chinY:241+(value(a,'chinLength',1,.85,1.12)-1)*22,
-  eyeOffset:26*value(a,'eyeSpacing',1,.88,1.10),eyeY:141,
+ const g={width:59*value(a,'faceWidth',1,sculpt?.83:.88,sculpt?1.16:1.10),jaw:47.5*value(a,'jawWidth',1,sculpt?.76:.8,sculpt?1.22:1.16),
+  chin:31*value(a,'chinWidth',1,sculpt?.77:.8,sculpt?1.23:1.2),chinY:241+(value(a,'chinLength',1,.85,1.12)-1)*22,
+  eyeOffset:26*value(a,'eyeSpacing',1,sculpt?.86:.88,sculpt?1.12:1.10),eyeY:141,
   noseY:180+(value(a,'noseLength',1)-1)*30,noseWidth:9*value(a,'noseWidth',1)*value(a,'nasalWingWidth',1,.75,1.25),
-  skullDepth:55*value(a,'headDepth',1,.85,1.15),brow:value(a,'browRidge',.5,0,1),mouthWidth:20*value(a,'lipWidth',1,.85,1.15)};
+  skullDepth:55*value(a,'headDepth',1,.85,1.15),brow:value(a,'browRidge',.5,0,1),mouthWidth:20*value(a,'lipWidth',1,sculpt?.83:.85,sculpt?1.17:1.15)};
  g.faceControls=face;g.crownY=toY(65);g.nominalChinY=g.chinY;g.nominalNoseY=g.noseY;
  if(a.fineFaceVersion==='fine-face-v1')g.roundedUpperCrown=true;
  g.stations=[[65,0],[82,g.width*(a.fineFaceVersion==='fine-face-v1'?.78:.65)],[108,g.width],[150,g.width*.99],[176,g.width*.94],[208,g.jaw],[231,g.chin],[g.chinY,0]].map(([y,w])=>[toY(y),w]);

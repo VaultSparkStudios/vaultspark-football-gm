@@ -198,8 +198,21 @@ function renderHeroDecade(claims) {
   ].join("\n");
 }
 
+function renderSampleFranchise({ showcase }) {
+  const cards = ["dynasty", "passing", "latest-title"].map(id => showcase?.cards?.find(card => card.id === id));
+  if (showcase?.kind !== "simulation" || cards.some(card => !card)) return "";
+  return `<details class="site-section" id="sample-franchise">
+  <summary>Explore a franchise</summary>
+  <h2>One league across ${escapeHtml(showcase.seasons)} seasons</h2>
+  <p>The game simulated this fictional league from ${escapeHtml(showcase.startYear)} to ${escapeHtml(showcase.endYear)} using one starting league code. This example opens without touching your saves.</p>
+  <dl class="site-facts">${cards.map(card => `<div class="site-fact"><dt>${escapeHtml(card.label)}</dt><dd><strong>${escapeHtml(card.value)}</strong> · ${escapeHtml(card.detail)}</dd></div>`).join("\n")}</dl>
+  <div class="site-actions"><a class="btn-primary" href="./index.html">Start your own franchise</a> <a class="btn-secondary" href="./challenges.html#deadline-practice">Practice one decision</a></div>
+</details>`;
+}
+
 export const CLAIM_BLOCKS = Object.freeze({
   "hero-decade": renderHeroDecade,
+  "sample-franchise": renderSampleFranchise,
   "features-cards": renderFeatureCards,
   "feature-tour": renderFeatureTour,
   facts: renderFacts,

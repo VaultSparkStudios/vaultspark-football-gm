@@ -23,7 +23,7 @@ export async function handleRosterRoutes(req, res, url, ctx) {
     const minOverall = toInt(url.searchParams.get("minOverall"));
     const minAge = toInt(url.searchParams.get("minAge"));
     const maxAge = toInt(url.searchParams.get("maxAge"));
-    let roster = ctx.session.getRoster(teamId);
+    let roster = ctx.session.getRoster(teamId, { evaluation: url.searchParams.get("evaluation") === "1", portraits: url.searchParams.get("portraits") === "1" });
     if (position) roster = roster.filter((row) => row.pos === position);
     if (minOverall != null) roster = roster.filter((row) => (row.overall || 0) >= minOverall);
     if (minAge != null) roster = roster.filter((row) => (row.age || 0) >= minAge);
@@ -187,6 +187,7 @@ export async function handleRosterRoutes(req, res, url, ctx) {
       teamId: String(body.teamId).toUpperCase(),
       position: String(body.position).toUpperCase(),
       playerIds: body.playerIds.map((id) => String(id)),
+      recordDecision: true,
       snapShares:
         body.snapShares && typeof body.snapShares === "object" && !Array.isArray(body.snapShares)
           ? Object.fromEntries(

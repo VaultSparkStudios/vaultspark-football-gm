@@ -4,6 +4,7 @@ import { decoratePlayerColumnFromRows, escapeHtml, renderPulseChips, renderTable
 import { hallOfFameCeremonyButton, openHallOfFameCeremony } from "./hallOfFameCeremony.js";
 import { orientWinnerFirst } from "./scoreline.js";
 import { dashboardAuthorityKey } from "./franchiseScope.js";
+import { formatTeamRecord, normalizeTeamRecord } from "./teamRecord.js";
 
 let archiveRequest = 0;
 
@@ -38,6 +39,8 @@ export async function renderDecisionArchive() {
       dashboard: { ...dashboard, architectLedger: payload.architectLedger, draftHistory: payload.draftHistory },
       transactions: payload.transactions,
       pickOutcomes: payload.pickOutcomes,
+      lineups: payload.lineups,
+      coaching: payload.coaching,
       selectedYear: payload.year,
       availableYears: payload.years
     });
@@ -555,11 +558,16 @@ export function renderTeamHistorySpotlight(history = null) {
   const settings = state.leagueSettings || state.dashboard?.settings || {};
   if (spotlight) {
     const seasons = history?.seasons || [];
-    const bestSeason = seasons.slice().sort((a, b) => (b.w || 0) - (a.w || 0) || (b.pf || 0) - (a.pf || 0))[0] || null;
+    const bestSeason = seasons.map(row => ({ row, record: normalizeTeamRecord(row) }))
+      .sort((a, b) => b.record.wins - a.record.wins || (b.row.pf || 0) - (a.row.pf || 0))[0]?.row || null;
+    const identity = history?.identity;
+    const division = [identity?.conference, identity?.division].filter(Boolean).join(" ");
+    const summary = [division, bestSeason ? `Best recorded season ${bestSeason.year} (${formatTeamRecord(bestSeason)})`
+      : history ? "Season records appear after the first completed season." : "Choose a club to see its record."].filter(Boolean).join(" · ");
     spotlight.innerHTML = `
       <div class="history-spotlight-mark">
         <div class="history-spotlight-label">${escapeHtml(history?.teamName || "Franchise Legacy")}</div>
-        <div class="history-spotlight-meta">${escapeHtml(bestSeason ? `Best recorded season: ${bestSeason.year} (${bestSeason.w}-${bestSeason.l}${bestSeason.t ? `-${bestSeason.t}` : ""})` : "Load a team to review titles, retired numbers, and historical seasons.")}</div>
+        <div class="history-spotlight-meta">${escapeHtml(summary)}</div>
       </div>
       <div class="history-spotlight-grid">
         <div class="history-spotlight-card">

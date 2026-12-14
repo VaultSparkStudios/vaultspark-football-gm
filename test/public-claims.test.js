@@ -184,7 +184,7 @@ test("the landing page keeps the shared header, the theme toggle once, and hooks
   // Order: hero, features, quick start, then the community pulse below the fold.
   const order = ["instantStartBtn", 'id="why"', 'id="quick-start"', "data-community-pulse"].map((marker) => index.indexOf(marker));
   assert.deepEqual([...order].sort((a, b) => a - b), order, "hero → features → quick start → community pulse");
-  assert.equal((index.match(/class="btn-primary btn-lg"/g) || []).length, 2, "one primary start (plus the continue variant shown instead of it)");
+  assert.equal((index.match(/class="btn-primary btn-lg"/g) || []).length, 3, "one primary variant for each save state");
 });
 
 test("release notes get stable anchors and an RSS feed generated from the same parse", () => {

@@ -72,3 +72,8 @@ The front office, Decision Archive and Co-GM use the same league facts. Frozen s
 ---
 
 Older entries are retained verbatim in `context/archive/DECISIONS.archive.md`. Nothing is summarised or removed on the way; the live file holds the working set only (newest 10 entries), so a reader does not pay for the whole project's history to learn what is true this week.
+
+
+## 2026-12-14 — Session 145 — Put observed football evidence before player details
+
+Each position shows its own evaluation. Keep an on-demand full-body view for players examining physical traits. Saved appearance versions preserve prior careers. Lineup Practice uses versioned fixed scenarios. Club Chronicle preserves the newest pregame order and recorded usage in a compact receipt before the rolling box score is pruned. Publish lineup-specific facts voluntarily and leave decisions with the human GM.

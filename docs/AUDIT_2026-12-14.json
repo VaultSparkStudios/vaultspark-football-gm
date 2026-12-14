@@ -1,0 +1,1134 @@
+{
+  "date": "2026-12-14",
+  "session": 145,
+  "project": {
+    "slug": "franchise-architect-football",
+    "type": "game",
+    "name": "Franchise Architect: Football"
+  },
+  "displayName": "Franchise Architect: Football player, team and beta audit",
+  "profile": {
+    "type": "game",
+    "audience": "public-unlaunched",
+    "rubric": "Browser franchise game and stage-directed beta readiness",
+    "staging": "Independent hosted staging responded",
+    "source": "Studio registry, project status, browser render and live source"
+  },
+  "lifecycleFocus": {
+    "stage": "FB",
+    "recordedStage": "FB",
+    "display": "FORGE · BETA",
+    "audience": "public-unlaunched",
+    "health": "yellow",
+    "releaseTarget": null,
+    "mode": "public-beta-hardening",
+    "readiness": true,
+    "areas": [
+      "core journeys and product correctness",
+      "onboarding and identity/access",
+      "accessibility, mobile parity and every supported theme",
+      "performance and capacity",
+      "security, privacy, data integrity and abuse controls",
+      "backup, recovery and rollback",
+      "email and notifications where used",
+      "observability and actionable analytics",
+      "feedback, support and issue triage",
+      "branding, legal, contact and rights/provenance",
+      "human and agent access where applicable",
+      "staging, release evidence and truthful beta/release communication"
+    ],
+    "stageConflict": null,
+    "statusSource": "project-status",
+    "stageSource": "project-status"
+  },
+  "readinessAssessment": [
+    {
+      "area": "core journeys and product correctness",
+      "status": "partial",
+      "evidence": "Fresh local guest league opened and all 14 workspaces, depth and six player dossiers rendered. Stable continuity across the full season and failure states is candidate work.",
+      "nextAcceptanceCheck": "Run week one through first-offseason scripted and human sessions.",
+      "owner": "Product",
+      "observedAt": "2026-12-14T07:15:10.440Z",
+      "sourceRevision": "1be3748c71f81041080d80fb2508369ee870582f"
+    },
+    {
+      "area": "onboarding and identity/access",
+      "status": "partial",
+      "evidence": "Hosted login and account routes returned 404. Local guest start, first call and named Resume rendered. The project Privacy and About pages describe guest play.",
+      "nextAcceptanceCheck": "Exercise fresh, returning, unavailable storage and transfer paths. Resolve the scope of the studio identity finding against guest play.",
+      "owner": "Product",
+      "observedAt": "2026-12-14T07:15:10.440Z",
+      "sourceRevision": "1be3748c71f81041080d80fb2508369ee870582f"
+    },
+    {
+      "area": "accessibility, mobile parity and every supported theme",
+      "status": "partial",
+      "evidence": "Public pages rendered at 1440 and 390 pixels and sampled views were visually inspected. The phone lineup header and controls put the first player below the initial viewport.",
+      "nextAcceptanceCheck": "Verify keyboard, screen reader, touch, zoom, both themes and all touched states.",
+      "owner": "Design",
+      "observedAt": "2026-12-14T07:15:10.440Z",
+      "sourceRevision": "1be3748c71f81041080d80fb2508369ee870582f"
+    },
+    {
+      "area": "performance and capacity",
+      "status": "partial",
+      "evidence": "Current boot budget passed at 647592 of 730000 bytes and 52 of 58 modules. Representative device timing and current field performance remain unmeasured.",
+      "nextAcceptanceCheck": "Measure cold start, dossier paint, roster navigation, week simulation and long-career resume.",
+      "owner": "Client",
+      "observedAt": "2026-12-14T07:15:10.440Z",
+      "sourceRevision": "1be3748c71f81041080d80fb2508369ee870582f"
+    },
+    {
+      "area": "security, privacy, data integrity and abuse controls",
+      "status": "partial",
+      "evidence": "The prior release rehearsed a restricted database role and tested atomic transfer. Production role readback remains open. Current docs promise local play and optional services.",
+      "nextAcceptanceCheck": "Verify the intended role and production service health after scoped authorization. Revalidate supported writes and abuse controls with owned fixtures.",
+      "owner": "Community service maintainer",
+      "observedAt": "2026-12-14T07:15:10.440Z",
+      "sourceRevision": "1be3748c71f81041080d80fb2508369ee870582f"
+    },
+    {
+      "area": "backup, recovery and rollback",
+      "status": "partial",
+      "evidence": "Named local resume returned in the fresh browser session. The previous release has isolated staging rollback and older-save evidence.",
+      "nextAcceptanceCheck": "Rehearse interrupted commit, save recovery, one-time transfer and rollback on the candidate.",
+      "owner": "Client and release",
+      "observedAt": "2026-12-14T07:15:10.440Z",
+      "sourceRevision": "1be3748c71f81041080d80fb2508369ee870582f"
+    },
+    {
+      "area": "email and notifications where used",
+      "status": "partial",
+      "evidence": "Public Contact explicitly says delivery is still being verified. Transactional email for guest play is inapplicable.",
+      "nextAcceptanceCheck": "Prove project inbox delivery and reply identity.",
+      "owner": "Support",
+      "observedAt": "2026-12-14T07:15:10.440Z",
+      "sourceRevision": "1be3748c71f81041080d80fb2508369ee870582f"
+    },
+    {
+      "area": "observability and actionable analytics",
+      "status": "partial",
+      "evidence": "Stats and community methodology rendered. The inventory suppressed external requests, exercising its timeout. First-steps counters are documented and paired observations remain open.",
+      "nextAcceptanceCheck": "Verify live readback separately and capture bounded cohort timing, failure and opt-in outcomes.",
+      "owner": "Community and playtest",
+      "observedAt": "2026-12-14T07:15:10.440Z",
+      "sourceRevision": "1be3748c71f81041080d80fb2508369ee870582f"
+    },
+    {
+      "area": "feedback, support and issue triage",
+      "status": "partial",
+      "evidence": "Contact, Help and contextual in-game feedback affordances are present. Live disposition by an operator remains unverified.",
+      "nextAcceptanceCheck": "Exercise reply, owner assignment and triage using an authorized beta test.",
+      "owner": "Support",
+      "observedAt": "2026-12-14T07:15:10.440Z",
+      "sourceRevision": "1be3748c71f81041080d80fb2508369ee870582f"
+    },
+    {
+      "area": "branding, legal, contact and rights/provenance",
+      "status": "partial",
+      "evidence": "Public legal, brand, Contact and media rendered. About account facts omit the offered device-transfer path.",
+      "nextAcceptanceCheck": "Verify claims, precise permissions for sampled assets, canonical paths and contact.",
+      "owner": "Public site",
+      "observedAt": "2026-12-14T07:15:10.440Z",
+      "sourceRevision": "1be3748c71f81041080d80fb2508369ee870582f"
+    },
+    {
+      "area": "human and agent access where applicable",
+      "status": "partial",
+      "evidence": "Public agent discovery and LLM text returned 200. Local Co-GM export and proposal sources exist. New card scope and proposal parity are candidate work.",
+      "nextAcceptanceCheck": "Exercise compact briefing, offline review, redaction, keyboard navigation and role boundaries.",
+      "owner": "Product and client",
+      "observedAt": "2026-12-14T07:15:10.440Z",
+      "sourceRevision": "1be3748c71f81041080d80fb2508369ee870582f"
+    },
+    {
+      "area": "staging, release evidence and truthful beta/release communication",
+      "status": "partial",
+      "evidence": "Staging and production Pages plus Community API report source 3e58806c. Both Pages health files report launchReady false. Public text says early access and prepares for public beta.",
+      "nextAcceptanceCheck": "Prove next exact candidate and secure separate public-beta and stable approvals.",
+      "owner": "Release",
+      "observedAt": "2026-12-14T07:15:10.440Z",
+      "sourceRevision": "1be3748c71f81041080d80fb2508369ee870582f"
+    }
+  ],
+  "axes": {
+    "features-depth": 1.5,
+    "ui-ux-feedback": 5,
+    "gamification-immersion": 5,
+    "ai-intelligence": 1.5,
+    "security": 3,
+    "speed-organization-efficiency": 4,
+    "token-cost": 1,
+    "observability-honesty": 3,
+    "sil-debt": 1
+  },
+  "axisCoverage": {
+    "features-depth": {
+      "surviving": [
+        "recognizable-players",
+        "club-chronicle"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "verified-features-depth",
+          "premise": "Build a full-body renderer from scratch",
+          "reason": "Existing player frame and motion surfaces already render full body, front and side views. Improve discoverability and art only where tests demonstrate a gap.",
+          "evidence": "public/lib/playerFrameCard.js"
+        }
+      ]
+    },
+    "ui-ux-feedback": {
+      "surviving": [
+        "position-first-dossier",
+        "team-room-lineup",
+        "one-start-resume-flow"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "verified-ui-ux-feedback",
+          "premise": "Redesign the project login form",
+          "reason": "Live login and account routes returned 404, matching the intentionally guest-first Privacy and About contract. The public and in-game entry work belongs to resume and recovery.",
+          "evidence": "public/privacy.html"
+        }
+      ]
+    },
+    "gamification-immersion": {
+      "surviving": [
+        "position-room-practice",
+        "sample-franchise"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "verified-gamification-immersion",
+          "premise": "Introduce first-time tutorial and deadline replay as net new",
+          "reason": "Fresh browser rendered a first scouting call and public Challenges already links to Deadline Practice. Extend it with a different position-room decision.",
+          "evidence": "public/challenges.html"
+        }
+      ]
+    },
+    "ai-intelligence": {
+      "surviving": [
+        "shared-decision-intelligence"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "verified-ai-intelligence",
+          "premise": "Add a mandatory hosted model for Advisor and portraits",
+          "reason": "Current local briefing and deterministic portrait already run without paid inference. A mandatory service would widen the availability and data boundary.",
+          "evidence": "public/content/claims.json"
+        }
+      ]
+    },
+    "security": {
+      "surviving": [
+        "save-community-trust",
+        "beta-stable-admission"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "verified-security",
+          "premise": "Add another save transfer admission gate",
+          "reason": "Atomic admission and consent already shipped in Session 144. Remaining proof is current candidate recovery and observably scoped database access.",
+          "evidence": "context/LATEST_HANDOFF.md"
+        }
+      ]
+    },
+    "speed-organization-efficiency": {
+      "surviving": [
+        "fast-visual-workspaces"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "verified-speed-organization-efficiency",
+          "premise": "Rewrite the browser stack based on layout density",
+          "reason": "The boot check is green with no lazy leaks. The measured concern is information density and rendering/caching under future richer workloads.",
+          "evidence": "scripts/check-browser-boot-budget.mjs"
+        }
+      ]
+    },
+    "token-cost": {
+      "surviving": [
+        "compact-agent-packets"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "verified-token-cost",
+          "premise": "Optimize paid tokens in core play",
+          "reason": "The product claim and local implementation show no paid model requirement. Profile optional external context and prevent regressions in the zero-request path.",
+          "evidence": "public/lib/coGmBriefing.js"
+        }
+      ]
+    },
+    "observability-honesty": {
+      "surviving": [
+        "public-content-ownership",
+        "feedback-to-resolution"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "verified-observability-honesty",
+          "premise": "Treat the inventory stats timeout as a live outage",
+          "reason": "The audit browser intentionally suppressed external requests. The screenshot is failure-state proof.",
+          "evidence": "public/stats.html"
+        }
+      ]
+    },
+    "sil-debt": {
+      "surviving": [
+        "career-decision-archive"
+      ],
+      "rejectedOnVerify": [
+        {
+          "slug": "verified-sil-debt",
+          "premise": "Rebuild the entire career archive",
+          "reason": "Long careers and traced traded assets were delivered in the last session. Preserve those and fix club identity and cross-surface links.",
+          "evidence": "context/LATEST_HANDOFF.md"
+        }
+      ]
+    }
+  },
+  "items": [
+    {
+      "id": 1,
+      "rank": 1,
+      "slug": "save-community-trust",
+      "title": "Prove save and community-service trust",
+      "axis": "security",
+      "category": "security",
+      "tier": "🔥",
+      "effortHours": 16,
+      "impact": 10,
+      "innovation": 5,
+      "priority": 35.97,
+      "premise": "Consent and transfer recovery are implemented. The current handoff records an outstanding production role switch.",
+      "premises": [
+        {
+          "claim": "Consent and transfer recovery are implemented. The current handoff records an outstanding production role switch.",
+          "adapter": "file-content",
+          "target": "context/LATEST_HANDOFF.md",
+          "pattern": "replacement role passed",
+          "operator": "contains",
+          "expected": true
+        }
+      ],
+      "recipe": "Reuse the atomic transfer and restricted-role fixtures. Exercise interrupted import, offline export, duplicate collection, legacy saves, scoped role readback and rollback.",
+      "acceptance": "Exact candidate preserves prior league through failure and records intended role, healthy supported writes and rollback after scoped authorization.",
+      "readinessArea": "security, privacy, data integrity and abuse controls",
+      "stageRationale": "Supports security, privacy, data integrity and abuse controls in beta preparation. Exact candidate preserves prior league through failure and records intended role, healthy supported writes and rollback after scoped authorization.",
+      "planOutcome": 1,
+      "status": "blocked",
+      "executionLog": [
+        {
+          "at": "2026-12-14T08:42:35.578Z",
+          "status": "blocked",
+          "note": "The browser replacement test preserved the open club after cancel and created a backup before switching. Exact service role and write readback needs the outstanding scope approval."
+        }
+      ],
+      "ladder": {
+        "L1": {
+          "effortHours": 8,
+          "recipe": "Rerun read-only staging checks and saved-league recoverability."
+        },
+        "L2": {
+          "effortHours": 16,
+          "recipe": "Reuse the atomic transfer and restricted-role fixtures. Exercise interrupted import, offline export, duplicate collection, legacy saves, scoped role readback and rollback."
+        },
+        "L3": {
+          "effortHours": 27,
+          "recipe": "Run a release-bound reliability matrix spanning storage pressure, concurrent admission and isolated service recovery."
+        }
+      }
+    },
+    {
+      "id": 2,
+      "rank": 2,
+      "slug": "position-first-dossier",
+      "title": "Put position-specific decisions first on the player page",
+      "axis": "ui-ux-feedback",
+      "category": "ui-ux-feedback",
+      "tier": "🔥",
+      "effortHours": 26,
+      "impact": 10,
+      "innovation": 8,
+      "priority": 83.21,
+      "premise": "The modal repeats identity information and sorts all ratings alphabetically. The rendered specialist profile led with generic focus ratings.",
+      "premises": [
+        {
+          "claim": "The modal repeats identity information and sorts all ratings alphabetically. The rendered specialist profile led with generic focus ratings.",
+          "adapter": "file-content",
+          "target": "public/lib/appCore.js",
+          "pattern": "a[0].localeCompare(b[0])",
+          "operator": "contains",
+          "expected": true
+        }
+      ],
+      "recipe": "Build one visibility-aware position evaluation for the quick card and full dossier. Put status, role, key ratings, relevant production and samples above contract and history details.",
+      "acceptance": "All ten positions, own and rival visibility, prospects, no samples and legacy saves render without hidden facts. Screen opens at the intended summary and returns focus to its row.",
+      "readinessArea": "core journeys and product correctness",
+      "stageRationale": "Supports core journeys and product correctness in beta preparation. All ten positions, own and rival visibility, prospects, no samples and legacy saves render without hidden facts. Screen opens at the intended summary and returns focus to its row.",
+      "planOutcome": 2,
+      "status": "pending",
+      "executionLog": [
+        {
+          "at": "2026-12-14T08:42:35.585Z",
+          "status": "source-shipped",
+          "note": "Position grades lead all ten roles in targeted unit tests. Prospect redaction, empty denominators and historical production passed. Desktop and phone dossiers rendered and Escape returned to the originating row. Hosted acceptance is pending."
+        }
+      ],
+      "ladder": {
+        "L1": {
+          "effortHours": 12,
+          "recipe": "Group existing ratings and production by position at the top."
+        },
+        "L2": {
+          "effortHours": 26,
+          "recipe": "Build one visibility-aware position evaluation for the quick card and full dossier. Put status, role, key ratings, relevant production and samples above contract and history details."
+        },
+        "L3": {
+          "effortHours": 43,
+          "recipe": "Add share-safe comparisons, role/phase lenses and saved decision context from the same evaluation."
+        }
+      }
+    },
+    {
+      "id": 3,
+      "rank": 3,
+      "slug": "recognizable-players",
+      "title": "Make players recognizable across portraits and full-body views",
+      "axis": "features-depth",
+      "category": "features-depth",
+      "tier": "🔥",
+      "effortHours": 34,
+      "impact": 10,
+      "innovation": 8,
+      "priority": 23.21,
+      "premise": "Current deterministic recipes and full-body components exist. The browser samples show a repeated straight-on treatment and a separate full-body panel.",
+      "premises": [
+        {
+          "claim": "Current deterministic recipes and full-body components exist. The browser samples show a repeated straight-on treatment and a separate full-body panel.",
+          "adapter": "file-content",
+          "target": "src/domain/playerVisualIdentity.js",
+          "pattern": "CURRENT_APPEARANCE_RECIPE_VERSION",
+          "operator": "contains",
+          "expected": true
+        }
+      ],
+      "recipe": "Compare seeded facial geometry, lighting, complexion gradients, silhouette and kit treatments. Use roster crops, a dossier bust and a lazy full body where measurables matter.",
+      "acceptance": "Review at least 96 stratified renders, target 90% same-player recognition in a pilot and verify identity continuity across reload, trades, themes and exports.",
+      "readinessArea": "accessibility, mobile parity and every supported theme",
+      "stageRationale": "Supports accessibility, mobile parity and every supported theme in beta preparation. Review at least 96 stratified renders, target 90% same-player recognition in a pilot and verify identity continuity across reload, trades, themes and exports.",
+      "planOutcome": 3,
+      "status": "blocked",
+      "executionLog": [
+        {
+          "at": "2026-12-14T08:42:35.667Z",
+          "status": "blocked",
+          "note": "Reviewed a 96-player gallery across both themes and three cohorts, with stable versioned appearance on existing saves. The 90% blinded recognition bar needs participant evidence."
+        }
+      ],
+      "ladder": {
+        "L1": {
+          "effortHours": 16,
+          "recipe": "Build a stratified same-player and neighbor gallery using existing seeds."
+        },
+        "L2": {
+          "effortHours": 34,
+          "recipe": "Compare seeded facial geometry, lighting, complexion gradients, silhouette and kit treatments. Use roster crops, a dossier bust and a lazy full body where measurables matter."
+        },
+        "L3": {
+          "effortHours": 57,
+          "recipe": "Develop a production-grade art bible and calibrated motion and aging variants using the same person recipe across views."
+        }
+      }
+    },
+    {
+      "id": 4,
+      "rank": 4,
+      "slug": "team-room-lineup",
+      "title": "Join team, roster and lineup decisions",
+      "axis": "ui-ux-feedback",
+      "category": "ui-ux-feedback",
+      "tier": "🔥",
+      "effortHours": 32,
+      "impact": 10,
+      "innovation": 8,
+      "priority": 78.62,
+      "premise": "Roster and Depth Chart require separate Load controls despite active-club context. Current depth editing already supports several input methods.",
+      "premises": [
+        {
+          "claim": "Roster and Depth Chart require separate Load controls despite active-club context. Current depth editing already supports several input methods.",
+          "adapter": "file-content",
+          "target": "public/game.html",
+          "pattern": "Load Depth",
+          "operator": "contains",
+          "expected": true
+        }
+      ],
+      "recipe": "Lead with the position-room decision, shared evaluation and an editable lineup. Preview availability, fit, usage and cap context and show explicit save and undo status.",
+      "acceptance": "At phone and desktop width a guest finds a specific starter, compares two replacements, updates the legal lineup and gets a persisted result with keyboard or touch.",
+      "readinessArea": "core journeys and product correctness",
+      "stageRationale": "Supports core journeys and product correctness in beta preparation. At phone and desktop width a guest finds a specific starter, compares two replacements, updates the legal lineup and gets a persisted result with keyboard or touch.",
+      "planOutcome": 4,
+      "status": "pending",
+      "executionLog": [
+        {
+          "at": "2026-12-14T08:42:35.672Z",
+          "status": "source-shipped",
+          "note": "Local browser covered position-room keyboard and touch movement, ordering, save and undo. Both themes show aligned comparison ratings. Suggestion previews require an explicit commit. Exact hosted proof is pending."
+        }
+      ],
+      "ladder": {
+        "L1": {
+          "effortHours": 15,
+          "recipe": "Auto-load supported default views and put players above secondary analysis."
+        },
+        "L2": {
+          "effortHours": 32,
+          "recipe": "Lead with the position-room decision, shared evaluation and an editable lineup. Preview availability, fit, usage and cap context and show explicit save and undo status."
+        },
+        "L3": {
+          "effortHours": 53,
+          "recipe": "Build snapshot comparisons and an explainable roster outlook that links to replacement paths."
+        }
+      }
+    },
+    {
+      "id": 5,
+      "rank": 5,
+      "slug": "one-start-resume-flow",
+      "title": "Simplify start, resume and recovery",
+      "axis": "ui-ux-feedback",
+      "category": "ui-ux-feedback",
+      "tier": "🔥",
+      "effortHours": 16,
+      "impact": 9,
+      "innovation": 5,
+      "priority": 53.96,
+      "premise": "Home renders separate team selectors and both Start Your Franchise and Create League entries. Returning visitors can already resume a named club.",
+      "premises": [
+        {
+          "claim": "Home renders separate team selectors and both Start Your Franchise and Create League entries. Returning visitors can already resume a named club.",
+          "adapter": "file-content",
+          "target": "public/index.html",
+          "pattern": "heroTeamSelect",
+          "operator": "contains",
+          "expected": true
+        }
+      ],
+      "recipe": "Use one Start a franchise path, optional Choose a team, More league options, and the existing first call. Keep a single Resume action and Manage Saves for returning guests.",
+      "acceptance": "Fresh and returning tasks succeed unaided in the pilot. Preserve storage recovery, consent and correct one-click entry on both viewport classes.",
+      "readinessArea": "onboarding and identity/access",
+      "stageRationale": "Supports onboarding and identity/access in beta preparation. Fresh and returning tasks succeed unaided in the pilot. Preserve storage recovery, consent and correct one-click entry on both viewport classes.",
+      "planOutcome": 5,
+      "status": "blocked",
+      "executionLog": [
+        {
+          "at": "2026-12-14T08:42:35.678Z",
+          "status": "blocked",
+          "note": "Fresh, resume, direct challenge, backup and cancel cases passed browser exercises. Unassisted player pilot remains open."
+        }
+      ],
+      "ladder": {
+        "L1": {
+          "effortHours": 8,
+          "recipe": "Rename CTAs and defer nonessential controls until asked for."
+        },
+        "L2": {
+          "effortHours": 16,
+          "recipe": "Use one Start a franchise path, optional Choose a team, More league options, and the existing first call. Keep a single Resume action and Manage Saves for returning guests."
+        },
+        "L3": {
+          "effortHours": 27,
+          "recipe": "Personalize the same flow from a franchise scenario, shared challenge or saved-decision link."
+        }
+      }
+    },
+    {
+      "id": 6,
+      "rank": 6,
+      "slug": "public-content-ownership",
+      "title": "Give each public page one purpose",
+      "axis": "observability-honesty",
+      "category": "observability-honesty",
+      "tier": "🔥",
+      "effortHours": 16,
+      "impact": 9,
+      "innovation": 5,
+      "priority": 32.37,
+      "premise": "Home and Features repeat feature units. The About fact sheet leaves out device transfer and Updates presents partial capabilities as future features.",
+      "premises": [
+        {
+          "claim": "Home and Features repeat feature units. The About fact sheet leaves out device transfer and Updates presents partial capabilities as future features.",
+          "adapter": "file-content",
+          "target": "public/content/claims.json",
+          "pattern": "with optional export and GitHub Gist sync",
+          "operator": "contains",
+          "expected": true
+        }
+      ],
+      "recipe": "Apply the full route ownership matrix in the implementation plan. Replace stale visuals and roadmap wording, then check provenance, canonical paths, archives, sitemap and discovery.",
+      "acceptance": "All public claims agree with the corresponding build or service scope. Existing URLs keep working and current screens are visible in both themes.",
+      "readinessArea": "branding, legal, contact and rights/provenance",
+      "stageRationale": "Supports branding, legal, contact and rights/provenance in beta preparation. All public claims agree with the corresponding build or service scope. Existing URLs keep working and current screens are visible in both themes.",
+      "planOutcome": 6,
+      "status": "pending",
+      "executionLog": [
+        {
+          "at": "2026-12-14T08:42:35.683Z",
+          "status": "source-shipped",
+          "note": "Home, Features, Updates, FAQ, Privacy and Contact were aligned to the role of each surface. Existing aliases and exact staged public truth still require an artifact run."
+        }
+      ],
+      "ladder": {
+        "L1": {
+          "effortHours": 8,
+          "recipe": "Repair the observed copy drift through existing build claims."
+        },
+        "L2": {
+          "effortHours": 16,
+          "recipe": "Apply the full route ownership matrix in the implementation plan. Replace stale visuals and roadmap wording, then check provenance, canonical paths, archives, sitemap and discovery."
+        },
+        "L3": {
+          "effortHours": 27,
+          "recipe": "Build a release-bound proof gallery with actual playable examples tied to each supported capability."
+        }
+      }
+    },
+    {
+      "id": 7,
+      "rank": 7,
+      "slug": "feedback-to-resolution",
+      "title": "Get beta feedback into a real disposition loop",
+      "axis": "observability-honesty",
+      "category": "observability-honesty",
+      "tier": "🔥",
+      "effortHours": 14,
+      "impact": 9,
+      "innovation": 5,
+      "priority": 33.75,
+      "premise": "Contact tells visitors that email delivery is still being verified. There is contextual feedback and an in-game reference.",
+      "premises": [
+        {
+          "claim": "Contact tells visitors that email delivery is still being verified. There is contextual feedback and an in-game reference.",
+          "adapter": "file-content",
+          "target": "public/contact.html",
+          "pattern": "Email delivery is still being verified",
+          "operator": "contains",
+          "expected": true
+        }
+      ],
+      "recipe": "Connect contextual feedback, redacted report preview, receipt, triage and support. Complete authorized inbox and reply verification before invitation.",
+      "acceptance": "A named operator can receive, disposition and answer an authorized sample, with safe handling and a usable in-game fallback.",
+      "readinessArea": "feedback, support and issue triage",
+      "stageRationale": "Supports feedback, support and issue triage in beta preparation. A named operator can receive, disposition and answer an authorized sample, with safe handling and a usable in-game fallback.",
+      "planOutcome": 7,
+      "status": "blocked",
+      "executionLog": [
+        {
+          "at": "2026-12-14T08:42:35.688Z",
+          "status": "blocked",
+          "note": "In-game report still previews consent-scoped data and can download a local copy. Live verified mail and a named operator remain open."
+        }
+      ],
+      "ladder": {
+        "L1": {
+          "effortHours": 7,
+          "recipe": "Exercise receipt and absent-service fallback using an isolated fixture."
+        },
+        "L2": {
+          "effortHours": 14,
+          "recipe": "Connect contextual feedback, redacted report preview, receipt, triage and support. Complete authorized inbox and reply verification before invitation."
+        },
+        "L3": {
+          "effortHours": 24,
+          "recipe": "Use opt-in scenario task results and aggregate dispositions to drive visible, dated fixes and follow-up research."
+        }
+      }
+    },
+    {
+      "id": 8,
+      "rank": 8,
+      "slug": "fast-visual-workspaces",
+      "title": "Budget the actual browser work",
+      "axis": "speed-organization-efficiency",
+      "category": "speed-organization-efficiency",
+      "tier": "⚡",
+      "effortHours": 18,
+      "impact": 9,
+      "innovation": 6,
+      "priority": 49.98,
+      "premise": "The boot budget passes, while heavier proposed player views need measured rendering and save timing.",
+      "premises": [
+        {
+          "claim": "The boot budget passes, while heavier proposed player views need measured rendering and save timing.",
+          "adapter": "file-exists",
+          "target": "scripts/check-browser-boot-budget.mjs",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "recipe": "Keep full body and comparisons lazy, cache visible portraits by deterministic inputs, and measure analysis and saves on the same browser fixtures.",
+      "acceptance": "Maintain current module and byte ceilings, meet staged LCP target, and avoid a measured regression in the common and 30-season journeys.",
+      "readinessArea": "performance and capacity",
+      "stageRationale": "Supports performance and capacity in beta preparation. Maintain current module and byte ceilings, meet staged LCP target, and avoid a measured regression in the common and 30-season journeys.",
+      "planOutcome": 8,
+      "status": "pending",
+      "executionLog": [
+        {
+          "at": "2026-12-14T08:42:35.694Z",
+          "status": "source-shipped",
+          "note": "Full body loads on demand and visible roster rows request portraits. Boot measured 647081 bytes and zero lazy leaks during implementation. Staging and same-task historical performance are not yet compared."
+        }
+      ],
+      "ladder": {
+        "L1": {
+          "effortHours": 9,
+          "recipe": "Capture cold play, roster paint, dossier paint, weekly advance and long-career resume baselines."
+        },
+        "L2": {
+          "effortHours": 18,
+          "recipe": "Keep full body and comparisons lazy, cache visible portraits by deterministic inputs, and measure analysis and saves on the same browser fixtures."
+        },
+        "L3": {
+          "effortHours": 30,
+          "recipe": "Use representative device profiling to improve worker latency and buffered rendering only where measured."
+        }
+      }
+    },
+    {
+      "id": 9,
+      "rank": 9,
+      "slug": "shared-decision-intelligence",
+      "title": "Share the same facts with people and Co-GM",
+      "axis": "ai-intelligence",
+      "category": "ai-intelligence",
+      "tier": "⚡",
+      "effortHours": 22,
+      "impact": 9,
+      "innovation": 8,
+      "priority": 23.56,
+      "premise": "Co-GM has a local proposal path and compact serialization. New position decisions need the same evidence and visibility across roles.",
+      "premises": [
+        {
+          "claim": "Co-GM has a local proposal path and compact serialization. New position decisions need the same evidence and visibility across roles.",
+          "adapter": "file-content",
+          "target": "public/lib/coGmBriefing.js",
+          "pattern": "previewCoGmProposal",
+          "operator": "contains",
+          "expected": true
+        }
+      ],
+      "recipe": "Use a typed decision packet for UI and briefing. Show evidence, alternatives and uncertainty, then run local proposal validation and explicit commit.",
+      "acceptance": "Normal play and local Co-GM make zero hosted model requests. All supported roles see the same allowed evidence and human approval remains authoritative.",
+      "readinessArea": "human and agent access where applicable",
+      "stageRationale": "Supports human and agent access where applicable in beta preparation. Normal play and local Co-GM make zero hosted model requests. All supported roles see the same allowed evidence and human approval remains authoritative.",
+      "planOutcome": 9,
+      "status": "pending",
+      "executionLog": [
+        {
+          "at": "2026-12-14T08:42:35.699Z",
+          "status": "source-shipped",
+          "note": "The comparison uses the displayed, redaction-aware grades. Optional export includes two selected players and has no commit authority. Hosted request observation and valid external proposals remain open."
+        }
+      ],
+      "ladder": {
+        "L1": {
+          "effortHours": 10,
+          "recipe": "Map a lineup choice to the existing visible facts and schema."
+        },
+        "L2": {
+          "effortHours": 22,
+          "recipe": "Use a typed decision packet for UI and briefing. Show evidence, alternatives and uncertainty, then run local proposal validation and explicit commit."
+        },
+        "L3": {
+          "effortHours": 37,
+          "recipe": "Replay a seeded career decision and score later calibration and realized consequences without granting an agent additional authority."
+        }
+      }
+    },
+    {
+      "id": 10,
+      "rank": 10,
+      "slug": "position-room-practice",
+      "title": "Make a lineup decision replayable",
+      "axis": "gamification-immersion",
+      "category": "gamification-immersion",
+      "tier": "⚡",
+      "effortHours": 22,
+      "impact": 8,
+      "innovation": 8,
+      "priority": 69.79,
+      "premise": "Deadline Practice already provides independent trade-decision replay. The roster and lineup can use the same educational pattern.",
+      "premises": [
+        {
+          "claim": "Deadline Practice already provides independent trade-decision replay. The roster and lineup can use the same educational pattern.",
+          "adapter": "file-exists",
+          "target": "public/lib/deadlinePracticeContract.js",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "recipe": "Create a local position-room practice branch linked to first-week usage and a replayable alternative. Keep its save isolated and carry the committed result into the archive.",
+      "acceptance": "The same seed produces stable projections and outcomes. Practice leaves the active career intact and players can explain which choice changed usage.",
+      "readinessArea": "core journeys and product correctness",
+      "stageRationale": "Supports core journeys and product correctness in beta preparation. The same seed produces stable projections and outcomes. Practice leaves the active career intact and players can explain which choice changed usage.",
+      "planOutcome": 10,
+      "status": "pending",
+      "executionLog": [
+        {
+          "at": "2026-12-14T08:42:35.704Z",
+          "status": "source-shipped",
+          "note": "Both choices generated repeatable football outcomes against the same seeded opponent. Practice kept the guest save active and versioned links warned on a mismatched build. Player explanation and hosted proof remain open."
+        }
+      ],
+      "ladder": {
+        "L1": {
+          "effortHours": 10,
+          "recipe": "Design one seeded injury-cover choice using the position evaluation."
+        },
+        "L2": {
+          "effortHours": 22,
+          "recipe": "Create a local position-room practice branch linked to first-week usage and a replayable alternative. Keep its save isolated and carry the committed result into the archive."
+        },
+        "L3": {
+          "effortHours": 37,
+          "recipe": "Develop several short, versioned football scenarios with differing tradeoffs and day-one replay links."
+        }
+      }
+    },
+    {
+      "id": 11,
+      "rank": 11,
+      "slug": "career-decision-archive",
+      "title": "Link deep career history to readable club identity",
+      "axis": "sil-debt",
+      "category": "sil-debt",
+      "tier": "⚡",
+      "effortHours": 18,
+      "impact": 8,
+      "innovation": 7,
+      "priority": 12.96,
+      "premise": "The previous handoff records raw club keys in the Decision Archive. The shared engine already keeps causal decision history.",
+      "premises": [
+        {
+          "claim": "The previous handoff records raw club keys in the Decision Archive. The shared engine already keeps causal decision history.",
+          "adapter": "file-content",
+          "target": "context/LATEST_HANDOFF.md",
+          "pattern": "renders internal team keys",
+          "operator": "contains",
+          "expected": true
+        }
+      ],
+      "recipe": "Use stable player, team and season IDs in linked roster, market and archive views. Show decision history and distinct opponent motives sourced from league state.",
+      "acceptance": "Older saves, relocation or renaming and transferred draft choices retain a readable trail. Deterministic simulation golden checks pass.",
+      "readinessArea": "core journeys and product correctness",
+      "stageRationale": "Supports core journeys and product correctness in beta preparation. Older saves, relocation or renaming and transferred draft choices retain a readable trail. Deterministic simulation golden checks pass.",
+      "planOutcome": 11,
+      "status": "pending",
+      "executionLog": [
+        {
+          "at": "2026-12-14T08:42:35.709Z",
+          "status": "source-shipped",
+          "note": "Real lineup usage and coaching survived transaction and game pruning plus save reload. Traded picks and team history use fictional identities. Exact candidate golden checks remain pending."
+        }
+      ],
+      "ladder": {
+        "L1": {
+          "effortHours": 9,
+          "recipe": "Use existing fictional team identity in the traded-pick receipt."
+        },
+        "L2": {
+          "effortHours": 18,
+          "recipe": "Use stable player, team and season IDs in linked roster, market and archive views. Show decision history and distinct opponent motives sourced from league state."
+        },
+        "L3": {
+          "effortHours": 30,
+          "recipe": "Use archived reasons to compare career policy across multiple seasons, with documented calibration limits."
+        }
+      }
+    },
+    {
+      "id": 12,
+      "rank": 12,
+      "slug": "beta-stable-admission",
+      "title": "Verify the candidate and paired player outcomes",
+      "axis": "security",
+      "category": "security",
+      "tier": "🔥",
+      "effortHours": 24,
+      "impact": 10,
+      "innovation": 4,
+      "priority": 25.53,
+      "premise": "The prior scope has candidate proof but no player observations or public lifecycle approval.",
+      "premises": [
+        {
+          "claim": "The prior scope has candidate proof but no player observations or public lifecycle approval.",
+          "adapter": "file-content",
+          "target": "context/LATEST_HANDOFF.md",
+          "pattern": "Zero player observations",
+          "operator": "contains",
+          "expected": true
+        }
+      ],
+      "recipe": "Reuse the paired Football GM kit and exact staged release checks. Run beta acceptance first and stable admission separately using cohort outcomes, support and rollback proof.",
+      "acceptance": "Exact candidate passes the stated gates and the release record includes measured player results, explicit authorization and verifiable source provenance.",
+      "readinessArea": "staging, release evidence and truthful beta/release communication",
+      "stageRationale": "Supports staging, release evidence and truthful beta/release communication in beta preparation. Exact candidate passes the stated gates and the release record includes measured player results, explicit authorization and verifiable source provenance.",
+      "planOutcome": 12,
+      "status": "blocked",
+      "executionLog": [
+        {
+          "at": "2026-12-14T08:42:35.716Z",
+          "status": "blocked",
+          "note": "No cohort outcomes or beta/launch authority. Technical promotion has a separate evidence trail."
+        }
+      ],
+      "ladder": {
+        "L1": {
+          "effortHours": 11,
+          "recipe": "Run comparable first-decision and recovery tasks on baseline builds."
+        },
+        "L2": {
+          "effortHours": 24,
+          "recipe": "Reuse the paired Football GM kit and exact staged release checks. Run beta acceptance first and stable admission separately using cohort outcomes, support and rollback proof."
+        },
+        "L3": {
+          "effortHours": 40,
+          "recipe": "Repeat across a wider group and phase windows before asserting a competitive advantage."
+        }
+      }
+    },
+    {
+      "id": 13,
+      "rank": 13,
+      "slug": "sample-franchise",
+      "title": "Let visitors inspect a representative franchise",
+      "axis": "gamification-immersion",
+      "category": "gamification-immersion",
+      "tier": "⚡",
+      "effortHours": 18,
+      "impact": 7,
+      "innovation": 7,
+      "priority": 56.69,
+      "premise": "A fixed-seed showcase dataset exists and can power a read-only product proof.",
+      "premises": [
+        {
+          "claim": "A fixed-seed showcase dataset exists and can power a read-only product proof.",
+          "adapter": "file-exists",
+          "target": "public/showcase-league.json",
+          "operator": "eq",
+          "expected": true
+        }
+      ],
+      "recipe": "Prototype Explore a franchise in Features with a sample club, a player and a season fork. Preserve provenance and isolate it from guest saves.",
+      "acceptance": "The sample loads without guest storage access or incidental sharing and visitors can explain the core loop.",
+      "readinessArea": "core journeys and product correctness",
+      "stageRationale": "Supports core journeys and product correctness in beta preparation. The sample loads without guest storage access or incidental sharing and visitors can explain the core loop.",
+      "planOutcome": 13,
+      "status": "pending",
+      "executionLog": [
+        {
+          "at": "2026-12-14T08:42:35.722Z",
+          "status": "source-shipped",
+          "note": "Features has a static read-only sample; the build injects fictional data with no guest state. Visitor understanding and index promotion remain unmeasured."
+        }
+      ],
+      "ladder": {
+        "L1": {
+          "effortHours": 9,
+          "recipe": "Read the existing showcase data into a small public evidence card."
+        },
+        "L2": {
+          "effortHours": 18,
+          "recipe": "Prototype Explore a franchise in Features with a sample club, a player and a season fork. Preserve provenance and isolate it from guest saves."
+        },
+        "L3": {
+          "effortHours": 30,
+          "recipe": "Promote an indexed accessible sample if the pilot demonstrates findability and conversion value."
+        }
+      }
+    },
+    {
+      "id": 14,
+      "rank": 14,
+      "slug": "compact-agent-packets",
+      "title": "Reduce the cost of optional outside-agent context",
+      "axis": "token-cost",
+      "category": "token-cost",
+      "tier": "⚡",
+      "effortHours": 8,
+      "impact": 7,
+      "innovation": 6,
+      "priority": 12.64,
+      "premise": "There is a compact serializer, so the proposed improvement is evidence selection and measurement on real decision packets.",
+      "premises": [
+        {
+          "claim": "There is a compact serializer, so the proposed improvement is evidence selection and measurement on real decision packets.",
+          "adapter": "file-content",
+          "target": "public/lib/coGmBriefing.js",
+          "pattern": "compact = false",
+          "operator": "contains",
+          "expected": true
+        }
+      ],
+      "recipe": "Serialize decision-scoped facts and optional detail separately. Target 8 KiB and 30% fewer tokens at equal response and redaction quality, while core gameplay stays local.",
+      "acceptance": "Fixed tokenizer and decision corpus show smaller packets with equal material factors and valid proposed actions.",
+      "readinessArea": "human and agent access where applicable",
+      "stageRationale": "Supports human and agent access where applicable in beta preparation. Fixed tokenizer and decision corpus show smaller packets with equal material factors and valid proposed actions.",
+      "planOutcome": 14,
+      "status": "pending",
+      "executionLog": [
+        {
+          "at": "2026-12-14T08:42:35.726Z",
+          "status": "source-shipped",
+          "note": "Thirty cases across ten roles had exact lineup fact parity. The maximum packet measured 700 bytes. Both tokenizers report about 60% fewer tokens when unrelated franchise facts are omitted, and 5–6% from the format alone. External agent decision quality and proposal acceptance remain unmeasured."
+        }
+      ],
+      "ladder": {
+        "L1": {
+          "effortHours": 4,
+          "recipe": "Capture current bytes, tokens and answer quality for the same decision fixture set."
+        },
+        "L2": {
+          "effortHours": 8,
+          "recipe": "Serialize decision-scoped facts and optional detail separately. Target 8 KiB and 30% fewer tokens at equal response and redaction quality, while core gameplay stays local."
+        },
+        "L3": {
+          "effortHours": 14,
+          "recipe": "Compare scoped summaries and revision-based fact deltas on longitudinal cases with bounded cost and the same model."
+        }
+      }
+    },
+    {
+      "id": 15,
+      "rank": 15,
+      "slug": "club-chronicle",
+      "title": "Use career history to build a Club Chronicle",
+      "axis": "features-depth",
+      "category": "features-depth",
+      "tier": "💡",
+      "effortHours": 26,
+      "impact": 7,
+      "innovation": 8,
+      "priority": 17.47,
+      "premise": "Dynasty already has season, award, and linked decision sources. A Chronicle can join them into the story of a named club.",
+      "premises": [
+        {
+          "claim": "Dynasty already has season, award, and linked decision sources. A Chronicle can join them into the story of a named club.",
+          "adapter": "file-content",
+          "target": "public/game.html",
+          "pattern": "Franchise Records Board",
+          "operator": "contains",
+          "expected": true
+        }
+      ],
+      "recipe": "Generate a curated club retrospective from picks, lineups and coaching turns, with links to actual player and season records.",
+      "acceptance": "Every claim traces to the save and replay is isolated. Evaluate return engagement before expanding the mode.",
+      "readinessArea": "core journeys and product correctness",
+      "stageRationale": "Supports core journeys and product correctness in beta preparation. Every claim traces to the save and replay is isolated. Evaluate return engagement before expanding the mode.",
+      "planOutcome": 15,
+      "status": "pending",
+      "executionLog": [
+        {
+          "at": "2026-12-14T08:42:35.732Z",
+          "status": "source-shipped",
+          "note": "The Club Chronicle displays recorded draft, trade, coaching and lineup evidence. Return engagement and expansion criteria remain unmeasured."
+        }
+      ],
+      "ladder": {
+        "L1": {
+          "effortHours": 12,
+          "recipe": "Storyboard a Chronicle from one already recorded decision and consequence."
+        },
+        "L2": {
+          "effortHours": 26,
+          "recipe": "Generate a curated club retrospective from picks, lineups and coaching turns, with links to actual player and season records."
+        },
+        "L3": {
+          "effortHours": 43,
+          "recipe": "Explore a versioned shared scenario catalog after the beta proves the existing loop, rights, and storage."
+        }
+      }
+    }
+  ],
+  "recommendedMoves": [
+    "One position evaluation feeds the roster, player dossier, Advisor and Co-GM.",
+    "Show the same recognizable athlete across roster crop, dossier bust and a deliberate full-body view.",
+    "Carry each decision from the first guest action into the lineup result and dynasty record."
+  ],
+  "summary": {
+    "combinedPriority": 609.71
+  },
+  "totals": {
+    "count": 15,
+    "priority": 609.71,
+    "top3": [
+      "save-community-trust",
+      "position-first-dossier",
+      "recognizable-players"
+    ]
+  },
+  "phantomsRejected": [
+    {
+      "candidate": "Add another save transfer admission gate",
+      "reason": "Atomic admission and consent already shipped in Session 144. Remaining proof is current candidate recovery and observably scoped database access. Evidence: context/LATEST_HANDOFF.md"
+    },
+    {
+      "candidate": "Add a mandatory hosted model for Advisor and portraits",
+      "reason": "Current local briefing and deterministic portrait already run without paid inference. A mandatory service would widen the availability and data boundary. Evidence: public/content/claims.json"
+    },
+    {
+      "candidate": "Redesign the project login form",
+      "reason": "Live login and account routes returned 404, matching the intentionally guest-first Privacy and About contract. The public and in-game entry work belongs to resume and recovery. Evidence: public/privacy.html"
+    },
+    {
+      "candidate": "Build a full-body renderer from scratch",
+      "reason": "Existing player frame and motion surfaces already render full body, front and side views. Improve discoverability and art only where tests demonstrate a gap. Evidence: public/lib/playerFrameCard.js"
+    },
+    {
+      "candidate": "Introduce first-time tutorial and deadline replay as net new",
+      "reason": "Fresh browser rendered a first scouting call and public Challenges already links to Deadline Practice. Extend it with a different position-room decision. Evidence: public/challenges.html"
+    },
+    {
+      "candidate": "Rebuild the entire career archive",
+      "reason": "Long careers and traced traded assets were delivered in the last session. Preserve those and fix club identity and cross-surface links. Evidence: context/LATEST_HANDOFF.md"
+    },
+    {
+      "candidate": "Optimize paid tokens in core play",
+      "reason": "The product claim and local implementation show no paid model requirement. Profile optional external context and prevent regressions in the zero-request path. Evidence: public/lib/coGmBriefing.js"
+    },
+    {
+      "candidate": "Treat the inventory stats timeout as a live outage",
+      "reason": "The audit browser intentionally suppressed external requests. The screenshot is failure-state proof. Evidence: public/stats.html"
+    },
+    {
+      "candidate": "Rewrite the browser stack based on layout density",
+      "reason": "The boot check is green with no lazy leaks. The measured concern is information density and rendering/caching under future richer workloads. Evidence: scripts/check-browser-boot-budget.mjs"
+    }
+  ],
+  "gameLoopReview": {
+    "evidence": "Fresh browser source audit and sampled rendered views. Competitive player preferences and return are unmeasured."
+  },
+  "sourceRevision": "1be3748c71f81041080d80fb2508369ee870582f",
+  "observedAt": "2026-12-14T07:15:10.440Z",
+  "implementationPlan": "docs/IMPLEMENT_PLAN.md",
+  "rankingRule": "Order by release dependency and founder impact. Weighted score is an estimate within the ranked list, using the medium and lifecycle overlays. L2 estimates exclude participant recruitment and time waiting for authorizations.",
+  "schemaVersion": "2.1",
+  "generatedAt": "2026-12-14T07:15:10.896Z",
+  "premiseGate": {
+    "schema": "premise-gate/v1",
+    "at": "2026-12-14T07:55:19.348Z",
+    "head": "1be3748c71f81041080d80fb2508369ee870582f",
+    "sidecar": "docs/AUDIT_2026-12-14.json",
+    "selectionMode": "explicit",
+    "recordPathPolicy": "project",
+    "strict": true,
+    "exit": 0,
+    "verified": 15,
+    "contradicted": 0,
+    "unverified": 0,
+    "premiseDigest": "6d3ed853b7a764952c2e622ad1b707c969a15f1d7aff03b7c3078e9ef2b0933e",
+    "implementationDirty": []
+  },
+  "executionUpdatedAt": "2026-12-14T08:42:35.732Z"
+}

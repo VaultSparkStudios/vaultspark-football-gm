@@ -3,11 +3,11 @@
 
 
 <!-- rolling-status-start -->
-Last session: 144 (2026-12-12) | Total: 679/1000 | Velocity: 8 selected outcomes | Debt: Two measured follow-ups on the task board
-Avgs — 3: 662.7 | 5: 657.6 | 10: 644.7 | 25: 607.4 | all: 875.4
+Last session: 145 (2026-12-14) | Total: 682/1000 | Velocity: 8 selected outcomes | Debt: Two measured follow-ups on the task board
+Avgs — 3: 672.7 | 5: 664.4 | 10: 651.2 | 25: 600.1 | all: 873.5
 Sparkline: ▁▁▁▁▁
 Intent rate: 40% (2/5 last 5)
-SIL delta: 657 → 679 (+22). Engineering assessments, not user-outcome measurements. Derived by scripts/render-sil-rolling-status.mjs from 98 unique sessions scored /1000 in the live file and its archive (calibration sessions 1–3 excluded); Velocity and Debt are carried, not derived.
+SIL delta: 679 → 682 (+3). Engineering assessments, not user-outcome measurements. Derived by scripts/render-sil-rolling-status.mjs from 99 unique sessions scored /1000 in the live file and its archive (calibration sessions 1–3 excluded); Velocity and Debt are carried, not derived.
 <!-- rolling-status-end -->
 
 > Older entries S112 live verbatim in `context/archive/SELF_IMPROVEMENT_LOOP_S112-S112.md`.
@@ -324,3 +324,29 @@ Intent outcome: Partial. Prior 657. Delta +22. Velocity: 8 selected outcomes. De
 ---
 
 Older entries are retained verbatim in `context/archive/SELF_IMPROVEMENT_LOOP.archive.md`. Nothing is summarised or removed on the way; the live file holds the working set only (newest 10 entries), so a reader does not pay for the whole project's history to learn what is true this week.
+
+
+## 2026-12-14 — Session 145 — A player dossier tied to a lineup decision
+
+SIL v3.0: **682 / 1000**.
+
+**Total:** 682/1000
+
+| Category | Score |
+| --- | --- |
+| Dev Health | 89/100 |
+| Creative Alignment | 95/100 |
+| Momentum | 92/100 |
+| Engagement | 76/100 |
+| Process Quality | 77/100 |
+| Cross-Repo Coherence | 60/100 |
+| Security Posture | 85/100 |
+| Ecosystem Integration | 24/100 |
+| Capital Efficiency | 0/100 |
+| Automation Coverage | 84/100 |
+
+Intent outcome: Partial. Prior 679. Delta +3. Velocity: local candidate verified in part. Exact and human acceptance remain open. Scores describe engineering observations.
+
+- Win — The same released football facts feed the dossier, lineup comparison and scoped optional export.
+- Gap — The first browser pass exposed a reload race in reorder and the first phone comparison stacked the players. Targeted browser checks verified the fix.
+- [SIL:145] Capture staged comparisons and verify versioned replay links on the deployed artifact.

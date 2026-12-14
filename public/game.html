@@ -343,31 +343,29 @@
             <button type="button" data-team-mode="depthTab" aria-pressed="false">Depth Chart</button>
           </nav>
           <div class="panel">
-            <div class="narrative-panel-header">
-              <h2>Roster Window Map</h2>
-              <span class="narrative-panel-kicker">Age curve × potential × contract horizon</span>
-            </div>
-            <div id="rosterWindowSummary" class="small">Load a roster to map rising rooms and succession pressure.</div>
-            <div class="table-wrap"><table id="rosterWindowTable" data-testid="roster-window-table"></table></div>
-          </div>
-          <div class="panel">
             <h2>Roster</h2>
+            <p class="small" id="rosterFocus" role="status"></p>
             <div class="row">
               <label>Team <select id="rosterTeamSelect"></select></label>
-              <button id="loadRosterBtn" data-testid="load-roster-btn">Load Roster</button>
+              <button id="loadRosterBtn" data-testid="load-roster-btn">Refresh roster</button>
             </div>
             <div class="row">
-              <label>Pos
+              <label>Find a player <input id="rosterPlayerSearch" type="search" placeholder="Name" /></label>
+              <label>Position
                 <select id="rosterPosFilter">
                   <option value="">ALL</option>
                   <option>QB</option><option>RB</option><option>WR</option><option>TE</option><option>OL</option>
                   <option>DL</option><option>LB</option><option>DB</option><option>K</option><option>P</option>
                 </select>
               </label>
+              <label>Availability <select id="rosterAvailabilityFilter"><option value="">All players</option><option value="available">Available</option><option value="out">Unavailable</option><option value="practice">Practice squad</option></select></label>
               <label>Min OVR <input id="rosterMinOverallFilter" type="number" min="0" max="99" /></label>
               <label>Min Age <input id="rosterMinAgeFilter" type="number" min="18" max="45" /></label>
               <label>Max Age <input id="rosterMaxAgeFilter" type="number" min="18" max="45" /></label>
             </div>
+            <div class="table-wrap"><table id="rosterTable" data-testid="roster-table"></table></div>
+            <details id="rosterPlayerActions" class="team-detail">
+            <summary>Player designations and returns</summary>
             <div class="row">
               <span id="designationSelectedPlayerText" class="chip">Selected: None</span>
               <label>Designation
@@ -394,6 +392,7 @@
             <div class="small">Use Select in the roster table to choose a player for designation changes.</div>
             <p id="practiceRosterGuidance" class="small">Practice players use separate weekly contracts. To move an active player to practice, release him first, wait for any required waivers to clear, then sign him from Free Agents. To Active is a permanent promotion and requires a roster opening and cap room.</p>
             <p class="small">Elevate for Game keeps the practice contract and adds eligibility for the scheduled game. Review compensation and cap room before confirming; the player returns to practice after the game.</p>
+            </details>
             <section id="standardElevationCard" class="standard-elevation-card" aria-labelledby="standardElevationTitle" hidden>
               <h3 id="standardElevationTitle">Game elevation</h3>
               <div id="standardElevationSummary" role="status"></div>
@@ -407,8 +406,13 @@
               <p class="small">Review claims owed by this club, including former players. Settlement resolves salary only; injury recovery, employment and separate benefit review remain unchanged.</p>
               <div id="injurySalaryClaimsList"></div>
             </section>
-            <div class="table-wrap"><table id="rosterTable" data-testid="roster-table"></table></div>
           </div>
+
+          <details class="panel team-detail" id="rosterOutlook">
+            <summary>Roster outlook</summary>
+            <div id="rosterWindowSummary" class="small">Roster outlook takes shape once the team loads.</div>
+            <div class="table-wrap"><table id="rosterWindowTable" data-testid="roster-window-table"></table></div>
+          </details>
 
           <!-- ── Veteran Mentorship Panel ────────────────────────────────── -->
           <div class="panel">
@@ -463,16 +467,31 @@
                   <option>DL</option><option>LB</option><option>DB</option><option>K</option><option>P</option>
                 </select>
               </label>
-              <button id="loadDepthBtn" data-testid="load-depth-btn">Load Depth</button>
+              <button id="loadDepthBtn" data-testid="load-depth-btn">Refresh chart</button>
             </div>
+            <p id="depthRoomSummary" class="small" role="status"></p>
+            <div class="table-wrap"><table id="depthTable" data-testid="depth-table"></table></div>
             <div class="row">
-              <button id="depthBestLineupBtn" type="button" data-testid="depth-best-lineup-btn">Best Lineup</button>
+              <button id="depthBestLineupBtn" type="button" data-testid="depth-best-lineup-btn">Suggest a lineup</button>
               <button id="saveDepthBtn" data-testid="save-depth-btn">Save Depth Chart</button>
               <button id="depthUndoBtn" type="button" data-testid="depth-undo-btn" hidden>Undo</button>
               <span id="depthStatusText" class="chip" role="status" aria-live="polite">Drag a row to reorder</span>
             </div>
-            <div class="small">Drag a row, or use its arrows, to set who plays first. Your own club's chart saves as you go. ATH, TEC, IQ and INS grade each player's athleticism, technique, football IQ and instincts for his position. The top healthy quarterback, kicker and punter play every snap; other groups split snaps by order unless you type a share.</div>
-            <div class="table-wrap"><table id="depthTable" data-testid="depth-table"></table></div>
+            <section id="depthSuggestion" class="team-detail" aria-labelledby="depthSuggestionTitle" hidden>
+              <h3 id="depthSuggestionTitle">Review suggested order</h3>
+              <p class="small">Eligible players rank by the staff’s grade for this position. A lineup change keeps the current contracts and cap charges.</p>
+              <ol id="depthSuggestionOrder"></ol>
+              <div class="row compact"><button id="depthApplySuggestion" type="button" class="btn-primary">Use this order</button><button id="depthCancelSuggestion" type="button">Keep my lineup</button></div>
+            </section>
+            <details class="team-detail" id="depthCompare" hidden>
+              <summary>Compare two players</summary>
+              <div class="row compact"><label>First player <select id="depthCompareFirst"></select></label><label>Second player <select id="depthCompareSecond"></select></label></div>
+              <div id="depthCompareResult" class="depth-comparison" aria-live="polite"></div>
+              <button type="button" id="copyLineupBrief">Copy lineup brief for Co-GM</button>
+              <p class="small" id="lineupBriefStatus" role="status"></p>
+              <label id="lineupBriefFallback" hidden>Lineup brief <textarea readonly rows="3" id="lineupBriefText"></textarea></label>
+            </details>
+            <details class="team-detail"><summary>How playing time works</summary><p class="small">Drag a row or use its arrows to set who plays first. Your club’s chart saves after each change. The top available quarterback, kicker and punter play every snap. Other positions split snaps by order, with the option to set a share.</p></details>
           </div>
         </section>
 
@@ -1276,7 +1295,7 @@
               <div class="narrative-empty">No active lobby. Create one to play with others.</div>
             </div>
             <div class="row compact" id="commissionerCreateRow">
-              <label>Your ID <input id="commissionerIdInput" type="text" placeholder="your name" /></label>
+              <label>Local alias <input id="commissionerIdInput" type="text" placeholder="commissioner" /></label>
               <label>League Name <input id="commissionerLeagueNameInput" type="text" placeholder="My League" /></label>
               <label>Max GMs
                 <select id="commissionerMaxPlayersSelect">
@@ -1288,7 +1307,7 @@
               <button id="createLobbyBtn">Create Lobby</button>
             </div>
             <div class="row compact" id="commissionerJoinRow">
-              <label>Your ID <input id="joinUserIdInput" type="text" placeholder="your name" /></label>
+              <label>Local alias <input id="joinUserIdInput" type="text" placeholder="guest-gm" /></label>
               <label>Team <select id="joinTeamSelect"></select></label>
               <button id="joinLobbyBtn">Join Lobby</button>
               <button id="markReadyBtn" disabled>Mark Ready</button>
@@ -1619,7 +1638,14 @@
           <button id="closePlayerModalBtn" data-testid="close-player-modal-btn" class="warn">Close</button>
         </div>
         <div id="playerModalMeta" class="small"></div>
-        <div class="row compact">
+        <div class="player-dossier-tools">
+          <nav class="player-dossier-nav" aria-label="Player profile sections">
+            <button type="button" data-player-section="playerEvaluation">Overview</button>
+            <button type="button" data-player-section="playerRatingsHeading">Ratings</button>
+            <button type="button" data-player-section="playerStatsHeading">Stats</button>
+            <button type="button" data-player-section="playerContractHeading">Contract &amp; history</button>
+            <button type="button" data-player-section="playerPhysicalProfile">Physical profile</button>
+          </nav>
           <label>Season Type
             <select id="playerSeasonTypeFilter">
               <option value="regular">Regular Season</option>
@@ -1633,13 +1659,13 @@
         </div>
         <div class="split">
           <div>
-            <h3>Ratings</h3>
+            <h3 id="playerRatingsHeading" tabindex="-1">Ratings</h3>
             <div class="table-wrap"><table id="playerRatingsTable"></table></div>
-            <h3>Contract</h3>
+            <h3 id="playerContractHeading" tabindex="-1">Contract</h3>
             <div class="table-wrap"><table id="playerContractTable"></table></div>
           </div>
           <div>
-            <h3>Career Summary</h3>
+            <h3 id="playerStatsHeading" tabindex="-1">Career Summary</h3>
             <div class="table-wrap"><table id="playerCareerTable"></table></div>
             <h3>Season By Season</h3>
             <div class="table-wrap"><table id="playerSeasonTable"></table></div>
@@ -1659,6 +1685,14 @@
         <div class="table-wrap"><table id="playerTxTable"></table></div>
       </div>
     </div>
+
+    <dialog id="confirmRosterRelease" class="setup-replace-dialog" aria-labelledby="confirmRosterReleaseTitle">
+      <form method="dialog">
+        <h2 id="confirmRosterReleaseTitle">Release this player?</h2>
+        <p>Releasing a player opens a roster spot. Waiver rules and remaining guarantees still apply.</p>
+        <div class="row compact"><button class="btn-secondary" value="cancel" autofocus>Keep player</button><button class="warn" value="release">Confirm release</button></div>
+      </form>
+    </dialog>
 
     <div id="boxScoreModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="boxScoreModalTitle">
       <div class="modal-card boxscore-modal-card">

@@ -115,3 +115,18 @@ export function renderPlayerPhysique(player) {
     <p class="small">Front view in the club's game kit; side view in a training kit without pads. Front and side share a height scale. Body shape and missing limb measurements are visual estimates.</p>
   </details>`;
 }
+
+export function renderPlayerEvaluation(evaluation = {}) {
+  const heading = evaluation.year == null ? evaluation.seasonLabel : `${evaluation.year} ${evaluation.seasonLabel?.toLowerCase()}`;
+  const cells = rows => `<dl class="player-evaluation-grid">${rows.map(({label, value, sample, sampleLabel, unit, derived}) => {
+    const score = unit === "made" ? `${value} of ${sample}` : `${value}${unit || ""}`;
+    const context = derived ? "Derived from base grade" : sample && unit !== "made" ? `Across ${sample} ${sampleLabel}` : "";
+    return `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(score)}</dd>${context ? `<dd class="small">${escapeHtml(context)}</dd>` : ""}</div>`;
+  }).join("")}</dl>`;
+  return `<div class="player-evaluation" id="playerEvaluation" tabindex="-1">
+    <section><h3>Key ratings</h3>${evaluation.ratings?.length ? cells(evaluation.ratings) : `<p class="small">${evaluation.scoutOnly ? "Individual ratings are hidden until this player joins the league." : "No position ratings recorded."}</p>`}</section>
+    <section><h3>${escapeHtml(heading || "Season production")}</h3>${evaluation.production?.length ? `
+      ${evaluation.games == null ? "" : `<p class="small">${escapeHtml(`${evaluation.games} ${evaluation.games === 1 ? "game" : "games"}${evaluation.historical ? " · most recent recorded season" : ""}`)}</p>`}${cells(evaluation.production)}` :
+      '<p class="small">No production recorded for this view.</p>'}</section>
+  </div>`;
+}

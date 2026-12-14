@@ -21,6 +21,7 @@ const CONTEXT_LABELS = Object.freeze({ build: "App version", screen: "Screen", s
 
 // An unsent note survives Cancel or Escape for as long as the page is open.
 let draft = { category: "bug", message: "", rating: null, includeContext: true };
+let latestDialog = 0;
 
 /** Turn a prompt's ratings and note into the text the player will see and can edit before sending. */
 export function describePromptNote({ note = "", ratings = {}, moment = "" } = {}) {
@@ -72,6 +73,7 @@ function formMarkup({ category, message, rating, includeContext }, context) {
     <p class="first-debrief-error" id="feedbackStatus" role="alert"></p>
     <div class="first-debrief-actions" id="feedbackFallback" style="display:none">
       <button type="button" class="btn" id="feedbackCopy">Copy message</button>
+      <button type="button" class="btn" id="feedbackDownload">Download message</button>
       <a class="btn" href="mailto:${FEEDBACK_EMAIL}">Email ${FEEDBACK_EMAIL}</a>
     </div>
     <div class="first-debrief-actions">
@@ -105,6 +107,7 @@ export function openFeedbackModal({ category = null, message = null, panel = nul
   if (typeof document === "undefined" || !document.body) return null;
   const existing = document.getElementById("feedbackModal");
   if (existing) return existing;
+  const dialogVersion = ++latestDialog;
 
   if (panel) {
     const rating = (name) => panel.querySelector(`[data-context-rating="${name}"]`)?.value;
@@ -175,6 +178,26 @@ export function openFeedbackModal({ category = null, message = null, panel = nul
       text.select?.();
     }
   });
+  overlay.querySelector("#feedbackDownload")?.addEventListener("click", () => {
+    const message = cleanFeedbackMessage(text.value);
+    if (!message) {
+      status.textContent = feedbackFailureMessage("invalid");
+      text.focus();
+      return;
+    }
+    const record = [`Franchise Architect: Football feedback`, `Kind: ${CATEGORY_LABELS[draft.category]}`, "", message];
+    if (draft.rating != null) record.push("", `Rating: ${draft.rating}/5`);
+    if (draft.includeContext && Object.keys(context).length) {
+      record.push("", "Technical details", ...Object.entries(context).map(([key, value]) => `${CONTEXT_LABELS[key]}: ${value}`));
+    }
+    const url = URL.createObjectURL(new Blob([record.join("\n")], { type: "text/plain;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "franchise-architect-feedback.txt";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    status.textContent = "Download started. Your note is still here.";
+  });
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -203,7 +226,9 @@ export function openFeedbackModal({ category = null, message = null, panel = nul
     sending = false;
     if (!overlay.isConnected) {
       // Closed while sending: a sent note must not come back as a draft.
-      if (result?.ok) draft = { ...draft, category: "bug", message: "", rating: null };
+      if (result?.ok && dialogVersion === latestDialog) {
+        draft = { ...draft, category: "bug", message: "", rating: null };
+      }
       return;
     }
     if (result?.ok) {

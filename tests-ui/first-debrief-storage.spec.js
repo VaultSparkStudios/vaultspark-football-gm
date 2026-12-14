@@ -11,14 +11,14 @@ for (const dismissWith of ["click", "Escape"]) {
       const dashboard = { franchiseId: "denied-storage", controlledTeamId: "BUF" };
       const storage = { getItem() { return null; }, setItem() { throw new DOMException("Storage quota exceeded", "QuotaExceededError"); } };
       // minGames: 0 mounts the card without a played season; the three-game wait has its own unit test.
-      window.pulseFixture = { module, dashboard, storage, minGames: 0, focusTarget: document.getElementById("createLeagueBtn") };
+      window.pulseFixture = { module, dashboard, storage, minGames: 0, focusTarget: document.getElementById("openLeagueOptionsBtn") };
       module.maybePromptFirstDebriefPulse(window.pulseFixture);
     });
     await expect(page.locator("#firstDebriefPulse")).toBeVisible();
     if (dismissWith === "click") await page.locator("#firstDebriefDecline").click();
     else await page.keyboard.press("Escape");
     await expect(page.locator("#firstDebriefPulse")).toHaveCount(0);
-    await expect(page.locator("#createLeagueBtn")).toBeFocused();
+    await expect(page.locator("#openLeagueOptionsBtn")).toBeFocused();
     expect(await page.evaluate(() => window.pulseFixture.module.maybePromptFirstDebriefPulse(window.pulseFixture))).toBe(false);
     expect(errors).toEqual([]);
   });
@@ -31,7 +31,7 @@ for (const unavailable of ["write-denied", "missing"]) {
     await page.evaluate(async unavailable => {
       const { maybePromptFirstDebriefPulse } = await import("/lib/firstDebriefPulse.js");
       const storage = unavailable === "missing" ? null : { getItem() { return null; }, setItem() { throw new DOMException("Storage quota exceeded", "QuotaExceededError"); } };
-      maybePromptFirstDebriefPulse({ dashboard: { franchiseId: "save-failure", controlledTeamId: "BUF" }, storage, minGames: 0, focusTarget: document.getElementById("createLeagueBtn") });
+      maybePromptFirstDebriefPulse({ dashboard: { franchiseId: "save-failure", controlledTeamId: "BUF" }, storage, minGames: 0, focusTarget: document.getElementById("openLeagueOptionsBtn") });
     }, unavailable);
     for (const rating of ["clarity", "agency", "pace", "returnIntent"]) await page.selectOption(`[name="${rating}"]`, "3");
     await page.getByRole("button", { name: "Save private check-in" }).click();
@@ -39,6 +39,6 @@ for (const unavailable of ["write-denied", "missing"]) {
     await expect(page.locator("#firstDebriefSavedTitle")).toHaveCount(0);
     await page.locator("#firstDebriefDecline").click();
     await expect(page.locator("#firstDebriefPulse")).toHaveCount(0);
-    await expect(page.locator("#createLeagueBtn")).toBeFocused();
+    await expect(page.locator("#openLeagueOptionsBtn")).toBeFocused();
   });
 }

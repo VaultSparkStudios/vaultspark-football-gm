@@ -46,6 +46,16 @@
           </section>
         </div>
       </section>
+      <section class="site-section" id="lineup-practice" aria-labelledby="lineupPracticeHeading">
+        <h2 id="lineupPracticeHeading">Replace an injured starter</h2>
+        <p>Give one of two quarterbacks the opener. Compare their ratings, then replay the same matchup to see the snaps, passing production and result each lineup recorded.</p>
+        <button type="button" class="btn-primary" id="openLineupPractice">Open the lineup</button>
+        <p role="status" id="lineupPracticeStatus"></p>
+        <p id="lineupPracticeBriefing"></p>
+        <div id="lineupPracticeChoices" class="deadline-result-grid"></div>
+        <div id="lineupPracticeResults" class="deadline-result-grid"></div>
+        <button type="button" id="compareLineupPractice" hidden>Play the other lineup</button>
+      </section>
       <section class="site-section" aria-labelledby="sharedChallengesHeading">
         <h2 id="sharedChallengesHeading">Shared leagues</h2>
         <ul>
@@ -57,5 +67,6 @@
     </main>
     <footer class="studio-legal-footer"><span class="studio-copyright" data-studio-copyright>© 2026 VaultSpark Studios LLC. All rights reserved.</span> · <a href="https://vaultsparkstudios.com/" rel="author">Studio home</a></footer>
     <script type="module" src="./lib/deadlinePracticePage.js"></script>
+    <script type="module" src="./lib/lineupPracticePage.js"></script>
   </body>
 </html>

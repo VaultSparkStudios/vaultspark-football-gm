@@ -184,9 +184,11 @@ function updateHeroActions() {
   if (heroTeam) heroTeam.hidden = returning;
   if (continueBtn) continueBtn.hidden = !hasActive;
   if (resumeBtn) resumeBtn.hidden = hasActive || !hasSaves;
+  prepareShareChoice();
   const savedSection = document.getElementById("savedLeaguesSection");
+  const manage = document.getElementById("manageSavesBtn");
+  if (manage) manage.hidden = !returning;
   if (savedSection && hasSaves) {
-    savedSection.open = true;
     // S136: a returning player's leagues sat below the feature tour, the
     // presets and the Census. They come first now, directly under the hero.
     const hero = document.querySelector(".setup-hero");
@@ -207,19 +209,14 @@ function renderActiveLeague(activeLeague) {
   updateHeroActions();
   if (!activeLeague || !activeLeague.currentYear) {
     text.textContent = state.saves.length
-      ? "Pick a saved league below, or start a fresh franchise."
-      : "New here? Pick your team or let us surprise you, then start.";
+      ? "Resume your latest save or pick another under Manage saves."
+      : "Choose a team or let us surprise you.";
     button.disabled = true;
     return;
   }
 
   const team = activeLeague.controlledTeamAbbrev || activeLeague.controlledTeamId || "-";
-  const name = activeLeague.controlledTeamName ? ` - ${activeLeague.controlledTeamName}` : "";
-  const mode = activeLeague.mode ? ` | ${activeLeague.mode}` : "";
-  const config = activeLeague.configSummary
-    ? ` | ${activeLeague.configSummary.franchiseArchetype?.label || ""} / ${activeLeague.configSummary.difficultyPreset?.label || ""}`
-    : "";
-  text.textContent = `Active: ${activeLeague.currentYear} W${activeLeague.currentWeek} (${activeLeague.phase}) Team ${team}${name}${mode}${config}`;
+  text.textContent = "Your franchise is ready on this device.";
   // S133: the button says where you left off, so a returning player sees their
   // club and week before they click.
   const club = activeLeague.controlledTeamName || team;
@@ -519,7 +516,7 @@ function prepareShareChoice() {
   if (!choice) return;
   try {
     const storage = window.localStorage;
-    choice.hidden = !storage || Boolean(storage.getItem(COMMUNITY_OFFER_KEY) || storage.getItem(COMMUNITY_CONSENT_KEY));
+    choice.hidden = state.hasActiveLeague || !storage || Boolean(storage.getItem(COMMUNITY_OFFER_KEY) || storage.getItem(COMMUNITY_CONSENT_KEY));
   } catch { choice.hidden = true; }
 }
 
@@ -538,7 +535,24 @@ async function applyShareChoice({ fromHero = false } = {}) {
   }
 }
 
+function hasOpenBrowserLeague() {
+  return getRuntimeMode() === "client" && state.hasActiveLeague;
+}
+
+async function confirmLeagueReplacement(title, confirmLabel) {
+  const dialog = document.getElementById("replaceOpenLeague");
+  if (dialog.open) return false;
+  document.getElementById("replaceOpenLeagueTitle").textContent = title;
+  document.getElementById("replaceOpenLeagueConfirm").textContent = confirmLabel;
+  dialog.returnValue = "cancel";
+  const answer = new Promise(resolve => dialog.addEventListener("close", () => resolve(dialog.returnValue), { once: true }));
+  dialog.showModal();
+  return await answer === "replace";
+}
+
 async function createLeague({ fromHero = false } = {}) {
+  const preserveOpenLeague = hasOpenBrowserLeague();
+  if (preserveOpenLeague && !await confirmLeagueReplacement("Start a different franchise?", "Start the new franchise")) return;
   return enterGame(async () => {
     setStatus("Creating league...");
     await api("/api/new-league", {
@@ -546,6 +560,7 @@ async function createLeague({ fromHero = false } = {}) {
       timeoutMs: 60_000,
       beforeCommunityReceipt: () => applyShareChoice({ fromHero }),
       body: {
+        ...(preserveOpenLeague && { preserveOpenLeague }),
         seed: Number(document.getElementById("seedInput").value || Date.now()),
         startYear: Number(document.getElementById("startYearInput").value || state.currentYear),
         mode: document.getElementById("modeInput").value,
@@ -568,16 +583,20 @@ async function createLeague({ fromHero = false } = {}) {
 }
 
 async function resumeSlot(slot) {
+  const preserveOpenLeague = hasOpenBrowserLeague();
+  if (preserveOpenLeague && !await confirmLeagueReplacement(`Open saved franchise “${slot}”?`, "Open this save")) return;
   return enterGame(async () => {
     setStatus(`Loading ${slot}...`);
-    await api("/api/saves/load", { method: "POST", body: { slot } });
+    await api("/api/saves/load", { method: "POST", body: { slot, ...(preserveOpenLeague && { preserveOpenLeague }) } });
   });
 }
 
 async function resumeBackup(slot) {
+  const preserveOpenLeague = hasOpenBrowserLeague();
+  if (preserveOpenLeague && !await confirmLeagueReplacement("Restore this backup?", "Restore this backup")) return;
   return enterGame(async () => {
     setStatus(`Restoring backup ${slot}...`);
-    await api("/api/backups/load", { method: "POST", body: { slot } });
+    await api("/api/backups/load", { method: "POST", body: { slot, ...(preserveOpenLeague && { preserveOpenLeague }) } });
   });
 }
 
@@ -602,6 +621,18 @@ async function deleteBackupSlot() {
 }
 
 function bindEvents() {
+  const openOptions = (buttonId, detailsId) => {
+    document.getElementById(buttonId)?.addEventListener("click", () => {
+      const details = document.getElementById(detailsId);
+      details.hidden = false;
+      details.open = true;
+      details.scrollIntoView({ block: "start" });
+      details.querySelector("summary")?.focus({ preventScroll: true });
+    });
+  };
+  openOptions("manageSavesBtn", "savedLeaguesSection");
+  openOptions("openScenariosBtn", "moreWaysToStart");
+  openOptions("openLeagueOptionsBtn", "advanced");
   window.addEventListener("vsfgm:runtime-fallback", (event) => {
     const reason = event?.detail?.reason ? ` ${event.detail.reason}` : "";
     setStatus(`Server unreachable — switched to client-only mode.${reason}`);
@@ -862,6 +893,7 @@ function applyChallenge(decoded, message = null, { weekly = false } = {}) {
         ? `Challenge accepted — beat ${decoded.rivalSeasons} season${decoded.rivalSeasons === 1 ? "" : "s"}${decoded.rivalName ? ` set by ${decoded.rivalName}` : ""}. Create the league to begin.`
         : "Challenge league loaded — create the league to begin.")
   );
+  document.getElementById("advanced").open = true;
   document.getElementById("createLeagueBtn")?.scrollIntoView?.({ block: "center", behavior: "smooth" });
 }
 

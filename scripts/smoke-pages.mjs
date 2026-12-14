@@ -242,7 +242,7 @@ async function main() {
     await page.goto(baseUrl, { waitUntil: "networkidle" });
     await page.evaluate(() => window.localStorage.clear());
     await page.goto(baseUrl, { waitUntil: "networkidle" });
-    await page.waitForSelector("#createLeagueBtn");
+    await page.waitForSelector("#instantStartBtn");
     const runtimeMode = await page.$eval("#runtimeModeSelect", (el) => el.value);
     if (runtimeMode !== "client") throw new Error(`Expected client runtime default, received ${runtimeMode}`);
     // The Pages build has no server, so it ships no developer runtime controls at all.
@@ -253,7 +253,7 @@ async function main() {
       throw new Error(`Expected Pages runtime description to explain browser-local persistence, received: ${runtimeDescription}`);
     }
 
-    await page.click("#createLeagueBtn");
+    await page.click("#instantStartBtn");
     await page.waitForURL(`**/game.html?resume=tab`, { timeout: 15000 });
     await page.getByRole("button", { name: /Request More Scouting/ }).click();
     await page.getByRole("button", { name: "Confirm Call" }).click();

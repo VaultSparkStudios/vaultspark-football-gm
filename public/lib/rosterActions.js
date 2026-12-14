@@ -7,13 +7,33 @@ let bound = false;
 export function bindRosterActions() {
   if (bound) return;
   bound = true;
-  document.getElementById('rosterTable').addEventListener('click', event => {
+  document.getElementById('rosterPlayerSearch').addEventListener('input', renderRoster);
+  document.getElementById('rosterAvailabilityFilter').addEventListener('change', renderRoster);
+  document.getElementById('rosterTable').addEventListener('click', async event => {
     const select = event.target.closest('button[data-designation-select]');
-    if (select) { setSelectedDesignationPlayer(select.dataset.designationSelect); renderRoster(); return; }
+    if (select) {
+      setSelectedDesignationPlayer(select.dataset.designationSelect);
+      renderRoster();
+      const controls = document.getElementById('rosterPlayerActions');
+      controls.open = true;
+      controls.querySelector('summary').focus();
+      return;
+    }
     const button = event.target.closest('button[data-act]');
     if (!button) return;
     const teamId = (document.getElementById('rosterTeamSelect').value || state.dashboard?.controlledTeamId || 'BUF').toUpperCase();
-    runAction(() => applyRosterMove({ teamId, playerId: button.dataset.id, act: button.dataset.act }),
+    const { id: playerId, act } = button.dataset;
+    if (act === 'release') {
+      const player = state.roster.find(row => row.id === playerId);
+      const confirm = document.getElementById('confirmRosterRelease');
+      if (!player || confirm.open) return;
+      document.getElementById('confirmRosterReleaseTitle').textContent = `Release ${player.name}?`;
+      confirm.returnValue = 'cancel';
+      const result = new Promise(resolve => confirm.addEventListener('close', () => resolve(confirm.returnValue), { once: true }));
+      confirm.showModal();
+      if (await result !== 'release') return;
+    }
+    runAction(() => applyRosterMove({ teamId, playerId, act }),
       'Reviewing roster move...', { key: 'roster-move', controls: [button] });
   });
   document.getElementById('cancelStandardElevationBtn').addEventListener('click', clearStandardElevationPreview);

@@ -1,5 +1,6 @@
 import { handleTradeOffersRequest } from "../../runtime/handlers/tradeOffersHandler.js";
 import { runDeadlinePractice } from "../../runtime/deadlinePractice.js";
+import { runLineupPractice } from "../../runtime/lineupPractice.js";
 import { createSession } from "../../runtime/bootstrap.js";
 import { readRequestBody } from "../httpHardening.js";
 
@@ -11,13 +12,15 @@ export async function handleTradesRoutes(req, res, url, ctx) {
   const { parseJsonBody, sendJson, toInt } = ctx;
 
   if (req.method === "GET" && url.pathname === "/api/deadline-practice") {
-    const result = runDeadlinePractice(createSession);
+    const practice = url.searchParams.get("case") === "lineup-v1" ? runLineupPractice : runDeadlinePractice;
+    const result = practice(createSession);
     sendJson(res, result.ok ? 200 : 409, result);
     return true;
   }
   if (req.method === "POST" && url.pathname === "/api/deadline-practice") {
     const body = parseJsonBody(await readRequestBody(req));
-    const result = runDeadlinePractice(createSession, body?.choice ?? "");
+    const practice = url.searchParams.get("case") === "lineup-v1" ? runLineupPractice : runDeadlinePractice;
+    const result = practice(createSession, body?.choice ?? "");
     sendJson(res, result.ok ? 200 : 400, result);
     return true;
   }

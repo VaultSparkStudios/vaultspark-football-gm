@@ -14,7 +14,7 @@ function controlledTeamId(dashboard = {}) {
   return dashboard.controlledTeamId || team.teamId || team.abbrev || null;
 }
 
-export function buildDecisionArchiveModel({ dashboard = {}, transactions = [], pickOutcomes = [], selectedYear = null, limit = 12, availableYears = null } = {}) {
+export function buildDecisionArchiveModel({ dashboard = {}, transactions = [], pickOutcomes = [], lineups = [], coaching = [], selectedYear = null, limit = 12, availableYears = null } = {}) {
   const anthology = buildDecisionAnthology({
     teamId: controlledTeamId(dashboard),
     throughYear: dashboard.currentYear,
@@ -36,12 +36,32 @@ export function buildDecisionArchiveModel({ dashboard = {}, transactions = [], p
     years,
     activeYear,
     volume,
+    clubName: dashboard.controlledTeam?.name || dashboard.controlledTeamName || "Your club",
+    lineups,
+    coaching,
     disclaimer: anthology.disclaimer,
     disclosure: "The archive shows recorded weekly plans, trade decisions and draft picks."
   });
 }
 
 const SOURCE_LABELS = Object.freeze({ weeklyPlans: "weekly plans", gmChoices: "GM choices", trades: "trades", draftCalls: "draft calls" });
+
+function renderClubChronicle(model) {
+  const lineups = model.lineups || [];
+  const coaching = model.coaching || [];
+  if (!lineups.length && !coaching.length && !model.volume) return "";
+  const draft = model.volume?.turningPoints.filter(point => point.source === "draft") || [];
+  const trade = model.volume?.turningPoints.find(point => point.source === "trade") || model.volume?.otherTrades?.[0];
+  return `<section class="panel club-chronicle" aria-labelledby="clubChronicleHeading">
+    <h3 id="clubChronicleHeading">${escapeHtml(model.clubName)} · ${escapeHtml(model.activeYear)} Club Chronicle</h3>
+    ${trade ? `<p>${escapeHtml(trade.title)}. ${escapeHtml(trade.observedEvidence)}</p>` : ""}
+    ${draft.length ? `<p>${escapeHtml(draft.map(point => point.title).join(" · "))}</p>` : ""}
+    ${lineups.length ? `<h4>Lineup decisions</h4><ul>${lineups.map(row => `<li>Week ${escapeHtml(row.week)} · ${escapeHtml(row.position)} ·
+      <button type="button" class="link-btn" data-player-id="${escapeHtml(row.playerId)}">${escapeHtml(row.playerName)}</button> moved to first on the chart.
+      ${escapeHtml(row.superseded ? "Another order followed before the game." : row.snaps == null ? "Game usage is not available for this decision." : `${row.snaps} snaps recorded that week.`)}</li>`).join("")}</ul>` : ""}
+    ${coaching.length ? `<h4>Coaching moves</h4><ul>${coaching.map(row => `<li>${escapeHtml(`${row.action} ${row.name || "a coach"}${row.role ? ` · ${row.role}` : ""}`)}</li>`).join("")}</ul>` : ""}
+  </section>`;
+}
 
 function renderDecisionCard(point, seasonYear) {
   const title = point.rank ? `#${point.rank} ${point.title}` : point.title;
@@ -70,7 +90,9 @@ function renderDecisionCard(point, seasonYear) {
 }
 
 export function renderDecisionArchiveHtml(model = {}) {
+  const chronicle = renderClubChronicle(model);
   if (!model.volume) {
+    if (chronicle) return chronicle;
     return `<div class="history-empty">No recorded General Manager decisions are archived yet. Complete a weekly plan, trade, or draft call to open the first volume.</div>
       <p class="small muted">${escapeHtml(model.disclaimer || "Sparse seasons remain sparse; no result is inferred.")}</p>`;
   }
@@ -87,7 +109,7 @@ export function renderDecisionArchiveHtml(model = {}) {
         <div class="history-gallery decision-archive-gallery">${volume.otherTrades.map((trade) => renderDecisionCard(trade, volume.seasonYear)).join("")}</div>
       </details>`
     : "";
-  return `<div class="history-spotlight">
+  return `${chronicle}<div class="history-spotlight">
       <div class="history-spotlight-mark">
         <div class="history-spotlight-label">${escapeHtml(`Volume ${volume.seasonYear} · ${volume.status}`)}</div>
         <div class="history-spotlight-meta">${escapeHtml(`${volume.turningPointCount} recorded turning point${volume.turningPointCount === 1 ? "" : "s"} · ${volume.sourceCoverage}/4 decision types`)}</div>

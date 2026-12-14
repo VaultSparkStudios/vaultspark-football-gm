@@ -497,7 +497,7 @@ export async function loadRoster() {
   const roster = await loadUiIsland("roster");
   const actions=await import('./rosterActions.js');actions.bindRosterActions();
   const teamId = (document.getElementById("rosterTeamSelect").value || state.dashboard?.controlledTeamId || "BUF").toUpperCase();
-  const query = new URLSearchParams({ team: teamId });
+  const query = new URLSearchParams({ team: teamId, portraits: "1" });
   const pos = document.getElementById("rosterPosFilter").value;
   const minOverall = document.getElementById("rosterMinOverallFilter").value;
   const minAge = document.getElementById("rosterMinAgeFilter").value;
@@ -511,7 +511,7 @@ export async function loadRoster() {
   const data = await api(`/api/roster?${query.toString()}`);
   const claims = data.injuryClaims?.length ? await loadUiIsland("injuryClaims") : getLoadedUiIsland("injuryClaims");
   const currentTeamId = (document.getElementById("rosterTeamSelect").value || state.dashboard?.controlledTeamId || "BUF").toUpperCase();
-  const currentKey = new URLSearchParams({ team: currentTeamId });
+  const currentKey = new URLSearchParams({ team: currentTeamId, portraits: "1" });
   const currentPos = document.getElementById("rosterPosFilter").value;
   const currentMinOverall = document.getElementById("rosterMinOverallFilter").value;
   const currentMinAge = document.getElementById("rosterMinAgeFilter").value;
@@ -699,17 +699,28 @@ export async function loadScouting() {
 }
 
 export async function loadDepthChart() {
-  const roster = await loadUiIsland("roster");
   const teamId = (document.getElementById("depthTeamSelect").value || state.dashboard?.controlledTeamId || "BUF").toUpperCase();
   const position = document.getElementById("depthPositionSelect").value;
-  const token = beginHydration("depth-chart", `${teamId}:${position}`);
-  const [payload, rosterPayload] = await Promise.all([
+  const key = `${teamId}:${position}`;
+  const editEpoch = state.depthEditEpoch;
+  const token = beginHydration("depth-chart", key);
+  if (key !== state.depthLoadedKey) {
+    state.depthLoadedKey = null;
+    document.getElementById("depthTable").innerHTML = "<tr><td>Loading this position…</td></tr>";
+    document.getElementById("depthCompare").hidden = true;
+    document.getElementById("depthRoomSummary").textContent = "";
+    for (const id of ["depthBestLineupBtn", "saveDepthBtn", "depthUndoBtn"]) document.getElementById(id).hidden = true;
+  }
+  const [payload, rosterPayload, roster] = await Promise.all([
     api(`/api/depth-chart?team=${encodeURIComponent(teamId)}`),
-    api(`/api/roster?team=${encodeURIComponent(teamId)}`)
+    api(`/api/roster?team=${encodeURIComponent(teamId)}&evaluation=1&portraits=1`),
+    loadUiIsland("roster")
   ]);
   const currentTeamId = (document.getElementById("depthTeamSelect").value || state.dashboard?.controlledTeamId || "BUF").toUpperCase();
   const currentPosition = document.getElementById("depthPositionSelect").value;
   commitHydration(token, `${currentTeamId}:${currentPosition}`, () => {
+  if (state.depthLoadedKey === key && state.depthEditEpoch !== editEpoch) return;
+  state.depthLoadedKey = key;
   state.depthChart = payload.depthChart || null;
   state.depthSnapShare = payload.snapShare || null;
   state.depthDefaultShares = Object.fromEntries(

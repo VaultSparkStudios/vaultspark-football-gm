@@ -379,7 +379,7 @@ export function createClientSessionRecovery({
       const backgroundWasRunning = jobRecords.some(job => job.status === "queued" || job.status === "running");
       if (route === "/api/backups/before-transfer" && backgroundWasRunning) throw recoveryError("Wait for simulation to finish before receiving a league. Your transfer code is still unused.", "RECOVERY_SIMULATION_ACTIVE");
       if (replacement && backgroundWasRunning) throw recoveryError("Wait for the background simulation to finish before switching franchises.", "RECOVERY_SIMULATION_ACTIVE");
-      if (!replacement) await ensureRestored();
+      if (!replacement || options.body?.preserveOpenLeague === true) await ensureRestored();
       const mutation = method === "GET" ? STATEFUL_READS.has(route) : !CHECKPOINT_EXCLUSIONS.has(route);
       const deletesReference = method !== "GET" && ["/api/saves/delete", "/api/backups/delete"].includes(route) &&
         durableReference && (await loadShared()).safeSlotName(options.body?.slot) === durableReference.slot;

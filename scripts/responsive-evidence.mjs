@@ -361,7 +361,8 @@ async function captureTutorialCompletion(browser, viewport, baseUrl, outputDir, 
   page.on("pageerror", (error) => runtimeErrors.push({ viewport: viewport.name, type: "tutorial-completion", message: error.message }));
   try {
     await page.goto(baseUrl, { waitUntil: "networkidle" });
-    await page.evaluate(() => { document.getElementById("seedInput").value = "20260306"; });
+    await page.locator("#openLeagueOptionsBtn").click();
+    await page.locator("#seedInput").fill("20260306");
     await page.locator("#createLeagueBtn").click();
     await page.waitForURL("**/game.html?resume=tab", { timeout: 90_000 });
     await page.locator("#tutSkipBtn").waitFor({ state: "visible" });
@@ -584,16 +585,15 @@ async function runEvidence() {
       await page.goto(baseUrl, { waitUntil: "networkidle" });
       await page.evaluate(() => localStorage.clear());
       await page.reload({ waitUntil: "networkidle" });
-      await page.waitForSelector("#createLeagueBtn");
+      await page.waitForSelector("#instantStartBtn");
       for (const theme of evidenceThemes) {
         await setTheme(page, theme);
-        await capture(page, outputDir, `${viewport.name}-setup-${theme}`, ["#createLeagueBtn", "#themeToggleBtn"], records);
+        await capture(page, outputDir, `${viewport.name}-setup-${theme}`, ["#instantStartBtn", "#themeToggleBtn"], records);
       }
 
       await setTheme(page, "dark");
-      await page.evaluate(() => {
-        document.getElementById("seedInput").value = "20260306";
-      });
+      await page.locator("#openLeagueOptionsBtn").click();
+      await page.locator("#seedInput").fill("20260306");
       await page.click("#createLeagueBtn");
       await page.waitForURL("**/game.html?resume=tab", { timeout: 90_000 });
       await page.waitForSelector("#statusChip");

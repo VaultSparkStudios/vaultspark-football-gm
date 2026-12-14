@@ -101,6 +101,7 @@ import {
 } from "../engine/depthChartUsage.js";
 import { coverageDepthRating, positionRatingKeys, GROWTH_WINDOW_MAX_AGE, PLAYER_DEVELOPMENT_PROFILE } from "../domain/ratings.js";
 import { playerAttributeSummary } from "../domain/attributeCategories.js";
+import { buildPositionEvaluation, positionEvaluationRatings } from "../domain/positionEvaluation.js";
 import { playingStyleFor } from "../domain/playingStyle.js";
 import {
   DEVELOPMENT_ENVIRONMENT_PROFILE,
@@ -171,7 +172,8 @@ import { RNGStreams } from "../utils/rngStreams.js";
 import { createSessionModules } from "./modules/sessionModules.js";
 import { createServices } from "./services/index.js";
 import { architectLedgerForTeam } from "./architectLedger.js";
-import { archivedDecisionVolumes, archiveTradeDecision, involvesClub, isDecisionTrade } from "./dynastyDecisionArchive.js";
+import { archivedDecisionVolumes, archiveCoachingDecision, archiveLineupDecision, archiveTradeDecision, involvesClub,
+  isCoachingDecision, isDecisionTrade, lineupGameUsage, recordLineupGameUsage } from "./dynastyDecisionArchive.js";
 import { getArchitectThesis, setArchitectThesis } from "../engine/architectThesis.js";
 import { buildArchitectMasteryPortfolio } from "../engine/architectMasteryPortfolio.js";
 import {
@@ -5199,7 +5201,7 @@ export class GameSession {
     return output;
   }
 
-  setDepthChart({ teamId, position, playerIds, snapShares = null }) {
+  setDepthChart({ teamId, position, playerIds, snapShares = null, recordDecision = false }) {
     if (!this.getTeamById(teamId)) return { ok: false, error: "Invalid team." };
     const team = teamById(this.league, teamId);
     const allowed = new Set(
@@ -5211,6 +5213,7 @@ export class GameSession {
     if (!sanitized.length) return { ok: false, error: "No valid players for depth chart." };
     ensureDepthCharts(this.league);
     ensureDepthChartSnapShares(this.league);
+    const previousFirst = this.league.depthCharts[teamId][position]?.[0];
     this.league.depthCharts[teamId][position] = sanitized;
     const orderedPlayers = sanitized
       .map((id) => teamPlayersAll(this.league, teamId).find((player) => player.id === id))
@@ -5238,6 +5241,10 @@ export class GameSession {
       nextShares[playerId] = share;
     }
     this.league.depthChartSnapShares[teamId][position] = nextShares;
+    const first = orderedPlayers[0];
+    if (recordDecision && teamId === this.controlledTeamId && first && first.id !== previousFirst) {
+      this.logTransaction({ type: "lineup-order", teamId, playerId: first.id, playerName: first.name, details: { position } });
+    }
     return {
       ok: true,
       teamId,
@@ -6901,8 +6908,8 @@ export class GameSession {
       for (const draft of completedDrafts.slice(12)) {
         const selections = (draft.selections || [])
           .filter((selection) => selection?.playerId || selection?.player)
-          .map(({ originalTeamId, round, pick, teamId, playerId, player, pos, userSelected, compensatory }) =>
-            ({ originalTeamId, round, pick, teamId, playerId, player, pos, userSelected, ...(compensatory && { compensatory }) }));
+          .map(({ originalTeamId, round, pick, teamId, teamName, playerId, player, pos, userSelected, compensatory }) =>
+            ({ originalTeamId, round, pick, teamId, ...(teamName && { teamName }), playerId, player, pos, userSelected, ...(compensatory && { compensatory }) }));
         if (!selections.length) continue;
         this.league.archivedDraftPicks = [
           { year: draft.year, selections },
@@ -7210,6 +7217,7 @@ export class GameSession {
       const existing = this.league.gameArchive.findIndex((entry) => entry.gameId === summary.gameId);
       if (existing >= 0) this.league.gameArchive.splice(existing, 1, summary);
       else this.league.gameArchive.push(summary);
+      recordLineupGameUsage(this.league, summary, this.controlledTeamId);
     }
     applyArchiveRetention(this.league);
   }
@@ -7287,11 +7295,20 @@ export class GameSession {
       ...pickDefined({ teamId, teamA, teamB, playerId, playerName }),
       details
     };
-    if (isDecisionTrade(entry)) entry.decisionTeamId = involvesClub(entry, this.controlledTeamId) ? this.controlledTeamId : null;
+    if (isDecisionTrade(entry)) {
+      entry.decisionTeamId = involvesClub(entry, this.controlledTeamId) ? this.controlledTeamId : null;
+      if (entry.decisionTeamId) {
+        entry.teamAName = this.getTeamById(teamA)?.name;
+        entry.teamBName = this.getTeamById(teamB)?.name;
+      }
+    }
+    if (isCoachingDecision(entry) && teamId === this.controlledTeamId) entry.decisionTeamId = teamId;
     this.league.transactionLog.push(entry);
     if (this.league.transactionLog.length > 5000) {
       for (const expired of this.league.transactionLog.splice(0, this.league.transactionLog.length - 5000)) {
         archiveTradeDecision(this.league, expired, this.controlledTeamId);
+        archiveLineupDecision(this.league, expired);
+        archiveCoachingDecision(this.league, expired, this.controlledTeamId);
       }
     }
     this.appendEvent("transaction", entry);
@@ -7332,7 +7349,8 @@ export class GameSession {
         if (selection.compensatory || !selection.originalTeamId) continue;
         const pickId = `PICK-${draft.year}-${selection.originalTeamId}-R${selection.round}`;
         if (!wanted.delete(pickId)) continue;
-        outcomes.push({ pickId, year: draft.year, pick: selection.pick, teamId: selection.teamId, playerId: selection.playerId, player: selection.player, position: selection.pos });
+        outcomes.push({ pickId, year: draft.year, pick: selection.pick, teamId: selection.teamId,
+          teamName: selection.teamName || this.getTeamById(selection.teamId)?.name, playerId: selection.playerId, player: selection.player, position: selection.pos });
       }
       if (!wanted.size) break;
     }
@@ -7343,13 +7361,15 @@ export class GameSession {
     const teamId = this.controlledTeamId;
     const transactions = this.league.transactionLog.filter((entry) =>
       isDecisionTrade(entry) && involvesClub(entry, teamId));
+    const lineupChanges = this.league.transactionLog.filter(entry => entry.type === "lineup-order" && entry.teamId === teamId);
+    const coachingChanges = this.league.transactionLog.filter(entry => entry.teamId === teamId && isCoachingDecision(entry));
     const architectLedger = architectLedgerForTeam(this.league, teamId, 40);
     const archives = archivedDecisionVolumes(this.league, teamId);
     const drafts = [...this.league.draftHistory, ...this.league.archivedDraftPicks];
     const pending = this.league.pendingDraft;
     if (pending?.selections?.length && !drafts.some((draft) => draft.year === pending.year)) drafts.push(pending);
     const ownDrafts = drafts.filter((draft) => draft.selections?.some((selection) => selection.teamId === teamId));
-    const recentYears = [...transactions, ...architectLedger, ...ownDrafts].map((entry) => Number(entry.year));
+    const recentYears = [...transactions, ...lineupChanges, ...coachingChanges, ...architectLedger, ...ownDrafts].map((entry) => Number(entry.year));
     const years = [...new Set([...archives.keys(), ...recentYears])]
       .filter((year) => Number.isInteger(year) && year > 0 && year <= this.currentYear)
       .sort((left, right) => right - left);
@@ -7359,11 +7379,35 @@ export class GameSession {
       ...(selected?.trades || []).filter((entry) => involvesClub(entry, teamId)),
       ...transactions.filter((entry) => Number(entry.year) === year)
     ];
+    const seenLineupRooms = new Set();
     return {
       year,
       years,
-      transactions: selectedTransactions,
+      transactions: selectedTransactions.map(entry => ({ ...entry,
+        teamAName: entry.teamAName || this.getTeamById(entry.teamA)?.name,
+        teamBName: entry.teamBName || this.getTeamById(entry.teamB)?.name })),
       pickOutcomes: this.getTradedPickOutcomes(selectedTransactions),
+      lineups: [...(selected?.lineups || []), ...lineupChanges.filter(entry => entry.year === year)]
+        .filter(entry => entry.teamId === teamId)
+        .sort((left, right) => right.week - left.week || (right.seq || 0) - (left.seq || 0))
+        .slice(0, 20)
+        .map(entry => {
+          const room = `${entry.week}:${entry.phase}:${entry.details?.position}`;
+          const superseded = seenLineupRooms.has(room);
+          seenLineupRooms.add(room);
+          let usage = null;
+          if (!superseded && entry.phase === "regular-season") {
+            const game = !entry.usage && this.league.gameArchive.find(row => row.year === entry.year && row.week === entry.week && row.seasonType === "regular"
+              && (row.homeTeamId === teamId || row.awayTeamId === teamId));
+            usage = entry.usage || lineupGameUsage(game, teamId, entry.playerId);
+          }
+          return { id: entry.id, week: entry.week, playerId: entry.playerId, playerName: entry.playerName,
+            position: entry.details?.position, superseded, snaps: usage?.snaps ?? null, gameId: usage?.gameId ?? null };
+        }),
+      coaching: [...(selected?.coaching || []).filter(entry => entry.teamId === teamId), ...coachingChanges.filter(entry => entry.year === year)]
+        .slice(-10).reverse().map(entry => ({
+        week: entry.week, role: entry.details?.role, name: entry.details?.name, action: entry.type === "coach-hire" ? "Hired" : "Released"
+      })),
       draftHistory: ownDrafts.filter((entry) => Number(entry.year) === year).map((draft) => ({
         year, selections: draft.selections.filter((selection) => selection.teamId === teamId)
       })),
@@ -7484,7 +7528,7 @@ export class GameSession {
       ])
     );
 
-    return {
+    const profile = {
       player: {
         id: player.id,
         name: player.name,
@@ -7553,6 +7597,8 @@ export class GameSession {
       eligibleRetiredNumberTeams: this.getEligibleRetiredNumberTeams(playerId),
       transactionHistory: this.getTransactionLog({ playerId, limit: 80 })
     };
+    profile.evaluation = buildPositionEvaluation({ ...profile, currentYear: this.currentYear });
+    return profile;
   }
 
   draftUserPick({ playerId }) {
@@ -7584,6 +7630,7 @@ export class GameSession {
       pick: draft.currentPick,
       round,
       teamId: teamOnClock,
+      teamName: this.getTeamById(teamOnClock)?.name,
       originalTeamId: slot?.originalTeamId || teamOnClock,
       acquired: slot?.acquired === true,
       compensatory: slot?.compensatory === true,
@@ -7698,6 +7745,7 @@ export class GameSession {
         pick: draft.currentPick,
         round,
         teamId: teamOnClock,
+        teamName: this.getTeamById(teamOnClock)?.name,
         originalTeamId: slot?.originalTeamId || teamOnClock,
         acquired: slot?.acquired === true,
         compensatory: slot?.compensatory === true,
@@ -8055,7 +8103,7 @@ export class GameSession {
     return offerInjuryClaimSettlement(this.league, args);
   }
 
-  getRoster(teamId = this.controlledTeamId) {
+  getRoster(teamId = this.controlledTeamId, { evaluation = false, portraits = false } = {}) {
     return this.getTeamPlayersById(teamId).map((player) => ({
       id: player.id,
       name: player.name,
@@ -8074,6 +8122,8 @@ export class GameSession {
       archetype: player.archetype || null,
       playingStyle: playingStyleFor(player.position, player.archetype),
       attributes: playerAttributeSummary(player.position, player.ratings),
+      ...(evaluation && { keyRatings: positionEvaluationRatings(player.position, player.ratings) }),
+      ...(portraits && { appearance: playerAppearance(player) }),
       rosterSlot: player.rosterSlot,
       reserveStatus: describeReserveReturn(this.league, player, { ...reserveContextForSession(this), practiceSettings: this.getLeagueSettings() }),
       standardElevation: player.rosterSlot === 'practice' || player.standardElevations ? {
@@ -8623,6 +8673,7 @@ export class GameSession {
     return {
       teamId,
       teamName: team?.name || teamId,
+      identity: team ? toTeamIdentity(team) : null,
       seasons: this.statBook.getTeamSeasonTable({ team: teamId }).sort((a, b) => a.year - b.year),
       championships: this.league.champions.filter((entry) => entry.championTeamId === teamId),
       retiredNumbers: (team?.retiredNumbers || []).slice().sort((a, b) => (a.number || 0) - (b.number || 0))

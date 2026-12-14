@@ -23,6 +23,7 @@ import { inspectSnapshotCompatibility, migrateSnapshot, snapshotErrorPayload } f
 import { authorizeCommand } from "../../runtime/franchiseAuthority.js";
 import { runCareerCommand } from "../../runtime/careerCommand.js";
 import { runDeadlinePractice } from "../../runtime/deadlinePractice.js";
+import { runLineupPractice } from "../../runtime/lineupPractice.js";
 import { handleArchitectThesisRequest } from "../../runtime/handlers/architectThesisHandler.js";
 import { handleTradeOffersRequest } from "../../runtime/handlers/tradeOffersHandler.js";
 import { handleFranchiseMomentRequest } from "../../runtime/handlers/franchiseMomentHandler.js";
@@ -451,6 +452,12 @@ export function createLocalApiRuntime({
     }
   }
 
+  async function openLeagueReplacementError(body) {
+    if (body?.preserveOpenLeague !== true) return null;
+    if (activeSimulationJob()) return "Wait for simulation to finish before switching franchises.";
+    return await writeAutoBackup("before-replacement") ? null : "The open franchise could not be backed up. Free some browser storage before switching franchises.";
+  }
+
   function runSimulationJob(jobId) {
     const job = simJobs.get(jobId);
     if (!job || job.status === "cancelled" || job.status === "completed" || job.status === "failed") return;
@@ -601,11 +608,13 @@ export function createLocalApiRuntime({
       }
 
       if (method === "GET" && pathname === "/api/deadline-practice") {
-        const result = runDeadlinePractice(buildSession);
+        const practice = url.searchParams.get("case") === "lineup-v1" ? runLineupPractice : runDeadlinePractice;
+        const result = practice(buildSession);
         return finish(jsonResponse(result.ok ? 200 : 409, result));
       }
       if (method === "POST" && pathname === "/api/deadline-practice") {
-        const result = runDeadlinePractice(buildSession, body?.choice ?? "");
+        const practice = url.searchParams.get("case") === "lineup-v1" ? runLineupPractice : runDeadlinePractice;
+        const result = practice(buildSession, body?.choice ?? "");
         return finish(jsonResponse(result.ok ? 200 : 400, result));
       }
 
@@ -645,13 +654,13 @@ export function createLocalApiRuntime({
             })
           );
         }
-        session = buildSession({
+        const replacement = buildSession({
           seed: toInt(body?.seed) || now(),
           startYear: toInt(body?.startYear) || currentYear,
           mode: body?.mode === "play" ? "play" : "drive",
           controlledTeamId: body?.controlledTeamId || "BUF"
         });
-        session.league.settings = resolveLeagueSettings(
+        replacement.league.settings = resolveLeagueSettings(
           {
             eraProfile: body?.eraProfile || "modern",
             franchiseArchetype: body?.franchiseArchetype || "balanced",
@@ -663,12 +672,14 @@ export function createLocalApiRuntime({
             enableCompPicks: toBool(body?.enableCompPicks, true),
             enableChemistry: toBool(body?.enableChemistry, true)
           },
-          session.getLeagueSettings()
+          replacement.getLeagueSettings()
         );
-        session.league.scouting.weeklyPoints = session.league.settings.scoutingWeeklyPoints;
-        applyInitialLeagueSetup(session, session.controlledTeamId);
-        applyPersistenceProfile(session);
-        writeAutoBackup("new-league");
+        replacement.league.scouting.weeklyPoints = replacement.league.settings.scoutingWeeklyPoints;
+        applyInitialLeagueSetup(replacement, replacement.controlledTeamId);
+        const backupError = await openLeagueReplacementError(body);
+        if (backupError) return finish(jsonResponse(409, { ok: false, error: backupError }));
+        session = applyPersistenceProfile(replacement);
+        if (body?.preserveOpenLeague !== true) writeAutoBackup("new-league");
         return finish(jsonResponse(200, { ok: true, state: getAugmentedState(session) }));
       }
 
@@ -725,7 +736,7 @@ export function createLocalApiRuntime({
         const minOverall = toInt(url.searchParams.get("minOverall"));
         const minAge = toInt(url.searchParams.get("minAge"));
         const maxAge = toInt(url.searchParams.get("maxAge"));
-        let roster = session.getRoster(teamId);
+        let roster = session.getRoster(teamId, { evaluation: url.searchParams.get("evaluation") === "1", portraits: url.searchParams.get("portraits") === "1" });
         if (position) roster = roster.filter((row) => row.pos === position);
         if (minOverall != null) roster = roster.filter((row) => (row.overall || 0) >= minOverall);
         if (minAge != null) roster = roster.filter((row) => (row.age || 0) >= minAge);
@@ -934,6 +945,7 @@ export function createLocalApiRuntime({
           teamId: String(body.teamId).toUpperCase(),
           position: String(body.position).toUpperCase(),
           playerIds: body.playerIds.map((id) => String(id)),
+          recordDecision: true,
           snapShares:
             body.snapShares && typeof body.snapShares === "object" && !Array.isArray(body.snapShares)
               ? Object.fromEntries(
@@ -1549,6 +1561,8 @@ export function createLocalApiRuntime({
         let replacement;
         try { replacement = sessionFromSnapshot(snapshot); }
         catch (error) { return finish(jsonResponse(error.status || 400, snapshotErrorPayload(error))); }
+        const backupError = await openLeagueReplacementError(body);
+        if (backupError) return finish(jsonResponse(409, { ok: false, error: backupError }));
         session = applyPersistenceProfile(replacement);
         return finish(jsonResponse(200, { ok: true, savedSnapshotIntegrity, state: getAugmentedState(session), slots: saveStore.listSaveSlots() }));
       }
@@ -1568,6 +1582,8 @@ export function createLocalApiRuntime({
         let replacement;
         try { replacement = sessionFromSnapshot(snapshot); }
         catch (error) { return finish(jsonResponse(error.status || 400, snapshotErrorPayload(error))); }
+        const backupError = await openLeagueReplacementError(body);
+        if (backupError) return finish(jsonResponse(409, { ok: false, error: backupError }));
         session = applyPersistenceProfile(replacement);
         return finish(jsonResponse(200, { ok: true, savedSnapshotIntegrity, state: getAugmentedState(session), slots: saveStore.listBackupSlots() }));
       }

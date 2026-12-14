@@ -1,5 +1,11 @@
 # Current State
 
+## 2026-12-14 — Session 145 — Player dossier and lineup decisions
+
+The dossier prioritizes position ratings and recorded production. Portraits use more varied face shapes and complexions, with full body available on demand. The team workspace compares two players, previews lineup order and records usage in the Club Chronicle. New leagues and returning careers have distinct entry points. The public sample and lineup exercise run without writing a guest franchise.
+
+Current hosted baseline is 3e58806c. The new candidate requires exact CI, artifact verification on independent staging, and production readback. Production restricted-role application, mailbox delivery and reply, a named support operator, blinded recognition and paired playtesting, and beta or launch approval remain open.
+
 ## 2026-12-12 — Session 144 — The first scouting call and the trade deadline
 
 The Football GM comparison led to a playable opening decision, offline deadline replay, traceable dynasty history, and a Co-GM briefing that runs locally. Saves and Backups and Load Log meet the 44-pixel control target. Staging and production serve 3e58806c and the API reports schema 5 ready. Verify the restricted production database role, confirm the support mailbox and operator, and measure the paired Football GM trial before beta or launch approval. See LATEST_HANDOFF for the release identity and evidence.

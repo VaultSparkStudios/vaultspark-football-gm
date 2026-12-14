@@ -1,5 +1,11 @@
 # Agent Memory
 
+## Session 145 durable patterns
+
+- Derive dossier and lineup ratings from one visibility-aware projection. Keep the previous control available while a new player card loads and return focus to the same row when it closes.
+- Record the game ID and observed snaps while the box score is still in the rolling archive. Keep older decisions readable even after the raw game is pruned.
+- Scope lineup packets to the factual comparison. Measure format savings and context savings separately on the same decisions.
+
 ## Session 144 durable patterns
 
 - Run the built responsive release matrix whenever game markup shares modal presentation styles. Select the actual dialog in capture and action checks.

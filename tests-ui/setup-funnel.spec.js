@@ -148,6 +148,7 @@ test("fresh visitor: a scenario card below the box does not count as seeing the 
 
 test("fresh visitor: the team picked beside the start button is the team they get", async ({ page }) => {
   await gotoAsFreshClientVisitor(page);
+  await page.click("#openLeagueOptionsBtn");
   await expect(page.locator('#heroTeamSelect option[value="BUF"]')).toHaveCount(1);
   await page.selectOption("#heroTeamSelect", "BUF");
   // One team choice, two pickers: the hero pick sets the league's team.
@@ -173,14 +174,43 @@ test("quick start cards state the difficulty and sim mode they set", async ({ pa
 
 test("quick start era card starts a league in the same click", async ({ page }) => {
   await gotoAsFreshClientVisitor(page);
+  await page.click("#openLeagueOptionsBtn");
   await page.click("#presetBalancedBtn");
   await expect(page).toHaveURL(/\/game\.html\?resume=tab$/, { timeout: 90_000 });
   await expect(page.locator("#statusChip")).toContainText("Ready", { timeout: 60_000 });
 });
 
+test("starting a different browser franchise can be canceled and preserves a restore point before switching", async ({ page }) => {
+  await gotoAsFreshClientVisitor(page);
+  await page.selectOption("#heroTeamSelect", "BUF");
+  await page.click('[data-testid="instant-start-btn"]');
+  await expect(page.locator("#statusChip")).toContainText("Ready", { timeout: 60_000 });
+  const original = await page.evaluate(async () => {
+    const { state } = await import("/lib/appState.js");
+    return { id: state.dashboard.controlledTeamId, name: state.dashboard.controlledTeam.name };
+  });
+  expect(original.id).toBe("BUF");
+  await page.goto("/");
+  await expect(page.locator("#continueActiveBtn")).toContainText(original.name);
+  await page.click("#openLeagueOptionsBtn");
+  await page.selectOption("#teamSelect", "KC");
+  await page.click("#createLeagueBtn");
+  await page.getByRole("button", { name: "Keep playing" }).click();
+  await expect(page.locator("#continueActiveBtn")).toContainText(original.name);
+  await page.click("#createLeagueBtn");
+  await page.getByRole("button", { name: "Start the new franchise" }).click();
+  await expect(page.locator("#statusChip")).toContainText("Ready", { timeout: 60_000 });
+  const backups = await page.evaluate(async () => {
+    const { api } = await import("/lib/appState.js");
+    return (await api("/api/backups")).slots;
+  });
+  expect(backups.some(slot => slot.slot.includes("before-replacement") && slot.meta.controlledTeamId === "BUF")).toBe(true);
+});
+
 test("returning player sees Continue Franchise instead of instant start", async ({ page }) => {
   await page.goto("/");
   await waitSetupReady(page);
+  await page.click("#openLeagueOptionsBtn");
   await page.selectOption("#teamSelect", "BUF");
   await page.click("#createLeagueBtn");
   await expect(page).toHaveURL(/\/game\.html$/, { timeout: 90_000 });

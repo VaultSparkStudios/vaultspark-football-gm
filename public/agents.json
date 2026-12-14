@@ -15,6 +15,10 @@
     "navigation": "On the Desk, open Co-GM Brief. On a phone in Quick View, choose Full View first.",
     "activation": "Player-initiated copy or download",
     "privacy": "Only franchise information already visible in the game; excludes save payloads, credentials, personal identifiers, and hidden simulation state",
+    "lineupComparison": {
+      "schema": "https://playfranchisearchitect.com/schemas/co-gm-lineup-briefing-1.0.schema.json",
+      "activation": "Open Team, then Depth Chart, then Compare two players. Copy the visible comparison if you want help choosing a starter. You make any lineup change in the game."
+    },
     "proposal": {
       "schema": "https://playfranchisearchitect.com/schemas/co-gm-proposal-1.0.schema.json",
       "activation": "Player pastes a proposal for the current eligible decision and opens the live decision to review it. The regular weekly plan controls commitment."
