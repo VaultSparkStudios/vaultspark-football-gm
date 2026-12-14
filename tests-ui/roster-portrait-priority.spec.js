@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { createPlayScenario } from "./helpers/weekly-scenarios.js";
 
-test("roster portraits resume in the cached tab and yield to pending dossier work", async ({ page }) => {
+test("roster portraits resume with short idle slots and yield to pending dossier work", async ({ page }) => {
   await createPlayScenario(page);
   for (const id of ["#firstDebriefDecline", "#tutSkipBtn"]) {
     const overlay = page.locator(id);
@@ -21,7 +21,7 @@ test("roster portraits resume in the cached tab and yield to pending dossier wor
     const requestIdle = window.requestIdleCallback.bind(window);
     window.requestIdleCallback = (callback, options) => requestIdle(deadline => {
       window.rosterIdleOpportunities += 1;
-      callback(deadline);
+      callback({ didTimeout: false, timeRemaining: () => Math.min(8, deadline.timeRemaining()) });
     }, options);
   });
   await page.getByTestId("tab-roster").click();

@@ -3,7 +3,7 @@
 // portrait renderer (appCore.ensurePortraitRenderer), never at boot. The
 // numbers come from the engine (src/domain/physicalProfile.js), measured
 // against the league today, and the same model moves the games.
-import { escapeHtml, showToast } from "./appCore.js";
+import { escapeHtml, showToast, teamName } from "./appCore.js";
 import { state, TEAM_THEME_MAP } from "./appState.js";
 import { buildPlayerMovementControls as movementControls, buildPlayerPhysiqueSvg as physiqueRenderer } from "./playerPortrait.js";
 
@@ -40,7 +40,8 @@ function installPlayerCardClicks(doc = globalThis.document) {
     try {
       const { downloadPlayerCard } = await import("./playerShareCard.js");
       const teamColors = TEAM_THEME_MAP[String(player.teamId || "").toUpperCase()] || null;
-      await downloadPlayerCard(player, { silhouetteSvg: physiqueRenderer(player, { teamColors, idSuffix: "-share-card" }), teamColors });
+      const cardPlayer = { ...player, clubName: teamName(player.teamId) };
+      await downloadPlayerCard(cardPlayer, { silhouetteSvg: physiqueRenderer(player, { teamColors, idSuffix: "-share-card" }), teamColors });
       showToast(`Player card saved: ${player.name || "player"}`);
     } catch {
       showToast("Could not build the player card.");
@@ -56,7 +57,7 @@ export function renderFrameStrip(player, { controlledTeamId = state.dashboard?.c
     if (shownPlayers.size > 40) shownPlayers.delete(shownPlayers.keys().next().value);
     installPlayerCardClicks();
   }
-  const ras = Number(card.ras);
+  const ras = card.ras == null ? NaN : Number(card.ras);
   const rasTier = ras >= 8 ? "elite" : ras >= 6 ? "good" : ras >= 4 ? "average" : "poor";
   const hint = FRAME_HINTS[card.archetypeKey] || "";
   const cells = [

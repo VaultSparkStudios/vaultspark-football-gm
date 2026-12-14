@@ -20,7 +20,7 @@ function heightText(value) {
 export function playerCardLines(player = {}) {
   const card = player.physicalCard || {};
   const values = player.bodyMeasurements?.values || {};
-  const ras = Number(card.ras);
+  const ras = card.ras == null ? NaN : Number(card.ras);
   const stats = [
     card.archetype ? ["Frame", String(card.archetype)] : null,
     Number.isFinite(ras) ? ["RAS", ras.toFixed(1)] : null,
@@ -34,7 +34,7 @@ export function playerCardLines(player = {}) {
     inches(values.handSizeInches) ? ["Hands", `${inches(values.handSizeInches)}"`] : null
   ].filter(Boolean);
   const overall = Number(player.overall ?? player.ratings?.overall);
-  const subtitle = [player.position, player.teamId, Number.isFinite(overall) ? `${Math.round(overall)} OVR` : null, player.age ? `Age ${player.age}` : null]
+  const subtitle = [player.position, player.clubName || player.teamId, Number.isFinite(overall) ? `${Math.round(overall)} OVR` : null, player.age ? `Age ${player.age}` : null]
     .filter(Boolean).join(" · ");
   return {
     name: String(player.name || "Player").slice(0, 28),

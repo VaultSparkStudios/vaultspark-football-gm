@@ -5,6 +5,7 @@ import { buildPlayerPortraitSvg } from "./playerPortrait.js";
 
 const tables = new WeakMap();
 const QUIET_MS = 350;
+const MAX_IDLE_WAIT_MS = 400;
 
 export function mountRosterPortraits(table, players) {
   tables.get(table)?.();
@@ -13,6 +14,7 @@ export function mountRosterPortraits(table, players) {
   const roster = new Map(players.map(player => [player.id, player]));
   const pending = new Set();
   let quietUntil = performance.now() + QUIET_MS;
+  let idleWaitUntil = 0;
   let scheduled = false;
   let stopped = false;
 
@@ -35,16 +37,23 @@ export function mountRosterPortraits(table, players) {
 
     // A thumbnail uses the dossier's renderer. Give foreground actions time
     // to finish before starting that synchronous work for a roster row.
-    const untilQuiet = quietUntil - performance.now();
+    const now = performance.now();
+    const untilQuiet = quietUntil - now;
     if (untilQuiet > 0 || state.simControl.active || actionCoordinator.activeKeys().length
       || state.playerProfilePending || state.activePlayerId || hasOpenModal()) {
+      idleWaitUntil = 0;
       schedule(Math.max(125, untilQuiet));
       return;
     }
     if (deadline && !deadline.didTimeout && deadline.timeRemaining() < 12) {
-      schedule(16);
-      return;
+      // Short idle slots can keep arriving without any single callback timing out.
+      if (!idleWaitUntil) idleWaitUntil = now + MAX_IDLE_WAIT_MS;
+      if (now < idleWaitUntil) {
+        schedule(16);
+        return;
+      }
     }
+    idleWaitUntil = 0;
 
     const slot = pending.values().next().value;
     pending.delete(slot);
@@ -61,7 +70,7 @@ export function mountRosterPortraits(table, players) {
     scheduled = true;
     setTimeout(() => {
       if (stopped) return;
-      if (globalThis.requestIdleCallback) requestIdleCallback(drawNext, { timeout: 400 });
+      if (globalThis.requestIdleCallback) requestIdleCallback(drawNext, { timeout: MAX_IDLE_WAIT_MS });
       else requestAnimationFrame(() => drawNext());
     }, delay);
   }

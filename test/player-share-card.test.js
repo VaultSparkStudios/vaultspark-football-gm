@@ -12,6 +12,7 @@ test("the player card reads the dossier's numbers in scout order, with a safe fi
   const lines = playerCardLines(player);
   assert.equal(lines.name, "Jaylen O'Neal");
   assert.equal(lines.subtitle, "WR · BUF · 84 OVR · Age 24");
+  assert.equal(playerCardLines({ ...player, teamId: "MIA", clubName: "Milwaukee Guardians" }).subtitle, "WR · Milwaukee Guardians · 84 OVR · Age 24");
   assert.deepEqual(lines.stats, [["Frame", "Long"], ["RAS", "8.7"], ["Speed Score", "102"], ["Catch radius", '126"']]);
   assert.deepEqual(lines.body, [["Height", `6'2"`], ["Weight", "205 lb"], ["Wingspan", '78.5"'], ["Hands", '9.75"']]);
   assert.equal(lines.fileName, "franchise-architect-jaylen-o-neal.png");
@@ -19,7 +20,7 @@ test("the player card reads the dossier's numbers in scout order, with a safe fi
 });
 
 test("missing numbers are left off, never shown as zero, and catch radius is for pass catchers only", () => {
-  const lines = playerCardLines({ name: "Big Man", position: "OL", physicalCard: { archetype: "Power", catchRadiusInches: 118 }, bodyMeasurements: { values: { wingspanInches: null } } });
+  const lines = playerCardLines({ name: "Big Man", position: "OL", physicalCard: { archetype: "Power", ras: null, catchRadiusInches: 118 }, bodyMeasurements: { values: { wingspanInches: null } } });
   assert.deepEqual(lines.stats, [["Frame", "Power"]]);
   assert.deepEqual(lines.body, []);
   assert.equal(playerCardLines({}).fileName, "franchise-architect-player.png");
