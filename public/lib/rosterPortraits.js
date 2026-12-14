@@ -1,3 +1,4 @@
+import { actionCoordinator } from "./actionCoordinator.js";
 import { state } from "./appState.js";
 import { hasOpenModal } from "./modalManager.js";
 import { buildPlayerPortraitSvg } from "./playerPortrait.js";
@@ -35,7 +36,8 @@ export function mountRosterPortraits(table, players) {
     // A thumbnail uses the dossier's renderer. Give foreground actions time
     // to finish before starting that synchronous work for a roster row.
     const untilQuiet = quietUntil - performance.now();
-    if (untilQuiet > 0 || state.simControl.active || state.playerProfilePending || state.activePlayerId || hasOpenModal()) {
+    if (untilQuiet > 0 || state.simControl.active || actionCoordinator.activeKeys().length
+      || state.playerProfilePending || state.activePlayerId || hasOpenModal()) {
       schedule(Math.max(125, untilQuiet));
       return;
     }
@@ -78,11 +80,16 @@ export function mountRosterPortraits(table, players) {
   for (const button of table.querySelectorAll("button.link-btn[data-player-id]")) {
     const id = button.dataset.playerId;
     if (!roster.get(id)?.appearance) continue;
-    const portrait = document.createElement("span");
-    portrait.className = "roster-portrait";
+    let portrait = button.querySelector(":scope > .roster-portrait");
+    if (!portrait) {
+      portrait = document.createElement("span");
+      portrait.className = "roster-portrait";
+      portrait.setAttribute("aria-hidden", "true");
+      button.prepend(portrait);
+    } else if (portrait.dataset.portraitId !== id) {
+      portrait.replaceChildren();
+    }
     portrait.dataset.portraitId = id;
-    portrait.setAttribute("aria-hidden", "true");
-    button.prepend(portrait);
     observer.observe(portrait);
   }
 }

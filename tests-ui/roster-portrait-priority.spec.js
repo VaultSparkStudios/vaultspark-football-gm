@@ -9,8 +9,14 @@ test("roster portraits resume in the cached tab and yield to pending dossier wor
   }
 
   await page.evaluate(async () => {
-    const { state } = await import("/lib/appState.js");
-    state.simControl.active = true;
+    const { actionCoordinator } = await import("/lib/actionCoordinator.js");
+    const ready = new Promise(resolve => {
+      void actionCoordinator.run("franchise-simulation", () => new Promise(finish => {
+        window.releaseRosterSimulation = finish;
+        resolve();
+      }));
+    });
+    await ready;
     window.rosterIdleOpportunities = 0;
     const requestIdle = window.requestIdleCallback.bind(window);
     window.requestIdleCallback = (callback, options) => requestIdle(deadline => {
@@ -24,6 +30,15 @@ test("roster portraits resume in the cached tab and yield to pending dossier wor
   const firstId = await firstRow.getAttribute("data-player-id");
   const slot = firstRow.locator(".roster-portrait");
   await expect(slot).toHaveAttribute("data-portrait-id", firstId);
+  await firstRow.evaluate(async button => {
+    const [{ mountRosterPortraits }, { state }] = await Promise.all([
+      import("/lib/rosterPortraits.js"), import("/lib/appState.js")
+    ]);
+    const table = button.closest("table");
+    mountRosterPortraits(table, state.roster);
+    mountRosterPortraits(table, state.roster);
+  });
+  await expect(slot).toHaveCount(1);
   await expect.poll(() => page.evaluate(() => window.rosterIdleOpportunities)).toBeGreaterThanOrEqual(3);
   await expect(slot.locator("svg")).toHaveCount(0);
 
@@ -40,10 +55,7 @@ test("roster portraits resume in the cached tab and yield to pending dossier wor
     await heldProfile;
     await route.continue();
   }, { times: 1 });
-  await page.evaluate(async () => {
-    const { state } = await import("/lib/appState.js");
-    state.simControl.active = false;
-  });
+  await page.evaluate(() => window.releaseRosterSimulation());
   try {
     await Promise.all([page.waitForRequest(request => new URL(request.url()).pathname === "/api/player"), firstRow.click()]);
     const before = await page.evaluate(() => window.rosterIdleOpportunities);
