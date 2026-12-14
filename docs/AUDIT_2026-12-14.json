@@ -1102,6 +1102,11 @@
           "at": "2026-12-14T15:47:26.876Z",
           "status": "implementation-verified",
           "note": "A fixed local lineup rule produced the same decisions across all 30 legal cases. The game accepted 15 keeps and 13 reorders, and the rule abstained twice. The compact packet used 5,715 versus 14,643 cl100k tokens with a maximum of 694 bytes. Hosted model quality remains unmeasured."
+        },
+        {
+          "at": "2026-12-14T16:15:27.243Z",
+          "status": "implementation-verified",
+          "note": "The exact Pages release copied 18 visible comparisons across two browser profiles, including two rival-club comparisons. The largest captured browser payload was 696 bytes. The desktop test captured the clipboard write in an isolated tab. The phone-width test forced clipboard denial and verified the selected fallback text. No copy made a network request or changed the lineup or game week. The 30 exact-source local rule cases preserved the same outcomes and token counts. Outside-model decision quality is still unmeasured."
         }
       ],
       "ladder": {
@@ -1255,5 +1260,5 @@
     "premiseDigest": "6d3ed853b7a764952c2e622ad1b707c969a15f1d7aff03b7c3078e9ef2b0933e",
     "implementationDirty": []
   },
-  "executionUpdatedAt": "2026-12-14T15:47:26.876Z"
+  "executionUpdatedAt": "2026-12-14T16:15:27.243Z"
 }

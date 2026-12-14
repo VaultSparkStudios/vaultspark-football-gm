@@ -850,7 +850,224 @@
         "fullWithSameFacts": 14532
       }
     },
-    "roundTrip": "Every record in the expanded flat comparison matches the decoded scoped comparison."
+    "roundTrip": "Every record in the expanded flat comparison matches the decoded scoped comparison.",
+    "exactReleaseProof": {
+      "sourceRevision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
+      "artifact": "8bc6e1abb754eb94347df887e66b0233ae8ad452233c72de0ff2c0129fdadac4",
+      "ruleCases": 30,
+      "maxBrowserPayloadBytes": 696,
+      "browser": {
+        "revision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
+        "artifact": "8bc6e1abb754eb94347df887e66b0233ae8ad452233c72de0ff2c0129fdadac4",
+        "observedAt": "2026-12-14T16:14:30.723Z",
+        "externalModelCalls": 0,
+        "profiles": [
+          {
+            "name": "production-desktop-clipboard",
+            "width": 1440,
+            "method": "clipboard write captured within the test tab",
+            "cases": [
+              {
+                "position": "QB",
+                "scope": "controlled club",
+                "bytes": 696,
+                "materialFactsMatch": true,
+                "duplicateSelectionRejected": true,
+                "stateUnchanged": true,
+                "dataRequestsDuringCopy": 0,
+                "backgroundAssetRequests": 0
+              },
+              {
+                "position": "RB",
+                "scope": "controlled club",
+                "bytes": 671,
+                "materialFactsMatch": true,
+                "duplicateSelectionRejected": true,
+                "stateUnchanged": true,
+                "dataRequestsDuringCopy": 0,
+                "backgroundAssetRequests": 0
+              },
+              {
+                "position": "WR",
+                "scope": "controlled club",
+                "bytes": 668,
+                "materialFactsMatch": true,
+                "duplicateSelectionRejected": true,
+                "stateUnchanged": true,
+                "dataRequestsDuringCopy": 0,
+                "backgroundAssetRequests": 0
+              },
+              {
+                "position": "TE",
+                "scope": "controlled club",
+                "bytes": 668,
+                "materialFactsMatch": true,
+                "duplicateSelectionRejected": true,
+                "stateUnchanged": true,
+                "dataRequestsDuringCopy": 0,
+                "backgroundAssetRequests": 0
+              },
+              {
+                "position": "OL",
+                "scope": "controlled club",
+                "bytes": 686,
+                "materialFactsMatch": true,
+                "duplicateSelectionRejected": true,
+                "stateUnchanged": true,
+                "dataRequestsDuringCopy": 0,
+                "backgroundAssetRequests": 0
+              },
+              {
+                "position": "DL",
+                "scope": "controlled club",
+                "bytes": 683,
+                "materialFactsMatch": true,
+                "duplicateSelectionRejected": true,
+                "stateUnchanged": true,
+                "dataRequestsDuringCopy": 0,
+                "backgroundAssetRequests": 0
+              },
+              {
+                "position": "LB",
+                "scope": "controlled club",
+                "bytes": 675,
+                "materialFactsMatch": true,
+                "duplicateSelectionRejected": true,
+                "stateUnchanged": true,
+                "dataRequestsDuringCopy": 0,
+                "backgroundAssetRequests": 0
+              },
+              {
+                "position": "DB",
+                "scope": "controlled club",
+                "bytes": 678,
+                "materialFactsMatch": true,
+                "duplicateSelectionRejected": true,
+                "stateUnchanged": true,
+                "dataRequestsDuringCopy": 0,
+                "backgroundAssetRequests": 0
+              },
+              {
+                "position": "WR",
+                "scope": "rival club",
+                "bytes": 663,
+                "materialFactsMatch": true,
+                "duplicateSelectionRejected": true,
+                "stateUnchanged": true,
+                "dataRequestsDuringCopy": 0,
+                "backgroundAssetRequests": 0
+              }
+            ],
+            "singlePlayerRooms": [
+              "K",
+              "P"
+            ]
+          },
+          {
+            "name": "staging-phone-clipboard-denied",
+            "width": 390,
+            "method": "selected-text fallback after forced denial",
+            "cases": [
+              {
+                "position": "QB",
+                "scope": "controlled club",
+                "bytes": 696,
+                "materialFactsMatch": true,
+                "duplicateSelectionRejected": true,
+                "stateUnchanged": true,
+                "dataRequestsDuringCopy": 0,
+                "backgroundAssetRequests": 0
+              },
+              {
+                "position": "RB",
+                "scope": "controlled club",
+                "bytes": 671,
+                "materialFactsMatch": true,
+                "duplicateSelectionRejected": true,
+                "stateUnchanged": true,
+                "dataRequestsDuringCopy": 0,
+                "backgroundAssetRequests": 0
+              },
+              {
+                "position": "WR",
+                "scope": "controlled club",
+                "bytes": 668,
+                "materialFactsMatch": true,
+                "duplicateSelectionRejected": true,
+                "stateUnchanged": true,
+                "dataRequestsDuringCopy": 0,
+                "backgroundAssetRequests": 0
+              },
+              {
+                "position": "TE",
+                "scope": "controlled club",
+                "bytes": 668,
+                "materialFactsMatch": true,
+                "duplicateSelectionRejected": true,
+                "stateUnchanged": true,
+                "dataRequestsDuringCopy": 0,
+                "backgroundAssetRequests": 0
+              },
+              {
+                "position": "OL",
+                "scope": "controlled club",
+                "bytes": 686,
+                "materialFactsMatch": true,
+                "duplicateSelectionRejected": true,
+                "stateUnchanged": true,
+                "dataRequestsDuringCopy": 0,
+                "backgroundAssetRequests": 0
+              },
+              {
+                "position": "DL",
+                "scope": "controlled club",
+                "bytes": 683,
+                "materialFactsMatch": true,
+                "duplicateSelectionRejected": true,
+                "stateUnchanged": true,
+                "dataRequestsDuringCopy": 0,
+                "backgroundAssetRequests": 0
+              },
+              {
+                "position": "LB",
+                "scope": "controlled club",
+                "bytes": 675,
+                "materialFactsMatch": true,
+                "duplicateSelectionRejected": true,
+                "stateUnchanged": true,
+                "dataRequestsDuringCopy": 0,
+                "backgroundAssetRequests": 0
+              },
+              {
+                "position": "DB",
+                "scope": "controlled club",
+                "bytes": 678,
+                "materialFactsMatch": true,
+                "duplicateSelectionRejected": true,
+                "stateUnchanged": true,
+                "dataRequestsDuringCopy": 0,
+                "backgroundAssetRequests": 0
+              },
+              {
+                "position": "WR",
+                "scope": "rival club",
+                "bytes": 663,
+                "materialFactsMatch": true,
+                "duplicateSelectionRejected": true,
+                "stateUnchanged": true,
+                "dataRequestsDuringCopy": 0,
+                "backgroundAssetRequests": 0
+              }
+            ],
+            "singlePlayerRooms": [
+              "K",
+              "P"
+            ]
+          }
+        ]
+      },
+      "outsideModelQuality": "unmeasured"
+    }
   },
   "sample": {
     "revision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
