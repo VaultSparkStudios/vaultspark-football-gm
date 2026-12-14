@@ -152,10 +152,17 @@ test("dashboard waiver projection carries player identity and degrades orphan ro
 });
 
 test("player links decorate the visible player column after internal IDs are hidden", () => {
-  const cells = [{ innerHTML: "Tyler Smith" }, { innerHTML: "OL" }, { innerHTML: "83" }];
+  const cells = ["Tyler Smith", "OL", "83"].map(textContent => ({
+    textContent,
+    children: [],
+    replaceChildren(...children) { this.children = children; this.textContent = children.map(child => child.textContent).join(""); }
+  }));
   const table = { querySelectorAll: () => [{ children: [] }, { children: cells }] };
   const previousDocument = globalThis.document;
-  globalThis.document = { getElementById: (id) => id === "waiverTable" ? table : null };
+  globalThis.document = {
+    getElementById: (id) => id === "waiverTable" ? table : null,
+    createElement: tagName => ({ tagName, dataset: {} })
+  };
   try {
     decoratePlayerColumnFromRows("waiverTable", [{
       id: "player-1",
@@ -164,8 +171,10 @@ test("player links decorate the visible player column after internal IDs are hid
       pos: "OL",
       ovr: 83
     }], { idKeys: ["id", "playerId"] });
-    assert.match(cells[0].innerHTML, /data-player-id="player-1"/);
-    assert.equal(cells[2].innerHTML, "83");
+    assert.deepEqual(cells[0].children, [{ tagName: "button", type: "button", className: "link-btn",
+      textContent: "Tyler Smith", dataset: { playerId: "player-1" } }]);
+    assert.equal(cells[2].textContent, "83");
+    assert.equal(cells[2].children.length, 0);
   } finally {
     globalThis.document = previousDocument;
   }
