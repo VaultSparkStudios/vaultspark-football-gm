@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0",
+  "sourceRevision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
+  "artifactDigest": "8bc6e1abb754eb94347df887e66b0233ae8ad452233c72de0ff2c0129fdadac4",
+  "origin": "https://staging.playfranchisearchitect.com",
+  "route": "/",
+  "verified": true,
+  "observedAt": "2026-12-14T13:59:07.631Z",
+  "receipt": "reports/s145-roster-priority-performance.json",
+  "receiptSha256": "8393885537eaadf065ea582dff84633695d5974cc643de50c24f86a8ae7e3fa7",
+  "profiles": [
+    {
+      "name": "desktop",
+      "runs": 7,
+      "lcpMs": 564,
+      "inpMs": 24,
+      "cls": 0.0124
+    },
+    {
+      "name": "mobile",
+      "runs": 7,
+      "lcpMs": 676,
+      "inpMs": 16,
+      "cls": 0.0487
+    }
+  ],
+  "note": "Hosted lab measurements. Field outcomes remain unmeasured."
+}

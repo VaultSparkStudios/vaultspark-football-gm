@@ -42975,6 +42975,86 @@
       "bytes": 174642,
       "session": 141
     },
+    "s145-priority-after-desktop-worker-dark-open-player-dossier.png": {
+      "sha256": "363973e3484c3fad50a275283fc079fb12f0f7822d9cc594a87762c29864578c",
+      "bytes": 358864,
+      "session": 145
+    },
+    "s145-priority-after-desktop-worker-dark-populated-roster.png": {
+      "sha256": "37ea2351c6c40f08fe2c07021b1c9352bf6c92aa50ff0bf5c7254d7ebfe7264e",
+      "bytes": 501378,
+      "session": 145
+    },
+    "s145-priority-after-desktop-worker-light-open-player-dossier.png": {
+      "sha256": "0243decf557f6cc2cb242d106442bff52950e3057d1fe854fe0c8ab95bf9016b",
+      "bytes": 344726,
+      "session": 145
+    },
+    "s145-priority-after-desktop-worker-light-populated-roster.png": {
+      "sha256": "8088f12463f7401df0f0af0e2307ab6a6725c4600fa211dae577639650ecc8b8",
+      "bytes": 417095,
+      "session": 145
+    },
+    "s145-priority-after-phone-viewport-in-page-dark-open-player-dossier.png": {
+      "sha256": "bee07496dc5dfdb0dcb7b1e4efb7cd19f6825fad981428800845876fe82b5be2",
+      "bytes": 130967,
+      "session": 145
+    },
+    "s145-priority-after-phone-viewport-in-page-dark-populated-roster.png": {
+      "sha256": "cf56f45ab5c48f7b3a286efdcb99b07e6add0e05efafe34eb993a798118976e9",
+      "bytes": 129850,
+      "session": 145
+    },
+    "s145-priority-after-phone-viewport-in-page-light-open-player-dossier.png": {
+      "sha256": "23c9cbb4d46327936d80585509963bb03ddfd5dcbe0ab8bc95ebabfd7a9f245e",
+      "bytes": 116209,
+      "session": 145
+    },
+    "s145-priority-after-phone-viewport-in-page-light-populated-roster.png": {
+      "sha256": "6d43916587f306c368f5a78ffbc13812822ef6f90504314fedc885a5ef140f04",
+      "bytes": 114596,
+      "session": 145
+    },
+    "s145-priority-before-desktop-worker-dark-open-player-dossier.png": {
+      "sha256": "72dcc2029a9645c0228c155862289e09421f7cf7869337d46a22319e0aec6477",
+      "bytes": 359610,
+      "session": 145
+    },
+    "s145-priority-before-desktop-worker-dark-populated-roster.png": {
+      "sha256": "08b8b9ac6329e9c78b8169bc3ff5d7fdb24492cbc745e9140cc4fb9f9d591560",
+      "bytes": 508459,
+      "session": 145
+    },
+    "s145-priority-before-desktop-worker-light-open-player-dossier.png": {
+      "sha256": "e7bea98a6ca28d32b8c5c82334b7b3e29bca259e92734f86f5fc5a2423a86dcd",
+      "bytes": 345978,
+      "session": 145
+    },
+    "s145-priority-before-desktop-worker-light-populated-roster.png": {
+      "sha256": "8088f12463f7401df0f0af0e2307ab6a6725c4600fa211dae577639650ecc8b8",
+      "bytes": 417095,
+      "session": 145
+    },
+    "s145-priority-before-phone-viewport-in-page-dark-open-player-dossier.png": {
+      "sha256": "574c10ec23a17fa183a304b1d67a374450358415ac58799863936a698bde041d",
+      "bytes": 131412,
+      "session": 145
+    },
+    "s145-priority-before-phone-viewport-in-page-dark-populated-roster.png": {
+      "sha256": "801e4dc4ef66a47eb3c3cb6cef87f5d0df9c651a035f963e8bd0f0c52831efcb",
+      "bytes": 132404,
+      "session": 145
+    },
+    "s145-priority-before-phone-viewport-in-page-light-open-player-dossier.png": {
+      "sha256": "5bbcdd9043a78fb0c99a5ed9f8e8d8ef29009fea668c33a84ef14414e3121d76",
+      "bytes": 116868,
+      "session": 145
+    },
+    "s145-priority-before-phone-viewport-in-page-light-populated-roster.png": {
+      "sha256": "6d43916587f306c368f5a78ffbc13812822ef6f90504314fedc885a5ef140f04",
+      "bytes": 114596,
+      "session": 145
+    },
     "s69-desktop-gm-persona-dark.png": {
       "sha256": "6fceb8a7121d7c6ebe4d5bb955fd2be60b49d247dc97b43bcc00860a909a5bc5",
       "bytes": 52906,

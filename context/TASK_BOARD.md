@@ -3,7 +3,7 @@
 - [x] Audit public destinations, guest entry, and all 14 game workspaces.
 - [x] Produce a locally verified dossier, appearance and lineup candidate.
 - [x] Compare two seeded lineups and retain the resulting snaps through archive pruning and save reload.
-- [x] Bind exact hosted CI, independent staging, and production Pages and Community API readback to this candidate.
+- [x] Verify the staged and live Pages source 28fd6369 and independently verify the Community API on 2c9f8ded.
 - [ ] Verify the intended production role and supported routes after the scoped role change is authorized.
 - [ ] Confirm support delivery and the named operator. Run the blinded portrait and paired Football GM tasks with authorized participants.
 - [ ] Complete beta and launch admission after the required evidence and approval.

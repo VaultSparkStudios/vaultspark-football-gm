@@ -10,11 +10,11 @@
 ║  Live:  preview  →  https://playfranchisearchitect.com/          ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ WHAT SHIPPED · last 5 commits ═══════════════════════════════╗
+║  ✓ fix: yield roster portraits to guarded week actions           ║
+║  ✓ fix: yield roster portraits to foreground work                ║
+║  ✓ docs: record the verified player and lineup release           ║
 ║  ✓ fix: meet the mobile setup touch-target minimum               ║
 ║  ✓ fix: preserve malformed portrait import errors                ║
-║  ✓ fix: make static release controls and DOM links explicit      ║
-║  ✓ test: scope portrait assertions to the player dossier         ║
-║  ✓ fix: let the rollback build open new portrait saves           ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ SCORES · SIL 682/1000 ═══════════════════════════════════════╗
 ║    Dev Health         89   █████████░                            ║
@@ -41,7 +41,7 @@
 ║  · agent memory (~/.codex or ~/.claude project memory)           ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ GIT STATUS ══════════════════════════════════════════════════╗
-║  Changes: 22 files  ·  M:14 A:0 D:0 ?:8                          ║
+║  Changes: 30 files  ·  M:12 A:0 D:0 ?:18                         ║
 ║  Ahead: 0  ·  Behind: 0                                          ║
 ║  Branch: main                                                    ║
 ╚════════════════════════════════════════════════════════════════╝
@@ -54,7 +54,7 @@
 ║  Compliance:    37/37                                            ║
 ║  Tests:         441/441 · STALE                                  ║
 ║  IGNIS:         3d ago                                           ║
-║  Truth:         Technical release verified. Public lifecycle re  ║
+║  Truth:         Browser priority release 28fd6369 verified. Pub  ║
 ║  Sanitization:  13d ago                                          ║
 ╚════════════════════════════════════════════════════════════════╝
 ╔══ NEXT SESSION ════════════════════════════════════════════════╗

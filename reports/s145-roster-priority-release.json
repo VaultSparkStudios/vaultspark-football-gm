@@ -1,0 +1,939 @@
+{
+  "revision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
+  "artifact": "8bc6e1abb754eb94347df887e66b0233ae8ad452233c72de0ff2c0129fdadac4",
+  "backend": {
+    "status": 200,
+    "sourceRevision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+    "ready": true,
+    "schemaVersion": 5
+  },
+  "runs": {
+    "Deploy Pages": {
+      "conclusion": "success",
+      "databaseId": 49303731697,
+      "event": "workflow_dispatch",
+      "headSha": "28fd63692a9946123f610323e9d62ddc5fe192d5",
+      "name": "Deploy Pages",
+      "status": "completed",
+      "url": "https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/49303731697"
+    },
+    "Deploy Backend Runtime": {
+      "conclusion": "success",
+      "databaseId": 49277127118,
+      "event": "workflow_dispatch",
+      "headSha": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+      "name": "Deploy Backend Runtime",
+      "status": "completed",
+      "url": "https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/49277127118"
+    }
+  },
+  "ci": {
+    "runId": 49302415016,
+    "attempt": 1,
+    "requiredJobs": 11
+  },
+  "origins": [
+    {
+      "label": "staging",
+      "deploymentId": "73dd0df6-a251-4981-ba07-c12b010359be",
+      "revision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
+      "artifact": "8bc6e1abb754eb94347df887e66b0233ae8ad452233c72de0ff2c0129fdadac4",
+      "provenance": {
+        "status": "verified",
+        "checksPassed": 14,
+        "checksTotal": 14
+      }
+    },
+    {
+      "label": "production",
+      "deploymentId": "dacd3275-feac-4249-a076-49255fdf4f21",
+      "revision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
+      "artifact": "8bc6e1abb754eb94347df887e66b0233ae8ad452233c72de0ff2c0129fdadac4",
+      "provenance": {
+        "status": "verified",
+        "checksPassed": 14,
+        "checksTotal": 14
+      }
+    }
+  ],
+  "verifiedAt": "2026-12-14T15:44:47.373Z",
+  "responsive": {
+    "runId": 49303731697,
+    "sourceRevision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
+    "jobId": 151778219620,
+    "captures": 339,
+    "profiles": 3,
+    "complete": true,
+    "archive": {
+      "id": 16773854360,
+      "digest": "sha256:d4a0878c0ec5cfab4c7477e49a49e83d4f453b1bacd5e1056c83ebdd4b116521",
+      "bytes": 98931740,
+      "name": "responsive-evidence-49303731697-1-aggregate"
+    }
+  },
+  "browser": {
+    "fixtureSha256": "8b88adccea9f371c8a9a11d9b58e972619c3fb638fdbd689afe5b55743d290ec",
+    "fixtureSeasons": 30,
+    "browser": "158.0.8127.18",
+    "profiles": [
+      {
+        "profile": "desktop-worker",
+        "releases": [
+          {
+            "revision": "3e58806cd7aae68927b639d3bfd1428994e3c9ab",
+            "runs": 5,
+            "scores": {
+              "coldReadyMs": {
+                "p50": 1405,
+                "p75": 1422
+              },
+              "startLeagueMs": {
+                "p50": 1737,
+                "p75": 1772
+              },
+              "rosterVisibleMs": {
+                "p50": 94,
+                "p75": 99
+              },
+              "portraitVisibleMs": {
+                "p50": 824,
+                "p75": 887
+              },
+              "advanceWeekMs": {
+                "p50": 1433,
+                "p75": 1601
+              },
+              "warmResumeMs": {
+                "p50": 2594,
+                "p75": 2629
+              },
+              "longNamedLoadMs": {
+                "p50": 10874,
+                "p75": 11019
+              },
+              "longEncodedBytes": {
+                "p50": 11890511,
+                "p75": 11890515
+              },
+              "longRawBytes": {
+                "p50": 147015553,
+                "p75": 147015556
+              }
+            }
+          },
+          {
+            "revision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
+            "runs": 5,
+            "scores": {
+              "coldReadyMs": {
+                "p50": 1327,
+                "p75": 1392
+              },
+              "startLeagueMs": {
+                "p50": 1710,
+                "p75": 1759
+              },
+              "rosterVisibleMs": {
+                "p50": 125,
+                "p75": 126
+              },
+              "portraitVisibleMs": {
+                "p50": 419,
+                "p75": 435
+              },
+              "advanceWeekMs": {
+                "p50": 1467,
+                "p75": 1524
+              },
+              "warmResumeMs": {
+                "p50": 2632,
+                "p75": 2632
+              },
+              "longNamedLoadMs": {
+                "p50": 10882,
+                "p75": 10906
+              },
+              "longEncodedBytes": {
+                "p50": 11890511,
+                "p75": 11890511
+              },
+              "longRawBytes": {
+                "p50": 147015553,
+                "p75": 147015556
+              }
+            }
+          }
+        ]
+      },
+      {
+        "profile": "phone-viewport-in-page",
+        "releases": [
+          {
+            "revision": "3e58806cd7aae68927b639d3bfd1428994e3c9ab",
+            "runs": 5,
+            "scores": {
+              "coldReadyMs": {
+                "p50": 1412,
+                "p75": 1425
+              },
+              "startLeagueMs": {
+                "p50": 1491,
+                "p75": 1513
+              },
+              "rosterVisibleMs": {
+                "p50": 89,
+                "p75": 107
+              },
+              "portraitVisibleMs": {
+                "p50": 780,
+                "p75": 797
+              },
+              "advanceWeekMs": {
+                "p50": 1472,
+                "p75": 1480
+              },
+              "warmResumeMs": {
+                "p50": 2571,
+                "p75": 2597
+              },
+              "longNamedLoadMs": {
+                "p50": 11353,
+                "p75": 11421
+              },
+              "longEncodedBytes": {
+                "p50": 11890511,
+                "p75": 11890511
+              },
+              "longRawBytes": {
+                "p50": 147015556,
+                "p75": 147015556
+              }
+            }
+          },
+          {
+            "revision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
+            "runs": 5,
+            "scores": {
+              "coldReadyMs": {
+                "p50": 1423,
+                "p75": 1427
+              },
+              "startLeagueMs": {
+                "p50": 1520,
+                "p75": 1523
+              },
+              "rosterVisibleMs": {
+                "p50": 90,
+                "p75": 118
+              },
+              "portraitVisibleMs": {
+                "p50": 388,
+                "p75": 391
+              },
+              "advanceWeekMs": {
+                "p50": 1485,
+                "p75": 1490
+              },
+              "warmResumeMs": {
+                "p50": 2663,
+                "p75": 2665
+              },
+              "longNamedLoadMs": {
+                "p50": 11321,
+                "p75": 11532
+              },
+              "longEncodedBytes": {
+                "p50": 11890511,
+                "p75": 11890511
+              },
+              "longRawBytes": {
+                "p50": 147015556,
+                "p75": 147015556
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "firstS145Release": [
+      {
+        "profile": "desktop-worker",
+        "scores": {
+          "coldReadyMs": {
+            "p50": 1396,
+            "p75": 1409
+          },
+          "startLeagueMs": {
+            "p50": 1735,
+            "p75": 1746
+          },
+          "rosterVisibleMs": {
+            "p50": 110,
+            "p75": 123
+          },
+          "portraitVisibleMs": {
+            "p50": 1212,
+            "p75": 1283
+          },
+          "advanceWeekMs": {
+            "p50": 1567,
+            "p75": 1586
+          },
+          "warmResumeMs": {
+            "p50": 2602,
+            "p75": 2608
+          },
+          "longNamedLoadMs": {
+            "p50": 11073,
+            "p75": 11100
+          },
+          "longEncodedBytes": {
+            "p50": 11890511,
+            "p75": 11890511
+          },
+          "longRawBytes": {
+            "p50": 147015556,
+            "p75": 147015556
+          }
+        }
+      },
+      {
+        "profile": "phone-viewport-in-page",
+        "scores": {
+          "coldReadyMs": {
+            "p50": 1407,
+            "p75": 1420
+          },
+          "startLeagueMs": {
+            "p50": 1522,
+            "p75": 1533
+          },
+          "rosterVisibleMs": {
+            "p50": 86,
+            "p75": 88
+          },
+          "portraitVisibleMs": {
+            "p50": 595,
+            "p75": 604
+          },
+          "advanceWeekMs": {
+            "p50": 1684,
+            "p75": 1722
+          },
+          "warmResumeMs": {
+            "p50": 2622,
+            "p75": 2646
+          },
+          "longNamedLoadMs": {
+            "p50": 11431,
+            "p75": 11522
+          },
+          "longEncodedBytes": {
+            "p50": 11890515,
+            "p75": 11890515
+          },
+          "longRawBytes": {
+            "p50": 147015556,
+            "p75": 147015556
+          }
+        }
+      }
+    ],
+    "pairedFirstS145Release": [
+      {
+        "profile": "desktop-worker",
+        "releases": [
+          {
+            "revision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+            "runs": 7,
+            "scores": {
+              "coldReadyMs": {
+                "p50": 1331,
+                "p75": 1375
+              },
+              "startLeagueMs": {
+                "p50": 1723,
+                "p75": 1732
+              },
+              "rosterVisibleMs": {
+                "p50": 98,
+                "p75": 112
+              },
+              "portraitVisibleMs": {
+                "p50": 1119,
+                "p75": 1141
+              },
+              "advanceWeekMs": {
+                "p50": 1483,
+                "p75": 1495
+              },
+              "warmResumeMs": {
+                "p50": 2594,
+                "p75": 2611
+              }
+            }
+          },
+          {
+            "revision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
+            "runs": 7,
+            "scores": {
+              "coldReadyMs": {
+                "p50": 1330,
+                "p75": 1377
+              },
+              "startLeagueMs": {
+                "p50": 1722,
+                "p75": 1734
+              },
+              "rosterVisibleMs": {
+                "p50": 113,
+                "p75": 124
+              },
+              "portraitVisibleMs": {
+                "p50": 395,
+                "p75": 403
+              },
+              "advanceWeekMs": {
+                "p50": 1428,
+                "p75": 1434
+              },
+              "warmResumeMs": {
+                "p50": 2578,
+                "p75": 2580
+              }
+            }
+          }
+        ]
+      },
+      {
+        "profile": "phone-viewport-in-page",
+        "releases": [
+          {
+            "revision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+            "runs": 7,
+            "scores": {
+              "coldReadyMs": {
+                "p50": 1418,
+                "p75": 1422
+              },
+              "startLeagueMs": {
+                "p50": 1465,
+                "p75": 1476
+              },
+              "rosterVisibleMs": {
+                "p50": 89,
+                "p75": 91
+              },
+              "portraitVisibleMs": {
+                "p50": 455,
+                "p75": 587
+              },
+              "advanceWeekMs": {
+                "p50": 1469,
+                "p75": 1641
+              },
+              "warmResumeMs": {
+                "p50": 2538,
+                "p75": 2550
+              }
+            }
+          },
+          {
+            "revision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
+            "runs": 7,
+            "scores": {
+              "coldReadyMs": {
+                "p50": 1414,
+                "p75": 1417
+              },
+              "startLeagueMs": {
+                "p50": 1470,
+                "p75": 1483
+              },
+              "rosterVisibleMs": {
+                "p50": 89,
+                "p75": 92
+              },
+              "portraitVisibleMs": {
+                "p50": 387,
+                "p75": 401
+              },
+              "advanceWeekMs": {
+                "p50": 1429,
+                "p75": 1434
+              },
+              "warmResumeMs": {
+                "p50": 2622,
+                "p75": 2627
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "instrumentedPhoneReturn": {
+      "comparedWithFirstRelease": [
+        {
+          "profile": "phone-viewport-in-page",
+          "releases": [
+            {
+              "revision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+              "runs": 7,
+              "scores": {
+                "coldReadyMs": {
+                  "p50": 1419,
+                  "p75": 1443
+                },
+                "startLeagueMs": {
+                  "p50": 1467,
+                  "p75": 1471
+                },
+                "rosterVisibleMs": {
+                  "p50": 88,
+                  "p75": 89
+                },
+                "portraitVisibleMs": {
+                  "p50": 596,
+                  "p75": 690
+                },
+                "advanceWeekMs": {
+                  "p50": 1608,
+                  "p75": 1628
+                },
+                "warmResumeMs": {
+                  "p50": 2569,
+                  "p75": 2585
+                },
+                "clickToGameDocumentMs": {
+                  "p50": 295,
+                  "p75": 296
+                },
+                "gameDocumentToReadyMs": {
+                  "p50": 836,
+                  "p75": 854
+                },
+                "clickToReadyMs": {
+                  "p50": 1132,
+                  "p75": 1147
+                }
+              }
+            },
+            {
+              "revision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
+              "runs": 7,
+              "scores": {
+                "coldReadyMs": {
+                  "p50": 1410,
+                  "p75": 1412
+                },
+                "startLeagueMs": {
+                  "p50": 1463,
+                  "p75": 1470
+                },
+                "rosterVisibleMs": {
+                  "p50": 91,
+                  "p75": 108
+                },
+                "portraitVisibleMs": {
+                  "p50": 391,
+                  "p75": 394
+                },
+                "advanceWeekMs": {
+                  "p50": 1418,
+                  "p75": 1443
+                },
+                "warmResumeMs": {
+                  "p50": 2590,
+                  "p75": 2622
+                },
+                "clickToGameDocumentMs": {
+                  "p50": 292,
+                  "p75": 295
+                },
+                "gameDocumentToReadyMs": {
+                  "p50": 840,
+                  "p75": 850
+                },
+                "clickToReadyMs": {
+                  "p50": 1131,
+                  "p75": 1145
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "comparedWithPreAudit": [
+        {
+          "profile": "phone-viewport-in-page",
+          "releases": [
+            {
+              "revision": "3e58806cd7aae68927b639d3bfd1428994e3c9ab",
+              "runs": 7,
+              "scores": {
+                "coldReadyMs": {
+                  "p50": 1424,
+                  "p75": 1430
+                },
+                "startLeagueMs": {
+                  "p50": 1449,
+                  "p75": 1541
+                },
+                "rosterVisibleMs": {
+                  "p50": 85,
+                  "p75": 86
+                },
+                "portraitVisibleMs": {
+                  "p50": 776,
+                  "p75": 780
+                },
+                "advanceWeekMs": {
+                  "p50": 1451,
+                  "p75": 1451
+                },
+                "warmResumeMs": {
+                  "p50": 2551,
+                  "p75": 2576
+                },
+                "clickToGameDocumentMs": {
+                  "p50": 285,
+                  "p75": 286
+                },
+                "gameDocumentToReadyMs": {
+                  "p50": 847,
+                  "p75": 855
+                },
+                "clickToReadyMs": {
+                  "p50": 1132,
+                  "p75": 1148
+                }
+              }
+            },
+            {
+              "revision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
+              "runs": 7,
+              "scores": {
+                "coldReadyMs": {
+                  "p50": 1413,
+                  "p75": 1417
+                },
+                "startLeagueMs": {
+                  "p50": 1462,
+                  "p75": 1469
+                },
+                "rosterVisibleMs": {
+                  "p50": 88,
+                  "p75": 89
+                },
+                "portraitVisibleMs": {
+                  "p50": 390,
+                  "p75": 406
+                },
+                "advanceWeekMs": {
+                  "p50": 1425,
+                  "p75": 1442
+                },
+                "warmResumeMs": {
+                  "p50": 2606,
+                  "p75": 2629
+                },
+                "clickToGameDocumentMs": {
+                  "p50": 295,
+                  "p75": 298
+                },
+                "gameDocumentToReadyMs": {
+                  "p50": 851,
+                  "p75": 865
+                },
+                "clickToReadyMs": {
+                  "p50": 1141,
+                  "p75": 1159
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "isolatedWeekAndEncoding": {
+    "node": "v24.14.0",
+    "boxScoreParity": true,
+    "warmupPairsDiscarded": 1,
+    "seed": 1452026,
+    "records": [
+      {
+        "pair": 1,
+        "revision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+        "rawSnapshotMs": 77,
+        "engineWeekMs": 766,
+        "freshEncodedBytes": 716035,
+        "afterWeekBytes": 954463,
+        "nextWeek": 2
+      },
+      {
+        "pair": 1,
+        "revision": "3e58806cd7aae68927b639d3bfd1428994e3c9ab",
+        "rawSnapshotMs": 57,
+        "engineWeekMs": 776,
+        "freshEncodedBytes": 712371,
+        "afterWeekBytes": 950335,
+        "nextWeek": 2
+      },
+      {
+        "pair": 2,
+        "revision": "3e58806cd7aae68927b639d3bfd1428994e3c9ab",
+        "rawSnapshotMs": 57,
+        "engineWeekMs": 763,
+        "freshEncodedBytes": 712371,
+        "afterWeekBytes": 950339,
+        "nextWeek": 2
+      },
+      {
+        "pair": 2,
+        "revision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+        "rawSnapshotMs": 78,
+        "engineWeekMs": 748,
+        "freshEncodedBytes": 716035,
+        "afterWeekBytes": 954463,
+        "nextWeek": 2
+      },
+      {
+        "pair": 3,
+        "revision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+        "rawSnapshotMs": 56,
+        "engineWeekMs": 738,
+        "freshEncodedBytes": 716031,
+        "afterWeekBytes": 954463,
+        "nextWeek": 2
+      },
+      {
+        "pair": 3,
+        "revision": "3e58806cd7aae68927b639d3bfd1428994e3c9ab",
+        "rawSnapshotMs": 61,
+        "engineWeekMs": 759,
+        "freshEncodedBytes": 712371,
+        "afterWeekBytes": 950335,
+        "nextWeek": 2
+      },
+      {
+        "pair": 4,
+        "revision": "3e58806cd7aae68927b639d3bfd1428994e3c9ab",
+        "rawSnapshotMs": 58,
+        "engineWeekMs": 729,
+        "freshEncodedBytes": 712371,
+        "afterWeekBytes": 950335,
+        "nextWeek": 2
+      },
+      {
+        "pair": 4,
+        "revision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+        "rawSnapshotMs": 58,
+        "engineWeekMs": 732,
+        "freshEncodedBytes": 716031,
+        "afterWeekBytes": 954463,
+        "nextWeek": 2
+      },
+      {
+        "pair": 5,
+        "revision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+        "rawSnapshotMs": 59,
+        "engineWeekMs": 737,
+        "freshEncodedBytes": 716031,
+        "afterWeekBytes": 954459,
+        "nextWeek": 2
+      },
+      {
+        "pair": 5,
+        "revision": "3e58806cd7aae68927b639d3bfd1428994e3c9ab",
+        "rawSnapshotMs": 59,
+        "engineWeekMs": 737,
+        "freshEncodedBytes": 712371,
+        "afterWeekBytes": 950335,
+        "nextWeek": 2
+      },
+      {
+        "pair": 6,
+        "revision": "3e58806cd7aae68927b639d3bfd1428994e3c9ab",
+        "rawSnapshotMs": 58,
+        "engineWeekMs": 726,
+        "freshEncodedBytes": 712371,
+        "afterWeekBytes": 950335,
+        "nextWeek": 2
+      },
+      {
+        "pair": 6,
+        "revision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+        "rawSnapshotMs": 57,
+        "engineWeekMs": 711,
+        "freshEncodedBytes": 716035,
+        "afterWeekBytes": 954459,
+        "nextWeek": 2
+      },
+      {
+        "pair": 7,
+        "revision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+        "rawSnapshotMs": 62,
+        "engineWeekMs": 730,
+        "freshEncodedBytes": 716031,
+        "afterWeekBytes": 954459,
+        "nextWeek": 2
+      },
+      {
+        "pair": 7,
+        "revision": "3e58806cd7aae68927b639d3bfd1428994e3c9ab",
+        "rawSnapshotMs": 60,
+        "engineWeekMs": 745,
+        "freshEncodedBytes": 712371,
+        "afterWeekBytes": 950335,
+        "nextWeek": 2
+      },
+      {
+        "pair": 8,
+        "revision": "3e58806cd7aae68927b639d3bfd1428994e3c9ab",
+        "rawSnapshotMs": 57,
+        "engineWeekMs": 712,
+        "freshEncodedBytes": 712371,
+        "afterWeekBytes": 950335,
+        "nextWeek": 2
+      },
+      {
+        "pair": 8,
+        "revision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+        "rawSnapshotMs": 60,
+        "engineWeekMs": 717,
+        "freshEncodedBytes": 716031,
+        "afterWeekBytes": 954463,
+        "nextWeek": 2
+      }
+    ]
+  },
+  "legalLineup": {
+    "sourceRevision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+    "artifact": "c04177db5bfa0c4d5f83e4a8367f5aebdb883850be2fcc8b593d6f06fed1539e",
+    "method": "Fixed mean-grade ranking of eligible players, cap as a tiebreaker, and current lineup command on disposable leagues.",
+    "hostedModelCalls": 0,
+    "choices": {
+      "keep": 15,
+      "reorder": 13,
+      "abstain": 2
+    },
+    "cases": 30,
+    "positions": [
+      "DB",
+      "DL",
+      "K",
+      "LB",
+      "OL",
+      "P",
+      "QB",
+      "RB",
+      "TE",
+      "WR"
+    ],
+    "tiktoken": "0.13.0",
+    "bytes": {
+      "scoped": 19445,
+      "equivalent": 20480,
+      "fullWithSameFacts": 55430
+    },
+    "maxScopedBytes": 694,
+    "encodings": {
+      "cl100k_base": {
+        "scoped": 5715,
+        "equivalent": 5973,
+        "fullWithSameFacts": 14643
+      },
+      "o200k_base": {
+        "scoped": 5693,
+        "equivalent": 5912,
+        "fullWithSameFacts": 14532
+      }
+    },
+    "roundTrip": "Every record in the expanded flat comparison matches the decoded scoped comparison."
+  },
+  "sample": {
+    "revision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
+    "artifact": "8bc6e1abb754eb94347df887e66b0233ae8ad452233c72de0ff2c0129fdadac4",
+    "results": [
+      {
+        "label": "production",
+        "width": 1440,
+        "readOnlyDetails": true,
+        "keyboardToggle": true,
+        "privateSaveAccess": 0,
+        "observedRequestsWhenToggled": 0
+      },
+      {
+        "label": "staging",
+        "width": 390,
+        "readOnlyDetails": true,
+        "keyboardToggle": true,
+        "privateSaveAccess": 0,
+        "observedRequestsWhenToggled": 0
+      }
+    ],
+    "humanParticipants": 0,
+    "limits": "Instrumented toggling of the sample disclosure. Visitor comprehension has not been measured."
+  },
+  "portraitPilot": {
+    "scope": {
+      "revision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
+      "artifact": "8bc6e1abb754eb94347df887e66b0233ae8ad452233c72de0ff2c0129fdadac4",
+      "gallerySize": 96,
+      "trialsPerMode": {
+        "faces": 12,
+        "frames": 12
+      },
+      "participants": 0
+    },
+    "instrumentation": {
+      "profiles": [
+        {
+          "mode": "faces",
+          "width": 390,
+          "rounds": 12,
+          "viewPairs": {
+            "bust": 6,
+            "crop": 6
+          },
+          "externalRequests": 0,
+          "errorCount": 0
+        },
+        {
+          "mode": "frames",
+          "width": 1440,
+          "rounds": 12,
+          "viewPairs": {
+            "front": 12
+          },
+          "externalRequests": 0,
+          "errorCount": 0
+        }
+      ],
+      "humanParticipants": 0
+    }
+  },
+  "journey": {
+    "revision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
+    "artifact": "8bc6e1abb754eb94347df887e66b0233ae8ad452233c72de0ff2c0129fdadac4",
+    "observedAt": "2026-12-14T15:47:01.109Z",
+    "stagingRenders": 52,
+    "productionRenders": 52,
+    "replayPreservedCareer": true,
+    "modelOriginsObservedInTestedJourney": 0,
+    "rollbackPreservedSaveAndPortrait": true,
+    "rollbackResavePreservedWeek": true,
+    "stagingFeedbackFallback": true,
+    "liveMailboxAttempted": false,
+    "launchEvidence": {
+      "status": "blocked",
+      "routesOk": true,
+      "emailForwardingVerified": false,
+      "originEvidenceVerified": true,
+      "blocker": "On-domain email inbound delivery and reply-as-alias are unverified."
+    },
+    "edgePolicyApplied": true
+  },
+  "fieldPerformance": "unmeasured"
+}

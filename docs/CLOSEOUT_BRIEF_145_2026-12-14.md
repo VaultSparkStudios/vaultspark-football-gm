@@ -2,9 +2,19 @@
 
 Position-specific player evaluations lead with ratings and recorded production. New recruits and rosters use more varied fictional portraits. The full-body view stays available on demand and existing careers preserve their faces. A GM can compare two players, preview a lineup change, and find the actual result in Club Chronicle.
 
-## Technical release
+## First technical release
 
-Staging, production Pages and the Community API serve 2c9f8ded. CI 49264788776 passed all 11 required jobs. The exact build passed 339 responsive captures across desktop, tablet and phone. Staged lab LCP was 492 ms desktop and 480 ms phone across 7 runs per profile.
+Staging, production Pages and the Community API served the first S145 build, `2c9f8ded`. CI 49264788776 passed all 11 required jobs. The build passed 339 responsive captures across desktop, tablet and phone. Staged median Largest Contentful Paint was 492 ms desktop and 480 ms phone width across seven runs per profile.
+
+## Roster performance follow-through
+
+Roster portraits now yield to keyboard and pointer actions, guarded simulation, and pending or open player dossiers. The cached roster resumes with the same rendered portraits.
+
+Pages source 28fd6369 passed all 11 required CI jobs in run 49302415016 and 339 responsive captures in workflow 49303731697. Staging and production each passed 14 provenance checks. Community API source 2c9f8ded returned HTTP 200 with schema 5 ready.
+
+Across five pairs per profile, dossier paint fell from 824 ms to 419 ms on desktop and from 780 ms to 388 ms at phone width versus the pre-audit build. Guarded week advance rose from 1,433 ms to 1,467 ms on desktop and from 1,472 ms to 1,485 ms at phone width. The 30-season save encoded to the same size on both builds. Across seven browser-timed pairs at phone width, median Resume click-to-ready was 1,132 ms before the audit and 1,141 ms on the final build. A separate seven-pair comparison against the first S145 release measured 1,132 ms and 1,131 ms. Field results remain unmeasured.
+
+[Matched browser and release evidence](../reports/s145-roster-priority-release.json)
 
 ## Remaining acceptance
 

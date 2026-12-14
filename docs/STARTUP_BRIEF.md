@@ -23,7 +23,7 @@
 
 ╔══ STALE LAST SESSION SUMMARY ══════════════════════════════════╗
 ║  Expected S145; PROJECT_STATUS summary says S?.                  ║
-║  S145 position-first roster and player release verified at 2c9f  ║
+║  Release truth is receipt-derived: 9 production routes, origin   ║
 ║  Repair: update PROJECT_STATUS.lastSessionSummary at closeout.   ║
 ╚════════════════════════════════════════════════════════════════╝
 
@@ -61,15 +61,15 @@
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ WHERE WE LEFT OFF  ·  Session 145 ═══════════════════════════╗
-║  Shipped:  S145 position-first roster and player release verifi  ║
+║  Shipped:  Release truth is receipt-derived: 9 production route  ║
 ║  Tests: Unverified for this session                              ║
 ║  Deploy: Exact 85572c72/c685540f staging, production and backen  ║
 ╚════════════════════════════════════════════════════════════════╝
 
 ╔══ CONTEXT METER ═══════════════════════════════════════════════╗
-║  ✓  ██░░░░░░░░░░░░░░░░░░░░░░    8% used                          ║
-║     22,572 / 272,000 tok  ·  codex/codex-272k  ·  heuristic      ║
-║     ~11,286 tok/turn  ·  cache 50%  ·  20 turns to compact       ║
+║  ✓  ░░░░░░░░░░░░░░░░░░░░░░░░    2% used                          ║
+║     3,238 / 200,000 tok  ·  unknown/default  ·  heuristic        ║
+║     ~1,619 tok/turn  ·  cache 50%  ·  111 turns to compact       ║
 ║     Verdict: CONTINUE                                            ║
 ╚════════════════════════════════════════════════════════════════╝
 

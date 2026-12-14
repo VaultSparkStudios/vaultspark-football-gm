@@ -48,5 +48,16 @@
     "pagesRun": 49277120798,
     "apiRun": 49277127118,
     "publicLaunch": "hold"
+  },
+  "followUpRelease": {
+    "revision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
+    "artifact": "8bc6e1abb754eb94347df887e66b0233ae8ad452233c72de0ff2c0129fdadac4",
+    "ciRun": 49302415016,
+    "pagesRun": 49303731697,
+    "stagingDeploymentId": "73dd0df6-a251-4981-ba07-c12b010359be",
+    "productionDeploymentId": "dacd3275-feac-4249-a076-49255fdf4f21",
+    "backendRevision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+    "verifiedAt": "2026-12-14T15:44:47.373Z",
+    "receipt": "reports/s145-roster-priority-release.json"
   }
 }

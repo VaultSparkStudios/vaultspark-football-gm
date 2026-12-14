@@ -4,7 +4,7 @@
 
 The dossier prioritizes position ratings and recorded production. Portraits use more varied face shapes and complexions, with full body available on demand. The team workspace compares two players, previews lineup order and records usage in the Club Chronicle. New leagues and returning careers have distinct entry points. The public sample and lineup exercise run without writing a guest franchise.
 
-Staging, production Pages and the Community API serve 2c9f8ded. CI 49264788776 passed all 11 required jobs. The exact build passed 339 responsive captures across desktop, tablet and phone. Production restricted-role application, mailbox delivery and reply, a named support operator, blinded recognition and paired playtesting, and beta or launch approval remain open.
+Pages source 28fd6369 passed all 11 required CI jobs in run 49302415016 and 339 responsive captures in workflow 49303731697. Staging and production each passed 14 provenance checks. Community API source 2c9f8ded returned HTTP 200 with schema 5 ready. Roster portraits now yield to keyboard and pointer actions, guarded simulation, and pending or open player dossiers. The cached roster resumes with the same rendered portraits. Production restricted-role application, mailbox delivery and reply, a named support operator, blinded recognition and paired playtesting, and beta or launch approval remain open.
 
 ## 2026-12-12 — Session 144 — The first scouting call and the trade deadline
 

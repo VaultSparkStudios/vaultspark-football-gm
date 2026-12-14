@@ -449,6 +449,11 @@
           "at": "2026-12-14T13:11:27.310Z",
           "status": "blocked",
           "note": "New faces, geometry and complexions rendered in a 96-player sample. Prior saves preserved faces. Blinded recognition and cohort acceptance are unmeasured."
+        },
+        {
+          "at": "2026-12-14T15:47:26.866Z",
+          "status": "implementation-verified",
+          "note": "The exact candidate supplied 24 offline study rounds from the 96-player gallery. Instrumentation compared crop and bust with different backdrops and anonymous kit, and front and side training views. No human responses have been collected."
         }
       ],
       "ladder": {
@@ -738,6 +743,11 @@
           "at": "2026-12-14T13:11:27.325Z",
           "status": "implementation-verified",
           "note": "Browser boot remains under budget. Both final browser runtimes restored the 30-season career. Staged lab LCP was 492 ms desktop and 480 ms phone across 7 runs per profile. Matched week-time, storage growth and field outcomes are open."
+        },
+        {
+          "at": "2026-12-14T15:47:26.871Z",
+          "status": "implementation-verified",
+          "note": "Matched pre-audit and final dossier medians were 824 ms and 419 ms desktop and 780 ms and 388 ms at phone width. Guarded week medians were 1433 ms and 1467 ms desktop and 1472 ms and 1485 ms at phone width. Matched 30-season encoded size was 11,890,511 bytes on both builds. Browser timestamps put median Resume click-to-ready at 1132 ms to 1141 ms against the pre-audit build, and 1132 ms to 1131 ms against the first S145 release, at phone width. Each comparison used seven pairs. Field performance remains unmeasured."
         }
       ],
       "ladder": {
@@ -1026,6 +1036,11 @@
           "at": "2026-12-14T13:11:27.338Z",
           "status": "implementation-verified",
           "note": "The Features sample is deployed read-only and uses fixed fictional results. Visitor understanding and standalone index promotion remain unmeasured."
+        },
+        {
+          "at": "2026-12-14T15:47:26.874Z",
+          "status": "implementation-verified",
+          "note": "The exact released sample was toggled twice on desktop production and phone-width staging with zero private-save access and zero requests during toggling. Visitor understanding is still unmeasured."
         }
       ],
       "ladder": {
@@ -1082,6 +1097,11 @@
           "at": "2026-12-14T13:11:27.341Z",
           "status": "implementation-verified",
           "note": "Thirty cases across ten positions preserved lineup facts and used at most 700 bytes per comparison. External model choice quality and proposal acceptance remain unmeasured."
+        },
+        {
+          "at": "2026-12-14T15:47:26.876Z",
+          "status": "implementation-verified",
+          "note": "A fixed local lineup rule produced the same decisions across all 30 legal cases. The game accepted 15 keeps and 13 reorders, and the rule abstained twice. The compact packet used 5,715 versus 14,643 cl100k tokens with a maximum of 694 bytes. Hosted model quality remains unmeasured."
         }
       ],
       "ladder": {
@@ -1235,5 +1255,5 @@
     "premiseDigest": "6d3ed853b7a764952c2e622ad1b707c969a15f1d7aff03b7c3078e9ef2b0933e",
     "implementationDirty": []
   },
-  "executionUpdatedAt": "2026-12-14T13:11:27.343Z"
+  "executionUpdatedAt": "2026-12-14T15:47:26.876Z"
 }

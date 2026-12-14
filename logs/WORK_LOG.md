@@ -85,6 +85,10 @@ Football GM audit and eight accepted outcomes. Exact 3e58806c released to stagin
 
 Exact 2c9f8ded went live on staging, production Pages and the Community API. CI 49264788776 passed all 11 required jobs. The exact build passed 339 responsive captures across desktop, tablet and phone. Production database role verification, mailbox delivery and reply, a named support operator, blinded portrait recognition, paired Football GM playtests, and public-beta or launch authority remain open. Wider desk redesign and agent proposal benchmarking retain their audit acceptance.
 
+## 2026-12-14 — S145 roster performance follow-through
+
+Roster portraits now yield to keyboard and pointer actions, guarded simulation, and pending or open player dossiers. The cached roster resumes with the same rendered portraits. Pages source 28fd6369 passed all 11 required CI jobs in run 49302415016 and 339 responsive captures in workflow 49303731697. Staging and production each passed 14 provenance checks. Community API source 2c9f8ded returned HTTP 200 with schema 5 ready. Matched pre-audit and final dossier medians were 824 ms and 419 ms desktop and 780 ms and 388 ms at phone width. Guarded week medians were 1433 ms and 1467 ms desktop and 1472 ms and 1485 ms at phone width.
+
 <!-- ledger-roll:pointer -->
 ---
 

@@ -131,6 +131,10 @@ Exact 2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9 and artifact c04177db5bfa0c4d5f83
 
 Production database role verification, mailbox delivery and reply, a named support operator, blinded portrait recognition, paired Football GM playtests, and public-beta or launch authority remain open. Wider desk redesign and agent proposal benchmarking retain their audit acceptance. The public lifecycle remains free early access.
 
+## 2026-12-14 — S145 browser priority follow-through
+
+Pages source 28fd6369 passed all 11 required CI jobs in run 49302415016 and 339 responsive captures in workflow 49303731697. Staging and production each passed 14 provenance checks. Community API source 2c9f8ded returned HTTP 200 with schema 5 ready. Matched pre-audit and final dossier medians were 824 ms and 419 ms desktop and 780 ms and 388 ms at phone width. Guarded week medians were 1433 ms and 1467 ms desktop and 1472 ms and 1485 ms at phone width. Public beta still requires the production role cutover and write verification, a verified support mailbox and named operator, blinded recognition and paired Football GM results, and lifecycle approval.
+
 <!-- ledger-roll:pointer -->
 ---
 
