@@ -332,6 +332,11 @@
           "at": "2026-12-14T13:11:27.302Z",
           "status": "blocked",
           "note": "Same-browser rollback and both 30-season restore paths passed. The dedicated production role application and write readback still require the scoped approval."
+        },
+        {
+          "at": "2026-12-14T16:38:13.214Z",
+          "status": "blocked",
+          "note": "Exact staging verified the desktop worker and phone-width in-page runtime. In each fresh browser profile, a rejected checkpoint displayed a warning. Retry saved the applied week without advancing again, and reload restored it. An offline download included the active week and appearance recipes. A malformed import was rejected before the snapshot import ran, and the active career stayed open. The production role and its supported writes still require scoped authorization."
         }
       ],
       "ladder": {
@@ -571,6 +576,11 @@
           "at": "2026-12-14T13:11:27.316Z",
           "status": "blocked",
           "note": "Hosted fresh start and named return passed without guest loss. The unassisted player pilot remains open."
+        },
+        {
+          "at": "2026-12-14T16:38:13.224Z",
+          "status": "blocked",
+          "note": "Exact staging verified the desktop worker and phone-width in-page runtime. In each fresh browser profile, a rejected checkpoint displayed a warning. Retry saved the applied week without advancing again, and reload restored it. The unassisted guest pilot remains open."
         }
       ],
       "ladder": {
@@ -981,6 +991,11 @@
           "at": "2026-12-14T13:11:27.335Z",
           "status": "blocked",
           "note": "Technical publication is verified. The paired study, support readiness, beta authority, and public launch remain open."
+        },
+        {
+          "at": "2026-12-14T16:38:13.227Z",
+          "status": "blocked",
+          "note": "The browser advanced through the first season review to the retirements stage and reopened that exact state after reload. Human outcomes and beta admission remain pending."
         }
       ],
       "ladder": {
@@ -1260,5 +1275,5 @@
     "premiseDigest": "6d3ed853b7a764952c2e622ad1b707c969a15f1d7aff03b7c3078e9ef2b0933e",
     "implementationDirty": []
   },
-  "executionUpdatedAt": "2026-12-14T16:15:27.243Z"
+  "executionUpdatedAt": "2026-12-14T16:38:13.227Z"
 }

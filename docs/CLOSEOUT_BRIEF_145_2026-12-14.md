@@ -18,6 +18,12 @@ The exact Pages release copied 18 visible comparisons across two browser profile
 
 [Matched browser and release evidence](../reports/s145-roster-priority-release.json)
 
+## Save recovery and first offseason
+
+Exact staging verified the desktop worker and phone-width in-page runtime. In each fresh browser profile, a rejected checkpoint displayed a warning. Retry saved the applied week without advancing again, and reload restored it. An offline download included the active week and appearance recipes. A malformed import was rejected before the snapshot import ran, and the active career stayed open.
+
+The browser advanced through the first season review to the retirements stage and reopened that exact state after reload.
+
 ## Remaining acceptance
 
 Production database role verification, mailbox delivery and reply, a named support operator, blinded portrait recognition, paired Football GM playtests, and public-beta or launch authority remain open. Wider desk redesign and agent proposal benchmarking retain their audit acceptance.

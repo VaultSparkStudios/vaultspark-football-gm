@@ -1152,5 +1152,70 @@
     },
     "edgePolicyApplied": true
   },
-  "fieldPerformance": "unmeasured"
+  "fieldPerformance": "unmeasured",
+  "stagedRecoveryDrill": {
+    "origin": "https://staging.playfranchisearchitect.com",
+    "revision": "28fd63692a9946123f610323e9d62ddc5fe192d5",
+    "artifact": "8bc6e1abb754eb94347df887e66b0233ae8ad452233c72de0ff2c0129fdadac4",
+    "profiles": [
+      {
+        "runtime": "worker",
+        "width": 1440,
+        "temporaryBrowserProfile": true,
+        "checkpointWritesRejected": 2,
+        "warningDisplayed": true,
+        "retryWeekAdvances": 0,
+        "reloadPreservedExactWeek": true,
+        "recoveredWeek": 2
+      },
+      {
+        "runtime": "in-page",
+        "width": 390,
+        "temporaryBrowserProfile": true,
+        "checkpointWritesRejected": 2,
+        "warningDisplayed": true,
+        "retryWeekAdvances": 0,
+        "reloadPreservedExactWeek": true,
+        "recoveredWeek": 2
+      }
+    ],
+    "externalWriteRequestsAllowed": 0,
+    "firstOffseason": {
+      "completedRegularSeason": true,
+      "seasonReviewShown": true,
+      "firstOffseasonStage": "retirements",
+      "simulatedSeasons": 1,
+      "priorCheckpoints": [
+        {
+          "year": 2026,
+          "week": 8,
+          "phase": "regular-season"
+        },
+        {
+          "year": 2026,
+          "week": 11,
+          "phase": "regular-season"
+        },
+        {
+          "year": 2026,
+          "week": 19,
+          "phase": "postseason"
+        },
+        {
+          "year": 2026,
+          "week": 19,
+          "phase": "season-awards"
+        }
+      ],
+      "reloadPreservedExactState": true
+    },
+    "fileRecovery": {
+      "downloadedWithBrowserOffline": true,
+      "downloadedWeek": 2,
+      "appearanceRecipeIncluded": true,
+      "invalidFileRejectedBeforeSnapshotImport": true,
+      "activeCareerPreserved": true
+    },
+    "observedAt": "2026-12-14T16:38:06.170Z"
+  }
 }
