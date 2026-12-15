@@ -2718,7 +2718,7 @@ td.tone-info {
       position-try-fallbacks: flip-block, --more-viewport-bottom;
     }
   }
-  @media (max-width: 360px) {
+  @media (max-width: 420px) {
     .topbar-actions #advanceWeekBtn, #topbarMoreBtn { padding-inline: .32rem; }
   }
 

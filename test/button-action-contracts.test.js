@@ -10,13 +10,15 @@ function walk(dir) {
   );
 }
 
-test("every static game button exposes a JavaScript action contract", () => {
+test("every static game button exposes a native or JavaScript action contract", () => {
   const html = fs.readFileSync(path.resolve("public/game.html"), "utf8");
   const jsCorpus = walk(path.resolve("public"))
     .filter((file) => file.endsWith(".js"))
     .map((file) => fs.readFileSync(file, "utf8"))
     .join("\n");
   const buttonTags = [...html.matchAll(/<button\b[^>]*>/gi)].map((match) => match[0]);
+  const popoverIds = new Set([...html.matchAll(/<[a-z][\w-]*\b[^>]*\spopover(?:\s*=\s*["'][^"']*["'])?(?=\s|>)[^>]*>/gi)]
+    .map(([tag]) => tag.match(/\sid=["']([^"']+)/i)?.[1]).filter(Boolean));
   const failures = [];
 
   for (const tag of buttonTags) {
@@ -25,6 +27,7 @@ test("every static game button exposes a JavaScript action contract", () => {
       .map((match) => ({ attribute: match[1], value: match[2] }))
       .filter((entry) => !["data-testid"].includes(entry.attribute));
     const nativeSubmit = /\btype=["']submit["']/i.test(tag);
+    const nativePopover = popoverIds.has(tag.match(/\spopovertarget=["']([^"']+)/i)?.[1]);
     const wiredById = id ? jsCorpus.includes(id) : false;
     const wiredByClass = [...(tag.match(/\bclass=["']([^"']+)/i)?.[1] || "").split(/\s+/)]
       .filter((token) => token && !token.startsWith("btn"))
@@ -32,7 +35,7 @@ test("every static game button exposes a JavaScript action contract", () => {
     const wiredByData = dataContracts.some(
       ({ attribute, value }) => jsCorpus.includes(attribute.replace(/^data-/, "")) || (value && jsCorpus.includes(value))
     );
-    if (!nativeSubmit && !wiredById && !wiredByData && !wiredByClass) failures.push(id || tag);
+    if (!nativeSubmit && !nativePopover && !wiredById && !wiredByData && !wiredByClass) failures.push(id || tag);
   }
 
   assert.deepEqual(failures, [], `Orphaned button contracts: ${failures.join(", ")}`);
