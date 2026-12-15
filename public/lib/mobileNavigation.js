@@ -1,11 +1,40 @@
 import { resolveTabKeyboardIndex } from "./tabKeyboardNavigation.js";
 
+function bindTopbarActions() {
+  const more = document.getElementById("topbarMoreActions");
+  if (!more?.hidePopover) return;
+  const close = () => more.hidePopover();
+  const container = more.parentElement;
+  let focusedCommand = null;
+
+  // Restore the command row before an action opens its own confirmation.
+  more.addEventListener("click", close, { capture: true });
+  container.addEventListener("focusout", ({ relatedTarget }) => {
+    if (relatedTarget && !container.contains(relatedTarget)) close();
+  });
+  document.addEventListener("focusin", ({ target }) => {
+    focusedCommand = container.contains(target) ? target : null;
+  });
+  document.addEventListener("pointerdown", ({ target }) => {
+    if (!container.contains(target)) focusedCommand = null;
+  }, { passive: true });
+  window.addEventListener("resize", () => {
+    const previous = focusedCommand;
+    close();
+    if (previous && !previous.getClientRects().length
+      && (document.activeElement === document.body || document.activeElement === previous)) {
+      document.querySelector("#advanceWeekBtn:not(:disabled), #openInboxBtn")?.focus({ preventScroll: true });
+    }
+  }, { passive: true });
+}
+
 export function bindMobileNav() {
   const toggle = document.getElementById("mobileNavToggle");
   const scrim = document.getElementById("mobileNavScrim");
   const sideMenu = document.getElementById("sideMenu");
   const groups = Array.from(sideMenu?.querySelectorAll(".menu-group") || []);
   if (!toggle || !scrim) return null;
+  bindTopbarActions();
 
   /** True when the hamburger is actually rendered, i.e. the drawer breakpoint is live. */
   const isDrawerActive = () => window.getComputedStyle(toggle).display !== "none";

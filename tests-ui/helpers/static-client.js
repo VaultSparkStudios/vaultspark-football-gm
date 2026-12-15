@@ -231,7 +231,9 @@ export async function saveSlot(page, slot) {
 }
 
 export async function openSetup(page) {
-  await page.locator("#backSetupBtn").click();
+  const back = page.locator("#backSetupBtn");
+  if (!(await back.isVisible())) await page.locator("#topbarMoreBtn").click();
+  await back.click();
   await expect(page).toHaveURL(/\/$/);
   await waitSetupReady(page);
 }

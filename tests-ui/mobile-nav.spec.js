@@ -29,6 +29,73 @@ test("desktop keeps the sidebar and shows no hamburger", async ({ page }) => {
   await startFranchise(page);
   await expect(page.locator("#mobileNavToggle")).toBeHidden();
   await expect(page.locator("#sideMenu")).toBeVisible();
+  await expect(page.getByRole("button", { name: "More game actions" })).toBeHidden();
+  await expect(page.getByRole("button", { name: "Advance Season", exact: true })).toBeVisible();
+});
+
+test("the phone keeps the weekly action visible and discloses the longer runs", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 650 });
+  await startFranchise(page);
+  const fullView = page.locator("#mlFullViewBtn");
+  if (await fullView.isVisible()) await fullView.click();
+
+  const more = page.getByRole("button", { name: "More game actions" });
+  const fourWeeks = page.getByRole("button", { name: "Advance 4 Weeks", exact: true });
+  await expect(page.getByRole("button", { name: "Advance Week", exact: true })).toBeVisible();
+  await expect(fourWeeks).toBeHidden();
+  await more.press("Enter");
+  await expect(fourWeeks).toBeVisible();
+  await page.keyboard.press("Tab");
+  await expect(fourWeeks).toBeFocused();
+  const menu = page.locator("#topbarMoreActions");
+  const bounds = await menu.boundingBox();
+  expect(bounds.x).toBeGreaterThanOrEqual(0);
+  expect(bounds.x + bounds.width).toBeLessThanOrEqual(320);
+  await fourWeeks.press("Escape");
+  await expect(more).toBeFocused();
+  await expect(fourWeeks).toBeHidden();
+
+  await more.press("Enter");
+  await page.getByRole("button", { name: "Main Menu", exact: true }).focus();
+  await page.keyboard.press("Tab");
+  await expect(page.locator("#openInboxBtn")).toBeFocused();
+  await expect(menu).toBeHidden();
+
+  await more.press("Enter");
+  await more.press("Shift+Tab");
+  await expect(page.locator("#advanceWeekBtn")).toBeFocused();
+  await expect(menu).toBeHidden();
+
+  await page.evaluate(async () => {
+    const { state } = await import("/lib/appState.js");
+    const { renderBoxScoreTicker } = await import("/lib/tabOverview.js");
+    state.recentBoxScores = [{ gameId: "test-score", week: 1, awayTeamId: "GB", awayScore: 17,
+      homeTeamId: "BUF", homeScore: 28, seasonType: "regular" }];
+    renderBoxScoreTicker();
+  });
+  await more.click();
+  for (const [width, height] of [[320, 320], [568, 290]]) {
+    await page.setViewportSize({ width, height });
+    await expect(menu).toBeHidden();
+    await more.click();
+    const landscape = await menu.boundingBox();
+    expect(landscape.y).toBeGreaterThanOrEqual(0);
+    expect(landscape.y + landscape.height).toBeLessThanOrEqual(height);
+  }
+  await page.locator(".topbar-brand h1").click();
+  await expect(menu).toBeHidden();
+
+  await more.focus();
+  await page.setViewportSize({ width: 641, height: 650 });
+  await expect(page.locator("#advanceWeekBtn")).toBeFocused();
+  await page.locator("#advanceSeasonBtn").focus();
+  await page.setViewportSize({ width: 640, height: 650 });
+  await expect(page.locator("#advanceWeekBtn")).toBeFocused();
+
+  await more.press("Enter");
+  await fourWeeks.press("Enter");
+  await expect(menu).toBeHidden();
+  await expect(page.getByRole("button", { name: "Commit Four-Week Plan" })).toBeVisible();
 });
 
 test("Quick View follows the live decision and returns from the draft workspace", async ({ page }) => {

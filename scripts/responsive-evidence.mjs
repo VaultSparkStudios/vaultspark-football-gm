@@ -783,12 +783,19 @@ async function runEvidence() {
             });
           }
           const selectors = tabId === "overviewTab"
-            ? ["#advanceWeekBtn", "#advance4WeeksBtn", "#advanceSeasonBtn", "#themeToggleBtn", "#gmPersonaTier"]
+            ? ["#advanceWeekBtn", "#topbarMoreBtn", "#advance4WeeksBtn", "#advanceSeasonBtn", "#themeToggleBtn", "#gmPersonaTier"]
             : ["#themeToggleBtn", ...(tabId === "logTab" ? ["#loadTxBtn"] : []),
               ...(tabId === "gmProfileTab" ? ["#saveBtn", "#loadBtn", "#deleteSaveBtn", "#exportSnapshotBtn",
                 "#importSnapshotBtn", "#saveTransferBtn"] : [])];
           await capture(page, outputDir, `${viewport.name}-game-${label}-${theme}`, selectors, records);
           if (tabId === "overviewTab") {
+            const more = page.locator("#topbarMoreBtn");
+            if (viewport.name === "mobile") {
+              await more.click();
+              await captureViewport(page, outputDir, `${viewport.name}-game-more-actions-${theme}`,
+                ["#topbarMoreBtn", "#advance4WeeksBtn", "#advanceSeasonBtn", "#backSetupBtn"], records);
+              await more.press("Escape");
+            }
             await captureElement(page, outputDir, `${viewport.name}-cap-pressure-${theme}`, ".overview-summary-cards", records);
           }
           if (tabId === "overviewTab" && viewport.name !== "mobile") {

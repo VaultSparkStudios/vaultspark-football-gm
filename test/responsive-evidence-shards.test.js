@@ -50,11 +50,12 @@ async function fixture(t) {
 }
 
 test('full inventory preserves every baseline state, theme and previously unrequired fixture', () => {
-  assert.deepEqual(RESPONSIVE_VIEWPORTS.map((profile) => expectedResponsiveNames(profile.name).length), [115, 113, 111]);
+  assert.deepEqual(RESPONSIVE_VIEWPORTS.map((profile) => expectedResponsiveNames(profile.name).length), [117, 113, 111]);
   for (const { name } of RESPONSIVE_VIEWPORTS) {
     const names = expectedResponsiveNames(name);
     assert.equal(new Set(names).size, names.length);
     for (const theme of RESPONSIVE_THEMES) for (const surface of ['facility-capital', 'gist-authentication', 'tutorial-receipt', 'first-debrief', 'draft-trade-review', 'game-gm-profile', 'game-league-log']) assert.ok(names.includes(`${name}-${surface}-${theme}`));
+    for (const theme of RESPONSIVE_THEMES) assert.equal(names.includes(`${name}-game-more-actions-${theme}`), name === 'mobile');
     assert.ok(names.includes(`${name}-sim-watch-authority`));
     const lazy = expectedResponsiveNames(name, { scope: 'lazy-style' });
     assert.equal(lazy.length, 24);
@@ -93,8 +94,8 @@ test('three complete source-bound shards verify actual image hashes and copy the
   const outputDir = path.join(f.directory, 'aggregate');
   const result = await f.aggregate({ outputDir });
   assert.equal(result.status, 'passed'); assert.equal(result.complete, true);
-  assert.equal(result.captures.length, 339);
-  assert.equal(result.captures.filter((row) => row.file).length, 336);
+  assert.equal(result.captures.length, 341);
+  assert.equal(result.captures.filter((row) => row.file).length, 338);
   const copied = result.captures.find((row) => row.file);
   assert.deepEqual(await fs.readFile(path.join(outputDir, copied.file)), image);
 });

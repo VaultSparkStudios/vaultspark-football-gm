@@ -36,18 +36,23 @@
         <div id="boxScoreTicker" class="boxscore-ticker">Loading recent games...</div>
       </div>
       <div class="row compact topbar-actions">
-        <button id="mobileNavToggle" class="mobile-nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sideMenu"><svg class="ui-icon" aria-hidden="true"><use href="#icon-menu"></use></svg></button>
         <button id="returnQuickViewBtn" type="button" hidden>Quick View</button>
+        <button id="mobileNavToggle" class="mobile-nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sideMenu"><svg class="ui-icon" aria-hidden="true"><use href="#icon-menu"></use></svg></button>
         <span id="stageChip" class="chip">Stage: Loading...</span>
         <button id="advanceWeekBtn" data-testid="advance-week-btn">Advance Week</button>
-        <button id="advance4WeeksBtn" data-testid="advance-4-weeks-btn">Advance 4 Weeks</button>
-        <button id="advanceSeasonBtn" data-testid="advance-season-btn">Advance Season</button>
+        <div id="topbarMore">
+          <button id="topbarMoreBtn" type="button" aria-label="More game actions" popovertarget="topbarMoreActions">More</button>
+          <div id="topbarMoreActions" popover>
+            <button id="advance4WeeksBtn" data-testid="advance-4-weeks-btn">Advance 4 Weeks</button>
+            <button id="advanceSeasonBtn" data-testid="advance-season-btn">Advance Season</button>
+            <button id="backSetupBtn" data-testid="back-setup-btn">Main Menu</button>
+          </div>
+        </div>
         <button id="pauseSimBtn" disabled>Pause Sim</button>
         <button class="inbox-bell-btn" id="openInboxBtn" aria-label="Open GM Inbox" title="GM Inbox">
           <svg class="ui-icon" aria-hidden="true"><use href="#icon-inbox"></use></svg><span id="inboxBadge" class="inbox-badge" hidden>0</span>
         </button>
         <button id="themeToggleBtn" class="theme-toggle-btn" type="button" title="Toggle theme" aria-label="Switch between light and dark theme">◐</button>
-        <button id="backSetupBtn" data-testid="back-setup-btn">Main Menu</button>
         <span id="statusChip" data-testid="status-chip" class="chip">Loading...</span>
       </div>
     </header>

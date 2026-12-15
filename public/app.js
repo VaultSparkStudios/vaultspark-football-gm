@@ -529,15 +529,17 @@ async function advanceOneWeek({ gmDecisionChoice = null } = {}) {
   return { ...response, ...postCommitReceipt, postCommitReceipt };
 }
 
+function resetFailedSimulation(result) {
+  if (result?.actionStatus === "failed") setSimControl({ active: false, pauseRequested: false, mode: null });
+  return result;
+}
+
 function advanceFromMobileLoop() {
   return runAction(
     () => advanceOneWeek({ gmDecisionChoice: state.mobilePendingDecisionChoice }),
     "Committing weekly plan...",
     SIMULATION_ACTION
-  ).then((result) => {
-    if (result?.actionStatus === "failed") setSimControl({ active: false, pauseRequested: false, mode: null });
-    return result;
-  });
+  ).then(resetFailedSimulation);
 }
 
 function syncMobileLoopOverlay() {
@@ -771,31 +773,19 @@ function bindEvents() {
       missingMessage: ({ targetTab, label }) => `Opened ${targetTab}; the exact ${label} is unavailable.`
     }).catch(presentActionError);
   });
-  document.getElementById("advance4WeeksBtn").addEventListener("click", () =>
+  const advanceFaster = (scope, advance, label) => () =>
     runAction(
       async () => {
-        const strategyPolicy = await collectAcceleratedStrategyPolicy("four-weeks");
-        return advanceWeeksSequential(4, { resolveDecision: checkAndShowGmDecision, strategyPolicy });
+        const strategyPolicy = await collectAcceleratedStrategyPolicy(scope);
+        return advance({ resolveDecision: checkAndShowGmDecision, strategyPolicy });
       },
-      "Advancing four weeks...",
+      label,
       SIMULATION_ACTION
-    ).then((result) => {
-      if (result?.actionStatus === "failed") setSimControl({ active: false, pauseRequested: false, mode: null });
-    })
-  );
-
-  document.getElementById("advanceSeasonBtn").addEventListener("click", () =>
-    runAction(
-      async () => {
-        const strategyPolicy = await collectAcceleratedStrategyPolicy("season");
-        return advanceSeasonSequential({ resolveDecision: checkAndShowGmDecision, strategyPolicy });
-      },
-      "Advancing season...",
-      SIMULATION_ACTION
-    ).then((result) => {
-      if (result?.actionStatus === "failed") setSimControl({ active: false, pauseRequested: false, mode: null });
-    })
-  );
+    ).then(resetFailedSimulation);
+  document.getElementById("advance4WeeksBtn").addEventListener("click",
+    advanceFaster("four-weeks", (options) => advanceWeeksSequential(4, options), "Advancing four weeks..."));
+  document.getElementById("advanceSeasonBtn").addEventListener("click",
+    advanceFaster("season", advanceSeasonSequential, "Advancing season..."));
 
   document.getElementById("pauseSimBtn").addEventListener("click", () => {
     if (!state.simControl.active) return;
@@ -809,9 +799,7 @@ function bindEvents() {
       }),
       "Resuming simulation...",
       SIMULATION_ACTION
-    ).then((result) => {
-      if (result?.actionStatus === "failed") setSimControl({ active: false, pauseRequested: false, mode: null });
-    });
+    ).then(resetFailedSimulation);
   });
   document.getElementById("dismissSimCheckpointBtn").addEventListener("click", () => {
     dismissSimulationCheckpoint();

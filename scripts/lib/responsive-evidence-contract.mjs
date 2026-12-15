@@ -49,7 +49,7 @@ export function expectedResponsiveNames(viewport, { scope = 'full' } = {}) {
   // entering their narrower fixture path; retain those existing four frames.
   const surfaces = scope === 'lazy-style' ? [...LAZY_STYLE_SURFACES, 'setup', 'game-dialog'] : [
     ...FULL_SURFACES,
-    ...(viewport === 'mobile' ? ['game-loop'] : []),
+    ...(viewport === 'mobile' ? ['game-loop', 'game-more-actions'] : []),
     ...(viewport !== 'desktop' ? ['nav-drawer'] : [])
   ];
   const names = RESPONSIVE_THEMES.flatMap((theme) => surfaces.map((surface) => `${viewport}-${surface}-${theme}`));
