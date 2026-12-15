@@ -73,7 +73,8 @@ test('roster previews and declares a scheduled elevation with visible compensati
   expect(player.standardElevation.pending).toBeNull();
   expect(player.standardElevation.remainingRegular).toBe(2);
   await page.locator('#rosterTab [data-team-mode="depthTab"]').click();
-  await page.click('#loadDepthBtn');
+  await expect(page.locator('#depthPositionSelect')).toHaveValue('ALL');
+  await page.locator('#depthPositionSelect').selectOption('QB');
   await expect(page.locator('#depthTable th')).toHaveCount(13);
   await expect(page.locator('#depthTable .depth-share-input').first()).toBeVisible();
   await capture('depth');
