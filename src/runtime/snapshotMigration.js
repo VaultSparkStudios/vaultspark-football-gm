@@ -107,27 +107,26 @@ function clone(value) {
 }
 
 function migrateV1ToV2(snapshot) {
-  const next = clone(snapshot);
-  if (!next.league) next.league = {};
-  if (!Array.isArray(next.league.transactionLog)) next.league.transactionLog = [];
-  if (!Number.isFinite(next.league.transactionSeq)) next.league.transactionSeq = next.league.transactionLog.length;
-  if (!Array.isArray(next.league.history)) next.league.history = [];
-  next.league.history = next.league.history.map((entry) => ({
+  if (!snapshot.league) snapshot.league = {};
+  if (!Array.isArray(snapshot.league.transactionLog)) snapshot.league.transactionLog = [];
+  if (!Number.isFinite(snapshot.league.transactionSeq)) snapshot.league.transactionSeq = snapshot.league.transactionLog.length;
+  if (!Array.isArray(snapshot.league.history)) snapshot.league.history = [];
+  snapshot.league.history = snapshot.league.history.map((entry) => ({
     ...entry,
     playoffBracket: entry.playoffBracket || null
   }));
-  next.schemaVersion = 2;
-  return next;
+  snapshot.schemaVersion = 2;
 }
 
-export function migrateSnapshot(snapshot) {
+// A fresh disk decode is already private to the loader. Shared snapshots and
+// object inputs still need a detached JSON copy before migration can edit them.
+export function migrateSnapshot(snapshot, { takeOwnership = false } = {}) {
   assertSnapshotCompatibility(snapshot);
-  const initial = clone(snapshot || {});
-  let version = Number(initial.schemaVersion || 1);
-  let current = initial;
+  let current = takeOwnership ? snapshot : clone(snapshot);
+  let version = Number(current.schemaVersion || 1);
   while (version < LATEST_SNAPSHOT_SCHEMA_VERSION) {
     if (version === 1) {
-      current = migrateV1ToV2(current);
+      migrateV1ToV2(current);
       version = 2;
       continue;
     }

@@ -26,6 +26,11 @@ test("snapshot migration upgrades legacy snapshots", () => {
   assert.equal(migrated.schemaVersion, LATEST_SNAPSHOT_SCHEMA_VERSION);
   assert.ok(Array.isArray(migrated.league.transactionLog));
   assert.equal(Number.isFinite(migrated.league.transactionSeq), true);
+  assert.equal(legacy.schemaVersion, undefined);
+  assert.equal(legacy.league.transactionLog, undefined);
+
+  const persisted = JSON.stringify(legacy);
+  assert.deepEqual(migrateSnapshot(JSON.parse(persisted), { takeOwnership: true }), migrated);
 
   const loaded = createSessionFromSnapshot(legacy);
   assert.equal(loaded.schemaVersion, LATEST_SNAPSHOT_SCHEMA_VERSION);

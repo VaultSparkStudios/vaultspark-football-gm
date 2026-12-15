@@ -10,6 +10,7 @@ export function buildDecisionAnthology({
   architectLedger = [],
   transactions = [],
   pickOutcomes = [],
+  clubs = [],
   draftHistory = [],
   limit = 5
 } = {}) {
@@ -24,7 +25,7 @@ export function buildDecisionAnthology({
     .sort((left, right) => right - left)
     .slice(0, Math.max(1, Math.min(12, Number(limit) || 5)));
   const volumes = ordered.map((seasonYear) => {
-    const cut = buildArchitectCut({ seasonYear, teamId, architectLedger, transactions, draftHistory, pickOutcomes });
+    const cut = buildArchitectCut({ seasonYear, teamId, architectLedger, transactions, draftHistory, pickOutcomes, clubs });
     return {
       seasonYear,
       status: cut.status,

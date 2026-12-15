@@ -80,7 +80,7 @@ export async function buildSeasonEpilogue(dashboard) {
   const seasonYear = Number(d.seasonAwardsStage?.year ??
     (d.phase === "season-awards" ? d.currentYear : (d.currentYear || 0) - 1));
   const team = d.controlledTeam || {};
-  const teamKey = team.abbrev || team.teamId || d.controlledTeamId || "";
+  const teamKey = d.controlledTeamId || team.teamId || team.id || team.abbrev || "";
 
   const standings = d.latestStandings || [];
   const myRow = findTeamStanding(standings, { ...team, id: teamKey });
@@ -97,18 +97,15 @@ export async function buildSeasonEpilogue(dashboard) {
     });
     return value ?? fallback;
   };
-  const [arcs, records, fan, capsule, transactions] = await Promise.all([
+  const [arcs, records, fan, capsule, tradeHistory] = await Promise.all([
     loadOptional("season-arcs", async () => (await api("/api/season-arcs"))?.arcs || [], []),
     loadOptional("franchise-records", async () => (await api("/api/records/franchise"))?.records || null, null),
     loadOptional("fan-sentiment", async () => (await api("/api/fan-sentiment"))?.fanSentiment || null, null),
     loadOptional("time-capsule", async () => (await api("/api/time-capsule"))?.capsule || null, null),
     loadOptional(
       "architect-cut-transactions",
-      async () => {
-        const query = new URLSearchParams({ team: teamKey, limit: "500" });
-        return (await api(`/api/transactions?${query.toString()}`))?.transactions || [];
-      },
-      []
+      () => api(`/api/transactions?${new URLSearchParams({ team: teamKey, limit: "500", includePickOutcomes: "1" })}`),
+      {}
     )
   ]);
 
@@ -149,19 +146,24 @@ export async function buildSeasonEpilogue(dashboard) {
         }
       : null;
 
+  const { transactions = [], pickOutcomes = [] } = tradeHistory;
   const quoteKey = outcomeKey(winPct, isChampion, madePlayoffs);
   const architectCut = buildArchitectCut({
     seasonYear,
     teamId: teamKey,
+    clubs: d.teams,
     architectLedger: d.architectLedger || [],
     transactions,
+    pickOutcomes,
     draftHistory: d.draftHistory || []
   });
   const decisionAnthology = buildDecisionAnthology({
     teamId: teamKey,
     throughYear: seasonYear,
+    clubs: d.teams,
     architectLedger: d.architectLedger || [],
     transactions,
+    pickOutcomes,
     draftHistory: d.draftHistory || []
   });
   return {

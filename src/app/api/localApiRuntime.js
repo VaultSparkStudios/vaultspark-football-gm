@@ -318,8 +318,8 @@ function buildSession({
   });
 }
 
-function sessionFromSnapshot(snapshot) {
-  return GameSession.fromSnapshot(migrateSnapshot(snapshot), (seed) => new RNG(seed));
+function sessionFromSnapshot(snapshot, options) {
+  return GameSession.fromSnapshot(migrateSnapshot(snapshot, options), (seed) => new RNG(seed));
 }
 
 function toSetupTeamIdentity(team) {
@@ -1559,7 +1559,7 @@ export function createLocalApiRuntime({
         }
         const savedSnapshotIntegrity = buildIntegrityStamp(serialized);
         let replacement;
-        try { replacement = sessionFromSnapshot(snapshot); }
+        try { replacement = sessionFromSnapshot(snapshot, { takeOwnership: true }); }
         catch (error) { return finish(jsonResponse(error.status || 400, snapshotErrorPayload(error))); }
         const backupError = await openLeagueReplacementError(body);
         if (backupError) return finish(jsonResponse(409, { ok: false, error: backupError }));
@@ -1580,7 +1580,7 @@ export function createLocalApiRuntime({
         }
         const savedSnapshotIntegrity = buildIntegrityStamp(serialized);
         let replacement;
-        try { replacement = sessionFromSnapshot(snapshot); }
+        try { replacement = sessionFromSnapshot(snapshot, { takeOwnership: true }); }
         catch (error) { return finish(jsonResponse(error.status || 400, snapshotErrorPayload(error))); }
         const backupError = await openLeagueReplacementError(body);
         if (backupError) return finish(jsonResponse(409, { ok: false, error: backupError }));
@@ -1634,7 +1634,7 @@ export function createLocalApiRuntime({
           // Rewind snapshots are persisted payloads like any save, so they go
           // through the same migration seam — this path previously skipped it,
           // which meant an older-schema rewind point restored unmigrated.
-          const snapshot = migrateSnapshot(await decodeSnapshot(snapshotJson));
+          const snapshot = migrateSnapshot(await decodeSnapshot(snapshotJson), { takeOwnership: true });
           const rngFactory = (seed) => new session.rng.constructor(seed);
           const restored = GameSession.fromSnapshot(snapshot, rngFactory);
           // Replace active session internals

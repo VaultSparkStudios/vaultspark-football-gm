@@ -21,6 +21,7 @@ export function buildDecisionArchiveModel({ dashboard = {}, transactions = [], p
     architectLedger: dashboard.architectLedger || [],
     transactions,
     pickOutcomes,
+    clubs: dashboard.teams,
     draftHistory: dashboard.draftHistory || [],
     limit
   });
