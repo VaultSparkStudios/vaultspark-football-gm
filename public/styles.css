@@ -4758,7 +4758,7 @@ body.mobile-loop-active .mobile-loop-overlay {
   margin: 6px 0; color: var(--muted); font-size: 0.72rem; line-height: 1.45;
 }
 .ep-cut-status strong { color: var(--ink-strong); text-transform: uppercase; letter-spacing: 0.06em; }
-.ep-cut-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 10px 0; }
+.ep-cut-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 8px; margin: 10px 0; }
 .ep-cut-card {
   min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: 10px;
   background: var(--surface); box-shadow: inset 0 1px color-mix(in srgb, var(--ink) 8%, transparent);
