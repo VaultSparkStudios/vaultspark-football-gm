@@ -21,6 +21,7 @@
         <div class="game-boot-progress" aria-hidden="true"><span></span></div>
       </div>
     </div>
+    <a id="skipToGameWorkspace" class="skip-link" href="#game-workspace">Skip to franchise workspace</a>
     <header class="game-topbar">
       <div class="topbar-brand topbar-logo-lockup">
         <img class="brand-mark" src="./images/franchise-architect-mark.svg" alt="" aria-hidden="true" />
@@ -127,7 +128,7 @@
         </div></div>
       </aside>
 
-      <section class="tab-panels">
+      <section class="tab-panels" id="game-workspace" tabindex="-1" aria-label="Franchise workspace">
         <section id="overviewTab" class="tab-panel active" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
           <!-- The Desk is four groups: this week is open, the rest open on demand
                (lib/tabOverview.js remembers the choice and renders a group when it opens). -->
@@ -359,7 +360,7 @@
                 </select>
               </label>
               <label>Availability <select id="rosterAvailabilityFilter"><option value="">All players</option><option value="available">Available</option><option value="out">Unavailable</option><option value="practice">Practice squad</option></select></label>
-              <label>Ratings <select id="rosterRatingsView"><option value="position">Key position ratings</option><option value="strengths">Player strengths</option></select></label>
+              <label>Ratings <select id="rosterRatingsView"><option value="position">Key position ratings</option><option value="strengths">Player strengths</option><option value="groups">Ability groups</option></select></label>
               <label>Min OVR <input id="rosterMinOverallFilter" type="number" min="0" max="99" /></label>
               <label>Min Age <input id="rosterMinAgeFilter" type="number" min="18" max="45" /></label>
               <label>Max Age <input id="rosterMaxAgeFilter" type="number" min="18" max="45" /></label>
@@ -464,15 +465,16 @@
               <label>Team <select id="depthTeamSelect"></select></label>
               <label>Position
                 <select id="depthPositionSelect">
+                  <option value="ALL">All positions</option>
                   <option>QB</option><option>RB</option><option>WR</option><option>TE</option><option>OL</option>
                   <option>DL</option><option>LB</option><option>DB</option><option>K</option><option>P</option>
-                  <option value="ALL">All positions</option>
                 </select>
               </label>
-              <label id="depthRatingsViewLabel" hidden>Ratings <select id="depthRatingsView"><option value="position">Key position ratings</option><option value="strengths">Player strengths</option></select></label>
+              <label id="depthRatingsViewLabel" hidden>Ratings <select id="depthRatingsView"><option value="position">Key position ratings</option><option value="strengths">Player strengths</option><option value="groups">Ability groups</option></select></label>
               <button id="loadDepthBtn" data-testid="load-depth-btn">Refresh chart</button>
             </div>
             <p id="depthRoomSummary" class="small" role="status"></p>
+            <nav id="depthRoomLinks" class="depth-room-links" aria-label="Jump to a position in the depth chart" hidden></nav>
             <div class="table-wrap"><table id="depthTable" data-testid="depth-table"></table></div>
             <div class="row">
               <button id="depthBestLineupBtn" type="button" data-testid="depth-best-lineup-btn">Suggest a lineup</button>

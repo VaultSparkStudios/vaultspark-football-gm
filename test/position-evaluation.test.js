@@ -61,7 +61,8 @@ test("fictional football histories vary by seed and preserve the player's origin
     const paths = Array.from({ length: 60 }, (_, salt) => playerCareerPath(fictionalPlayer(position, salt)));
     assert.ok(paths.every(path => positionRatingKeys(position).includes(path.ratingKey)), position);
     assert.ok(new Set(paths.map(path => JSON.stringify(path))).size >= 50, position);
-    assert.ok(paths.every(path => path.schoolMoment && path.collegeCraft), position);
+    assert.ok(paths.every(path => path.originalPosition === position && path.schoolMoment && path.schoolHighlight && path.collegeCraft), position);
+    assert.equal(new Set(paths.map(path => path.schoolHighlight)).size, 3, position);
     assert.ok(new Set(paths.map(path => `${path.schoolRole} ${path.schoolMoment} ${path.collegeRole} ${path.route} ${path.achievement}`)).size >= 45, position);
   }
   const player = fictionalPlayer("WR", 12);
@@ -77,17 +78,18 @@ test("profile distinguishes pre-pro fiction, public workout, actual milestones a
   const input = { player, year: 2027, week: 1, phase: "regular-season", timeline: [
     { year: 2026, champion: true, stats: { games: 9, gamesStarted: 6, passing: { yards: 1400 } } },
     { year: 2027, stats: { games: 2, gamesStarted: 2, passing: { yards: 324 } } }
-  ], awards: [{ year: 2026, award: "League MVP" }], rehab: [{ year: 2026, week: 10, playerId: player.id }],
-    workout: { event: { year: 2025 }, forty: 4.65 }, ownsPlayer: true };
+  ], awards: [{ year: 2026, award: "League MVP" }], rehab: [{ year: 2026, week: 10, playerId: player.id, injuryType: "High Ankle Sprain" }],
+  workout: { event: { year: 2025 }, forty: 4.65, vertical: 34, bench: 0 }, ownsPlayer: true };
   const early = playerLifeFor(input);
   assert.deepEqual(early.career.best, { year: 2026, value: 1400, label: "passing yards" });
   assert.equal(early.career.starts, 8);
+  assert.equal(early.career.games, 11);
   assert.equal(early.career.titles, 1);
   assert.deepEqual(early.career.chapters.map(row => [row.year, row.kind]), [
     [2026, "First recorded season"], [2026, "First recorded starts"]
   ]);
-  assert.ok(early.updates.some(row => row.kind === "Recovery" && row.source === "League record"));
-  assert.ok(early.updates.some(row => row.kind === "Workout" && /4\.65/.test(row.text)));
+  assert.ok(early.updates.some(row => row.kind === "Recovery" && row.source === "League record" && /high ankle sprain/.test(row.text)));
+  assert.ok(early.updates.some(row => row.kind === "Workout" && /4\.65 seconds.*34 inches.*0 bench-press reps/.test(row.text)));
   assert.ok(early.updates.every(row => row.source === "League record" || row.week <= 1));
   assert.ok(playerLifeFor({ ...input, phase: "postseason" }).updates.every(row => row.kind !== "Offseason"));
   const later = playerLifeFor({ ...input, week: 18 });
@@ -131,6 +133,16 @@ test("a club note remains available after its regular season and follows the nar
   assert.deepEqual(read(player, "season-awards", 1), published);
   assert.deepEqual(read(player, "offseason", 1), published);
   assert.equal(read(player, "offseason", 1, false), undefined);
+});
+
+test("a dated practice note persists through the season close and remains stable after a position change", () => {
+  const read = (player, phase, week) => playerLifeFor({ player, phase, week, year: 2027 })
+    .updates.find(row => row.kind === "Practice");
+  const player = Array.from({ length: 60 }, (_, n) => fictionalPlayer("TE", n))
+    .find(candidate => read(candidate, "regular-season", 18));
+  const published = read(player, "regular-season", 18);
+  assert.equal(read(player, "regular-season", published.week - 1), undefined);
+  assert.deepEqual(read({ ...player, position: "WR", injury: { weeksRemaining: 2 } }, "offseason", 1), published);
 });
 
 test("the dossier's targeted stat tables match league-wide tables for every season scope", () => {

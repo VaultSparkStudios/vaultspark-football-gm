@@ -590,6 +590,13 @@ function exposeLocalTestHooks() {
 }
 
 function bindEvents() {
+  document.getElementById("skipToGameWorkspace")?.addEventListener("click", (event) => {
+    const workspace = document.getElementById("game-workspace");
+    if (!workspace) return;
+    event.preventDefault();
+    workspace.focus({ preventScroll: true });
+    workspace.scrollIntoView({ block: "start" });
+  });
  document.addEventListener("vsfgm:dashboard-applied", () => observeBackgroundTask(
     () => deskIslands().then((desk) => Promise.all([desk.renderFrontOfficeAdvisor(), desk.renderFirstSeasonContractStrip()])),
     { surface: "desk-islands", operation: "render", authorityKey: dashboardAuthorityKey(state.dashboard), severity: "warning" }

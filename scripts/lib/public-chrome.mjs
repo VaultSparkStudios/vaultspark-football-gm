@@ -153,6 +153,19 @@ export function renderSiteHeader(manifest, { currentPage = "" } = {}) {
 const SITE_HEADER = /<header class="site-header"[^>]*>[\s\S]*?<\/header>/;
 const SOURCE_BREADCRUMB = /[ \t]*<nav class="community-breadcrumb"[^>]*>[\s\S]*?<\/nav>[ \t]*\r?\n?/g;
 
+function injectMainContentShortcut(html) {
+  if (html.includes('class="skip-link"')) return html;
+  const main = html.match(/<main\b[^>]*>/i)?.[0];
+  if (!main) return html;
+  const existingId = main.match(/\sid\s*=\s*(["'])([^"']+)\1/i)?.[2];
+  const target = existingId || "main-content";
+  const id = existingId ? "" : ` id="${target}"`;
+  const tabindex = /\stabindex\s*=/i.test(main) ? "" : ' tabindex="-1"';
+  const link = `<a class="skip-link" href="#${encodeURIComponent(target)}">Skip to main content</a>`;
+  return html.replace(main, `${main.slice(0, -1)}${id}${tabindex}>`)
+    .replace(/<body\b[^>]*>/i, body => `${body}\n    ${link}`);
+}
+
 export function injectSiteHeader(html, { pageName, manifest }) {
   if (HEADER_EXEMPT_PAGES.has(pageName)) return html;
   const header = renderSiteHeader(manifest, { currentPage: pageName });
@@ -181,8 +194,8 @@ const INLINE_THEME_INIT = /[ \t]*<script type="module">\s*import \{ initThemeCus
  */
 export function renderPublicChrome(html, { pageName, manifest }) {
   if (HEADER_EXEMPT_PAGES.has(pageName)) return html;
-  if (CHROME_EXEMPT_PAGES.has(pageName)) return injectSiteHeader(String(html), { pageName, manifest });
-  let next = String(html);
+  let next = injectMainContentShortcut(String(html));
+  if (CHROME_EXEMPT_PAGES.has(pageName)) return injectSiteHeader(next, { pageName, manifest });
 
   next = next.replace(LINK_ONLY_PARAGRAPH, (paragraph) => {
     const links = [...paragraph.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^<]*)<\/a>/g)];

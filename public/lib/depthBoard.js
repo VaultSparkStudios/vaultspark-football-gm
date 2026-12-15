@@ -7,6 +7,7 @@ import { bindDepthReorder } from "./depthReorder.js";
 import { injuryStatus } from "./injuryStatus.js";
 import { buildLineupBrief } from "./lineupBrief.js";
 import { observeBackgroundTask } from "./clientDiagnostics.js";
+import { ratingStrip } from "./ratingStrip.js";
 
 export function depthManualShareMap(position) {
   return state.depthManualShares?.[position] || {};
@@ -150,8 +151,18 @@ function renderAllDepthPositions(table) {
   bindDepthBoard(table);
   for (const id of ["depthBestLineupBtn", "saveDepthBtn", "depthUndoBtn", "depthCompare", "depthSuggestion"]) document.getElementById(id).hidden = true;
   const roster = new Map(state.depthRoster.map(player => [player.id, player]));
-  const showStrengths = document.getElementById("depthRatingsView").value === "strengths";
-  const ratingsLabel = showStrengths ? "Player strengths" : "Key position ratings";
+  const ratingsView = document.getElementById("depthRatingsView").value;
+  const ratingsLabel = document.getElementById("depthRatingsView").selectedOptions[0].textContent;
+  const links = document.getElementById("depthRoomLinks");
+  if (!links.firstElementChild) {
+    for (const [position, name] of Object.entries(POSITION_NAMES)) {
+      const jump = Object.assign(document.createElement("button"), { type: "button", textContent: position });
+      jump.dataset.depthJump = position;
+      jump.setAttribute("aria-label", `Jump to ${name.toLowerCase()}`);
+      links.append(jump);
+    }
+  }
+  links.hidden = false;
   table.replaceChildren();
   const head = table.createTHead().insertRow();
   for (const label of ["Order", "Player", "OVR", "POT", ratingsLabel, "Status"]) {
@@ -200,28 +211,17 @@ function renderAllDepthPositions(table) {
           cell.textContent = "–";
         }
       }
-      const abilities = (showStrengths ? player.attributes?.topAbilities : player.keyRatings?.slice(0, 3)) || [];
-      const ratings = addOverviewCell(row, ratingsLabel, abilities.length ? "" : "–");
+      const ratings = addOverviewCell(row, ratingsLabel);
       ratings.className = "depth-abilities";
-      if (player.pos !== position && abilities.length) {
+      ratings.append(ratingStrip(player, ratingsView));
+      if (player.pos !== position && ratings.firstElementChild) {
         const label = Object.assign(document.createElement("small"), { className: "depth-cross-position", textContent: `Ratings at ${player.pos}` });
-        ratings.append(label);
-      }
-      for (const { label, value, derived } of abilities) {
-        const name = derived ? `${label} (est.)` : label;
-        const ability = Object.assign(document.createElement("span"), { className: "depth-ability", textContent: `${name} ` });
-        ability.append(Object.assign(document.createElement("b"), { textContent: value }));
-        if (!showStrengths) {
-          const meter = Object.assign(document.createElement("meter"), { min: 0, max: 99, value });
-          meter.setAttribute("aria-label", name);
-          ability.append(meter);
-        }
-        ratings.append(ability);
+        ratings.prepend(label);
       }
       addOverviewCell(row, "Status", status.text);
     }
   }
-  document.getElementById("depthRoomSummary").textContent = `${roster.size} players across all positions. Select a position name to open its room.`;
+  document.getElementById("depthRoomSummary").textContent = `${roster.size} roster players. Open a position room to compare players or set the lineup.`;
   document.getElementById("depthStatusText").textContent = "Full roster depth chart";
   observeBackgroundTask(() => import("./rosterPortraits.js").then(({ mountRosterPortraits }) => mountRosterPortraits(table, state.depthRoster)),
     { surface: "ui-island", operation: "depth:player-portraits" });
@@ -287,6 +287,7 @@ export function renderDepthBoard() {
   const table = document.getElementById("depthTable");
   if (!table) return;
   document.getElementById("depthRatingsViewLabel").hidden = position !== "ALL";
+  document.getElementById("depthRoomLinks").hidden = position !== "ALL";
   if (position === "ALL") return renderAllDepthPositions(table);
   table.classList.remove("depth-overview");
   const exclusiveRole = ["QB", "K", "P"].includes(position);
@@ -546,6 +547,12 @@ function bindDepthBoard(table) {
   if (table.dataset.depthBoard) return;
   table.dataset.depthBoard = "ready";
   document.getElementById("depthRatingsView").addEventListener("change", renderDepthBoard);
+  document.getElementById("depthRoomLinks").addEventListener("click", (event) => {
+    const position = event.target.closest("[data-depth-jump]")?.dataset.depthJump;
+    const heading = table.querySelector(`[data-depth-open-position="${position}"]`);
+    heading?.focus({ preventScroll: true });
+    heading?.scrollIntoView({ block: "center" });
+  });
   const preview = document.getElementById("depthSuggestion");
   const suggest = document.getElementById("depthBestLineupBtn");
   let suggestion = null;

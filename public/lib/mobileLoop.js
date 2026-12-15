@@ -249,6 +249,7 @@ export function renderMobileOverlay(state, onAdvanceWeek) {
   document.getElementById("mlFullViewBtn")?.addEventListener("click", () => {
     setMobileModeEnabled(false);
     document.getElementById("mobileLoopOverlay")?.classList.add("hidden");
+    document.getElementById("game-workspace")?.focus({ preventScroll: true });
   });
 }
 

@@ -30,6 +30,27 @@ const ACCOMPLISHMENTS = [
   "Received honorable mention from conference coaches.", "Made the conference academic honor roll.",
   "Earned a game ball in the final home game.", "Helped the team reach a conference final."
 ];
+// These are in PATHS order so the achievement follows the sport and role
+// already established in the player's background.
+const SCHOOL_HIGHLIGHTS = {
+  QB: ["Played in the district baseball final at shortstop.", "Finished a school-record completion streak on a drive that started at his own goal line.", "Accounted for a touchdown on offense and an interception on defense in the same playoff game."],
+  RB: ["Qualified for the regional 100-meter final the spring before his senior football season.", "Ran for the tying score and handled every carry on the winning drive of a playoff game.", "Converted fourth downs as both a runner and a receiver on successive drives."],
+  WR: ["Anchored a district-winning relay after earning a varsity receiving job the previous fall.", "Helped his basketball team win a district playoff game with a late steal and assist.", "Caught a touchdown and broke up a potential tying pass in the same rivalry game."],
+  TE: ["Started in the frontcourt for a basketball team that reached the district semifinal.", "Caught a touchdown and forced a fumble in the same playoff win.", "Made the winning catch in overtime after switching from receiver to tight end."],
+  OL: ["Placed at his regional wrestling meet after starting both ways in the football playoffs.", "Reached the district shot-put final the spring after his first full season at tackle.", "Started at two spots on the line in one postseason and handled the protection calls at both."],
+  DL: ["Won a district discus meet before his final season on the defensive line.", "Placed at a district wrestling meet after taking the toughest interior assignment on Friday nights.", "Scored from short yardage and later made the fourth-down stop that sealed the same game."],
+  LB: ["Scored from the backfield and forced a fumble from linebacker in the same rivalry game.", "Ran the second leg on a relay team that reached the regional final.", "Recovered a fumble and later made the lead block on the winning touchdown in a playoff game."],
+  DB: ["Reached the regional hurdles final a few months after earning the field-side corner job.", "Threw a touchdown in relief and sealed the game with an interception from safety.", "Returned a punt for a touchdown and made a goal-line tackle in the same game."],
+  K: ["Converted a late penalty in a soccer knockout game and hit a walk-off field goal the following fall.", "Made two field goals from the same spot into a crosswind after a penalty erased the first.", "Earned the kickoff job with a touchback in a preseason scrimmage."],
+  P: ["Started in a district soccer semifinal before spending the fall as the varsity punter.", "Handled both kicking jobs in a playoff win and pinned the opponent deep on the last punt.", "Saved a penalty shootout as a goalkeeper before winning the varsity punt job."]
+};
+const PREP_CONTEXT = [
+  "The coaches kept it on the season film they showed to visiting recruiters.",
+  "He marked the date on the tape he sent to college coaches.",
+  "His senior teammates picked it for their end-of-year highlight reel.",
+  "It was a turning point in a season when he was still earning his role.",
+  "The playbook he kept from that season still had handwritten notes in the margins."
+];
 const ROUTES = ["Signed early and stayed with the same program.", "Walked on and earned a scholarship.",
   "Redshirted while learning a second position.", "Transferred for a better chance to start.",
   "Worked through a crowded depth chart before starting in the final year.", "Took on a larger role after a coaching change."];
@@ -69,9 +90,12 @@ const COLLEGE_CRAFT = {
 const COMMUNITY = ["helped run a youth flag-football session", "joined teammates for a school equipment drive",
   "volunteered at a community sports clinic", "visited a youth team’s practice", "helped a local league prepare for its opening weekend",
   "joined a teammate’s youth reading event", "shared film-study tips with a youth coaching group", "helped sort equipment for a community recreation league"];
-const TRAINING = ["spent extra time reviewing practice film", "worked through a series of position-specific drills",
-  "joined a small-group position session", "went over fundamentals with a position coach", "focused on repeatable footwork during individual drills",
-  "used warmups to practice a more consistent setup"];
+const FIELD_NOTES = {
+  "Training camp": ["used a meeting with the position coach to get a head start on", "asked a veteran in his room to walk him through", "set aside time between installs to study"],
+  Practice: ["marked up practice film with a teammate, focusing on", "used his position meeting to work through", "brought a question to the film room about"],
+  "Postseason film study": ["went back through regular-season film for examples of", "used a cutup from a recent game to revisit", "sat down with a teammate to review"],
+  Offseason: ["built a list of film clips to study", "wrote his offseason film plan around", "asked his position coach for examples of"]
+};
 const POSITION_WORK = {
   QB: ["recognizing a late safety rotation", "resetting his base after sliding in the pocket", "finding the hot throw against pressure"],
   RB: ["pressing the original gap before cutting back", "locating the blitzer in pass protection", "finishing through contact in tight spaces"],
@@ -109,10 +133,13 @@ export function playerCareerPath(player) {
   const highSchool = name("school", ["High School", "Central High", "East High", "West High", "Academy"]);
   const college = player.profile.college || name("college", COLLEGES);
   const [ratingKey, schoolRole, collegeRole] = path;
+  const prep = draw(player, "prep-context");
   const trial = draw(player, "accomplishment");
   const achievement = trial.pick(ACCOMPLISHMENTS);
-  return { version: PLAYER_LIFE_VERSION, highSchool, college, schoolRole, collegeRole, achievement,
+  return { version: PLAYER_LIFE_VERSION, originalPosition, highSchool, college, schoolRole, collegeRole, achievement,
     schoolMoment: draw(player, "school-moment").pick(SCHOOL_MOMENTS[originalPosition]),
+    schoolHighlight: SCHOOL_HIGHLIGHTS[originalPosition][paths.indexOf(path)],
+    schoolContext: prep.chance(.55) ? prep.pick(PREP_CONTEXT) : null,
     collegeCraft: COLLEGE_CRAFT[ratingKey],
     route: draw(player, "college-route").pick(ROUTES), ratingKey, ratingLabel: abilityLabel(ratingKey, originalPosition) };
 }
@@ -146,6 +173,32 @@ function careerChapters(seasons) {
   return chapters.sort((a, b) => a.year - b.year);
 }
 
+function addSeasonNotes(add, player, path, year, week, phase) {
+  const regular = phase === "regular-season";
+  const offseason = phase === "offseason";
+  const closed = ["postseason", "season-awards", "offseason"].includes(phase);
+  const publish = (kind, noteWeek, text) => add(kind, year, noteWeek, text, "Fictional club note");
+  const community = draw(player, `${year}:community`);
+  const eventWeek = community.int(2, 17);
+  if ((closed || (regular && week >= eventWeek)) && community.chance(.24)) {
+    publish("Around the club", eventWeek, `${player.name} ${community.pick(COMMUNITY)}.`);
+  }
+  const practice = draw(player, `${year}:practice`);
+  const practiceWeek = practice.int(1, 18);
+  if ((closed || (regular && week >= practiceWeek)) && practice.chance(.52)) {
+    publish("Practice", practiceWeek, fieldNote(player, path, "Practice", practice));
+  }
+  const note = phase === "postseason" ? "Postseason film study" : phase === "preseason" ? "Training camp" : offseason ? "Offseason" : null;
+  const training = draw(player, `${year}:${phase}`);
+  if (note && training.chance(.46)) publish(note, null, fieldNote(player, path, note, training));
+}
+
+function fieldNote(player, path, kind, rng) {
+  const action = rng.pick(FIELD_NOTES[kind]);
+  const focus = rng.pick(POSITION_WORK[path.originalPosition]);
+  return `${player.name} ${action} ${focus}.`;
+}
+
 export function canUseCareerTraining(player, path = playerCareerPath(player)) {
   return Boolean(path && player.status === "active" && player.teamId && !["FA", "WAIVER"].includes(player.teamId)
     && positionRatingKeys(player.position).includes(path.ratingKey)
@@ -163,7 +216,10 @@ export function playerLifeFor({ player, year, week, phase, timeline = [], awards
   }
   for (const row of rehab.slice(0, 3)) {
     if (!row.year || row.playerId !== player.id) continue;
-    add("Recovery", row.year, row.week, "Cleared to return after completing injury rehabilitation.");
+    const injury = typeof row.injuryType === "string" && row.injuryType.trim();
+    add("Recovery", row.year, row.week, injury
+      ? `Completed rehabilitation for ${injury.toLowerCase()}. Game-day selection is separate.`
+      : "Completed injury rehabilitation. Game-day selection is separate.");
   }
   for (const row of transactions.filter(row => ["rehab-plan", "body-program"].includes(row.type)).slice(0, 4)) {
     const label = row.details?.label;
@@ -173,42 +229,29 @@ export function playerLifeFor({ player, year, week, phase, timeline = [], awards
     if (!Number.isInteger(move.year) || typeof move.key !== "string" || move.change !== 1) continue;
     add("Development", move.year, null, `Offseason work added 1 point to ${abilityLabel(move.key, player.position).toLowerCase()} before annual adjustments.`);
   }
-  if (Number.isInteger(workout?.event?.year) && Number.isFinite(workout.forty)) {
-    add("Workout", workout.event.year, null, `Ran a ${workout.forty.toFixed(2)}-second 40-yard dash at the recorded workout.`);
+  if (Number.isInteger(workout?.event?.year)) {
+    const results = [
+      Number.isFinite(workout.forty) && `${workout.forty.toFixed(2)} seconds in the 40-yard dash`,
+      Number.isFinite(workout.vertical) && `${workout.vertical} inches in the vertical jump`,
+      Number.isFinite(workout.bench) && `${workout.bench} bench-press reps`
+    ].filter(Boolean);
+    if (results.length) add("Workout", workout.event.year, null, `Recorded ${results.join(" · ")}.`);
   }
   if (dynamicNarratives && path && active && Number.isInteger(year) && Number.isInteger(week)) {
-    // One eligible window per event per year. Browsing never rolls a second
-    // event, and fictional human-interest notes carry no hidden penalties.
-    const regular = phase === "regular-season";
-    const regularSeasonClosed = ["postseason", "season-awards", "offseason"].includes(phase);
-    const community = draw(player, `${year}:community`);
-    const eventWeek = community.int(2, 17);
-    if ((regular && week >= eventWeek || regularSeasonClosed) && community.chance(.24)) {
-      add("Around the club", year, eventWeek, `${player.name} ${community.pick(COMMUNITY)}.`, "Fictional club note");
-    }
-    const training = draw(player, `${year}:${regular ? "practice" : phase}`);
-    const trainingWeek = regular ? training.int(1, 18) : null;
-    if ((regular || phase === "postseason" || phase === "preseason" || phase === "offseason")
-      && !(Number(player.injury?.weeksRemaining) > 0) && training.chance(regular ? .52 : .46)
-      && (!regular || week >= trainingWeek)) {
-      const spotlight = regular ? "Practice" : phase === "postseason" ? "Playoff preparation" : phase === "preseason" ? "Training camp" : "Offseason";
-      const work = training.pick(TRAINING);
-      const positionWork = POSITION_WORK[player.position];
-      const focus = positionWork ? training.pick(positionWork) : path.ratingLabel.toLowerCase();
-      add(spotlight, year, trainingWeek, `${player.name} ${work}. The focus was ${focus}.`, "Fictional club note");
-    }
+    addSeasonNotes(add, player, path, year, week, phase);
   }
   const seasons = timeline.filter(row => Number.isInteger(row.year) && (row.stats?.games || 0) > 0)
     .sort((a, b) => a.year - b.year);
   const last = seasons.at(-1);
   const debut = seasons[0];
   const starts = seasons.reduce((sum, row) => sum + Number(row.stats?.gamesStarted || 0), 0);
+  const games = seasons.reduce((sum, row) => sum + Number(row.stats.games), 0);
   const [category, field, label] = PRODUCTION[player.position] || [];
   const marks = seasons.map(row => ({ year: row.year, value: row.stats?.[category]?.[field] }));
   const best = marks.filter(mark => Number.isFinite(mark.value) && mark.value > 0)
     .sort((a, b) => b.value - a.value || b.year - a.year)[0];
-  const career = last ? { seasons: seasons.length, debutYear: debut.year, lastYear: last.year,
-    starts, lastClub: last.teamName || null, awards: awards.length, titles: seasons.filter(row => row.champion).length,
+  const career = last ? { seasons: seasons.length, debutYear: debut.year, lastYear: last.year, games,
+    starts, lastClub: singleSeasonClub(last), awards: awards.length, titles: seasons.filter(row => row.champion).length,
     best: best ? { ...best, label } : null, chapters: careerChapters(seasons) } : null;
   const canTrain = ownsPlayer && !isProspect && canUseCareerTraining(player, path);
   return { path, career, canTrain, trainingQueued: ownsPlayer && !isProspect && player.bodyProgram === "craft" && player.bodyProgramTeamId === player.teamId,

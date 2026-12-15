@@ -711,6 +711,7 @@ export async function loadDepthChart() {
     table.insertRow().insertCell().textContent = position === "ALL" ? "Loading the full depth chart…" : "Loading this position…";
     document.getElementById("depthCompare").hidden = true;
     document.getElementById("depthRatingsViewLabel").hidden = true;
+    document.getElementById("depthRoomLinks").hidden = true;
     document.getElementById("depthRoomSummary").textContent = "";
     for (const id of ["depthBestLineupBtn", "saveDepthBtn", "depthUndoBtn"]) document.getElementById(id).hidden = true;
   }

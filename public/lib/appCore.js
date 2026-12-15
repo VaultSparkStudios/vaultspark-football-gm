@@ -191,12 +191,12 @@ export function renderPlayerProfileHero(profile) {
             </div>
           </article>
         </div>
-        ${playerLifeRenderer?.(profile.life, player) || ""}
         <div class="player-note">
           Morale ${escapeHtml(player.morale || "-")} | Motivation ${escapeHtml(player.motivation || "-")} | Owner pressure ${escapeHtml(outlook.ownerPressure ?? "-")} | Legacy score ${escapeHtml(outlook.legacyScore ?? "-")}<br />
           Focus ratings: ${escapeHtml((outlook.focusRatings || []).map((rating) => toTitleCaseKey(rating)).join(", ") || "-")}
         </div>
       </div>
+      ${playerLifeRenderer?.(profile.life, player) || ""}
       <details id="playerPhysicalProfile" class="player-physique"><summary>Physical profile &amp; measurables</summary></details>
     </div>
   `;

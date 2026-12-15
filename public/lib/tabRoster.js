@@ -3,6 +3,7 @@ import { decoratePlayerColumnFromRows, escapeHtml, fmtMoney, renderTable } from 
 import { injuryStatus } from "./injuryStatus.js";
 import { renderDecisionFacts } from "./decisionFacts.js";
 import { observeBackgroundTask } from "./clientDiagnostics.js";
+import { ratingStrip } from "./ratingStrip.js";
 
 const elevationGameLabel = game => game.seasonType === 'regular' ? `${game.year} Week ${game.week}` : `${game.year} ${game.round.replaceAll('-', ' ')}`;
 
@@ -73,8 +74,8 @@ export function renderRoster() {
   document.getElementById("rosterPlayerActions").hidden = !ownClub;
   const needle = document.getElementById("rosterPlayerSearch").value.trim().toLocaleLowerCase();
   const availability = document.getElementById("rosterAvailabilityFilter").value;
-  const showStrengths = document.getElementById("rosterRatingsView").value === "strengths";
-  const ratingsColumn = showStrengths ? "bestAt" : "keyRatings";
+  const ratingsView = document.getElementById("rosterRatingsView").value;
+  const ratingsColumn = ratingsView === "strengths" ? "bestAt" : ratingsView === "groups" ? "abilityGroups" : "keyRatings";
   const visible = state.roster.filter(player => {
     if (!player.name.toLocaleLowerCase().includes(needle)) return false;
     if (!availability) return true;
@@ -90,8 +91,7 @@ export function renderRoster() {
     age: player.age,
     ovr: player.overall,
     pot: player.potential,
-    [ratingsColumn]: (showStrengths ? player.attributes?.topAbilities : player.keyRatings?.slice(0, 3))
-      ?.map(({ label, value, derived }) => `${label} ${value}${derived ? " (est.)" : ""}`).join(" · ") || "–",
+    [ratingsColumn]: "",
     dev: player.devTrait ?? "-",
     fit: player.schemeFit ?? "-",
     morale: player.morale,
@@ -117,6 +117,7 @@ export function renderRoster() {
     [...tr[i].cells].forEach((cell, index) => {
       cell.dataset.rosterColumn = columns[index];
       cell.dataset.label = columnLabels[index];
+      if (columns[index] === ratingsColumn) cell.replaceChildren(ratingStrip(visible[i - 1], ratingsView));
     });
     const cell = tr[i].lastElementChild;
     if (!ownClub) {

@@ -142,18 +142,22 @@ export function renderPlayerLife(life, player) {
   const id = escapeHtml(player.id);
   const button = (program, label, pressed) => `<button type="button" class="body-program-btn${pressed ? " active" : ""}" data-player-id="${id}" data-program="${program}" aria-pressed="${pressed}">${escapeHtml(label)}</button>`;
   const training = canTrain || trainingQueued ? `<section class="player-life-training"><h4>Offseason skill training</h4>
-    <p class="small">Work on ${escapeHtml(path.ratingLabel.toLowerCase())} for one point before annual development. The player must be on this club at progression and have room to improve. This uses the same offseason slot as a body program.</p><div class="row compact">
+    <p class="small">Build on his college work in ${escapeHtml(path.ratingLabel.toLowerCase())}. He earns one point before annual development if he is on this club at progression and has room to improve. This uses the same offseason slot as a body program.</p><div class="row compact">
     ${canTrain ? button("craft", `Train ${path.ratingLabel.toLowerCase()}`, trainingQueued) : ""}${button("maintain", "Clear program", !trainingQueued && player.bodyProgram === "maintain")}</div></section>` : "";
   const yearText = career?.debutYear === career?.lastYear ? career?.debutYear : `${career?.debutYear}–${career?.lastYear}`;
   return `<section id="playerBackground" class="player-life" tabindex="-1" aria-labelledby="playerBackgroundTitle">
     <h3 id="playerBackgroundTitle">Football background</h3>
     ${path ? `<p class="small muted">Fictional pre-pro history</p><div class="player-life-school">
-      <article><small class="muted">High school</small><h4>${escapeHtml(path.highSchool)}</h4><p>${escapeHtml(`${player.name} ${path.schoolRole}.`)}</p>${path.schoolMoment ? `<p>${escapeHtml(path.schoolMoment)}</p>` : ""}</article>
-      <article><small class="muted">College</small><h4>${escapeHtml(path.college)}</h4><p>${escapeHtml(`${player.name} ${path.collegeRole}. ${path.route} ${path.achievement}`)}</p>${path.collegeCraft ? `<p>${escapeHtml(path.collegeCraft)}</p>` : ""}</article></div>`
+      <article><small class="muted">High school</small><h4>${escapeHtml(path.highSchool)}</h4><p>${escapeHtml(`${player.name} ${path.schoolRole}.`)}</p>
+      ${path.schoolHighlight ? `<p class="player-life-highlight">${escapeHtml(path.schoolHighlight)}</p>` : ""}
+      ${path.schoolMoment ? `<p>${escapeHtml(path.schoolMoment)}${path.schoolContext ? ` ${escapeHtml(path.schoolContext)}` : ""}</p>` : ""}</article>
+      <article><small class="muted">College</small><h4>${escapeHtml(path.college)}</h4><p>${escapeHtml(`${path.route} In college, he ${path.collegeRole}. ${path.achievement}`)}</p>
+      ${path.collegeCraft ? `<p class="player-life-highlight">${escapeHtml(path.collegeCraft)}</p>` : ""}
+      <p class="player-life-skill"><span>Skill developed in college</span><strong>${escapeHtml(path.ratingLabel)}</strong></p></article></div>`
       : player.profile?.college ? `<p>College recorded as ${escapeHtml(player.profile.college)}.</p>` : `<p class="small">No pre-pro history recorded.</p>`}
     <section class="player-life-career"><h4>League career</h4>${career ? `<dl>
       <div><dt>Recorded seasons</dt><dd>${escapeHtml(career.seasons)} · ${escapeHtml(yearText)}</dd></div>
-      <div><dt>Starts</dt><dd>${escapeHtml(career.starts)}</dd></div>
+      <div><dt>Games started</dt><dd>${escapeHtml(career.starts)}${Number.isFinite(career.games) ? ` of ${escapeHtml(career.games)}` : ""}</dd></div>
       <div><dt>Awards</dt><dd>${escapeHtml(career.awards)}</dd></div>
       <div><dt>Championship seasons</dt><dd>${escapeHtml(career.titles)}</dd></div></dl>
       ${career.best ? `<p class="small player-life-best">Career high: ${escapeHtml(career.best.value)} ${escapeHtml(career.best.label)} (${escapeHtml(career.best.year)}).</p>` : ""}

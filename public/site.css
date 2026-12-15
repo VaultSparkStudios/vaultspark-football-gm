@@ -6,6 +6,8 @@
  */
 
 /* ── Shared header ─────────────────────────────────────────────── */
+main[tabindex="-1"] { scroll-margin-block-start: 8rem; }
+
 .site-header {
   position: sticky;
   top: 0;
