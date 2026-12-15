@@ -109,3 +109,7 @@ Share Approximate Value context within one dossier request. Keep the league-wide
 ## 2026-12-15 — Session 145 — Saved career restore and draft receipts
 
 Use private decoded snapshots directly when the save store has just parsed them. Keep copy and compatibility checks for caller-owned snapshots. Resolve a trade’s original pick club independently of the club that made the recorded selection.
+
+## 2026-12-15 — Session 145 — Career stories, full depth and keyboard entry
+
+Show the complete roster when opening Depth Chart and keep lineup changes inside individual position rooms. Keep the pre-pro backstory independent of scouting visibility and derive training eligibility from the current roster and ratings rules.

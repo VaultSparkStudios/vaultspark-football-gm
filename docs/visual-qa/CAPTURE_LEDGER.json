@@ -43215,6 +43215,206 @@
       "bytes": 142605,
       "session": 145
     },
+    "s145-career-depth-after-desktop-dark-depth-all.png": {
+      "sha256": "5a378dcc3fdb8eaf40eabbda8a00b9cb13e421b6f0b3a5246534845e5bed0561",
+      "bytes": 492116,
+      "session": 145
+    },
+    "s145-career-depth-after-desktop-dark-depth-jump.png": {
+      "sha256": "7d31c7ab60920278f033b31fc0df02a8cf56384da8603cc486175b201e52e23b",
+      "bytes": 378112,
+      "session": 145
+    },
+    "s145-career-depth-after-desktop-dark-first-public-tab.png": {
+      "sha256": "54c5925a18ff1c062461e471a18a603746fb2832a74a8243b1df0974086a2565",
+      "bytes": 916160,
+      "session": 145
+    },
+    "s145-career-depth-after-desktop-dark-player-background.png": {
+      "sha256": "6fbafa8c060355706273930a35090c15e470effed70c047c4ef53139ce74c59d",
+      "bytes": 276738,
+      "session": 145
+    },
+    "s145-career-depth-after-desktop-dark-roster-groups.png": {
+      "sha256": "8e93ca8700af120bd98d8bfa45e49dbb220d237053a8d8d062cc598d3d598d7f",
+      "bytes": 444451,
+      "session": 145
+    },
+    "s145-career-depth-after-desktop-dark-roster.png": {
+      "sha256": "2d619f7e995b148d63f18ba85e5d49c465abdcb1ea26de443dad1649f57a2c82",
+      "bytes": 436602,
+      "session": 145
+    },
+    "s145-career-depth-after-desktop-light-depth-all.png": {
+      "sha256": "a70f76fabf0b8575788106a0b4c55b8bacb24bc4ad79501b85b545cc78e5e4f8",
+      "bytes": 390390,
+      "session": 145
+    },
+    "s145-career-depth-after-desktop-light-depth-jump.png": {
+      "sha256": "a7274cda45791445b1e26d6b74d471c59fe3b661ce541c98b3a58eb7ccd8efdd",
+      "bytes": 285305,
+      "session": 145
+    },
+    "s145-career-depth-after-desktop-light-first-public-tab.png": {
+      "sha256": "95cd27e1c063d4e04c13de9b0d94ae7f5270fb3573533f487f3edc218e6c5ff8",
+      "bytes": 851840,
+      "session": 145
+    },
+    "s145-career-depth-after-desktop-light-player-background.png": {
+      "sha256": "771018c5a3b21bba3c33d5eb83718456992a2baca8244c44867e4db0bfd2c3c4",
+      "bytes": 304430,
+      "session": 145
+    },
+    "s145-career-depth-after-desktop-light-roster-groups.png": {
+      "sha256": "7aa668fa3bbb2768bfd639578dceb114281800969f250a1a8ff954d3b62f2911",
+      "bytes": 362473,
+      "session": 145
+    },
+    "s145-career-depth-after-desktop-light-roster.png": {
+      "sha256": "12326b74aafbccc3ae401d9364419258c92dd0596df4c1ffa5d7b7cebec5bb4d",
+      "bytes": 349098,
+      "session": 145
+    },
+    "s145-career-depth-after-mobile-dark-depth-all.png": {
+      "sha256": "e07e02a7c7da9097ed45a8d87c32c7d3a51a154f7d0ca53b3665bc694d7e5bae",
+      "bytes": 147402,
+      "session": 145
+    },
+    "s145-career-depth-after-mobile-dark-depth-jump.png": {
+      "sha256": "c4552acddcb53d98bdab16631b5fcbede430bc42e66d3428fac87997813655db",
+      "bytes": 144470,
+      "session": 145
+    },
+    "s145-career-depth-after-mobile-dark-player-background.png": {
+      "sha256": "7a779a51a889e8a0396bc06c7da09530467e3db9b0a6284be6daa42ed07f2b0b",
+      "bytes": 115706,
+      "session": 145
+    },
+    "s145-career-depth-after-mobile-dark-roster-groups.png": {
+      "sha256": "3a5ff277ddf5890dd73487b42a1b829b9a2c302b778d1c0f1979e314302d2dc7",
+      "bytes": 139414,
+      "session": 145
+    },
+    "s145-career-depth-after-mobile-dark-roster.png": {
+      "sha256": "6c8d79d714e1e1e10f53f641a9c67309c4c802839198615163d7c83963cdb332",
+      "bytes": 140114,
+      "session": 145
+    },
+    "s145-career-depth-after-mobile-light-depth-all.png": {
+      "sha256": "887fefca95407092c890775e0fbc6ace9e4105974b7aa8a18c9d5517e34c49c1",
+      "bytes": 125150,
+      "session": 145
+    },
+    "s145-career-depth-after-mobile-light-depth-jump.png": {
+      "sha256": "b78e7cd12f89c084e048b8581c1ac2c267cadea1669d8be7d3483a381a5cb8d1",
+      "bytes": 118629,
+      "session": 145
+    },
+    "s145-career-depth-after-mobile-light-player-background.png": {
+      "sha256": "ebe022998ce80cdc3b292dc6cacffbb78622666da60d4c85f4044364ce1d1a33",
+      "bytes": 117123,
+      "session": 145
+    },
+    "s145-career-depth-after-mobile-light-roster-groups.png": {
+      "sha256": "c54958d9902ef710f42ea45239e5996fcecc87699991e3beb550e76f25dc93a5",
+      "bytes": 120374,
+      "session": 145
+    },
+    "s145-career-depth-after-mobile-light-roster.png": {
+      "sha256": "eebafc283de8a9728f365384de041f2d8246864cb498aa8e7457be0d54649889",
+      "bytes": 123347,
+      "session": 145
+    },
+    "s145-career-depth-after-narrow-dark-first-public-tab.png": {
+      "sha256": "741723fdae71df74b6a0ae7d6d521cca00b2decaf32ddd2e51a7a58b74aca15b",
+      "bytes": 194590,
+      "session": 145
+    },
+    "s145-career-depth-after-narrow-light-first-public-tab.png": {
+      "sha256": "18bef571b3c1fed936c735ee1796524b90da92b94a3dcf86e8f3ee47ffd93a50",
+      "bytes": 155910,
+      "session": 145
+    },
+    "s145-career-depth-before-desktop-dark-depth-all.png": {
+      "sha256": "a1aad2bb7d7cf322131a55fde6c2c32be1d9942a130338aada007a56f780daea",
+      "bytes": 514528,
+      "session": 145
+    },
+    "s145-career-depth-before-desktop-dark-first-public-tab.png": {
+      "sha256": "32db0e32cb198bed88f27bbaa49512227673440dc4b8d649e5d85854aa1b01d2",
+      "bytes": 913851,
+      "session": 145
+    },
+    "s145-career-depth-before-desktop-dark-player-background.png": {
+      "sha256": "73204d4a5f3daf2bc24f37ba4e7226213505d8b1b87c679780dcc98d69a97ea4",
+      "bytes": 263222,
+      "session": 145
+    },
+    "s145-career-depth-before-desktop-dark-roster.png": {
+      "sha256": "df4fdd8e422050849b49cccdf49ba7f1bbc792b8686a3cf7c89110c1f4be8871",
+      "bytes": 478992,
+      "session": 145
+    },
+    "s145-career-depth-before-desktop-light-depth-all.png": {
+      "sha256": "0ffadaf348e1fb720ad9673d5045b29e9a0bc7d5a344dfdff48bb55afcfea279",
+      "bytes": 414302,
+      "session": 145
+    },
+    "s145-career-depth-before-desktop-light-first-public-tab.png": {
+      "sha256": "454e5d7e655e20b04d8a7e0943070f6981faaaf10a08ef9491f404c6cc38e6bb",
+      "bytes": 849258,
+      "session": 145
+    },
+    "s145-career-depth-before-desktop-light-player-background.png": {
+      "sha256": "cc9b43a49e8805d39a4a8ca2b27155d361e4f43f456123d45e4b0b51210bfb3f",
+      "bytes": 293887,
+      "session": 145
+    },
+    "s145-career-depth-before-desktop-light-roster.png": {
+      "sha256": "689edca43f23f63c5771e7177db05405aaea2e8a9a0d1989ca0650cbba4f20ad",
+      "bytes": 408334,
+      "session": 145
+    },
+    "s145-career-depth-before-mobile-dark-depth-all.png": {
+      "sha256": "5e214a09a5bc3df74c458403bfbd9a6bc95441bcc069f97902b81eb24f533463",
+      "bytes": 150455,
+      "session": 145
+    },
+    "s145-career-depth-before-mobile-dark-player-background.png": {
+      "sha256": "8c35d0f394c5cbeb33438875f28e5f40637ff1b42759ee93917362958c4ae48d",
+      "bytes": 121352,
+      "session": 145
+    },
+    "s145-career-depth-before-mobile-dark-roster.png": {
+      "sha256": "00aefb295417cb2a9c0790b9d2e985b06a6ea0d0baf262b968b33dddb2b26d31",
+      "bytes": 139381,
+      "session": 145
+    },
+    "s145-career-depth-before-mobile-light-depth-all.png": {
+      "sha256": "0fb0dfc6b40bad8c615d3279d59f4a9e9571f834e463e392de250f2d6fbf5082",
+      "bytes": 123548,
+      "session": 145
+    },
+    "s145-career-depth-before-mobile-light-player-background.png": {
+      "sha256": "89ababc582e848c2e09b0d8aa7f6895a9e4ec03e5de0a90e5950a9e316e16f2f",
+      "bytes": 126419,
+      "session": 145
+    },
+    "s145-career-depth-before-mobile-light-roster.png": {
+      "sha256": "b6a95240e2469e7d97b5e4da98c60745e62195d5bf7af085e1e79da5e08aabe0",
+      "bytes": 124824,
+      "session": 145
+    },
+    "s145-career-depth-before-narrow-dark-first-public-tab.png": {
+      "sha256": "e830c9a459802fd667c2e4b36502081c58a27789cf6854276fcce9374f8fa9a8",
+      "bytes": 195460,
+      "session": 145
+    },
+    "s145-career-depth-before-narrow-light-first-public-tab.png": {
+      "sha256": "8385738d14562383bb5bfdbc837501002bed2df2a01b974ca4014dddf8fa8505",
+      "bytes": 156760,
+      "session": 145
+    },
     "s145-dossier-after-desktop-dark-player-awards.png": {
       "sha256": "c33f3697cd50eda500d19c84558696db68750b526489419efbe8157edd99dfaf",
       "bytes": 247454,

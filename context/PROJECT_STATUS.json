@@ -4,7 +4,7 @@
   "name": "Franchise Architect: Football",
   "status": "active",
   "health": "yellow",
-  "currentFocus": "Release truth is receipt-derived: 9 production routes, origin health at bdb14bd558eff817717f526fb37bd5ac4fda55c2, required edge headers verified; evidence current through 2026-12-16T14:12:53.006Z. Launch remains HOLD; independent gates are not collapsed.",
+  "currentFocus": "Release truth is receipt-derived: 9 production routes, origin health at 58d79a7fe0e9adf80b027e5c9d134edfd0614a0a, required edge headers verified; evidence current through 2026-12-16T17:01:14.593Z. Launch remains HOLD; independent gates are not collapsed.",
   "nextMilestone": "Prove delivered on-domain email and reply identity; record founder approval bound to the candidate; reconcile authoritative lifecycle state before any launch flip.",
   "blockers": [
     "Launch HOLD — email-delivery-unverified, founder-approval-unverified, lifecycle-authority-unverified."
@@ -22,12 +22,12 @@
     "protocol": "oidc-authorization-code-s256-pkce",
     "migrationPosture": "passport-v1-artifacts-removed; relying-party registration and end-to-end verification still required"
   },
-  "truthAuditStatus": "On a 30-season snapshot, five matched Node runs per path preserved the full restored hash and checkpoint stamp. The median migration and session rebuild went from 4,844 to 3,443 ms. Browser named-checkpoint medians were 13.0 and 12.2 seconds on desktop and 13.5 and 12.5 seconds at phone width in three matched trials per version. The new build was faster in 6 of six browser pairs. Median within-pair changes were -783 ms and -537 ms respectively. The small browser matrix leaves broader field performance and the beta no-regression gate open. Human acceptance, production role verification, support delivery and reply, and lifecycle approval remain open.",
+  "truthAuditStatus": "Broader accessibility and physical-device playtests, blinded portrait recognition, field performance, support delivery and reply, and the production role check remain open alongside lifecycle approval.",
   "truthAuditLastRun": "2026-12-15",
   "ignisScore": 41796,
   "ignisGrade": "FORGE",
   "ignisLastComputed": "2026-12-12",
-  "testSuiteStatus": "Exact CI 49540227497 passed 11 jobs. Pages workflow 49540254373 captured 339 responsive states of the release artifact.",
+  "testSuiteStatus": "Exact CI 49572221575 passed 11 jobs. Pages workflow 49572727607 captured 339 responsive states.",
   "testsPassing": null,
   "testsTotal": null,
   "session8Summary": {
@@ -194,7 +194,7 @@
   "runtimeUrl": "https://playfranchisearchitect.com/",
   "entropyScore": 0.177,
   "entropyLastComputed": "2026-12-12",
-  "lastSessionSummary": "The game keeps the existing validation and integrity checks when opening a stored save, backup or rewind point. It reuses the private parsed snapshot instead of copying it again. The Decision Archive and Season Epilogue show the draft round, original fictional club, and the club and player named in a recorded selection. The epilogue queries by the controlled club’s saved ID and lets a single decision fill the card width. Staging and production serve bdb14bd5. Exact CI passed 11 jobs. The Pages workflow captured 339 responsive states of the releasable bundle. Both origins passed 14 provenance checks. The previous release reopened and advanced a new save, and the candidate restored the saved career and portrait. The Community API returned HTTP 200 and schema 5 on 2c9f8ded.",
+  "lastSessionSummary": "Fictional profiles now show a featured high school accomplishment and connect college training to the player's optional offseason skill work. Their dated club notes distinguish human-interest fiction from recorded awards, workouts and recovery. The Depth Chart starts in All positions, with keyboard shortcuts that jump to each group. Both roster views can compare key position ratings, individual strengths and ability groups. Shared public navigation and the game have skip links. Quick View moves focus into the full workspace when it opens. The exact early-access release passed 11 CI jobs and 339 responsive captures. Staging and production each passed 14 provenance checks and 106 browser keyboard and layout checkpoints. The previous release reopened the new save and the candidate restored its career and portrait. The Community API reported HTTP 200 and schema 5.",
   "testingSurfaces": [
     {
       "type": "local",
@@ -261,16 +261,16 @@
     "schemaVersion": "1.1",
     "kind": "structured-release-evidence",
     "source": "scripts/launch-evidence-report.mjs",
-    "receiptSha256": "85df7bf79d16dec4b52459ef93dd7a6a5c2c38b37f1e7bff84586ec4860a78dc",
-    "checkedAt": "2026-12-15T14:12:53.006Z",
+    "receiptSha256": "13d42745d044923461293547e5eff4311271c4a369449f13caac2d0d4310167e",
+    "checkedAt": "2026-12-15T17:01:14.593Z",
     "evidenceWindow": {
-      "observedAt": "2026-12-15T14:12:53.006Z",
+      "observedAt": "2026-12-15T17:01:14.593Z",
       "maxAgeMs": 86400000,
-      "expiresAt": "2026-12-16T14:12:53.006Z",
+      "expiresAt": "2026-12-16T17:01:14.593Z",
       "statusAtIssue": "current"
     },
     "runtimeUrl": "https://playfranchisearchitect.com",
-    "deployedRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+    "deployedRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
     "routes": {
       "verified": true,
       "checked": 9
@@ -291,7 +291,7 @@
     },
     "exactRevision": {
       "verified": true,
-      "expected": "bdb14bd558eff817717f526fb37bd5ac4fda55c2"
+      "expected": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a"
     },
     "independentStaging": {
       "verified": true
@@ -312,58 +312,58 @@
   },
   "stagingAuthority": {
     "schemaVersion": "1.0",
-    "receiptSha256": "10c04580d5fbe5da78aba9dad08fbd9075df1f2227983fda2d1ce8ae31be9b46",
-    "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+    "receiptSha256": "edab02c5b7c06f5ccca56bea9c53793c8943dfa24ca161bfba5cbe6d5b6b351f",
+    "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
     "artifactFingerprint": {
       "algorithm": "sha256",
-      "digest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db",
-      "files": 500,
+      "digest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7",
+      "files": 501,
       "exclusions": [
         "_health",
         "deploy-manifest.json",
         "edge-policy-receipt.json"
       ]
     },
-    "deploymentId": "3066cb48-50f6-48a2-9956-909b333ccce2",
+    "deploymentId": "dec7cd88-542f-49d7-80cb-2415e7389932",
     "stableUrl": "https://staging.playfranchisearchitect.com",
     "domainStatus": "active",
     "provenance": {
       "status": "verified",
       "checksPassed": 14,
       "checksTotal": 14,
-      "checkedAt": "2026-12-15T12:27:58.493Z"
+      "checkedAt": "2026-12-15T15:09:46.890Z"
     },
     "rollback": {
-      "previousDeploymentId": "edaff07b-2337-4394-8571-2a6974ad3b0e",
+      "previousDeploymentId": "75b46096-a8c1-4537-b943-9329cf5fe87a",
       "available": true
     },
     "verified": true,
-    "observedAt": "2026-12-15T12:27:58.493Z"
+    "observedAt": "2026-12-15T15:09:46.891Z"
   },
-  "lastCloseoutAt": "2026-12-15T14:12:52.450Z",
+  "lastCloseoutAt": "2026-12-15T17:01:14.033Z",
   "performanceAuthority": {
     "schemaVersion": "1.0",
-    "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
-    "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db",
+    "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+    "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7",
     "origin": "https://staging.playfranchisearchitect.com",
     "route": "/",
     "verified": true,
-    "observedAt": "2026-12-15T12:28:50.737Z",
-    "receipt": "reports/s145-named-load-and-draft-receipts-release.json",
-    "receiptSha256": "02800a5fb11bb82ab7e97958321d5aa13cc6b710ef1b7c526d1125fe4537eee3",
+    "observedAt": "2026-12-15T15:12:20.498Z",
+    "receipt": "reports/s145-career-depth-and-keyboard-release.json",
+    "receiptSha256": "c1c9b789fdbf07605727e8e0582c1268532b51bd5e5a01231bfb56383a3806b8",
     "profiles": [
       {
         "name": "desktop",
-        "runs": 4,
-        "lcpMs": 1120,
-        "inpMs": 32,
+        "runs": 7,
+        "lcpMs": 468,
+        "inpMs": 24,
         "cls": 0.0121
       },
       {
         "name": "mobile",
-        "runs": 4,
-        "lcpMs": 1180,
-        "inpMs": 32,
+        "runs": 7,
+        "lcpMs": 436,
+        "inpMs": 16,
         "cls": 0.0483
       }
     ],
@@ -372,31 +372,31 @@
   "releaseAuthority": {
     "schemaVersion": "1.0",
     "kind": "unified-release-authority",
-    "observedAt": "2026-12-15T14:14:46.363Z",
+    "observedAt": "2026-12-15T17:02:54.956Z",
     "status": "verified",
-    "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
-    "publicationRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+    "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+    "publicationRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
     "publicationDelta": null,
     "artifactFingerprint": {
       "algorithm": "sha256",
-      "digest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
+      "digest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
     },
     "identities": {
       "staging": {
-        "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
-        "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
+        "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+        "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
       },
       "production": {
-        "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
-        "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
+        "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+        "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
       },
       "visual": {
-        "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
-        "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
+        "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+        "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
       },
       "performance": {
-        "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
-        "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
+        "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+        "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
       }
     },
     "checks": [
@@ -442,12 +442,12 @@
       "note": "Backend runtime is independently attested and is not collapsed into the static artifact identity."
     },
     "receipts": {
-      "stagingSha256": "d520b164193231ed96fbb7e4ac3515808d2877cccd6c11b2b06c599239eaa580",
-      "productionSha256": "4c245cff91c3d3fc2f5c1b3bcde14536d792f31be1de41405090cc93c309cadd",
-      "visualSha256": "0dd7e2da6e40045c8e00b758b850f68ceff1da8d7b07542e0a634d583440738d",
-      "performanceSha256": "bc7bed907c1142b89eefd71f1e38c9d3d32d02600767be43f050f591fe87e5c6"
+      "stagingSha256": "51d73d161c12228d5fe5327661a1963d5b34f2f7166d4f6368432feb96f17558",
+      "productionSha256": "2e28ecafca639c8cddce062703734c31c477b2e79cbf8d9b2948b0e939bca683",
+      "visualSha256": "31a625dad0cb9708c75b2a8ed8a7ec3685b4045adbc3fc7adf91afdf1f5a13bd",
+      "performanceSha256": "e90656f68dc376285f0ecaf869addd1109e55c768c6c1129bdbb31fd1b6cd001"
     },
-    "receiptSha256": "2e32307953910db3f75a6286d40ca01d89584562312a73d100e044a1d6d4de36"
+    "receiptSha256": "c1fcd45b6bbe4edc8778b02f1acf30f33d0b8bd88410af24f80aa4849e0bdefd"
   },
   "launchReady": false,
   "sil": {
@@ -479,9 +479,9 @@
   "sessionState": {
     "version": 1,
     "durableSession": 145,
-    "currentFocus": "Release truth is receipt-derived: 9 production routes, origin health at bdb14bd558eff817717f526fb37bd5ac4fda55c2, required edge headers verified; evidence current through 2026-12-16T14:12:53.006Z. Launch remains HOLD; independent gates are not collapsed.",
+    "currentFocus": "Release truth is receipt-derived: 9 production routes, origin health at 58d79a7fe0e9adf80b027e5c9d134edfd0614a0a, required edge headers verified; evidence current through 2026-12-16T17:01:14.593Z. Launch remains HOLD; independent gates are not collapsed.",
     "nextMilestone": "Prove delivered on-domain email and reply identity; record founder approval bound to the candidate; reconcile authoritative lifecycle state before any launch flip.",
-    "lastSessionSummary": "The game keeps the existing validation and integrity checks when opening a stored save, backup or rewind point. It reuses the private parsed snapshot instead of copying it again. The Decision Archive and Season Epilogue show the draft round, original fictional club, and the club and player named in a recorded selection. The epilogue queries by the controlled club’s saved ID and lets a single decision fill the card width. Staging and production serve bdb14bd5. Exact CI passed 11 jobs. The Pages workflow captured 339 responsive states of the releasable bundle. Both origins passed 14 provenance checks. The previous release reopened and advanced a new save, and the candidate restored the saved career and portrait. The Community API returned HTTP 200 and schema 5 on 2c9f8ded."
+    "lastSessionSummary": "Fictional profiles now show a featured high school accomplishment and connect college training to the player's optional offseason skill work. Their dated club notes distinguish human-interest fiction from recorded awards, workouts and recovery. The Depth Chart starts in All positions, with keyboard shortcuts that jump to each group. Both roster views can compare key position ratings, individual strengths and ability groups. Shared public navigation and the game have skip links. Quick View moves focus into the full workspace when it opens. The exact early-access release passed 11 CI jobs and 339 responsive captures. Staging and production each passed 14 provenance checks and 106 browser keyboard and layout checkpoints. The previous release reopened the new save and the candidate restored its career and portrait. The Community API reported HTTP 200 and schema 5."
   },
   "partialCloseout": {
     "session": 117,

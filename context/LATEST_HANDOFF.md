@@ -6,7 +6,7 @@ Session Intent: Implement the admitted 15-outcome plan, push main, and deploy th
 
 Outcome: Partial. The verified early-access release adds football backgrounds, optional offseason skill training, and a complete position-grouped depth chart. Position-specific ratings and production lead the player evaluation. Earlier verified work expanded fictional portraits and lets a GM compare players, preview a lineup change, and find its result in Club Chronicle. The authorized participant and operational beta checks are still open.
 
-Deploy: Staging and production Pages serve bdb14bd558eff817717f526fb37bd5ac4fda55c2. Artifact bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db. The Community API is on 2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9.
+Deploy: Staging and production Pages serve 58d79a7fe0e9adf80b027e5c9d134edfd0614a0a. Artifact a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7. The Community API is on 2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9.
 
 This native implementation goal continued the admitted Session 145 audit. The association is in the local session evidence.
 
@@ -123,6 +123,14 @@ On a 30-season snapshot, five matched Node runs per path preserved the full rest
 Staging and production serve bdb14bd5. Exact CI passed 11 jobs. The Pages workflow captured 339 responsive states of the releasable bundle. Both origins passed 14 provenance checks. The previous release reopened and advanced a new save, and the candidate restored the saved career and portrait. The Community API returned HTTP 200 and schema 5 on 2c9f8ded.
 
 [Saved career and trade record release evidence](../reports/s145-named-load-and-draft-receipts-release.json)
+
+## 2026-12-15 — Session 145 — Career stories, full depth and keyboard entry
+
+Fictional profiles now show a featured high school accomplishment and connect college training to the player's optional offseason skill work. Their dated club notes distinguish human-interest fiction from recorded awards, workouts and recovery. The Depth Chart starts in All positions, with keyboard shortcuts that jump to each group. Both roster views can compare key position ratings, individual strengths and ability groups. Shared public navigation and the game have skip links. Quick View moves focus into the full workspace when it opens.
+
+The exact early-access release passed 11 CI jobs and 339 responsive captures. Staging and production each passed 14 provenance checks and 106 browser keyboard and layout checkpoints. The previous release reopened the new save and the candidate restored its career and portrait. The Community API reported HTTP 200 and schema 5.
+
+[Career, depth chart and keyboard release evidence](../reports/s145-career-depth-and-keyboard-release.json)
 
 ## Open Acceptance
 

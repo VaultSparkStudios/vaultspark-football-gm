@@ -1,15 +1,17 @@
 {
   "schemaVersion": 1,
-  "capturedAt": "2026-12-15T14:14:44.406Z",
-  "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+  "capturedAt": "2026-12-15T17:02:53.829Z",
+  "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
   "artifactFingerprint": {
     "algorithm": "sha256",
-    "digest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
+    "digest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
   },
-  "fullCaptureLedger": "reports/s145-named-load-and-draft-receipts-release.json",
+  "fullCaptureLedger": "reports/s145-career-depth-and-keyboard-release.json",
   "scope": [
-    "Decision Archive",
-    "Season Epilogue"
+    "Roster",
+    "Football background",
+    "Depth Chart",
+    "Public entry"
   ],
   "themes": [
     "dark",
@@ -18,224 +20,540 @@
   "captures": [
     {
       "phase": "before",
-      "page": "Decision Archive",
-      "file": "s145-draft-receipts-before-desktop-dark-decision-archive.png",
+      "page": "Roster",
+      "file": "s145-career-depth-before-desktop-dark-roster.png",
       "viewport": {
         "width": 1440,
-        "height": 920
+        "height": 950
       },
       "theme": "dark",
-      "sha256": "8ad734e0abf846088a4063c6597b6e8a385dc99c90c610cd11471d0df5431976",
-      "sourceRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
-      "artifactDigest": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1"
+      "sha256": "df4fdd8e422050849b49cccdf49ba7f1bbc792b8686a3cf7c89110c1f4be8871",
+      "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+      "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
     },
     {
       "phase": "before",
-      "page": "Season Epilogue",
-      "file": "s145-draft-receipts-before-desktop-dark-season-epilogue.png",
+      "page": "Roster",
+      "file": "s145-career-depth-before-desktop-light-roster.png",
       "viewport": {
         "width": 1440,
-        "height": 920
+        "height": 950
       },
-      "theme": "dark",
-      "sha256": "b329337a4837da140991a2ff4edd1d68aecc2f51ad3069f8c26c9b432be41cc5",
-      "sourceRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
-      "artifactDigest": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1"
+      "theme": "light",
+      "sha256": "689edca43f23f63c5771e7177db05405aaea2e8a9a0d1989ca0650cbba4f20ad",
+      "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+      "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
     },
     {
       "phase": "before",
-      "page": "Decision Archive",
-      "file": "s145-draft-receipts-before-desktop-light-decision-archive.png",
+      "page": "Football background",
+      "file": "s145-career-depth-before-desktop-dark-player-background.png",
       "viewport": {
         "width": 1440,
-        "height": 920
+        "height": 950
       },
-      "theme": "light",
-      "sha256": "8ec17213f2bbdfa1328e8f8a16a0591c459ad968e1b79d874661160c26ade640",
-      "sourceRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
-      "artifactDigest": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1"
+      "theme": "dark",
+      "sha256": "73204d4a5f3daf2bc24f37ba4e7226213505d8b1b87c679780dcc98d69a97ea4",
+      "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+      "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
     },
     {
       "phase": "before",
-      "page": "Season Epilogue",
-      "file": "s145-draft-receipts-before-desktop-light-season-epilogue.png",
+      "page": "Football background",
+      "file": "s145-career-depth-before-desktop-light-player-background.png",
       "viewport": {
         "width": 1440,
-        "height": 920
+        "height": 950
       },
       "theme": "light",
-      "sha256": "6f5e4b60a92969d6e5a0016bfb4eb37da4e894352b079a6fc7d20891ebeba9a4",
-      "sourceRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
-      "artifactDigest": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1"
+      "sha256": "cc9b43a49e8805d39a4a8ca2b27155d361e4f43f456123d45e4b0b51210bfb3f",
+      "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+      "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
     },
     {
       "phase": "before",
-      "page": "Decision Archive",
-      "file": "s145-draft-receipts-before-phone-dark-decision-archive.png",
+      "page": "Depth Chart",
+      "file": "s145-career-depth-before-desktop-dark-depth-all.png",
       "viewport": {
-        "width": 390,
-        "height": 844
+        "width": 1440,
+        "height": 950
       },
       "theme": "dark",
-      "sha256": "8c4a5dcaf008b68f513556a101e2e366acec5d1e02dceb4fcdb459de0fd32351",
-      "sourceRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
-      "artifactDigest": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1"
+      "sha256": "a1aad2bb7d7cf322131a55fde6c2c32be1d9942a130338aada007a56f780daea",
+      "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+      "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
     },
     {
       "phase": "before",
-      "page": "Season Epilogue",
-      "file": "s145-draft-receipts-before-phone-dark-season-epilogue.png",
+      "page": "Depth Chart",
+      "file": "s145-career-depth-before-desktop-light-depth-all.png",
       "viewport": {
-        "width": 390,
-        "height": 844
+        "width": 1440,
+        "height": 950
       },
-      "theme": "dark",
-      "sha256": "a9af883b72fd72b2c39b8561a1ebb45d81c41231ed41a3fd06bcb247704582a2",
-      "sourceRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
-      "artifactDigest": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1"
+      "theme": "light",
+      "sha256": "0ffadaf348e1fb720ad9673d5045b29e9a0bc7d5a344dfdff48bb55afcfea279",
+      "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+      "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
     },
     {
       "phase": "before",
-      "page": "Decision Archive",
-      "file": "s145-draft-receipts-before-phone-light-decision-archive.png",
+      "page": "Roster",
+      "file": "s145-career-depth-before-mobile-dark-roster.png",
       "viewport": {
         "width": 390,
         "height": 844
       },
-      "theme": "light",
-      "sha256": "b8e86be35746f5da3e1dc911580d548d9ad3bb6ff3729ca849d0fce9030e52c7",
-      "sourceRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
-      "artifactDigest": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1"
+      "theme": "dark",
+      "sha256": "00aefb295417cb2a9c0790b9d2e985b06a6ea0d0baf262b968b33dddb2b26d31",
+      "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+      "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
     },
     {
       "phase": "before",
-      "page": "Season Epilogue",
-      "file": "s145-draft-receipts-before-phone-light-season-epilogue.png",
+      "page": "Roster",
+      "file": "s145-career-depth-before-mobile-light-roster.png",
       "viewport": {
         "width": 390,
         "height": 844
       },
       "theme": "light",
-      "sha256": "a6087c6a7f8c7f7d964a4fb42d8e3b18560d33ed8cfe7f42ad7617a5692a4169",
-      "sourceRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
-      "artifactDigest": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1"
-    },
-    {
-      "phase": "after",
-      "page": "Decision Archive",
-      "file": "s145-draft-receipts-after-desktop-dark-decision-archive.png",
-      "viewport": {
-        "width": 1440,
-        "height": 920
-      },
-      "theme": "dark",
-      "sha256": "a355efd327e666e22e469efeb10916ba9e7cdf28183499c941d314c5b6665678",
+      "sha256": "b6a95240e2469e7d97b5e4da98c60745e62195d5bf7af085e1e79da5e08aabe0",
       "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
       "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
     },
     {
-      "phase": "after",
-      "page": "Season Epilogue",
-      "file": "s145-draft-receipts-after-desktop-dark-season-epilogue.png",
-      "viewport": {
-        "width": 1440,
-        "height": 920
-      },
-      "theme": "dark",
-      "sha256": "c60cae6a2bb48c4e2d66f0875c01ad60d806efe56a3f3cb802b6be6e89c1d98c",
-      "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
-      "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
-    },
-    {
-      "phase": "after",
-      "page": "Decision Archive",
-      "file": "s145-draft-receipts-after-desktop-light-decision-archive.png",
-      "viewport": {
-        "width": 1440,
-        "height": 920
-      },
-      "theme": "light",
-      "sha256": "d2906507d5a57c5e76718e4d13fa340c4d11725264e9c118a6a5c56320b7a059",
-      "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
-      "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
-    },
-    {
-      "phase": "after",
-      "page": "Season Epilogue",
-      "file": "s145-draft-receipts-after-desktop-light-season-epilogue.png",
-      "viewport": {
-        "width": 1440,
-        "height": 920
-      },
-      "theme": "light",
-      "sha256": "a558f1a5cd3330383f51db73a787370597cd085ac991c584ba8deaab5bc3ec5f",
-      "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
-      "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
-    },
-    {
-      "phase": "after",
-      "page": "Decision Archive",
-      "file": "s145-draft-receipts-after-phone-dark-decision-archive.png",
+      "phase": "before",
+      "page": "Football background",
+      "file": "s145-career-depth-before-mobile-dark-player-background.png",
       "viewport": {
         "width": 390,
         "height": 844
       },
       "theme": "dark",
-      "sha256": "bd7258e987d30d61f3d1c37f628a0127d7d77e2607ee6ae1b35b3b697823f569",
+      "sha256": "8c35d0f394c5cbeb33438875f28e5f40637ff1b42759ee93917362958c4ae48d",
       "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
       "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
     },
     {
-      "phase": "after",
-      "page": "Season Epilogue",
-      "file": "s145-draft-receipts-after-phone-dark-season-epilogue.png",
+      "phase": "before",
+      "page": "Football background",
+      "file": "s145-career-depth-before-mobile-light-player-background.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "sha256": "89ababc582e848c2e09b0d8aa7f6895a9e4ec03e5de0a90e5950a9e316e16f2f",
+      "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+      "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
+    },
+    {
+      "phase": "before",
+      "page": "Depth Chart",
+      "file": "s145-career-depth-before-mobile-dark-depth-all.png",
       "viewport": {
         "width": 390,
         "height": 844
       },
       "theme": "dark",
-      "sha256": "9c7e2015dab828728403b32424860fc986b3d89ea0fea34674ee27c0f1626bc3",
+      "sha256": "5e214a09a5bc3df74c458403bfbd9a6bc95441bcc069f97902b81eb24f533463",
       "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
       "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
     },
     {
-      "phase": "after",
-      "page": "Decision Archive",
-      "file": "s145-draft-receipts-after-phone-light-decision-archive.png",
+      "phase": "before",
+      "page": "Depth Chart",
+      "file": "s145-career-depth-before-mobile-light-depth-all.png",
       "viewport": {
         "width": 390,
         "height": 844
       },
       "theme": "light",
-      "sha256": "6d108689aa066eda00eb5ce72002c5576165479e106db31a119100a69d1eae32",
+      "sha256": "0fb0dfc6b40bad8c615d3279d59f4a9e9571f834e463e392de250f2d6fbf5082",
       "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
       "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
     },
     {
       "phase": "after",
-      "page": "Season Epilogue",
-      "file": "s145-draft-receipts-after-phone-light-season-epilogue.png",
+      "page": "Roster",
+      "file": "s145-career-depth-after-desktop-dark-roster.png",
+      "viewport": {
+        "width": 1440,
+        "height": 950
+      },
+      "theme": "dark",
+      "sha256": "2d619f7e995b148d63f18ba85e5d49c465abdcb1ea26de443dad1649f57a2c82",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "after",
+      "page": "Roster",
+      "file": "s145-career-depth-after-desktop-light-roster.png",
+      "viewport": {
+        "width": 1440,
+        "height": 950
+      },
+      "theme": "light",
+      "sha256": "12326b74aafbccc3ae401d9364419258c92dd0596df4c1ffa5d7b7cebec5bb4d",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "after",
+      "page": "Roster",
+      "file": "s145-career-depth-after-desktop-dark-roster-groups.png",
+      "viewport": {
+        "width": 1440,
+        "height": 950
+      },
+      "theme": "dark",
+      "sha256": "8e93ca8700af120bd98d8bfa45e49dbb220d237053a8d8d062cc598d3d598d7f",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "after",
+      "page": "Roster",
+      "file": "s145-career-depth-after-desktop-light-roster-groups.png",
+      "viewport": {
+        "width": 1440,
+        "height": 950
+      },
+      "theme": "light",
+      "sha256": "7aa668fa3bbb2768bfd639578dceb114281800969f250a1a8ff954d3b62f2911",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "after",
+      "page": "Football background",
+      "file": "s145-career-depth-after-desktop-dark-player-background.png",
+      "viewport": {
+        "width": 1440,
+        "height": 950
+      },
+      "theme": "dark",
+      "sha256": "6fbafa8c060355706273930a35090c15e470effed70c047c4ef53139ce74c59d",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "after",
+      "page": "Football background",
+      "file": "s145-career-depth-after-desktop-light-player-background.png",
+      "viewport": {
+        "width": 1440,
+        "height": 950
+      },
+      "theme": "light",
+      "sha256": "771018c5a3b21bba3c33d5eb83718456992a2baca8244c44867e4db0bfd2c3c4",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "after",
+      "page": "Depth Chart",
+      "file": "s145-career-depth-after-desktop-dark-depth-all.png",
+      "viewport": {
+        "width": 1440,
+        "height": 950
+      },
+      "theme": "dark",
+      "sha256": "5a378dcc3fdb8eaf40eabbda8a00b9cb13e421b6f0b3a5246534845e5bed0561",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "after",
+      "page": "Depth Chart",
+      "file": "s145-career-depth-after-desktop-light-depth-all.png",
+      "viewport": {
+        "width": 1440,
+        "height": 950
+      },
+      "theme": "light",
+      "sha256": "a70f76fabf0b8575788106a0b4c55b8bacb24bc4ad79501b85b545cc78e5e4f8",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "after",
+      "page": "Depth Chart",
+      "file": "s145-career-depth-after-desktop-dark-depth-jump.png",
+      "viewport": {
+        "width": 1440,
+        "height": 950
+      },
+      "theme": "dark",
+      "sha256": "7d31c7ab60920278f033b31fc0df02a8cf56384da8603cc486175b201e52e23b",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "after",
+      "page": "Depth Chart",
+      "file": "s145-career-depth-after-desktop-light-depth-jump.png",
+      "viewport": {
+        "width": 1440,
+        "height": 950
+      },
+      "theme": "light",
+      "sha256": "a7274cda45791445b1e26d6b74d471c59fe3b661ce541c98b3a58eb7ccd8efdd",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "after",
+      "page": "Roster",
+      "file": "s145-career-depth-after-mobile-dark-roster.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "sha256": "6c8d79d714e1e1e10f53f641a9c67309c4c802839198615163d7c83963cdb332",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "after",
+      "page": "Roster",
+      "file": "s145-career-depth-after-mobile-light-roster.png",
       "viewport": {
         "width": 390,
         "height": 844
       },
       "theme": "light",
-      "sha256": "f5aa5c0bee026817b3603c6baa5aa790089b47fa1da006ecba6b0cf5e9108d86",
+      "sha256": "eebafc283de8a9728f365384de041f2d8246864cb498aa8e7457be0d54649889",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "after",
+      "page": "Roster",
+      "file": "s145-career-depth-after-mobile-dark-roster-groups.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "sha256": "3a5ff277ddf5890dd73487b42a1b829b9a2c302b778d1c0f1979e314302d2dc7",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "after",
+      "page": "Roster",
+      "file": "s145-career-depth-after-mobile-light-roster-groups.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "sha256": "c54958d9902ef710f42ea45239e5996fcecc87699991e3beb550e76f25dc93a5",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "after",
+      "page": "Football background",
+      "file": "s145-career-depth-after-mobile-dark-player-background.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "sha256": "7a779a51a889e8a0396bc06c7da09530467e3db9b0a6284be6daa42ed07f2b0b",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "after",
+      "page": "Football background",
+      "file": "s145-career-depth-after-mobile-light-player-background.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "sha256": "ebe022998ce80cdc3b292dc6cacffbb78622666da60d4c85f4044364ce1d1a33",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "after",
+      "page": "Depth Chart",
+      "file": "s145-career-depth-after-mobile-dark-depth-all.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "sha256": "e07e02a7c7da9097ed45a8d87c32c7d3a51a154f7d0ca53b3665bc694d7e5bae",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "after",
+      "page": "Depth Chart",
+      "file": "s145-career-depth-after-mobile-light-depth-all.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "sha256": "887fefca95407092c890775e0fbc6ace9e4105974b7aa8a18c9d5517e34c49c1",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "after",
+      "page": "Depth Chart",
+      "file": "s145-career-depth-after-mobile-dark-depth-jump.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "sha256": "c4552acddcb53d98bdab16631b5fcbede430bc42e66d3428fac87997813655db",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "after",
+      "page": "Depth Chart",
+      "file": "s145-career-depth-after-mobile-light-depth-jump.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "sha256": "b78e7cd12f89c084e048b8581c1ac2c267cadea1669d8be7d3483a381a5cb8d1",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "before",
+      "page": "Public entry",
+      "file": "s145-career-depth-before-desktop-dark-first-public-tab.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "sha256": "32db0e32cb198bed88f27bbaa49512227673440dc4b8d649e5d85854aa1b01d2",
       "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
       "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
+    },
+    {
+      "phase": "before",
+      "page": "Public entry",
+      "file": "s145-career-depth-before-desktop-light-first-public-tab.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "sha256": "454e5d7e655e20b04d8a7e0943070f6981faaaf10a08ef9491f404c6cc38e6bb",
+      "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+      "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
+    },
+    {
+      "phase": "before",
+      "page": "Public entry",
+      "file": "s145-career-depth-before-narrow-dark-first-public-tab.png",
+      "viewport": {
+        "width": 320,
+        "height": 650
+      },
+      "theme": "dark",
+      "sha256": "e830c9a459802fd667c2e4b36502081c58a27789cf6854276fcce9374f8fa9a8",
+      "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+      "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
+    },
+    {
+      "phase": "before",
+      "page": "Public entry",
+      "file": "s145-career-depth-before-narrow-light-first-public-tab.png",
+      "viewport": {
+        "width": 320,
+        "height": 650
+      },
+      "theme": "light",
+      "sha256": "8385738d14562383bb5bfdbc837501002bed2df2a01b974ca4014dddf8fa8505",
+      "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+      "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
+    },
+    {
+      "phase": "after",
+      "page": "Public entry",
+      "file": "s145-career-depth-after-desktop-dark-first-public-tab.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "sha256": "54c5925a18ff1c062461e471a18a603746fb2832a74a8243b1df0974086a2565",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "after",
+      "page": "Public entry",
+      "file": "s145-career-depth-after-desktop-light-first-public-tab.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "sha256": "95cd27e1c063d4e04c13de9b0d94ae7f5270fb3573533f487f3edc218e6c5ff8",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "after",
+      "page": "Public entry",
+      "file": "s145-career-depth-after-narrow-dark-first-public-tab.png",
+      "viewport": {
+        "width": 320,
+        "height": 650
+      },
+      "theme": "dark",
+      "sha256": "741723fdae71df74b6a0ae7d6d521cca00b2decaf32ddd2e51a7a58b74aca15b",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "after",
+      "page": "Public entry",
+      "file": "s145-career-depth-after-narrow-light-first-public-tab.png",
+      "viewport": {
+        "width": 320,
+        "height": 650
+      },
+      "theme": "light",
+      "sha256": "18bef571b3c1fed936c735ee1796524b90da92b94a3dcf86e8f3ee47ffd93a50",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
     }
   ],
   "inspection": {
     "renderedPixelsReviewed": true,
-    "reviewer": "Session 145 release reviewer",
     "blockingDefectsOpen": 0,
+    "reviewedAt": "2026-12-15T17:02:53.829Z",
+    "reviewScope": "Roster, Depth Chart, Football background and public keyboard entry in both themes at desktop and phone widths",
+    "reviewer": "Session 145 release reviewer",
     "findings": [
-      "The original club and the club that drafted the player are readable on desktop and phone widths.",
-      "The Season Epilogue now renders this recorded trade."
+      "Player backgrounds use the full available dossier width.",
+      "Focused shortcuts lead to a visible position heading.",
+      "The phone roster keeps numeric rating bars in each player row."
     ],
     "fixesApplied": [
-      "Use the save’s controlled club ID in the Season Epilogue and present the original club for traded picks.",
-      "Let a single decision fill the Season Epilogue grid."
+      "Use two compact columns for desktop ability groups.",
+      "Move Football background below the dossier's portrait columns.",
+      "Move focus into the workspace without navigating away."
     ]
   }
 }

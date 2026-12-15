@@ -165,6 +165,12 @@ On a 30-season snapshot, five matched Node runs per path preserved the full rest
 
 Staging and production serve bdb14bd5. Exact CI passed 11 jobs. The Pages workflow captured 339 responsive states of the releasable bundle. Both origins passed 14 provenance checks. The previous release reopened and advanced a new save, and the candidate restored the saved career and portrait. The Community API returned HTTP 200 and schema 5 on 2c9f8ded.
 
+## 2026-12-15 — Session 145 — Career stories, full depth and keyboard entry
+
+Fictional profiles now show a featured high school accomplishment and connect college training to the player's optional offseason skill work. Their dated club notes distinguish human-interest fiction from recorded awards, workouts and recovery. The Depth Chart starts in All positions, with keyboard shortcuts that jump to each group. Both roster views can compare key position ratings, individual strengths and ability groups. Shared public navigation and the game have skip links. Quick View moves focus into the full workspace when it opens.
+
+The exact early-access release passed 11 CI jobs and 339 responsive captures. Staging and production each passed 14 provenance checks and 106 browser keyboard and layout checkpoints. The previous release reopened the new save and the candidate restored its career and portrait. The Community API reported HTTP 200 and schema 5.
+
 <!-- ledger-roll:pointer -->
 ---
 

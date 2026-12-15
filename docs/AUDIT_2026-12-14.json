@@ -413,6 +413,11 @@
           "at": "2026-12-15T12:05:55.692Z",
           "status": "shipped",
           "note": "Live dossiers use readable award labels in the updates and awards tables. The data payloads matched the prior release under the same fixtures. See reports/s145-player-dossier-performance-release.json."
+        },
+        {
+          "at": "2026-12-15T17:02:54.966Z",
+          "status": "shipped",
+          "note": "The exact release connects new pre-pro accomplishments to a college skill and presents recorded workouts and recovery. See reports/s145-career-depth-and-keyboard-release.json."
         }
       ],
       "ladder": {
@@ -580,6 +585,11 @@
           "at": "2026-12-15T10:04:51.400Z",
           "status": "shipped",
           "note": "The live roster and full grouped depth chart switch between common position grades and each player’s top strengths. The all-position chart included every one of 60 rostered players in ten groups, and the visible meters matched the recorded grades. See reports/s145-player-story-workspaces-release.json."
+        },
+        {
+          "at": "2026-12-15T17:02:54.981Z",
+          "status": "shipped",
+          "note": "All positions now opens by default. Keyboard shortcuts and three roster rating views passed desktop and phone checks. See reports/s145-career-depth-and-keyboard-release.json."
         }
       ],
       "ladder": {
@@ -1141,6 +1151,11 @@
           "at": "2026-12-14T16:38:13.227Z",
           "status": "blocked",
           "note": "The browser advanced through the first season review to the retirements stage and reopened that exact state after reload. Human outcomes and beta admission remain pending."
+        },
+        {
+          "at": "2026-12-15T17:02:54.985Z",
+          "status": "blocked",
+          "note": "Both origins passed 106 desktop and narrow keyboard and layout checkpoints. Broader accessibility and physical-device playtests, blinded portrait recognition, field performance, support delivery and reply, and the production role check remain open alongside lifecycle approval. See reports/s145-career-depth-and-keyboard-release.json."
         }
       ],
       "ladder": {
@@ -1435,5 +1450,5 @@
     "premiseDigest": "6d3ed853b7a764952c2e622ad1b707c969a15f1d7aff03b7c3078e9ef2b0933e",
     "implementationDirty": []
   },
-  "executionUpdatedAt": "2026-12-15T14:14:46.379Z"
+  "executionUpdatedAt": "2026-12-15T17:02:54.985Z"
 }

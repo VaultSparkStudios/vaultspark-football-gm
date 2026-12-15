@@ -140,6 +140,14 @@ Staging and production serve bdb14bd5. Exact CI passed 11 jobs. The Pages workfl
 
 [Saved career and trade record release evidence](../reports/s145-named-load-and-draft-receipts-release.json)
 
+## 2026-12-15 — Session 145 — Career stories, full depth and keyboard entry
+
+Fictional profiles now show a featured high school accomplishment and connect college training to the player's optional offseason skill work. Their dated club notes distinguish human-interest fiction from recorded awards, workouts and recovery. The Depth Chart starts in All positions, with keyboard shortcuts that jump to each group. Both roster views can compare key position ratings, individual strengths and ability groups. Shared public navigation and the game have skip links. Quick View moves focus into the full workspace when it opens.
+
+The exact early-access release passed 11 CI jobs and 339 responsive captures. Staging and production each passed 14 provenance checks and 106 browser keyboard and layout checkpoints. The previous release reopened the new save and the candidate restored its career and portrait. The Community API reported HTTP 200 and schema 5.
+
+[Career, depth chart and keyboard release evidence](../reports/s145-career-depth-and-keyboard-release.json)
+
 ## Remaining acceptance
 
 Production database role verification, mailbox delivery and reply, a named support operator, blinded portrait recognition, paired Football GM playtests, and public-beta or launch authority remain open. The two verified roster fixes cover late data and late module completion. The earlier isolated live timeout was never tied to a specific cause. The wider desk redesign remains open.

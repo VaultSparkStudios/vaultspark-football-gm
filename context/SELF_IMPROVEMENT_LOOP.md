@@ -378,3 +378,7 @@ Baseline the app request at the boundary players use and compare the full payloa
 ## 2026-12-15 — Session 145 — Saved career restore and draft receipts
 
 Profile decoding, validation and reconstruction before removing work. Pair data integrity checks with browser journeys and render actual records in both history views. Preserve score 682.
+
+## 2026-12-15 — Session 145 — Career stories, full depth and keyboard entry
+
+Compare equal-width numeric rating charts in the rendered game and tie licensed or fictional claims to their actual source. Exercise the keyboard shortcut through the exact canonical route. Preserve score 682.
