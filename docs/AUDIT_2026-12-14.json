@@ -337,6 +337,11 @@
           "at": "2026-12-14T16:38:13.214Z",
           "status": "blocked",
           "note": "Exact staging verified the desktop worker and phone-width in-page runtime. In each fresh browser profile, a rejected checkpoint displayed a warning. Retry saved the applied week without advancing again, and reload restored it. An offline download included the active week and appearance recipes. A malformed import was rejected before the snapshot import ran, and the active career stayed open. The production role and its supported writes still require scoped authorization."
+        },
+        {
+          "at": "2026-12-15T04:49:11.557Z",
+          "status": "blocked",
+          "note": "In an isolated PostgreSQL 17.11 database running the deployed Community API storage code and intended grants, twelve real connections in two pools queued at the admission lock. Each cap race admitted one transfer and rejected eleven. The final totals were 64 files and 256 MiB of logical payload across separate cases. Duplicate upload, one-time collection, expiry replacement, and retry after the three-second lock timeout passed. Production database role and write acceptance remain open."
         }
       ],
       "ladder": {
@@ -489,6 +494,11 @@
           "at": "2026-12-15T04:10:12.222Z",
           "status": "blocked",
           "note": "The dossier Personal File now shows a seeded birthplace locality, region when available, and country for fictional players whose careers have a birth country. It keeps football upbringing separate and derives the location when the profile is opened. The model uses 6,951 observations across all 50 U.S. states and Washington, D.C., and 228 in the other supported countries and territories. Supported jurisdictions without matched localities use a verified geographic fallback. The draw does not contribute to the football simulation or save size. The exact hosted readbacks passed. The blinded human recognition trial remains outstanding."
+        },
+        {
+          "at": "2026-12-15T04:49:11.565Z",
+          "status": "blocked",
+          "note": "The current staged artifact generated the 96-player portrait study kit with 12 trials per mode. Automated checks exercised the phone face task and desktop frame task, including local result exports. The study has zero human participants. The prior identity continuity checks and rendered portraits remain in the release evidence."
         }
       ],
       "ladder": {
@@ -818,6 +828,11 @@
           "at": "2026-12-15T04:10:12.229Z",
           "status": "blocked",
           "note": "In a balanced 36-start local benchmark, the previous build reached Ready in a median 2729.5 ms, the candidate in 2690 ms, and the identical previous-build control in 2801.5 ms. Every start encoded one checkpoint. The staged homepage passed the local lab gate with median Largest Contentful Paint of 440 ms on desktop and 432 ms on mobile. Field performance is unmeasured. The prior exact 30-season browser comparison and the isolated desktop result are retained. Human-session evidence remains unmeasured."
+        },
+        {
+          "at": "2026-12-15T04:49:11.571Z",
+          "status": "blocked",
+          "note": "In the 20 local browser runs, median named-save load was 15797 → 18899 ms on desktop and 13617 → 20122 ms at phone width. The identical previous-release artifact had measured 22176 ms and 20375 ms in the earlier comparison. The slowdown in this run remains unattributed. Guarded week advance took 2763 → 2319 ms and 2051 → 1687 ms, respectively. Named saves encoded to 11890515 → 11890511 bytes in the desktop fixture. Field performance remains unmeasured. The exact release's staged homepage lab and browser boot checks passed. The paired timings are available in reports/s145-beta-rehearsal-evidence.json."
         }
       ],
       "ladder": {
@@ -1365,5 +1380,5 @@
     "premiseDigest": "6d3ed853b7a764952c2e622ad1b707c969a15f1d7aff03b7c3078e9ef2b0933e",
     "implementationDirty": []
   },
-  "executionUpdatedAt": "2026-12-15T04:10:12.229Z"
+  "executionUpdatedAt": "2026-12-15T04:49:11.571Z"
 }

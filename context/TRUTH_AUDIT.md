@@ -179,6 +179,14 @@ Pages 0fd87b64 passed 11 exact CI jobs, 339 responsive checks, and 14 provenance
 
 In a balanced 36-start local benchmark, the previous build reached Ready in a median 2729.5 ms, the candidate in 2690 ms, and the identical previous-build control in 2801.5 ms. Every start encoded one checkpoint. The staged homepage passed the local lab gate with median Largest Contentful Paint of 440 ms on desktop and 432 ms on mobile. Field performance is unmeasured.
 
+## 2026-12-15 — Session 145 — Beta rehearsals on the live build
+
+In an isolated PostgreSQL 17.11 database running the deployed Community API storage code and intended grants, twelve real connections in two pools queued at the admission lock. Each cap race admitted one transfer and rejected eleven. The final totals were 64 files and 256 MiB of logical payload across separate cases. Duplicate upload, one-time collection, expiry replacement, and retry after the three-second lock timeout passed. Production database role and write acceptance remain open.
+
+The current staged artifact generated the 96-player portrait study kit with 12 trials per mode. Automated checks exercised the phone face task and desktop frame task, including local result exports. The study has zero human participants.
+
+In the 20 local browser runs, median named-save load was 15797 → 18899 ms on desktop and 13617 → 20122 ms at phone width. The identical previous-release artifact had measured 22176 ms and 20375 ms in the earlier comparison. The slowdown in this run remains unattributed. Guarded week advance took 2763 → 2319 ms and 2051 → 1687 ms, respectively. Named saves encoded to 11890515 → 11890511 bytes in the desktop fixture. Field performance remains unmeasured.
+
 <!-- ledger-roll:pointer -->
 ---
 

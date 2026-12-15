@@ -358,3 +358,7 @@ Retain an identical-build control in startup tests and count observed codec jobs
 ## 2026-12-15 — Session 145 — Player birthplaces
 
 Require a settled-place check and verify hierarchy before the generator promotes a place to a profile. Capture inputs and missingness from both sources. Keep the session score at 682.
+
+## 2026-12-15 — Session 145 — Beta rehearsals on the live build
+
+Preserve the 682 score. Use a database-backed start barrier and separate exact row and payload limits instead of inferring concurrency coverage from the number of client promises.

@@ -89,3 +89,7 @@ Use All Positions as a read-only overview and retain the individual room for lin
 ## 2026-12-15 — Session 145 — Player birthplaces
 
 A fictional birthplace describes a location. Keep upbringing independent. Use cohort locality counts with documented geographic fallbacks and derive the label from the existing fictional identity on demand.
+
+## 2026-12-15 — Session 145 — Beta rehearsals on the live build
+
+Admit transfer concurrency results only when PostgreSQL observes all intended writers waiting at the same lock. Treat machine checks of a portrait-study kit as instrumentation evidence. Reserve participation and recognition claims for responses from approved participants.

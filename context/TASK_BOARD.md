@@ -11,6 +11,7 @@
 - [x] Ship and verify football histories, position ratings, and the complete team depth chart on staging and production.
 - [x] Verify the stored checkpoint can be reused at setup handoff and a save can round-trip through the previous release.
 - [x] Verify geography-weighted fictional birthplaces in the Personal File without changing saved identity or eligibility.
+- [x] Rehearse the exact Community API transfer limits with two local runtime pools and refresh the current staged portrait study kit.
 - [ ] Monitor for recurrence of the isolated live rival-roster thumbnail timeout. Its original cause remains unverified.
 - [ ] Verify the intended production role and supported routes after the scoped role change is authorized.
 - [ ] Confirm support delivery and the named operator. Run the blinded portrait and paired Football GM tasks with authorized participants.
@@ -51,7 +52,7 @@
 ## S143 follow-ups
 
 - [ ] [SIL:143] Add a stable contact route and verify email delivery and reply identity before launch.
-- [ ] [SIL:143] Measure transfer admission under concurrent database connections before claiming a transactional storage cap.
+- [x] [SIL:143] Verify concurrent transfer admission at the exact file and logical byte limits on a disposable database.
 
 ## S142 recovery
 
