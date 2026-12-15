@@ -1385,6 +1385,31 @@ function primaryCategoryForPosition(position) {
   return "defense";
 }
 
+function* awardRecipients(season) {
+  for (const [award, value] of Object.entries(season)) {
+    if (award === "year" || award === "stage" || !value || typeof value !== "object") continue;
+    if (Array.isArray(value)) {
+      for (const entry of value) {
+        if (entry?.playerId != null) yield [entry.playerId, award];
+      }
+      continue;
+    }
+    if (value.playerId != null) yield [value.playerId, award];
+    for (const [name, entry] of Object.entries(value)) {
+      if (entry?.playerId != null && entry.playerId !== value.playerId) yield [entry.playerId, `${award}.${name}`];
+    }
+  }
+}
+
+function countPlayerChampionships(player, champions) {
+  let count = 0;
+  for (const [year, season] of Object.entries(player.seasonStats || {})) {
+    const teamId = season.meta?.teamId || player.teamId;
+    if (champions.some((entry) => entry.year === Number(year) && entry.championTeamId === teamId)) count += 1;
+  }
+  return count;
+}
+
 function hallOfFameLegacyScore(player) {
   const stats = player.careerStats || {};
   const pass = stats.passing || {};
@@ -8706,8 +8731,9 @@ export class GameSession {
   }
 
   getPlayerChampionships(playerId) {
-    const timeline = this.getPlayerTimeline(playerId, { seasonType: "all" })?.timeline || [];
-    return timeline.filter((entry) => entry.champion).length;
+    const player = this.league.players.find((entry) => entry.id === playerId)
+      || this.league.retiredPlayers.find((entry) => entry.id === playerId);
+    return player ? countPlayerChampionships(player, this.league.champions) : 0;
   }
 
   getEligibleRetiredNumberTeams(playerId) {
@@ -8754,8 +8780,19 @@ export class GameSession {
     const yearsRetiredMin = Number(settings.hallOfFameYearsRetiredMin ?? 0);
     const eligible = this.league.retiredPlayers.filter((player) =>
       this.currentYear - Number(player.retiredYear || this.currentYear) >= yearsRetiredMin);
+    if (!eligible.length) return [];
     const values = this.statBook.getPrimaryCareerValues(eligible, (player) => primaryCategoryForPosition(player.position));
-    return eligible.map((player) => this.scoreHallOfFameCandidate(player, { careerAv: values.get(player.id) || 0 }));
+    const awardCounts = new Map(eligible.map((player) => [player.id, {}]));
+    for (const season of this.league.awards || []) {
+      for (const [playerId, award] of awardRecipients(season)) {
+        const counts = awardCounts.get(playerId);
+        if (counts) counts[award] = (counts[award] || 0) + 1;
+      }
+    }
+    return eligible.map((player) => this.scoreHallOfFameCandidate(player, {
+      careerAv: values.get(player.id) || 0,
+      awardCounts: awardCounts.get(player.id)
+    }));
   }
 
   refreshHallOfFame({ candidates = null } = {}) {
@@ -8794,8 +8831,10 @@ export class GameSession {
 
     this.league.hallOfFame = admitted
       .map(({ player, retiredYear, awardCounts, legacyScore, careerAv, championships, inductionScore, classYear }) => {
-        const timeline = this.getPlayerTimeline(player.id, { seasonType: "all" })?.timeline || [];
-        const teams = [...new Set(timeline.map((entry) => entry.teamId).filter(Boolean))];
+        const teams = [...new Set(Object.entries(player.seasonStats || {})
+          .sort(([a], [b]) => Number(a) - Number(b))
+          .map(([, season]) => season.meta?.teamId || player.teamId)
+          .filter(Boolean))];
         return {
           playerId: player.id,
           player: player.name,
@@ -8819,11 +8858,11 @@ export class GameSession {
     return this.league.hallOfFame;
   }
 
-  scoreHallOfFameCandidate(player, { careerAv = null } = {}) {
-    const awardCounts = this.getPlayerAwardCounts(player.id);
+  scoreHallOfFameCandidate(player, { careerAv = null, awardCounts = null } = {}) {
+    awardCounts ??= this.getPlayerAwardCounts(player.id);
     const legacyScore = hallOfFameLegacyScore(player);
     careerAv ??= this.getPlayerCareerApproximateValue(player.id);
-    const championships = this.getPlayerChampionships(player.id);
+    const championships = countPlayerChampionships(player, this.league.champions);
     const inductionScore =
       legacyScore +
       careerAv * 1.4 +
@@ -8960,29 +8999,14 @@ export class GameSession {
   }
 
   getPlayerAwards(playerId, year = null) {
-    const collectEntries = (award, key, value) => {
-      if (!value) return [];
-      if (Array.isArray(value)) {
-        return value
-          .filter((entry) => entry?.playerId === playerId)
-          .map(() => ({ year: award.year, award: key }));
+    const matches = [];
+    for (const season of this.league.awards || []) {
+      if (year != null && season.year !== year) continue;
+      for (const [recipient, award] of awardRecipients(season)) {
+        if (recipient === playerId) matches.push({ year: season.year, award });
       }
-      if (typeof value === "object") {
-        if (value.playerId === playerId) return [{ year: award.year, award: key }];
-        return Object.entries(value).flatMap(([nestedKey, nestedValue]) => {
-          if (nestedValue?.playerId === playerId) return [{ year: award.year, award: `${key}.${nestedKey}` }];
-          return [];
-        });
-      }
-      return [];
-    };
-    return (this.league.awards || [])
-      .filter((award) => (year == null ? true : award.year === year))
-      .flatMap((award) =>
-        Object.entries(award)
-          .filter(([key]) => key !== "year" && key !== "stage")
-          .flatMap(([key, value]) => collectEntries(award, key, value))
-      );
+    }
+    return matches;
   }
 
   runRealismVerification({ seasons = 12, seedOffset = null, checkpoint = null, onCheckpoint = null, maxSeasons = null } = {}) {

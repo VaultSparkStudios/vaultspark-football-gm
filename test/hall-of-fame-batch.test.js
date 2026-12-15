@@ -77,3 +77,35 @@ test("an empty eligible Hall cohort does not build career tables", () => {
   session.statBook.careerValueScorer = () => assert.fail("no eligible candidates need no scorer");
   assert.deepEqual(session.getHallOfFameCandidates(), []);
 });
+
+test("Hall history and player profiles preserve award counts and clubs without building career timelines", () => {
+  const session = createSession({ seed: 52, startYear: 2026, controlledTeamId: "BUF" });
+  const [first, second] = session.league.players.splice(0, 2);
+  session.league.retiredPlayers = [first, second];
+  session.currentYear = 2032;
+  first.retiredYear = second.retiredYear = 2029;
+  first.teamId = "NYJ";
+  first.seasonStats = { 2029: {}, 2027: { meta: { teamId: "BUF" } }, 2028: { meta: { teamId: "BUF" } } };
+  second.seasonStats = {};
+  session.league.champions = [
+    { year: 2027, championTeamId: "BUF" },
+    { year: 2028, championTeamId: "NYJ" },
+    { year: 2029, championTeamId: "NYJ" }
+  ];
+  session.league.awards = [
+    { year: 2027, stage: "postseason", MVP: { playerId: first.id }, AllPro1: [{ playerId: first.id }, { playerId: second.id }] },
+    { year: 2029, OPOY: { playerId: first.id, repeat: { playerId: first.id }, QB: { playerId: second.id } } }
+  ];
+  Object.assign(session.league.settings, { hallOfFameYearsRetiredMin: 1, hallOfFameInductionScoreMin: 0 });
+  assert.deepEqual(session.getPlayerAwards(first.id, 2027), [{ year: 2027, award: "MVP" }, { year: 2027, award: "AllPro1" }]);
+  assert.deepEqual(session.getPlayerAwardCounts(second.id), { AllPro1: 1, "OPOY.QB": 1 });
+
+  session.getPlayerTimeline = () => assert.fail("Hall summaries should read clubs and titles directly");
+  const candidates = session.getHallOfFameCandidates();
+  const candidate = candidates.find(({ player }) => player.id === first.id);
+  assert.deepEqual(candidate.awardCounts, { MVP: 1, AllPro1: 1, OPOY: 1 });
+  assert.equal(candidate.championships, 2);
+  assert.equal(session.getPlayerChampionships(first.id), 2);
+  const history = session.refreshHallOfFame({ candidates });
+  assert.deepEqual(history.find(({ playerId }) => playerId === first.id).teams, ["BUF", "NYJ"]);
+});
