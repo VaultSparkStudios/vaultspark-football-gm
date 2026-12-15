@@ -6,7 +6,7 @@ Session Intent: Implement the admitted 15-outcome plan, push main, and deploy th
 
 Outcome: Partial. The verified early-access release adds football backgrounds, optional offseason skill training, and a complete position-grouped depth chart. Position-specific ratings and production lead the player evaluation. Earlier verified work expanded fictional portraits and lets a GM compare players, preview a lineup change, and find its result in Club Chronicle. The authorized participant and operational beta checks are still open.
 
-Deploy: Staging and production Pages serve bdbd0c9d6448d6d93496512530080d0afc9fedc9. Artifact 347680e7822d84849de72fe7bbbd378d6d900bec2278f3715a797f6e4b6e59de. The Community API independently remains on 2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9.
+Deploy: Staging and production Pages serve 0fd87b643d9ee8d9ddd60a933e9d48c832293857. Artifact 5941a6ae156c51f0a8ab252103cd67e0029e4aaa536672cc30a1a5cef60f5845. The Community API independently remains on 2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9.
 
 This native implementation goal continued the admitted Session 145 audit. The association is in the local session evidence.
 
@@ -59,6 +59,16 @@ Football histories use persistent player identities. Updates that reflect league
 In 36 balanced desktop starts the previous release encoded two checkpoints and the candidate encoded one every time. Median click-to-Ready times were 2809 ms on the previous build, 2531 ms on the candidate, and 2923.5 ms on the identical previous-build control. The candidate was faster in 11 of 12 matches against the previous build and 11 against the control. These are local timings. All 20 separate end-to-end trials reopened the same 30-season career. Median named-save loading improved from 22617 to 22176 ms on desktop and from 21663 to 20375 ms at phone width. Desktop league-start medians in this longer test moved from 4002 to 4517 ms, and phone-width medians moved from 3125 to 2329 ms.
 
 The exact staged homepage passed its local lab gate with median Largest Contentful Paint of 456 ms on desktop and 416 ms on mobile. Field performance remains unmeasured. Pages bdbd0c9d passed all 11 required CI jobs, 339 responsive checks and 14 provenance checks on each origin. The Community API reported schema 5 ready on 2c9f8ded.
+
+## 2026-12-15 — Session 145 — Player birthplaces
+
+The dossier Personal File now shows a seeded birthplace locality, region when available, and country for fictional players whose careers have a birth country. It keeps football upbringing separate and derives the location when the profile is opened.
+
+The model uses 6,951 observations across all 50 U.S. states and Washington, D.C., and 228 in the other supported countries and territories. Supported jurisdictions without matched localities use a verified geographic fallback. The draw does not contribute to the football simulation or save size.
+
+Pages 0fd87b64 passed 11 exact CI jobs, 339 responsive checks, and 14 provenance checks on both origins. Both themes at desktop and phone widths showed the same seeded locations. A career saved on the previous release showed the same birthplace after upgrading again. The Community API remained ready on schema 5.
+
+In a balanced 36-start local benchmark, the previous build reached Ready in a median 2729.5 ms, the candidate in 2690 ms, and the identical previous-build control in 2801.5 ms. Every start encoded one checkpoint. The staged homepage passed the local lab gate with median Largest Contentful Paint of 440 ms on desktop and 432 ms on mobile. Field performance is unmeasured.
 
 ## Open Acceptance
 

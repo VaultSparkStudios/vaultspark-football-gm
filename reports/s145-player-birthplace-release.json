@@ -1,0 +1,492 @@
+{
+  "verifiedAt": "2026-12-15T04:09:11.239Z",
+  "revision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
+  "artifact": "5941a6ae156c51f0a8ab252103cd67e0029e4aaa536672cc30a1a5cef60f5845",
+  "runs": {
+    "Deploy Pages": {
+      "conclusion": "success",
+      "databaseId": 49449776170,
+      "event": "workflow_dispatch",
+      "headSha": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
+      "name": "Deploy Pages",
+      "status": "completed",
+      "url": "https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/49449776170"
+    },
+    "Deploy Backend Runtime": {
+      "conclusion": "success",
+      "databaseId": 49277127118,
+      "event": "workflow_dispatch",
+      "headSha": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+      "name": "Deploy Backend Runtime",
+      "status": "completed",
+      "url": "https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/49277127118"
+    }
+  },
+  "origins": [
+    {
+      "label": "staging",
+      "deploymentId": "f1b64fa4-e845-4d50-a38e-1774747d75a8",
+      "revision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
+      "artifact": "5941a6ae156c51f0a8ab252103cd67e0029e4aaa536672cc30a1a5cef60f5845",
+      "provenance": {
+        "status": "verified",
+        "checksPassed": 14,
+        "checksTotal": 14
+      }
+    },
+    {
+      "label": "production",
+      "deploymentId": "e882b50e-d521-4e54-90e1-bb830af113a2",
+      "revision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
+      "artifact": "5941a6ae156c51f0a8ab252103cd67e0029e4aaa536672cc30a1a5cef60f5845",
+      "provenance": {
+        "status": "verified",
+        "checksPassed": 14,
+        "checksTotal": 14
+      }
+    }
+  ],
+  "ci": {
+    "runId": 49449521266,
+    "attempt": 1,
+    "requiredJobs": 11
+  },
+  "backend": {
+    "status": 200,
+    "sourceRevision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+    "ready": true,
+    "schemaVersion": 5
+  },
+  "responsive": {
+    "runId": 49449776170,
+    "sourceRevision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
+    "jobId": 152255840431,
+    "captures": 339,
+    "profiles": 3,
+    "complete": true,
+    "archive": {
+      "id": 16842148734,
+      "digest": "sha256:faf5d84566bc39c55ca19ad465e95c82d8ddff9fb8c5029cdc31de942f4675fa",
+      "bytes": 102200590,
+      "name": "responsive-evidence-49449776170-1-aggregate"
+    }
+  },
+  "rollback": {
+    "sameBrowser": true,
+    "checkpointCreatedOnCandidate": true,
+    "namedCheckpointOpenedAfterRollback": true,
+    "advancedAndResavedOnPriorRelease": true,
+    "newBuildRestoredPriorReleaseSave": true,
+    "portraitRestoredAfterUpgrade": true,
+    "birthplaceRestoredAfterUpgrade": true,
+    "providerRollbackPerformed": false,
+    "releases": [
+      {
+        "revision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
+        "artifact": "5941a6ae156c51f0a8ab252103cd67e0029e4aaa536672cc30a1a5cef60f5845",
+        "cache": "vsfgm-precache-9e6a77ff8733"
+      },
+      {
+        "revision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
+        "artifact": "347680e7822d84849de72fe7bbbd378d6d900bec2278f3715a797f6e4b6e59de",
+        "cache": "vsfgm-precache-cd491455eda5"
+      },
+      {
+        "revision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
+        "artifact": "5941a6ae156c51f0a8ab252103cd67e0029e4aaa536672cc30a1a5cef60f5845",
+        "cache": "vsfgm-precache-9e6a77ff8733"
+      }
+    ]
+  },
+  "dataset": {
+    "version": "fictional-roster-birthplace-v1",
+    "firstRookieSeason": 2010,
+    "lastRookieSeason": 2024,
+    "rosterPeople": 9877,
+    "joinedBirthplaces": 7440,
+    "birthplacesWithCountry": 7424,
+    "modeledUsLocalities": 6951,
+    "modeledOtherLocalities": 228,
+    "geographicFallbacks": [
+      "Argentina",
+      "Bahamas",
+      "Egypt",
+      "Guinea",
+      "Hong Kong",
+      "India",
+      "Pakistan",
+      "Philippines",
+      "Puerto Rico",
+      "Saint Lucia",
+      "Senegal",
+      "Tonga"
+    ]
+  },
+  "leagueSample": [
+    {
+      "seed": 1452026,
+      "players": 2208,
+      "withLocality": 2208,
+      "countries": 30,
+      "distinctPlaces": 1049,
+      "usRegions": 49,
+      "readFromMatchedCohort": 2196,
+      "geographicFallbacks": 12
+    },
+    {
+      "seed": 1452506,
+      "players": 2208,
+      "withLocality": 2208,
+      "countries": 31,
+      "distinctPlaces": 1030,
+      "usRegions": 50,
+      "readFromMatchedCohort": 2201,
+      "geographicFallbacks": 7
+    },
+    {
+      "seed": 1452507,
+      "players": 2208,
+      "withLocality": 2208,
+      "countries": 28,
+      "distinctPlaces": 1024,
+      "usRegions": 48,
+      "readFromMatchedCohort": 2195,
+      "geographicFallbacks": 13
+    }
+  ],
+  "startup": [
+    {
+      "label": "A",
+      "revision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
+      "medianMs": 2729.5,
+      "observationsMs": [
+        2621,
+        2789,
+        2630,
+        2572,
+        3722,
+        3014,
+        3043,
+        2803,
+        2523,
+        2868,
+        2536,
+        2670
+      ],
+      "checkpointEncodesPerStart": 1
+    },
+    {
+      "label": "B",
+      "revision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
+      "medianMs": 2690,
+      "observationsMs": [
+        2645,
+        2668,
+        2609,
+        2790,
+        2700,
+        3045,
+        2713,
+        2781,
+        2956,
+        2680,
+        2558,
+        2638
+      ],
+      "checkpointEncodesPerStart": 1
+    },
+    {
+      "label": "A-control",
+      "revision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
+      "medianMs": 2801.5,
+      "observationsMs": [
+        2862,
+        2615,
+        2584,
+        2680,
+        3007,
+        2762,
+        3097,
+        2947,
+        2978,
+        2721,
+        2539,
+        2841
+      ],
+      "checkpointEncodesPerStart": 1
+    }
+  ],
+  "validations": {
+    "focusedUnitTests": 32,
+    "focusedBrowserTests": 4,
+    "renderedStatesPerOrigin": 8
+  },
+  "performance": {
+    "profiles": [
+      {
+        "name": "desktop",
+        "runs": 7,
+        "lcpMs": 440,
+        "inpMs": 24,
+        "cls": 0.0011
+      },
+      {
+        "name": "mobile",
+        "runs": 7,
+        "lcpMs": 432,
+        "inpMs": 16,
+        "cls": 0.0483
+      }
+    ],
+    "verified": true,
+    "receiptSha256": "188db77df076552e6744eed0b4d577da59eb65737ef87e6804f35e662940314b"
+  },
+  "visualCaptures": {
+    "baseline": [
+      {
+        "sha256": "a3fd029bed77516353ea908a8d8dea6df63fabc051b196efe1046bb36cb12aa6",
+        "viewport": {
+          "width": 1440,
+          "height": 950
+        },
+        "theme": "dark",
+        "page": "Personal File (United States)",
+        "label": "United States"
+      },
+      {
+        "sha256": "28cea1377e1da591e37bbfb1c1585396208ec9b54a766bfe7f13e4986b1e3910",
+        "viewport": {
+          "width": 1440,
+          "height": 950
+        },
+        "theme": "light",
+        "page": "Personal File (United States)",
+        "label": "United States"
+      },
+      {
+        "sha256": "578f2b90d053b42bc1139c9e318fcb22652f7a78caba9ea8dd3d84d2bd5f0ef8",
+        "viewport": {
+          "width": 1440,
+          "height": 950
+        },
+        "theme": "dark",
+        "page": "Personal File (Germany)",
+        "label": "Germany"
+      },
+      {
+        "sha256": "106d5320a1f0467034a8d9a8d66f3b5289f65c551eae60aff3d45a6555f5df07",
+        "viewport": {
+          "width": 1440,
+          "height": 950
+        },
+        "theme": "light",
+        "page": "Personal File (Germany)",
+        "label": "Germany"
+      },
+      {
+        "sha256": "880b1f140020cf04d2f30e9d42b682e209edecb71fab7970a66f145c7d21eca9",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "theme": "dark",
+        "page": "Personal File (United States)",
+        "label": "United States"
+      },
+      {
+        "sha256": "2f6875081da45a873f1841cc039b45590f465a7452477c091c4fa444f81bf65a",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "theme": "light",
+        "page": "Personal File (United States)",
+        "label": "United States"
+      },
+      {
+        "sha256": "a9bff02f099ad7b5261daec780c53b7fd62ad1ad9320cf1f5131558dfff65a80",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "theme": "dark",
+        "page": "Personal File (Germany)",
+        "label": "Germany"
+      },
+      {
+        "sha256": "d099e1067b7320ba657d91606f31bfd9b10e453cf490f4d496cc40a0cacebbd6",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "theme": "light",
+        "page": "Personal File (Germany)",
+        "label": "Germany"
+      }
+    ],
+    "staging": [
+      {
+        "sha256": "9ca23649b51fa5b3726e81899d5626b31d98de5750b574e7efe22fe809d8d015",
+        "viewport": {
+          "width": 1440,
+          "height": 950
+        },
+        "theme": "dark",
+        "page": "Personal File (United States)",
+        "label": "Cincinnati, Ohio, United States"
+      },
+      {
+        "sha256": "7cecf8400bc1685972505879044d1bdfff8ca2d1407866a4006f55464e8895a3",
+        "viewport": {
+          "width": 1440,
+          "height": 950
+        },
+        "theme": "light",
+        "page": "Personal File (United States)",
+        "label": "Cincinnati, Ohio, United States"
+      },
+      {
+        "sha256": "e32aca57def59ed9eb167238dee63e89cf2348f34d466b20bd376809cd247742",
+        "viewport": {
+          "width": 1440,
+          "height": 950
+        },
+        "theme": "dark",
+        "page": "Personal File (Germany)",
+        "label": "Augsburg, Bavaria, Germany"
+      },
+      {
+        "sha256": "fb6ea840e53e6fbf165c2ccb13d33a897f3a0f4d0b46cd88583a2f5ece43ffe2",
+        "viewport": {
+          "width": 1440,
+          "height": 950
+        },
+        "theme": "light",
+        "page": "Personal File (Germany)",
+        "label": "Augsburg, Bavaria, Germany"
+      },
+      {
+        "sha256": "c5ec3671b8e009f03eae17a79dcceebae1c47497af9adab93c5d03002969d86d",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "theme": "dark",
+        "page": "Personal File (United States)",
+        "label": "Cincinnati, Ohio, United States"
+      },
+      {
+        "sha256": "3faf19f2ee6558107a0968902367193dd9dc70ed21d8e60db227a5e8ad90a23e",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "theme": "light",
+        "page": "Personal File (United States)",
+        "label": "Cincinnati, Ohio, United States"
+      },
+      {
+        "sha256": "8ec84c1c000c60f6ccd394429c93aa3f5be4dbc426eb4b55f0225029d3fbe37b",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "theme": "dark",
+        "page": "Personal File (Germany)",
+        "label": "Augsburg, Bavaria, Germany"
+      },
+      {
+        "sha256": "7e8ca39898e212eb8c36e8bf07879d426cd5fd71377e29a1468a3baae784d80f",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "theme": "light",
+        "page": "Personal File (Germany)",
+        "label": "Augsburg, Bavaria, Germany"
+      }
+    ],
+    "production": [
+      {
+        "sha256": "9ca23649b51fa5b3726e81899d5626b31d98de5750b574e7efe22fe809d8d015",
+        "viewport": {
+          "width": 1440,
+          "height": 950
+        },
+        "theme": "dark",
+        "page": "Personal File (United States)",
+        "label": "Cincinnati, Ohio, United States"
+      },
+      {
+        "sha256": "bc6c60f279d37e312c0f9b522d0cb62f24c17b6203ee0a9398b6b6b9a101025c",
+        "viewport": {
+          "width": 1440,
+          "height": 950
+        },
+        "theme": "light",
+        "page": "Personal File (United States)",
+        "label": "Cincinnati, Ohio, United States"
+      },
+      {
+        "sha256": "e32aca57def59ed9eb167238dee63e89cf2348f34d466b20bd376809cd247742",
+        "viewport": {
+          "width": 1440,
+          "height": 950
+        },
+        "theme": "dark",
+        "page": "Personal File (Germany)",
+        "label": "Augsburg, Bavaria, Germany"
+      },
+      {
+        "sha256": "fb6ea840e53e6fbf165c2ccb13d33a897f3a0f4d0b46cd88583a2f5ece43ffe2",
+        "viewport": {
+          "width": 1440,
+          "height": 950
+        },
+        "theme": "light",
+        "page": "Personal File (Germany)",
+        "label": "Augsburg, Bavaria, Germany"
+      },
+      {
+        "sha256": "c5ec3671b8e009f03eae17a79dcceebae1c47497af9adab93c5d03002969d86d",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "theme": "dark",
+        "page": "Personal File (United States)",
+        "label": "Cincinnati, Ohio, United States"
+      },
+      {
+        "sha256": "3faf19f2ee6558107a0968902367193dd9dc70ed21d8e60db227a5e8ad90a23e",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "theme": "light",
+        "page": "Personal File (United States)",
+        "label": "Cincinnati, Ohio, United States"
+      },
+      {
+        "sha256": "8ec84c1c000c60f6ccd394429c93aa3f5be4dbc426eb4b55f0225029d3fbe37b",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "theme": "dark",
+        "page": "Personal File (Germany)",
+        "label": "Augsburg, Bavaria, Germany"
+      },
+      {
+        "sha256": "7e8ca39898e212eb8c36e8bf07879d426cd5fd71377e29a1468a3baae784d80f",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "theme": "light",
+        "page": "Personal File (Germany)",
+        "label": "Augsburg, Bavaria, Germany"
+      }
+    ]
+  }
+}

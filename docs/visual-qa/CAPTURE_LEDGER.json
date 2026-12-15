@@ -43135,6 +43135,86 @@
       "bytes": 31573,
       "session": 145
     },
+    "s145-birthplace-after-international-1440-dark.png": {
+      "sha256": "e32aca57def59ed9eb167238dee63e89cf2348f34d466b20bd376809cd247742",
+      "bytes": 384370,
+      "session": 145
+    },
+    "s145-birthplace-after-international-1440-light.png": {
+      "sha256": "fb6ea840e53e6fbf165c2ccb13d33a897f3a0f4d0b46cd88583a2f5ece43ffe2",
+      "bytes": 409442,
+      "session": 145
+    },
+    "s145-birthplace-after-international-390-dark.png": {
+      "sha256": "8ec84c1c000c60f6ccd394429c93aa3f5be4dbc426eb4b55f0225029d3fbe37b",
+      "bytes": 147493,
+      "session": 145
+    },
+    "s145-birthplace-after-international-390-light.png": {
+      "sha256": "7e8ca39898e212eb8c36e8bf07879d426cd5fd71377e29a1468a3baae784d80f",
+      "bytes": 146341,
+      "session": 145
+    },
+    "s145-birthplace-after-us-1440-dark.png": {
+      "sha256": "9ca23649b51fa5b3726e81899d5626b31d98de5750b574e7efe22fe809d8d015",
+      "bytes": 403260,
+      "session": 145
+    },
+    "s145-birthplace-after-us-1440-light.png": {
+      "sha256": "bc6c60f279d37e312c0f9b522d0cb62f24c17b6203ee0a9398b6b6b9a101025c",
+      "bytes": 431580,
+      "session": 145
+    },
+    "s145-birthplace-after-us-390-dark.png": {
+      "sha256": "c5ec3671b8e009f03eae17a79dcceebae1c47497af9adab93c5d03002969d86d",
+      "bytes": 141159,
+      "session": 145
+    },
+    "s145-birthplace-after-us-390-light.png": {
+      "sha256": "3faf19f2ee6558107a0968902367193dd9dc70ed21d8e60db227a5e8ad90a23e",
+      "bytes": 140651,
+      "session": 145
+    },
+    "s145-birthplace-before-international-1440-dark.png": {
+      "sha256": "578f2b90d053b42bc1139c9e318fcb22652f7a78caba9ea8dd3d84d2bd5f0ef8",
+      "bytes": 382139,
+      "session": 145
+    },
+    "s145-birthplace-before-international-1440-light.png": {
+      "sha256": "106d5320a1f0467034a8d9a8d66f3b5289f65c551eae60aff3d45a6555f5df07",
+      "bytes": 407563,
+      "session": 145
+    },
+    "s145-birthplace-before-international-390-dark.png": {
+      "sha256": "a9bff02f099ad7b5261daec780c53b7fd62ad1ad9320cf1f5131558dfff65a80",
+      "bytes": 144972,
+      "session": 145
+    },
+    "s145-birthplace-before-international-390-light.png": {
+      "sha256": "d099e1067b7320ba657d91606f31bfd9b10e453cf490f4d496cc40a0cacebbd6",
+      "bytes": 144008,
+      "session": 145
+    },
+    "s145-birthplace-before-us-1440-dark.png": {
+      "sha256": "a3fd029bed77516353ea908a8d8dea6df63fabc051b196efe1046bb36cb12aa6",
+      "bytes": 401065,
+      "session": 145
+    },
+    "s145-birthplace-before-us-1440-light.png": {
+      "sha256": "28cea1377e1da591e37bbfb1c1585396208ec9b54a766bfe7f13e4986b1e3910",
+      "bytes": 429515,
+      "session": 145
+    },
+    "s145-birthplace-before-us-390-dark.png": {
+      "sha256": "880b1f140020cf04d2f30e9d42b682e209edecb71fab7970a66f145c7d21eca9",
+      "bytes": 143384,
+      "session": 145
+    },
+    "s145-birthplace-before-us-390-light.png": {
+      "sha256": "2f6875081da45a873f1841cc039b45590f465a7452477c091c4fa444f81bf65a",
+      "bytes": 142605,
+      "session": 145
+    },
     "s145-homepage-encoding-after-1440-dark-image.png": {
       "sha256": "d8934c84cd620037ae678621bf43685b30947dcc3273e411f2296a5ca980cc7a",
       "bytes": 293615,

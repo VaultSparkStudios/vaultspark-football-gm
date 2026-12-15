@@ -354,3 +354,7 @@ Intent outcome: Partial. Prior 679. Delta +3. Velocity: local candidate verified
 ## 2026-12-15 — Session 145 — Player football histories and full depth
 
 Retain an identical-build control in startup tests and count observed codec jobs alongside elapsed time. Validate mobile roster data after reflow and retain the authoritative full-roster identity comparison. The session score is retained.
+
+## 2026-12-15 — Session 145 — Player birthplaces
+
+Require a settled-place check and verify hierarchy before the generator promotes a place to a profile. Capture inputs and missingness from both sources. Keep the session score at 682.

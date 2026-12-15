@@ -484,6 +484,11 @@
           "at": "2026-12-15T02:15:04.012Z",
           "status": "blocked",
           "note": "The released player dossiers combine deterministic career histories with actual league activity. Stable portraits and prior WebGL proof are retained. A blinded recognition trial and authoritative city and state correlations remain unverified."
+        },
+        {
+          "at": "2026-12-15T04:10:12.222Z",
+          "status": "blocked",
+          "note": "The dossier Personal File now shows a seeded birthplace locality, region when available, and country for fictional players whose careers have a birth country. It keeps football upbringing separate and derives the location when the profile is opened. The model uses 6,951 observations across all 50 U.S. states and Washington, D.C., and 228 in the other supported countries and territories. Supported jurisdictions without matched localities use a verified geographic fallback. The draw does not contribute to the football simulation or save size. The exact hosted readbacks passed. The blinded human recognition trial remains outstanding."
         }
       ],
       "ladder": {
@@ -808,6 +813,11 @@
           "at": "2026-12-15T02:15:04.276Z",
           "status": "blocked",
           "note": "In 36 balanced desktop starts the previous release encoded two checkpoints and the candidate encoded one every time. Median click-to-Ready times were 2809 ms on the previous build, 2531 ms on the candidate, and 2923.5 ms on the identical previous-build control. The candidate was faster in 11 of 12 matches against the previous build and 11 against the control. These are local timings. All 20 separate end-to-end trials reopened the same 30-season career. Median named-save loading improved from 22617 to 22176 ms on desktop and from 21663 to 20375 ms at phone width. Desktop league-start medians in this longer test moved from 4002 to 4517 ms, and phone-width medians moved from 3125 to 2329 ms. The exact staged homepage passed its local lab gate with median Largest Contentful Paint of 456 ms on desktop and 416 ms on mobile. Field performance remains unmeasured. Human session performance remains unmeasured."
+        },
+        {
+          "at": "2026-12-15T04:10:12.229Z",
+          "status": "blocked",
+          "note": "In a balanced 36-start local benchmark, the previous build reached Ready in a median 2729.5 ms, the candidate in 2690 ms, and the identical previous-build control in 2801.5 ms. Every start encoded one checkpoint. The staged homepage passed the local lab gate with median Largest Contentful Paint of 440 ms on desktop and 432 ms on mobile. Field performance is unmeasured. The prior exact 30-season browser comparison and the isolated desktop result are retained. Human-session evidence remains unmeasured."
         }
       ],
       "ladder": {
@@ -1355,5 +1365,5 @@
     "premiseDigest": "6d3ed853b7a764952c2e622ad1b707c969a15f1d7aff03b7c3078e9ef2b0933e",
     "implementationDirty": []
   },
-  "executionUpdatedAt": "2026-12-15T02:15:04.276Z"
+  "executionUpdatedAt": "2026-12-15T04:10:12.229Z"
 }

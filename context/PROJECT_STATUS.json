@@ -4,7 +4,7 @@
   "name": "Franchise Architect: Football",
   "status": "active",
   "health": "yellow",
-  "currentFocus": "Release truth is receipt-derived: 9 production routes, origin health at bdbd0c9d6448d6d93496512530080d0afc9fedc9, required edge headers verified; evidence current through 2026-12-16T02:14:02.536Z. Launch remains HOLD; independent gates are not collapsed.",
+  "currentFocus": "Release truth is receipt-derived: 9 production routes, origin health at 0fd87b643d9ee8d9ddd60a933e9d48c832293857, required edge headers verified; evidence current through 2026-12-16T04:09:19.560Z. Launch remains HOLD; independent gates are not collapsed.",
   "nextMilestone": "Prove delivered on-domain email and reply identity; record founder approval bound to the candidate; reconcile authoritative lifecycle state before any launch flip.",
   "blockers": [
     "Launch HOLD — email-delivery-unverified, founder-approval-unverified, lifecycle-authority-unverified."
@@ -22,12 +22,12 @@
     "protocol": "oidc-authorization-code-s256-pkce",
     "migrationPosture": "passport-v1-artifacts-removed; relying-party registration and end-to-end verification still required"
   },
-  "truthAuditStatus": "Football histories use persistent player identities. Updates that reflect league records are labeled separately from fictional club notes. Club notes have no rating or eligibility effect. Skill training checks ownership at offseason progression and preserves the rating and potential ceilings. Recorded workouts are the only workout figures exposed on scoutable profiles. The exact staged homepage passed its local lab gate with median Largest Contentful Paint of 456 ms on desktop and 416 ms on mobile. Field performance remains unmeasured.",
+  "truthAuditStatus": "The model uses 6,951 observations across all 50 U.S. states and Washington, D.C., and 228 in the other supported countries and territories. Supported jurisdictions without matched localities use a verified geographic fallback. The draw does not contribute to the football simulation or save size. The staged homepage passed the local lab gate with median Largest Contentful Paint of 440 ms on desktop and 432 ms on mobile. Field performance is unmeasured.",
   "truthAuditLastRun": "2026-12-14",
   "ignisScore": 41796,
   "ignisGrade": "FORGE",
   "ignisLastComputed": "2026-12-12",
-  "testSuiteStatus": "Exact CI 49431348044 passed 11 required jobs. Pages 49431757971 passed the 339-case responsive matrix.",
+  "testSuiteStatus": "Exact CI 49449521266 passed 11 required jobs. Pages 49449776170 passed 339 responsive checks.",
   "testsPassing": null,
   "testsTotal": null,
   "session8Summary": {
@@ -194,7 +194,7 @@
   "runtimeUrl": "https://playfranchisearchitect.com/",
   "entropyScore": 0.177,
   "entropyLastComputed": "2026-12-12",
-  "lastSessionSummary": "Player profiles now show stable fictional high-school and college paths, career totals and position records from the current league, and identifiable workout, recovery, offseason and occasional club updates. A club can use the existing offseason program slot for one eligible skill. The Team room shows position strengths and offers an All Positions depth chart with every roster player in one view. Pages bdbd0c9d passed all 11 required CI jobs, 339 responsive checks and 14 provenance checks on each origin. The Community API reported schema 5 ready on 2c9f8ded.",
+  "lastSessionSummary": "The dossier Personal File now shows a seeded birthplace locality, region when available, and country for fictional players whose careers have a birth country. It keeps football upbringing separate and derives the location when the profile is opened. Pages 0fd87b64 passed 11 exact CI jobs, 339 responsive checks, and 14 provenance checks on both origins. Both themes at desktop and phone widths showed the same seeded locations. A career saved on the previous release showed the same birthplace after upgrading again. The Community API remained ready on schema 5.",
   "testingSurfaces": [
     {
       "type": "local",
@@ -252,7 +252,7 @@
   "backendDeployment": {
     "sourceRevision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
     "verified": true,
-    "verifiedAt": "2026-12-15T02:13:56.076Z",
+    "verifiedAt": "2026-12-15T04:09:11.239Z",
     "schemaVersion": 5,
     "health": "reports/s145-backend-health.json",
     "workflowRun": 49277127118
@@ -261,16 +261,16 @@
     "schemaVersion": "1.1",
     "kind": "structured-release-evidence",
     "source": "scripts/launch-evidence-report.mjs",
-    "receiptSha256": "47649484674d09f5d3d54be5d5720c1fbb9793ce8ac96dbda28eb7339200f8c1",
-    "checkedAt": "2026-12-15T02:14:02.536Z",
+    "receiptSha256": "40fd095cbdb0b9ff3d6510a9be16ec8ad5e326aed98e1dc8f2d6c60d2e7524d0",
+    "checkedAt": "2026-12-15T04:09:19.560Z",
     "evidenceWindow": {
-      "observedAt": "2026-12-15T02:14:02.536Z",
+      "observedAt": "2026-12-15T04:09:19.560Z",
       "maxAgeMs": 86400000,
-      "expiresAt": "2026-12-16T02:14:02.536Z",
+      "expiresAt": "2026-12-16T04:09:19.560Z",
       "statusAtIssue": "current"
     },
     "runtimeUrl": "https://playfranchisearchitect.com",
-    "deployedRevision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
+    "deployedRevision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
     "routes": {
       "verified": true,
       "checked": 9
@@ -291,7 +291,7 @@
     },
     "exactRevision": {
       "verified": true,
-      "expected": "bdbd0c9d6448d6d93496512530080d0afc9fedc9"
+      "expected": "0fd87b643d9ee8d9ddd60a933e9d48c832293857"
     },
     "independentStaging": {
       "verified": true
@@ -312,91 +312,91 @@
   },
   "stagingAuthority": {
     "schemaVersion": "1.0",
-    "receiptSha256": "ea4c587e33118567ee83d8d740b3eb88fd6b028673beb786256ed47de543e90e",
-    "sourceRevision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
+    "receiptSha256": "2a6b052b41ce147b9c17a9631bceab7a315031b33313f37d91a7aebfd149d2ab",
+    "sourceRevision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
     "artifactFingerprint": {
       "algorithm": "sha256",
-      "digest": "347680e7822d84849de72fe7bbbd378d6d900bec2278f3715a797f6e4b6e59de",
-      "files": 497,
+      "digest": "5941a6ae156c51f0a8ab252103cd67e0029e4aaa536672cc30a1a5cef60f5845",
+      "files": 499,
       "exclusions": [
         "_health",
         "deploy-manifest.json",
         "edge-policy-receipt.json"
       ]
     },
-    "deploymentId": "d3ebd0ce-75cc-4604-8073-01d4f6a8e0ef",
+    "deploymentId": "f1b64fa4-e845-4d50-a38e-1774747d75a8",
     "stableUrl": "https://staging.playfranchisearchitect.com",
     "domainStatus": "active",
     "provenance": {
       "status": "verified",
       "checksPassed": 14,
       "checksTotal": 14,
-      "checkedAt": "2026-12-15T00:42:56.461Z"
+      "checkedAt": "2026-12-15T02:47:37.097Z"
     },
     "rollback": {
-      "previousDeploymentId": "4bf022a9-9dfb-4679-913c-037bde153900",
+      "previousDeploymentId": "d3ebd0ce-75cc-4604-8073-01d4f6a8e0ef",
       "available": true
     },
     "verified": true,
-    "observedAt": "2026-12-15T00:42:56.462Z"
+    "observedAt": "2026-12-15T02:47:37.097Z"
   },
-  "lastCloseoutAt": "2026-12-15T02:13:56.076Z",
+  "lastCloseoutAt": "2026-12-15T04:09:11.239Z",
   "performanceAuthority": {
     "schemaVersion": "1.0",
-    "sourceRevision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
-    "artifactDigest": "347680e7822d84849de72fe7bbbd378d6d900bec2278f3715a797f6e4b6e59de",
+    "sourceRevision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
+    "artifactDigest": "5941a6ae156c51f0a8ab252103cd67e0029e4aaa536672cc30a1a5cef60f5845",
     "origin": "https://staging.playfranchisearchitect.com",
     "route": "/",
     "verified": true,
-    "observedAt": "2026-12-15T00:47:42.387Z",
-    "receipt": "reports/s145-player-life-release.json",
-    "receiptSha256": "4fece90ca4fa9fdb3c500db86297caa9575ba2f6e42e240556ec94ffe3415dcc",
+    "observedAt": "2026-12-15T02:52:18.870Z",
+    "receipt": "reports/s145-player-birthplace-release.json",
+    "receiptSha256": "188db77df076552e6744eed0b4d577da59eb65737ef87e6804f35e662940314b",
     "profiles": [
       {
         "name": "desktop",
         "runs": 7,
-        "lcpMs": 456,
+        "lcpMs": 440,
         "inpMs": 24,
-        "cls": 0.0122
+        "cls": 0.0011
       },
       {
         "name": "mobile",
         "runs": 7,
-        "lcpMs": 416,
-        "inpMs": 24,
+        "lcpMs": 432,
+        "inpMs": 16,
         "cls": 0.0483
       }
     ],
-    "note": "The exact staged homepage passed its local lab gate with median Largest Contentful Paint of 456 ms on desktop and 416 ms on mobile. Field performance remains unmeasured."
+    "note": "The staged homepage passed the local lab gate with median Largest Contentful Paint of 440 ms on desktop and 432 ms on mobile. Field performance is unmeasured."
   },
   "releaseAuthority": {
     "schemaVersion": "1.0",
     "kind": "unified-release-authority",
-    "observedAt": "2026-12-15T02:15:03.993Z",
+    "observedAt": "2026-12-15T04:10:12.210Z",
     "status": "verified",
-    "sourceRevision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
-    "publicationRevision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
+    "sourceRevision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
+    "publicationRevision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
     "publicationDelta": null,
     "artifactFingerprint": {
       "algorithm": "sha256",
-      "digest": "347680e7822d84849de72fe7bbbd378d6d900bec2278f3715a797f6e4b6e59de"
+      "digest": "5941a6ae156c51f0a8ab252103cd67e0029e4aaa536672cc30a1a5cef60f5845"
     },
     "identities": {
       "staging": {
-        "sourceRevision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
-        "artifactDigest": "347680e7822d84849de72fe7bbbd378d6d900bec2278f3715a797f6e4b6e59de"
+        "sourceRevision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
+        "artifactDigest": "5941a6ae156c51f0a8ab252103cd67e0029e4aaa536672cc30a1a5cef60f5845"
       },
       "production": {
-        "sourceRevision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
-        "artifactDigest": "347680e7822d84849de72fe7bbbd378d6d900bec2278f3715a797f6e4b6e59de"
+        "sourceRevision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
+        "artifactDigest": "5941a6ae156c51f0a8ab252103cd67e0029e4aaa536672cc30a1a5cef60f5845"
       },
       "visual": {
-        "sourceRevision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
-        "artifactDigest": "347680e7822d84849de72fe7bbbd378d6d900bec2278f3715a797f6e4b6e59de"
+        "sourceRevision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
+        "artifactDigest": "5941a6ae156c51f0a8ab252103cd67e0029e4aaa536672cc30a1a5cef60f5845"
       },
       "performance": {
-        "sourceRevision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
-        "artifactDigest": "347680e7822d84849de72fe7bbbd378d6d900bec2278f3715a797f6e4b6e59de"
+        "sourceRevision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
+        "artifactDigest": "5941a6ae156c51f0a8ab252103cd67e0029e4aaa536672cc30a1a5cef60f5845"
       }
     },
     "checks": [
@@ -438,16 +438,16 @@
     ],
     "backendAuthority": {
       "sourceRevision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
-      "verifiedAt": "2026-12-15T02:13:56.076Z",
+      "verifiedAt": "2026-12-15T04:09:11.239Z",
       "note": "Backend runtime is independently attested and is not collapsed into the static artifact identity."
     },
     "receipts": {
-      "stagingSha256": "a6756a2773cf7d104d249d94a927a72655caa904890596d48533ff6e7f78a29c",
-      "productionSha256": "8ea09ae97cae1717b516de8e55bbb4d88d5ea1b3a11ca31159f978f27dc5e29c",
-      "visualSha256": "c2686e85fce39f5fdbd959996fae7c879f8f0c82706247183a69b4f8b71cc92a",
-      "performanceSha256": "69d2835a63b30da2b9fbb1da6628eaf726cb07327e9aab1c706fab915ab6bbfc"
+      "stagingSha256": "535c7ddddf97cad3f1ff74205aea66dfd484ee8c6b7401e628fc8826f3894788",
+      "productionSha256": "ec30e917c9a1b6315a53180a249b7cbcd94e050a3118c80f68afc58d7f915c22",
+      "visualSha256": "f959e30f358e6c204d5100d58ccd8d721ea8a6d449c69f1fecc288156a88237b",
+      "performanceSha256": "bb83672fab67fafa23107c410a1d59b3a67e83cf82f0c90ed7f13cb14caac760"
     },
-    "receiptSha256": "ce3bfc1978fc0f1460307d4caefda4e6e6a0f30a84939d4d646104131eccc086"
+    "receiptSha256": "87d8a7faa780b9131374c195ef728933131f83fb82e81f4c4025aafd746737b4"
   },
   "launchReady": false,
   "sil": {
@@ -479,9 +479,9 @@
   "sessionState": {
     "version": 1,
     "durableSession": 145,
-    "currentFocus": "Release truth is receipt-derived: 9 production routes, origin health at bdbd0c9d6448d6d93496512530080d0afc9fedc9, required edge headers verified; evidence current through 2026-12-16T02:14:02.536Z. Launch remains HOLD; independent gates are not collapsed.",
+    "currentFocus": "Release truth is receipt-derived: 9 production routes, origin health at 0fd87b643d9ee8d9ddd60a933e9d48c832293857, required edge headers verified; evidence current through 2026-12-16T04:09:19.560Z. Launch remains HOLD; independent gates are not collapsed.",
     "nextMilestone": "Prove delivered on-domain email and reply identity; record founder approval bound to the candidate; reconcile authoritative lifecycle state before any launch flip.",
-    "lastSessionSummary": "Player profiles now show stable fictional high-school and college paths, career totals and position records from the current league, and identifiable workout, recovery, offseason and occasional club updates. A club can use the existing offseason program slot for one eligible skill. The Team room shows position strengths and offers an All Positions depth chart with every roster player in one view. Pages bdbd0c9d passed all 11 required CI jobs, 339 responsive checks and 14 provenance checks on each origin. The Community API reported schema 5 ready on 2c9f8ded."
+    "lastSessionSummary": "The dossier Personal File now shows a seeded birthplace locality, region when available, and country for fictional players whose careers have a birth country. It keeps football upbringing separate and derives the location when the profile is opened. Pages 0fd87b64 passed 11 exact CI jobs, 339 responsive checks, and 14 provenance checks on both origins. Both themes at desktop and phone widths showed the same seeded locations. A career saved on the previous release showed the same birthplace after upgrading again. The Community API remained ready on schema 5."
   },
   "partialCloseout": {
     "session": 117,

@@ -1,23 +1,21 @@
 {
   "schemaVersion": 1,
-  "capturedAt": "2026-12-15T02:14:58.223Z",
-  "sourceRevision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
+  "capturedAt": "2026-12-15T04:10:07.530Z",
+  "sourceRevision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
   "artifactFingerprint": {
     "algorithm": "sha256",
-    "digest": "347680e7822d84849de72fe7bbbd378d6d900bec2278f3715a797f6e4b6e59de"
+    "digest": "5941a6ae156c51f0a8ab252103cd67e0029e4aaa536672cc30a1a5cef60f5845"
   },
   "baseline": {
-    "sourceRevision": "f0303fd7dd586e7e7acf87742b4a6bfd6a7df0f3",
+    "sourceRevision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
     "artifactFingerprint": {
       "algorithm": "sha256",
-      "digest": "9ae960194b6c32d4cb8650ac13f23543a18aab92c798a42b241f95050a5d8d29"
+      "digest": "347680e7822d84849de72fe7bbbd378d6d900bec2278f3715a797f6e4b6e59de"
     }
   },
   "scope": [
-    "Roster and position strengths",
-    "Depth chart groups",
-    "Player position ratings",
-    "Player football background"
+    "Personal File (United States)",
+    "Personal File (Germany)"
   ],
   "themes": [
     "dark",
@@ -26,419 +24,211 @@
   "captures": [
     {
       "phase": "before",
-      "file": "s145-player-life-before-roster-and-position-strengths-1440-dark.png",
-      "page": "Roster and position strengths",
-      "theme": "dark",
+      "page": "Personal File (United States)",
+      "file": "s145-birthplace-before-us-1440-dark.png",
       "viewport": {
         "width": 1440,
         "height": 950
       },
-      "sourceRevision": "f0303fd7dd586e7e7acf87742b4a6bfd6a7df0f3",
-      "artifactDigest": "9ae960194b6c32d4cb8650ac13f23543a18aab92c798a42b241f95050a5d8d29",
-      "sha256": "5458f94a9ecb9b84545ee8f471a39ccb5f49f85288d7455224cad0824d1790e5"
+      "theme": "dark",
+      "sha256": "a3fd029bed77516353ea908a8d8dea6df63fabc051b196efe1046bb36cb12aa6",
+      "sourceRevision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
+      "artifactDigest": "347680e7822d84849de72fe7bbbd378d6d900bec2278f3715a797f6e4b6e59de"
     },
     {
       "phase": "before",
-      "file": "s145-player-life-before-roster-and-position-strengths-1440-light.png",
-      "page": "Roster and position strengths",
-      "theme": "light",
+      "page": "Personal File (United States)",
+      "file": "s145-birthplace-before-us-1440-light.png",
       "viewport": {
         "width": 1440,
         "height": 950
       },
-      "sourceRevision": "f0303fd7dd586e7e7acf87742b4a6bfd6a7df0f3",
-      "artifactDigest": "9ae960194b6c32d4cb8650ac13f23543a18aab92c798a42b241f95050a5d8d29",
-      "sha256": "c0a555aa3623d687be7e5089c365d6ca759901faad5bc649744d244ec4a447ea"
+      "theme": "light",
+      "sha256": "28cea1377e1da591e37bbfb1c1585396208ec9b54a766bfe7f13e4986b1e3910",
+      "sourceRevision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
+      "artifactDigest": "347680e7822d84849de72fe7bbbd378d6d900bec2278f3715a797f6e4b6e59de"
     },
     {
       "phase": "before",
-      "file": "s145-player-life-before-depth-chart-groups-1440-dark.png",
-      "page": "Depth chart groups",
-      "theme": "dark",
+      "page": "Personal File (Germany)",
+      "file": "s145-birthplace-before-international-1440-dark.png",
       "viewport": {
         "width": 1440,
         "height": 950
       },
-      "sourceRevision": "f0303fd7dd586e7e7acf87742b4a6bfd6a7df0f3",
-      "artifactDigest": "9ae960194b6c32d4cb8650ac13f23543a18aab92c798a42b241f95050a5d8d29",
-      "sha256": "33cc9b75c03d313a2354c3db90a4d68616d9a67a5d8a0e3d42cfe2553168dc42"
+      "theme": "dark",
+      "sha256": "578f2b90d053b42bc1139c9e318fcb22652f7a78caba9ea8dd3d84d2bd5f0ef8",
+      "sourceRevision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
+      "artifactDigest": "347680e7822d84849de72fe7bbbd378d6d900bec2278f3715a797f6e4b6e59de"
     },
     {
       "phase": "before",
-      "file": "s145-player-life-before-depth-chart-groups-1440-light.png",
-      "page": "Depth chart groups",
-      "theme": "light",
+      "page": "Personal File (Germany)",
+      "file": "s145-birthplace-before-international-1440-light.png",
       "viewport": {
         "width": 1440,
         "height": 950
       },
-      "sourceRevision": "f0303fd7dd586e7e7acf87742b4a6bfd6a7df0f3",
-      "artifactDigest": "9ae960194b6c32d4cb8650ac13f23543a18aab92c798a42b241f95050a5d8d29",
-      "sha256": "5abc7b2f49451818ed965e7ecb19cd6e56056f9c64efb30990c2c4e85378e71c"
+      "theme": "light",
+      "sha256": "106d5320a1f0467034a8d9a8d66f3b5289f65c551eae60aff3d45a6555f5df07",
+      "sourceRevision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
+      "artifactDigest": "347680e7822d84849de72fe7bbbd378d6d900bec2278f3715a797f6e4b6e59de"
     },
     {
       "phase": "before",
-      "file": "s145-player-life-before-player-position-ratings-1440-dark.png",
-      "page": "Player position ratings",
-      "theme": "dark",
+      "page": "Personal File (United States)",
+      "file": "s145-birthplace-before-us-390-dark.png",
       "viewport": {
-        "width": 1440,
-        "height": 950
+        "width": 390,
+        "height": 844
       },
-      "sourceRevision": "f0303fd7dd586e7e7acf87742b4a6bfd6a7df0f3",
-      "artifactDigest": "9ae960194b6c32d4cb8650ac13f23543a18aab92c798a42b241f95050a5d8d29",
-      "sha256": "89a1d21151d4528d133557f7942380e07aef7a096ffabe6739234a14b2d95bb0"
+      "theme": "dark",
+      "sha256": "880b1f140020cf04d2f30e9d42b682e209edecb71fab7970a66f145c7d21eca9",
+      "sourceRevision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
+      "artifactDigest": "347680e7822d84849de72fe7bbbd378d6d900bec2278f3715a797f6e4b6e59de"
     },
     {
       "phase": "before",
-      "file": "s145-player-life-before-player-position-ratings-1440-light.png",
-      "page": "Player position ratings",
-      "theme": "light",
+      "page": "Personal File (United States)",
+      "file": "s145-birthplace-before-us-390-light.png",
       "viewport": {
-        "width": 1440,
-        "height": 950
+        "width": 390,
+        "height": 844
       },
-      "sourceRevision": "f0303fd7dd586e7e7acf87742b4a6bfd6a7df0f3",
-      "artifactDigest": "9ae960194b6c32d4cb8650ac13f23543a18aab92c798a42b241f95050a5d8d29",
-      "sha256": "0b323146d1a3a23deb032918f4760561878d245e07b955671f66ae342e746c43"
+      "theme": "light",
+      "sha256": "2f6875081da45a873f1841cc039b45590f465a7452477c091c4fa444f81bf65a",
+      "sourceRevision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
+      "artifactDigest": "347680e7822d84849de72fe7bbbd378d6d900bec2278f3715a797f6e4b6e59de"
     },
     {
       "phase": "before",
-      "file": "s145-player-life-before-player-football-background-1440-dark.png",
-      "page": "Player football background",
-      "theme": "dark",
+      "page": "Personal File (Germany)",
+      "file": "s145-birthplace-before-international-390-dark.png",
       "viewport": {
-        "width": 1440,
-        "height": 950
+        "width": 390,
+        "height": 844
       },
-      "sourceRevision": "f0303fd7dd586e7e7acf87742b4a6bfd6a7df0f3",
-      "artifactDigest": "9ae960194b6c32d4cb8650ac13f23543a18aab92c798a42b241f95050a5d8d29",
-      "sha256": "46cdf1ed3677c58e15d51d79cce50c4514da8ef7f7284355280e7a3a97d57bde"
+      "theme": "dark",
+      "sha256": "a9bff02f099ad7b5261daec780c53b7fd62ad1ad9320cf1f5131558dfff65a80",
+      "sourceRevision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
+      "artifactDigest": "347680e7822d84849de72fe7bbbd378d6d900bec2278f3715a797f6e4b6e59de"
     },
     {
       "phase": "before",
-      "file": "s145-player-life-before-player-football-background-1440-light.png",
-      "page": "Player football background",
+      "page": "Personal File (Germany)",
+      "file": "s145-birthplace-before-international-390-light.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
       "theme": "light",
+      "sha256": "d099e1067b7320ba657d91606f31bfd9b10e453cf490f4d496cc40a0cacebbd6",
+      "sourceRevision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
+      "artifactDigest": "347680e7822d84849de72fe7bbbd378d6d900bec2278f3715a797f6e4b6e59de"
+    },
+    {
+      "phase": "after",
+      "page": "Personal File (United States)",
+      "file": "s145-birthplace-after-us-1440-dark.png",
       "viewport": {
         "width": 1440,
         "height": 950
       },
-      "sourceRevision": "f0303fd7dd586e7e7acf87742b4a6bfd6a7df0f3",
-      "artifactDigest": "9ae960194b6c32d4cb8650ac13f23543a18aab92c798a42b241f95050a5d8d29",
-      "sha256": "f69b4f77cc6fb0d320c716f9ee75b311affad15ac54ca308e888f82d91a43060"
-    },
-    {
-      "phase": "before",
-      "file": "s145-player-life-before-roster-and-position-strengths-390-dark.png",
-      "page": "Roster and position strengths",
       "theme": "dark",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "sourceRevision": "f0303fd7dd586e7e7acf87742b4a6bfd6a7df0f3",
-      "artifactDigest": "9ae960194b6c32d4cb8650ac13f23543a18aab92c798a42b241f95050a5d8d29",
-      "sha256": "5beded273a4cfac4539543972c2fdd402191874ef16195d82953d49a523393ae"
-    },
-    {
-      "phase": "before",
-      "file": "s145-player-life-before-roster-and-position-strengths-390-light.png",
-      "page": "Roster and position strengths",
-      "theme": "light",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "sourceRevision": "f0303fd7dd586e7e7acf87742b4a6bfd6a7df0f3",
-      "artifactDigest": "9ae960194b6c32d4cb8650ac13f23543a18aab92c798a42b241f95050a5d8d29",
-      "sha256": "8469807adeae5be3cc755d679a2b2a88f92f23000ebb05b1f13354b1a99fe974"
-    },
-    {
-      "phase": "before",
-      "file": "s145-player-life-before-depth-chart-groups-390-dark.png",
-      "page": "Depth chart groups",
-      "theme": "dark",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "sourceRevision": "f0303fd7dd586e7e7acf87742b4a6bfd6a7df0f3",
-      "artifactDigest": "9ae960194b6c32d4cb8650ac13f23543a18aab92c798a42b241f95050a5d8d29",
-      "sha256": "ada2a92ec5e778f5ecc4ed20501b7180fdb1707c119d1fa58e5587763d9c536e"
-    },
-    {
-      "phase": "before",
-      "file": "s145-player-life-before-depth-chart-groups-390-light.png",
-      "page": "Depth chart groups",
-      "theme": "light",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "sourceRevision": "f0303fd7dd586e7e7acf87742b4a6bfd6a7df0f3",
-      "artifactDigest": "9ae960194b6c32d4cb8650ac13f23543a18aab92c798a42b241f95050a5d8d29",
-      "sha256": "98972733a86c36a3e0295b12f9f9b7c60b740a23a6b9f642a5c88981de17b668"
-    },
-    {
-      "phase": "before",
-      "file": "s145-player-life-before-player-position-ratings-390-dark.png",
-      "page": "Player position ratings",
-      "theme": "dark",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "sourceRevision": "f0303fd7dd586e7e7acf87742b4a6bfd6a7df0f3",
-      "artifactDigest": "9ae960194b6c32d4cb8650ac13f23543a18aab92c798a42b241f95050a5d8d29",
-      "sha256": "c6d18ad2f47d2d142e614f9a20f2c3fbd16937c4ce898f6ad4c885f721965fab"
-    },
-    {
-      "phase": "before",
-      "file": "s145-player-life-before-player-position-ratings-390-light.png",
-      "page": "Player position ratings",
-      "theme": "light",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "sourceRevision": "f0303fd7dd586e7e7acf87742b4a6bfd6a7df0f3",
-      "artifactDigest": "9ae960194b6c32d4cb8650ac13f23543a18aab92c798a42b241f95050a5d8d29",
-      "sha256": "2e0e371c953185d77676ab25fe07dfc2f7a9c08b950cf57a7783a6f90ae6cbc5"
-    },
-    {
-      "phase": "before",
-      "file": "s145-player-life-before-player-football-background-390-dark.png",
-      "page": "Player football background",
-      "theme": "dark",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "sourceRevision": "f0303fd7dd586e7e7acf87742b4a6bfd6a7df0f3",
-      "artifactDigest": "9ae960194b6c32d4cb8650ac13f23543a18aab92c798a42b241f95050a5d8d29",
-      "sha256": "0f142e2e29f48901cc81e09df1fbf06d83499db922567ae0fefac5530697bdef"
-    },
-    {
-      "phase": "before",
-      "file": "s145-player-life-before-player-football-background-390-light.png",
-      "page": "Player football background",
-      "theme": "light",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "sourceRevision": "f0303fd7dd586e7e7acf87742b4a6bfd6a7df0f3",
-      "artifactDigest": "9ae960194b6c32d4cb8650ac13f23543a18aab92c798a42b241f95050a5d8d29",
-      "sha256": "72c548ef5713a2321eab2779415a4b471ceae6bd9a870a0771f35eeb5eeeb1f1"
+      "sha256": "9ca23649b51fa5b3726e81899d5626b31d98de5750b574e7efe22fe809d8d015",
+      "sourceRevision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
+      "artifactDigest": "5941a6ae156c51f0a8ab252103cd67e0029e4aaa536672cc30a1a5cef60f5845"
     },
     {
       "phase": "after",
-      "file": "s145-player-life-after-roster-and-position-strengths-1440-dark.png",
-      "page": "Roster and position strengths",
-      "theme": "dark",
+      "page": "Personal File (United States)",
+      "file": "s145-birthplace-after-us-1440-light.png",
       "viewport": {
         "width": 1440,
         "height": 950
       },
-      "sourceRevision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
-      "artifactDigest": "347680e7822d84849de72fe7bbbd378d6d900bec2278f3715a797f6e4b6e59de",
-      "sha256": "5cbbecf32902cadd6b0aafd2928217f1d000587aa3b300bf5d58c71377a01198"
+      "theme": "light",
+      "sha256": "bc6c60f279d37e312c0f9b522d0cb62f24c17b6203ee0a9398b6b6b9a101025c",
+      "sourceRevision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
+      "artifactDigest": "5941a6ae156c51f0a8ab252103cd67e0029e4aaa536672cc30a1a5cef60f5845"
     },
     {
       "phase": "after",
-      "file": "s145-player-life-after-roster-and-position-strengths-1440-light.png",
-      "page": "Roster and position strengths",
-      "theme": "light",
+      "page": "Personal File (Germany)",
+      "file": "s145-birthplace-after-international-1440-dark.png",
       "viewport": {
         "width": 1440,
         "height": 950
       },
-      "sourceRevision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
-      "artifactDigest": "347680e7822d84849de72fe7bbbd378d6d900bec2278f3715a797f6e4b6e59de",
-      "sha256": "6ab8b19d107732f54b5fb5426e00f52d228c0c7ad654fcd1f94446e8e3d08d44"
+      "theme": "dark",
+      "sha256": "e32aca57def59ed9eb167238dee63e89cf2348f34d466b20bd376809cd247742",
+      "sourceRevision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
+      "artifactDigest": "5941a6ae156c51f0a8ab252103cd67e0029e4aaa536672cc30a1a5cef60f5845"
     },
     {
       "phase": "after",
-      "file": "s145-player-life-after-depth-chart-groups-1440-dark.png",
-      "page": "Depth chart groups",
-      "theme": "dark",
+      "page": "Personal File (Germany)",
+      "file": "s145-birthplace-after-international-1440-light.png",
       "viewport": {
         "width": 1440,
         "height": 950
       },
-      "sourceRevision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
-      "artifactDigest": "347680e7822d84849de72fe7bbbd378d6d900bec2278f3715a797f6e4b6e59de",
-      "sha256": "f6ac910b982f0c47d537bdf4e93da0ef9086aff8a3777f7686dd713df8d7d685"
-    },
-    {
-      "phase": "after",
-      "file": "s145-player-life-after-depth-chart-groups-1440-light.png",
-      "page": "Depth chart groups",
       "theme": "light",
-      "viewport": {
-        "width": 1440,
-        "height": 950
-      },
-      "sourceRevision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
-      "artifactDigest": "347680e7822d84849de72fe7bbbd378d6d900bec2278f3715a797f6e4b6e59de",
-      "sha256": "accac7a2c15207423a2df0064aa3c1d88c2184a04aa135295a81f3f1499320f3"
+      "sha256": "fb6ea840e53e6fbf165c2ccb13d33a897f3a0f4d0b46cd88583a2f5ece43ffe2",
+      "sourceRevision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
+      "artifactDigest": "5941a6ae156c51f0a8ab252103cd67e0029e4aaa536672cc30a1a5cef60f5845"
     },
     {
       "phase": "after",
-      "file": "s145-player-life-after-player-position-ratings-1440-dark.png",
-      "page": "Player position ratings",
+      "page": "Personal File (United States)",
+      "file": "s145-birthplace-after-us-390-dark.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
       "theme": "dark",
-      "viewport": {
-        "width": 1440,
-        "height": 950
-      },
-      "sourceRevision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
-      "artifactDigest": "347680e7822d84849de72fe7bbbd378d6d900bec2278f3715a797f6e4b6e59de",
-      "sha256": "eb25b6bcfc2bf47d2da25a2a74d3499f01b353f5af23153a080fad761ec20729"
+      "sha256": "c5ec3671b8e009f03eae17a79dcceebae1c47497af9adab93c5d03002969d86d",
+      "sourceRevision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
+      "artifactDigest": "5941a6ae156c51f0a8ab252103cd67e0029e4aaa536672cc30a1a5cef60f5845"
     },
     {
       "phase": "after",
-      "file": "s145-player-life-after-player-position-ratings-1440-light.png",
-      "page": "Player position ratings",
+      "page": "Personal File (United States)",
+      "file": "s145-birthplace-after-us-390-light.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
       "theme": "light",
-      "viewport": {
-        "width": 1440,
-        "height": 950
-      },
-      "sourceRevision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
-      "artifactDigest": "347680e7822d84849de72fe7bbbd378d6d900bec2278f3715a797f6e4b6e59de",
-      "sha256": "f0590ab8132c10dd0e067d36c6211b8593ce767902b5a1b8de652f08126c3b32"
+      "sha256": "3faf19f2ee6558107a0968902367193dd9dc70ed21d8e60db227a5e8ad90a23e",
+      "sourceRevision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
+      "artifactDigest": "5941a6ae156c51f0a8ab252103cd67e0029e4aaa536672cc30a1a5cef60f5845"
     },
     {
       "phase": "after",
-      "file": "s145-player-life-after-player-football-background-1440-dark.png",
-      "page": "Player football background",
+      "page": "Personal File (Germany)",
+      "file": "s145-birthplace-after-international-390-dark.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
       "theme": "dark",
-      "viewport": {
-        "width": 1440,
-        "height": 950
-      },
-      "sourceRevision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
-      "artifactDigest": "347680e7822d84849de72fe7bbbd378d6d900bec2278f3715a797f6e4b6e59de",
-      "sha256": "6d996dda5fd062cb7fdd0d607b0c3259bcd9b81166fd30f10e9d059f91dda3ed"
+      "sha256": "8ec84c1c000c60f6ccd394429c93aa3f5be4dbc426eb4b55f0225029d3fbe37b",
+      "sourceRevision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
+      "artifactDigest": "5941a6ae156c51f0a8ab252103cd67e0029e4aaa536672cc30a1a5cef60f5845"
     },
     {
       "phase": "after",
-      "file": "s145-player-life-after-player-football-background-1440-light.png",
-      "page": "Player football background",
+      "page": "Personal File (Germany)",
+      "file": "s145-birthplace-after-international-390-light.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
       "theme": "light",
-      "viewport": {
-        "width": 1440,
-        "height": 950
-      },
-      "sourceRevision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
-      "artifactDigest": "347680e7822d84849de72fe7bbbd378d6d900bec2278f3715a797f6e4b6e59de",
-      "sha256": "7194209464ae1b95c78df5f52455d762dd020cb31116567b9764cc3cbc4feffc"
-    },
-    {
-      "phase": "after",
-      "file": "s145-player-life-after-roster-and-position-strengths-390-dark.png",
-      "page": "Roster and position strengths",
-      "theme": "dark",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "sourceRevision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
-      "artifactDigest": "347680e7822d84849de72fe7bbbd378d6d900bec2278f3715a797f6e4b6e59de",
-      "sha256": "787c33195629d10085061282d19fb911cc73409ba8a2acadcdfa6adba7d8ae92"
-    },
-    {
-      "phase": "after",
-      "file": "s145-player-life-after-roster-and-position-strengths-390-light.png",
-      "page": "Roster and position strengths",
-      "theme": "light",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "sourceRevision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
-      "artifactDigest": "347680e7822d84849de72fe7bbbd378d6d900bec2278f3715a797f6e4b6e59de",
-      "sha256": "bb657d8c75b23584266435ba7320f7750bf69cc8c0fe17173793b4204b75dae7"
-    },
-    {
-      "phase": "after",
-      "file": "s145-player-life-after-depth-chart-groups-390-dark.png",
-      "page": "Depth chart groups",
-      "theme": "dark",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "sourceRevision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
-      "artifactDigest": "347680e7822d84849de72fe7bbbd378d6d900bec2278f3715a797f6e4b6e59de",
-      "sha256": "7216fa690730a7dd299486206aca4e59974b0a9481252233a26b7c0e83848a18"
-    },
-    {
-      "phase": "after",
-      "file": "s145-player-life-after-depth-chart-groups-390-light.png",
-      "page": "Depth chart groups",
-      "theme": "light",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "sourceRevision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
-      "artifactDigest": "347680e7822d84849de72fe7bbbd378d6d900bec2278f3715a797f6e4b6e59de",
-      "sha256": "b2ae6e9a0b8a4ad4440c7da7d5de1e29a88c2df1b44dbdc6a35a8c96138a3a9d"
-    },
-    {
-      "phase": "after",
-      "file": "s145-player-life-after-player-position-ratings-390-dark.png",
-      "page": "Player position ratings",
-      "theme": "dark",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "sourceRevision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
-      "artifactDigest": "347680e7822d84849de72fe7bbbd378d6d900bec2278f3715a797f6e4b6e59de",
-      "sha256": "23034c45f2f03a8a284864becbda8763d329312e1070adde4755e3c631cb1967"
-    },
-    {
-      "phase": "after",
-      "file": "s145-player-life-after-player-position-ratings-390-light.png",
-      "page": "Player position ratings",
-      "theme": "light",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "sourceRevision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
-      "artifactDigest": "347680e7822d84849de72fe7bbbd378d6d900bec2278f3715a797f6e4b6e59de",
-      "sha256": "542d0939f2f89dc1afc6cf54ab2b48dcaa80f850346664464f6f35c737683f9a"
-    },
-    {
-      "phase": "after",
-      "file": "s145-player-life-after-player-football-background-390-dark.png",
-      "page": "Player football background",
-      "theme": "dark",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "sourceRevision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
-      "artifactDigest": "347680e7822d84849de72fe7bbbd378d6d900bec2278f3715a797f6e4b6e59de",
-      "sha256": "f7d210693773df4654445b48157920e2119b5fd1a8a58d8a427c3624892c92d6"
-    },
-    {
-      "phase": "after",
-      "file": "s145-player-life-after-player-football-background-390-light.png",
-      "page": "Player football background",
-      "theme": "light",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "sourceRevision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
-      "artifactDigest": "347680e7822d84849de72fe7bbbd378d6d900bec2278f3715a797f6e4b6e59de",
-      "sha256": "2580af5d56446dd563da611ae642a3e51d9467a3137211d45b4c5e9eb597cd7f"
+      "sha256": "7e8ca39898e212eb8c36e8bf07879d426cd5fd71377e29a1468a3baae784d80f",
+      "sourceRevision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
+      "artifactDigest": "5941a6ae156c51f0a8ab252103cd67e0029e4aaa536672cc30a1a5cef60f5845"
     }
   ],
   "inspection": {
@@ -446,11 +236,11 @@
     "reviewer": "S145 session agent",
     "blockingDefectsOpen": 0,
     "findings": [
-      "The same 69-player roster appears in 10 All Positions groups at both widths and in both themes.",
-      "Mobile roster cards keep the key ratings and actions in the viewport. The dossier uses readable team-accent meters and puts the football path under a dedicated section."
+      "Both hosted releases show the same two player identities and the same birthplace labels in both themes.",
+      "The new U.S. and international place lines remain readable in the 390-pixel profile, with football upbringing listed independently."
     ],
     "fixesApplied": [
-      "Reflowed the mobile roster and made the position rating meters use the game palette."
+      "Retained the dossier list layout and avoided repeated geographic suffixes."
     ]
   }
 }

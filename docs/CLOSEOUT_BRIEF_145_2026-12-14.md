@@ -74,6 +74,18 @@ The exact staged homepage passed its local lab gate with median Largest Contentf
 
 [Exact release evidence](../reports/s145-player-life-release.json)
 
+## 2026-12-15 — Session 145 — Player birthplaces
+
+The dossier Personal File now shows a seeded birthplace locality, region when available, and country for fictional players whose careers have a birth country. It keeps football upbringing separate and derives the location when the profile is opened.
+
+The model uses 6,951 observations across all 50 U.S. states and Washington, D.C., and 228 in the other supported countries and territories. Supported jurisdictions without matched localities use a verified geographic fallback. The draw does not contribute to the football simulation or save size.
+
+Pages 0fd87b64 passed 11 exact CI jobs, 339 responsive checks, and 14 provenance checks on both origins. Both themes at desktop and phone widths showed the same seeded locations. A career saved on the previous release showed the same birthplace after upgrading again. The Community API remained ready on schema 5.
+
+In a balanced 36-start local benchmark, the previous build reached Ready in a median 2729.5 ms, the candidate in 2690 ms, and the identical previous-build control in 2801.5 ms. Every start encoded one checkpoint. The staged homepage passed the local lab gate with median Largest Contentful Paint of 440 ms on desktop and 432 ms on mobile. Field performance is unmeasured.
+
+[Release evidence](../reports/s145-player-birthplace-release.json)
+
 ## Remaining acceptance
 
 Production database role verification, mailbox delivery and reply, a named support operator, blinded portrait recognition, paired Football GM playtests, and public-beta or launch authority remain open. The two verified roster fixes cover late data and late module completion. The earlier isolated live timeout was never tied to a specific cause. The wider desk redesign remains open.

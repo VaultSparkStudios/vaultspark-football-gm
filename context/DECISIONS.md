@@ -85,3 +85,7 @@ The advisor is an outside second opinion with player-controlled application. Kee
 ## 2026-12-15 — Session 145 — Player football histories and full depth
 
 Use All Positions as a read-only overview and retain the individual room for lineup changes. Associate one optional skill with an early football path and share the existing offseason program slot. Keep fictional club activity informational and separate from game records.
+
+## 2026-12-15 — Session 145 — Player birthplaces
+
+A fictional birthplace describes a location. Keep upbringing independent. Use cohort locality counts with documented geographic fallbacks and derive the label from the existing fictional identity on demand.
