@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "capturedAt": "2026-12-15T17:02:53.829Z",
-  "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+  "capturedAt": "2026-12-15T19:40:53.391Z",
+  "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
   "artifactFingerprint": {
     "algorithm": "sha256",
-    "digest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    "digest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
   },
-  "fullCaptureLedger": "reports/s145-career-depth-and-keyboard-release.json",
+  "fullCaptureLedger": "reports/s145-return-layout-and-public-tour-release.json",
   "scope": [
-    "Roster",
-    "Football background",
-    "Depth Chart",
-    "Public entry"
+    "Features",
+    "Updates",
+    "Media",
+    "Desk"
   ],
   "themes": [
     "dark",
@@ -20,540 +20,747 @@
   "captures": [
     {
       "phase": "before",
-      "page": "Roster",
-      "file": "s145-career-depth-before-desktop-dark-roster.png",
-      "viewport": {
-        "width": 1440,
-        "height": 950
-      },
-      "theme": "dark",
-      "sha256": "df4fdd8e422050849b49cccdf49ba7f1bbc792b8686a3cf7c89110c1f4be8871",
-      "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
-      "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
-    },
-    {
-      "phase": "before",
-      "page": "Roster",
-      "file": "s145-career-depth-before-desktop-light-roster.png",
-      "viewport": {
-        "width": 1440,
-        "height": 950
-      },
-      "theme": "light",
-      "sha256": "689edca43f23f63c5771e7177db05405aaea2e8a9a0d1989ca0650cbba4f20ad",
-      "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
-      "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
-    },
-    {
-      "phase": "before",
-      "page": "Football background",
-      "file": "s145-career-depth-before-desktop-dark-player-background.png",
-      "viewport": {
-        "width": 1440,
-        "height": 950
-      },
-      "theme": "dark",
-      "sha256": "73204d4a5f3daf2bc24f37ba4e7226213505d8b1b87c679780dcc98d69a97ea4",
-      "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
-      "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
-    },
-    {
-      "phase": "before",
-      "page": "Football background",
-      "file": "s145-career-depth-before-desktop-light-player-background.png",
-      "viewport": {
-        "width": 1440,
-        "height": 950
-      },
-      "theme": "light",
-      "sha256": "cc9b43a49e8805d39a4a8ca2b27155d361e4f43f456123d45e4b0b51210bfb3f",
-      "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
-      "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
-    },
-    {
-      "phase": "before",
-      "page": "Depth Chart",
-      "file": "s145-career-depth-before-desktop-dark-depth-all.png",
-      "viewport": {
-        "width": 1440,
-        "height": 950
-      },
-      "theme": "dark",
-      "sha256": "a1aad2bb7d7cf322131a55fde6c2c32be1d9942a130338aada007a56f780daea",
-      "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
-      "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
-    },
-    {
-      "phase": "before",
-      "page": "Depth Chart",
-      "file": "s145-career-depth-before-desktop-light-depth-all.png",
-      "viewport": {
-        "width": 1440,
-        "height": 950
-      },
-      "theme": "light",
-      "sha256": "0ffadaf348e1fb720ad9673d5045b29e9a0bc7d5a344dfdff48bb55afcfea279",
-      "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
-      "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
-    },
-    {
-      "phase": "before",
-      "page": "Roster",
-      "file": "s145-career-depth-before-mobile-dark-roster.png",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "theme": "dark",
-      "sha256": "00aefb295417cb2a9c0790b9d2e985b06a6ea0d0baf262b968b33dddb2b26d31",
-      "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
-      "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
-    },
-    {
-      "phase": "before",
-      "page": "Roster",
-      "file": "s145-career-depth-before-mobile-light-roster.png",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "theme": "light",
-      "sha256": "b6a95240e2469e7d97b5e4da98c60745e62195d5bf7af085e1e79da5e08aabe0",
-      "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
-      "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
-    },
-    {
-      "phase": "before",
-      "page": "Football background",
-      "file": "s145-career-depth-before-mobile-dark-player-background.png",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "theme": "dark",
-      "sha256": "8c35d0f394c5cbeb33438875f28e5f40637ff1b42759ee93917362958c4ae48d",
-      "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
-      "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
-    },
-    {
-      "phase": "before",
-      "page": "Football background",
-      "file": "s145-career-depth-before-mobile-light-player-background.png",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "theme": "light",
-      "sha256": "89ababc582e848c2e09b0d8aa7f6895a9e4ec03e5de0a90e5950a9e316e16f2f",
-      "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
-      "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
-    },
-    {
-      "phase": "before",
-      "page": "Depth Chart",
-      "file": "s145-career-depth-before-mobile-dark-depth-all.png",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "theme": "dark",
-      "sha256": "5e214a09a5bc3df74c458403bfbd9a6bc95441bcc069f97902b81eb24f533463",
-      "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
-      "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
-    },
-    {
-      "phase": "before",
-      "page": "Depth Chart",
-      "file": "s145-career-depth-before-mobile-light-depth-all.png",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "theme": "light",
-      "sha256": "0fb0dfc6b40bad8c615d3279d59f4a9e9571f834e463e392de250f2d6fbf5082",
-      "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
-      "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
-    },
-    {
-      "phase": "after",
-      "page": "Roster",
-      "file": "s145-career-depth-after-desktop-dark-roster.png",
-      "viewport": {
-        "width": 1440,
-        "height": 950
-      },
-      "theme": "dark",
-      "sha256": "2d619f7e995b148d63f18ba85e5d49c465abdcb1ea26de443dad1649f57a2c82",
-      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
-      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
-    },
-    {
-      "phase": "after",
-      "page": "Roster",
-      "file": "s145-career-depth-after-desktop-light-roster.png",
-      "viewport": {
-        "width": 1440,
-        "height": 950
-      },
-      "theme": "light",
-      "sha256": "12326b74aafbccc3ae401d9364419258c92dd0596df4c1ffa5d7b7cebec5bb4d",
-      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
-      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
-    },
-    {
-      "phase": "after",
-      "page": "Roster",
-      "file": "s145-career-depth-after-desktop-dark-roster-groups.png",
-      "viewport": {
-        "width": 1440,
-        "height": 950
-      },
-      "theme": "dark",
-      "sha256": "8e93ca8700af120bd98d8bfa45e49dbb220d237053a8d8d062cc598d3d598d7f",
-      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
-      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
-    },
-    {
-      "phase": "after",
-      "page": "Roster",
-      "file": "s145-career-depth-after-desktop-light-roster-groups.png",
-      "viewport": {
-        "width": 1440,
-        "height": 950
-      },
-      "theme": "light",
-      "sha256": "7aa668fa3bbb2768bfd639578dceb114281800969f250a1a8ff954d3b62f2911",
-      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
-      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
-    },
-    {
-      "phase": "after",
-      "page": "Football background",
-      "file": "s145-career-depth-after-desktop-dark-player-background.png",
-      "viewport": {
-        "width": 1440,
-        "height": 950
-      },
-      "theme": "dark",
-      "sha256": "6fbafa8c060355706273930a35090c15e470effed70c047c4ef53139ce74c59d",
-      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
-      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
-    },
-    {
-      "phase": "after",
-      "page": "Football background",
-      "file": "s145-career-depth-after-desktop-light-player-background.png",
-      "viewport": {
-        "width": 1440,
-        "height": 950
-      },
-      "theme": "light",
-      "sha256": "771018c5a3b21bba3c33d5eb83718456992a2baca8244c44867e4db0bfd2c3c4",
-      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
-      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
-    },
-    {
-      "phase": "after",
-      "page": "Depth Chart",
-      "file": "s145-career-depth-after-desktop-dark-depth-all.png",
-      "viewport": {
-        "width": 1440,
-        "height": 950
-      },
-      "theme": "dark",
-      "sha256": "5a378dcc3fdb8eaf40eabbda8a00b9cb13e421b6f0b3a5246534845e5bed0561",
-      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
-      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
-    },
-    {
-      "phase": "after",
-      "page": "Depth Chart",
-      "file": "s145-career-depth-after-desktop-light-depth-all.png",
-      "viewport": {
-        "width": 1440,
-        "height": 950
-      },
-      "theme": "light",
-      "sha256": "a70f76fabf0b8575788106a0b4c55b8bacb24bc4ad79501b85b545cc78e5e4f8",
-      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
-      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
-    },
-    {
-      "phase": "after",
-      "page": "Depth Chart",
-      "file": "s145-career-depth-after-desktop-dark-depth-jump.png",
-      "viewport": {
-        "width": 1440,
-        "height": 950
-      },
-      "theme": "dark",
-      "sha256": "7d31c7ab60920278f033b31fc0df02a8cf56384da8603cc486175b201e52e23b",
-      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
-      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
-    },
-    {
-      "phase": "after",
-      "page": "Depth Chart",
-      "file": "s145-career-depth-after-desktop-light-depth-jump.png",
-      "viewport": {
-        "width": 1440,
-        "height": 950
-      },
-      "theme": "light",
-      "sha256": "a7274cda45791445b1e26d6b74d471c59fe3b661ce541c98b3a58eb7ccd8efdd",
-      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
-      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
-    },
-    {
-      "phase": "after",
-      "page": "Roster",
-      "file": "s145-career-depth-after-mobile-dark-roster.png",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "theme": "dark",
-      "sha256": "6c8d79d714e1e1e10f53f641a9c67309c4c802839198615163d7c83963cdb332",
-      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
-      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
-    },
-    {
-      "phase": "after",
-      "page": "Roster",
-      "file": "s145-career-depth-after-mobile-light-roster.png",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "theme": "light",
-      "sha256": "eebafc283de8a9728f365384de041f2d8246864cb498aa8e7457be0d54649889",
-      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
-      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
-    },
-    {
-      "phase": "after",
-      "page": "Roster",
-      "file": "s145-career-depth-after-mobile-dark-roster-groups.png",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "theme": "dark",
-      "sha256": "3a5ff277ddf5890dd73487b42a1b829b9a2c302b778d1c0f1979e314302d2dc7",
-      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
-      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
-    },
-    {
-      "phase": "after",
-      "page": "Roster",
-      "file": "s145-career-depth-after-mobile-light-roster-groups.png",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "theme": "light",
-      "sha256": "c54958d9902ef710f42ea45239e5996fcecc87699991e3beb550e76f25dc93a5",
-      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
-      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
-    },
-    {
-      "phase": "after",
-      "page": "Football background",
-      "file": "s145-career-depth-after-mobile-dark-player-background.png",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "theme": "dark",
-      "sha256": "7a779a51a889e8a0396bc06c7da09530467e3db9b0a6284be6daa42ed07f2b0b",
-      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
-      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
-    },
-    {
-      "phase": "after",
-      "page": "Football background",
-      "file": "s145-career-depth-after-mobile-light-player-background.png",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "theme": "light",
-      "sha256": "ebe022998ce80cdc3b292dc6cacffbb78622666da60d4c85f4044364ce1d1a33",
-      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
-      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
-    },
-    {
-      "phase": "after",
-      "page": "Depth Chart",
-      "file": "s145-career-depth-after-mobile-dark-depth-all.png",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "theme": "dark",
-      "sha256": "e07e02a7c7da9097ed45a8d87c32c7d3a51a154f7d0ca53b3665bc694d7e5bae",
-      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
-      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
-    },
-    {
-      "phase": "after",
-      "page": "Depth Chart",
-      "file": "s145-career-depth-after-mobile-light-depth-all.png",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "theme": "light",
-      "sha256": "887fefca95407092c890775e0fbc6ace9e4105974b7aa8a18c9d5517e34c49c1",
-      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
-      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
-    },
-    {
-      "phase": "after",
-      "page": "Depth Chart",
-      "file": "s145-career-depth-after-mobile-dark-depth-jump.png",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "theme": "dark",
-      "sha256": "c4552acddcb53d98bdab16631b5fcbede430bc42e66d3428fac87997813655db",
-      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
-      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
-    },
-    {
-      "phase": "after",
-      "page": "Depth Chart",
-      "file": "s145-career-depth-after-mobile-light-depth-jump.png",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "theme": "light",
-      "sha256": "b78e7cd12f89c084e048b8581c1ac2c267cadea1669d8be7d3483a381a5cb8d1",
-      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
-      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
-    },
-    {
-      "phase": "before",
-      "page": "Public entry",
-      "file": "s145-career-depth-before-desktop-dark-first-public-tab.png",
+      "page": "Features",
+      "file": "s145-return-tour-before-feature-depth-desktop-dark.png",
       "viewport": {
         "width": 1440,
         "height": 900
       },
       "theme": "dark",
-      "sha256": "32db0e32cb198bed88f27bbaa49512227673440dc4b8d649e5d85854aa1b01d2",
-      "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
-      "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
+      "sha256": "7213c067c117cabf4ab30c4c8d35491e93474aca4ec74ecb8eac5729887723bf",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
     },
     {
       "phase": "before",
-      "page": "Public entry",
-      "file": "s145-career-depth-before-desktop-light-first-public-tab.png",
+      "page": "Features",
+      "file": "s145-return-tour-before-feature-depth-desktop-light.png",
       "viewport": {
         "width": 1440,
         "height": 900
       },
       "theme": "light",
-      "sha256": "454e5d7e655e20b04d8a7e0943070f6981faaaf10a08ef9491f404c6cc38e6bb",
-      "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
-      "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
+      "sha256": "dba68255edd45ece6184d4738387b95c92cee3a03bd00ef8121ac0e7669ec894",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
     },
     {
       "phase": "before",
-      "page": "Public entry",
-      "file": "s145-career-depth-before-narrow-dark-first-public-tab.png",
-      "viewport": {
-        "width": 320,
-        "height": 650
-      },
-      "theme": "dark",
-      "sha256": "e830c9a459802fd667c2e4b36502081c58a27789cf6854276fcce9374f8fa9a8",
-      "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
-      "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
-    },
-    {
-      "phase": "before",
-      "page": "Public entry",
-      "file": "s145-career-depth-before-narrow-light-first-public-tab.png",
-      "viewport": {
-        "width": 320,
-        "height": 650
-      },
-      "theme": "light",
-      "sha256": "8385738d14562383bb5bfdbc837501002bed2df2a01b974ca4014dddf8fa8505",
-      "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
-      "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
-    },
-    {
-      "phase": "after",
-      "page": "Public entry",
-      "file": "s145-career-depth-after-desktop-dark-first-public-tab.png",
+      "page": "Features",
+      "file": "s145-return-tour-before-feature-player-desktop-dark.png",
       "viewport": {
         "width": 1440,
         "height": 900
       },
       "theme": "dark",
-      "sha256": "54c5925a18ff1c062461e471a18a603746fb2832a74a8243b1df0974086a2565",
+      "sha256": "df256cc9bc2978e70d0ef59f799cf7fc9ca2b386ea88ab759939e13b16a6ea82",
       "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
       "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
     },
     {
-      "phase": "after",
-      "page": "Public entry",
-      "file": "s145-career-depth-after-desktop-light-first-public-tab.png",
+      "phase": "before",
+      "page": "Features",
+      "file": "s145-return-tour-before-feature-player-desktop-light.png",
       "viewport": {
         "width": 1440,
         "height": 900
       },
       "theme": "light",
-      "sha256": "95cd27e1c063d4e04c13de9b0d94ae7f5270fb3573533f487f3edc218e6c5ff8",
+      "sha256": "4a9a7820760f26303f13ece1e7f17e7d3f5aa2373379a0ef75028cbe360f2267",
       "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
       "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
     },
     {
-      "phase": "after",
-      "page": "Public entry",
-      "file": "s145-career-depth-after-narrow-dark-first-public-tab.png",
+      "phase": "before",
+      "page": "Updates",
+      "file": "s145-return-tour-before-status-beta-desktop-dark.png",
       "viewport": {
-        "width": 320,
-        "height": 650
+        "width": 1440,
+        "height": 900
       },
       "theme": "dark",
-      "sha256": "741723fdae71df74b6a0ae7d6d521cca00b2decaf32ddd2e51a7a58b74aca15b",
+      "sha256": "e07c936b288c8c90984356cb8e68ccdb9478658201033ec3282722c5258825c1",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "before",
+      "page": "Updates",
+      "file": "s145-return-tour-before-status-beta-desktop-light.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "sha256": "2eca1caec5a3113d0302707280aaa5b806575f162faafee3f0816578fbdef5d6",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "before",
+      "page": "Updates",
+      "file": "s145-return-tour-before-status-release-desktop-dark.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "sha256": "61b7f8eae4e97484f2911f2b4bb0d3676d649d8573f8dfde88b7ba9fe93c4a43",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "before",
+      "page": "Updates",
+      "file": "s145-return-tour-before-status-release-desktop-light.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "sha256": "9015fc4c9df65be09c533c4ecd52e4f3dacc1acbaca623f5939fde6027fc1a17",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "before",
+      "page": "Media",
+      "file": "s145-return-tour-before-media-depth-desktop-dark.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "sha256": "aea837ea18bd6ae5a7ef5004a52267c333437752b8327e48428adeaf017e493b",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "before",
+      "page": "Media",
+      "file": "s145-return-tour-before-media-depth-desktop-light.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "sha256": "17004e565c9c4a83f1b9d28b5ed7bb3193727f6afc63adb89b7815293e776452",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "before",
+      "page": "Media",
+      "file": "s145-return-tour-before-media-player-desktop-dark.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "sha256": "bd780129a2149b2e4352069eeda6323a983bf098e002a5c901a73a7fd5ebe1f5",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "before",
+      "page": "Media",
+      "file": "s145-return-tour-before-media-player-desktop-light.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "sha256": "ee5423433374971592fb85efd3561cf46273a2c086213e7c8afcba0e0709da74",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "before",
+      "page": "Features",
+      "file": "s145-return-tour-before-feature-depth-mobile-dark.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "sha256": "700eb62ff33101d1f801f320944dc45f1fc205cbf278ecca314417cd1159a1b8",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "before",
+      "page": "Features",
+      "file": "s145-return-tour-before-feature-depth-mobile-light.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "sha256": "1bce1ad633f58f2d9b0ae794be0ee0c0d253802b0c10d27dd6775d13ca335855",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "before",
+      "page": "Features",
+      "file": "s145-return-tour-before-feature-player-mobile-dark.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "sha256": "831a28bcd6eef25aca760e65df7a4de63665a91d47f970f800862e1305854eb4",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "before",
+      "page": "Features",
+      "file": "s145-return-tour-before-feature-player-mobile-light.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "sha256": "af99cee3f3ee76309cd1dc185a93433c48a093fe216e171824f395c091dcfefb",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "before",
+      "page": "Updates",
+      "file": "s145-return-tour-before-status-beta-mobile-dark.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "sha256": "e903ee87ed65a240ba83f078b15f66f3163d9e678be50492c9bdfb3eb26abd25",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "before",
+      "page": "Updates",
+      "file": "s145-return-tour-before-status-beta-mobile-light.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "sha256": "9f5e26346da902bc791f2e83e99b9c0f5980860e3059051da8530b6141182632",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "before",
+      "page": "Updates",
+      "file": "s145-return-tour-before-status-release-mobile-dark.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "sha256": "ac8a543335dc86b67acf38a389c94621fdec89a8e1736460f4615bda10ccc445",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "before",
+      "page": "Updates",
+      "file": "s145-return-tour-before-status-release-mobile-light.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "sha256": "5f650ac179ab20d0772cd9886637f979d148e754a28ce0c221a72b923c644241",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "before",
+      "page": "Media",
+      "file": "s145-return-tour-before-media-depth-mobile-dark.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "sha256": "79a95b5c5a3458debf7b4c122b6c8e54638dd3f1aee7f471a2fcdbcb16db0668",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "before",
+      "page": "Media",
+      "file": "s145-return-tour-before-media-depth-mobile-light.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "sha256": "87dff46b9ed99b9904d2b74c872a9412d5748cd087a6f381e227aedad7ed434f",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "before",
+      "page": "Media",
+      "file": "s145-return-tour-before-media-player-mobile-dark.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "sha256": "565f93fa21529dfcf7071b0950fa4a8efbf64f211e8b3a7a44f96469d2d43713",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "before",
+      "page": "Media",
+      "file": "s145-return-tour-before-media-player-mobile-light.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "sha256": "d10f6c632f07cf65704d99d084d3f8b4aebea4542045701c48e252094824bae2",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "before",
+      "page": "Desk",
+      "file": "s145-return-tour-before-returning-desk-desktop-dark.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "sha256": "29cd8b4d067618588f4b2d0158425cad8aca137e36fc89e54d6d6b1cb50d934c",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "before",
+      "page": "Desk",
+      "file": "s145-return-tour-before-returning-desk-desktop-light.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "sha256": "e451304337773c2827101c965dfe5a6113722a96325c33820901fc586fbdc4d9",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "before",
+      "page": "Desk",
+      "file": "s145-return-tour-before-returning-desk-mobile-dark.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "sha256": "387e87e5e52070086b113b349ab5c3428855fbf48f0eb1706c51b34be239c166",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+    },
+    {
+      "phase": "before",
+      "page": "Desk",
+      "file": "s145-return-tour-before-returning-desk-mobile-light.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "sha256": "b18e4be2285218c9ece90c7110ca979bc43e4ef75911dbfad96ec677fdc8aaac",
       "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
       "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
     },
     {
       "phase": "after",
-      "page": "Public entry",
-      "file": "s145-career-depth-after-narrow-light-first-public-tab.png",
+      "page": "Features",
+      "file": "s145-return-tour-after-feature-depth-desktop-dark.png",
       "viewport": {
-        "width": 320,
-        "height": 650
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "sha256": "7c349b08c1ac445a4b9d973cad29f4bb686d5e94f0a9325ba594a5c23e1a3dd1",
+      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+      "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
+    },
+    {
+      "phase": "after",
+      "page": "Features",
+      "file": "s145-return-tour-after-feature-depth-desktop-light.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
       },
       "theme": "light",
-      "sha256": "18bef571b3c1fed936c735ee1796524b90da92b94a3dcf86e8f3ee47ffd93a50",
-      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
-      "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+      "sha256": "e923f5481b9814a7121b306f7bc1cf52d10b24d21bd120a48b7f5b7fb92a7272",
+      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+      "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
+    },
+    {
+      "phase": "after",
+      "page": "Features",
+      "file": "s145-return-tour-after-feature-player-desktop-dark.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "sha256": "aaebd96286ff16f52e972614184dc0be9aeedf111f58e65a33bffd293af50a13",
+      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+      "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
+    },
+    {
+      "phase": "after",
+      "page": "Features",
+      "file": "s145-return-tour-after-feature-player-desktop-light.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "sha256": "33331522ae02a7e53db3a7f1a71a59a6e57033d6cde5c762ea711531a6af3784",
+      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+      "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
+    },
+    {
+      "phase": "after",
+      "page": "Updates",
+      "file": "s145-return-tour-after-status-beta-desktop-dark.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "sha256": "3205bfb92474642d077b7c1025bf3e2bf4bd6d620969f37c38c78f5ed6c73356",
+      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+      "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
+    },
+    {
+      "phase": "after",
+      "page": "Updates",
+      "file": "s145-return-tour-after-status-beta-desktop-light.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "sha256": "d62155b684ac86d7625a789c5734de6658dd8a9d833428a5322601184015017d",
+      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+      "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
+    },
+    {
+      "phase": "after",
+      "page": "Updates",
+      "file": "s145-return-tour-after-status-release-desktop-dark.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "sha256": "1dcf6cce60316572df17c7afc972aaf7df4065081e2895da6f0fde875ac92d1c",
+      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+      "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
+    },
+    {
+      "phase": "after",
+      "page": "Updates",
+      "file": "s145-return-tour-after-status-release-desktop-light.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "sha256": "623f0ed7bc74cc628adeed7e7055bad23ec09cb9910119fb79d3e2b37f8927f0",
+      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+      "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
+    },
+    {
+      "phase": "after",
+      "page": "Media",
+      "file": "s145-return-tour-after-media-depth-desktop-dark.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "sha256": "7333131e079bd240c052add66044dc94ed5f34d34a09162984c31b96f20c59a1",
+      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+      "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
+    },
+    {
+      "phase": "after",
+      "page": "Media",
+      "file": "s145-return-tour-after-media-depth-desktop-light.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "sha256": "6168284e41f737f7e65922d4595e322856a26cf020f06f02319a6a9be73e8649",
+      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+      "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
+    },
+    {
+      "phase": "after",
+      "page": "Media",
+      "file": "s145-return-tour-after-media-player-desktop-dark.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "sha256": "aecc396d1a8ff32e456d0ef262ce2db57e06fb82ba2482acf65d6118eaa8d08c",
+      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+      "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
+    },
+    {
+      "phase": "after",
+      "page": "Media",
+      "file": "s145-return-tour-after-media-player-desktop-light.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "sha256": "f9fff874f7d5923e1f0f6e59f3e69207d6b41e6f6b8faaafa2b0288e452fe3f1",
+      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+      "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
+    },
+    {
+      "phase": "after",
+      "page": "Features",
+      "file": "s145-return-tour-after-feature-depth-mobile-dark.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "sha256": "8c804d3df1828ba471fe9be0484be981bf921b562fdd21d3cc0e36270315feca",
+      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+      "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
+    },
+    {
+      "phase": "after",
+      "page": "Features",
+      "file": "s145-return-tour-after-feature-depth-mobile-light.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "sha256": "ab5776f453d85e080ae3a4b58ae8339b4a1bfd239831b27b52c88f376b86568b",
+      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+      "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
+    },
+    {
+      "phase": "after",
+      "page": "Features",
+      "file": "s145-return-tour-after-feature-player-mobile-dark.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "sha256": "6aeff1f9038cd3d373db701ad2348a2f6e36a5f853d333bf49ffbe792b0be4d4",
+      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+      "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
+    },
+    {
+      "phase": "after",
+      "page": "Features",
+      "file": "s145-return-tour-after-feature-player-mobile-light.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "sha256": "3de66d5df26768639a0772088ecec6dbf7675aa26ae361cb81fb9dc47c07ca7b",
+      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+      "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
+    },
+    {
+      "phase": "after",
+      "page": "Updates",
+      "file": "s145-return-tour-after-status-beta-mobile-dark.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "sha256": "c3a9ae2bc81c9f1a59dbf270b1c00c3019dffc40cb73de2c776be0a61e62a70b",
+      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+      "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
+    },
+    {
+      "phase": "after",
+      "page": "Updates",
+      "file": "s145-return-tour-after-status-beta-mobile-light.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "sha256": "ccaabe585a8366715c23a4a3cf03699bcefdd62f027687da24459a948e702b73",
+      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+      "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
+    },
+    {
+      "phase": "after",
+      "page": "Updates",
+      "file": "s145-return-tour-after-status-release-mobile-dark.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "sha256": "7d7b20d8d661dde15e34c7477ac8a0dabaa3899a9e17e2a4e9a0e94889a35ed1",
+      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+      "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
+    },
+    {
+      "phase": "after",
+      "page": "Updates",
+      "file": "s145-return-tour-after-status-release-mobile-light.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "sha256": "e90030d298253a36caf54759e3f7ae269e1c18d56b111aa385b1389ed683c75a",
+      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+      "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
+    },
+    {
+      "phase": "after",
+      "page": "Media",
+      "file": "s145-return-tour-after-media-depth-mobile-dark.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "sha256": "c8fd857124295c9a12102646b0bd0f9e779b0c80e5176157c65dd57655d974a1",
+      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+      "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
+    },
+    {
+      "phase": "after",
+      "page": "Media",
+      "file": "s145-return-tour-after-media-depth-mobile-light.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "sha256": "5f354a9edc9a5113c75479bc089ff686f26df186ee154a95f455d546fdcba9b4",
+      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+      "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
+    },
+    {
+      "phase": "after",
+      "page": "Media",
+      "file": "s145-return-tour-after-media-player-mobile-dark.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "sha256": "a819d57ce8e0e85ad71aff094351488e116d367d264932693e03aada76bb2dbf",
+      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+      "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
+    },
+    {
+      "phase": "after",
+      "page": "Media",
+      "file": "s145-return-tour-after-media-player-mobile-light.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "sha256": "43e8b86d934949a5a18f90b88af4dee651c31bd80cd4e5ff92c67e500a67c8e9",
+      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+      "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
+    },
+    {
+      "phase": "after",
+      "page": "Desk",
+      "file": "s145-return-tour-after-returning-desk-desktop-dark.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "sha256": "99a812b7345e0e21daea88c03b57b1449edda266355fbf8b90200f81ed2cd53f",
+      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+      "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
+    },
+    {
+      "phase": "after",
+      "page": "Desk",
+      "file": "s145-return-tour-after-returning-desk-desktop-light.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "sha256": "e451304337773c2827101c965dfe5a6113722a96325c33820901fc586fbdc4d9",
+      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+      "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
+    },
+    {
+      "phase": "after",
+      "page": "Desk",
+      "file": "s145-return-tour-after-returning-desk-mobile-dark.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "sha256": "ea1a664e29c9ccabbc257d77e6ea88531930082a8a6c8223ea245dc1f8fea62c",
+      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+      "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
+    },
+    {
+      "phase": "after",
+      "page": "Desk",
+      "file": "s145-return-tour-after-returning-desk-mobile-light.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "sha256": "901830dfa29a569917ea3b452a79c12df0ba1e4ce8bcf605a10f1fa211fabbd7",
+      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+      "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
     }
   ],
   "inspection": {
     "renderedPixelsReviewed": true,
     "blockingDefectsOpen": 0,
-    "reviewedAt": "2026-12-15T17:02:53.829Z",
-    "reviewScope": "Roster, Depth Chart, Football background and public keyboard entry in both themes at desktop and phone widths",
+    "reviewedAt": "2026-12-15T19:40:53.391Z",
+    "reviewScope": "Features, Media, Updates, and returning Desk in both themes at desktop and phone widths",
     "reviewer": "Session 145 release reviewer",
     "findings": [
-      "Player backgrounds use the full available dossier width.",
-      "Focused shortcuts lead to a visible position heading.",
-      "The phone roster keeps numeric rating bars in each player row."
+      "The returning Desktop opens with the notice and Advisor visible.",
+      "The full depth and Background images match the current game.",
+      "Updated release notes remain readable in both themes and viewport sizes."
     ],
     "fixesApplied": [
-      "Use two compact columns for desktop ability groups.",
-      "Move Football background below the dossier's portrait columns.",
-      "Move focus into the workspace without navigating away."
+      "Prepare the returning Desk panels within a bounded wait.",
+      "Replace the two older tour images with captures from the game."
     ]
   }
 }

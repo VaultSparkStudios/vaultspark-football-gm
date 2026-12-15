@@ -382,3 +382,7 @@ Profile decoding, validation and reconstruction before removing work. Pair data 
 ## 2026-12-15 — Session 145 — Career stories, full depth and keyboard entry
 
 Compare equal-width numeric rating charts in the rendered game and tie licensed or fictional claims to their actual source. Exercise the keyboard shortcut through the exact canonical route. Preserve score 682.
+
+## 2026-12-15 — Session 145 — Desk return and public feature tour
+
+Treat field signals, local paired runs, and hosted browser checks as distinct measurements. Inspect the first visible frame with a delayed optional script. Preserve score 682.

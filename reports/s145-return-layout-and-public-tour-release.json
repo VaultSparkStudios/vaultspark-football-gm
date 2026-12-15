@@ -1,0 +1,1902 @@
+{
+  "verifiedAt": "2026-12-15T19:37:52.520Z",
+  "revision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+  "artifact": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d",
+  "runs": {
+    "Deploy Pages": {
+      "conclusion": "success",
+      "databaseId": 49609714277,
+      "event": "workflow_dispatch",
+      "headSha": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+      "name": "Deploy Pages",
+      "status": "completed",
+      "url": "https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/49609714277"
+    },
+    "Deploy Backend Runtime": {
+      "conclusion": "success",
+      "databaseId": 49277127118,
+      "event": "workflow_dispatch",
+      "headSha": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+      "name": "Deploy Backend Runtime",
+      "status": "completed",
+      "url": "https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/49277127118"
+    }
+  },
+  "origins": [
+    {
+      "label": "staging",
+      "deploymentId": "e85b4ba5-d163-471b-adfb-0c5bf796bac5",
+      "revision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+      "artifact": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d",
+      "provenance": {
+        "status": "verified",
+        "checksPassed": 14,
+        "checksTotal": 14
+      }
+    },
+    {
+      "label": "production",
+      "deploymentId": "b67073f6-6a05-4528-8a6e-e91291376494",
+      "revision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+      "artifact": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d",
+      "provenance": {
+        "status": "verified",
+        "checksPassed": 14,
+        "checksTotal": 14
+      }
+    }
+  ],
+  "ci": {
+    "runId": 49608871673,
+    "attempt": 1,
+    "requiredJobs": 11
+  },
+  "backend": {
+    "status": 200,
+    "sourceRevision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+    "ready": true,
+    "schemaVersion": 5
+  },
+  "responsive": {
+    "runId": 49609714277,
+    "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+    "jobId": 152844745242,
+    "captures": 339,
+    "profiles": 3,
+    "complete": true,
+    "archive": {
+      "id": 16923020060,
+      "digest": "sha256:207df3e8aa6eddb02f9e63433b7e7acbce9b5fb3e6413480849fb17af1dfb645",
+      "bytes": 107855802,
+      "name": "responsive-evidence-49609714277-1-aggregate"
+    }
+  },
+  "rollback": {
+    "sameBrowser": true,
+    "checkpointCreatedOnCandidate": true,
+    "namedCheckpointOpenedAfterRollback": true,
+    "advancedAndResavedOnPriorRelease": true,
+    "newBuildRestoredPriorReleaseSave": true,
+    "portraitRestoredAfterUpgrade": true,
+    "providerRollbackPerformed": false,
+    "releases": [
+      {
+        "revision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+        "artifact": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d",
+        "cache": "vsfgm-precache-e615591881bf"
+      },
+      {
+        "revision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+        "artifact": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7",
+        "cache": "vsfgm-precache-82eea4214245"
+      },
+      {
+        "revision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+        "artifact": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d",
+        "cache": "vsfgm-precache-e615591881bf"
+      }
+    ]
+  },
+  "lab": {
+    "profiles": [
+      {
+        "name": "desktop",
+        "runs": 7,
+        "lcpMs": 500,
+        "inpMs": 24,
+        "cls": 0.0124
+      },
+      {
+        "name": "mobile",
+        "runs": 7,
+        "lcpMs": 652,
+        "inpMs": 16,
+        "cls": 0.0487
+      }
+    ],
+    "receiptSha256": "67a87a181e6d1f00eea7eefe4b2aaafb8b73be4daf83125bb49bc4dc2a77ddfd"
+  },
+  "returnLayout": [
+    {
+      "phase": "previous-local",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifact": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7",
+      "browser": "158.0.8127.18",
+      "rows": [
+        {
+          "name": "desktop",
+          "width": 1440,
+          "height": 900,
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "fresh",
+          "cls": 0
+        },
+        {
+          "name": "desktop",
+          "width": 1440,
+          "height": 900,
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "return",
+          "cls": 0.1456
+        },
+        {
+          "name": "desktop",
+          "width": 1440,
+          "height": 900,
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "full-depth",
+          "cls": 0,
+          "players": 69
+        },
+        {
+          "name": "desktop",
+          "width": 1440,
+          "height": 900,
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "fresh",
+          "cls": 0
+        },
+        {
+          "name": "desktop",
+          "width": 1440,
+          "height": 900,
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "return",
+          "cls": 0.1052
+        },
+        {
+          "name": "desktop",
+          "width": 1440,
+          "height": 900,
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "full-depth",
+          "cls": 0,
+          "players": 69
+        },
+        {
+          "name": "phone",
+          "width": 390,
+          "height": 844,
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "fresh",
+          "cls": 0.0036
+        },
+        {
+          "name": "phone",
+          "width": 390,
+          "height": 844,
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "return",
+          "cls": 0.1267
+        },
+        {
+          "name": "phone",
+          "width": 390,
+          "height": 844,
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "full-depth",
+          "cls": 0,
+          "players": 69
+        },
+        {
+          "name": "phone",
+          "width": 390,
+          "height": 844,
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "fresh",
+          "cls": 0.0036
+        },
+        {
+          "name": "phone",
+          "width": 390,
+          "height": 844,
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "return",
+          "cls": 0.1267
+        },
+        {
+          "name": "phone",
+          "width": 390,
+          "height": 844,
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "full-depth",
+          "cls": 0,
+          "players": 69
+        },
+        {
+          "name": "short-phone",
+          "width": 320,
+          "height": 650,
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "fresh",
+          "cls": 0
+        },
+        {
+          "name": "short-phone",
+          "width": 320,
+          "height": 650,
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "return",
+          "cls": 0.1414
+        },
+        {
+          "name": "short-phone",
+          "width": 320,
+          "height": 650,
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "full-depth",
+          "cls": 0,
+          "players": 69
+        },
+        {
+          "name": "short-phone",
+          "width": 320,
+          "height": 650,
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "fresh",
+          "cls": 0
+        },
+        {
+          "name": "short-phone",
+          "width": 320,
+          "height": 650,
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "return",
+          "cls": 0.1414
+        },
+        {
+          "name": "short-phone",
+          "width": 320,
+          "height": 650,
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "full-depth",
+          "cls": 0,
+          "players": 69
+        }
+      ]
+    },
+    {
+      "phase": "staging",
+      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+      "artifact": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d",
+      "browser": "158.0.8127.18",
+      "rows": [
+        {
+          "name": "desktop",
+          "width": 1440,
+          "height": 900,
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "fresh",
+          "cls": 0
+        },
+        {
+          "name": "desktop",
+          "width": 1440,
+          "height": 900,
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "return",
+          "cls": 0
+        },
+        {
+          "name": "desktop",
+          "width": 1440,
+          "height": 900,
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "full-depth",
+          "cls": 0,
+          "players": 69
+        },
+        {
+          "name": "desktop",
+          "width": 1440,
+          "height": 900,
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "fresh",
+          "cls": 0
+        },
+        {
+          "name": "desktop",
+          "width": 1440,
+          "height": 900,
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "return",
+          "cls": 0
+        },
+        {
+          "name": "desktop",
+          "width": 1440,
+          "height": 900,
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "full-depth",
+          "cls": 0,
+          "players": 69
+        },
+        {
+          "name": "phone",
+          "width": 390,
+          "height": 844,
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "fresh",
+          "cls": 0.0036
+        },
+        {
+          "name": "phone",
+          "width": 390,
+          "height": 844,
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "return",
+          "cls": 0.0036
+        },
+        {
+          "name": "phone",
+          "width": 390,
+          "height": 844,
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "full-depth",
+          "cls": 0,
+          "players": 69
+        },
+        {
+          "name": "phone",
+          "width": 390,
+          "height": 844,
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "fresh",
+          "cls": 0.0036
+        },
+        {
+          "name": "phone",
+          "width": 390,
+          "height": 844,
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "return",
+          "cls": 0.0036
+        },
+        {
+          "name": "phone",
+          "width": 390,
+          "height": 844,
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "full-depth",
+          "cls": 0,
+          "players": 69
+        },
+        {
+          "name": "short-phone",
+          "width": 320,
+          "height": 650,
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "fresh",
+          "cls": 0
+        },
+        {
+          "name": "short-phone",
+          "width": 320,
+          "height": 650,
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "return",
+          "cls": 0
+        },
+        {
+          "name": "short-phone",
+          "width": 320,
+          "height": 650,
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "full-depth",
+          "cls": 0,
+          "players": 69
+        },
+        {
+          "name": "short-phone",
+          "width": 320,
+          "height": 650,
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "fresh",
+          "cls": 0
+        },
+        {
+          "name": "short-phone",
+          "width": 320,
+          "height": 650,
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "return",
+          "cls": 0
+        },
+        {
+          "name": "short-phone",
+          "width": 320,
+          "height": 650,
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "full-depth",
+          "cls": 0.0125,
+          "players": 69
+        }
+      ]
+    },
+    {
+      "phase": "production",
+      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+      "artifact": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d",
+      "browser": "158.0.8127.18",
+      "rows": [
+        {
+          "name": "desktop",
+          "width": 1440,
+          "height": 900,
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "fresh",
+          "cls": 0
+        },
+        {
+          "name": "desktop",
+          "width": 1440,
+          "height": 900,
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "return",
+          "cls": 0
+        },
+        {
+          "name": "desktop",
+          "width": 1440,
+          "height": 900,
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "full-depth",
+          "cls": 0,
+          "players": 69
+        },
+        {
+          "name": "desktop",
+          "width": 1440,
+          "height": 900,
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "fresh",
+          "cls": 0
+        },
+        {
+          "name": "desktop",
+          "width": 1440,
+          "height": 900,
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "return",
+          "cls": 0
+        },
+        {
+          "name": "desktop",
+          "width": 1440,
+          "height": 900,
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "full-depth",
+          "cls": 0,
+          "players": 69
+        },
+        {
+          "name": "phone",
+          "width": 390,
+          "height": 844,
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "fresh",
+          "cls": 0.0036
+        },
+        {
+          "name": "phone",
+          "width": 390,
+          "height": 844,
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "return",
+          "cls": 0.0036
+        },
+        {
+          "name": "phone",
+          "width": 390,
+          "height": 844,
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "full-depth",
+          "cls": 0,
+          "players": 69
+        },
+        {
+          "name": "phone",
+          "width": 390,
+          "height": 844,
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "fresh",
+          "cls": 0.0036
+        },
+        {
+          "name": "phone",
+          "width": 390,
+          "height": 844,
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "return",
+          "cls": 0.0036
+        },
+        {
+          "name": "phone",
+          "width": 390,
+          "height": 844,
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "full-depth",
+          "cls": 0,
+          "players": 69
+        },
+        {
+          "name": "short-phone",
+          "width": 320,
+          "height": 650,
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "fresh",
+          "cls": 0
+        },
+        {
+          "name": "short-phone",
+          "width": 320,
+          "height": 650,
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "return",
+          "cls": 0
+        },
+        {
+          "name": "short-phone",
+          "width": 320,
+          "height": 650,
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "full-depth",
+          "cls": 0,
+          "players": 69
+        },
+        {
+          "name": "short-phone",
+          "width": 320,
+          "height": 650,
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "fresh",
+          "cls": 0
+        },
+        {
+          "name": "short-phone",
+          "width": 320,
+          "height": 650,
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "return",
+          "cls": 0
+        },
+        {
+          "name": "short-phone",
+          "width": 320,
+          "height": 650,
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "full-depth",
+          "cls": 0.0125,
+          "players": 69
+        }
+      ]
+    }
+  ],
+  "keyboard": [
+    {
+      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+      "artifact": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d",
+      "checkpoints": 106,
+      "initialSkipLinks": 30
+    },
+    {
+      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+      "artifact": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d",
+      "checkpoints": 106,
+      "initialSkipLinks": 30
+    }
+  ],
+  "tourAndDesk": [
+    {
+      "phase": "before",
+      "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "artifact": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7",
+      "captures": [
+        {
+          "state": "feature-depth",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "dark",
+          "sha256": "7213c067c117cabf4ab30c4c8d35491e93474aca4ec74ecb8eac5729887723bf"
+        },
+        {
+          "state": "feature-depth",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "light",
+          "sha256": "dba68255edd45ece6184d4738387b95c92cee3a03bd00ef8121ac0e7669ec894"
+        },
+        {
+          "state": "feature-player",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "dark",
+          "sha256": "df256cc9bc2978e70d0ef59f799cf7fc9ca2b386ea88ab759939e13b16a6ea82"
+        },
+        {
+          "state": "feature-player",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "light",
+          "sha256": "4a9a7820760f26303f13ece1e7f17e7d3f5aa2373379a0ef75028cbe360f2267"
+        },
+        {
+          "state": "status-beta",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "dark",
+          "sha256": "e07c936b288c8c90984356cb8e68ccdb9478658201033ec3282722c5258825c1"
+        },
+        {
+          "state": "status-beta",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "light",
+          "sha256": "2eca1caec5a3113d0302707280aaa5b806575f162faafee3f0816578fbdef5d6"
+        },
+        {
+          "state": "status-release",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "dark",
+          "sha256": "61b7f8eae4e97484f2911f2b4bb0d3676d649d8573f8dfde88b7ba9fe93c4a43"
+        },
+        {
+          "state": "status-release",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "light",
+          "sha256": "9015fc4c9df65be09c533c4ecd52e4f3dacc1acbaca623f5939fde6027fc1a17"
+        },
+        {
+          "state": "media-depth",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "dark",
+          "sha256": "aea837ea18bd6ae5a7ef5004a52267c333437752b8327e48428adeaf017e493b"
+        },
+        {
+          "state": "media-depth",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "light",
+          "sha256": "17004e565c9c4a83f1b9d28b5ed7bb3193727f6afc63adb89b7815293e776452"
+        },
+        {
+          "state": "media-player",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "dark",
+          "sha256": "bd780129a2149b2e4352069eeda6323a983bf098e002a5c901a73a7fd5ebe1f5"
+        },
+        {
+          "state": "media-player",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "light",
+          "sha256": "ee5423433374971592fb85efd3561cf46273a2c086213e7c8afcba0e0709da74"
+        },
+        {
+          "state": "feature-depth",
+          "size": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "dark",
+          "sha256": "700eb62ff33101d1f801f320944dc45f1fc205cbf278ecca314417cd1159a1b8"
+        },
+        {
+          "state": "feature-depth",
+          "size": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "light",
+          "sha256": "1bce1ad633f58f2d9b0ae794be0ee0c0d253802b0c10d27dd6775d13ca335855"
+        },
+        {
+          "state": "feature-player",
+          "size": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "dark",
+          "sha256": "831a28bcd6eef25aca760e65df7a4de63665a91d47f970f800862e1305854eb4"
+        },
+        {
+          "state": "feature-player",
+          "size": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "light",
+          "sha256": "af99cee3f3ee76309cd1dc185a93433c48a093fe216e171824f395c091dcfefb"
+        },
+        {
+          "state": "status-beta",
+          "size": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "dark",
+          "sha256": "e903ee87ed65a240ba83f078b15f66f3163d9e678be50492c9bdfb3eb26abd25"
+        },
+        {
+          "state": "status-beta",
+          "size": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "light",
+          "sha256": "9f5e26346da902bc791f2e83e99b9c0f5980860e3059051da8530b6141182632"
+        },
+        {
+          "state": "status-release",
+          "size": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "dark",
+          "sha256": "ac8a543335dc86b67acf38a389c94621fdec89a8e1736460f4615bda10ccc445"
+        },
+        {
+          "state": "status-release",
+          "size": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "light",
+          "sha256": "5f650ac179ab20d0772cd9886637f979d148e754a28ce0c221a72b923c644241"
+        },
+        {
+          "state": "media-depth",
+          "size": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "dark",
+          "sha256": "79a95b5c5a3458debf7b4c122b6c8e54638dd3f1aee7f471a2fcdbcb16db0668"
+        },
+        {
+          "state": "media-depth",
+          "size": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "light",
+          "sha256": "87dff46b9ed99b9904d2b74c872a9412d5748cd087a6f381e227aedad7ed434f"
+        },
+        {
+          "state": "media-player",
+          "size": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "dark",
+          "sha256": "565f93fa21529dfcf7071b0950fa4a8efbf64f211e8b3a7a44f96469d2d43713"
+        },
+        {
+          "state": "media-player",
+          "size": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "light",
+          "sha256": "d10f6c632f07cf65704d99d084d3f8b4aebea4542045701c48e252094824bae2"
+        },
+        {
+          "state": "returning-desk",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "dark",
+          "sha256": "29cd8b4d067618588f4b2d0158425cad8aca137e36fc89e54d6d6b1cb50d934c"
+        },
+        {
+          "state": "returning-desk",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "light",
+          "sha256": "e451304337773c2827101c965dfe5a6113722a96325c33820901fc586fbdc4d9"
+        },
+        {
+          "state": "returning-desk",
+          "size": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "dark",
+          "sha256": "387e87e5e52070086b113b349ab5c3428855fbf48f0eb1706c51b34be239c166"
+        },
+        {
+          "state": "returning-desk",
+          "size": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "light",
+          "sha256": "b18e4be2285218c9ece90c7110ca979bc43e4ef75911dbfad96ec677fdc8aaac"
+        }
+      ]
+    },
+    {
+      "phase": "after",
+      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+      "artifact": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d",
+      "captures": [
+        {
+          "state": "feature-depth",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "dark",
+          "sha256": "7c349b08c1ac445a4b9d973cad29f4bb686d5e94f0a9325ba594a5c23e1a3dd1"
+        },
+        {
+          "state": "feature-depth",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "light",
+          "sha256": "e923f5481b9814a7121b306f7bc1cf52d10b24d21bd120a48b7f5b7fb92a7272"
+        },
+        {
+          "state": "feature-player",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "dark",
+          "sha256": "aaebd96286ff16f52e972614184dc0be9aeedf111f58e65a33bffd293af50a13"
+        },
+        {
+          "state": "feature-player",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "light",
+          "sha256": "33331522ae02a7e53db3a7f1a71a59a6e57033d6cde5c762ea711531a6af3784"
+        },
+        {
+          "state": "status-beta",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "dark",
+          "sha256": "3205bfb92474642d077b7c1025bf3e2bf4bd6d620969f37c38c78f5ed6c73356"
+        },
+        {
+          "state": "status-beta",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "light",
+          "sha256": "d62155b684ac86d7625a789c5734de6658dd8a9d833428a5322601184015017d"
+        },
+        {
+          "state": "status-release",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "dark",
+          "sha256": "1dcf6cce60316572df17c7afc972aaf7df4065081e2895da6f0fde875ac92d1c"
+        },
+        {
+          "state": "status-release",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "light",
+          "sha256": "623f0ed7bc74cc628adeed7e7055bad23ec09cb9910119fb79d3e2b37f8927f0"
+        },
+        {
+          "state": "media-depth",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "dark",
+          "sha256": "7333131e079bd240c052add66044dc94ed5f34d34a09162984c31b96f20c59a1"
+        },
+        {
+          "state": "media-depth",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "light",
+          "sha256": "6168284e41f737f7e65922d4595e322856a26cf020f06f02319a6a9be73e8649"
+        },
+        {
+          "state": "media-player",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "dark",
+          "sha256": "aecc396d1a8ff32e456d0ef262ce2db57e06fb82ba2482acf65d6118eaa8d08c"
+        },
+        {
+          "state": "media-player",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "light",
+          "sha256": "f9fff874f7d5923e1f0f6e59f3e69207d6b41e6f6b8faaafa2b0288e452fe3f1"
+        },
+        {
+          "state": "feature-depth",
+          "size": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "dark",
+          "sha256": "8c804d3df1828ba471fe9be0484be981bf921b562fdd21d3cc0e36270315feca"
+        },
+        {
+          "state": "feature-depth",
+          "size": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "light",
+          "sha256": "ab5776f453d85e080ae3a4b58ae8339b4a1bfd239831b27b52c88f376b86568b"
+        },
+        {
+          "state": "feature-player",
+          "size": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "dark",
+          "sha256": "6aeff1f9038cd3d373db701ad2348a2f6e36a5f853d333bf49ffbe792b0be4d4"
+        },
+        {
+          "state": "feature-player",
+          "size": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "light",
+          "sha256": "3de66d5df26768639a0772088ecec6dbf7675aa26ae361cb81fb9dc47c07ca7b"
+        },
+        {
+          "state": "status-beta",
+          "size": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "dark",
+          "sha256": "c3a9ae2bc81c9f1a59dbf270b1c00c3019dffc40cb73de2c776be0a61e62a70b"
+        },
+        {
+          "state": "status-beta",
+          "size": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "light",
+          "sha256": "ccaabe585a8366715c23a4a3cf03699bcefdd62f027687da24459a948e702b73"
+        },
+        {
+          "state": "status-release",
+          "size": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "dark",
+          "sha256": "7d7b20d8d661dde15e34c7477ac8a0dabaa3899a9e17e2a4e9a0e94889a35ed1"
+        },
+        {
+          "state": "status-release",
+          "size": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "light",
+          "sha256": "e90030d298253a36caf54759e3f7ae269e1c18d56b111aa385b1389ed683c75a"
+        },
+        {
+          "state": "media-depth",
+          "size": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "dark",
+          "sha256": "c8fd857124295c9a12102646b0bd0f9e779b0c80e5176157c65dd57655d974a1"
+        },
+        {
+          "state": "media-depth",
+          "size": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "light",
+          "sha256": "5f354a9edc9a5113c75479bc089ff686f26df186ee154a95f455d546fdcba9b4"
+        },
+        {
+          "state": "media-player",
+          "size": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "dark",
+          "sha256": "a819d57ce8e0e85ad71aff094351488e116d367d264932693e03aada76bb2dbf"
+        },
+        {
+          "state": "media-player",
+          "size": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "light",
+          "sha256": "43e8b86d934949a5a18f90b88af4dee651c31bd80cd4e5ff92c67e500a67c8e9"
+        },
+        {
+          "state": "returning-desk",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "dark",
+          "sha256": "99a812b7345e0e21daea88c03b57b1449edda266355fbf8b90200f81ed2cd53f"
+        },
+        {
+          "state": "returning-desk",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "light",
+          "sha256": "e451304337773c2827101c965dfe5a6113722a96325c33820901fc586fbdc4d9"
+        },
+        {
+          "state": "returning-desk",
+          "size": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "dark",
+          "sha256": "ea1a664e29c9ccabbc257d77e6ea88531930082a8a6c8223ea245dc1f8fea62c"
+        },
+        {
+          "state": "returning-desk",
+          "size": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "light",
+          "sha256": "901830dfa29a569917ea3b452a79c12df0ba1e4ce8bcf605a10f1fa211fabbd7"
+        }
+      ]
+    },
+    {
+      "phase": "production",
+      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+      "artifact": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d",
+      "captures": [
+        {
+          "state": "feature-depth",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "dark",
+          "sha256": "b1e7b6953614664fd2f6af055a95c5c41725251c79eb29a318587cad610b2cd7"
+        },
+        {
+          "state": "feature-depth",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "light",
+          "sha256": "e923f5481b9814a7121b306f7bc1cf52d10b24d21bd120a48b7f5b7fb92a7272"
+        },
+        {
+          "state": "feature-player",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "dark",
+          "sha256": "9b97de26d8e967d7d773c5e430ceca3921a011585a68031e9abd801d24b10c9c"
+        },
+        {
+          "state": "feature-player",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "light",
+          "sha256": "a40051623b2aeb5e3be3a208b3e55cc4b732998670b2d989e6a14c070d2ce33e"
+        },
+        {
+          "state": "status-beta",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "dark",
+          "sha256": "3205bfb92474642d077b7c1025bf3e2bf4bd6d620969f37c38c78f5ed6c73356"
+        },
+        {
+          "state": "status-beta",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "light",
+          "sha256": "d62155b684ac86d7625a789c5734de6658dd8a9d833428a5322601184015017d"
+        },
+        {
+          "state": "status-release",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "dark",
+          "sha256": "1dcf6cce60316572df17c7afc972aaf7df4065081e2895da6f0fde875ac92d1c"
+        },
+        {
+          "state": "status-release",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "light",
+          "sha256": "623f0ed7bc74cc628adeed7e7055bad23ec09cb9910119fb79d3e2b37f8927f0"
+        },
+        {
+          "state": "media-depth",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "dark",
+          "sha256": "db3e44977595f38d19960e37dc2666816e023d64f59580ec8ecced586dcc2f28"
+        },
+        {
+          "state": "media-depth",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "light",
+          "sha256": "85ffc7c9d6eaf896d9874efb57cf6a1b2b59a1c3040322ea827b192bc9425863"
+        },
+        {
+          "state": "media-player",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "dark",
+          "sha256": "6045fef78f583c96f1908b0ce4717c1157a140a9f81ba260cb7426139e70ed3c"
+        },
+        {
+          "state": "media-player",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "light",
+          "sha256": "e0005f671de297fc81ed19b9a13f22e4a3291bd13d8027428f495f82fbb98a80"
+        },
+        {
+          "state": "feature-depth",
+          "size": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "dark",
+          "sha256": "6df8d4ccf33e7ae7b5542171146ccb7bc1def3e17f4d99125b842b17fedb6ac3"
+        },
+        {
+          "state": "feature-depth",
+          "size": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "light",
+          "sha256": "ab5776f453d85e080ae3a4b58ae8339b4a1bfd239831b27b52c88f376b86568b"
+        },
+        {
+          "state": "feature-player",
+          "size": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "dark",
+          "sha256": "6aeff1f9038cd3d373db701ad2348a2f6e36a5f853d333bf49ffbe792b0be4d4"
+        },
+        {
+          "state": "feature-player",
+          "size": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "light",
+          "sha256": "3de66d5df26768639a0772088ecec6dbf7675aa26ae361cb81fb9dc47c07ca7b"
+        },
+        {
+          "state": "status-beta",
+          "size": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "dark",
+          "sha256": "c3a9ae2bc81c9f1a59dbf270b1c00c3019dffc40cb73de2c776be0a61e62a70b"
+        },
+        {
+          "state": "status-beta",
+          "size": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "light",
+          "sha256": "ccaabe585a8366715c23a4a3cf03699bcefdd62f027687da24459a948e702b73"
+        },
+        {
+          "state": "status-release",
+          "size": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "dark",
+          "sha256": "7d7b20d8d661dde15e34c7477ac8a0dabaa3899a9e17e2a4e9a0e94889a35ed1"
+        },
+        {
+          "state": "status-release",
+          "size": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "light",
+          "sha256": "e90030d298253a36caf54759e3f7ae269e1c18d56b111aa385b1389ed683c75a"
+        },
+        {
+          "state": "media-depth",
+          "size": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "dark",
+          "sha256": "a7bd276c06084818d9e14dc56b283be03dab3f44df1adb14e20cbf5103499447"
+        },
+        {
+          "state": "media-depth",
+          "size": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "light",
+          "sha256": "5f354a9edc9a5113c75479bc089ff686f26df186ee154a95f455d546fdcba9b4"
+        },
+        {
+          "state": "media-player",
+          "size": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "dark",
+          "sha256": "d6277aa0fa0cefa321578f2e55cacb104775c8c2af965cdd6e01fb58d2388441"
+        },
+        {
+          "state": "media-player",
+          "size": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "light",
+          "sha256": "43e8b86d934949a5a18f90b88af4dee651c31bd80cd4e5ff92c67e500a67c8e9"
+        },
+        {
+          "state": "returning-desk",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "dark",
+          "sha256": "99a812b7345e0e21daea88c03b57b1449edda266355fbf8b90200f81ed2cd53f"
+        },
+        {
+          "state": "returning-desk",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "light",
+          "sha256": "e451304337773c2827101c965dfe5a6113722a96325c33820901fc586fbdc4d9"
+        },
+        {
+          "state": "returning-desk",
+          "size": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "dark",
+          "sha256": "ea1a664e29c9ccabbc257d77e6ea88531930082a8a6c8223ea245dc1f8fea62c"
+        },
+        {
+          "state": "returning-desk",
+          "size": "mobile",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "light",
+          "sha256": "901830dfa29a569917ea3b452a79c12df0ba1e4ce8bcf605a10f1fa211fabbd7"
+        }
+      ]
+    }
+  ],
+  "visualReceipt": {
+    "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+    "artifactFingerprint": {
+      "digest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
+    },
+    "inspection": {
+      "renderedPixelsReviewed": true,
+      "blockingDefectsOpen": 0,
+      "reviewedAt": "2026-12-15T19:40:53.391Z",
+      "reviewScope": "Features, Media, Updates, and returning Desk in both themes at desktop and phone widths"
+    }
+  },
+  "exactPairedPhoneBrowser": {
+    "revisions": [
+      "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+      "1146a0932f691c0ce366ffe4887df651d3f4f4e9"
+    ],
+    "pairsPerMeasurement": 7,
+    "measurements": [
+      {
+        "metric": "clickToReadyMs",
+        "profile": "phone-viewport-in-page",
+        "priorMedianMs": 1802,
+        "candidateMedianMs": 1889,
+        "pairedMedianChangeMs": 123,
+        "increases": 6,
+        "decreases": 1
+      },
+      {
+        "metric": "clickToSettledDeskMs",
+        "profile": "phone-viewport-in-page",
+        "priorMedianMs": 2149,
+        "candidateMedianMs": 1889,
+        "pairedMedianChangeMs": -224,
+        "increases": 0,
+        "decreases": 7
+      },
+      {
+        "metric": "rosterVisibleMs",
+        "profile": "phone-viewport-in-page",
+        "priorMedianMs": 153,
+        "candidateMedianMs": 144,
+        "pairedMedianChangeMs": -6,
+        "increases": 1,
+        "decreases": 5
+      }
+    ]
+  },
+  "field": {
+    "observedAt": "2026-12-15T19:39:13.035Z",
+    "route": "/game",
+    "acceptance": "insufficient current field observations"
+  },
+  "previousReleaseComparison": {
+    "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+    "previousRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+    "pairsPerProfile": 7,
+    "completedSeasons": 30,
+    "fixtureSha256": "8b88adccea9f371c8a9a11d9b58e972619c3fb638fdbd689afe5b55743d290ec",
+    "result": [
+      {
+        "profile": "desktop-worker",
+        "releases": [
+          {
+            "revision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+            "runs": 7,
+            "scores": {
+              "coldReadyMs": {
+                "p50": 1501,
+                "p75": 1535
+              },
+              "startLeagueMs": {
+                "p50": 2338,
+                "p75": 2349
+              },
+              "rosterVisibleMs": {
+                "p50": 132,
+                "p75": 138
+              },
+              "portraitVisibleMs": {
+                "p50": 611,
+                "p75": 645
+              },
+              "advanceWeekMs": {
+                "p50": 2147,
+                "p75": 2243
+              },
+              "warmResumeMs": {
+                "p50": 3617,
+                "p75": 3626
+              },
+              "longNamedLoadMs": {
+                "p50": 12547,
+                "p75": 12576
+              },
+              "longEncodedBytes": {
+                "p50": 11890511,
+                "p75": 11890513
+              },
+              "longRawBytes": {
+                "p50": 147015557,
+                "p75": 147015557
+              }
+            }
+          },
+          {
+            "revision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+            "runs": 7,
+            "scores": {
+              "coldReadyMs": {
+                "p50": 1519,
+                "p75": 1764
+              },
+              "startLeagueMs": {
+                "p50": 2326,
+                "p75": 2353
+              },
+              "rosterVisibleMs": {
+                "p50": 138,
+                "p75": 149
+              },
+              "portraitVisibleMs": {
+                "p50": 632,
+                "p75": 664
+              },
+              "advanceWeekMs": {
+                "p50": 2221,
+                "p75": 2248
+              },
+              "warmResumeMs": {
+                "p50": 3628,
+                "p75": 3634
+              },
+              "longNamedLoadMs": {
+                "p50": 12444,
+                "p75": 12546
+              },
+              "longEncodedBytes": {
+                "p50": 11890511,
+                "p75": 11890515
+              },
+              "longRawBytes": {
+                "p50": 147015557,
+                "p75": 147015557
+              }
+            }
+          }
+        ],
+        "pairedChanges": {
+          "coldReadyMs": {
+            "median": 8,
+            "min": -4,
+            "max": 459,
+            "decreased": 1,
+            "increased": 5
+          },
+          "startLeagueMs": {
+            "median": 13,
+            "min": -189,
+            "max": 109,
+            "decreased": 2,
+            "increased": 5
+          },
+          "rosterVisibleMs": {
+            "median": 5,
+            "min": -7,
+            "max": 60,
+            "decreased": 1,
+            "increased": 4
+          },
+          "portraitVisibleMs": {
+            "median": 10,
+            "min": -479,
+            "max": 52,
+            "decreased": 2,
+            "increased": 5
+          },
+          "advanceWeekMs": {
+            "median": 25,
+            "min": -317,
+            "max": 160,
+            "decreased": 3,
+            "increased": 4
+          },
+          "warmResumeMs": {
+            "median": 11,
+            "min": -31,
+            "max": 74,
+            "decreased": 2,
+            "increased": 5
+          },
+          "longNamedLoadMs": {
+            "median": 28,
+            "min": -274,
+            "max": 464,
+            "decreased": 3,
+            "increased": 4
+          },
+          "longEncodedBytes": {
+            "median": 0,
+            "min": -4,
+            "max": 8,
+            "decreased": 2,
+            "increased": 3
+          },
+          "longRawBytes": {
+            "median": 0,
+            "min": 0,
+            "max": 3,
+            "decreased": 0,
+            "increased": 2
+          }
+        }
+      },
+      {
+        "profile": "phone-viewport-in-page",
+        "releases": [
+          {
+            "revision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+            "runs": 7,
+            "scores": {
+              "coldReadyMs": {
+                "p50": 1654,
+                "p75": 1674
+              },
+              "startLeagueMs": {
+                "p50": 2136,
+                "p75": 2203
+              },
+              "rosterVisibleMs": {
+                "p50": 126,
+                "p75": 128
+              },
+              "portraitVisibleMs": {
+                "p50": 615,
+                "p75": 633
+              },
+              "advanceWeekMs": {
+                "p50": 2255,
+                "p75": 2355
+              },
+              "warmResumeMs": {
+                "p50": 3738,
+                "p75": 3775
+              },
+              "longNamedLoadMs": {
+                "p50": 12564,
+                "p75": 13108
+              },
+              "longEncodedBytes": {
+                "p50": 11890511,
+                "p75": 11890513
+              },
+              "longRawBytes": {
+                "p50": 147015557,
+                "p75": 147015557
+              }
+            }
+          },
+          {
+            "revision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+            "runs": 7,
+            "scores": {
+              "coldReadyMs": {
+                "p50": 1643,
+                "p75": 1670
+              },
+              "startLeagueMs": {
+                "p50": 2096,
+                "p75": 2145
+              },
+              "rosterVisibleMs": {
+                "p50": 156,
+                "p75": 165
+              },
+              "portraitVisibleMs": {
+                "p50": 601,
+                "p75": 622
+              },
+              "advanceWeekMs": {
+                "p50": 2220,
+                "p75": 2330
+              },
+              "warmResumeMs": {
+                "p50": 3608,
+                "p75": 3741
+              },
+              "longNamedLoadMs": {
+                "p50": 12306,
+                "p75": 12452
+              },
+              "longEncodedBytes": {
+                "p50": 11890511,
+                "p75": 11890511
+              },
+              "longRawBytes": {
+                "p50": 147015557,
+                "p75": 147015557
+              }
+            }
+          }
+        ],
+        "pairedChanges": {
+          "coldReadyMs": {
+            "median": 10,
+            "min": -114,
+            "max": 56,
+            "decreased": 3,
+            "increased": 4
+          },
+          "startLeagueMs": {
+            "median": 18,
+            "min": -311,
+            "max": 120,
+            "decreased": 3,
+            "increased": 4
+          },
+          "rosterVisibleMs": {
+            "median": 36,
+            "min": 13,
+            "max": 41,
+            "decreased": 0,
+            "increased": 7
+          },
+          "portraitVisibleMs": {
+            "median": 1,
+            "min": -58,
+            "max": 75,
+            "decreased": 3,
+            "increased": 4
+          },
+          "advanceWeekMs": {
+            "median": 2,
+            "min": -278,
+            "max": 250,
+            "decreased": 3,
+            "increased": 4
+          },
+          "warmResumeMs": {
+            "median": -130,
+            "min": -265,
+            "max": 215,
+            "decreased": 5,
+            "increased": 2
+          },
+          "longNamedLoadMs": {
+            "median": -446,
+            "min": -1292,
+            "max": 292,
+            "decreased": 5,
+            "increased": 2
+          },
+          "longEncodedBytes": {
+            "median": 0,
+            "min": -4,
+            "max": 8,
+            "decreased": 2,
+            "increased": 1
+          },
+          "longRawBytes": {
+            "median": 0,
+            "min": -3,
+            "max": 3,
+            "decreased": 1,
+            "increased": 3
+          }
+        }
+      }
+    ],
+    "field": {
+      "observedAt": "2026-12-15T17:20:44.721Z",
+      "route": "/game",
+      "acceptance": "insufficient current field observations"
+    }
+  },
+  "remaining": "Current field and physical-device measurements remain insufficient for acceptance. Phone-width roster display had a 36 ms median paired increase on the preceding comparison and a smaller decrease for this candidate in the next comparison. Blinded portrait recognition, paired football playtests, support delivery and reply, and the production role check remain open alongside lifecycle approval."
+}

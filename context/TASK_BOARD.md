@@ -15,6 +15,7 @@
 - [x] Compare the 30-season Hall of Fame optimization with the previous release and verify identical recovery and gallery output.
 - [x] Reuse the decoded save for named checkpoints, backups and rewind and verify a 30-season restore.
 - [x] Verify richer player backgrounds, the full depth and rating views, and keyboard entry on both Pages origins.
+- [x] Verify returning Desk stability and updated Features, Media, and Updates on both Pages origins.
 - [ ] Establish the phone-width and field performance acceptance with repeatable session evidence.
 - [x] Ship and verify player histories, roster ratings, returning careers and position-specific Hall cards through exact release gates.
 - [x] Use readable award names in archived player updates and verify faster player dossiers on staging and production.

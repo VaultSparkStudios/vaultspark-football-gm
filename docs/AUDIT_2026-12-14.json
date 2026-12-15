@@ -656,6 +656,11 @@
           "at": "2026-12-15T10:04:51.406Z",
           "status": "blocked",
           "note": "An established 30-season save opens without the first-run contract on both hosted origins. A previous release reopened the new checkpoint, advanced a week, and the candidate restored its save and portrait. Unaided participant observations remain open. See reports/s145-player-story-workspaces-release.json."
+        },
+        {
+          "at": "2026-12-15T19:40:55.328Z",
+          "status": "blocked",
+          "note": "Returning Desk layout shift ranged from 0.1052 to 0.1456 in the prior local build, 0 to 0.0036 on exact staging, and 0 to 0.0036 in production browser runs. In seven matched phone-width browser runs, the first Ready state had medians of 1802 ms and 1889 ms. The visible Desk with its panels in place had medians of 2149 ms and 1889 ms. Median roster display in a separate seven-pair run was 153 ms and 144 ms. The candidate passed 11 CI jobs and 339 responsive captures. Both origins passed 14 provenance checks and 106 scripted keyboard and layout checkpoints. The previous release reopened the new save, and the candidate restored it. Paired human first-session and return acceptance remains open. See reports/s145-return-layout-and-public-tour-release.json."
         }
       ],
       "ladder": {
@@ -717,6 +722,11 @@
           "at": "2026-12-14T13:11:27.319Z",
           "status": "shipped",
           "note": "Exact staging verified 16 HTML and five machine-readable routes and three intentional 404s, with production provenance. Canonical public claims reflect free early access."
+        },
+        {
+          "at": "2026-12-15T19:40:55.339Z",
+          "status": "shipped",
+          "note": "Exact early-access Features, Media, and Updates show the current depth chart and player background. See reports/s145-return-layout-and-public-tour-release.json."
         }
       ],
       "ladder": {
@@ -888,6 +898,11 @@
           "at": "2026-12-15T14:14:46.379Z",
           "status": "blocked",
           "note": "On a 30-season snapshot, five matched Node runs per path preserved the full restored hash and checkpoint stamp. The median migration and session rebuild went from 4,844 to 3,443 ms. Browser named-checkpoint medians were 13.0 and 12.2 seconds on desktop and 13.5 and 12.5 seconds at phone width in three matched trials per version. The new build was faster in 6 of six browser pairs. Median within-pair changes were -783 ms and -537 ms respectively. The small browser matrix leaves broader field performance and the beta no-regression gate open. See reports/s145-named-load-and-draft-receipts-release.json."
+        },
+        {
+          "at": "2026-12-15T19:40:55.335Z",
+          "status": "blocked",
+          "note": "Lab return stability is verified. In seven matched phone-width browser runs, the first Ready state had medians of 1802 ms and 1889 ms. The visible Desk with its panels in place had medians of 2149 ms and 1889 ms. Median roster display in a separate seven-pair run was 153 ms and 144 ms. The previous phone roster comparison showed a median paired increase of 36 ms. Physical-device and live field acceptance remain open. See reports/s145-return-layout-and-public-tour-release.json."
         }
       ],
       "ladder": {
@@ -1156,6 +1171,11 @@
           "at": "2026-12-15T17:02:54.985Z",
           "status": "blocked",
           "note": "Both origins passed 106 desktop and narrow keyboard and layout checkpoints. Broader accessibility and physical-device playtests, blinded portrait recognition, field performance, support delivery and reply, and the production role check remain open alongside lifecycle approval. See reports/s145-career-depth-and-keyboard-release.json."
+        },
+        {
+          "at": "2026-12-15T19:40:55.343Z",
+          "status": "blocked",
+          "note": "Current field and physical-device measurements remain insufficient for acceptance. Phone-width roster display had a 36 ms median paired increase on the preceding comparison and a smaller decrease for this candidate in the next comparison. Blinded portrait recognition, paired football playtests, support delivery and reply, and the production role check remain open alongside lifecycle approval. See reports/s145-return-layout-and-public-tour-release.json."
         }
       ],
       "ladder": {
@@ -1450,5 +1470,5 @@
     "premiseDigest": "6d3ed853b7a764952c2e622ad1b707c969a15f1d7aff03b7c3078e9ef2b0933e",
     "implementationDirty": []
   },
-  "executionUpdatedAt": "2026-12-15T17:02:54.985Z"
+  "executionUpdatedAt": "2026-12-15T19:40:55.343Z"
 }

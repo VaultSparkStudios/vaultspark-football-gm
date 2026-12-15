@@ -148,6 +148,16 @@ The exact early-access release passed 11 CI jobs and 339 responsive captures. St
 
 [Career, depth chart and keyboard release evidence](../reports/s145-career-depth-and-keyboard-release.json)
 
+## 2026-12-15 — Session 145 — Desk return and public feature tour
+
+The returning Desk prepares the Census notice, Advisor, and situational controls during its opening overlay. A 750 ms limit lets the Desk open when a panel stalls. Features, Media, and Updates now show the full depth chart and football backgrounds from the game.
+
+Returning Desk layout shift ranged from 0.1052 to 0.1456 in the prior local build, 0 to 0.0036 on exact staging, and 0 to 0.0036 in production browser runs. In seven matched phone-width browser runs, the first Ready state had medians of 1802 ms and 1889 ms. The visible Desk with its panels in place had medians of 2149 ms and 1889 ms. Median roster display in a separate seven-pair run was 153 ms and 144 ms. The candidate passed 11 CI jobs and 339 responsive captures. Both origins passed 14 provenance checks and 106 scripted keyboard and layout checkpoints. The previous release reopened the new save, and the candidate restored it.
+
+Current field and physical-device measurements remain insufficient for acceptance. Phone-width roster display had a 36 ms median paired increase on the preceding comparison and a smaller decrease for this candidate in the next comparison. Blinded portrait recognition, paired football playtests, support delivery and reply, and the production role check remain open alongside lifecycle approval.
+
+[Returning Desk and public feature tour evidence](../reports/s145-return-layout-and-public-tour-release.json)
+
 ## Remaining acceptance
 
 Production database role verification, mailbox delivery and reply, a named support operator, blinded portrait recognition, paired Football GM playtests, and public-beta or launch authority remain open. The two verified roster fixes cover late data and late module completion. The earlier isolated live timeout was never tied to a specific cause. The wider desk redesign remains open.

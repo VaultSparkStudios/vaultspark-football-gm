@@ -6,7 +6,7 @@ Session Intent: Implement the admitted 15-outcome plan, push main, and deploy th
 
 Outcome: Partial. The verified early-access release adds football backgrounds, optional offseason skill training, and a complete position-grouped depth chart. Position-specific ratings and production lead the player evaluation. Earlier verified work expanded fictional portraits and lets a GM compare players, preview a lineup change, and find its result in Club Chronicle. The authorized participant and operational beta checks are still open.
 
-Deploy: Staging and production Pages serve 58d79a7fe0e9adf80b027e5c9d134edfd0614a0a. Artifact a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7. The Community API is on 2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9.
+Deploy: Staging and production Pages serve 1146a0932f691c0ce366ffe4887df651d3f4f4e9. Artifact 8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d. The Community API is on 2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9.
 
 This native implementation goal continued the admitted Session 145 audit. The association is in the local session evidence.
 
@@ -131,6 +131,16 @@ Fictional profiles now show a featured high school accomplishment and connect co
 The exact early-access release passed 11 CI jobs and 339 responsive captures. Staging and production each passed 14 provenance checks and 106 browser keyboard and layout checkpoints. The previous release reopened the new save and the candidate restored its career and portrait. The Community API reported HTTP 200 and schema 5.
 
 [Career, depth chart and keyboard release evidence](../reports/s145-career-depth-and-keyboard-release.json)
+
+## 2026-12-15 — Session 145 — Desk return and public feature tour
+
+The returning Desk prepares the Census notice, Advisor, and situational controls during its opening overlay. A 750 ms limit lets the Desk open when a panel stalls. Features, Media, and Updates now show the full depth chart and football backgrounds from the game.
+
+Returning Desk layout shift ranged from 0.1052 to 0.1456 in the prior local build, 0 to 0.0036 on exact staging, and 0 to 0.0036 in production browser runs. In seven matched phone-width browser runs, the first Ready state had medians of 1802 ms and 1889 ms. The visible Desk with its panels in place had medians of 2149 ms and 1889 ms. Median roster display in a separate seven-pair run was 153 ms and 144 ms. The candidate passed 11 CI jobs and 339 responsive captures. Both origins passed 14 provenance checks and 106 scripted keyboard and layout checkpoints. The previous release reopened the new save, and the candidate restored it.
+
+Current field and physical-device measurements remain insufficient for acceptance. Phone-width roster display had a 36 ms median paired increase on the preceding comparison and a smaller decrease for this candidate in the next comparison. Blinded portrait recognition, paired football playtests, support delivery and reply, and the production role check remain open alongside lifecycle approval.
+
+[Returning Desk and public feature tour evidence](../reports/s145-return-layout-and-public-tour-release.json)
 
 ## Open Acceptance
 

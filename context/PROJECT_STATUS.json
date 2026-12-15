@@ -4,7 +4,7 @@
   "name": "Franchise Architect: Football",
   "status": "active",
   "health": "yellow",
-  "currentFocus": "Release truth is receipt-derived: 9 production routes, origin health at 58d79a7fe0e9adf80b027e5c9d134edfd0614a0a, required edge headers verified; evidence current through 2026-12-16T17:01:14.593Z. Launch remains HOLD; independent gates are not collapsed.",
+  "currentFocus": "Release truth is receipt-derived: 9 production routes, origin health at 1146a0932f691c0ce366ffe4887df651d3f4f4e9, required edge headers verified; evidence current through 2026-12-16T19:37:53.073Z. Launch remains HOLD; independent gates are not collapsed.",
   "nextMilestone": "Prove delivered on-domain email and reply identity; record founder approval bound to the candidate; reconcile authoritative lifecycle state before any launch flip.",
   "blockers": [
     "Launch HOLD — email-delivery-unverified, founder-approval-unverified, lifecycle-authority-unverified."
@@ -22,12 +22,12 @@
     "protocol": "oidc-authorization-code-s256-pkce",
     "migrationPosture": "passport-v1-artifacts-removed; relying-party registration and end-to-end verification still required"
   },
-  "truthAuditStatus": "Broader accessibility and physical-device playtests, blinded portrait recognition, field performance, support delivery and reply, and the production role check remain open alongside lifecycle approval.",
+  "truthAuditStatus": "Current field and physical-device measurements remain insufficient for acceptance. Phone-width roster display had a 36 ms median paired increase on the preceding comparison and a smaller decrease for this candidate in the next comparison. Blinded portrait recognition, paired football playtests, support delivery and reply, and the production role check remain open alongside lifecycle approval.",
   "truthAuditLastRun": "2026-12-15",
   "ignisScore": 41796,
   "ignisGrade": "FORGE",
   "ignisLastComputed": "2026-12-12",
-  "testSuiteStatus": "Exact CI 49572221575 passed 11 jobs. Pages workflow 49572727607 captured 339 responsive states.",
+  "testSuiteStatus": "Exact CI 49608871673 passed 11 jobs. Pages workflow 49609714277 captured 339 responsive states.",
   "testsPassing": null,
   "testsTotal": null,
   "session8Summary": {
@@ -194,7 +194,7 @@
   "runtimeUrl": "https://playfranchisearchitect.com/",
   "entropyScore": 0.177,
   "entropyLastComputed": "2026-12-12",
-  "lastSessionSummary": "Fictional profiles now show a featured high school accomplishment and connect college training to the player's optional offseason skill work. Their dated club notes distinguish human-interest fiction from recorded awards, workouts and recovery. The Depth Chart starts in All positions, with keyboard shortcuts that jump to each group. Both roster views can compare key position ratings, individual strengths and ability groups. Shared public navigation and the game have skip links. Quick View moves focus into the full workspace when it opens. The exact early-access release passed 11 CI jobs and 339 responsive captures. Staging and production each passed 14 provenance checks and 106 browser keyboard and layout checkpoints. The previous release reopened the new save and the candidate restored its career and portrait. The Community API reported HTTP 200 and schema 5.",
+  "lastSessionSummary": "The returning Desk prepares the Census notice, Advisor, and situational controls during its opening overlay. A 750 ms limit lets the Desk open when a panel stalls. Features, Media, and Updates now show the full depth chart and football backgrounds from the game. Returning Desk layout shift ranged from 0.1052 to 0.1456 in the prior local build, 0 to 0.0036 on exact staging, and 0 to 0.0036 in production browser runs. In seven matched phone-width browser runs, the first Ready state had medians of 1802 ms and 1889 ms. The visible Desk with its panels in place had medians of 2149 ms and 1889 ms. Median roster display in a separate seven-pair run was 153 ms and 144 ms. The candidate passed 11 CI jobs and 339 responsive captures. Both origins passed 14 provenance checks and 106 scripted keyboard and layout checkpoints. The previous release reopened the new save, and the candidate restored it.",
   "testingSurfaces": [
     {
       "type": "local",
@@ -261,16 +261,16 @@
     "schemaVersion": "1.1",
     "kind": "structured-release-evidence",
     "source": "scripts/launch-evidence-report.mjs",
-    "receiptSha256": "13d42745d044923461293547e5eff4311271c4a369449f13caac2d0d4310167e",
-    "checkedAt": "2026-12-15T17:01:14.593Z",
+    "receiptSha256": "30554b5fcfb3be22d80567d271d324e0eb3091bc7c9acec1391fcc41cbc37e17",
+    "checkedAt": "2026-12-15T19:37:53.073Z",
     "evidenceWindow": {
-      "observedAt": "2026-12-15T17:01:14.593Z",
+      "observedAt": "2026-12-15T19:37:53.073Z",
       "maxAgeMs": 86400000,
-      "expiresAt": "2026-12-16T17:01:14.593Z",
+      "expiresAt": "2026-12-16T19:37:53.073Z",
       "statusAtIssue": "current"
     },
     "runtimeUrl": "https://playfranchisearchitect.com",
-    "deployedRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+    "deployedRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
     "routes": {
       "verified": true,
       "checked": 9
@@ -291,7 +291,7 @@
     },
     "exactRevision": {
       "verified": true,
-      "expected": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a"
+      "expected": "1146a0932f691c0ce366ffe4887df651d3f4f4e9"
     },
     "independentStaging": {
       "verified": true
@@ -312,11 +312,11 @@
   },
   "stagingAuthority": {
     "schemaVersion": "1.0",
-    "receiptSha256": "edab02c5b7c06f5ccca56bea9c53793c8943dfa24ca161bfba5cbe6d5b6b351f",
-    "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+    "receiptSha256": "d8fcc7b525cc3dc1834840860a68bb56270af140063d7eb17dce9f662953e0d4",
+    "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
     "artifactFingerprint": {
       "algorithm": "sha256",
-      "digest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7",
+      "digest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d",
       "files": 501,
       "exclusions": [
         "_health",
@@ -324,47 +324,47 @@
         "edge-policy-receipt.json"
       ]
     },
-    "deploymentId": "dec7cd88-542f-49d7-80cb-2415e7389932",
+    "deploymentId": "e85b4ba5-d163-471b-adfb-0c5bf796bac5",
     "stableUrl": "https://staging.playfranchisearchitect.com",
     "domainStatus": "active",
     "provenance": {
       "status": "verified",
       "checksPassed": 14,
       "checksTotal": 14,
-      "checkedAt": "2026-12-15T15:09:46.890Z"
+      "checkedAt": "2026-12-15T17:56:20.805Z"
     },
     "rollback": {
-      "previousDeploymentId": "75b46096-a8c1-4537-b943-9329cf5fe87a",
+      "previousDeploymentId": "dec7cd88-542f-49d7-80cb-2415e7389932",
       "available": true
     },
     "verified": true,
-    "observedAt": "2026-12-15T15:09:46.891Z"
+    "observedAt": "2026-12-15T17:56:20.806Z"
   },
-  "lastCloseoutAt": "2026-12-15T17:01:14.033Z",
+  "lastCloseoutAt": "2026-12-15T19:37:52.520Z",
   "performanceAuthority": {
     "schemaVersion": "1.0",
-    "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
-    "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7",
+    "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+    "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d",
     "origin": "https://staging.playfranchisearchitect.com",
     "route": "/",
     "verified": true,
-    "observedAt": "2026-12-15T15:12:20.498Z",
-    "receipt": "reports/s145-career-depth-and-keyboard-release.json",
-    "receiptSha256": "c1c9b789fdbf07605727e8e0582c1268532b51bd5e5a01231bfb56383a3806b8",
+    "observedAt": "2026-12-15T18:01:18.980Z",
+    "receipt": "reports/s145-return-layout-and-public-tour-release.json",
+    "receiptSha256": "67a87a181e6d1f00eea7eefe4b2aaafb8b73be4daf83125bb49bc4dc2a77ddfd",
     "profiles": [
       {
         "name": "desktop",
         "runs": 7,
-        "lcpMs": 468,
+        "lcpMs": 500,
         "inpMs": 24,
-        "cls": 0.0121
+        "cls": 0.0124
       },
       {
         "name": "mobile",
         "runs": 7,
-        "lcpMs": 436,
+        "lcpMs": 652,
         "inpMs": 16,
-        "cls": 0.0483
+        "cls": 0.0487
       }
     ],
     "note": "Twelve local named-save loads used three matched pairs per runtime. Desktop worker median load fell from 16.47 to 12.25 seconds, with a faster load in all three pairs. Phone-width in-page median load rose from 15.79 to 16.52 seconds, with a faster load in two of three pairs. The ballot and gallery data, recovery snapshot digest and stored save size matched in both profiles. Phone hardware, field timing and the broader no-regression threshold remain unverified."
@@ -372,31 +372,31 @@
   "releaseAuthority": {
     "schemaVersion": "1.0",
     "kind": "unified-release-authority",
-    "observedAt": "2026-12-15T17:02:54.956Z",
+    "observedAt": "2026-12-15T19:40:55.319Z",
     "status": "verified",
-    "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
-    "publicationRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
+    "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+    "publicationRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
     "publicationDelta": null,
     "artifactFingerprint": {
       "algorithm": "sha256",
-      "digest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+      "digest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
     },
     "identities": {
       "staging": {
-        "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
-        "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+        "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+        "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
       },
       "production": {
-        "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
-        "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+        "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+        "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
       },
       "visual": {
-        "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
-        "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+        "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+        "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
       },
       "performance": {
-        "sourceRevision": "58d79a7fe0e9adf80b027e5c9d134edfd0614a0a",
-        "artifactDigest": "a04675bf4c57e2eb9d6330f8d90c178499c680d6b6fc1ff87c829920807ef6d7"
+        "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+        "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
       }
     },
     "checks": [
@@ -442,12 +442,12 @@
       "note": "Backend runtime is independently attested and is not collapsed into the static artifact identity."
     },
     "receipts": {
-      "stagingSha256": "51d73d161c12228d5fe5327661a1963d5b34f2f7166d4f6368432feb96f17558",
-      "productionSha256": "2e28ecafca639c8cddce062703734c31c477b2e79cbf8d9b2948b0e939bca683",
-      "visualSha256": "31a625dad0cb9708c75b2a8ed8a7ec3685b4045adbc3fc7adf91afdf1f5a13bd",
-      "performanceSha256": "e90656f68dc376285f0ecaf869addd1109e55c768c6c1129bdbb31fd1b6cd001"
+      "stagingSha256": "40cadb9cc596461fdb8a0be3b1b7f248df0bcd5b0808152f2066e6df29754880",
+      "productionSha256": "8d2478d160ac7d5620bfd24192b25edd25c41f2407bf9d4cf7fe64e4cfe4b379",
+      "visualSha256": "2dbb24b97454b63f9c40341cfa6fb81fed0f1125cdf8e36fbb85f7f062a06407",
+      "performanceSha256": "1843e48cd589ae47309c79d6cda66d47a0a04f3b951072f40572c177ed250416"
     },
-    "receiptSha256": "c1fcd45b6bbe4edc8778b02f1acf30f33d0b8bd88410af24f80aa4849e0bdefd"
+    "receiptSha256": "ac41f75c48ed68b39f70661f5f07d74e0e1cfe3b5ff85dfd9e83ba84c690e2cd"
   },
   "launchReady": false,
   "sil": {
@@ -479,9 +479,9 @@
   "sessionState": {
     "version": 1,
     "durableSession": 145,
-    "currentFocus": "Release truth is receipt-derived: 9 production routes, origin health at 58d79a7fe0e9adf80b027e5c9d134edfd0614a0a, required edge headers verified; evidence current through 2026-12-16T17:01:14.593Z. Launch remains HOLD; independent gates are not collapsed.",
+    "currentFocus": "Release truth is receipt-derived: 9 production routes, origin health at 1146a0932f691c0ce366ffe4887df651d3f4f4e9, required edge headers verified; evidence current through 2026-12-16T19:37:53.073Z. Launch remains HOLD; independent gates are not collapsed.",
     "nextMilestone": "Prove delivered on-domain email and reply identity; record founder approval bound to the candidate; reconcile authoritative lifecycle state before any launch flip.",
-    "lastSessionSummary": "Fictional profiles now show a featured high school accomplishment and connect college training to the player's optional offseason skill work. Their dated club notes distinguish human-interest fiction from recorded awards, workouts and recovery. The Depth Chart starts in All positions, with keyboard shortcuts that jump to each group. Both roster views can compare key position ratings, individual strengths and ability groups. Shared public navigation and the game have skip links. Quick View moves focus into the full workspace when it opens. The exact early-access release passed 11 CI jobs and 339 responsive captures. Staging and production each passed 14 provenance checks and 106 browser keyboard and layout checkpoints. The previous release reopened the new save and the candidate restored its career and portrait. The Community API reported HTTP 200 and schema 5."
+    "lastSessionSummary": "The returning Desk prepares the Census notice, Advisor, and situational controls during its opening overlay. A 750 ms limit lets the Desk open when a panel stalls. Features, Media, and Updates now show the full depth chart and football backgrounds from the game. Returning Desk layout shift ranged from 0.1052 to 0.1456 in the prior local build, 0 to 0.0036 on exact staging, and 0 to 0.0036 in production browser runs. In seven matched phone-width browser runs, the first Ready state had medians of 1802 ms and 1889 ms. The visible Desk with its panels in place had medians of 2149 ms and 1889 ms. Median roster display in a separate seven-pair run was 153 ms and 144 ms. The candidate passed 11 CI jobs and 339 responsive captures. Both origins passed 14 provenance checks and 106 scripted keyboard and layout checkpoints. The previous release reopened the new save, and the candidate restored it."
   },
   "partialCloseout": {
     "session": 117,

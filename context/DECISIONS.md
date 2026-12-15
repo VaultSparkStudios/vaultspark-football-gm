@@ -113,3 +113,7 @@ Use private decoded snapshots directly when the save store has just parsed them.
 ## 2026-12-15 — Session 145 — Career stories, full depth and keyboard entry
 
 Show the complete roster when opening Depth Chart and keep lineup changes inside individual position rooms. Keep the pre-pro backstory independent of scouting visibility and derive training eligibility from the current roster and ratings rules.
+
+## 2026-12-15 — Session 145 — Desk return and public feature tour
+
+Allow the returning Desk to settle before removing the opening overlay. Bound that wait at 750 ms so a missing optional panel cannot strand the player. Keep tracking after the Ready state.
