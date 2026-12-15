@@ -73,6 +73,8 @@ export function renderRoster() {
   document.getElementById("rosterPlayerActions").hidden = !ownClub;
   const needle = document.getElementById("rosterPlayerSearch").value.trim().toLocaleLowerCase();
   const availability = document.getElementById("rosterAvailabilityFilter").value;
+  const showStrengths = document.getElementById("rosterRatingsView").value === "strengths";
+  const ratingsColumn = showStrengths ? "bestAt" : "keyRatings";
   const visible = state.roster.filter(player => {
     if (!player.name.toLocaleLowerCase().includes(needle)) return false;
     if (!availability) return true;
@@ -87,7 +89,8 @@ export function renderRoster() {
     pos: player.pos,
     age: player.age,
     ovr: player.overall,
-    bestAt: (player.attributes?.topAbilities || []).map(({ label, value }) => `${label} ${value}`).join(" · ") || "–",
+    [ratingsColumn]: (showStrengths ? player.attributes?.topAbilities : player.keyRatings?.slice(0, 3))
+      ?.map(({ label, value, derived }) => `${label} ${value}${derived ? " (est.)" : ""}`).join(" · ") || "–",
     pot: player.potential,
     dev: player.devTrait ?? "-",
     fit: player.schemeFit ?? "-",

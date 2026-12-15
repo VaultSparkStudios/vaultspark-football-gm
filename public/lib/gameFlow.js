@@ -497,7 +497,7 @@ export async function loadRoster() {
   const roster = await loadUiIsland("roster");
   const actions=await import('./rosterActions.js');actions.bindRosterActions();
   const teamId = (document.getElementById("rosterTeamSelect").value || state.dashboard?.controlledTeamId || "BUF").toUpperCase();
-  const query = new URLSearchParams({ team: teamId, portraits: "1" });
+  const query = new URLSearchParams({ team: teamId, portraits: "1", evaluation: "1" });
   const pos = document.getElementById("rosterPosFilter").value;
   const minOverall = document.getElementById("rosterMinOverallFilter").value;
   const minAge = document.getElementById("rosterMinAgeFilter").value;
@@ -511,7 +511,7 @@ export async function loadRoster() {
   const data = await api(`/api/roster?${query.toString()}`);
   const claims = data.injuryClaims?.length ? await loadUiIsland("injuryClaims") : getLoadedUiIsland("injuryClaims");
   const currentTeamId = (document.getElementById("rosterTeamSelect").value || state.dashboard?.controlledTeamId || "BUF").toUpperCase();
-  const currentKey = new URLSearchParams({ team: currentTeamId, portraits: "1" });
+  const currentKey = new URLSearchParams({ team: currentTeamId, portraits: "1", evaluation: "1" });
   const currentPos = document.getElementById("rosterPosFilter").value;
   const currentMinOverall = document.getElementById("rosterMinOverallFilter").value;
   const currentMinAge = document.getElementById("rosterMinAgeFilter").value;
@@ -710,6 +710,7 @@ export async function loadDepthChart() {
     table.replaceChildren();
     table.insertRow().insertCell().textContent = position === "ALL" ? "Loading the full depth chart…" : "Loading this position…";
     document.getElementById("depthCompare").hidden = true;
+    document.getElementById("depthRatingsViewLabel").hidden = true;
     document.getElementById("depthRoomSummary").textContent = "";
     for (const id of ["depthBestLineupBtn", "saveDepthBtn", "depthUndoBtn"]) document.getElementById(id).hidden = true;
   }

@@ -137,6 +137,7 @@ export function renderPlayerEvaluation(evaluation = {}) {
 
 export function renderPlayerLife(life, player) {
   const { path, career, updates = [], canTrain, trainingQueued } = life || {};
+  const chapters = career?.chapters || [];
   const id = escapeHtml(player.id);
   const button = (program, label, pressed) => `<button type="button" class="body-program-btn${pressed ? " active" : ""}" data-player-id="${id}" data-program="${program}" aria-pressed="${pressed}">${escapeHtml(label)}</button>`;
   const training = canTrain || trainingQueued ? `<section class="player-life-training"><h4>Offseason skill training</h4>
@@ -146,15 +147,18 @@ export function renderPlayerLife(life, player) {
   return `<section id="playerBackground" class="player-life" tabindex="-1" aria-labelledby="playerBackgroundTitle">
     <h3 id="playerBackgroundTitle">Football background</h3>
     ${path ? `<p class="small muted">Fictional pre-pro history</p><div class="player-life-school">
-      <article><h4>${escapeHtml(path.highSchool)}</h4><p>${escapeHtml(`${player.name} ${path.schoolRole}.`)}</p></article>
-      <article><h4>${escapeHtml(path.college)}</h4><p>${escapeHtml(`${player.name} ${path.collegeRole}. ${path.route} ${path.achievement}`)}</p></article></div>`
+      <article><small class="muted">High school</small><h4>${escapeHtml(path.highSchool)}</h4><p>${escapeHtml(`${player.name} ${path.schoolRole}.`)}</p>${path.schoolMoment ? `<p>${escapeHtml(path.schoolMoment)}</p>` : ""}</article>
+      <article><small class="muted">College</small><h4>${escapeHtml(path.college)}</h4><p>${escapeHtml(`${player.name} ${path.collegeRole}. ${path.route} ${path.achievement}`)}</p>${path.collegeCraft ? `<p>${escapeHtml(path.collegeCraft)}</p>` : ""}</article></div>`
       : player.profile?.college ? `<p>College recorded as ${escapeHtml(player.profile.college)}.</p>` : `<p class="small">No pre-pro history recorded.</p>`}
     <section class="player-life-career"><h4>League career</h4>${career ? `<dl>
       <div><dt>Recorded seasons</dt><dd>${escapeHtml(career.seasons)} · ${escapeHtml(yearText)}</dd></div>
       <div><dt>Starts</dt><dd>${escapeHtml(career.starts)}</dd></div>
       <div><dt>Awards</dt><dd>${escapeHtml(career.awards)}</dd></div>
       <div><dt>Championship seasons</dt><dd>${escapeHtml(career.titles)}</dd></div></dl>
-      ${career.best ? `<p class="small player-life-best">Career high: ${escapeHtml(career.best.value)} ${escapeHtml(career.best.label)} (${escapeHtml(career.best.year)}).</p>` : ""}` : '<p class="small">No league appearances recorded.</p>'}</section>
+      ${career.best ? `<p class="small player-life-best">Career high: ${escapeHtml(career.best.value)} ${escapeHtml(career.best.label)} (${escapeHtml(career.best.year)}).</p>` : ""}
+      ${chapters.length ? `<details class="team-detail player-career-chapters"><summary>Career milestones</summary><ol class="player-life-updates">${chapters.map(({ year, kind, text }) => `<li>
+        <div><strong>${escapeHtml(kind)}</strong><span>${escapeHtml(year)}</span></div>
+        <p>${escapeHtml(text)}</p></li>`).join("")}</ol></details>` : ""}` : '<p class="small">No league appearances recorded.</p>'}</section>
     ${training}
     ${updates.length ? `<section><h4>Player updates</h4><ol class="player-life-updates">${updates.map(update => `<li>
       <div><strong>${escapeHtml(update.kind)}</strong><span>${escapeHtml(update.year)}${update.week == null ? "" : ` · Week ${escapeHtml(update.week)}`}</span></div>

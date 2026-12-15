@@ -9,6 +9,7 @@ export function bindRosterActions() {
   bound = true;
   document.getElementById('rosterPlayerSearch').addEventListener('input', renderRoster);
   document.getElementById('rosterAvailabilityFilter').addEventListener('change', renderRoster);
+  document.getElementById('rosterRatingsView').addEventListener('change', renderRoster);
   document.getElementById('rosterTable').addEventListener('click', async event => {
     const select = event.target.closest('button[data-designation-select]');
     if (select) {

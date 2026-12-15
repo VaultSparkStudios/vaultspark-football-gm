@@ -61,6 +61,8 @@ test("fictional football histories vary by seed and preserve the player's origin
     const paths = Array.from({ length: 60 }, (_, salt) => playerCareerPath(fictionalPlayer(position, salt)));
     assert.ok(paths.every(path => positionRatingKeys(position).includes(path.ratingKey)), position);
     assert.ok(new Set(paths.map(path => JSON.stringify(path))).size >= 50, position);
+    assert.ok(paths.every(path => path.schoolMoment && path.collegeCraft), position);
+    assert.ok(new Set(paths.map(path => `${path.schoolRole} ${path.schoolMoment} ${path.collegeRole} ${path.route} ${path.achievement}`)).size >= 45, position);
   }
   const player = fictionalPlayer("WR", 12);
   const original = playerCareerPath(player);
@@ -81,6 +83,9 @@ test("profile distinguishes pre-pro fiction, public workout, actual milestones a
   assert.deepEqual(early.career.best, { year: 2026, value: 1400, label: "passing yards" });
   assert.equal(early.career.starts, 8);
   assert.equal(early.career.titles, 1);
+  assert.deepEqual(early.career.chapters.map(row => [row.year, row.kind]), [
+    [2026, "First recorded season"], [2026, "First recorded starts"]
+  ]);
   assert.ok(early.updates.some(row => row.kind === "Recovery" && row.source === "League record"));
   assert.ok(early.updates.some(row => row.kind === "Workout" && /4\.65/.test(row.text)));
   assert.ok(early.updates.every(row => row.source === "League record" || row.week <= 1));
@@ -93,6 +98,39 @@ test("profile distinguishes pre-pro fiction, public workout, actual milestones a
   const prospect = playerLifeFor({ ...input, isProspect: true, week: 18 });
   assert.equal(prospect.canTrain, false);
   assert.ok(prospect.updates.every(row => row.source === "League record"));
+});
+
+test("career history orders milestones without attributing multi-club totals to one team", () => {
+  const player = fictionalPlayer("OL");
+  const seasons = [
+    { year: 2029, pos: "OL", teamId: "BUF", teamName: "Buffalo", stats: { games: 16, gamesStarted: 13, snaps: { passBlock: 420 }, meta: { teamGames: { BUF: 16 } } } },
+    { year: 2027, pos: "TE", teamId: "MIA", teamName: "Miami", stats: { games: 3, gamesStarted: 1, snaps: { passBlock: 25 }, meta: { teamGames: { MIA: 2, BUF: 1 } } } },
+    { year: 2028, pos: "OL", stats: { games: 6, gamesStarted: 2, snaps: { passBlock: 100 } } },
+    { year: 2026, pos: "TE", stats: { games: 0, gamesStarted: 0 } }
+  ];
+  const { career } = playerLifeFor({ player, timeline: seasons });
+  assert.deepEqual(career.best, { year: 2029, value: 420, label: "pass-blocking snaps" });
+  assert.deepEqual(career.chapters.map(row => [row.year, row.kind]), [
+    [2027, "First recorded season"], [2027, "First recorded starts"],
+    [2028, "New position"], [2029, "First 10-start season"]
+  ]);
+  assert.equal(career.chapters[0].text, "Appeared in 3 games.");
+  assert.equal(career.chapters.at(-1).text, "Started 13 games with Buffalo.");
+  assert.equal(seasons[0].year, 2029);
+});
+
+test("a club note remains available after its regular season and follows the narrative setting", () => {
+  const read = (player, phase, week, dynamicNarratives) => playerLifeFor({
+    player, phase, week, year: 2027, dynamicNarratives
+  }).updates.find(row => row.kind === "Around the club");
+  const player = Array.from({ length: 60 }, (_, n) => fictionalPlayer("DB", n))
+    .find(candidate => read(candidate, "regular-season", 18));
+  const published = read(player, "regular-season", 18);
+  assert.equal(read(player, "regular-season", published.week - 1), undefined);
+  assert.deepEqual(read(player, "postseason", 1), published);
+  assert.deepEqual(read(player, "season-awards", 1), published);
+  assert.deepEqual(read(player, "offseason", 1), published);
+  assert.equal(read(player, "offseason", 1, false), undefined);
 });
 
 test("club skill choice survives a snapshot and applies one capped point only once", () => {

@@ -12,7 +12,7 @@ test("the full depth chart includes every roster player and opens a trainable ba
     expect(response.ok()).toBe(true);
     return response.json();
   };
-  const roster = (await get("/api/roster?team=BUF")).roster;
+  const roster = (await get("/api/roster?team=BUF&evaluation=1")).roster;
   const { depthChart } = await get("/api/depth-chart?team=BUF");
   const candidates = roster.filter(row => row.potential > row.overall && row.rosterSlot === "active").slice(0, 5);
   let chosen;
@@ -25,7 +25,10 @@ test("the full depth chart includes every roster player and opens a trainable ba
   const key = chosen.life.path.ratingKey;
 
   await page.getByTestId("tab-roster").click();
+  await expect(page.locator("#rosterTable").getByRole("columnheader", { name: "Key Ratings" })).toBeVisible();
+  await page.locator("#rosterRatingsView").selectOption("strengths");
   await expect(page.locator("#rosterTable").getByRole("columnheader", { name: "Best At" })).toBeVisible();
+  await page.locator("#rosterRatingsView").selectOption("position");
   await page.locator('#rosterTab [data-team-mode="depthTab"]').click();
   await page.locator("#depthPositionSelect").selectOption("ALL");
   const table = page.getByTestId("depth-table");
@@ -34,7 +37,14 @@ test("the full depth chart includes every roster player and opens a trainable ba
   expect(ids.sort()).toEqual(roster.map(player => player.id).sort());
   await expect(page.getByTestId("save-depth-btn")).toBeHidden();
   const rank = depthChart[chosen.player.position].indexOf(id) + 1;
-  await expect(table.locator(`[data-depth-overview-row="${id}"] [data-label="Order"]`)).toContainText(String(rank));
+  const row = table.locator(`[data-depth-position="${chosen.player.position}"] [data-depth-overview-row="${id}"]`);
+  await expect(row.locator('[data-label="Order"]')).toContainText(String(rank));
+  const keyRatings = roster.find(player => player.id === id).keyRatings.slice(0, 3);
+  await expect(row.locator("meter")).toHaveCount(keyRatings.length);
+  expect(await row.locator("meter").evaluateAll(items => items.map(item => item.value))).toEqual(keyRatings.map(rating => rating.value));
+  await page.locator("#depthRatingsView").selectOption("strengths");
+  await expect(row.getByRole("meter")).toHaveCount(0);
+  await page.locator("#depthRatingsView").selectOption("position");
   await table.locator(`button[data-player-id="${id}"]`).click();
   const dialog = page.getByTestId("player-modal");
   await expect(dialog.locator("#playerEvaluation meter").first()).toBeVisible();
@@ -46,6 +56,8 @@ test("the full depth chart includes every roster player and opens a trainable ba
   const background = dialog.locator("#playerBackground");
   await expect(background).toContainText(chosen.life.path.highSchool);
   await expect(background).toContainText(chosen.life.path.college);
+  await expect(background).toContainText(chosen.life.path.schoolMoment);
+  await expect(background).toContainText(chosen.life.path.collegeCraft);
   const training = background.getByRole("button", { name: `Train ${chosen.life.path.ratingLabel.toLowerCase()}`, exact: true });
   await training.click();
   await expect(training).toHaveAttribute("aria-pressed", "true");

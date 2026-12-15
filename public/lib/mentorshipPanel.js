@@ -19,7 +19,7 @@ export async function renderVeteranMentorshipPanel() {
     `<option value="${escapeHtml(player.id)}">${escapeHtml(player.name)} · ${escapeHtml(player.position)} · age ${player.age}</option>`
   ).join("");
   const focusOptions = (data.focuses || []).map((focus) =>
-    `<option value="${escapeHtml(focus.id)}">${escapeHtml(focus.label)} — ${escapeHtml(focus.description)}</option>`
+    `<option value="${escapeHtml(focus.id)}" data-description="${escapeHtml(focus.description)}">${escapeHtml(focus.label)}</option>`
   ).join("");
   const canAssign = data.editable && mentorOptions && menteeOptions && Number(data.budget?.maximumPairs || 0) > 0;
   const latestDissolution = (data.dissolutions || []).at(-1);
@@ -40,7 +40,7 @@ export async function renderVeteranMentorshipPanel() {
             </div>
             <div class="mp-bonus">+${pair.projectedBonus} OVR · ${escapeHtml(pair.focusLabel)} · ${escapeHtml(pair.source)}</div>
             ${data.editable && pair.assignmentId
-              ? `<button type="button" class="btn btn-sm" data-mentorship-clear="${escapeHtml(pair.assignmentId)}">Clear covenant</button>`
+              ? `<button type="button" class="btn btn-sm" data-mentorship-clear="${escapeHtml(pair.assignmentId)}">Clear assignment</button>`
               : ""}
           </div>`).join("")}
       </div>`
@@ -49,8 +49,9 @@ export async function renderVeteranMentorshipPanel() {
       <div class="mentorship-editor">
         <label>Mentor <select id="mentorshipMentorSelect">${mentorOptions}</select></label>
         <label>Mentee <select id="mentorshipMenteeSelect">${menteeOptions}</select></label>
-        <label>Focus <select id="mentorshipFocusSelect">${focusOptions}</select></label>
-        <button type="button" class="btn btn-sm" data-mentorship-assign>Assign covenant</button>
+        <label>Focus <select id="mentorshipFocusSelect" aria-describedby="mentorshipFocusDescription">${focusOptions}</select></label>
+        <button type="button" class="btn btn-sm" data-mentorship-assign>Assign mentor</button>
+        <p id="mentorshipFocusDescription" class="small muted">${escapeHtml(data.focuses?.[0]?.description || "")}</p>
       </div>`
       : data.editable
         ? `<div class="mentorship-note small muted">This roster has no compatible mentorship slot.</div>`
@@ -63,6 +64,10 @@ export async function renderVeteranMentorshipPanel() {
       <div class="mentorship-note small muted">Latest mentorship ended: ${escapeHtml(humanizeReason(latestDissolution.reasonCode))}.</div>`
       : ""}
   `;
+  const focusSelect = el.querySelector("#mentorshipFocusSelect");
+  focusSelect?.addEventListener("change", () => {
+    el.querySelector("#mentorshipFocusDescription").textContent = focusSelect.selectedOptions[0]?.dataset.description || "";
+  });
 }
 
 export async function assignMentorshipFromPanel() {

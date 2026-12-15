@@ -353,12 +353,13 @@
               <label>Find a player <input id="rosterPlayerSearch" type="search" placeholder="Name" /></label>
               <label>Position
                 <select id="rosterPosFilter">
-                  <option value="">ALL</option>
+                  <option value="">All positions</option>
                   <option>QB</option><option>RB</option><option>WR</option><option>TE</option><option>OL</option>
                   <option>DL</option><option>LB</option><option>DB</option><option>K</option><option>P</option>
                 </select>
               </label>
               <label>Availability <select id="rosterAvailabilityFilter"><option value="">All players</option><option value="available">Available</option><option value="out">Unavailable</option><option value="practice">Practice squad</option></select></label>
+              <label>Ratings <select id="rosterRatingsView"><option value="position">Key position ratings</option><option value="strengths">Player strengths</option></select></label>
               <label>Min OVR <input id="rosterMinOverallFilter" type="number" min="0" max="99" /></label>
               <label>Min Age <input id="rosterMinAgeFilter" type="number" min="18" max="45" /></label>
               <label>Max Age <input id="rosterMaxAgeFilter" type="number" min="18" max="45" /></label>
@@ -468,6 +469,7 @@
                   <option value="ALL">All positions</option>
                 </select>
               </label>
+              <label id="depthRatingsViewLabel" hidden>Ratings <select id="depthRatingsView"><option value="position">Key position ratings</option><option value="strengths">Player strengths</option></select></label>
               <button id="loadDepthBtn" data-testid="load-depth-btn">Refresh chart</button>
             </div>
             <p id="depthRoomSummary" class="small" role="status"></p>
