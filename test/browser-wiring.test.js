@@ -124,8 +124,8 @@ test("first-run tutorial styles are injected before mounting onboarding", () => 
   assert.match(appSource, /import\("\.\/lib\/tutorialCampaign\.js"\)/);
   assert.match(appSource, /import\("\.\/lib\/betaFeedback\.js"\)/);
   assert.match(appSource, /injectTutorialStyles\(\);[\s\S]*?launchOpeningContract\(\{ auto: true \}\)/);
-  assert.match(appSource, /scope: state\.dashboard/);
-  assert.match(appSource, /completed: Boolean\(state\.dashboard\?\.startScenarioReceipt\)/);
+  assert.match(appSource, /function launchOpeningContract\(\{ auto \}\) \{\s*const dashboard = state\.dashboard;/);
+  assert.match(appSource, /mountTutorial\(\{\s*scope: dashboard,\s*completed: Boolean\(dashboard\?\.startScenarioReceipt\)/);
 });
 
 test("Return Digest exposes one exact source-derived Season continuation", () => {

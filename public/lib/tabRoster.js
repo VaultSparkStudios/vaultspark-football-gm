@@ -89,9 +89,9 @@ export function renderRoster() {
     pos: player.pos,
     age: player.age,
     ovr: player.overall,
+    pot: player.potential,
     [ratingsColumn]: (showStrengths ? player.attributes?.topAbilities : player.keyRatings?.slice(0, 3))
       ?.map(({ label, value, derived }) => `${label} ${value}${derived ? " (est.)" : ""}`).join(" · ") || "–",
-    pot: player.potential,
     dev: player.devTrait ?? "-",
     fit: player.schemeFit ?? "-",
     morale: player.morale,
