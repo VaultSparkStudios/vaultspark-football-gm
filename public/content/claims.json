@@ -177,25 +177,25 @@
     },
     {
       "id": "depth-chart",
-      "title": "A depth chart you can drag",
-      "teaser": "Reorder a position group by dragging a row or with the keyboard.",
-      "description": "Reorder a position group by dragging a row or with the keyboard. Each row shows the player's age and experience beside his grade, so you can decide without opening every profile. Best Lineup orders the healthy players by the staff's grade, and Undo takes you back.",
+      "title": "See the whole depth chart",
+      "teaser": "Scan every position and see the ratings that matter for each role.",
+      "description": "See the full roster in one depth chart, including players outside the lineup. Compare key position ratings, individual strengths or ability groups. Open a position room to compare two players and set the order by dragging rows or using the keyboard.",
       "index": false,
       "image": {
         "src": "./images/screens/depth-chart.webp",
-        "alt": "The depth chart for one position group, with a drag handle and arrows on each row and the player's age, experience and grades beside his name"
+        "alt": "All Positions depth chart with position shortcuts and bars beside each player's key ratings"
       },
       "showcase": true
     },
     {
       "id": "player-identity",
-      "title": "Playing styles and signature abilities",
-      "teaser": "Two players with the same rating are not the same player.",
-      "description": "Every player carries a playing style and signature abilities, named on his profile. An ability is only called elite or strong when the rating earns it.",
+      "title": "The story behind the ratings",
+      "teaser": "See what a player does well and where he learned it.",
+      "description": "Player profiles put the key ratings and recorded production for the position up front. Open Background for a fictional high school accomplishment, a college path, and dated updates from the league. Eligible players on your club can train a skill from that background in the offseason.",
       "index": false,
       "image": {
         "src": "./images/screens/player-identity.webp",
-        "alt": "A player profile: portrait, playing style, signature trait, contract, availability and career summary"
+        "alt": "A player's high school accomplishment, college background and optional offseason skill training"
       }
     },
     {

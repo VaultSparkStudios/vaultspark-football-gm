@@ -96,6 +96,7 @@ import {
   renderTradeDeadlineAlert,
   renderOverviewSpotlight,
   renderRosterNeeds,
+  settleSituationalCalls,
   renderLeaders,
   renderSchedule,
   renderStandings,
@@ -488,6 +489,7 @@ async function refreshAfterWeeklyCommand(response) {
   return hydration;
 }
 const deskIslands = () => import("./lib/deskIslands.js");
+let deskIslandsRender;
 const recordAdvisorOutcome = (receipt) => {
   const dashboard = state.dashboard;
   return deskIslands().then((desk) => desk.recordAdvisorOutcome(receipt, dashboard));
@@ -597,10 +599,12 @@ function bindEvents() {
     workspace.focus({ preventScroll: true });
     workspace.scrollIntoView({ block: "start" });
   });
- document.addEventListener("vsfgm:dashboard-applied", () => observeBackgroundTask(
-    () => deskIslands().then((desk) => Promise.all([desk.renderFrontOfficeAdvisor(), desk.renderFirstSeasonContractStrip()])),
-    { surface: "desk-islands", operation: "render", authorityKey: dashboardAuthorityKey(state.dashboard), severity: "warning" }
-  ));
+  document.addEventListener("vsfgm:dashboard-applied", () => {
+    deskIslandsRender = observeBackgroundTask(
+      () => deskIslands().then((desk) => desk.renderDeskIslands()),
+      { surface: "desk-islands", operation: "render", authorityKey: dashboardAuthorityKey(state.dashboard), severity: "warning" }
+    );
+  });
   document.getElementById("firstSeasonContractDismissBtn")?.addEventListener("click", () =>
     runAction(() => deskIslands().then((desk) => desk.dismissFirstSeasonContract()), "Shelving the contract...")
   );
@@ -2461,9 +2465,7 @@ function continueSeasonChapter(action = {}) {
 
 async function init() {
   startPlaytestJourney();
-  // The Opening Contract is the first-run Largest Contentful Paint surface. Keep
-  // it lazy, but fetch it alongside dashboard authority instead of starting a
-  // second network waterfall only after the dashboard and hydration queue exist.
+  // Load the first-run Opening Contract alongside the dashboard.
   const firstRunSurfacesPromise = Promise.all([
     import("./lib/tutorialCampaign.js"),
     import("./lib/betaFeedback.js")
@@ -2478,6 +2480,15 @@ async function init() {
   applyShellTheme();
   activateTab("overviewTab");
   await loadCoreDashboard();
+  const returning = !!state.dashboard?.startScenarioReceipt || state.dashboard?.currentWeek > 1;
+  const censusReady = observeBackgroundTask(
+    async () => {
+      const pulse = await import("./lib/leaguePulseNotice.js");
+      pulse.showPulseNotice();
+      return pulse;
+    },
+    { surface: "community-telemetry", operation: "census-notice" }
+  );
   ingestNewsIntoInbox(state.dashboard?.newsLog || state.dashboard?.news || state.newsRows || []);
   renderInboxBadge();
   queueStartupHydration();
@@ -2534,14 +2545,20 @@ async function init() {
     });
   }
   launchOpeningContract({ auto: true });
+  if (!document.body.classList.contains("opening-contract-active")) {
+    // Give the returning Desk time to settle without depending on optional panels.
+    let layoutTimer;
+    await Promise.race([
+      Promise.allSettled([deskIslandsRender, censusReady, settleSituationalCalls()]),
+      new Promise((resolve) => { layoutTimer = setTimeout(resolve, 750); })
+    ]);
+    clearTimeout(layoutTimer);
+  }
   document.body.classList.remove("game-booting");
   document.getElementById("gameBootOverlay")?.remove();
   setStatus("Ready");
   document.addEventListener("vsfgm:run-opening-contract", () => launchOpeningContract({ auto: false }));
   const showUpdateReady = () => {
-    // S136: this was a 2.6 s toast. Missed, it left the tab running old boot
-    // modules while every screen opened afterwards loaded from the new build.
-    // The notice now stays until the player reloads.
     const stack = document.getElementById("toastStack");
     if (!stack || stack.querySelector("[data-update-ready]")) return;
     const item = document.createElement("div");
@@ -2552,8 +2569,6 @@ async function init() {
     const reload = document.createElement("button");
     reload.type = "button";
     reload.textContent = "Reload";
-    // S137: the new build waits for this click; vsfgmApplyUpdate hands it
-    // control and reloads, so the next page is one build throughout.
     reload.addEventListener("click", () => (window.vsfgmApplyUpdate ? window.vsfgmApplyUpdate() : location.reload()));
     item.append(reload);
     stack.appendChild(item);
@@ -2562,14 +2577,10 @@ async function init() {
   // The worker may have reported the update before this listener existed.
   if (window.vsfgmUpdateReady) showUpdateReady();
   mountBetaFeedback();
-  // League Pulse: anonymous totals, on by default with a one-click opt-out.
-  // "Returning" is read from the franchise itself, never from an identifier.
-  observeBackgroundTask(
-    () => import("./lib/leaguePulseNotice.js").then((pulse) => pulse.startLeaguePulse({
-      returning: Boolean(state.dashboard?.startScenarioReceipt) || Number(state.dashboard?.currentWeek) > 1
-    })),
-    { surface: "community-telemetry", operation: "league-pulse", authorityKey: "league-pulse", severity: "degraded" }
-  );
+  observeBackgroundTask(async () => {
+    const pulse = await censusReady;
+    return pulse?.startLeaguePulse({ returning });
+  }, { surface: "community-telemetry", operation: "league-pulse", authorityKey: "league-pulse" });
   observeBackgroundTask(
     async () => (await import("./lib/returnDigest.js")).maybeShowReturnDigest(state.dashboard, {
       getDashboard: () => state.dashboard,

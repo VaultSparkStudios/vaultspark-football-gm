@@ -66,6 +66,9 @@ export function wireDeskGroups() {
   }
 }
 
+let situationalCallsReady;
+export function settleSituationalCalls() { return situationalCallsReady; }
+
 export function renderOverview() {
   const d = state.dashboard;
   if (!d) return;
@@ -95,7 +98,7 @@ export function renderOverview() {
     }
     box.textContent = lines.join(" ") || "Weekly plan, locker-room pressure, and owner mandate updates will appear here.";
   }
-  import("./situationalCallsPanel.js").then((m) => m.renderSituationalCalls())
+  situationalCallsReady = import("./situationalCallsPanel.js").then((m) => m.renderSituationalCalls())
     .catch((error) => recordClientDiagnostic({ surface: "desk", operation: "situational-calls", error }));
   renderOverviewSpotlight();
   renderFranchiseCommandCenter();

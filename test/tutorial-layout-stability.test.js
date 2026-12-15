@@ -88,5 +88,5 @@ test("first-run boot paints a fixed Opening Contract surface before dashboard hy
   assert.match(styles, /\.game-body\.game-booting[^}]*visibility:\s*hidden/);
   assert.match(tutorial, /void overlay\.offsetWidth;[\s\S]*openModal\(overlay/);
   assert.equal((modalManager.match(/focus\(\{ preventScroll: true \}\)/g) || []).length, 2);
-  assert.match(app, /launchOpeningContract\(\{ auto: true \}\);\s*document\.body\.classList\.remove\("game-booting"\);\s*document\.getElementById\("gameBootOverlay"\)\?\.remove\(\)/);
+  assert.match(app, /launchOpeningContract\(\{ auto: true \}\);[\s\S]*?document\.body\.classList\.remove\("game-booting"\);\s*document\.getElementById\("gameBootOverlay"\)\?\.remove\(\)/);
 });

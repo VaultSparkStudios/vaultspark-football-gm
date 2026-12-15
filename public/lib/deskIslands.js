@@ -92,6 +92,12 @@ export async function renderFirstSeasonContractStrip() {
   }
 }
 
+export async function renderDeskIslands() {
+  const results = await Promise.allSettled([renderFrontOfficeAdvisor(), renderFirstSeasonContractStrip()]);
+  const failed = results.find(({ status }) => status === "rejected");
+  if (failed) throw failed.reason;
+}
+
 export async function markFirstSeasonObjective(id) {
   if (!state.dashboard?.controlledTeamId) return;
   const contract = await import("./firstSeasonContract.js");

@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import fs from "node:fs/promises";
+import { prepareClientSetup, startStaticClientHost, waitGameReady as waitStaticGameReady } from "./helpers/static-client.js";
 
 // S109 — the Desk carries the Front Office Advisor and the First Season
 // Contract; the league-wide tables moved to the League tab. This spec proves
@@ -40,6 +41,51 @@ async function createLeague(page, seed = 20260306) {
   await waitGameReady(page);
   await dismissTutorialIfVisible(page);
 }
+
+test.describe("Returning Desk", () => {
+  test.use({ serviceWorkers: "block" });
+
+  for (const [label, stalled] of [
+    ["reveals settled panels together", false],
+    ["opens even if the Advisor fetch stalls", true]
+  ]) {
+    test(label, async ({ page }) => {
+      const host = await startStaticClientHost();
+      let releaseAdvisor;
+      const advisorHeld = new Promise(resolve => { releaseAdvisor = resolve; });
+      try {
+        await page.route("https://api-franchise-architect-football.vaultsparkstudios.com/**", route => route.abort());
+        await prepareClientSetup(page, host.origin);
+        await page.locator("#createLeagueBtn").click();
+        await waitStaticGameReady(page);
+        await dismissTutorialIfVisible(page);
+        await page.goto(host.origin);
+        await page.evaluate(() => localStorage.removeItem("fa:league-pulse-notice:v1"));
+        await page.route("**/lib/frontOfficeAdvisor.js", async route => {
+          await advisorHeld;
+          await route.continue();
+        }, { times: 1 });
+        await page.locator("#continueActiveBtn").click();
+        await expect(page.locator("#leaguePulseNotice")).toBeAttached({ timeout: 30000 });
+        await expect(page.locator("#situationalCallsCard .situational-calls-switch").first()).toBeAttached();
+        if (stalled) {
+          await waitStaticGameReady(page);
+          await expect(page.locator("#franchiseCommandCenter")).toBeVisible();
+          await expect(page.locator("#frontOfficeAdvisorPanel")).toBeHidden();
+        } else {
+          await expect(page.locator("#gameBootOverlay")).toBeVisible();
+          await expect(page.locator("#franchiseCommandCenter")).toBeHidden();
+        }
+        releaseAdvisor();
+        await waitStaticGameReady(page);
+        await expect(page.locator("#frontOfficeAdvisorPanel .advisor-card")).toBeVisible();
+      } finally {
+        releaseAdvisor();
+        await host.close();
+      }
+    });
+  }
+});
 
 test("the Desk shows the advisor's call and the first-season contract; the League tab holds the standings", async ({ page }) => {
   await createLeague(page);
