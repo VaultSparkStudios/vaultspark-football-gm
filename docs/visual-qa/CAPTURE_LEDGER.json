@@ -43585,6 +43585,116 @@
       "bytes": 618035,
       "session": 145
     },
+    "s145-stories-after-desktop-dark-player-background.png": {
+      "sha256": "0267f14ee8ce1a86bf4d229f02e5221e19dec185cadf01e0950f28c5c136d1da",
+      "bytes": 239337,
+      "session": 145
+    },
+    "s145-stories-after-desktop-dark-roster-position.png": {
+      "sha256": "f2202e251fad98dce555237ade57a4970fe2b6486d4f0f4ee08cdac018988762",
+      "bytes": 504858,
+      "session": 145
+    },
+    "s145-stories-after-desktop-light-player-background.png": {
+      "sha256": "2b73e1a4b23f39a2cfc787b260eb53e2e0484720d510d7c3fd7ffd2c1fdb7487",
+      "bytes": 272413,
+      "session": 145
+    },
+    "s145-stories-after-desktop-light-roster-position.png": {
+      "sha256": "d516bcd38d7c44ae9171a156b00a2e3b3bcd8e6ae4cdc01e323f8b09d1714037",
+      "bytes": 407445,
+      "session": 145
+    },
+    "s145-stories-after-phone-dark-depth-position.png": {
+      "sha256": "3823ef39db2a7dff5d7190b6873cf74836ca22b3eb536f365eb1025090362ef3",
+      "bytes": 148365,
+      "session": 145
+    },
+    "s145-stories-after-phone-dark-mentorship.png": {
+      "sha256": "1215b8bc3e989c27c63ea6b43c00e1256edd3418b1cbe683b2ef3cb3cbc237e0",
+      "bytes": 127347,
+      "session": 145
+    },
+    "s145-stories-after-phone-dark-player-milestones.png": {
+      "sha256": "30ae38c745ad2fe6a52c007816bd6be827151c424a9c27fc4f0685b128f50096",
+      "bytes": 87966,
+      "session": 145
+    },
+    "s145-stories-after-phone-light-depth-position.png": {
+      "sha256": "416c2db024a409592070e690d41566df8759d64160932e10d6adbac695b4334a",
+      "bytes": 126036,
+      "session": 145
+    },
+    "s145-stories-after-phone-light-mentorship.png": {
+      "sha256": "d6116fbd3d2273509e41669547509172abd9b8cec12d2d5950fe0b5eebf50e2d",
+      "bytes": 119971,
+      "session": 145
+    },
+    "s145-stories-after-phone-light-player-milestones.png": {
+      "sha256": "61b6a73360ad39b04b78e8775ee517123bd8501ccaee38e69f13c6080b2cca32",
+      "bytes": 98427,
+      "session": 145
+    },
+    "s145-stories-after-phone320-dark-career.png": {
+      "sha256": "cfbf4fdbc864300d22c85dced7de371cecf00c32e0016bc1bb19b3d3863a9cfd",
+      "bytes": 116511,
+      "session": 145
+    },
+    "s145-stories-after-phone320-dark-share.png": {
+      "sha256": "fee32a42e4c750937f9ced58089d2d3869565253685029ffc0498c9f685956a0",
+      "bytes": 89521,
+      "session": 145
+    },
+    "s145-stories-after-phone320-light-career.png": {
+      "sha256": "6dc143e8026dd54773ae3c3b4a8d69ff3a7b128a1ff7c21465b8aeee764ebea8",
+      "bytes": 98972,
+      "session": 145
+    },
+    "s145-stories-after-phone320-light-share.png": {
+      "sha256": "1d739f829fbbbd7d73b0a551d24b6bd47f69a8b923a43cea66403b764bdded96",
+      "bytes": 92795,
+      "session": 145
+    },
+    "s145-stories-before-desktop-dark-player-background.png": {
+      "sha256": "09bd29970a860a4eee3a5e52d0264a69755d5109252d207de6478f553a33fdbb",
+      "bytes": 234946,
+      "session": 145
+    },
+    "s145-stories-before-desktop-dark-roster-position.png": {
+      "sha256": "0c8951ece151bd8eb213b431871a0364816f32bbcce9d88f40b9f722410979a6",
+      "bytes": 504408,
+      "session": 145
+    },
+    "s145-stories-before-desktop-light-player-background.png": {
+      "sha256": "042a26f869560f7d4e47570a72a5bc78e292ddee332d107ef23f6930ae08a6ff",
+      "bytes": 268359,
+      "session": 145
+    },
+    "s145-stories-before-desktop-light-roster-position.png": {
+      "sha256": "22ccdc33250e6d04898293d7c3f322f4775e64d5910bbd45966bcac59ce847a1",
+      "bytes": 424391,
+      "session": 145
+    },
+    "s145-stories-before-phone-dark-depth-position.png": {
+      "sha256": "12945331a12f685c8ebe2db939064e4f7c1527b83dd32f09782ab61787a99fb7",
+      "bytes": 144489,
+      "session": 145
+    },
+    "s145-stories-before-phone-dark-mentorship.png": {
+      "sha256": "b2d98835ef128a26b146d86a8a162d704b2f8dbbcdd34a9647f2186f5b91b2cd",
+      "bytes": 130278,
+      "session": 145
+    },
+    "s145-stories-before-phone-light-depth-position.png": {
+      "sha256": "5614dae3187fabf29ece5ec71881c2c085016a8086735f3661793270ec13cb2f",
+      "bytes": 122310,
+      "session": 145
+    },
+    "s145-stories-before-phone-light-mentorship.png": {
+      "sha256": "62454b343d117454bdcd68917650b25fff9b155f82e5117a8296bc7bda8b9f35",
+      "bytes": 120432,
+      "session": 145
+    },
     "s69-desktop-gm-persona-dark.png": {
       "sha256": "6fceb8a7121d7c6ebe4d5bb955fd2be60b49d247dc97b43bcc00860a909a5bc5",
       "bytes": 52906,
