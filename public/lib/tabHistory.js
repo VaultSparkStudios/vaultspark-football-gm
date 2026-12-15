@@ -5,6 +5,9 @@ import { hallOfFameCeremonyButton, openHallOfFameCeremony } from "./hallOfFameCe
 import { orientWinnerFirst } from "./scoreline.js";
 import { dashboardAuthorityKey } from "./franchiseScope.js";
 import { formatTeamRecord, normalizeTeamRecord } from "./teamRecord.js";
+import { awardCountLine, hallOfFameCareerLine, hallOfFamePolicyLine } from "./historyFormatting.js";
+
+export { awardCountLine, formatAwardList, hallOfFameCareerLine, hallOfFamePolicyLine } from "./historyFormatting.js";
 
 let archiveRequest = 0;
 
@@ -57,39 +60,6 @@ export async function renderDecisionArchive() {
     if (content) content.textContent = "Decision history is unavailable. Select Decision Archive to retry.";
     throw error;
   }
-}
-
-export function formatAwardList(list = []) {
-  return (list || []).map((entry) => `${entry.player} (${entry.team})`).join(", ");
-}
-
-export function hallOfFameCareerLine(entry) {
-  const stats = entry.careerStats || {};
-  if (entry.pos === "QB") return `${stats.passing?.yards || 0} pass yds, ${stats.passing?.td || 0} pass TD`;
-  if (entry.pos === "RB") return `${stats.rushing?.yards || 0} rush yds, ${stats.rushing?.td || 0} rush TD`;
-  if (entry.pos === "WR" || entry.pos === "TE") return `${stats.receiving?.yards || 0} rec yds, ${stats.receiving?.td || 0} rec TD`;
-  if (entry.pos === "K") return `${stats.kicking?.fgm || 0} FGM, ${stats.kicking?.xpm || 0} XPM`;
-  if (entry.pos === "P") return `${stats.punting?.punts || 0} punts, ${stats.punting?.in20 || 0} in20`;
-  return `${stats.defense?.tackles || 0} tackles, ${stats.defense?.sacks || 0} sacks, ${stats.defense?.int || 0} INT`;
-}
-
-export function awardCountLine(awardCounts = {}) {
-  const pairs = [
-    ["MVP", awardCounts.MVP || 0],
-    ["OPOY", awardCounts.OPOY || 0],
-    ["DPOY", awardCounts.DPOY || 0],
-    ["All-Pro 1", awardCounts.AllPro1 || 0],
-    ["All-Pro 2", awardCounts.AllPro2 || 0],
-    ["All-Star", awardCounts.ProBowl || 0],
-    ["ROY", (awardCounts.OROY || 0) + (awardCounts.DROY || 0) + (awardCounts.ROY || 0)],
-    ["CPOY", awardCounts.CPOY || 0],
-    ["Most Improved", awardCounts.MostImproved || 0]
-  ].filter(([, value]) => value > 0);
-  return pairs.length ? pairs.map(([label, value]) => `${label} ${value}`).join(" | ") : "No major awards logged";
-}
-
-export function hallOfFamePolicyLine(settings = state.leagueSettings || state.dashboard?.settings || {}) {
-  return `Score ${settings.hallOfFameInductionScoreMin ?? 450} | Wait ${settings.hallOfFameYearsRetiredMin ?? 0}y | Class ${settings.hallOfFameMaxClassSize ?? 6}/yr`;
 }
 
 /**
@@ -509,7 +479,7 @@ export function renderHallOfFameGallery(entries = []) {
     return;
   }
   gallery.innerHTML = entries.slice(0, 18).map((entry) => `
-    <article class="history-card">
+    <article class="history-card history-hall-card">
       <div class="history-card-top">
         <div class="history-card-title">
           <strong>${escapeHtml(entry.player)}</strong>
@@ -521,7 +491,7 @@ export function renderHallOfFameGallery(entries = []) {
         <div class="history-card-stat"><strong>Career AV</strong><div>${escapeHtml(entry.careerAv || 0)}</div></div>
         <div class="history-card-stat"><strong>Titles</strong><div>${escapeHtml(entry.championships || 0)}</div></div>
         <div class="history-card-stat"><strong>Legacy</strong><div>${escapeHtml(Math.round(entry.legacyScore || 0))}</div></div>
-        <div class="history-card-stat"><strong>Resume</strong><div>${escapeHtml(hallOfFameCareerLine(entry))}</div></div>
+        <div class="history-card-stat history-hall-career"><strong>Career Production</strong><div>${escapeHtml(hallOfFameCareerLine(entry))}</div></div>
       </div>
       <div class="history-chip-row">
         <span class="history-chip">${escapeHtml(Number.isFinite(Number(entry.classYear)) ? `Class of ${entry.classYear}` : "Earlier inductee")}</span>
@@ -531,7 +501,6 @@ export function renderHallOfFameGallery(entries = []) {
       </div>
       <div class="small">${escapeHtml(awardCountLine(entry.awardCounts || {}))}</div>
       <div class="history-card-actions">
-        <span class="small">${escapeHtml(hallOfFameCareerLine(entry))}</span>
         <button type="button" data-hof-player-select="${escapeHtml(entry.playerId)}">Select Player</button>
         ${hallOfFameCeremonyButton(entry)}
       </div>

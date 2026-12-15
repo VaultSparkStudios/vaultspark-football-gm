@@ -9,6 +9,17 @@ export function hallOfFameCareerLine(entry) {
   if (entry.pos === "QB") return `${stats.passing?.yards || 0} pass yds, ${stats.passing?.td || 0} pass TD`;
   if (entry.pos === "RB") return `${stats.rushing?.yards || 0} rush yds, ${stats.rushing?.td || 0} rush TD`;
   if (entry.pos === "WR" || entry.pos === "TE") return `${stats.receiving?.yards || 0} rec yds, ${stats.receiving?.td || 0} rec TD`;
+  if (entry.pos === "OL") {
+    const starts = stats.gamesStarted || 0;
+    const passBlockSnaps = stats.snaps?.passBlock || 0;
+    const pressures = stats.blocking?.pressuresAllowed;
+    const totals = [`${starts} ${starts === 1 ? "start" : "starts"}`];
+    if (passBlockSnaps > 0) totals.push(`${passBlockSnaps} pass-block ${passBlockSnaps === 1 ? "snap" : "snaps"}`);
+    if (Number.isFinite(pressures) && (passBlockSnaps > 0 || pressures > 0)) {
+      totals.push(`${pressures} ${pressures === 1 ? "pressure" : "pressures"} allowed`);
+    }
+    return totals.join(", ");
+  }
   if (entry.pos === "K") return `${stats.kicking?.fgm || 0} FGM, ${stats.kicking?.xpm || 0} XPM`;
   if (entry.pos === "P") return `${stats.punting?.punts || 0} punts, ${stats.punting?.in20 || 0} in20`;
   return `${stats.defense?.tackles || 0} tackles, ${stats.defense?.sacks || 0} sacks, ${stats.defense?.int || 0} INT`;

@@ -2506,10 +2506,12 @@ async function init() {
   // (Overview CTA, Settings, command palette), so re-running a deferred
   // Opening Contract is idempotent and yields the same receipt shape.
   function launchOpeningContract({ auto }) {
-    if (!auto) resetTutorial(state.dashboard);
+    const dashboard = state.dashboard;
+    if (auto && (dashboard?.phase !== "regular-season" || dashboard.currentYear !== dashboard.startYear || dashboard.currentWeek !== 1)) return;
+    if (!auto) resetTutorial(dashboard);
     mountTutorial({
-      scope: state.dashboard,
-      completed: Boolean(state.dashboard?.startScenarioReceipt),
+      scope: dashboard,
+      completed: Boolean(dashboard?.startScenarioReceipt),
       onComplete: async (request) => {
         const result = await api("/api/onboarding/start-scenario", {
           method: "POST",

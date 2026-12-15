@@ -2342,6 +2342,14 @@ body[data-theme="light"] .btn-primary:not(:disabled) {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.history-hall-card .history-card-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.history-hall-career {
+  grid-column: 1 / -1;
+}
+
 .history-card-stat {
   border: 1px solid rgba(61, 87, 85, 0.38);
   border-radius: 14px;

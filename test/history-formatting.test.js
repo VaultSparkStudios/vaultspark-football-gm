@@ -22,6 +22,10 @@ test("hallOfFameCareerLine renders position-specific stat lines with zero-fallba
   assert.equal(hallOfFameCareerLine({ pos: "RB", careerStats: { rushing: { yards: 1500, td: 14 } } }), "1500 rush yds, 14 rush TD");
   assert.equal(hallOfFameCareerLine({ pos: "WR", careerStats: { receiving: { yards: 1200, td: 9 } } }), "1200 rec yds, 9 rec TD");
   assert.equal(hallOfFameCareerLine({ pos: "TE", careerStats: { receiving: { yards: 800, td: 6 } } }), "800 rec yds, 6 rec TD");
+  assert.equal(hallOfFameCareerLine({ pos: "OL", careerStats: { gamesStarted: 124, snaps: { passBlock: 3094 }, blocking: { pressuresAllowed: 71 } } }), "124 starts, 3094 pass-block snaps, 71 pressures allowed");
+  assert.equal(hallOfFameCareerLine({ pos: "OL", careerStats: { gamesStarted: 82 } }), "82 starts");
+  assert.equal(hallOfFameCareerLine({ pos: "OL", careerStats: { gamesStarted: 82, snaps: { passBlock: 2081 } } }), "82 starts, 2081 pass-block snaps");
+  assert.equal(hallOfFameCareerLine({ pos: "OL", careerStats: { gamesStarted: 1, snaps: { passBlock: 25 }, blocking: { pressuresAllowed: 0 } } }), "1 start, 25 pass-block snaps, 0 pressures allowed");
   assert.equal(hallOfFameCareerLine({ pos: "K", careerStats: { kicking: { fgm: 28, xpm: 40 } } }), "28 FGM, 40 XPM");
   assert.equal(hallOfFameCareerLine({ pos: "P", careerStats: { punting: { punts: 60, in20: 22 } } }), "60 punts, 22 in20");
   assert.equal(hallOfFameCareerLine({ pos: "LB", careerStats: { defense: { tackles: 110, sacks: 8, int: 2 } } }), "110 tackles, 8 sacks, 2 INT");

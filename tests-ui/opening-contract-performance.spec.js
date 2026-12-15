@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { advanceClientWeek } from "./helpers/static-client.js";
 
 test.beforeEach(async ({ page }) => {
   await page.route(/api-franchise-architect-football\.vaultsparkstudios\.com/, route => route.abort());
@@ -70,6 +71,29 @@ test("the deferred contract restores keyboard focus to its Desk action", async (
   await expect(page.getByRole("dialog", { name: "Make your first scouting call" })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(declare).toBeFocused();
+});
+
+test("an established save can reopen in a browser without its original tutorial history", async ({ page }) => {
+  await page.goto("/game.html?runtime=client");
+  await page.getByRole("button", { name: "Skip for now" }).click();
+  const advanced = await advanceClientWeek(page);
+  expect(advanced.week).toBe(2);
+  await page.evaluate(async () => {
+    const { api } = await import("./lib/appState.js");
+    const { tutorialSeenKey } = await import("./lib/tutorialCampaign.js");
+    const dashboard = await api("/api/state");
+    localStorage.removeItem(tutorialSeenKey(dashboard));
+  });
+
+  await page.reload();
+  await expect(page.locator("#statusChip")).toContainText("Ready", { timeout: 60_000 });
+  await expect(page.locator(".tutorial-overlay")).toHaveCount(0);
+  const resumed = await page.evaluate(async () => {
+    const { api } = await import("./lib/appState.js");
+    const { franchiseId, currentWeek, startScenarioReceipt } = await api("/api/state");
+    return { franchiseId, currentWeek, startScenarioReceipt };
+  });
+  expect(resumed).toEqual({ franchiseId: advanced.franchiseId, currentWeek: 2, startScenarioReceipt: null });
 });
 
 test("short mobile screens show the active defaults alongside Confirm Call", async ({ page }) => {
