@@ -137,33 +137,78 @@ function depthAbilities(rows = []) {
   return rows.map(({ label, value }) => `<span class="depth-ability">${escapeHtml(label)} <b>${escapeHtml(value)}</b></span>`).join("") || "–";
 }
 
+function addOverviewCell(row, label, value = "") {
+  const cell = row.insertCell();
+  if (label) cell.dataset.label = label;
+  cell.textContent = value;
+  return cell;
+}
+
 function renderAllDepthPositions(table) {
   table.classList.remove("depth-board");
   table.classList.add("depth-overview");
   bindDepthBoard(table);
   for (const id of ["depthBestLineupBtn", "saveDepthBtn", "depthUndoBtn", "depthCompare", "depthSuggestion"]) document.getElementById(id).hidden = true;
   const roster = new Map(state.depthRoster.map(player => [player.id, player]));
-  const groups = Object.entries(POSITION_NAMES).map(([position, name]) => {
+  table.replaceChildren();
+  const head = table.createTHead().insertRow();
+  for (const label of ["Order", "Player", "OVR", "POT", "Best at", "Status"]) {
+    head.append(Object.assign(document.createElement("th"), { scope: "col", textContent: label }));
+  }
+  for (const [position, name] of Object.entries(POSITION_NAMES)) {
     const ordered = state.depthChart?.[position] || [];
     const ranks = new Map(ordered.map((id, index) => [id, index + 1]));
     const shares = new Map((state.depthSnapShare?.[position] || []).map(row => [row.playerId, row]));
     const ids = new Set(ordered);
     for (const player of roster.values()) if (player.pos === position) ids.add(player.id);
     const players = [...ids].map(id => roster.get(id)).filter(Boolean);
-    const rows = players.map(player => {
+    const body = table.createTBody();
+    body.dataset.depthPosition = position;
+    const headingRow = body.insertRow();
+    headingRow.className = "depth-position-heading";
+    const heading = Object.assign(document.createElement("th"), { scope: "rowgroup", colSpan: 6 });
+    const open = Object.assign(document.createElement("button"), { type: "button", textContent: name });
+    open.dataset.depthOpenPosition = position;
+    open.setAttribute("aria-label", `Open ${name.toLowerCase()} position room`);
+    const count = Object.assign(document.createElement("span"), { textContent: `${players.length} player${players.length === 1 ? "" : "s"}` });
+    heading.append(open, count);
+    headingRow.append(heading);
+    if (!players.length) addOverviewCell(body.insertRow(), "", "No players listed").colSpan = 6;
+    for (const player of players) {
       const share = shares.get(player.id);
       const status = depthStatus(player, share);
       const rank = ranks.get(player.id);
       const role = rank ? `${rank}${share?.role ? ` · ${share.role}` : ""}` : "Outside chart";
-      return `<tr data-depth-overview-row="${escapeHtml(player.id)}" class="${status.out ? "depth-row--out" : ""}">
-        <td data-label="Order">${escapeHtml(role)}</td><td class="depth-player-cell"><button class="link-btn" data-player-id="${escapeHtml(player.id)}">${escapeHtml(player.name)}</button></td>
-        ${depthRatingCell(player.overall, "OVR")}${depthRatingCell(player.potential, "POT")}
-        <td class="depth-abilities" data-label="Best at">${depthAbilities(player.attributes?.topAbilities)}</td>
-        <td data-label="Status">${escapeHtml(status.text)}</td></tr>`;
-    }).join("");
-    return `<tbody data-depth-position="${position}"><tr class="depth-position-heading"><th scope="rowgroup" colspan="6"><button type="button" data-depth-open-position="${position}" aria-label="Open ${name.toLowerCase()} position room">${name}</button><span>${players.length} player${players.length === 1 ? "" : "s"}</span></th></tr>${rows || '<tr><td colspan="6">No players listed</td></tr>'}</tbody>`;
-  });
-  table.innerHTML = `<thead><tr>${["Order", "Player", "OVR", "POT", "Best at", "Status"].map(label => `<th scope="col">${label}</th>`).join("")}</tr></thead>${groups.join("")}`;
+      const row = body.insertRow();
+      row.dataset.depthOverviewRow = player.id;
+      row.classList.toggle("depth-row--out", status.out);
+      addOverviewCell(row, "Order", role);
+      const nameCell = addOverviewCell(row);
+      nameCell.className = "depth-player-cell";
+      const dossier = Object.assign(document.createElement("button"), { type: "button", className: "link-btn", textContent: player.name });
+      dossier.dataset.playerId = player.id;
+      nameCell.append(dossier);
+      for (const [label, value] of [["OVR", player.overall], ["POT", player.potential]]) {
+        const cell = addOverviewCell(row, label);
+        cell.className = "depth-num";
+        if (Number.isFinite(value)) {
+          const rating = Object.assign(document.createElement("span"), { className: `depth-rating depth-rating--${depthRatingTier(value)}`, textContent: value });
+          cell.append(rating);
+        } else {
+          cell.textContent = "–";
+        }
+      }
+      const abilities = player.attributes?.topAbilities || [];
+      const strengths = addOverviewCell(row, "Best at", abilities.length ? "" : "–");
+      strengths.className = "depth-abilities";
+      for (const { label, value } of abilities) {
+        const ability = Object.assign(document.createElement("span"), { className: "depth-ability", textContent: `${label} ` });
+        ability.append(Object.assign(document.createElement("b"), { textContent: value }));
+        strengths.append(ability);
+      }
+      addOverviewCell(row, "Status", status.text);
+    }
+  }
   document.getElementById("depthRoomSummary").textContent = `${roster.size} players across all positions. Select a position name to open its room.`;
   document.getElementById("depthStatusText").textContent = "Full roster depth chart";
   observeBackgroundTask(() => import("./rosterPortraits.js").then(({ mountRosterPortraits }) => mountRosterPortraits(table, state.depthRoster)),
