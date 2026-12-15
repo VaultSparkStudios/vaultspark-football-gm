@@ -1,0 +1,2436 @@
+{
+  "verifiedAt": "2026-12-15T12:03:01.087Z",
+  "revision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+  "artifact": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1",
+  "runs": {
+    "Deploy Pages": {
+      "conclusion": "success",
+      "databaseId": 49521260157,
+      "event": "workflow_dispatch",
+      "headSha": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+      "name": "Deploy Pages",
+      "status": "completed",
+      "url": "https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/49521260157"
+    },
+    "Deploy Backend Runtime": {
+      "conclusion": "success",
+      "databaseId": 49277127118,
+      "event": "workflow_dispatch",
+      "headSha": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+      "name": "Deploy Backend Runtime",
+      "status": "completed",
+      "url": "https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/49277127118"
+    }
+  },
+  "origins": [
+    {
+      "label": "staging",
+      "deploymentId": "38a127f4-38a8-4d45-ac78-1872c5b27789",
+      "revision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+      "artifact": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1",
+      "provenance": {
+        "status": "verified",
+        "checksPassed": 14,
+        "checksTotal": 14
+      }
+    },
+    {
+      "label": "production",
+      "deploymentId": "50a0c4f9-18ea-4076-a837-50827097239a",
+      "revision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+      "artifact": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1",
+      "provenance": {
+        "status": "verified",
+        "checksPassed": 14,
+        "checksTotal": 14
+      }
+    }
+  ],
+  "ci": {
+    "runId": 49520277575,
+    "attempt": 1,
+    "requiredJobs": 11
+  },
+  "backend": {
+    "status": 200,
+    "sourceRevision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+    "ready": true,
+    "schemaVersion": 5
+  },
+  "responsive": {
+    "runId": 49521260157,
+    "sourceRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+    "jobId": 152508300935,
+    "captures": 339,
+    "profiles": 3,
+    "complete": true,
+    "archive": {
+      "id": 16877017821,
+      "digest": "sha256:96ef246ef0fad3d0917f49ef6f6bab37fdcc27b177f0e8042eeb12ad1b5251b6",
+      "bytes": 102373999,
+      "name": "responsive-evidence-49521260157-1-aggregate"
+    }
+  },
+  "rollback": {
+    "sameBrowser": true,
+    "checkpointCreatedOnCandidate": true,
+    "namedCheckpointOpenedAfterRollback": true,
+    "advancedAndResavedOnPriorRelease": true,
+    "newBuildRestoredPriorReleaseSave": true,
+    "portraitRestoredAfterUpgrade": true,
+    "providerRollbackPerformed": false,
+    "releases": [
+      {
+        "revision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+        "artifact": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1",
+        "cache": "vsfgm-precache-f4ee6461556c"
+      },
+      {
+        "revision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
+        "artifact": "96e9bca49f40eb7c85d879aa87daf8a6e2ad1c33e55063bdd70a715616544864",
+        "cache": "vsfgm-precache-bc90a2a59e37"
+      },
+      {
+        "revision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+        "artifact": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1",
+        "cache": "vsfgm-precache-f4ee6461556c"
+      }
+    ]
+  },
+  "bench": {
+    "browser": "158.0.8127.18",
+    "profile": "390px viewport, local in-page runtime",
+    "fixture": "8b88adccea9f371c8a9a11d9b58e972619c3fb638fdbd689afe5b55743d290ec",
+    "freshFixture": "d869834750938dbbd7cdd97f816db07d1693a1860a33307ee3b8bf0ebef2fc7b",
+    "sources": [
+      {
+        "label": "before",
+        "revision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
+        "artifact": "96e9bca49f40eb7c85d879aa87daf8a6e2ad1c33e55063bdd70a715616544864"
+      },
+      {
+        "label": "after",
+        "revision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+        "artifact": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1"
+      }
+    ],
+    "cases": [
+      {
+        "key": "common-quarterback/regular",
+        "beforeMedianMs": 154.5,
+        "afterMedianMs": 6,
+        "samplesPerVersion": 4,
+        "exactPayloadParity": true
+      },
+      {
+        "key": "long-career-lineman/playoffs",
+        "beforeMedianMs": 5986,
+        "afterMedianMs": 75.5,
+        "samplesPerVersion": 4,
+        "exactPayloadParity": true
+      },
+      {
+        "key": "long-career-lineman/all",
+        "beforeMedianMs": 3801,
+        "afterMedianMs": 62,
+        "samplesPerVersion": 4,
+        "exactPayloadParity": true
+      }
+    ],
+    "measurements": [
+      {
+        "name": "common-quarterback",
+        "seasonType": "regular",
+        "trial": 0,
+        "version": "before",
+        "player": "Daniel Owusu",
+        "seasons": 1,
+        "ms": 219,
+        "contentSha256": "647b0dae71f8c82fc2ad0fb6193d5c52cffe93b63854dd7a40c6bef83fae68ef"
+      },
+      {
+        "name": "common-quarterback",
+        "seasonType": "regular",
+        "trial": 0,
+        "version": "after",
+        "player": "Daniel Owusu",
+        "seasons": 1,
+        "ms": 18,
+        "contentSha256": "647b0dae71f8c82fc2ad0fb6193d5c52cffe93b63854dd7a40c6bef83fae68ef"
+      },
+      {
+        "name": "common-quarterback",
+        "seasonType": "regular",
+        "trial": 1,
+        "version": "after",
+        "player": "Daniel Owusu",
+        "seasons": 1,
+        "ms": 8,
+        "contentSha256": "647b0dae71f8c82fc2ad0fb6193d5c52cffe93b63854dd7a40c6bef83fae68ef"
+      },
+      {
+        "name": "common-quarterback",
+        "seasonType": "regular",
+        "trial": 1,
+        "version": "before",
+        "player": "Daniel Owusu",
+        "seasons": 1,
+        "ms": 156,
+        "contentSha256": "647b0dae71f8c82fc2ad0fb6193d5c52cffe93b63854dd7a40c6bef83fae68ef"
+      },
+      {
+        "name": "common-quarterback",
+        "seasonType": "regular",
+        "trial": 2,
+        "version": "before",
+        "player": "Daniel Owusu",
+        "seasons": 1,
+        "ms": 153,
+        "contentSha256": "647b0dae71f8c82fc2ad0fb6193d5c52cffe93b63854dd7a40c6bef83fae68ef"
+      },
+      {
+        "name": "common-quarterback",
+        "seasonType": "regular",
+        "trial": 2,
+        "version": "after",
+        "player": "Daniel Owusu",
+        "seasons": 1,
+        "ms": 4,
+        "contentSha256": "647b0dae71f8c82fc2ad0fb6193d5c52cffe93b63854dd7a40c6bef83fae68ef"
+      },
+      {
+        "name": "common-quarterback",
+        "seasonType": "regular",
+        "trial": 3,
+        "version": "after",
+        "player": "Daniel Owusu",
+        "seasons": 1,
+        "ms": 4,
+        "contentSha256": "647b0dae71f8c82fc2ad0fb6193d5c52cffe93b63854dd7a40c6bef83fae68ef"
+      },
+      {
+        "name": "common-quarterback",
+        "seasonType": "regular",
+        "trial": 3,
+        "version": "before",
+        "player": "Daniel Owusu",
+        "seasons": 1,
+        "ms": 132,
+        "contentSha256": "647b0dae71f8c82fc2ad0fb6193d5c52cffe93b63854dd7a40c6bef83fae68ef"
+      },
+      {
+        "name": "long-career-lineman",
+        "seasonType": "playoffs",
+        "trial": 0,
+        "version": "before",
+        "player": "Michael Diallo",
+        "seasons": 9,
+        "ms": 5860,
+        "contentSha256": "f50d41cb53d007e28f5877fc11d6a9c1d2b834a960933a37bc6decdfdc9ec966"
+      },
+      {
+        "name": "long-career-lineman",
+        "seasonType": "playoffs",
+        "trial": 0,
+        "version": "after",
+        "player": "Michael Diallo",
+        "seasons": 9,
+        "ms": 93,
+        "contentSha256": "f50d41cb53d007e28f5877fc11d6a9c1d2b834a960933a37bc6decdfdc9ec966"
+      },
+      {
+        "name": "long-career-lineman",
+        "seasonType": "playoffs",
+        "trial": 1,
+        "version": "after",
+        "player": "Michael Diallo",
+        "seasons": 9,
+        "ms": 74,
+        "contentSha256": "f50d41cb53d007e28f5877fc11d6a9c1d2b834a960933a37bc6decdfdc9ec966"
+      },
+      {
+        "name": "long-career-lineman",
+        "seasonType": "playoffs",
+        "trial": 1,
+        "version": "before",
+        "player": "Michael Diallo",
+        "seasons": 9,
+        "ms": 5841,
+        "contentSha256": "f50d41cb53d007e28f5877fc11d6a9c1d2b834a960933a37bc6decdfdc9ec966"
+      },
+      {
+        "name": "long-career-lineman",
+        "seasonType": "playoffs",
+        "trial": 2,
+        "version": "before",
+        "player": "Michael Diallo",
+        "seasons": 9,
+        "ms": 6170,
+        "contentSha256": "f50d41cb53d007e28f5877fc11d6a9c1d2b834a960933a37bc6decdfdc9ec966"
+      },
+      {
+        "name": "long-career-lineman",
+        "seasonType": "playoffs",
+        "trial": 2,
+        "version": "after",
+        "player": "Michael Diallo",
+        "seasons": 9,
+        "ms": 77,
+        "contentSha256": "f50d41cb53d007e28f5877fc11d6a9c1d2b834a960933a37bc6decdfdc9ec966"
+      },
+      {
+        "name": "long-career-lineman",
+        "seasonType": "playoffs",
+        "trial": 3,
+        "version": "after",
+        "player": "Michael Diallo",
+        "seasons": 9,
+        "ms": 51,
+        "contentSha256": "f50d41cb53d007e28f5877fc11d6a9c1d2b834a960933a37bc6decdfdc9ec966"
+      },
+      {
+        "name": "long-career-lineman",
+        "seasonType": "playoffs",
+        "trial": 3,
+        "version": "before",
+        "player": "Michael Diallo",
+        "seasons": 9,
+        "ms": 6112,
+        "contentSha256": "f50d41cb53d007e28f5877fc11d6a9c1d2b834a960933a37bc6decdfdc9ec966"
+      },
+      {
+        "name": "long-career-lineman",
+        "seasonType": "all",
+        "trial": 0,
+        "version": "before",
+        "player": "Michael Diallo",
+        "seasons": 13,
+        "ms": 3908,
+        "contentSha256": "73861c593f34f556abe13bf134e3d62e3a6e98c805c772ce97e1ddf0d74cf68f"
+      },
+      {
+        "name": "long-career-lineman",
+        "seasonType": "all",
+        "trial": 0,
+        "version": "after",
+        "player": "Michael Diallo",
+        "seasons": 13,
+        "ms": 63,
+        "contentSha256": "73861c593f34f556abe13bf134e3d62e3a6e98c805c772ce97e1ddf0d74cf68f"
+      },
+      {
+        "name": "long-career-lineman",
+        "seasonType": "all",
+        "trial": 1,
+        "version": "after",
+        "player": "Michael Diallo",
+        "seasons": 13,
+        "ms": 63,
+        "contentSha256": "73861c593f34f556abe13bf134e3d62e3a6e98c805c772ce97e1ddf0d74cf68f"
+      },
+      {
+        "name": "long-career-lineman",
+        "seasonType": "all",
+        "trial": 1,
+        "version": "before",
+        "player": "Michael Diallo",
+        "seasons": 13,
+        "ms": 3748,
+        "contentSha256": "73861c593f34f556abe13bf134e3d62e3a6e98c805c772ce97e1ddf0d74cf68f"
+      },
+      {
+        "name": "long-career-lineman",
+        "seasonType": "all",
+        "trial": 2,
+        "version": "before",
+        "player": "Michael Diallo",
+        "seasons": 13,
+        "ms": 3661,
+        "contentSha256": "73861c593f34f556abe13bf134e3d62e3a6e98c805c772ce97e1ddf0d74cf68f"
+      },
+      {
+        "name": "long-career-lineman",
+        "seasonType": "all",
+        "trial": 2,
+        "version": "after",
+        "player": "Michael Diallo",
+        "seasons": 13,
+        "ms": 54,
+        "contentSha256": "73861c593f34f556abe13bf134e3d62e3a6e98c805c772ce97e1ddf0d74cf68f"
+      },
+      {
+        "name": "long-career-lineman",
+        "seasonType": "all",
+        "trial": 3,
+        "version": "after",
+        "player": "Michael Diallo",
+        "seasons": 13,
+        "ms": 61,
+        "contentSha256": "73861c593f34f556abe13bf134e3d62e3a6e98c805c772ce97e1ddf0d74cf68f"
+      },
+      {
+        "name": "long-career-lineman",
+        "seasonType": "all",
+        "trial": 3,
+        "version": "before",
+        "player": "Michael Diallo",
+        "seasons": 13,
+        "ms": 3854,
+        "contentSha256": "73861c593f34f556abe13bf134e3d62e3a6e98c805c772ce97e1ddf0d74cf68f"
+      }
+    ]
+  },
+  "journeys": {
+    "complete": true,
+    "fixtureSha256": "8b88adccea9f371c8a9a11d9b58e972619c3fb638fdbd689afe5b55743d290ec",
+    "fixtureSeasons": 30,
+    "browser": "158.0.8127.18",
+    "artifacts": [
+      {
+        "revision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
+        "digest": "96e9bca49f40eb7c85d879aa87daf8a6e2ad1c33e55063bdd70a715616544864"
+      },
+      {
+        "revision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+        "digest": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1"
+      }
+    ],
+    "measuredAt": "2026-12-15T10:58:39.481Z",
+    "requestedPairsPerProfile": 3,
+    "result": [
+      {
+        "profile": "desktop-worker",
+        "releases": [
+          {
+            "revision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
+            "runs": 3,
+            "scores": {
+              "coldReadyMs": {
+                "p50": 2008,
+                "p75": 2037
+              },
+              "startLeagueMs": {
+                "p50": 3027,
+                "p75": 3136
+              },
+              "rosterVisibleMs": {
+                "p50": 133,
+                "p75": 134
+              },
+              "portraitVisibleMs": {
+                "p50": 746,
+                "p75": 1143
+              },
+              "advanceWeekMs": {
+                "p50": 2952,
+                "p75": 2957
+              },
+              "warmResumeMs": {
+                "p50": 5208,
+                "p75": 5492
+              },
+              "longNamedLoadMs": {
+                "p50": 16113,
+                "p75": 17007
+              },
+              "longEncodedBytes": {
+                "p50": 11890511,
+                "p75": 11890511
+              },
+              "longRawBytes": {
+                "p50": 147015557,
+                "p75": 147015557
+              }
+            }
+          },
+          {
+            "revision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+            "runs": 3,
+            "scores": {
+              "coldReadyMs": {
+                "p50": 2154,
+                "p75": 2402
+              },
+              "startLeagueMs": {
+                "p50": 2938,
+                "p75": 3131
+              },
+              "rosterVisibleMs": {
+                "p50": 165,
+                "p75": 166
+              },
+              "portraitVisibleMs": {
+                "p50": 845,
+                "p75": 940
+              },
+              "advanceWeekMs": {
+                "p50": 2846,
+                "p75": 2987
+              },
+              "warmResumeMs": {
+                "p50": 5730,
+                "p75": 8304
+              },
+              "longNamedLoadMs": {
+                "p50": 17256,
+                "p75": 17297
+              },
+              "longEncodedBytes": {
+                "p50": 11890515,
+                "p75": 11890515
+              },
+              "longRawBytes": {
+                "p50": 147015557,
+                "p75": 147015557
+              }
+            }
+          }
+        ]
+      },
+      {
+        "profile": "phone-viewport-in-page",
+        "releases": [
+          {
+            "revision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
+            "runs": 3,
+            "scores": {
+              "coldReadyMs": {
+                "p50": 1675,
+                "p75": 2268
+              },
+              "startLeagueMs": {
+                "p50": 2175,
+                "p75": 2379
+              },
+              "rosterVisibleMs": {
+                "p50": 138,
+                "p75": 179
+              },
+              "portraitVisibleMs": {
+                "p50": 699,
+                "p75": 806
+              },
+              "advanceWeekMs": {
+                "p50": 2873,
+                "p75": 3065
+              },
+              "warmResumeMs": {
+                "p50": 4745,
+                "p75": 6678
+              },
+              "longNamedLoadMs": {
+                "p50": 16100,
+                "p75": 17659
+              },
+              "longEncodedBytes": {
+                "p50": 11890511,
+                "p75": 11890511
+              },
+              "longRawBytes": {
+                "p50": 147015557,
+                "p75": 147015558
+              }
+            }
+          },
+          {
+            "revision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+            "runs": 3,
+            "scores": {
+              "coldReadyMs": {
+                "p50": 1721,
+                "p75": 2177
+              },
+              "startLeagueMs": {
+                "p50": 2226,
+                "p75": 2452
+              },
+              "rosterVisibleMs": {
+                "p50": 211,
+                "p75": 252
+              },
+              "portraitVisibleMs": {
+                "p50": 694,
+                "p75": 768
+              },
+              "advanceWeekMs": {
+                "p50": 2643,
+                "p75": 2874
+              },
+              "warmResumeMs": {
+                "p50": 3884,
+                "p75": 3936
+              },
+              "longNamedLoadMs": {
+                "p50": 16882,
+                "p75": 17962
+              },
+              "longEncodedBytes": {
+                "p50": 11890515,
+                "p75": 11890515
+              },
+              "longRawBytes": {
+                "p50": 147015557,
+                "p75": 147015557
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "trials": [
+      {
+        "pair": 1,
+        "revision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
+        "profile": "desktop-worker",
+        "coldReadyMs": 2066,
+        "startLeagueMs": 3245,
+        "portraitDependenciesBeforeReady": [],
+        "rosterVisibleMs": 129,
+        "firstPlayerId": "P2026-KC-DL-44028562",
+        "portraitVisibleMs": 1540,
+        "advanceWeekMs": 2952,
+        "warmResumeMs": 5776,
+        "longNamedLoadMs": 17900,
+        "longEncodedBytes": 11890511,
+        "longRawBytes": 147015557,
+        "longYear": 2056,
+        "longWeek": 1,
+        "longClub": "BUF"
+      },
+      {
+        "pair": 1,
+        "revision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+        "profile": "desktop-worker",
+        "coldReadyMs": 2154,
+        "startLeagueMs": 2938,
+        "portraitDependenciesBeforeReady": [],
+        "rosterVisibleMs": 165,
+        "firstPlayerId": "P2026-KC-DL-44028562",
+        "portraitVisibleMs": 845,
+        "advanceWeekMs": 3128,
+        "warmResumeMs": 10877,
+        "longNamedLoadMs": 17338,
+        "longEncodedBytes": 11890515,
+        "longRawBytes": 147015557,
+        "longYear": 2056,
+        "longWeek": 1,
+        "longClub": "BUF"
+      },
+      {
+        "pair": 2,
+        "revision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+        "profile": "desktop-worker",
+        "coldReadyMs": 2650,
+        "startLeagueMs": 3324,
+        "portraitDependenciesBeforeReady": [],
+        "rosterVisibleMs": 166,
+        "firstPlayerId": "P2026-KC-DL-44028562",
+        "portraitVisibleMs": 1035,
+        "advanceWeekMs": 2846,
+        "warmResumeMs": 5730,
+        "longNamedLoadMs": 17256,
+        "longEncodedBytes": 11890515,
+        "longRawBytes": 147015557,
+        "longYear": 2056,
+        "longWeek": 1,
+        "longClub": "BUF"
+      },
+      {
+        "pair": 2,
+        "revision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
+        "profile": "desktop-worker",
+        "coldReadyMs": 2008,
+        "startLeagueMs": 2939,
+        "portraitDependenciesBeforeReady": [],
+        "rosterVisibleMs": 133,
+        "firstPlayerId": "P2026-KC-DL-44028562",
+        "portraitVisibleMs": 743,
+        "advanceWeekMs": 2962,
+        "warmResumeMs": 4166,
+        "longNamedLoadMs": 16113,
+        "longEncodedBytes": 11890511,
+        "longRawBytes": 147015557,
+        "longYear": 2056,
+        "longWeek": 1,
+        "longClub": "BUF"
+      },
+      {
+        "pair": 3,
+        "revision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
+        "profile": "desktop-worker",
+        "coldReadyMs": 1530,
+        "startLeagueMs": 3027,
+        "portraitDependenciesBeforeReady": [],
+        "rosterVisibleMs": 135,
+        "firstPlayerId": "P2026-KC-DL-44028562",
+        "portraitVisibleMs": 746,
+        "advanceWeekMs": 2697,
+        "warmResumeMs": 5208,
+        "longNamedLoadMs": 15277,
+        "longEncodedBytes": 11890507,
+        "longRawBytes": 147015554,
+        "longYear": 2056,
+        "longWeek": 1,
+        "longClub": "BUF"
+      },
+      {
+        "pair": 3,
+        "revision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+        "profile": "desktop-worker",
+        "coldReadyMs": 1524,
+        "startLeagueMs": 2436,
+        "portraitDependenciesBeforeReady": [],
+        "rosterVisibleMs": 135,
+        "firstPlayerId": "P2026-KC-DL-44028562",
+        "portraitVisibleMs": 684,
+        "advanceWeekMs": 2491,
+        "warmResumeMs": 3601,
+        "longNamedLoadMs": 14399,
+        "longEncodedBytes": 11890511,
+        "longRawBytes": 147015557,
+        "longYear": 2056,
+        "longWeek": 1,
+        "longClub": "BUF"
+      },
+      {
+        "pair": 1,
+        "revision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
+        "profile": "phone-viewport-in-page",
+        "coldReadyMs": 1675,
+        "startLeagueMs": 2134,
+        "portraitDependenciesBeforeReady": [],
+        "rosterVisibleMs": 126,
+        "firstPlayerId": "P2026-KC-DL-44028562",
+        "portraitVisibleMs": 697,
+        "advanceWeekMs": 2412,
+        "warmResumeMs": 3948,
+        "longNamedLoadMs": 15046,
+        "longEncodedBytes": 11890511,
+        "longRawBytes": 147015557,
+        "longYear": 2056,
+        "longWeek": 1,
+        "longClub": "BUF"
+      },
+      {
+        "pair": 1,
+        "revision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+        "profile": "phone-viewport-in-page",
+        "coldReadyMs": 1652,
+        "startLeagueMs": 2150,
+        "portraitDependenciesBeforeReady": [],
+        "rosterVisibleMs": 292,
+        "firstPlayerId": "P2026-KC-DL-44028562",
+        "portraitVisibleMs": 694,
+        "advanceWeekMs": 2643,
+        "warmResumeMs": 3884,
+        "longNamedLoadMs": 15106,
+        "longEncodedBytes": 11890515,
+        "longRawBytes": 147015557,
+        "longYear": 2056,
+        "longWeek": 1,
+        "longClub": "BUF"
+      },
+      {
+        "pair": 2,
+        "revision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+        "profile": "phone-viewport-in-page",
+        "coldReadyMs": 1721,
+        "startLeagueMs": 2226,
+        "portraitDependenciesBeforeReady": [],
+        "rosterVisibleMs": 129,
+        "firstPlayerId": "P2026-KC-DL-44028562",
+        "portraitVisibleMs": 678,
+        "advanceWeekMs": 2606,
+        "warmResumeMs": 3988,
+        "longNamedLoadMs": 16882,
+        "longEncodedBytes": 11890515,
+        "longRawBytes": 147015557,
+        "longYear": 2056,
+        "longWeek": 1,
+        "longClub": "BUF"
+      },
+      {
+        "pair": 2,
+        "revision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
+        "profile": "phone-viewport-in-page",
+        "coldReadyMs": 1667,
+        "startLeagueMs": 2175,
+        "portraitDependenciesBeforeReady": [],
+        "rosterVisibleMs": 138,
+        "firstPlayerId": "P2026-KC-DL-44028562",
+        "portraitVisibleMs": 699,
+        "advanceWeekMs": 2873,
+        "warmResumeMs": 8611,
+        "longNamedLoadMs": 16100,
+        "longEncodedBytes": 11890511,
+        "longRawBytes": 147015557,
+        "longYear": 2056,
+        "longWeek": 1,
+        "longClub": "BUF"
+      },
+      {
+        "pair": 3,
+        "revision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
+        "profile": "phone-viewport-in-page",
+        "coldReadyMs": 2861,
+        "startLeagueMs": 2582,
+        "portraitDependenciesBeforeReady": [],
+        "rosterVisibleMs": 219,
+        "firstPlayerId": "P2026-KC-DL-44028562",
+        "portraitVisibleMs": 912,
+        "advanceWeekMs": 3257,
+        "warmResumeMs": 4745,
+        "longNamedLoadMs": 19217,
+        "longEncodedBytes": 11890511,
+        "longRawBytes": 147015559,
+        "longYear": 2056,
+        "longWeek": 1,
+        "longClub": "BUF"
+      },
+      {
+        "pair": 3,
+        "revision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+        "profile": "phone-viewport-in-page",
+        "coldReadyMs": 2632,
+        "startLeagueMs": 2677,
+        "portraitDependenciesBeforeReady": [],
+        "rosterVisibleMs": 211,
+        "firstPlayerId": "P2026-KC-DL-44028562",
+        "portraitVisibleMs": 842,
+        "advanceWeekMs": 3105,
+        "warmResumeMs": 3727,
+        "longNamedLoadMs": 19042,
+        "longEncodedBytes": 11890511,
+        "longRawBytes": 147015556,
+        "longYear": 2056,
+        "longWeek": 1,
+        "longClub": "BUF"
+      }
+    ]
+  },
+  "timings": [
+    {
+      "key": "common-quarterback/regular",
+      "beforeMedianMs": 154.5,
+      "afterMedianMs": 6
+    },
+    {
+      "key": "long-career-lineman/playoffs",
+      "beforeMedianMs": 5986,
+      "afterMedianMs": 75.5
+    },
+    {
+      "key": "long-career-lineman/all",
+      "beforeMedianMs": 3801,
+      "afterMedianMs": 62
+    }
+  ],
+  "pairedCheckpointDeltas": {
+    "desktop-worker": -562,
+    "phone-viewport-in-page": 60
+  },
+  "lab": {
+    "profiles": [
+      {
+        "name": "desktop",
+        "runs": 4,
+        "lcpMs": 1072,
+        "inpMs": 24,
+        "cls": 0.0121
+      },
+      {
+        "name": "mobile",
+        "runs": 4,
+        "lcpMs": 1208,
+        "inpMs": 16,
+        "cls": 0.0189
+      }
+    ],
+    "receiptSha256": "78e35f4f79bd542ee2f19c59ce9f511bd47d784e0a236bb654574da1a1a9a643"
+  },
+  "fieldBaseline": {
+    "host": "playfranchisearchitect.com",
+    "since": "2026-12-08T10:39:05.439Z",
+    "observedAt": "2026-12-15T10:39:05.439Z",
+    "boundary": "Cloudflare estimate grouped by route and device, with no source revision or saved-game actions.",
+    "rows": [
+      {
+        "route": "/",
+        "device": "desktop",
+        "estimatedSamples": 37,
+        "lcpP75Ms": 1240,
+        "inpP75Ms": 56
+      },
+      {
+        "route": "/game",
+        "device": "desktop",
+        "estimatedSamples": 10,
+        "lcpP75Ms": 776,
+        "inpP75Ms": 376
+      },
+      {
+        "route": "/",
+        "device": "mobile",
+        "estimatedSamples": 4,
+        "lcpP75Ms": 1288,
+        "inpP75Ms": 328
+      },
+      {
+        "route": "/game",
+        "device": "mobile",
+        "estimatedSamples": 3,
+        "lcpP75Ms": 4320,
+        "inpP75Ms": 1600
+      }
+    ]
+  },
+  "workspaces": {
+    "before": {
+      "sourceRevision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
+      "artifact": "96e9bca49f40eb7c85d879aa87daf8a6e2ad1c33e55063bdd70a715616544864",
+      "results": [
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "rosterSize": 60,
+          "positionGroups": 10,
+          "fixturePlayer": "P2056-FA-QB-81756061"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "rosterSize": 60,
+          "positionGroups": 10,
+          "fixturePlayer": "P2056-FA-QB-81756061"
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "rosterSize": 60,
+          "positionGroups": 10,
+          "fixturePlayer": "P2056-FA-QB-81756061"
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "rosterSize": 60,
+          "positionGroups": 10,
+          "fixturePlayer": "P2056-FA-QB-81756061"
+        }
+      ],
+      "captures": [
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "roster-position",
+          "pixelsSha256": "f2202e251fad98dce555237ade57a4970fe2b6486d4f0f4ee08cdac018988762"
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "roster-strengths",
+          "pixelsSha256": "2087f516a4dcafccf882a54df6eba484e716e8f70a8caa03406bd1c18741e636"
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "mentorship",
+          "pixelsSha256": "b7ff5998a0ad7d3bb01d0f0c3076870d03114a56539f93eeb372c1b3f88538b8"
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "player-background",
+          "pixelsSha256": "0267f14ee8ce1a86bf4d229f02e5221e19dec185cadf01e0950f28c5c136d1da"
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "player-milestones",
+          "pixelsSha256": "5984896335ba7cf386cb097ecf72290cc181a6097a0bfb6674e399ae50416647"
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "depth-position",
+          "pixelsSha256": "1662d7633ced67bb7ed8f26d6edac91d8a5871f30aa2fdaa6d85ab99a315b40e"
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "depth-strengths",
+          "pixelsSha256": "8ab131c747d01c9a76545ae4acdcb6d81fd35ec0e98cebddd23b8419f3d154ac"
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "depth-room",
+          "pixelsSha256": "49d7abff1b3ec90e2751c21b3641dedabd17de6c26c99e30f1100263dfa5125f"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "roster-position",
+          "pixelsSha256": "c9f8b4eff6d3c2fbc1f980ce38b87c62f401c5d3d354caa3ea63030cd5368fda"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "roster-strengths",
+          "pixelsSha256": "3d0c5c593ec4b59a672a9a32be81ebe518e2e10e75dde5ec6dd304a00748cc30"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "mentorship",
+          "pixelsSha256": "5e1ae5462943f191acdf794b2dee9371f6e7aa0e90300cc9ce6f21b2e6d2d469"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "player-background",
+          "pixelsSha256": "2b73e1a4b23f39a2cfc787b260eb53e2e0484720d510d7c3fd7ffd2c1fdb7487"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "player-milestones",
+          "pixelsSha256": "db343b0a356eb21b48f8ac6548d91e2d9737dc16ffcb90053280bed747cfab50"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "depth-position",
+          "pixelsSha256": "c67b94b60bd63103da69dac6e89fb7243c6b2f549bcb865ce22c84810d467fb8"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "depth-strengths",
+          "pixelsSha256": "1332bd83a789a462b5cffdf7fa30d02acf9537efc4583cd5bbc47a929f9fe3e0"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "depth-room",
+          "pixelsSha256": "263657b4ef3f623e877cb6b6bbb3a39d0e9953eba8376a32f4f5090678f6f529"
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "roster-position",
+          "pixelsSha256": "a61e4ce2231693110252122c5b329d59b4807fd72a60f13ad69b07e6b21c880d"
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "roster-strengths",
+          "pixelsSha256": "deba4a5783ba78cd96c403e6840d945e9756943887f4770ac154ba36dee9e782"
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "mentorship",
+          "pixelsSha256": "1215b8bc3e989c27c63ea6b43c00e1256edd3418b1cbe683b2ef3cb3cbc237e0"
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "player-background",
+          "pixelsSha256": "9bbc2190b5bb1157306b31f5f8a3ac9cca8f56aa36d2e176f4ad598a9cdc8b7a"
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "player-milestones",
+          "pixelsSha256": "30ae38c745ad2fe6a52c007816bd6be827151c424a9c27fc4f0685b128f50096"
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "depth-position",
+          "pixelsSha256": "3823ef39db2a7dff5d7190b6873cf74836ca22b3eb536f365eb1025090362ef3"
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "depth-strengths",
+          "pixelsSha256": "60735fd808e14052c0e01fc2e2c9d2fd92fd2cae53ebcc184cc5be267c7c280b"
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "depth-room",
+          "pixelsSha256": "fea6cad26039880cb7aa1e81927253508c4143db1f6b1c45cba23f9339c842ea"
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "roster-position",
+          "pixelsSha256": "e46996cae652db1bc3a2f9066683114c00ef691309bf016ad547efe389aae867"
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "roster-strengths",
+          "pixelsSha256": "2ba2d30e25ab25e4b54d18b2af68f07be433a5f507e65d802a8196be219ecac2"
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "mentorship",
+          "pixelsSha256": "a0cf3622435622c962d1e7cdbb6d720cbe169acc0a3f8ae0da31dcd89cee3bb3"
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "player-background",
+          "pixelsSha256": "a63abfcdc1ed7e2461e7ab914f9947d9dc6d1b0d7249989c36ea8956d8668ee2"
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "player-milestones",
+          "pixelsSha256": "61b6a73360ad39b04b78e8775ee517123bd8501ccaee38e69f13c6080b2cca32"
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "depth-position",
+          "pixelsSha256": "416c2db024a409592070e690d41566df8759d64160932e10d6adbac695b4334a"
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "depth-strengths",
+          "pixelsSha256": "8fd97584ced20ea3bb3b9f15c0dd04e9dbd45f63ef9ade2ccab7109854df69d9"
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "depth-room",
+          "pixelsSha256": "a516946b2624f6ff318771fe97183301d59e71a693d59ea19f931fdf4cf98abb"
+        }
+      ]
+    },
+    "staging": {
+      "sourceRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+      "artifact": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1",
+      "results": [
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "rosterSize": 60,
+          "positionGroups": 10,
+          "fixturePlayer": "P2056-FA-QB-81756061"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "rosterSize": 60,
+          "positionGroups": 10,
+          "fixturePlayer": "P2056-FA-QB-81756061"
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "rosterSize": 60,
+          "positionGroups": 10,
+          "fixturePlayer": "P2056-FA-QB-81756061"
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "rosterSize": 60,
+          "positionGroups": 10,
+          "fixturePlayer": "P2056-FA-QB-81756061"
+        }
+      ],
+      "captures": [
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "roster-position",
+          "pixelsSha256": "e20bea97574d657a67b00fc07b941489ea741b85b2b5d8c4055e69978743a3c5"
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "roster-strengths",
+          "pixelsSha256": "b3409b5fe74e6c1b85ddb0256a56e7117af4e622cd83fbd817d84ead12fbe072"
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "mentorship",
+          "pixelsSha256": "b7ff5998a0ad7d3bb01d0f0c3076870d03114a56539f93eeb372c1b3f88538b8"
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "player-background",
+          "pixelsSha256": "a9f631821cbda72674ffeb31d1b3cc526ae11170069aa507294ea51d73318705"
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "player-milestones",
+          "pixelsSha256": "3521b77b7d4a99fe04a54120b8ef9aaf4dfb20adf7d494953af92336d29b6d00"
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "player-awards",
+          "pixelsSha256": "c33f3697cd50eda500d19c84558696db68750b526489419efbe8157edd99dfaf"
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "depth-position",
+          "pixelsSha256": "d81219ed62d86a81ae6012354accf97bb549049835708d11b82a0af31c1ddc69"
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "depth-strengths",
+          "pixelsSha256": "b2c5e852806fa26457b7bb702a8ac9e6b4ea8fff91671847d05c6e3e50b9fa4a"
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "depth-room",
+          "pixelsSha256": "49bbbb3657f618cf50847951e1b50b84d9675167987b9ce7798b8426d2db763e"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "roster-position",
+          "pixelsSha256": "d516bcd38d7c44ae9171a156b00a2e3b3bcd8e6ae4cdc01e323f8b09d1714037"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "roster-strengths",
+          "pixelsSha256": "fc81861d642d4d984d410bb3ce5be15a71aa4d8c6bdc8343bc5239f8333cfaea"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "mentorship",
+          "pixelsSha256": "5e1ae5462943f191acdf794b2dee9371f6e7aa0e90300cc9ce6f21b2e6d2d469"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "player-background",
+          "pixelsSha256": "049cd0eeb05ebb79dfb305a94ed3df134ff730267c9d0adccea004ba88872645"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "player-milestones",
+          "pixelsSha256": "f51d98e21714f1883ff1bba93aa3122b97d6d84226f1d47777b671dc4246693f"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "player-awards",
+          "pixelsSha256": "3c86df5a58f5bd28f829d2b9ebfaf8360839c8655327cd0401bbc2a1db70c22a"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "depth-position",
+          "pixelsSha256": "a23daea0772d8240d6bd2fbf676b78d417f7cb5e77e7f378cf63141b809b2661"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "depth-strengths",
+          "pixelsSha256": "619071967c36a53f7fbf327ae7b04f45c89896418425b22ec1500b2910231e40"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "depth-room",
+          "pixelsSha256": "5754792204b5000522b1660948fe9ba232c115d2d93b23e192219a9db6a3eede"
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "roster-position",
+          "pixelsSha256": "7200b03f9afc871cee163bd0fc378c6e94dc0b5e3e20fc3228401adfad61b67c"
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "roster-strengths",
+          "pixelsSha256": "deba4a5783ba78cd96c403e6840d945e9756943887f4770ac154ba36dee9e782"
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "mentorship",
+          "pixelsSha256": "1215b8bc3e989c27c63ea6b43c00e1256edd3418b1cbe683b2ef3cb3cbc237e0"
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "player-background",
+          "pixelsSha256": "9bbc2190b5bb1157306b31f5f8a3ac9cca8f56aa36d2e176f4ad598a9cdc8b7a"
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "player-milestones",
+          "pixelsSha256": "8c8cf8a7a1599e62ebc9c6c3bb74f8bfe2a83fb60971ecf208906cf301a1084f"
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "player-awards",
+          "pixelsSha256": "c7769e060d8f5e14a605d1db5cc5a64fef6a78b0b74d0f771b6354c41ed72672"
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "depth-position",
+          "pixelsSha256": "d9a9613da9c9a54b9710043928e9e4c80303af591942f3576da7bf59bfa99339"
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "depth-strengths",
+          "pixelsSha256": "1c02f88c7fcf04360ad59830c23551b66b2b5e07bf5154234c3c436ec4c4adb5"
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "depth-room",
+          "pixelsSha256": "66b6f41ae3ddd2871ef1b0103ae987c93ce097d0c63d295980a284f1ed3b689b"
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "roster-position",
+          "pixelsSha256": "367bbe1ee82cf214424acff57715bdca9901d682a011a06f5b698c1726001785"
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "roster-strengths",
+          "pixelsSha256": "d80f9296f6063f3217c6445b26bbd1d45e20b444833a8e82a93b30b2d8ee23ae"
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "mentorship",
+          "pixelsSha256": "d6116fbd3d2273509e41669547509172abd9b8cec12d2d5950fe0b5eebf50e2d"
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "player-background",
+          "pixelsSha256": "3cb38ee4c3df9acd671eaf41788203102df8b9162040bbce2f15fa1109a70266"
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "player-milestones",
+          "pixelsSha256": "91a0553c75b0371c2a09950c4a81f9b9a1e3e308b51d8d8668e52d4f859190be"
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "player-awards",
+          "pixelsSha256": "3849a5a30ca28f43c2d01a6304b4e6b561f32ce38ea294289e7c79262138590e"
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "depth-position",
+          "pixelsSha256": "e061cc70ce884e03a26cd1cc661728a31a3f489c8f65fc619402999723adfbdb"
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "depth-strengths",
+          "pixelsSha256": "53e64e8d94bc688dc8b3531aa25c1aa2d766195afb093255dcc2c886795b6fad"
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "depth-room",
+          "pixelsSha256": "e674491ddd16a0268d6a4bb8257016239a9ad417860c1375ec0af1830eb6a631"
+        }
+      ]
+    },
+    "production": {
+      "sourceRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+      "artifact": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1",
+      "results": [
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "rosterSize": 60,
+          "positionGroups": 10,
+          "fixturePlayer": "P2056-FA-QB-81756061"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "rosterSize": 60,
+          "positionGroups": 10,
+          "fixturePlayer": "P2056-FA-QB-81756061"
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "rosterSize": 60,
+          "positionGroups": 10,
+          "fixturePlayer": "P2056-FA-QB-81756061"
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "rosterSize": 60,
+          "positionGroups": 10,
+          "fixturePlayer": "P2056-FA-QB-81756061"
+        }
+      ],
+      "captures": [
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "roster-position",
+          "pixelsSha256": "5f1929c8635f0d627edbb7c6226c3bda4c156ba1ea6c36daa4db2d5aa3c15c3b"
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "roster-strengths",
+          "pixelsSha256": "b3409b5fe74e6c1b85ddb0256a56e7117af4e622cd83fbd817d84ead12fbe072"
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "mentorship",
+          "pixelsSha256": "b7ff5998a0ad7d3bb01d0f0c3076870d03114a56539f93eeb372c1b3f88538b8"
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "player-background",
+          "pixelsSha256": "d394afe5e31426903dd0545932779c5b13d1dba1a64b748b4cc6778de1481224"
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "player-milestones",
+          "pixelsSha256": "3521b77b7d4a99fe04a54120b8ef9aaf4dfb20adf7d494953af92336d29b6d00"
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "player-awards",
+          "pixelsSha256": "c33f3697cd50eda500d19c84558696db68750b526489419efbe8157edd99dfaf"
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "depth-position",
+          "pixelsSha256": "94a841788ce4c06b2bc8a3c88ba2cae5a21e7467256f0572b4e5483b4959effc"
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "depth-strengths",
+          "pixelsSha256": "ec8199ba83837a31cc720d929f8e757b3abdfbbd54ba6382c1f1676ee5dd61ef"
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "depth-room",
+          "pixelsSha256": "fe8d24719da7d26b50270c42299339cfaf8f2b65489581896e56cbf7d9e1f244"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "roster-position",
+          "pixelsSha256": "c9f8b4eff6d3c2fbc1f980ce38b87c62f401c5d3d354caa3ea63030cd5368fda"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "roster-strengths",
+          "pixelsSha256": "3d0c5c593ec4b59a672a9a32be81ebe518e2e10e75dde5ec6dd304a00748cc30"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "mentorship",
+          "pixelsSha256": "5e1ae5462943f191acdf794b2dee9371f6e7aa0e90300cc9ce6f21b2e6d2d469"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "player-background",
+          "pixelsSha256": "049cd0eeb05ebb79dfb305a94ed3df134ff730267c9d0adccea004ba88872645"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "player-milestones",
+          "pixelsSha256": "f51d98e21714f1883ff1bba93aa3122b97d6d84226f1d47777b671dc4246693f"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "player-awards",
+          "pixelsSha256": "3c86df5a58f5bd28f829d2b9ebfaf8360839c8655327cd0401bbc2a1db70c22a"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "depth-position",
+          "pixelsSha256": "a23daea0772d8240d6bd2fbf676b78d417f7cb5e77e7f378cf63141b809b2661"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "depth-strengths",
+          "pixelsSha256": "ff4cf245cb44bb902b63ecfa285ed5195728011b45542cc5e2fd1fdfe65907b5"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "depth-room",
+          "pixelsSha256": "5754792204b5000522b1660948fe9ba232c115d2d93b23e192219a9db6a3eede"
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "roster-position",
+          "pixelsSha256": "7200b03f9afc871cee163bd0fc378c6e94dc0b5e3e20fc3228401adfad61b67c"
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "roster-strengths",
+          "pixelsSha256": "deba4a5783ba78cd96c403e6840d945e9756943887f4770ac154ba36dee9e782"
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "mentorship",
+          "pixelsSha256": "1215b8bc3e989c27c63ea6b43c00e1256edd3418b1cbe683b2ef3cb3cbc237e0"
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "player-background",
+          "pixelsSha256": "e12a750ed98a51c4b6ab0361cd1e4c29b6320ac6463200ed1ad7d3887408c89b"
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "player-milestones",
+          "pixelsSha256": "8c8cf8a7a1599e62ebc9c6c3bb74f8bfe2a83fb60971ecf208906cf301a1084f"
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "player-awards",
+          "pixelsSha256": "89a8abb39fb2fed88551161ddecce0049e378e9489010bea6de38835387ed537"
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "depth-position",
+          "pixelsSha256": "d9a9613da9c9a54b9710043928e9e4c80303af591942f3576da7bf59bfa99339"
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "depth-strengths",
+          "pixelsSha256": "1c02f88c7fcf04360ad59830c23551b66b2b5e07bf5154234c3c436ec4c4adb5"
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "depth-room",
+          "pixelsSha256": "66b6f41ae3ddd2871ef1b0103ae987c93ce097d0c63d295980a284f1ed3b689b"
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "roster-position",
+          "pixelsSha256": "367bbe1ee82cf214424acff57715bdca9901d682a011a06f5b698c1726001785"
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "roster-strengths",
+          "pixelsSha256": "d80f9296f6063f3217c6445b26bbd1d45e20b444833a8e82a93b30b2d8ee23ae"
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "mentorship",
+          "pixelsSha256": "0e023a0b9aa27e05560c64ac267d2d617e6a0868d17f38429a46d6b49d10acc3"
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "player-background",
+          "pixelsSha256": "3cb38ee4c3df9acd671eaf41788203102df8b9162040bbce2f15fa1109a70266"
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "player-milestones",
+          "pixelsSha256": "91a0553c75b0371c2a09950c4a81f9b9a1e3e308b51d8d8668e52d4f859190be"
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "player-awards",
+          "pixelsSha256": "3849a5a30ca28f43c2d01a6304b4e6b561f32ce38ea294289e7c79262138590e"
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "depth-position",
+          "pixelsSha256": "352fd00977de0599c88eaec2c42fe8acde18e22f63ff09c0f410ddd86a9438f4"
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "depth-strengths",
+          "pixelsSha256": "646702b4a8c02fb60b125cc27b5cf28dfe5fb0a758df55ba6f6b6cb47378ac1b"
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "depth-room",
+          "pixelsSha256": "d9f64d4dc40bdb1dd189e42502879f4be1eff94dbb1759312e961416dbc70f6d"
+        }
+      ]
+    }
+  },
+  "hall": {
+    "staging": {
+      "sourceRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+      "artifact": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1",
+      "results": [
+        {
+          "size": "desktop",
+          "width": 1440,
+          "height": 900,
+          "theme": "dark",
+          "geometry": {
+            "viewport": 1440,
+            "document": 1440,
+            "card": 274,
+            "career": 242,
+            "careerScroll": 242,
+            "grid": 244,
+            "careerLeft": 286,
+            "careerRight": 529,
+            "headerHeight": 116,
+            "headerPosition": "sticky",
+            "careerCenterVisible": true,
+            "ballot": 559,
+            "ballotScroll": 626
+          },
+          "modalBounds": {
+            "width": 760,
+            "left": 340,
+            "right": 1100,
+            "height": 551,
+            "scroll": 758,
+            "client": 758,
+            "scrollHeight": 549,
+            "clientHeight": 549
+          },
+          "roleStatsCorrect": true,
+          "downloadHitTarget": true,
+          "reopenedCloseVisible": true,
+          "keyboardActionFocusOrderPassed": true,
+          "dialogFocusTrapPassed": true,
+          "escapeReturnedFocus": true
+        },
+        {
+          "size": "desktop",
+          "width": 1440,
+          "height": 900,
+          "theme": "light",
+          "geometry": {
+            "viewport": 1440,
+            "document": 1440,
+            "card": 274,
+            "career": 242,
+            "careerScroll": 242,
+            "grid": 244,
+            "careerLeft": 286,
+            "careerRight": 529,
+            "headerHeight": 116,
+            "headerPosition": "sticky",
+            "careerCenterVisible": true,
+            "ballot": 559,
+            "ballotScroll": 626
+          },
+          "modalBounds": {
+            "width": 760,
+            "left": 340,
+            "right": 1100,
+            "height": 551,
+            "scroll": 758,
+            "client": 758,
+            "scrollHeight": 549,
+            "clientHeight": 549
+          },
+          "roleStatsCorrect": true,
+          "downloadHitTarget": true,
+          "reopenedCloseVisible": true,
+          "keyboardActionFocusOrderPassed": true,
+          "dialogFocusTrapPassed": true,
+          "escapeReturnedFocus": true
+        },
+        {
+          "size": "reflow720",
+          "width": 720,
+          "height": 450,
+          "theme": "dark",
+          "geometry": {
+            "viewport": 720,
+            "document": 720,
+            "card": 319,
+            "career": 287,
+            "careerScroll": 287,
+            "grid": 289,
+            "careerLeft": 50,
+            "careerRight": 339,
+            "headerHeight": 217,
+            "headerPosition": "static",
+            "careerCenterVisible": true,
+            "ballot": 649,
+            "ballotScroll": 649
+          },
+          "modalBounds": {
+            "width": 684,
+            "left": 18,
+            "right": 702,
+            "height": 414,
+            "scroll": 682,
+            "client": 682,
+            "scrollHeight": 528,
+            "clientHeight": 412
+          },
+          "roleStatsCorrect": true,
+          "downloadHitTarget": true,
+          "reopenedCloseVisible": true,
+          "keyboardActionFocusOrderPassed": true,
+          "dialogFocusTrapPassed": true,
+          "escapeReturnedFocus": true
+        },
+        {
+          "size": "reflow720",
+          "width": 720,
+          "height": 450,
+          "theme": "light",
+          "geometry": {
+            "viewport": 720,
+            "document": 720,
+            "card": 319,
+            "career": 287,
+            "careerScroll": 287,
+            "grid": 289,
+            "careerLeft": 50,
+            "careerRight": 339,
+            "headerHeight": 217,
+            "headerPosition": "static",
+            "careerCenterVisible": true,
+            "ballot": 649,
+            "ballotScroll": 649
+          },
+          "modalBounds": {
+            "width": 684,
+            "left": 18,
+            "right": 702,
+            "height": 414,
+            "scroll": 682,
+            "client": 682,
+            "scrollHeight": 528,
+            "clientHeight": 412
+          },
+          "roleStatsCorrect": true,
+          "downloadHitTarget": true,
+          "reopenedCloseVisible": true,
+          "keyboardActionFocusOrderPassed": true,
+          "dialogFocusTrapPassed": true,
+          "escapeReturnedFocus": true
+        },
+        {
+          "size": "phone414",
+          "width": 414,
+          "height": 620,
+          "theme": "dark",
+          "geometry": {
+            "viewport": 414,
+            "document": 414,
+            "card": 345,
+            "career": 312,
+            "careerScroll": 312,
+            "grid": 314,
+            "careerLeft": 50,
+            "careerRight": 364,
+            "headerHeight": 242,
+            "headerPosition": "static",
+            "careerCenterVisible": true,
+            "ballot": 343,
+            "ballotScroll": 626
+          },
+          "modalBounds": {
+            "width": 378,
+            "left": 18,
+            "right": 396,
+            "height": 383,
+            "scroll": 376,
+            "client": 376,
+            "scrollHeight": 381,
+            "clientHeight": 381
+          },
+          "roleStatsCorrect": true,
+          "downloadHitTarget": true,
+          "reopenedCloseVisible": true,
+          "keyboardActionFocusOrderPassed": true,
+          "dialogFocusTrapPassed": true,
+          "escapeReturnedFocus": true
+        },
+        {
+          "size": "phone414",
+          "width": 414,
+          "height": 620,
+          "theme": "light",
+          "geometry": {
+            "viewport": 414,
+            "document": 414,
+            "card": 345,
+            "career": 312,
+            "careerScroll": 312,
+            "grid": 314,
+            "careerLeft": 50,
+            "careerRight": 364,
+            "headerHeight": 242,
+            "headerPosition": "static",
+            "careerCenterVisible": true,
+            "ballot": 343,
+            "ballotScroll": 626
+          },
+          "modalBounds": {
+            "width": 378,
+            "left": 18,
+            "right": 396,
+            "height": 383,
+            "scroll": 376,
+            "client": 376,
+            "scrollHeight": 381,
+            "clientHeight": 381
+          },
+          "roleStatsCorrect": true,
+          "downloadHitTarget": true,
+          "reopenedCloseVisible": true,
+          "keyboardActionFocusOrderPassed": true,
+          "dialogFocusTrapPassed": true,
+          "escapeReturnedFocus": true
+        },
+        {
+          "size": "phone320",
+          "width": 320,
+          "height": 568,
+          "theme": "dark",
+          "geometry": {
+            "viewport": 320,
+            "document": 320,
+            "card": 251,
+            "career": 218,
+            "careerScroll": 218,
+            "grid": 220,
+            "careerLeft": 50,
+            "careerRight": 270,
+            "headerHeight": 283,
+            "headerPosition": "static",
+            "careerCenterVisible": true,
+            "ballot": 249,
+            "ballotScroll": 626
+          },
+          "modalBounds": {
+            "width": 284,
+            "left": 18,
+            "right": 302,
+            "height": 399,
+            "scroll": 282,
+            "client": 282,
+            "scrollHeight": 397,
+            "clientHeight": 397
+          },
+          "roleStatsCorrect": true,
+          "downloadHitTarget": true,
+          "reopenedCloseVisible": true,
+          "keyboardActionFocusOrderPassed": true,
+          "dialogFocusTrapPassed": true,
+          "escapeReturnedFocus": true
+        },
+        {
+          "size": "phone320",
+          "width": 320,
+          "height": 568,
+          "theme": "light",
+          "geometry": {
+            "viewport": 320,
+            "document": 320,
+            "card": 251,
+            "career": 218,
+            "careerScroll": 218,
+            "grid": 220,
+            "careerLeft": 50,
+            "careerRight": 270,
+            "headerHeight": 283,
+            "headerPosition": "static",
+            "careerCenterVisible": true,
+            "ballot": 249,
+            "ballotScroll": 626
+          },
+          "modalBounds": {
+            "width": 284,
+            "left": 18,
+            "right": 302,
+            "height": 399,
+            "scroll": 282,
+            "client": 282,
+            "scrollHeight": 397,
+            "clientHeight": 397
+          },
+          "roleStatsCorrect": true,
+          "downloadHitTarget": true,
+          "reopenedCloseVisible": true,
+          "keyboardActionFocusOrderPassed": true,
+          "dialogFocusTrapPassed": true,
+          "escapeReturnedFocus": true
+        }
+      ],
+      "captures": [
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "career",
+          "pixelsSha256": "278ccc758c9ff8f2fb193ff1154d4d2839533d2b64ee4b20cecc97bc064c1a8a"
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "share",
+          "pixelsSha256": "acaafebad15a36e0f46ecb9af9749d5681ecdea6ec678aa086ec2a430c95ad13"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "career",
+          "pixelsSha256": "b590bc685419556427f5a492fc187ee69f11436fbffb2947916c1769d716aaea"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "share",
+          "pixelsSha256": "911a3b7e270689bef514ac14d5c950ec894f13d713f4727a6cab55bf6b79403f"
+        },
+        {
+          "size": "reflow720",
+          "theme": "dark",
+          "state": "career",
+          "pixelsSha256": "2bf03cfa7518031d71b0ed31bf3a266e7121bf3aba2908ddff846f92be17727b"
+        },
+        {
+          "size": "reflow720",
+          "theme": "dark",
+          "state": "share",
+          "pixelsSha256": "73de2e3aa396941af0334925521f0d286472d48bdaf872c3906489e506e63c62"
+        },
+        {
+          "size": "reflow720",
+          "theme": "light",
+          "state": "career",
+          "pixelsSha256": "d1f86eb06bedb6184733d5ce50ede104269bf5d31d5b7c4f9e370a4ff7110386"
+        },
+        {
+          "size": "reflow720",
+          "theme": "light",
+          "state": "share",
+          "pixelsSha256": "357b51f7b95906c1e298efebb18dbdbb819a69387cfefd8b07d6c2faf67094c0"
+        },
+        {
+          "size": "phone414",
+          "theme": "dark",
+          "state": "career",
+          "pixelsSha256": "1903bb9471f6c4ab5b0c8cac49943f946e63066ff466ea3f091272f352e56a57"
+        },
+        {
+          "size": "phone414",
+          "theme": "dark",
+          "state": "share",
+          "pixelsSha256": "249332d4f5234315b2bf98ad612d100bf66be95bb041f18d75634af4f8b6484a"
+        },
+        {
+          "size": "phone414",
+          "theme": "light",
+          "state": "career",
+          "pixelsSha256": "11fa9982775deecc4c89a208e072daf822a4dc406c605c4986adc17c6a8f52bd"
+        },
+        {
+          "size": "phone414",
+          "theme": "light",
+          "state": "share",
+          "pixelsSha256": "cfc228204e3f2f35a0dc539817d41c919a95873fa6e7091ddfd6f17405051504"
+        },
+        {
+          "size": "phone320",
+          "theme": "dark",
+          "state": "career",
+          "pixelsSha256": "cfbf4fdbc864300d22c85dced7de371cecf00c32e0016bc1bb19b3d3863a9cfd"
+        },
+        {
+          "size": "phone320",
+          "theme": "dark",
+          "state": "share",
+          "pixelsSha256": "fee32a42e4c750937f9ced58089d2d3869565253685029ffc0498c9f685956a0"
+        },
+        {
+          "size": "phone320",
+          "theme": "light",
+          "state": "career",
+          "pixelsSha256": "6dc143e8026dd54773ae3c3b4a8d69ff3a7b128a1ff7c21465b8aeee764ebea8"
+        },
+        {
+          "size": "phone320",
+          "theme": "light",
+          "state": "share",
+          "pixelsSha256": "1d739f829fbbbd7d73b0a551d24b6bd47f69a8b923a43cea66403b764bdded96"
+        }
+      ]
+    },
+    "production": {
+      "sourceRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+      "artifact": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1",
+      "results": [
+        {
+          "size": "desktop",
+          "width": 1440,
+          "height": 900,
+          "theme": "dark",
+          "geometry": {
+            "viewport": 1440,
+            "document": 1440,
+            "card": 274,
+            "career": 242,
+            "careerScroll": 242,
+            "grid": 244,
+            "careerLeft": 286,
+            "careerRight": 529,
+            "headerHeight": 116,
+            "headerPosition": "sticky",
+            "careerCenterVisible": true,
+            "ballot": 559,
+            "ballotScroll": 626
+          },
+          "modalBounds": {
+            "width": 760,
+            "left": 340,
+            "right": 1100,
+            "height": 551,
+            "scroll": 758,
+            "client": 758,
+            "scrollHeight": 549,
+            "clientHeight": 549
+          },
+          "roleStatsCorrect": true,
+          "downloadHitTarget": true,
+          "reopenedCloseVisible": true,
+          "keyboardActionFocusOrderPassed": true,
+          "dialogFocusTrapPassed": true,
+          "escapeReturnedFocus": true
+        },
+        {
+          "size": "desktop",
+          "width": 1440,
+          "height": 900,
+          "theme": "light",
+          "geometry": {
+            "viewport": 1440,
+            "document": 1440,
+            "card": 274,
+            "career": 242,
+            "careerScroll": 242,
+            "grid": 244,
+            "careerLeft": 286,
+            "careerRight": 529,
+            "headerHeight": 116,
+            "headerPosition": "sticky",
+            "careerCenterVisible": true,
+            "ballot": 559,
+            "ballotScroll": 626
+          },
+          "modalBounds": {
+            "width": 760,
+            "left": 340,
+            "right": 1100,
+            "height": 551,
+            "scroll": 758,
+            "client": 758,
+            "scrollHeight": 549,
+            "clientHeight": 549
+          },
+          "roleStatsCorrect": true,
+          "downloadHitTarget": true,
+          "reopenedCloseVisible": true,
+          "keyboardActionFocusOrderPassed": true,
+          "dialogFocusTrapPassed": true,
+          "escapeReturnedFocus": true
+        },
+        {
+          "size": "reflow720",
+          "width": 720,
+          "height": 450,
+          "theme": "dark",
+          "geometry": {
+            "viewport": 720,
+            "document": 720,
+            "card": 319,
+            "career": 287,
+            "careerScroll": 287,
+            "grid": 289,
+            "careerLeft": 50,
+            "careerRight": 339,
+            "headerHeight": 217,
+            "headerPosition": "static",
+            "careerCenterVisible": true,
+            "ballot": 649,
+            "ballotScroll": 649
+          },
+          "modalBounds": {
+            "width": 684,
+            "left": 18,
+            "right": 702,
+            "height": 414,
+            "scroll": 682,
+            "client": 682,
+            "scrollHeight": 528,
+            "clientHeight": 412
+          },
+          "roleStatsCorrect": true,
+          "downloadHitTarget": true,
+          "reopenedCloseVisible": true,
+          "keyboardActionFocusOrderPassed": true,
+          "dialogFocusTrapPassed": true,
+          "escapeReturnedFocus": true
+        },
+        {
+          "size": "reflow720",
+          "width": 720,
+          "height": 450,
+          "theme": "light",
+          "geometry": {
+            "viewport": 720,
+            "document": 720,
+            "card": 319,
+            "career": 287,
+            "careerScroll": 287,
+            "grid": 289,
+            "careerLeft": 50,
+            "careerRight": 339,
+            "headerHeight": 217,
+            "headerPosition": "static",
+            "careerCenterVisible": true,
+            "ballot": 649,
+            "ballotScroll": 649
+          },
+          "modalBounds": {
+            "width": 684,
+            "left": 18,
+            "right": 702,
+            "height": 414,
+            "scroll": 682,
+            "client": 682,
+            "scrollHeight": 528,
+            "clientHeight": 412
+          },
+          "roleStatsCorrect": true,
+          "downloadHitTarget": true,
+          "reopenedCloseVisible": true,
+          "keyboardActionFocusOrderPassed": true,
+          "dialogFocusTrapPassed": true,
+          "escapeReturnedFocus": true
+        },
+        {
+          "size": "phone414",
+          "width": 414,
+          "height": 620,
+          "theme": "dark",
+          "geometry": {
+            "viewport": 414,
+            "document": 414,
+            "card": 345,
+            "career": 312,
+            "careerScroll": 312,
+            "grid": 314,
+            "careerLeft": 50,
+            "careerRight": 364,
+            "headerHeight": 242,
+            "headerPosition": "static",
+            "careerCenterVisible": true,
+            "ballot": 343,
+            "ballotScroll": 626
+          },
+          "modalBounds": {
+            "width": 378,
+            "left": 18,
+            "right": 396,
+            "height": 383,
+            "scroll": 376,
+            "client": 376,
+            "scrollHeight": 381,
+            "clientHeight": 381
+          },
+          "roleStatsCorrect": true,
+          "downloadHitTarget": true,
+          "reopenedCloseVisible": true,
+          "keyboardActionFocusOrderPassed": true,
+          "dialogFocusTrapPassed": true,
+          "escapeReturnedFocus": true
+        },
+        {
+          "size": "phone414",
+          "width": 414,
+          "height": 620,
+          "theme": "light",
+          "geometry": {
+            "viewport": 414,
+            "document": 414,
+            "card": 345,
+            "career": 312,
+            "careerScroll": 312,
+            "grid": 314,
+            "careerLeft": 50,
+            "careerRight": 364,
+            "headerHeight": 242,
+            "headerPosition": "static",
+            "careerCenterVisible": true,
+            "ballot": 343,
+            "ballotScroll": 626
+          },
+          "modalBounds": {
+            "width": 378,
+            "left": 18,
+            "right": 396,
+            "height": 383,
+            "scroll": 376,
+            "client": 376,
+            "scrollHeight": 381,
+            "clientHeight": 381
+          },
+          "roleStatsCorrect": true,
+          "downloadHitTarget": true,
+          "reopenedCloseVisible": true,
+          "keyboardActionFocusOrderPassed": true,
+          "dialogFocusTrapPassed": true,
+          "escapeReturnedFocus": true
+        },
+        {
+          "size": "phone320",
+          "width": 320,
+          "height": 568,
+          "theme": "dark",
+          "geometry": {
+            "viewport": 320,
+            "document": 320,
+            "card": 251,
+            "career": 218,
+            "careerScroll": 218,
+            "grid": 220,
+            "careerLeft": 50,
+            "careerRight": 270,
+            "headerHeight": 283,
+            "headerPosition": "static",
+            "careerCenterVisible": true,
+            "ballot": 249,
+            "ballotScroll": 626
+          },
+          "modalBounds": {
+            "width": 284,
+            "left": 18,
+            "right": 302,
+            "height": 399,
+            "scroll": 282,
+            "client": 282,
+            "scrollHeight": 397,
+            "clientHeight": 397
+          },
+          "roleStatsCorrect": true,
+          "downloadHitTarget": true,
+          "reopenedCloseVisible": true,
+          "keyboardActionFocusOrderPassed": true,
+          "dialogFocusTrapPassed": true,
+          "escapeReturnedFocus": true
+        },
+        {
+          "size": "phone320",
+          "width": 320,
+          "height": 568,
+          "theme": "light",
+          "geometry": {
+            "viewport": 320,
+            "document": 320,
+            "card": 251,
+            "career": 218,
+            "careerScroll": 218,
+            "grid": 220,
+            "careerLeft": 50,
+            "careerRight": 270,
+            "headerHeight": 283,
+            "headerPosition": "static",
+            "careerCenterVisible": true,
+            "ballot": 249,
+            "ballotScroll": 626
+          },
+          "modalBounds": {
+            "width": 284,
+            "left": 18,
+            "right": 302,
+            "height": 399,
+            "scroll": 282,
+            "client": 282,
+            "scrollHeight": 397,
+            "clientHeight": 397
+          },
+          "roleStatsCorrect": true,
+          "downloadHitTarget": true,
+          "reopenedCloseVisible": true,
+          "keyboardActionFocusOrderPassed": true,
+          "dialogFocusTrapPassed": true,
+          "escapeReturnedFocus": true
+        }
+      ],
+      "captures": [
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "career",
+          "pixelsSha256": "1e3b0c233e643cd52bc647305e4abe1319fb2a512b64e7f6f2385a26f4617a79"
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "share",
+          "pixelsSha256": "77409206720d0f231533afd3136273dad884a55dd1da21e36eb2f9ecdfa647fb"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "career",
+          "pixelsSha256": "0f6b91c73220dec04b8e8fb5a03f06ac19da3fff0297240f220290096050498c"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "share",
+          "pixelsSha256": "80be97aaeb2b6bc0d416aec5697042ac10494b9d4657458b24839574f17c1dcd"
+        },
+        {
+          "size": "reflow720",
+          "theme": "dark",
+          "state": "career",
+          "pixelsSha256": "2bf03cfa7518031d71b0ed31bf3a266e7121bf3aba2908ddff846f92be17727b"
+        },
+        {
+          "size": "reflow720",
+          "theme": "dark",
+          "state": "share",
+          "pixelsSha256": "73de2e3aa396941af0334925521f0d286472d48bdaf872c3906489e506e63c62"
+        },
+        {
+          "size": "reflow720",
+          "theme": "light",
+          "state": "career",
+          "pixelsSha256": "d1f86eb06bedb6184733d5ce50ede104269bf5d31d5b7c4f9e370a4ff7110386"
+        },
+        {
+          "size": "reflow720",
+          "theme": "light",
+          "state": "share",
+          "pixelsSha256": "357b51f7b95906c1e298efebb18dbdbb819a69387cfefd8b07d6c2faf67094c0"
+        },
+        {
+          "size": "phone414",
+          "theme": "dark",
+          "state": "career",
+          "pixelsSha256": "1903bb9471f6c4ab5b0c8cac49943f946e63066ff466ea3f091272f352e56a57"
+        },
+        {
+          "size": "phone414",
+          "theme": "dark",
+          "state": "share",
+          "pixelsSha256": "249332d4f5234315b2bf98ad612d100bf66be95bb041f18d75634af4f8b6484a"
+        },
+        {
+          "size": "phone414",
+          "theme": "light",
+          "state": "career",
+          "pixelsSha256": "11fa9982775deecc4c89a208e072daf822a4dc406c605c4986adc17c6a8f52bd"
+        },
+        {
+          "size": "phone414",
+          "theme": "light",
+          "state": "share",
+          "pixelsSha256": "cfc228204e3f2f35a0dc539817d41c919a95873fa6e7091ddfd6f17405051504"
+        },
+        {
+          "size": "phone320",
+          "theme": "dark",
+          "state": "career",
+          "pixelsSha256": "1c76211161511982dd7e1b87b9089c70087d9f00fe0b5943c5e7a10921617413"
+        },
+        {
+          "size": "phone320",
+          "theme": "dark",
+          "state": "share",
+          "pixelsSha256": "fee32a42e4c750937f9ced58089d2d3869565253685029ffc0498c9f685956a0"
+        },
+        {
+          "size": "phone320",
+          "theme": "light",
+          "state": "career",
+          "pixelsSha256": "6dc143e8026dd54773ae3c3b4a8d69ff3a7b128a1ff7c21465b8aeee764ebea8"
+        },
+        {
+          "size": "phone320",
+          "theme": "light",
+          "state": "share",
+          "pixelsSha256": "1d739f829fbbbd7d73b0a551d24b6bd47f69a8b923a43cea66403b764bdded96"
+        }
+      ]
+    }
+  },
+  "visualReceipt": {
+    "sourceRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+    "artifactFingerprint": {
+      "digest": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1"
+    },
+    "inspection": {
+      "renderedPixelsReviewed": true,
+      "blockingDefectsOpen": 0,
+      "reviewedAt": "2026-12-15T12:05:52.981Z",
+      "reviewScope": "Player background, awards and stat rows, roster, depth chart and Hall of Fame"
+    }
+  },
+  "remaining": "Public beta still needs authorized participant observations, a named support operator, mailbox delivery and reply, restricted production database role verification, and lifecycle approval. Broader accessibility and field performance remain open."
+}

@@ -101,3 +101,7 @@ Keep Hall output and saved career data stable while removing full timelines from
 ## 2026-12-15 — Session 145 — Player stories and full-roster evaluation
 
 Use recorded season totals for career milestones and credit a club only when all appearances in that season are recorded for that club. Keep the optional development program tied to the existing offseason training slot. Show position priorities by default so GMs can compare the same ratings in a position group.
+
+## 2026-12-15 — Session 145 — Faster dossiers and readable awards
+
+Share Approximate Value context within one dossier request. Keep the league-wide scoring inputs and the durable award identifiers. Build display rows only for the selected player, and localize award names in the interface.

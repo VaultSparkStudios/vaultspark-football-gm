@@ -15,7 +15,7 @@
 - [x] Compare the 30-season Hall of Fame optimization with the previous release and verify identical recovery and gallery output.
 - [ ] Establish the phone-width and field performance acceptance with repeatable session evidence.
 - [x] Ship and verify player histories, roster ratings, returning careers and position-specific Hall cards through exact release gates.
-- [ ] Use readable award names in archived player updates.
+- [x] Use readable award names in archived player updates and verify faster player dossiers on staging and production.
 - [ ] Monitor for recurrence of the isolated live rival-roster thumbnail timeout. Its original cause remains unverified.
 - [ ] Verify the intended production role and supported routes after the scoped role change is authorized.
 - [ ] Confirm support delivery and the named operator. Run the blinded portrait and paired Football GM tasks with authorized participants.

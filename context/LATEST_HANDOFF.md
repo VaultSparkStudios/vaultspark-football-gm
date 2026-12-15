@@ -6,7 +6,7 @@ Session Intent: Implement the admitted 15-outcome plan, push main, and deploy th
 
 Outcome: Partial. The verified early-access release adds football backgrounds, optional offseason skill training, and a complete position-grouped depth chart. Position-specific ratings and production lead the player evaluation. Earlier verified work expanded fictional portraits and lets a GM compare players, preview a lineup change, and find its result in Club Chronicle. The authorized participant and operational beta checks are still open.
 
-Deploy: Staging and production Pages serve 3cd03e2fd1ea820e70536a017391b3b967745d86. Artifact 96e9bca49f40eb7c85d879aa87daf8a6e2ad1c33e55063bdd70a715616544864. The Community API is on 2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9.
+Deploy: Staging and production Pages serve f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf. Artifact ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1. The Community API is on 2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9.
 
 This native implementation goal continued the admitted Session 145 audit. The association is in the local session evidence.
 
@@ -103,6 +103,16 @@ Three seeded leagues generated 6,624 player biographies. Every biography was dis
 Staging and production both serve 3cd03e2f. Exact CI passed 11 jobs, the deployment workflow recorded 339 responsive checks, and each origin passed 14 provenance checks. The staged homepage’s median Largest Contentful Paint was 496 ms on desktop and 464 ms at phone width. The Community API remained ready on 2c9f8ded with schema 5.
 
 [Player stories and roster release evidence](../reports/s145-player-story-workspaces-release.json)
+
+## 2026-12-15 — Session 145 — Faster dossiers and readable awards
+
+The dossier generates season and career table rows only for the selected player and reuses the same league-wide Approximate Value context for each season. The profile presents readable award names in the awards list, season table, team splits, biography and player updates. Saved and machine-readable records retain their existing award codes.
+
+In a Chromium lab at phone width, four matched queries per build produced identical profile payloads. Median regular-season dossier response fell from 154.5 ms to 6 ms for the active quarterback. On the 30-season save, the retired lineman’s playoff view fell from 5,986 ms to 75.5 ms, and his all-games view fell from 3,801 ms to 62 ms. The expanded journeys measured league creation, roster and portrait paint, weekly advance, returning to the career and a 30-season named checkpoint. With three trials per build per viewport, median named checkpoint loads were 16.1 and 17.3 seconds on desktop and 16.1 and 16.9 seconds at phone width. The median change within matched pairs was -562 ms on desktop and 60 ms at phone width. The variation leaves the no-regression criterion open. Existing production analytics supplied a small pre-release game-entry baseline grouped by page and device. Physical-device journey coverage and a release-specific field comparison remain open.
+
+Staging and production serve f70f88a1. Exact CI passed 11 jobs. The Pages deployment workflow captured 339 responsive states of the exact release artifact. Both origins passed 14 provenance checks. A save from the new build reopened in the previous build, advanced a week and loaded back into the new one. The Community API reported HTTP 200 and schema 5 on 2c9f8ded.
+
+[Player dossier release evidence](../reports/s145-player-dossier-performance-release.json)
 
 ## Open Acceptance
 

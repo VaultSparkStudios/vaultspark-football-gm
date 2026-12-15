@@ -43215,6 +43215,66 @@
       "bytes": 142605,
       "session": 145
     },
+    "s145-dossier-after-desktop-dark-player-awards.png": {
+      "sha256": "c33f3697cd50eda500d19c84558696db68750b526489419efbe8157edd99dfaf",
+      "bytes": 247454,
+      "session": 145
+    },
+    "s145-dossier-after-desktop-dark-player-milestones.png": {
+      "sha256": "3521b77b7d4a99fe04a54120b8ef9aaf4dfb20adf7d494953af92336d29b6d00",
+      "bytes": 219916,
+      "session": 145
+    },
+    "s145-dossier-after-desktop-light-player-awards.png": {
+      "sha256": "3c86df5a58f5bd28f829d2b9ebfaf8360839c8655327cd0401bbc2a1db70c22a",
+      "bytes": 216707,
+      "session": 145
+    },
+    "s145-dossier-after-desktop-light-player-milestones.png": {
+      "sha256": "f51d98e21714f1883ff1bba93aa3122b97d6d84226f1d47777b671dc4246693f",
+      "bytes": 247204,
+      "session": 145
+    },
+    "s145-dossier-after-phone-dark-player-awards.png": {
+      "sha256": "c7769e060d8f5e14a605d1db5cc5a64fef6a78b0b74d0f771b6354c41ed72672",
+      "bytes": 105846,
+      "session": 145
+    },
+    "s145-dossier-after-phone-dark-player-milestones.png": {
+      "sha256": "8c8cf8a7a1599e62ebc9c6c3bb74f8bfe2a83fb60971ecf208906cf301a1084f",
+      "bytes": 90723,
+      "session": 145
+    },
+    "s145-dossier-after-phone-light-player-awards.png": {
+      "sha256": "3849a5a30ca28f43c2d01a6304b4e6b561f32ce38ea294289e7c79262138590e",
+      "bytes": 86133,
+      "session": 145
+    },
+    "s145-dossier-after-phone-light-player-milestones.png": {
+      "sha256": "91a0553c75b0371c2a09950c4a81f9b9a1e3e308b51d8d8668e52d4f859190be",
+      "bytes": 102165,
+      "session": 145
+    },
+    "s145-dossier-before-desktop-dark-player-milestones.png": {
+      "sha256": "5984896335ba7cf386cb097ecf72290cc181a6097a0bfb6674e399ae50416647",
+      "bytes": 215182,
+      "session": 145
+    },
+    "s145-dossier-before-desktop-light-player-milestones.png": {
+      "sha256": "db343b0a356eb21b48f8ac6548d91e2d9737dc16ffcb90053280bed747cfab50",
+      "bytes": 242262,
+      "session": 145
+    },
+    "s145-dossier-before-phone-dark-player-milestones.png": {
+      "sha256": "30ae38c745ad2fe6a52c007816bd6be827151c424a9c27fc4f0685b128f50096",
+      "bytes": 87966,
+      "session": 145
+    },
+    "s145-dossier-before-phone-light-player-milestones.png": {
+      "sha256": "61b6a73360ad39b04b78e8775ee517123bd8501ccaee38e69f13c6080b2cca32",
+      "bytes": 98427,
+      "session": 145
+    },
     "s145-homepage-encoding-after-1440-dark-image.png": {
       "sha256": "d8934c84cd620037ae678621bf43685b30947dcc3273e411f2296a5ca980cc7a",
       "bytes": 293615,

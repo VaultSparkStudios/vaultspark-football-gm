@@ -408,6 +408,11 @@
           "at": "2026-12-15T10:04:51.391Z",
           "status": "shipped",
           "note": "The live dossier presents fictional pre-pro detail, recorded career milestones, optional offseason training, and position ratings in two themes at desktop and phone widths. Existing formative details and the trainable skill matched the prior release across 6,624 players. See reports/s145-player-story-workspaces-release.json."
+        },
+        {
+          "at": "2026-12-15T12:05:55.692Z",
+          "status": "shipped",
+          "note": "Live dossiers use readable award labels in the updates and awards tables. The data payloads matched the prior release under the same fixtures. See reports/s145-player-dossier-performance-release.json."
         }
       ],
       "ladder": {
@@ -863,6 +868,11 @@
           "at": "2026-12-15T10:04:51.424Z",
           "status": "blocked",
           "note": "The phone roster no longer widened the viewport by 144 pixels. Exact staging and production workspace checks found zero document overflow, and the short-height Hall controls were reachable. Broader field performance and in-page phone timing remain open. See reports/s145-player-story-workspaces-release.json."
+        },
+        {
+          "at": "2026-12-15T12:05:55.790Z",
+          "status": "blocked",
+          "note": "In a Chromium lab at phone width, four matched queries per build produced identical profile payloads. Median regular-season dossier response fell from 154.5 ms to 6 ms for the active quarterback. On the 30-season save, the retired lineman’s playoff view fell from 5,986 ms to 75.5 ms, and his all-games view fell from 3,801 ms to 62 ms. The expanded journeys measured league creation, roster and portrait paint, weekly advance, returning to the career and a 30-season named checkpoint. With three trials per build per viewport, median named checkpoint loads were 16.1 and 17.3 seconds on desktop and 16.1 and 16.9 seconds at phone width. The median change within matched pairs was -562 ms on desktop and 60 ms at phone width. The variation leaves the no-regression criterion open. Existing production analytics supplied a small pre-release game-entry baseline grouped by page and device. Physical-device journey coverage and a release-specific field comparison remain open. See reports/s145-player-dossier-performance-release.json."
         }
       ],
       "ladder": {
@@ -1415,5 +1425,5 @@
     "premiseDigest": "6d3ed853b7a764952c2e622ad1b707c969a15f1d7aff03b7c3078e9ef2b0933e",
     "implementationDirty": []
   },
-  "executionUpdatedAt": "2026-12-15T10:04:51.424Z"
+  "executionUpdatedAt": "2026-12-15T12:05:55.790Z"
 }

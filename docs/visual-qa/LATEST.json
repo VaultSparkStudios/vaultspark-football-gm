@@ -1,23 +1,15 @@
 {
   "schemaVersion": 1,
-  "capturedAt": "2026-12-15T10:03:33.522Z",
-  "sourceRevision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
-  "fullCaptureLedger": "reports/s145-player-story-workspaces-release.json",
+  "capturedAt": "2026-12-15T12:05:52.981Z",
+  "sourceRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
   "artifactFingerprint": {
     "algorithm": "sha256",
-    "digest": "96e9bca49f40eb7c85d879aa87daf8a6e2ad1c33e55063bdd70a715616544864"
+    "digest": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1"
   },
+  "fullCaptureLedger": "reports/s145-player-dossier-performance-release.json",
   "scope": [
-    "Roster key ratings",
-    "Roster player strengths",
-    "All positions depth chart",
-    "Depth chart player strengths",
-    "Individual position room",
-    "Mentorship editor",
-    "Player background",
-    "Player career milestones",
-    "Hall career gallery",
-    "Hall share dialog"
+    "Dossier player updates",
+    "Dossier awards table"
   ],
   "themes": [
     "dark",
@@ -26,289 +18,159 @@
   "captures": [
     {
       "phase": "before",
-      "page": "Roster key ratings",
-      "file": "s145-stories-before-desktop-dark-roster-position.png",
-      "theme": "dark",
+      "page": "Dossier player updates",
+      "file": "s145-dossier-before-desktop-dark-player-milestones.png",
       "viewport": {
         "width": 1440,
         "height": 960
       },
-      "sha256": "0c8951ece151bd8eb213b431871a0364816f32bbcce9d88f40b9f722410979a6",
-      "sourceRevision": "55a329e9a5471cf9b22f6a586f3af7f078d4c45a",
-      "artifactDigest": "4ff35b3c492e05554d6cc8896dd93daec140c55cc9166a11c87cbdc4c7528858"
-    },
-    {
-      "phase": "before",
-      "page": "Player background",
-      "file": "s145-stories-before-desktop-dark-player-background.png",
       "theme": "dark",
-      "viewport": {
-        "width": 1440,
-        "height": 960
-      },
-      "sha256": "09bd29970a860a4eee3a5e52d0264a69755d5109252d207de6478f553a33fdbb",
-      "sourceRevision": "55a329e9a5471cf9b22f6a586f3af7f078d4c45a",
-      "artifactDigest": "4ff35b3c492e05554d6cc8896dd93daec140c55cc9166a11c87cbdc4c7528858"
-    },
-    {
-      "phase": "before",
-      "page": "Roster key ratings",
-      "file": "s145-stories-before-desktop-light-roster-position.png",
-      "theme": "light",
-      "viewport": {
-        "width": 1440,
-        "height": 960
-      },
-      "sha256": "22ccdc33250e6d04898293d7c3f322f4775e64d5910bbd45966bcac59ce847a1",
-      "sourceRevision": "55a329e9a5471cf9b22f6a586f3af7f078d4c45a",
-      "artifactDigest": "4ff35b3c492e05554d6cc8896dd93daec140c55cc9166a11c87cbdc4c7528858"
-    },
-    {
-      "phase": "before",
-      "page": "Player background",
-      "file": "s145-stories-before-desktop-light-player-background.png",
-      "theme": "light",
-      "viewport": {
-        "width": 1440,
-        "height": 960
-      },
-      "sha256": "042a26f869560f7d4e47570a72a5bc78e292ddee332d107ef23f6930ae08a6ff",
-      "sourceRevision": "55a329e9a5471cf9b22f6a586f3af7f078d4c45a",
-      "artifactDigest": "4ff35b3c492e05554d6cc8896dd93daec140c55cc9166a11c87cbdc4c7528858"
-    },
-    {
-      "phase": "before",
-      "page": "Mentorship editor",
-      "file": "s145-stories-before-phone-dark-mentorship.png",
-      "theme": "dark",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "sha256": "b2d98835ef128a26b146d86a8a162d704b2f8dbbcdd34a9647f2186f5b91b2cd",
-      "sourceRevision": "55a329e9a5471cf9b22f6a586f3af7f078d4c45a",
-      "artifactDigest": "4ff35b3c492e05554d6cc8896dd93daec140c55cc9166a11c87cbdc4c7528858"
-    },
-    {
-      "phase": "before",
-      "page": "All positions depth chart",
-      "file": "s145-stories-before-phone-dark-depth-position.png",
-      "theme": "dark",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "sha256": "12945331a12f685c8ebe2db939064e4f7c1527b83dd32f09782ab61787a99fb7",
-      "sourceRevision": "55a329e9a5471cf9b22f6a586f3af7f078d4c45a",
-      "artifactDigest": "4ff35b3c492e05554d6cc8896dd93daec140c55cc9166a11c87cbdc4c7528858"
-    },
-    {
-      "phase": "before",
-      "page": "Mentorship editor",
-      "file": "s145-stories-before-phone-light-mentorship.png",
-      "theme": "light",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "sha256": "62454b343d117454bdcd68917650b25fff9b155f82e5117a8296bc7bda8b9f35",
-      "sourceRevision": "55a329e9a5471cf9b22f6a586f3af7f078d4c45a",
-      "artifactDigest": "4ff35b3c492e05554d6cc8896dd93daec140c55cc9166a11c87cbdc4c7528858"
-    },
-    {
-      "phase": "before",
-      "page": "All positions depth chart",
-      "file": "s145-stories-before-phone-light-depth-position.png",
-      "theme": "light",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "sha256": "5614dae3187fabf29ece5ec71881c2c085016a8086735f3661793270ec13cb2f",
-      "sourceRevision": "55a329e9a5471cf9b22f6a586f3af7f078d4c45a",
-      "artifactDigest": "4ff35b3c492e05554d6cc8896dd93daec140c55cc9166a11c87cbdc4c7528858"
-    },
-    {
-      "phase": "after",
-      "page": "Roster key ratings",
-      "file": "s145-stories-after-desktop-dark-roster-position.png",
-      "theme": "dark",
-      "viewport": {
-        "width": 1440,
-        "height": 960
-      },
-      "sha256": "f2202e251fad98dce555237ade57a4970fe2b6486d4f0f4ee08cdac018988762",
+      "sha256": "5984896335ba7cf386cb097ecf72290cc181a6097a0bfb6674e399ae50416647",
       "sourceRevision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
       "artifactDigest": "96e9bca49f40eb7c85d879aa87daf8a6e2ad1c33e55063bdd70a715616544864"
     },
     {
-      "phase": "after",
-      "page": "Player background",
-      "file": "s145-stories-after-desktop-dark-player-background.png",
-      "theme": "dark",
+      "phase": "before",
+      "page": "Dossier player updates",
+      "file": "s145-dossier-before-desktop-light-player-milestones.png",
       "viewport": {
         "width": 1440,
         "height": 960
       },
-      "sha256": "0267f14ee8ce1a86bf4d229f02e5221e19dec185cadf01e0950f28c5c136d1da",
-      "sourceRevision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
-      "artifactDigest": "96e9bca49f40eb7c85d879aa87daf8a6e2ad1c33e55063bdd70a715616544864"
-    },
-    {
-      "phase": "after",
-      "page": "Roster key ratings",
-      "file": "s145-stories-after-desktop-light-roster-position.png",
       "theme": "light",
-      "viewport": {
-        "width": 1440,
-        "height": 960
-      },
-      "sha256": "d516bcd38d7c44ae9171a156b00a2e3b3bcd8e6ae4cdc01e323f8b09d1714037",
+      "sha256": "db343b0a356eb21b48f8ac6548d91e2d9737dc16ffcb90053280bed747cfab50",
       "sourceRevision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
       "artifactDigest": "96e9bca49f40eb7c85d879aa87daf8a6e2ad1c33e55063bdd70a715616544864"
     },
     {
-      "phase": "after",
-      "page": "Player background",
-      "file": "s145-stories-after-desktop-light-player-background.png",
-      "theme": "light",
-      "viewport": {
-        "width": 1440,
-        "height": 960
-      },
-      "sha256": "2b73e1a4b23f39a2cfc787b260eb53e2e0484720d510d7c3fd7ffd2c1fdb7487",
-      "sourceRevision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
-      "artifactDigest": "96e9bca49f40eb7c85d879aa87daf8a6e2ad1c33e55063bdd70a715616544864"
-    },
-    {
-      "phase": "after",
-      "page": "Mentorship editor",
-      "file": "s145-stories-after-phone-dark-mentorship.png",
-      "theme": "dark",
+      "phase": "before",
+      "page": "Dossier player updates",
+      "file": "s145-dossier-before-phone-dark-player-milestones.png",
       "viewport": {
         "width": 390,
         "height": 844
       },
-      "sha256": "1215b8bc3e989c27c63ea6b43c00e1256edd3418b1cbe683b2ef3cb3cbc237e0",
-      "sourceRevision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
-      "artifactDigest": "96e9bca49f40eb7c85d879aa87daf8a6e2ad1c33e55063bdd70a715616544864"
-    },
-    {
-      "phase": "after",
-      "page": "Player career milestones",
-      "file": "s145-stories-after-phone-dark-player-milestones.png",
       "theme": "dark",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
       "sha256": "30ae38c745ad2fe6a52c007816bd6be827151c424a9c27fc4f0685b128f50096",
       "sourceRevision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
       "artifactDigest": "96e9bca49f40eb7c85d879aa87daf8a6e2ad1c33e55063bdd70a715616544864"
     },
     {
-      "phase": "after",
-      "page": "All positions depth chart",
-      "file": "s145-stories-after-phone-dark-depth-position.png",
-      "theme": "dark",
+      "phase": "before",
+      "page": "Dossier player updates",
+      "file": "s145-dossier-before-phone-light-player-milestones.png",
       "viewport": {
         "width": 390,
         "height": 844
       },
-      "sha256": "3823ef39db2a7dff5d7190b6873cf74836ca22b3eb536f365eb1025090362ef3",
-      "sourceRevision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
-      "artifactDigest": "96e9bca49f40eb7c85d879aa87daf8a6e2ad1c33e55063bdd70a715616544864"
-    },
-    {
-      "phase": "after",
-      "page": "Mentorship editor",
-      "file": "s145-stories-after-phone-light-mentorship.png",
       "theme": "light",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "sha256": "d6116fbd3d2273509e41669547509172abd9b8cec12d2d5950fe0b5eebf50e2d",
-      "sourceRevision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
-      "artifactDigest": "96e9bca49f40eb7c85d879aa87daf8a6e2ad1c33e55063bdd70a715616544864"
-    },
-    {
-      "phase": "after",
-      "page": "Player career milestones",
-      "file": "s145-stories-after-phone-light-player-milestones.png",
-      "theme": "light",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
       "sha256": "61b6a73360ad39b04b78e8775ee517123bd8501ccaee38e69f13c6080b2cca32",
       "sourceRevision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
       "artifactDigest": "96e9bca49f40eb7c85d879aa87daf8a6e2ad1c33e55063bdd70a715616544864"
     },
     {
       "phase": "after",
-      "page": "All positions depth chart",
-      "file": "s145-stories-after-phone-light-depth-position.png",
+      "page": "Dossier player updates",
+      "file": "s145-dossier-after-desktop-dark-player-milestones.png",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "theme": "dark",
+      "sha256": "3521b77b7d4a99fe04a54120b8ef9aaf4dfb20adf7d494953af92336d29b6d00",
+      "sourceRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+      "artifactDigest": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1"
+    },
+    {
+      "phase": "after",
+      "page": "Dossier awards table",
+      "file": "s145-dossier-after-desktop-dark-player-awards.png",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "theme": "dark",
+      "sha256": "c33f3697cd50eda500d19c84558696db68750b526489419efbe8157edd99dfaf",
+      "sourceRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+      "artifactDigest": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1"
+    },
+    {
+      "phase": "after",
+      "page": "Dossier player updates",
+      "file": "s145-dossier-after-desktop-light-player-milestones.png",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
       "theme": "light",
+      "sha256": "f51d98e21714f1883ff1bba93aa3122b97d6d84226f1d47777b671dc4246693f",
+      "sourceRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+      "artifactDigest": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1"
+    },
+    {
+      "phase": "after",
+      "page": "Dossier awards table",
+      "file": "s145-dossier-after-desktop-light-player-awards.png",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "theme": "light",
+      "sha256": "3c86df5a58f5bd28f829d2b9ebfaf8360839c8655327cd0401bbc2a1db70c22a",
+      "sourceRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+      "artifactDigest": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1"
+    },
+    {
+      "phase": "after",
+      "page": "Dossier player updates",
+      "file": "s145-dossier-after-phone-dark-player-milestones.png",
       "viewport": {
         "width": 390,
         "height": 844
       },
-      "sha256": "416c2db024a409592070e690d41566df8759d64160932e10d6adbac695b4334a",
-      "sourceRevision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
-      "artifactDigest": "96e9bca49f40eb7c85d879aa87daf8a6e2ad1c33e55063bdd70a715616544864"
-    },
-    {
-      "phase": "after",
-      "page": "Hall career gallery",
-      "file": "s145-stories-after-phone320-dark-career.png",
       "theme": "dark",
-      "viewport": {
-        "width": 320,
-        "height": 568
-      },
-      "sha256": "cfbf4fdbc864300d22c85dced7de371cecf00c32e0016bc1bb19b3d3863a9cfd",
-      "sourceRevision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
-      "artifactDigest": "96e9bca49f40eb7c85d879aa87daf8a6e2ad1c33e55063bdd70a715616544864"
+      "sha256": "8c8cf8a7a1599e62ebc9c6c3bb74f8bfe2a83fb60971ecf208906cf301a1084f",
+      "sourceRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+      "artifactDigest": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1"
     },
     {
       "phase": "after",
-      "page": "Hall share dialog",
-      "file": "s145-stories-after-phone320-dark-share.png",
+      "page": "Dossier awards table",
+      "file": "s145-dossier-after-phone-dark-player-awards.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
       "theme": "dark",
-      "viewport": {
-        "width": 320,
-        "height": 568
-      },
-      "sha256": "fee32a42e4c750937f9ced58089d2d3869565253685029ffc0498c9f685956a0",
-      "sourceRevision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
-      "artifactDigest": "96e9bca49f40eb7c85d879aa87daf8a6e2ad1c33e55063bdd70a715616544864"
+      "sha256": "c7769e060d8f5e14a605d1db5cc5a64fef6a78b0b74d0f771b6354c41ed72672",
+      "sourceRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+      "artifactDigest": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1"
     },
     {
       "phase": "after",
-      "page": "Hall career gallery",
-      "file": "s145-stories-after-phone320-light-career.png",
-      "theme": "light",
+      "page": "Dossier player updates",
+      "file": "s145-dossier-after-phone-light-player-milestones.png",
       "viewport": {
-        "width": 320,
-        "height": 568
+        "width": 390,
+        "height": 844
       },
-      "sha256": "6dc143e8026dd54773ae3c3b4a8d69ff3a7b128a1ff7c21465b8aeee764ebea8",
-      "sourceRevision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
-      "artifactDigest": "96e9bca49f40eb7c85d879aa87daf8a6e2ad1c33e55063bdd70a715616544864"
+      "theme": "light",
+      "sha256": "91a0553c75b0371c2a09950c4a81f9b9a1e3e308b51d8d8668e52d4f859190be",
+      "sourceRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+      "artifactDigest": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1"
     },
     {
       "phase": "after",
-      "page": "Hall share dialog",
-      "file": "s145-stories-after-phone320-light-share.png",
-      "theme": "light",
+      "page": "Dossier awards table",
+      "file": "s145-dossier-after-phone-light-player-awards.png",
       "viewport": {
-        "width": 320,
-        "height": 568
+        "width": 390,
+        "height": 844
       },
-      "sha256": "1d739f829fbbbd7d73b0a551d24b6bd47f69a8b923a43cea66403b764bdded96",
-      "sourceRevision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
-      "artifactDigest": "96e9bca49f40eb7c85d879aa87daf8a6e2ad1c33e55063bdd70a715616544864"
+      "theme": "light",
+      "sha256": "3849a5a30ca28f43c2d01a6304b4e6b561f32ce38ea294289e7c79262138590e",
+      "sourceRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+      "artifactDigest": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1"
     }
   ],
   "inspection": {
@@ -316,13 +178,11 @@
     "reviewer": "Session 145 release reviewer",
     "blockingDefectsOpen": 0,
     "findings": [
-      "Verified shared positions and meters on desktop and phone in both themes.",
-      "The earlier mentorship selector exceeded the phone viewport by 144 pixels.",
-      "The Hall share dialog retains the correct offensive-line career totals and keyboard access on short screens."
+      "Both themes and both viewport classes show readable names in year-by-year award history.",
+      "Desktop and phone dossiers preserve the same player and recorded achievements."
     ],
     "fixesApplied": [
-      "Separated mentorship options from their full descriptions and constrained the grid.",
-      "Used one scale for comparable position grades, and a shared formatter for the Hall gallery and share card."
+      "Translated known award codes in the interface and retained the original codes for stored records."
     ]
   }
 }

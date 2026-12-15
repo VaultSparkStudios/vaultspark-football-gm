@@ -370,3 +370,7 @@ The raw route and the recovery barrier now have separate timings in the long-car
 ## 2026-12-15 — Session 145 — Player stories and full-roster evaluation
 
 Check roster document width after asynchronous panels populate. A closed selector with long options can widen the entire page. Verify before and after widths and measurement equality in the rating graph. Preserve score 682.
+
+## 2026-12-15 — Session 145 — Faster dossiers and readable awards
+
+Baseline the app request at the boundary players use and compare the full payload hash. Pair the quick request benchmark with the larger save and interaction journeys. Preserve score 682.
