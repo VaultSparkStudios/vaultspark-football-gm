@@ -43275,6 +43275,86 @@
       "bytes": 98427,
       "session": 145
     },
+    "s145-draft-receipts-after-desktop-dark-decision-archive.png": {
+      "sha256": "a355efd327e666e22e469efeb10916ba9e7cdf28183499c941d314c5b6665678",
+      "bytes": 415179,
+      "session": 145
+    },
+    "s145-draft-receipts-after-desktop-dark-season-epilogue.png": {
+      "sha256": "c60cae6a2bb48c4e2d66f0875c01ad60d806efe56a3f3cb802b6be6e89c1d98c",
+      "bytes": 326376,
+      "session": 145
+    },
+    "s145-draft-receipts-after-desktop-light-decision-archive.png": {
+      "sha256": "d2906507d5a57c5e76718e4d13fa340c4d11725264e9c118a6a5c56320b7a059",
+      "bytes": 332094,
+      "session": 145
+    },
+    "s145-draft-receipts-after-desktop-light-season-epilogue.png": {
+      "sha256": "a558f1a5cd3330383f51db73a787370597cd085ac991c584ba8deaab5bc3ec5f",
+      "bytes": 403350,
+      "session": 145
+    },
+    "s145-draft-receipts-after-phone-dark-decision-archive.png": {
+      "sha256": "bd7258e987d30d61f3d1c37f628a0127d7d77e2607ee6ae1b35b3b697823f569",
+      "bytes": 192379,
+      "session": 145
+    },
+    "s145-draft-receipts-after-phone-dark-season-epilogue.png": {
+      "sha256": "9c7e2015dab828728403b32424860fc986b3d89ea0fea34674ee27c0f1626bc3",
+      "bytes": 178996,
+      "session": 145
+    },
+    "s145-draft-receipts-after-phone-light-decision-archive.png": {
+      "sha256": "6d108689aa066eda00eb5ce72002c5576165479e106db31a119100a69d1eae32",
+      "bytes": 164780,
+      "session": 145
+    },
+    "s145-draft-receipts-after-phone-light-season-epilogue.png": {
+      "sha256": "f5aa5c0bee026817b3603c6baa5aa790089b47fa1da006ecba6b0cf5e9108d86",
+      "bytes": 202281,
+      "session": 145
+    },
+    "s145-draft-receipts-before-desktop-dark-decision-archive.png": {
+      "sha256": "8ad734e0abf846088a4063c6597b6e8a385dc99c90c610cd11471d0df5431976",
+      "bytes": 401867,
+      "session": 145
+    },
+    "s145-draft-receipts-before-desktop-dark-season-epilogue.png": {
+      "sha256": "b329337a4837da140991a2ff4edd1d68aecc2f51ad3069f8c26c9b432be41cc5",
+      "bytes": 280461,
+      "session": 145
+    },
+    "s145-draft-receipts-before-desktop-light-decision-archive.png": {
+      "sha256": "8ec17213f2bbdfa1328e8f8a16a0591c459ad968e1b79d874661160c26ade640",
+      "bytes": 326846,
+      "session": 145
+    },
+    "s145-draft-receipts-before-desktop-light-season-epilogue.png": {
+      "sha256": "6f5e4b60a92969d6e5a0016bfb4eb37da4e894352b079a6fc7d20891ebeba9a4",
+      "bytes": 356881,
+      "session": 145
+    },
+    "s145-draft-receipts-before-phone-dark-decision-archive.png": {
+      "sha256": "8c4a5dcaf008b68f513556a101e2e366acec5d1e02dceb4fcdb459de0fd32351",
+      "bytes": 188183,
+      "session": 145
+    },
+    "s145-draft-receipts-before-phone-dark-season-epilogue.png": {
+      "sha256": "a9af883b72fd72b2c39b8561a1ebb45d81c41231ed41a3fd06bcb247704582a2",
+      "bytes": 147229,
+      "session": 145
+    },
+    "s145-draft-receipts-before-phone-light-decision-archive.png": {
+      "sha256": "b8e86be35746f5da3e1dc911580d548d9ad3bb6ff3729ca849d0fce9030e52c7",
+      "bytes": 164109,
+      "session": 145
+    },
+    "s145-draft-receipts-before-phone-light-season-epilogue.png": {
+      "sha256": "a6087c6a7f8c7f7d964a4fb42d8e3b18560d33ed8cfe7f42ad7617a5692a4169",
+      "bytes": 159823,
+      "session": 145
+    },
     "s145-homepage-encoding-after-1440-dark-image.png": {
       "sha256": "d8934c84cd620037ae678621bf43685b30947dcc3273e411f2296a5ca980cc7a",
       "bytes": 293615,

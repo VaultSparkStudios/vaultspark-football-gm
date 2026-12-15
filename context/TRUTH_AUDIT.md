@@ -215,6 +215,14 @@ In a Chromium lab at phone width, four matched queries per build produced identi
 
 Staging and production serve f70f88a1. Exact CI passed 11 jobs. The Pages deployment workflow captured 339 responsive states of the exact release artifact. Both origins passed 14 provenance checks. A save from the new build reopened in the previous build, advanced a week and loaded back into the new one. The Community API reported HTTP 200 and schema 5 on 2c9f8ded.
 
+## 2026-12-15 — Session 145 — Saved career restore and draft receipts
+
+The game keeps the existing validation and integrity checks when opening a stored save, backup or rewind point. It reuses the private parsed snapshot instead of copying it again. The Decision Archive and Season Epilogue show the draft round, original fictional club, and the club and player named in a recorded selection. The epilogue queries by the controlled club’s saved ID and lets a single decision fill the card width.
+
+On a 30-season snapshot, five matched Node runs per path preserved the full restored hash and checkpoint stamp. The median migration and session rebuild went from 4,844 to 3,443 ms. Browser named-checkpoint medians were 13.0 and 12.2 seconds on desktop and 13.5 and 12.5 seconds at phone width in three matched trials per version. The new build was faster in 6 of six browser pairs. Median within-pair changes were -783 ms and -537 ms respectively. The small browser matrix leaves broader field performance and the beta no-regression gate open.
+
+Staging and production serve bdb14bd5. Exact CI passed 11 jobs. The Pages workflow captured 339 responsive states of the releasable bundle. Both origins passed 14 provenance checks. The previous release reopened and advanced a new save, and the candidate restored the saved career and portrait. The Community API returned HTTP 200 and schema 5 on 2c9f8ded.
+
 <!-- ledger-roll:pointer -->
 ---
 

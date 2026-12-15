@@ -1,0 +1,1044 @@
+{
+  "verifiedAt": "2026-12-15T14:12:52.450Z",
+  "revision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+  "artifact": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db",
+  "runs": {
+    "Deploy Pages": {
+      "conclusion": "success",
+      "databaseId": 49540254373,
+      "event": "workflow_dispatch",
+      "headSha": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+      "name": "Deploy Pages",
+      "status": "completed",
+      "url": "https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/49540254373"
+    },
+    "Deploy Backend Runtime": {
+      "conclusion": "success",
+      "databaseId": 49277127118,
+      "event": "workflow_dispatch",
+      "headSha": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+      "name": "Deploy Backend Runtime",
+      "status": "completed",
+      "url": "https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/49277127118"
+    }
+  },
+  "origins": [
+    {
+      "label": "staging",
+      "deploymentId": "3066cb48-50f6-48a2-9956-909b333ccce2",
+      "revision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+      "artifact": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db",
+      "provenance": {
+        "status": "verified",
+        "checksPassed": 14,
+        "checksTotal": 14
+      }
+    },
+    {
+      "label": "production",
+      "deploymentId": "bcf8fa51-dc00-4ddd-91e8-07064f215a95",
+      "revision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+      "artifact": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db",
+      "provenance": {
+        "status": "verified",
+        "checksPassed": 14,
+        "checksTotal": 14
+      }
+    }
+  ],
+  "ci": {
+    "runId": 49540227497,
+    "attempt": 2,
+    "requiredJobs": 11
+  },
+  "backend": {
+    "status": 200,
+    "sourceRevision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+    "ready": true,
+    "schemaVersion": 5
+  },
+  "ciRetry": {
+    "revision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+    "run": "49540227497",
+    "failedAttempt": 1,
+    "initialConclusion": "cancelled",
+    "initialFailures": [
+      "browser-gates",
+      "browser-shards (2)"
+    ],
+    "rerun": "all-required-jobs",
+    "retryAcknowledgedAt": "2026-12-15T13:06:16.389Z"
+  },
+  "responsive": {
+    "runId": 49540254373,
+    "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+    "jobId": 152594661338,
+    "captures": 339,
+    "profiles": 3,
+    "complete": true,
+    "archive": {
+      "id": 16886699330,
+      "digest": "sha256:a0b972592def7dc16630deaa6ec247de7a7e1cc06654321b9eed94e0b0f399a1",
+      "bytes": 102215621,
+      "name": "responsive-evidence-49540254373-1-aggregate"
+    }
+  },
+  "rollback": {
+    "sameBrowser": true,
+    "checkpointCreatedOnCandidate": true,
+    "namedCheckpointOpenedAfterRollback": true,
+    "advancedAndResavedOnPriorRelease": true,
+    "newBuildRestoredPriorReleaseSave": true,
+    "portraitRestoredAfterUpgrade": true,
+    "providerRollbackPerformed": false,
+    "releases": [
+      {
+        "revision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+        "artifact": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db",
+        "cache": "vsfgm-precache-9bc8e66f83e6"
+      },
+      {
+        "revision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+        "artifact": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1",
+        "cache": "vsfgm-precache-f4ee6461556c"
+      },
+      {
+        "revision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+        "artifact": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db",
+        "cache": "vsfgm-precache-9bc8e66f83e6"
+      }
+    ]
+  },
+  "journeys": {
+    "complete": true,
+    "fixtureSha256": "8b88adccea9f371c8a9a11d9b58e972619c3fb638fdbd689afe5b55743d290ec",
+    "fixtureSeasons": 30,
+    "browser": "158.0.8127.18",
+    "artifacts": [
+      {
+        "revision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+        "digest": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1"
+      },
+      {
+        "revision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+        "digest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
+      }
+    ],
+    "measuredAt": "2026-12-15T12:42:34.442Z",
+    "requestedPairsPerProfile": 3,
+    "result": [
+      {
+        "profile": "desktop-worker",
+        "releases": [
+          {
+            "revision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+            "runs": 3,
+            "scores": {
+              "coldReadyMs": {
+                "p50": 1506,
+                "p75": 1766
+              },
+              "startLeagueMs": {
+                "p50": 2349,
+                "p75": 2473
+              },
+              "rosterVisibleMs": {
+                "p50": 136,
+                "p75": 146
+              },
+              "portraitVisibleMs": {
+                "p50": 598,
+                "p75": 839
+              },
+              "advanceWeekMs": {
+                "p50": 2135,
+                "p75": 2163
+              },
+              "warmResumeMs": {
+                "p50": 3637,
+                "p75": 3646
+              },
+              "longNamedLoadMs": {
+                "p50": 12997,
+                "p75": 13282
+              },
+              "longEncodedBytes": {
+                "p50": 11890507,
+                "p75": 11890511
+              },
+              "longRawBytes": {
+                "p50": 147015554,
+                "p75": 147015556
+              }
+            }
+          },
+          {
+            "revision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+            "runs": 3,
+            "scores": {
+              "coldReadyMs": {
+                "p50": 1502,
+                "p75": 1505
+              },
+              "startLeagueMs": {
+                "p50": 2321,
+                "p75": 2339
+              },
+              "rosterVisibleMs": {
+                "p50": 115,
+                "p75": 117
+              },
+              "portraitVisibleMs": {
+                "p50": 643,
+                "p75": 645
+              },
+              "advanceWeekMs": {
+                "p50": 2169,
+                "p75": 2174
+              },
+              "warmResumeMs": {
+                "p50": 3646,
+                "p75": 3902
+              },
+              "longNamedLoadMs": {
+                "p50": 12214,
+                "p75": 12214
+              },
+              "longEncodedBytes": {
+                "p50": 11890507,
+                "p75": 11890511
+              },
+              "longRawBytes": {
+                "p50": 147015554,
+                "p75": 147015556
+              }
+            }
+          }
+        ]
+      },
+      {
+        "profile": "phone-viewport-in-page",
+        "releases": [
+          {
+            "revision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+            "runs": 3,
+            "scores": {
+              "coldReadyMs": {
+                "p50": 1638,
+                "p75": 1641
+              },
+              "startLeagueMs": {
+                "p50": 1907,
+                "p75": 1922
+              },
+              "rosterVisibleMs": {
+                "p50": 124,
+                "p75": 126
+              },
+              "portraitVisibleMs": {
+                "p50": 551,
+                "p75": 557
+              },
+              "advanceWeekMs": {
+                "p50": 2143,
+                "p75": 2145
+              },
+              "warmResumeMs": {
+                "p50": 3481,
+                "p75": 3511
+              },
+              "longNamedLoadMs": {
+                "p50": 13468,
+                "p75": 13555
+              },
+              "longEncodedBytes": {
+                "p50": 11890515,
+                "p75": 11890515
+              },
+              "longRawBytes": {
+                "p50": 147015557,
+                "p75": 147015557
+              }
+            }
+          },
+          {
+            "revision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+            "runs": 3,
+            "scores": {
+              "coldReadyMs": {
+                "p50": 1655,
+                "p75": 1674
+              },
+              "startLeagueMs": {
+                "p50": 1964,
+                "p75": 1989
+              },
+              "rosterVisibleMs": {
+                "p50": 126,
+                "p75": 131
+              },
+              "portraitVisibleMs": {
+                "p50": 582,
+                "p75": 585
+              },
+              "advanceWeekMs": {
+                "p50": 2124,
+                "p75": 2154
+              },
+              "warmResumeMs": {
+                "p50": 3511,
+                "p75": 3512
+              },
+              "longNamedLoadMs": {
+                "p50": 12511,
+                "p75": 12721
+              },
+              "longEncodedBytes": {
+                "p50": 11890515,
+                "p75": 11890515
+              },
+              "longRawBytes": {
+                "p50": 147015557,
+                "p75": 147015557
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "trials": [
+      {
+        "pair": 1,
+        "revision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+        "profile": "desktop-worker",
+        "coldReadyMs": 2026,
+        "startLeagueMs": 2597,
+        "portraitDependenciesBeforeReady": [],
+        "rosterVisibleMs": 155,
+        "firstPlayerId": "P2026-KC-DL-44028562",
+        "portraitVisibleMs": 1079,
+        "advanceWeekMs": 2191,
+        "warmResumeMs": 3637,
+        "longNamedLoadMs": 13567,
+        "longEncodedBytes": 11890507,
+        "longRawBytes": 147015554,
+        "longYear": 2056,
+        "longWeek": 1,
+        "longClub": "BUF"
+      },
+      {
+        "pair": 1,
+        "revision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+        "profile": "desktop-worker",
+        "coldReadyMs": 1508,
+        "startLeagueMs": 2356,
+        "portraitDependenciesBeforeReady": [],
+        "rosterVisibleMs": 115,
+        "firstPlayerId": "P2026-KC-DL-44028562",
+        "portraitVisibleMs": 646,
+        "advanceWeekMs": 2114,
+        "warmResumeMs": 3646,
+        "longNamedLoadMs": 12214,
+        "longEncodedBytes": 11890507,
+        "longRawBytes": 147015554,
+        "longYear": 2056,
+        "longWeek": 1,
+        "longClub": "BUF"
+      },
+      {
+        "pair": 2,
+        "revision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+        "profile": "desktop-worker",
+        "coldReadyMs": 1494,
+        "startLeagueMs": 2321,
+        "portraitDependenciesBeforeReady": [],
+        "rosterVisibleMs": 111,
+        "firstPlayerId": "P2026-KC-DL-44028562",
+        "portraitVisibleMs": 632,
+        "advanceWeekMs": 2169,
+        "warmResumeMs": 4157,
+        "longNamedLoadMs": 12214,
+        "longEncodedBytes": 11890507,
+        "longRawBytes": 147015554,
+        "longYear": 2056,
+        "longWeek": 1,
+        "longClub": "BUF"
+      },
+      {
+        "pair": 2,
+        "revision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+        "profile": "desktop-worker",
+        "coldReadyMs": 1506,
+        "startLeagueMs": 2322,
+        "portraitDependenciesBeforeReady": [],
+        "rosterVisibleMs": 128,
+        "firstPlayerId": "P2026-KC-DL-44028562",
+        "portraitVisibleMs": 598,
+        "advanceWeekMs": 2135,
+        "warmResumeMs": 3655,
+        "longNamedLoadMs": 12997,
+        "longEncodedBytes": 11890515,
+        "longRawBytes": 147015557,
+        "longYear": 2056,
+        "longWeek": 1,
+        "longClub": "BUF"
+      },
+      {
+        "pair": 3,
+        "revision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+        "profile": "desktop-worker",
+        "coldReadyMs": 1486,
+        "startLeagueMs": 2349,
+        "portraitDependenciesBeforeReady": [],
+        "rosterVisibleMs": 136,
+        "firstPlayerId": "P2026-KC-DL-44028562",
+        "portraitVisibleMs": 593,
+        "advanceWeekMs": 2085,
+        "warmResumeMs": 3618,
+        "longNamedLoadMs": 12869,
+        "longEncodedBytes": 11890507,
+        "longRawBytes": 147015554,
+        "longYear": 2056,
+        "longWeek": 1,
+        "longClub": "BUF"
+      },
+      {
+        "pair": 3,
+        "revision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+        "profile": "desktop-worker",
+        "coldReadyMs": 1502,
+        "startLeagueMs": 2276,
+        "portraitDependenciesBeforeReady": [],
+        "rosterVisibleMs": 118,
+        "firstPlayerId": "P2026-KC-DL-44028562",
+        "portraitVisibleMs": 643,
+        "advanceWeekMs": 2178,
+        "warmResumeMs": 3617,
+        "longNamedLoadMs": 12198,
+        "longEncodedBytes": 11890515,
+        "longRawBytes": 147015557,
+        "longYear": 2056,
+        "longWeek": 1,
+        "longClub": "BUF"
+      },
+      {
+        "pair": 1,
+        "revision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+        "profile": "phone-viewport-in-page",
+        "coldReadyMs": 1643,
+        "startLeagueMs": 1937,
+        "portraitDependenciesBeforeReady": [],
+        "rosterVisibleMs": 111,
+        "firstPlayerId": "P2026-KC-DL-44028562",
+        "portraitVisibleMs": 531,
+        "advanceWeekMs": 2147,
+        "warmResumeMs": 3541,
+        "longNamedLoadMs": 13641,
+        "longEncodedBytes": 11890515,
+        "longRawBytes": 147015557,
+        "longYear": 2056,
+        "longWeek": 1,
+        "longClub": "BUF"
+      },
+      {
+        "pair": 1,
+        "revision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+        "profile": "phone-viewport-in-page",
+        "coldReadyMs": 1655,
+        "startLeagueMs": 2014,
+        "portraitDependenciesBeforeReady": [],
+        "rosterVisibleMs": 126,
+        "firstPlayerId": "P2026-KC-DL-44028562",
+        "portraitVisibleMs": 582,
+        "advanceWeekMs": 2124,
+        "warmResumeMs": 3464,
+        "longNamedLoadMs": 12511,
+        "longEncodedBytes": 11890507,
+        "longRawBytes": 147015554,
+        "longYear": 2056,
+        "longWeek": 1,
+        "longClub": "BUF"
+      },
+      {
+        "pair": 2,
+        "revision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+        "profile": "phone-viewport-in-page",
+        "coldReadyMs": 1608,
+        "startLeagueMs": 1916,
+        "portraitDependenciesBeforeReady": [],
+        "rosterVisibleMs": 135,
+        "firstPlayerId": "P2026-KC-DL-44028562",
+        "portraitVisibleMs": 588,
+        "advanceWeekMs": 2117,
+        "warmResumeMs": 3513,
+        "longNamedLoadMs": 12931,
+        "longEncodedBytes": 11890515,
+        "longRawBytes": 147015557,
+        "longYear": 2056,
+        "longWeek": 1,
+        "longClub": "BUF"
+      },
+      {
+        "pair": 2,
+        "revision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+        "profile": "phone-viewport-in-page",
+        "coldReadyMs": 1599,
+        "startLeagueMs": 1899,
+        "portraitDependenciesBeforeReady": [],
+        "rosterVisibleMs": 128,
+        "firstPlayerId": "P2026-KC-DL-44028562",
+        "portraitVisibleMs": 562,
+        "advanceWeekMs": 2143,
+        "warmResumeMs": 3465,
+        "longNamedLoadMs": 13468,
+        "longEncodedBytes": 11890515,
+        "longRawBytes": 147015557,
+        "longYear": 2056,
+        "longWeek": 1,
+        "longClub": "BUF"
+      },
+      {
+        "pair": 3,
+        "revision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+        "profile": "phone-viewport-in-page",
+        "coldReadyMs": 1638,
+        "startLeagueMs": 1907,
+        "portraitDependenciesBeforeReady": [],
+        "rosterVisibleMs": 124,
+        "firstPlayerId": "P2026-KC-DL-44028562",
+        "portraitVisibleMs": 551,
+        "advanceWeekMs": 2138,
+        "warmResumeMs": 3481,
+        "longNamedLoadMs": 12506,
+        "longEncodedBytes": 11890511,
+        "longRawBytes": 147015554,
+        "longYear": 2056,
+        "longWeek": 1,
+        "longClub": "BUF"
+      },
+      {
+        "pair": 3,
+        "revision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+        "profile": "phone-viewport-in-page",
+        "coldReadyMs": 1693,
+        "startLeagueMs": 1964,
+        "portraitDependenciesBeforeReady": [],
+        "rosterVisibleMs": 111,
+        "firstPlayerId": "P2026-KC-DL-44028562",
+        "portraitVisibleMs": 580,
+        "advanceWeekMs": 2184,
+        "warmResumeMs": 3511,
+        "longNamedLoadMs": 12118,
+        "longEncodedBytes": 11890515,
+        "longRawBytes": 147015557,
+        "longYear": 2056,
+        "longWeek": 1,
+        "longClub": "BUF"
+      }
+    ]
+  },
+  "cpu": {
+    "pairs": [
+      {
+        "copy": {
+          "takeOwnership": false,
+          "timings": {
+            "decode": 1352,
+            "stamp": 924,
+            "hydrate": 5491,
+            "reserialize": 2553
+          },
+          "integrity": {
+            "algo": "fnv1a32",
+            "checksum": "4abb6896",
+            "length": 151440027
+          },
+          "restoredSha256": "08304274f50c9db993d742abf7b8ee13ab37f24ffc8ecd88518d28350dce7208",
+          "rawBytes": 146989995
+        },
+        "owned": {
+          "takeOwnership": true,
+          "timings": {
+            "decode": 1383,
+            "stamp": 962,
+            "hydrate": 3984,
+            "reserialize": 2763
+          },
+          "integrity": {
+            "algo": "fnv1a32",
+            "checksum": "4abb6896",
+            "length": 151440027
+          },
+          "restoredSha256": "08304274f50c9db993d742abf7b8ee13ab37f24ffc8ecd88518d28350dce7208",
+          "rawBytes": 146989995
+        }
+      },
+      {
+        "copy": {
+          "takeOwnership": false,
+          "timings": {
+            "decode": 1266,
+            "stamp": 850,
+            "hydrate": 5209,
+            "reserialize": 2223
+          },
+          "integrity": {
+            "algo": "fnv1a32",
+            "checksum": "4abb6896",
+            "length": 151440027
+          },
+          "restoredSha256": "08304274f50c9db993d742abf7b8ee13ab37f24ffc8ecd88518d28350dce7208",
+          "rawBytes": 146989995
+        },
+        "owned": {
+          "takeOwnership": true,
+          "timings": {
+            "decode": 1385,
+            "stamp": 931,
+            "hydrate": 3969,
+            "reserialize": 2807
+          },
+          "integrity": {
+            "algo": "fnv1a32",
+            "checksum": "4abb6896",
+            "length": 151440027
+          },
+          "restoredSha256": "08304274f50c9db993d742abf7b8ee13ab37f24ffc8ecd88518d28350dce7208",
+          "rawBytes": 146989995
+        }
+      },
+      {
+        "copy": {
+          "takeOwnership": false,
+          "timings": {
+            "decode": 1233,
+            "stamp": 879,
+            "hydrate": 4824,
+            "reserialize": 2309
+          },
+          "integrity": {
+            "algo": "fnv1a32",
+            "checksum": "4abb6896",
+            "length": 151440027
+          },
+          "restoredSha256": "08304274f50c9db993d742abf7b8ee13ab37f24ffc8ecd88518d28350dce7208",
+          "rawBytes": 146989995
+        },
+        "owned": {
+          "takeOwnership": true,
+          "timings": {
+            "decode": 1184,
+            "stamp": 828,
+            "hydrate": 3435,
+            "reserialize": 2401
+          },
+          "integrity": {
+            "algo": "fnv1a32",
+            "checksum": "4abb6896",
+            "length": 151440027
+          },
+          "restoredSha256": "08304274f50c9db993d742abf7b8ee13ab37f24ffc8ecd88518d28350dce7208",
+          "rawBytes": 146989995
+        }
+      },
+      {
+        "copy": {
+          "takeOwnership": false,
+          "timings": {
+            "decode": 1238,
+            "stamp": 851,
+            "hydrate": 4796,
+            "reserialize": 2261
+          },
+          "integrity": {
+            "algo": "fnv1a32",
+            "checksum": "4abb6896",
+            "length": 151440027
+          },
+          "restoredSha256": "08304274f50c9db993d742abf7b8ee13ab37f24ffc8ecd88518d28350dce7208",
+          "rawBytes": 146989995
+        },
+        "owned": {
+          "takeOwnership": true,
+          "timings": {
+            "decode": 1207,
+            "stamp": 829,
+            "hydrate": 3443,
+            "reserialize": 2265
+          },
+          "integrity": {
+            "algo": "fnv1a32",
+            "checksum": "4abb6896",
+            "length": 151440027
+          },
+          "restoredSha256": "08304274f50c9db993d742abf7b8ee13ab37f24ffc8ecd88518d28350dce7208",
+          "rawBytes": 146989995
+        }
+      },
+      {
+        "copy": {
+          "takeOwnership": false,
+          "timings": {
+            "decode": 1232,
+            "stamp": 867,
+            "hydrate": 4844,
+            "reserialize": 2488
+          },
+          "integrity": {
+            "algo": "fnv1a32",
+            "checksum": "4abb6896",
+            "length": 151440027
+          },
+          "restoredSha256": "08304274f50c9db993d742abf7b8ee13ab37f24ffc8ecd88518d28350dce7208",
+          "rawBytes": 146989995
+        },
+        "owned": {
+          "takeOwnership": true,
+          "timings": {
+            "decode": 1367,
+            "stamp": 879,
+            "hydrate": 3414,
+            "reserialize": 2343
+          },
+          "integrity": {
+            "algo": "fnv1a32",
+            "checksum": "4abb6896",
+            "length": 151440027
+          },
+          "restoredSha256": "08304274f50c9db993d742abf7b8ee13ab37f24ffc8ecd88518d28350dce7208",
+          "rawBytes": 146989995
+        }
+      }
+    ],
+    "copyMedianMs": 4844,
+    "ownedMedianMs": 3443,
+    "medianPairedDeltaMs": -1389,
+    "fullStateParity": true
+  },
+  "namedSlot": [
+    {
+      "profile": "desktop-worker",
+      "mediansMs": [
+        12997,
+        12214
+      ]
+    },
+    {
+      "profile": "phone-viewport-in-page",
+      "mediansMs": [
+        13468,
+        12511
+      ]
+    }
+  ],
+  "pairedChanges": [
+    {
+      "profile": "desktop-worker",
+      "medianDeltaMs": -783,
+      "fasterPairs": 3
+    },
+    {
+      "profile": "phone-viewport-in-page",
+      "medianDeltaMs": -537,
+      "fasterPairs": 3
+    }
+  ],
+  "lab": {
+    "profiles": [
+      {
+        "name": "desktop",
+        "runs": 4,
+        "lcpMs": 1120,
+        "inpMs": 32,
+        "cls": 0.0121
+      },
+      {
+        "name": "mobile",
+        "runs": 4,
+        "lcpMs": 1180,
+        "inpMs": 32,
+        "cls": 0.0483
+      }
+    ],
+    "receiptSha256": "02800a5fb11bb82ab7e97958321d5aa13cc6b710ef1b7c526d1125fe4537eee3"
+  },
+  "workspaces": {
+    "before": {
+      "sourceRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+      "artifact": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1",
+      "captures": [
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "decision-archive",
+          "pixelsSha256": "8ad734e0abf846088a4063c6597b6e8a385dc99c90c610cd11471d0df5431976"
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "season-epilogue",
+          "pixelsSha256": "b329337a4837da140991a2ff4edd1d68aecc2f51ad3069f8c26c9b432be41cc5"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "decision-archive",
+          "pixelsSha256": "8ec17213f2bbdfa1328e8f8a16a0591c459ad968e1b79d874661160c26ade640"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "season-epilogue",
+          "pixelsSha256": "6f5e4b60a92969d6e5a0016bfb4eb37da4e894352b079a6fc7d20891ebeba9a4"
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "decision-archive",
+          "pixelsSha256": "8c4a5dcaf008b68f513556a101e2e366acec5d1e02dceb4fcdb459de0fd32351"
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "season-epilogue",
+          "pixelsSha256": "a9af883b72fd72b2c39b8561a1ebb45d81c41231ed41a3fd06bcb247704582a2"
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "decision-archive",
+          "pixelsSha256": "b8e86be35746f5da3e1dc911580d548d9ad3bb6ff3729ca849d0fce9030e52c7"
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "season-epilogue",
+          "pixelsSha256": "a6087c6a7f8c7f7d964a4fb42d8e3b18560d33ed8cfe7f42ad7617a5692a4169"
+        }
+      ]
+    },
+    "staging": {
+      "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+      "artifact": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db",
+      "captures": [
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "decision-archive",
+          "pixelsSha256": "a355efd327e666e22e469efeb10916ba9e7cdf28183499c941d314c5b6665678"
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "season-epilogue",
+          "pixelsSha256": "c60cae6a2bb48c4e2d66f0875c01ad60d806efe56a3f3cb802b6be6e89c1d98c"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "decision-archive",
+          "pixelsSha256": "d2906507d5a57c5e76718e4d13fa340c4d11725264e9c118a6a5c56320b7a059"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "season-epilogue",
+          "pixelsSha256": "a558f1a5cd3330383f51db73a787370597cd085ac991c584ba8deaab5bc3ec5f"
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "decision-archive",
+          "pixelsSha256": "bd7258e987d30d61f3d1c37f628a0127d7d77e2607ee6ae1b35b3b697823f569"
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "season-epilogue",
+          "pixelsSha256": "9c7e2015dab828728403b32424860fc986b3d89ea0fea34674ee27c0f1626bc3"
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "decision-archive",
+          "pixelsSha256": "6d108689aa066eda00eb5ce72002c5576165479e106db31a119100a69d1eae32"
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "season-epilogue",
+          "pixelsSha256": "f5aa5c0bee026817b3603c6baa5aa790089b47fa1da006ecba6b0cf5e9108d86"
+        }
+      ]
+    },
+    "production": {
+      "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+      "artifact": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db",
+      "captures": [
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "decision-archive",
+          "pixelsSha256": "a355efd327e666e22e469efeb10916ba9e7cdf28183499c941d314c5b6665678"
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "season-epilogue",
+          "pixelsSha256": "6f50bef4de26cf3f3066eaa37b05d622a7da56e70a20283caaa444e1862702dc"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "decision-archive",
+          "pixelsSha256": "d2906507d5a57c5e76718e4d13fa340c4d11725264e9c118a6a5c56320b7a059"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "season-epilogue",
+          "pixelsSha256": "a558f1a5cd3330383f51db73a787370597cd085ac991c584ba8deaab5bc3ec5f"
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "decision-archive",
+          "pixelsSha256": "bd7258e987d30d61f3d1c37f628a0127d7d77e2607ee6ae1b35b3b697823f569"
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "season-epilogue",
+          "pixelsSha256": "9c7e2015dab828728403b32424860fc986b3d89ea0fea34674ee27c0f1626bc3"
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "decision-archive",
+          "pixelsSha256": "6d108689aa066eda00eb5ce72002c5576165479e106db31a119100a69d1eae32"
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "season-epilogue",
+          "pixelsSha256": "f5aa5c0bee026817b3603c6baa5aa790089b47fa1da006ecba6b0cf5e9108d86"
+        }
+      ]
+    }
+  },
+  "hall": {
+    "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+    "artifact": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db",
+    "captures": [
+      {
+        "size": "desktop",
+        "theme": "dark",
+        "state": "career",
+        "pixelsSha256": "278ccc758c9ff8f2fb193ff1154d4d2839533d2b64ee4b20cecc97bc064c1a8a"
+      },
+      {
+        "size": "desktop",
+        "theme": "dark",
+        "state": "share",
+        "pixelsSha256": "acaafebad15a36e0f46ecb9af9749d5681ecdea6ec678aa086ec2a430c95ad13"
+      },
+      {
+        "size": "desktop",
+        "theme": "light",
+        "state": "career",
+        "pixelsSha256": "08a680aaaa812fc2e56a997871b52d54e05c5d14291e694481f294d3033497b8"
+      },
+      {
+        "size": "desktop",
+        "theme": "light",
+        "state": "share",
+        "pixelsSha256": "80be97aaeb2b6bc0d416aec5697042ac10494b9d4657458b24839574f17c1dcd"
+      },
+      {
+        "size": "reflow720",
+        "theme": "dark",
+        "state": "career",
+        "pixelsSha256": "2bf03cfa7518031d71b0ed31bf3a266e7121bf3aba2908ddff846f92be17727b"
+      },
+      {
+        "size": "reflow720",
+        "theme": "dark",
+        "state": "share",
+        "pixelsSha256": "73de2e3aa396941af0334925521f0d286472d48bdaf872c3906489e506e63c62"
+      },
+      {
+        "size": "reflow720",
+        "theme": "light",
+        "state": "career",
+        "pixelsSha256": "d1f86eb06bedb6184733d5ce50ede104269bf5d31d5b7c4f9e370a4ff7110386"
+      },
+      {
+        "size": "reflow720",
+        "theme": "light",
+        "state": "share",
+        "pixelsSha256": "c54544310cb627b7f17ec07ba452755dd74cc650bd892148cc08391d419c350c"
+      },
+      {
+        "size": "phone414",
+        "theme": "dark",
+        "state": "career",
+        "pixelsSha256": "1903bb9471f6c4ab5b0c8cac49943f946e63066ff466ea3f091272f352e56a57"
+      },
+      {
+        "size": "phone414",
+        "theme": "dark",
+        "state": "share",
+        "pixelsSha256": "249332d4f5234315b2bf98ad612d100bf66be95bb041f18d75634af4f8b6484a"
+      },
+      {
+        "size": "phone414",
+        "theme": "light",
+        "state": "career",
+        "pixelsSha256": "11fa9982775deecc4c89a208e072daf822a4dc406c605c4986adc17c6a8f52bd"
+      },
+      {
+        "size": "phone414",
+        "theme": "light",
+        "state": "share",
+        "pixelsSha256": "cfc228204e3f2f35a0dc539817d41c919a95873fa6e7091ddfd6f17405051504"
+      },
+      {
+        "size": "phone320",
+        "theme": "dark",
+        "state": "career",
+        "pixelsSha256": "cfbf4fdbc864300d22c85dced7de371cecf00c32e0016bc1bb19b3d3863a9cfd"
+      },
+      {
+        "size": "phone320",
+        "theme": "dark",
+        "state": "share",
+        "pixelsSha256": "fee32a42e4c750937f9ced58089d2d3869565253685029ffc0498c9f685956a0"
+      },
+      {
+        "size": "phone320",
+        "theme": "light",
+        "state": "career",
+        "pixelsSha256": "6dc143e8026dd54773ae3c3b4a8d69ff3a7b128a1ff7c21465b8aeee764ebea8"
+      },
+      {
+        "size": "phone320",
+        "theme": "light",
+        "state": "share",
+        "pixelsSha256": "1d739f829fbbbd7d73b0a551d24b6bd47f69a8b923a43cea66403b764bdded96"
+      }
+    ]
+  },
+  "visualReceipt": {
+    "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+    "artifactFingerprint": {
+      "digest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
+    },
+    "inspection": {
+      "renderedPixelsReviewed": true,
+      "blockingDefectsOpen": 0,
+      "reviewedAt": "2026-12-15T14:14:44.406Z",
+      "reviewScope": "Decision Archive and Season Epilogue draft receipts across desktop and phone widths in both themes"
+    }
+  },
+  "remaining": "Human playtests and portrait recognition, real-device field performance, the support delivery and reply drill, production restricted-role verification, and lifecycle approval remain open."
+}

@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "capturedAt": "2026-12-15T12:05:52.981Z",
-  "sourceRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+  "capturedAt": "2026-12-15T14:14:44.406Z",
+  "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
   "artifactFingerprint": {
     "algorithm": "sha256",
-    "digest": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1"
+    "digest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
   },
-  "fullCaptureLedger": "reports/s145-player-dossier-performance-release.json",
+  "fullCaptureLedger": "reports/s145-named-load-and-draft-receipts-release.json",
   "scope": [
-    "Dossier player updates",
-    "Dossier awards table"
+    "Decision Archive",
+    "Season Epilogue"
   ],
   "themes": [
     "dark",
@@ -18,159 +18,211 @@
   "captures": [
     {
       "phase": "before",
-      "page": "Dossier player updates",
-      "file": "s145-dossier-before-desktop-dark-player-milestones.png",
+      "page": "Decision Archive",
+      "file": "s145-draft-receipts-before-desktop-dark-decision-archive.png",
       "viewport": {
         "width": 1440,
-        "height": 960
+        "height": 920
       },
       "theme": "dark",
-      "sha256": "5984896335ba7cf386cb097ecf72290cc181a6097a0bfb6674e399ae50416647",
-      "sourceRevision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
-      "artifactDigest": "96e9bca49f40eb7c85d879aa87daf8a6e2ad1c33e55063bdd70a715616544864"
+      "sha256": "8ad734e0abf846088a4063c6597b6e8a385dc99c90c610cd11471d0df5431976",
+      "sourceRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+      "artifactDigest": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1"
     },
     {
       "phase": "before",
-      "page": "Dossier player updates",
-      "file": "s145-dossier-before-desktop-light-player-milestones.png",
+      "page": "Season Epilogue",
+      "file": "s145-draft-receipts-before-desktop-dark-season-epilogue.png",
       "viewport": {
         "width": 1440,
-        "height": 960
+        "height": 920
       },
-      "theme": "light",
-      "sha256": "db343b0a356eb21b48f8ac6548d91e2d9737dc16ffcb90053280bed747cfab50",
-      "sourceRevision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
-      "artifactDigest": "96e9bca49f40eb7c85d879aa87daf8a6e2ad1c33e55063bdd70a715616544864"
+      "theme": "dark",
+      "sha256": "b329337a4837da140991a2ff4edd1d68aecc2f51ad3069f8c26c9b432be41cc5",
+      "sourceRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+      "artifactDigest": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1"
     },
     {
       "phase": "before",
-      "page": "Dossier player updates",
-      "file": "s145-dossier-before-phone-dark-player-milestones.png",
+      "page": "Decision Archive",
+      "file": "s145-draft-receipts-before-desktop-light-decision-archive.png",
       "viewport": {
-        "width": 390,
-        "height": 844
+        "width": 1440,
+        "height": 920
       },
-      "theme": "dark",
-      "sha256": "30ae38c745ad2fe6a52c007816bd6be827151c424a9c27fc4f0685b128f50096",
-      "sourceRevision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
-      "artifactDigest": "96e9bca49f40eb7c85d879aa87daf8a6e2ad1c33e55063bdd70a715616544864"
+      "theme": "light",
+      "sha256": "8ec17213f2bbdfa1328e8f8a16a0591c459ad968e1b79d874661160c26ade640",
+      "sourceRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+      "artifactDigest": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1"
     },
     {
       "phase": "before",
-      "page": "Dossier player updates",
-      "file": "s145-dossier-before-phone-light-player-milestones.png",
+      "page": "Season Epilogue",
+      "file": "s145-draft-receipts-before-desktop-light-season-epilogue.png",
       "viewport": {
-        "width": 390,
-        "height": 844
+        "width": 1440,
+        "height": 920
       },
       "theme": "light",
-      "sha256": "61b6a73360ad39b04b78e8775ee517123bd8501ccaee38e69f13c6080b2cca32",
-      "sourceRevision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
-      "artifactDigest": "96e9bca49f40eb7c85d879aa87daf8a6e2ad1c33e55063bdd70a715616544864"
-    },
-    {
-      "phase": "after",
-      "page": "Dossier player updates",
-      "file": "s145-dossier-after-desktop-dark-player-milestones.png",
-      "viewport": {
-        "width": 1440,
-        "height": 960
-      },
-      "theme": "dark",
-      "sha256": "3521b77b7d4a99fe04a54120b8ef9aaf4dfb20adf7d494953af92336d29b6d00",
+      "sha256": "6f5e4b60a92969d6e5a0016bfb4eb37da4e894352b079a6fc7d20891ebeba9a4",
       "sourceRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
       "artifactDigest": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1"
     },
     {
-      "phase": "after",
-      "page": "Dossier awards table",
-      "file": "s145-dossier-after-desktop-dark-player-awards.png",
-      "viewport": {
-        "width": 1440,
-        "height": 960
-      },
-      "theme": "dark",
-      "sha256": "c33f3697cd50eda500d19c84558696db68750b526489419efbe8157edd99dfaf",
-      "sourceRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
-      "artifactDigest": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1"
-    },
-    {
-      "phase": "after",
-      "page": "Dossier player updates",
-      "file": "s145-dossier-after-desktop-light-player-milestones.png",
-      "viewport": {
-        "width": 1440,
-        "height": 960
-      },
-      "theme": "light",
-      "sha256": "f51d98e21714f1883ff1bba93aa3122b97d6d84226f1d47777b671dc4246693f",
-      "sourceRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
-      "artifactDigest": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1"
-    },
-    {
-      "phase": "after",
-      "page": "Dossier awards table",
-      "file": "s145-dossier-after-desktop-light-player-awards.png",
-      "viewport": {
-        "width": 1440,
-        "height": 960
-      },
-      "theme": "light",
-      "sha256": "3c86df5a58f5bd28f829d2b9ebfaf8360839c8655327cd0401bbc2a1db70c22a",
-      "sourceRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
-      "artifactDigest": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1"
-    },
-    {
-      "phase": "after",
-      "page": "Dossier player updates",
-      "file": "s145-dossier-after-phone-dark-player-milestones.png",
+      "phase": "before",
+      "page": "Decision Archive",
+      "file": "s145-draft-receipts-before-phone-dark-decision-archive.png",
       "viewport": {
         "width": 390,
         "height": 844
       },
       "theme": "dark",
-      "sha256": "8c8cf8a7a1599e62ebc9c6c3bb74f8bfe2a83fb60971ecf208906cf301a1084f",
+      "sha256": "8c4a5dcaf008b68f513556a101e2e366acec5d1e02dceb4fcdb459de0fd32351",
       "sourceRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
       "artifactDigest": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1"
     },
     {
-      "phase": "after",
-      "page": "Dossier awards table",
-      "file": "s145-dossier-after-phone-dark-player-awards.png",
+      "phase": "before",
+      "page": "Season Epilogue",
+      "file": "s145-draft-receipts-before-phone-dark-season-epilogue.png",
       "viewport": {
         "width": 390,
         "height": 844
       },
       "theme": "dark",
-      "sha256": "c7769e060d8f5e14a605d1db5cc5a64fef6a78b0b74d0f771b6354c41ed72672",
+      "sha256": "a9af883b72fd72b2c39b8561a1ebb45d81c41231ed41a3fd06bcb247704582a2",
       "sourceRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
       "artifactDigest": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1"
     },
     {
-      "phase": "after",
-      "page": "Dossier player updates",
-      "file": "s145-dossier-after-phone-light-player-milestones.png",
+      "phase": "before",
+      "page": "Decision Archive",
+      "file": "s145-draft-receipts-before-phone-light-decision-archive.png",
       "viewport": {
         "width": 390,
         "height": 844
       },
       "theme": "light",
-      "sha256": "91a0553c75b0371c2a09950c4a81f9b9a1e3e308b51d8d8668e52d4f859190be",
+      "sha256": "b8e86be35746f5da3e1dc911580d548d9ad3bb6ff3729ca849d0fce9030e52c7",
       "sourceRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
       "artifactDigest": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1"
     },
     {
-      "phase": "after",
-      "page": "Dossier awards table",
-      "file": "s145-dossier-after-phone-light-player-awards.png",
+      "phase": "before",
+      "page": "Season Epilogue",
+      "file": "s145-draft-receipts-before-phone-light-season-epilogue.png",
       "viewport": {
         "width": 390,
         "height": 844
       },
       "theme": "light",
-      "sha256": "3849a5a30ca28f43c2d01a6304b4e6b561f32ce38ea294289e7c79262138590e",
+      "sha256": "a6087c6a7f8c7f7d964a4fb42d8e3b18560d33ed8cfe7f42ad7617a5692a4169",
       "sourceRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
       "artifactDigest": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1"
+    },
+    {
+      "phase": "after",
+      "page": "Decision Archive",
+      "file": "s145-draft-receipts-after-desktop-dark-decision-archive.png",
+      "viewport": {
+        "width": 1440,
+        "height": 920
+      },
+      "theme": "dark",
+      "sha256": "a355efd327e666e22e469efeb10916ba9e7cdf28183499c941d314c5b6665678",
+      "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+      "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
+    },
+    {
+      "phase": "after",
+      "page": "Season Epilogue",
+      "file": "s145-draft-receipts-after-desktop-dark-season-epilogue.png",
+      "viewport": {
+        "width": 1440,
+        "height": 920
+      },
+      "theme": "dark",
+      "sha256": "c60cae6a2bb48c4e2d66f0875c01ad60d806efe56a3f3cb802b6be6e89c1d98c",
+      "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+      "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
+    },
+    {
+      "phase": "after",
+      "page": "Decision Archive",
+      "file": "s145-draft-receipts-after-desktop-light-decision-archive.png",
+      "viewport": {
+        "width": 1440,
+        "height": 920
+      },
+      "theme": "light",
+      "sha256": "d2906507d5a57c5e76718e4d13fa340c4d11725264e9c118a6a5c56320b7a059",
+      "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+      "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
+    },
+    {
+      "phase": "after",
+      "page": "Season Epilogue",
+      "file": "s145-draft-receipts-after-desktop-light-season-epilogue.png",
+      "viewport": {
+        "width": 1440,
+        "height": 920
+      },
+      "theme": "light",
+      "sha256": "a558f1a5cd3330383f51db73a787370597cd085ac991c584ba8deaab5bc3ec5f",
+      "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+      "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
+    },
+    {
+      "phase": "after",
+      "page": "Decision Archive",
+      "file": "s145-draft-receipts-after-phone-dark-decision-archive.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "sha256": "bd7258e987d30d61f3d1c37f628a0127d7d77e2607ee6ae1b35b3b697823f569",
+      "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+      "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
+    },
+    {
+      "phase": "after",
+      "page": "Season Epilogue",
+      "file": "s145-draft-receipts-after-phone-dark-season-epilogue.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "sha256": "9c7e2015dab828728403b32424860fc986b3d89ea0fea34674ee27c0f1626bc3",
+      "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+      "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
+    },
+    {
+      "phase": "after",
+      "page": "Decision Archive",
+      "file": "s145-draft-receipts-after-phone-light-decision-archive.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "sha256": "6d108689aa066eda00eb5ce72002c5576165479e106db31a119100a69d1eae32",
+      "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+      "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
+    },
+    {
+      "phase": "after",
+      "page": "Season Epilogue",
+      "file": "s145-draft-receipts-after-phone-light-season-epilogue.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "sha256": "f5aa5c0bee026817b3603c6baa5aa790089b47fa1da006ecba6b0cf5e9108d86",
+      "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+      "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
     }
   ],
   "inspection": {
@@ -178,11 +230,12 @@
     "reviewer": "Session 145 release reviewer",
     "blockingDefectsOpen": 0,
     "findings": [
-      "Both themes and both viewport classes show readable names in year-by-year award history.",
-      "Desktop and phone dossiers preserve the same player and recorded achievements."
+      "The original club and the club that drafted the player are readable on desktop and phone widths.",
+      "The Season Epilogue now renders this recorded trade."
     ],
     "fixesApplied": [
-      "Translated known award codes in the interface and retained the original codes for stored records."
+      "Use the save’s controlled club ID in the Season Epilogue and present the original club for traded picks.",
+      "Let a single decision fill the Season Epilogue grid."
     ]
   }
 }

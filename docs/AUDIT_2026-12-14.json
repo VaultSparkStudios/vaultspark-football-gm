@@ -873,6 +873,11 @@
           "at": "2026-12-15T12:05:55.790Z",
           "status": "blocked",
           "note": "In a Chromium lab at phone width, four matched queries per build produced identical profile payloads. Median regular-season dossier response fell from 154.5 ms to 6 ms for the active quarterback. On the 30-season save, the retired lineman’s playoff view fell from 5,986 ms to 75.5 ms, and his all-games view fell from 3,801 ms to 62 ms. The expanded journeys measured league creation, roster and portrait paint, weekly advance, returning to the career and a 30-season named checkpoint. With three trials per build per viewport, median named checkpoint loads were 16.1 and 17.3 seconds on desktop and 16.1 and 16.9 seconds at phone width. The median change within matched pairs was -562 ms on desktop and 60 ms at phone width. The variation leaves the no-regression criterion open. Existing production analytics supplied a small pre-release game-entry baseline grouped by page and device. Physical-device journey coverage and a release-specific field comparison remain open. See reports/s145-player-dossier-performance-release.json."
+        },
+        {
+          "at": "2026-12-15T14:14:46.379Z",
+          "status": "blocked",
+          "note": "On a 30-season snapshot, five matched Node runs per path preserved the full restored hash and checkpoint stamp. The median migration and session rebuild went from 4,844 to 3,443 ms. Browser named-checkpoint medians were 13.0 and 12.2 seconds on desktop and 13.5 and 12.5 seconds at phone width in three matched trials per version. The new build was faster in 6 of six browser pairs. Median within-pair changes were -783 ms and -537 ms respectively. The small browser matrix leaves broader field performance and the beta no-regression gate open. See reports/s145-named-load-and-draft-receipts-release.json."
         }
       ],
       "ladder": {
@@ -1065,6 +1070,11 @@
           "at": "2026-12-15T10:04:51.413Z",
           "status": "shipped",
           "note": "The Hall gallery and share card use the same role-specific totals. Production browser checks verified offensive-line career output, keyboard focus and Escape, pointer access, and re-opening on short screens. See reports/s145-player-story-workspaces-release.json."
+        },
+        {
+          "at": "2026-12-15T14:14:46.372Z",
+          "status": "shipped",
+          "note": "The Decision Archive and Season Epilogue show original pick clubs and linked drafting outcomes in staging and production. See reports/s145-named-load-and-draft-receipts-release.json."
         }
       ],
       "ladder": {
@@ -1425,5 +1435,5 @@
     "premiseDigest": "6d3ed853b7a764952c2e622ad1b707c969a15f1d7aff03b7c3078e9ef2b0933e",
     "implementationDirty": []
   },
-  "executionUpdatedAt": "2026-12-15T12:05:55.790Z"
+  "executionUpdatedAt": "2026-12-15T14:14:46.379Z"
 }

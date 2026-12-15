@@ -374,3 +374,7 @@ Check roster document width after asynchronous panels populate. A closed selecto
 ## 2026-12-15 — Session 145 — Faster dossiers and readable awards
 
 Baseline the app request at the boundary players use and compare the full payload hash. Pair the quick request benchmark with the larger save and interaction journeys. Preserve score 682.
+
+## 2026-12-15 — Session 145 — Saved career restore and draft receipts
+
+Profile decoding, validation and reconstruction before removing work. Pair data integrity checks with browser journeys and render actual records in both history views. Preserve score 682.

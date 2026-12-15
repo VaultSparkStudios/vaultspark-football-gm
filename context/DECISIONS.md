@@ -105,3 +105,7 @@ Use recorded season totals for career milestones and credit a club only when all
 ## 2026-12-15 — Session 145 — Faster dossiers and readable awards
 
 Share Approximate Value context within one dossier request. Keep the league-wide scoring inputs and the durable award identifiers. Build display rows only for the selected player, and localize award names in the interface.
+
+## 2026-12-15 — Session 145 — Saved career restore and draft receipts
+
+Use private decoded snapshots directly when the save store has just parsed them. Keep copy and compatibility checks for caller-owned snapshots. Resolve a trade’s original pick club independently of the club that made the recorded selection.

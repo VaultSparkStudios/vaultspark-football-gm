@@ -6,7 +6,7 @@ Session Intent: Implement the admitted 15-outcome plan, push main, and deploy th
 
 Outcome: Partial. The verified early-access release adds football backgrounds, optional offseason skill training, and a complete position-grouped depth chart. Position-specific ratings and production lead the player evaluation. Earlier verified work expanded fictional portraits and lets a GM compare players, preview a lineup change, and find its result in Club Chronicle. The authorized participant and operational beta checks are still open.
 
-Deploy: Staging and production Pages serve f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf. Artifact ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1. The Community API is on 2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9.
+Deploy: Staging and production Pages serve bdb14bd558eff817717f526fb37bd5ac4fda55c2. Artifact bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db. The Community API is on 2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9.
 
 This native implementation goal continued the admitted Session 145 audit. The association is in the local session evidence.
 
@@ -113,6 +113,16 @@ In a Chromium lab at phone width, four matched queries per build produced identi
 Staging and production serve f70f88a1. Exact CI passed 11 jobs. The Pages deployment workflow captured 339 responsive states of the exact release artifact. Both origins passed 14 provenance checks. A save from the new build reopened in the previous build, advanced a week and loaded back into the new one. The Community API reported HTTP 200 and schema 5 on 2c9f8ded.
 
 [Player dossier release evidence](../reports/s145-player-dossier-performance-release.json)
+
+## 2026-12-15 — Session 145 — Saved career restore and draft receipts
+
+The game keeps the existing validation and integrity checks when opening a stored save, backup or rewind point. It reuses the private parsed snapshot instead of copying it again. The Decision Archive and Season Epilogue show the draft round, original fictional club, and the club and player named in a recorded selection. The epilogue queries by the controlled club’s saved ID and lets a single decision fill the card width.
+
+On a 30-season snapshot, five matched Node runs per path preserved the full restored hash and checkpoint stamp. The median migration and session rebuild went from 4,844 to 3,443 ms. Browser named-checkpoint medians were 13.0 and 12.2 seconds on desktop and 13.5 and 12.5 seconds at phone width in three matched trials per version. The new build was faster in 6 of six browser pairs. Median within-pair changes were -783 ms and -537 ms respectively. The small browser matrix leaves broader field performance and the beta no-regression gate open.
+
+Staging and production serve bdb14bd5. Exact CI passed 11 jobs. The Pages workflow captured 339 responsive states of the releasable bundle. Both origins passed 14 provenance checks. The previous release reopened and advanced a new save, and the candidate restored the saved career and portrait. The Community API returned HTTP 200 and schema 5 on 2c9f8ded.
+
+[Saved career and trade record release evidence](../reports/s145-named-load-and-draft-receipts-release.json)
 
 ## Open Acceptance
 

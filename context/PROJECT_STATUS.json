@@ -4,7 +4,7 @@
   "name": "Franchise Architect: Football",
   "status": "active",
   "health": "yellow",
-  "currentFocus": "Release truth is receipt-derived: 9 production routes, origin health at f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf, required edge headers verified; evidence current through 2026-12-16T12:03:01.777Z. Launch remains HOLD; independent gates are not collapsed.",
+  "currentFocus": "Release truth is receipt-derived: 9 production routes, origin health at bdb14bd558eff817717f526fb37bd5ac4fda55c2, required edge headers verified; evidence current through 2026-12-16T14:12:53.006Z. Launch remains HOLD; independent gates are not collapsed.",
   "nextMilestone": "Prove delivered on-domain email and reply identity; record founder approval bound to the candidate; reconcile authoritative lifecycle state before any launch flip.",
   "blockers": [
     "Launch HOLD — email-delivery-unverified, founder-approval-unverified, lifecycle-authority-unverified."
@@ -22,12 +22,12 @@
     "protocol": "oidc-authorization-code-s256-pkce",
     "migrationPosture": "passport-v1-artifacts-removed; relying-party registration and end-to-end verification still required"
   },
-  "truthAuditStatus": "In a Chromium lab at phone width, four matched queries per build produced identical profile payloads. Median regular-season dossier response fell from 154.5 ms to 6 ms for the active quarterback. On the 30-season save, the retired lineman’s playoff view fell from 5,986 ms to 75.5 ms, and his all-games view fell from 3,801 ms to 62 ms. The expanded journeys measured league creation, roster and portrait paint, weekly advance, returning to the career and a 30-season named checkpoint. With three trials per build per viewport, median named checkpoint loads were 16.1 and 17.3 seconds on desktop and 16.1 and 16.9 seconds at phone width. The median change within matched pairs was -562 ms on desktop and 60 ms at phone width. The variation leaves the no-regression criterion open. Existing production analytics supplied a small pre-release game-entry baseline grouped by page and device. Physical-device journey coverage and a release-specific field comparison remain open. Public beta still needs authorized participant observations, a named support operator, mailbox delivery and reply, restricted production database role verification, and lifecycle approval. Broader accessibility and field performance remain open.",
+  "truthAuditStatus": "On a 30-season snapshot, five matched Node runs per path preserved the full restored hash and checkpoint stamp. The median migration and session rebuild went from 4,844 to 3,443 ms. Browser named-checkpoint medians were 13.0 and 12.2 seconds on desktop and 13.5 and 12.5 seconds at phone width in three matched trials per version. The new build was faster in 6 of six browser pairs. Median within-pair changes were -783 ms and -537 ms respectively. The small browser matrix leaves broader field performance and the beta no-regression gate open. Human acceptance, production role verification, support delivery and reply, and lifecycle approval remain open.",
   "truthAuditLastRun": "2026-12-15",
   "ignisScore": 41796,
   "ignisGrade": "FORGE",
   "ignisLastComputed": "2026-12-12",
-  "testSuiteStatus": "Exact CI 49520277575 passed 11 required jobs. Pages 49521260157 recorded 339 responsive checks.",
+  "testSuiteStatus": "Exact CI 49540227497 passed 11 jobs. Pages workflow 49540254373 captured 339 responsive states of the release artifact.",
   "testsPassing": null,
   "testsTotal": null,
   "session8Summary": {
@@ -194,7 +194,7 @@
   "runtimeUrl": "https://playfranchisearchitect.com/",
   "entropyScore": 0.177,
   "entropyLastComputed": "2026-12-12",
-  "lastSessionSummary": "The dossier generates season and career table rows only for the selected player and reuses the same league-wide Approximate Value context for each season. The profile presents readable award names in the awards list, season table, team splits, biography and player updates. Saved and machine-readable records retain their existing award codes. Staging and production serve f70f88a1. Exact CI passed 11 jobs. The Pages deployment workflow captured 339 responsive states of the exact release artifact. Both origins passed 14 provenance checks. A save from the new build reopened in the previous build, advanced a week and loaded back into the new one. The Community API reported HTTP 200 and schema 5 on 2c9f8ded.",
+  "lastSessionSummary": "The game keeps the existing validation and integrity checks when opening a stored save, backup or rewind point. It reuses the private parsed snapshot instead of copying it again. The Decision Archive and Season Epilogue show the draft round, original fictional club, and the club and player named in a recorded selection. The epilogue queries by the controlled club’s saved ID and lets a single decision fill the card width. Staging and production serve bdb14bd5. Exact CI passed 11 jobs. The Pages workflow captured 339 responsive states of the releasable bundle. Both origins passed 14 provenance checks. The previous release reopened and advanced a new save, and the candidate restored the saved career and portrait. The Community API returned HTTP 200 and schema 5 on 2c9f8ded.",
   "testingSurfaces": [
     {
       "type": "local",
@@ -261,16 +261,16 @@
     "schemaVersion": "1.1",
     "kind": "structured-release-evidence",
     "source": "scripts/launch-evidence-report.mjs",
-    "receiptSha256": "832f388c7d4e4268f3e82f066c30dea049af3407cd2486005c21c0762be7ab63",
-    "checkedAt": "2026-12-15T12:03:01.777Z",
+    "receiptSha256": "85df7bf79d16dec4b52459ef93dd7a6a5c2c38b37f1e7bff84586ec4860a78dc",
+    "checkedAt": "2026-12-15T14:12:53.006Z",
     "evidenceWindow": {
-      "observedAt": "2026-12-15T12:03:01.777Z",
+      "observedAt": "2026-12-15T14:12:53.006Z",
       "maxAgeMs": 86400000,
-      "expiresAt": "2026-12-16T12:03:01.777Z",
+      "expiresAt": "2026-12-16T14:12:53.006Z",
       "statusAtIssue": "current"
     },
     "runtimeUrl": "https://playfranchisearchitect.com",
-    "deployedRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+    "deployedRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
     "routes": {
       "verified": true,
       "checked": 9
@@ -291,7 +291,7 @@
     },
     "exactRevision": {
       "verified": true,
-      "expected": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf"
+      "expected": "bdb14bd558eff817717f526fb37bd5ac4fda55c2"
     },
     "independentStaging": {
       "verified": true
@@ -312,11 +312,11 @@
   },
   "stagingAuthority": {
     "schemaVersion": "1.0",
-    "receiptSha256": "f1588214f89a606b30a56ced0bc6f4ab8fcbefaa7377b7089e1b80fc645c046b",
-    "sourceRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+    "receiptSha256": "10c04580d5fbe5da78aba9dad08fbd9075df1f2227983fda2d1ce8ae31be9b46",
+    "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
     "artifactFingerprint": {
       "algorithm": "sha256",
-      "digest": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1",
+      "digest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db",
       "files": 500,
       "exclusions": [
         "_health",
@@ -324,47 +324,47 @@
         "edge-policy-receipt.json"
       ]
     },
-    "deploymentId": "38a127f4-38a8-4d45-ac78-1872c5b27789",
+    "deploymentId": "3066cb48-50f6-48a2-9956-909b333ccce2",
     "stableUrl": "https://staging.playfranchisearchitect.com",
     "domainStatus": "active",
     "provenance": {
       "status": "verified",
       "checksPassed": 14,
       "checksTotal": 14,
-      "checkedAt": "2026-12-15T10:38:00.768Z"
+      "checkedAt": "2026-12-15T12:27:58.493Z"
     },
     "rollback": {
-      "previousDeploymentId": "ac9b0978-ce91-4272-8a54-abb76bb33eed",
+      "previousDeploymentId": "edaff07b-2337-4394-8571-2a6974ad3b0e",
       "available": true
     },
     "verified": true,
-    "observedAt": "2026-12-15T10:38:00.768Z"
+    "observedAt": "2026-12-15T12:27:58.493Z"
   },
-  "lastCloseoutAt": "2026-12-15T12:03:01.087Z",
+  "lastCloseoutAt": "2026-12-15T14:12:52.450Z",
   "performanceAuthority": {
     "schemaVersion": "1.0",
-    "sourceRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
-    "artifactDigest": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1",
+    "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+    "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db",
     "origin": "https://staging.playfranchisearchitect.com",
     "route": "/",
     "verified": true,
-    "observedAt": "2026-12-15T10:41:27.318Z",
-    "receipt": "reports/s145-player-dossier-performance-release.json",
-    "receiptSha256": "78e35f4f79bd542ee2f19c59ce9f511bd47d784e0a236bb654574da1a1a9a643",
+    "observedAt": "2026-12-15T12:28:50.737Z",
+    "receipt": "reports/s145-named-load-and-draft-receipts-release.json",
+    "receiptSha256": "02800a5fb11bb82ab7e97958321d5aa13cc6b710ef1b7c526d1125fe4537eee3",
     "profiles": [
       {
         "name": "desktop",
         "runs": 4,
-        "lcpMs": 1072,
-        "inpMs": 24,
+        "lcpMs": 1120,
+        "inpMs": 32,
         "cls": 0.0121
       },
       {
         "name": "mobile",
         "runs": 4,
-        "lcpMs": 1208,
-        "inpMs": 16,
-        "cls": 0.0189
+        "lcpMs": 1180,
+        "inpMs": 32,
+        "cls": 0.0483
       }
     ],
     "note": "Twelve local named-save loads used three matched pairs per runtime. Desktop worker median load fell from 16.47 to 12.25 seconds, with a faster load in all three pairs. Phone-width in-page median load rose from 15.79 to 16.52 seconds, with a faster load in two of three pairs. The ballot and gallery data, recovery snapshot digest and stored save size matched in both profiles. Phone hardware, field timing and the broader no-regression threshold remain unverified."
@@ -372,31 +372,31 @@
   "releaseAuthority": {
     "schemaVersion": "1.0",
     "kind": "unified-release-authority",
-    "observedAt": "2026-12-15T12:05:55.587Z",
+    "observedAt": "2026-12-15T14:14:46.363Z",
     "status": "verified",
-    "sourceRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
-    "publicationRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
+    "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+    "publicationRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
     "publicationDelta": null,
     "artifactFingerprint": {
       "algorithm": "sha256",
-      "digest": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1"
+      "digest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
     },
     "identities": {
       "staging": {
-        "sourceRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
-        "artifactDigest": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1"
+        "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+        "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
       },
       "production": {
-        "sourceRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
-        "artifactDigest": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1"
+        "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+        "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
       },
       "visual": {
-        "sourceRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
-        "artifactDigest": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1"
+        "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+        "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
       },
       "performance": {
-        "sourceRevision": "f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf",
-        "artifactDigest": "ab8fe3606cba7a1a6bb61a812c77d68838f0afd677b6eea85d795097325fa0c1"
+        "sourceRevision": "bdb14bd558eff817717f526fb37bd5ac4fda55c2",
+        "artifactDigest": "bfda825b08314e5871305473d8b13a91ace9035fb15851983ddf191d96a3f2db"
       }
     },
     "checks": [
@@ -442,12 +442,12 @@
       "note": "Backend runtime is independently attested and is not collapsed into the static artifact identity."
     },
     "receipts": {
-      "stagingSha256": "80885cc6d140f4587f8f2e5a04dfcd5cfa13a8f4db510419a2087050651ec246",
-      "productionSha256": "8388fe1ef3bb516ed638b03084171c5ded329de9450ba91caceffb480a74e743",
-      "visualSha256": "232a8e0de4f02849137551e2c45a2bbb2f91ebd3e80d401adf410ebf491085da",
-      "performanceSha256": "48ed47ad4f4adfa2b704fc91238eaee58241e1fac394d4575f283bfda12d150b"
+      "stagingSha256": "d520b164193231ed96fbb7e4ac3515808d2877cccd6c11b2b06c599239eaa580",
+      "productionSha256": "4c245cff91c3d3fc2f5c1b3bcde14536d792f31be1de41405090cc93c309cadd",
+      "visualSha256": "0dd7e2da6e40045c8e00b758b850f68ceff1da8d7b07542e0a634d583440738d",
+      "performanceSha256": "bc7bed907c1142b89eefd71f1e38c9d3d32d02600767be43f050f591fe87e5c6"
     },
-    "receiptSha256": "8e27963b7e0b943e02bfe86db53c348d91d41323fa5515193df1e0c4be257a4b"
+    "receiptSha256": "2e32307953910db3f75a6286d40ca01d89584562312a73d100e044a1d6d4de36"
   },
   "launchReady": false,
   "sil": {
@@ -479,9 +479,9 @@
   "sessionState": {
     "version": 1,
     "durableSession": 145,
-    "currentFocus": "Release truth is receipt-derived: 9 production routes, origin health at f70f88a1bb2b1d506da6a34ccbeaa670fd5efdaf, required edge headers verified; evidence current through 2026-12-16T12:03:01.777Z. Launch remains HOLD; independent gates are not collapsed.",
+    "currentFocus": "Release truth is receipt-derived: 9 production routes, origin health at bdb14bd558eff817717f526fb37bd5ac4fda55c2, required edge headers verified; evidence current through 2026-12-16T14:12:53.006Z. Launch remains HOLD; independent gates are not collapsed.",
     "nextMilestone": "Prove delivered on-domain email and reply identity; record founder approval bound to the candidate; reconcile authoritative lifecycle state before any launch flip.",
-    "lastSessionSummary": "The dossier generates season and career table rows only for the selected player and reuses the same league-wide Approximate Value context for each season. The profile presents readable award names in the awards list, season table, team splits, biography and player updates. Saved and machine-readable records retain their existing award codes. Staging and production serve f70f88a1. Exact CI passed 11 jobs. The Pages deployment workflow captured 339 responsive states of the exact release artifact. Both origins passed 14 provenance checks. A save from the new build reopened in the previous build, advanced a week and loaded back into the new one. The Community API reported HTTP 200 and schema 5 on 2c9f8ded."
+    "lastSessionSummary": "The game keeps the existing validation and integrity checks when opening a stored save, backup or rewind point. It reuses the private parsed snapshot instead of copying it again. The Decision Archive and Season Epilogue show the draft round, original fictional club, and the club and player named in a recorded selection. The epilogue queries by the controlled club’s saved ID and lets a single decision fill the card width. Staging and production serve bdb14bd5. Exact CI passed 11 jobs. The Pages workflow captured 339 responsive states of the releasable bundle. Both origins passed 14 provenance checks. The previous release reopened and advanced a new save, and the candidate restored the saved career and portrait. The Community API returned HTTP 200 and schema 5 on 2c9f8ded."
   },
   "partialCloseout": {
     "session": 117,

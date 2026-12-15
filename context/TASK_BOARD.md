@@ -13,6 +13,7 @@
 - [x] Verify geography-weighted fictional birthplaces in the Personal File without changing saved identity or eligibility.
 - [x] Rehearse the exact Community API transfer limits with two local runtime pools and refresh the current staged portrait study kit.
 - [x] Compare the 30-season Hall of Fame optimization with the previous release and verify identical recovery and gallery output.
+- [x] Reuse the decoded save for named checkpoints, backups and rewind and verify a 30-season restore.
 - [ ] Establish the phone-width and field performance acceptance with repeatable session evidence.
 - [x] Ship and verify player histories, roster ratings, returning careers and position-specific Hall cards through exact release gates.
 - [x] Use readable award names in archived player updates and verify faster player dossiers on staging and production.
@@ -38,7 +39,7 @@
 ## Next
 
 - [ ] [SIL:144] Run the full built responsive aggregate before dispatch whenever game markup or styles change.
-- [ ] [SIL:144] Make the Decision Archive use the displayed fictional club identity for traded-pick receipts.
+- [x] [SIL:144] Show original and drafting clubs in traded-pick records and verify them in the Decision Archive and Season Epilogue.
 
 ## Human Action Required
 
