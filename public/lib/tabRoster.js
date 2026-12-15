@@ -87,6 +87,7 @@ export function renderRoster() {
     pos: player.pos,
     age: player.age,
     ovr: player.overall,
+    bestAt: (player.attributes?.topAbilities || []).map(({ label, value }) => `${label} ${value}`).join(" · ") || "–",
     pot: player.potential,
     dev: player.devTrait ?? "-",
     fit: player.schemeFit ?? "-",
@@ -105,8 +106,15 @@ export function renderRoster() {
   renderTable("rosterTable", rows);
 
   const table = document.getElementById("rosterTable");
+  table.classList.toggle("roster-cards", rows.length > 0);
+  const columnLabels = [...table.querySelectorAll("th")].map(cell => cell.textContent);
+  const columns = Object.keys(rows[0] || {}).filter(key => key !== "id");
   const tr = table.querySelectorAll("tr");
   for (let i = 1; i < tr.length; i += 1) {
+    [...tr[i].cells].forEach((cell, index) => {
+      cell.dataset.rosterColumn = columns[index];
+      cell.dataset.label = columnLabels[index];
+    });
     const cell = tr[i].lastElementChild;
     if (!ownClub) {
       cell.textContent = "View only";

@@ -387,8 +387,10 @@ export function applyAgingProgressionAndRetirements(league, year, rng, options =
     // S133: a body programme the GM chose lands before development, so the
     // overall it is graded on already reflects the new frame. Only players
     // with a programme are touched; no random number is drawn.
-    const bodyChange = player.bodyProgram ? applyBodyProgram(player) : null;
+    const beforeTraining = player.overall;
+    const bodyChange = player.bodyProgram ? applyBodyProgram(player, { year }) : null;
     const move = progressPlayer(player, rng, context);
+    if (bodyChange?.program === "craft") move.before = beforeTraining;
     // A heavy body loses a step before it loses strength. For a veteran heavy
     // for his position whose ratings fell this year, one point of the fall
     // moves from strength to speed: the total is unchanged, no random number is

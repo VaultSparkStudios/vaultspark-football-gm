@@ -1550,6 +1550,54 @@ body[data-theme="light"] .btn-primary:not(:disabled) {
 .depth-comparison .link-btn { color: var(--accent); white-space: normal; }
 .roster-portrait { display: inline-grid; width: 2rem; height: 2rem; margin-inline-end: .35rem; vertical-align: middle; overflow: hidden; border-radius: .4rem; background: var(--inset); }
 .roster-portrait svg { width: 100%; height: auto; align-self: start; }
+.player-rating-chart { display: grid; gap: .35rem; margin: 0; }
+.player-rating-chart > div { display: grid; grid-template-columns: minmax(8ch, 1fr) minmax(7rem, 1fr); gap: .5rem; align-items: center; }
+.player-rating-chart dd { margin: 0; display: flex; align-items: center; gap: .5rem; }
+.player-rating-chart meter { width: 100%; height: .65rem; accent-color: var(--accent); }
+.player-rating-chart meter::-webkit-meter-bar { background: var(--line); border: 0; border-radius: 1rem; }
+.player-rating-chart meter::-webkit-meter-optimum-value { background: var(--accent); border-radius: 1rem; }
+.player-rating-chart meter::-moz-meter-bar { background: var(--accent); border-radius: 1rem; }
+.player-rating-chart strong { min-width: 2ch; font-variant-numeric: tabular-nums; }
+.player-life { display: grid; gap: .65rem; padding: .85rem; border: 1px solid var(--line); border-radius: .8rem; background: var(--surface); scroll-margin-top: 1rem; }
+.player-life h3, .player-life h4, .player-life p { margin: 0; }
+.player-life h4 { margin-bottom: .35rem; }
+.player-life-school, .player-life-career dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .55rem; }
+.player-life-school article, .player-life-career dl > div, .player-life-updates li { border: 1px solid var(--line); border-radius: .55rem; padding: .6rem .7rem; background: var(--inset); }
+.player-life-career dl { margin: 0; }
+.player-life .player-life-best { margin-top: .45rem; }
+.player-life-career dd { margin: .25rem 0 0; font-weight: 700; }
+.player-life-career dt, .player-life-updates small { color: var(--muted); }
+.player-life-training .row { margin-top: .5rem; }
+.player-life-updates { display: grid; gap: .45rem; margin: 0; padding: 0; list-style: none; }
+.player-life-updates li > div, .depth-position-heading th { padding-bottom: .2rem; }
+.player-life-updates li > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem .75rem; }
+.depth-overview .depth-position-heading th { background: var(--raised); text-align: left; }
+.depth-overview .depth-position-heading button { min-height: 44px; margin-right: .65rem; }
+.depth-overview .depth-position-heading span { color: var(--muted); }
+.depth-overview .depth-abilities { min-width: 10rem; white-space: normal; }
+.depth-overview .depth-ability { display: inline-block; margin: .1rem .24rem .1rem 0; }
+@media (max-width: 720px) {
+  .roster-cards, .roster-cards tbody { display: block; width: 100%; }
+  .roster-cards tr:has(th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .roster-cards tr:has(td) { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .65rem; padding: .55rem; border-bottom: 1px solid var(--line); }
+  .roster-cards td[data-roster-column] { padding: 0; border: 0; white-space: normal; text-align: left; }
+  .roster-cards td[data-roster-column]:empty { display: none; }
+  .roster-cards td[data-roster-column="player"] { flex: 1 1 9rem; }
+  .roster-cards td[data-roster-column="bestAt"] { flex: 1 1 100%; padding: .1rem 0 .25rem; order: 1; }
+  .roster-cards td[data-roster-column]:not([data-roster-column="player"]):not([data-roster-column="pos"]):not([data-roster-column="ovr"]):not([data-roster-column="pot"]):not([data-roster-column="bestAt"]) { order: 2; font-size: .76rem; }
+  .roster-cards td[data-label]:not([data-roster-column="player"]):not([data-roster-column="pos"]):not([data-roster-column="action"])::before { content: attr(data-label) " "; font-size: .68rem; color: var(--muted); }
+  .roster-cards td[data-roster-column="action"] { flex: 1 1 100%; }
+  .roster-cards td[data-roster-column="action"] button, .roster-cards .link-btn, .depth-overview .link-btn { min-height: 44px; }
+  .depth-overview, .depth-overview tbody { display: block; width: 100%; }
+  .depth-overview thead { display: none; }
+  .depth-overview .depth-position-heading, .depth-overview .depth-position-heading th { display: block; width: 100%; }
+  .depth-overview tr[data-depth-overview-row] { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .55rem; padding: .5rem .4rem; border-bottom: 1px solid var(--line); }
+  .depth-overview tr[data-depth-overview-row] > td { border: 0; padding: 0; text-align: left; white-space: normal; }
+  .depth-overview tr[data-depth-overview-row] > .depth-player-cell { flex: 1 1 9rem; }
+  .depth-overview td[data-label]::before { content: attr(data-label) " "; font-size: .68rem; color: var(--muted); }
+  .depth-overview td[data-label="Order"]::before { content: none; }
+  .depth-overview .depth-abilities { flex: 1 1 100%; min-width: 0; }
+}
 
 .boxscore-modal-card {
   width: min(1280px, 96vw);

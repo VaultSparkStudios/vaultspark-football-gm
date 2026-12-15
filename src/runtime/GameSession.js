@@ -12,6 +12,7 @@ import { ensurePlayerVisualIdentity, validateSnapshotVisualIdentity } from "../d
 import { resolvePlayerMeasurements } from "../domain/playerMeasurements.js";
 import { buildFrameNorms, buildWorkoutNorms, frameInjuryFactor, physicalCard } from "../domain/physicalProfile.js";
 import { setPlayerBodyProgram } from "../domain/bodyProgram.js";
+import { playerLifeFor } from "../domain/playerLife.js";
 import { validatePracticeSquadAddition, selectEligiblePracticeSquad, practiceEligibilityGroup } from "../domain/practiceSquadEligibility.js";
 import { practiceSalaryForSeason } from '../data/nflPracticeSalary.js';
 import { transitionReserveList, validateReserveListState, resetReserveListsForYear, describeReserveReturn } from '../domain/reserveLists.js';
@@ -7598,6 +7599,13 @@ export class GameSession {
       transactionHistory: this.getTransactionLog({ playerId, limit: 80 })
     };
     profile.evaluation = buildPositionEvaluation({ ...profile, currentYear: this.currentYear });
+    profile.life = playerLifeFor({ player, year: this.currentYear, week: this.currentWeek, phase: this.phase,
+      timeline: normalizedSeasonType === "all" ? profile.timeline : this.getPlayerTimeline(playerId, { seasonType: "all" })?.timeline || [],
+      awards: profile.awardsHistory, transactions: profile.transactionHistory,
+      rehab: prospect ? [] : (this.league.rehabReceipts || []).filter(row => row.playerId === player.id),
+      workout: prospect ? scouting?.combine : player.scouting?.combine || player.combine,
+      ownsPlayer: !prospect && player.teamId === this.controlledTeamId, isProspect: Boolean(prospect),
+      dynamicNarratives: this.getLeagueSettings().enableNarratives !== false });
     return profile;
   }
 

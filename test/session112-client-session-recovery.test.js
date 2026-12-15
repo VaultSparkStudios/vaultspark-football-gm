@@ -88,6 +88,32 @@ async function seeded(overrides = {}) {
 const countCalls = (runtime, route) => runtime.calls.filter(call => call.route === route).length;
 const quota = () => Object.assign(new Error("Storage quota exceeded"), { name: "QuotaExceededError" });
 
+test("navigation reuses a verified current checkpoint and saves again after storage changes", async () => {
+  const { recovery, runtime, storage } = await seeded();
+  const captureCount = () => countCalls(runtime, "/api/snapshot/export");
+  const original = storage.getItem(KEY);
+  assert.equal(captureCount(), 1);
+  await recovery.flush({ reuseCurrentCheckpoint: true });
+  assert.equal(captureCount(), 1);
+  assert.equal(storage.getItem(KEY), original);
+
+  storage.setItem(KEY, `${original} `);
+  await recovery.flush({ reuseCurrentCheckpoint: true });
+  assert.equal(captureCount(), 2);
+  assert.equal(storage.getItem(KEY), original);
+  storage.setItem(PENDING, JSON.stringify({ operation: "test" }));
+  await recovery.flush({ reuseCurrentCheckpoint: true });
+  assert.equal(captureCount(), 3);
+  assert.equal(storage.getItem(PENDING), null);
+  await recovery.flush();
+  assert.equal(captureCount(), 4, "explicit recovery still writes a fresh checkpoint");
+
+  const restored = create(fakeRuntime(), storage, { requireCheckpoint: true });
+  await restored.recovery.flush({ reuseCurrentCheckpoint: true });
+  assert.equal(countCalls(restored.runtime, "/api/snapshot/export"), 1);
+  assert.deepEqual(restored.runtime.state, runtime.state);
+});
+
 test("S112 recovery preserves exact nondefault franchise and restores before first read, once per runtime", async () => {
   const { storage, runtime } = await seeded({ controlledTeamId: "MIA", rngSeed: 78129, mode: "play" });
   const expected = runtime.state;

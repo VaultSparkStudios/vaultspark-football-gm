@@ -57,6 +57,7 @@ export function playerBodyTypeLabel(player) {
 
 let portraitRenderer;
 let physiqueSectionRenderer;
+let playerLifeRenderer;
 let mountMovement;
 let playerMovementCleanup=null;
 let portraitRendererPromise;
@@ -64,7 +65,7 @@ let frameStripRenderer;
 let evaluationRenderer;
 let playerProfileRequest = 0;
 async function ensurePortraitRenderer() {
-  portraitRendererPromise ||= Promise.all([import("./playerPortrait.js"), import("./playerFrameCard.js")]).then(([portrait, frame]) => { frameStripRenderer = frame.renderFrameStrip; physiqueSectionRenderer = frame.renderPlayerPhysique; evaluationRenderer = frame.renderPlayerEvaluation; return portrait; });
+  portraitRendererPromise ||= Promise.all([import("./playerPortrait.js"), import("./playerFrameCard.js")]).then(([portrait, frame]) => { frameStripRenderer = frame.renderFrameStrip; physiqueSectionRenderer = frame.renderPlayerPhysique; evaluationRenderer = frame.renderPlayerEvaluation; playerLifeRenderer = frame.renderPlayerLife; return portrait; });
   const module = await portraitRendererPromise;
   portraitRenderer = module.buildPlayerPortraitSvg;
   mountMovement = module.mountPlayerMovement;
@@ -188,6 +189,7 @@ export function renderPlayerProfileHero(profile) {
             </div>
           </article>
         </div>
+        ${playerLifeRenderer?.(profile.life, player) || ""}
         <div class="player-note">
           Morale ${escapeHtml(player.morale || "-")} | Motivation ${escapeHtml(player.motivation || "-")} | Owner pressure ${escapeHtml(outlook.ownerPressure ?? "-")} | Legacy score ${escapeHtml(outlook.legacyScore ?? "-")}<br />
           Focus ratings: ${escapeHtml((outlook.focusRatings || []).map((rating) => toTitleCaseKey(rating)).join(", ") || "-")}

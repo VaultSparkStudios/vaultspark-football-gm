@@ -115,6 +115,7 @@ export function createClientSessionRecovery({
   let restored = false;
   let hasSession = false;
   let hasCheckpoint = false;
+  let localCheckpointIntegrity = null;
   let dirty = false;
   let interruptedJob = false;
   let jobRecords = [];
@@ -325,11 +326,12 @@ export function createClientSessionRecovery({
     while (jobSignatures.size > 30) jobSignatures.delete(jobSignatures.keys().next().value);
   }
   async function checkpoint(operation, { pendingWritten = false, referenceCandidate = null } = {}) {
+    localCheckpointIntegrity = null;
     try {
       if (!pendingWritten) markPending(operation);
       dirty = true;
       emit({ status: "pending", message: "Updating this tab's recovery checkpoint." });
-      const { verifyIntegrityStamp, safeSlotName } = await loadShared();
+      const { buildIntegrityStamp, verifyIntegrityStamp, safeSlotName } = await loadShared();
       const captured = await captureSnapshot(true);
       const inProgress = jobRecords.some(job => job.status === "queued" || job.status === "running");
       if (referenceCandidate && !inProgress && validIntegrity(referenceCandidate.sourceIntegrity)) {
@@ -355,6 +357,7 @@ export function createClientSessionRecovery({
       }
       hasCheckpoint = true;
       writeVerified(CLIENT_SESSION_PENDING_KEY, null);
+      if (!referenceUsed && !inProgress) localCheckpointIntegrity = buildIntegrityStamp(envelope);
       dirty = false;
       confirmJobs(jobRecords);
       const message = referenceUsed ? `This tab will reopen the exact saved checkpoint in "${matchingReference.slot}". Save later changes before leaving.` :
@@ -432,10 +435,20 @@ export function createClientSessionRecovery({
       return response;
     });
   }
-  function flush() {
+  function flush({ reuseCurrentCheckpoint = false } = {}) {
     return serialize(async () => {
       await ensureRestored();
       if (!hasSession) throw recoveryError("No active franchise is available to checkpoint.", "RECOVERY_NO_ACTIVE_SESSION");
+      if (reuseCurrentCheckpoint && localCheckpointIntegrity && !dirty && !status.backgroundRunning) {
+        // Navigation can reuse a portable checkpoint written by this runtime.
+        // Always read it back and keep the ordinary write path on any mismatch.
+        try {
+          const persisted = read(CLIENT_SESSION_RECOVERY_KEY);
+          const { verifyIntegrityStamp } = await loadShared();
+          if (typeof persisted === "string" && verifyIntegrityStamp(persisted, localCheckpointIntegrity)
+            && read(CLIENT_SESSION_PENDING_KEY) === null) return { ...status };
+        } catch { /* The regular checkpoint path surfaces storage failures. */ }
+      }
       await checkpoint({ method: "checkpoint-only", path: null });
       return { ...status };
     });

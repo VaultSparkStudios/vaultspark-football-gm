@@ -29,6 +29,14 @@ The existing engine, save format, fictional clubs, scouting visibility rules, lo
 | 14 | **Reduce optional outside-agent context costs** | Measure the current compact briefing on a fixed corpus, then send decision-scoped facts with optional detail. Compare bytes, tokens, decision quality and visibility before adopting the smaller format. |
 | 15 | **Extend the season after the beta loop earns it** | Prototype a Club Chronicle inside Dynasty using actual draft picks, rival turns and coaching changes. Explore a portable shared scenario catalog after proving version migration, rights and sharing controls. Defer hosted multiplayer/account work until its product need, Obelisk scope and operating cost are supported. |
 
+## Player backgrounds and the full depth chart
+
+Use the player's saved identity to generate fictional high-school and college stories. Keep the stories stable through trades and reloads. Build the league-career summary from recorded games, awards, workouts, and recovery. Let dated fictional club updates vary through the season and honor the Dynamic Narratives setting. Keep scouting estimates separate from visible ratings. One optional offseason training choice can add a point to a position skill from the player's background. It uses the existing club-controlled offseason slot and respects the potential cap.
+
+Show position strengths in the roster, and add an All Positions depth chart that retains official order and lists roster players outside the chart. Keep editing and comparison in the individual position rooms. Make key ratings scannable on the dossier and keep the complete Ratings view available. Verify shared facts, seeded story stability, rival and prospect visibility, training caps, the full roster count, and phone and desktop layouts in both themes.
+
+Reuse a checkpoint during navigation only after this runtime wrote and verified it and the stored bytes still match. Keep explicit recovery, changed storage, and save-reference fallback on the existing write path. Measure the number of encodes and actual click-to-ready time against the previous exact release.
+
 **Execution waves.** Wave A captures the existing state and starts readiness work on 1, 6 and 7. Wave B builds the position data once, then delivers 2, 4 and 5 in a single vertical slice. Start the blinded art study for 3 in Wave A, then apply its winning treatment to that slice. Work 8 throughout the slice and admit it before wider art rollout. Wave C enables 9–11 and 14 on the same decision contract, exercises the whole season and closes 12's staging checks. Waves A–C form the beta candidate. Wave D uses measured beta behavior to decide on 13 and 15 and stable admission. Start the paired baseline before production changes so both versions can be measured on the same tasks.
 
 ## Player identity and profile specification

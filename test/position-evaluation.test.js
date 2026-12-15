@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { buildPositionEvaluation } from "../src/domain/positionEvaluation.js";
-import { positionRatingKeys } from "../src/domain/ratings.js";
+import { calculatePositionOverall, positionRatingKeys } from "../src/domain/ratings.js";
+import { canUseCareerTraining, playerCareerPath, playerLifeFor } from "../src/domain/playerLife.js";
+import { applyBodyProgram, setPlayerBodyProgram } from "../src/domain/bodyProgram.js";
+import { createSession, createSessionFromSnapshot } from "../src/runtime/bootstrap.js";
+import { progressPlayer } from "../src/engine/offseasonSimulator.js";
+import { RNG } from "../src/utils/rng.js";
 
 const cases = {
   QB: [{ passing: { cmp: 14, att: 20, yards: 145, td: 2, int: 0 } }, "Completion rate"],
@@ -43,4 +48,96 @@ test("a prospect retains scouting visibility even when extra facts exist in the 
   assert.equal(result.scoutOnly, true);
   assert.deepEqual(result.ratings, []);
   assert.deepEqual(result.production, []);
+});
+
+function fictionalPlayer(pos, salt = 0) {
+  const ratings = Object.fromEntries(positionRatingKeys(pos).map(key => [key, 75]));
+  return { id: `P2026-BUF-${pos}-${salt}`, position: pos, name: "Fictional Player", teamId: "BUF", status: "active", overall: 75, potential: 90,
+    ratings, weightLbs: 250, profile: { identity: { source: "fictional-generated", birthCountry: "Canada" } } };
+}
+
+test("fictional football histories vary by seed and preserve the player's origin through a trade", () => {
+  for (const position of Object.keys(cases)) {
+    const paths = Array.from({ length: 60 }, (_, salt) => playerCareerPath(fictionalPlayer(position, salt)));
+    assert.ok(paths.every(path => positionRatingKeys(position).includes(path.ratingKey)), position);
+    assert.ok(new Set(paths.map(path => JSON.stringify(path))).size >= 50, position);
+  }
+  const player = fictionalPlayer("WR", 12);
+  const original = playerCareerPath(player);
+  const traded = { ...player, teamId: "MIA", name: "Different Name", profile: { identity: { ...player.profile.identity, birthCountry: "Japan" } } };
+  assert.deepEqual(playerCareerPath(traded), original);
+  assert.deepEqual(playerCareerPath({ ...traded, position: "DB" }), original);
+  assert.equal(playerCareerPath({ ...player, profile: { college: "Recorded school" } }), null);
+});
+
+test("profile distinguishes pre-pro fiction, public workout, actual milestones and time-eligible updates", () => {
+  const player = fictionalPlayer("QB", 30);
+  const input = { player, year: 2027, week: 1, phase: "regular-season", timeline: [
+    { year: 2026, champion: true, stats: { games: 9, gamesStarted: 6, passing: { yards: 1400 } } },
+    { year: 2027, stats: { games: 2, gamesStarted: 2, passing: { yards: 324 } } }
+  ], awards: [{ year: 2026, award: "League MVP" }], rehab: [{ year: 2026, week: 10, playerId: player.id }],
+    workout: { event: { year: 2025 }, forty: 4.65 }, ownsPlayer: true };
+  const early = playerLifeFor(input);
+  assert.deepEqual(early.career.best, { year: 2026, value: 1400, label: "passing yards" });
+  assert.equal(early.career.starts, 8);
+  assert.equal(early.career.titles, 1);
+  assert.ok(early.updates.some(row => row.kind === "Recovery" && row.source === "League record"));
+  assert.ok(early.updates.some(row => row.kind === "Workout" && /4\.65/.test(row.text)));
+  assert.ok(early.updates.every(row => row.source === "League record" || row.week <= 1));
+  assert.ok(playerLifeFor({ ...input, phase: "postseason" }).updates.every(row => row.kind !== "Offseason"));
+  const later = playerLifeFor({ ...input, week: 18 });
+  assert.deepEqual(later, playerLifeFor({ ...input, week: 18 }));
+  const quiet = playerLifeFor({ ...input, week: 18, dynamicNarratives: false });
+  assert.ok(quiet.updates.every(row => row.source === "League record"));
+  assert.equal(quiet.path.highSchool, early.path.highSchool);
+  const prospect = playerLifeFor({ ...input, isProspect: true, week: 18 });
+  assert.equal(prospect.canTrain, false);
+  assert.ok(prospect.updates.every(row => row.source === "League record"));
+});
+
+test("club skill choice survives a snapshot and applies one capped point only once", () => {
+  const session = createSession({ seed: 1452506, startYear: 2026, controlledTeamId: "BUF" });
+  const player = session.getTeamPlayersById("BUF").find(candidate => canUseCareerTraining(candidate));
+  assert.ok(player);
+  const path = playerCareerPath(player);
+  const prior = player.ratings[path.ratingKey];
+  assert.equal(session.setBodyProgram({ teamId: "BUF", playerId: player.id, program: "craft" }).ok, true);
+  assert.equal(player.ratings[path.ratingKey], prior);
+  const restored = createSessionFromSnapshot(structuredClone(session.toSnapshot()));
+  const again = restored.getPlayerById(player.id);
+  assert.equal(restored.getPlayerProfile(again.id).life.trainingQueued, true);
+  assert.deepEqual(applyBodyProgram(again, { year: 2026 }).ratingChanges, { [path.ratingKey]: 1 });
+  assert.equal(again.ratings[path.ratingKey], prior + 1);
+  assert.equal(applyBodyProgram(again, { year: 2026 }), null);
+  assert.match(restored.getPlayerProfile(again.id).life.updates.find(row => row.kind === "Development").text, /added 1 point/);
+  const { player: rival } = restored.getPlayerProfile(restored.getTeamPlayersById("MIA")[0].id);
+  assert.equal(restored.getPlayerProfile(rival.id).life.canTrain, false);
+  const traded = fictionalPlayer("RB", 4);
+  const key = playerCareerPath(traded).ratingKey;
+  assert.equal(setPlayerBodyProgram(traded, "craft").ok, true);
+  traded.teamId = "CHI";
+  assert.equal(applyBodyProgram(traded, { year: 2026 }), null);
+  assert.equal(traded.ratings[key], 75);
+  traded.ratings[key] = 99;
+  assert.equal(setPlayerBodyProgram(traded, "craft").ok, false);
+});
+
+test("annual development sees the current trained overall and never crosses potential", () => {
+  const player = fictionalPlayer("WR", 42);
+  const key = playerCareerPath(player).ratingKey;
+  const weights = positionRatingKeys("WR");
+  const fixtures = weights.flatMap(rating => Array.from({ length: 40 }, (_, i) => ({ ...player.ratings, [rating]: 55 + i })));
+  // Find a known one-point boundary before exercising the annual gain cap.
+  player.ratings = fixtures.find(ratings => calculatePositionOverall("WR", { ...ratings, [key]: ratings[key] + 1 }) > calculatePositionOverall("WR", ratings));
+  assert.ok(player.ratings);
+  player.overall = calculatePositionOverall("WR", player.ratings);
+  assert.equal(calculatePositionOverall("WR", { ...player.ratings, [key]: player.ratings[key] + 1 }), player.overall + 1);
+  player.potential = player.overall + 1;
+  player.age = 22;
+  player.developmentTrait = "Superstar";
+  assert.equal(setPlayerBodyProgram(player, "craft").ok, true);
+  assert.ok(applyBodyProgram(player));
+  assert.equal(player.overall, player.potential);
+  progressPlayer(player, new RNG(1452507), { developmentBonus: 2 });
+  assert.ok(player.overall <= player.potential);
 });

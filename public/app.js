@@ -1836,7 +1836,7 @@ function bindEvents() {
 
   document.addEventListener("click", (event) => {
     const button = event.target.closest?.(".body-program-btn");
-    if (button) runAction(() => import("./lib/playerFrameCard.js").then((m) => m.applyBodyProgramChoice(button, { api, applyDashboard, showToast })), "Setting body programme...");
+    if (button) runAction(() => import("./lib/playerFrameCard.js").then((m) => m.applyBodyProgramChoice(button, { api, applyDashboard, showToast })), "Setting offseason program...");
   });
 
   document.getElementById("rehabCommandCenter")?.addEventListener("click", (event) => {

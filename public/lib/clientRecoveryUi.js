@@ -4,10 +4,10 @@ import {
   getLocalSessionRecoveryStatus,
 } from "./api/createApiClient.js";
 
-export async function flushLocalSessionCheckpoint() {
+export async function flushLocalSessionCheckpoint(options) {
   if (getRuntimeMode() !== "client") return;
   const runtime = await getLocalRuntime();
-  await runtime.flush?.();
+  await runtime.flush?.(options);
 }
 
 async function restorePreviousLocalCheckpoint() {

@@ -95,6 +95,8 @@ export function updateDepthShare(position, playerId, rawValue) {
 }
 
 const DEPTH_CATEGORY_COLUMNS = [["athleticism", "ATH", "Athleticism"], ["technique", "TEC", "Technique"], ["footballIq", "IQ", "Football IQ"], ["instincts", "INS", "Instincts"]];
+const POSITION_NAMES = Object.freeze({ QB: "Quarterbacks", RB: "Running backs", WR: "Wide receivers", TE: "Tight ends",
+  OL: "Offensive line", DL: "Defensive line", LB: "Linebackers", DB: "Defensive backs", K: "Kickers", P: "Punters" });
 
 function depthRatingTier(value) {
   return value >= 85 ? "elite" : value >= 75 ? "good" : value >= 65 ? "fair" : "low";
@@ -114,6 +116,7 @@ function depthStatus(player, row) {
   if (designation.pup) return { out: true, text: "PUP list" };
   if (designation.nfi) return { out: true, text: "NFI list" };
   if (designation.gameDayInactive) return { out: true, text: "Inactive" };
+  if (player?.rosterSlot === "reserve") return { out: true, text: "Reserve" };
   if (player?.rosterSlot === "practice") return { out: true, text: "Practice squad" };
   if (row?.available === false) return { out: true, text: "Out" };
   return injury?.state === "questionable" ? { out: false, text: "Questionable" } : { out: false, text: "Ready" };
@@ -128,6 +131,43 @@ function depthPlayerMeta(player) {
     player.heightInches ? formatHeight(player.heightInches) : "",
     player.weightLbs ? `${player.weightLbs} lb` : ""
   ].filter(Boolean).join(" · ");
+}
+
+function depthAbilities(rows = []) {
+  return rows.map(({ label, value }) => `<span class="depth-ability">${escapeHtml(label)} <b>${escapeHtml(value)}</b></span>`).join("") || "–";
+}
+
+function renderAllDepthPositions(table) {
+  table.classList.remove("depth-board");
+  table.classList.add("depth-overview");
+  bindDepthBoard(table);
+  for (const id of ["depthBestLineupBtn", "saveDepthBtn", "depthUndoBtn", "depthCompare", "depthSuggestion"]) document.getElementById(id).hidden = true;
+  const roster = new Map(state.depthRoster.map(player => [player.id, player]));
+  const groups = Object.entries(POSITION_NAMES).map(([position, name]) => {
+    const ordered = state.depthChart?.[position] || [];
+    const ranks = new Map(ordered.map((id, index) => [id, index + 1]));
+    const shares = new Map((state.depthSnapShare?.[position] || []).map(row => [row.playerId, row]));
+    const ids = new Set(ordered);
+    for (const player of roster.values()) if (player.pos === position) ids.add(player.id);
+    const players = [...ids].map(id => roster.get(id)).filter(Boolean);
+    const rows = players.map(player => {
+      const share = shares.get(player.id);
+      const status = depthStatus(player, share);
+      const rank = ranks.get(player.id);
+      const role = rank ? `${rank}${share?.role ? ` · ${share.role}` : ""}` : "Outside chart";
+      return `<tr data-depth-overview-row="${escapeHtml(player.id)}" class="${status.out ? "depth-row--out" : ""}">
+        <td data-label="Order">${escapeHtml(role)}</td><td class="depth-player-cell"><button class="link-btn" data-player-id="${escapeHtml(player.id)}">${escapeHtml(player.name)}</button></td>
+        ${depthRatingCell(player.overall, "OVR")}${depthRatingCell(player.potential, "POT")}
+        <td class="depth-abilities" data-label="Best at">${depthAbilities(player.attributes?.topAbilities)}</td>
+        <td data-label="Status">${escapeHtml(status.text)}</td></tr>`;
+    }).join("");
+    return `<tbody data-depth-position="${position}"><tr class="depth-position-heading"><th scope="rowgroup" colspan="6"><button type="button" data-depth-open-position="${position}" aria-label="Open ${name.toLowerCase()} position room">${name}</button><span>${players.length} player${players.length === 1 ? "" : "s"}</span></th></tr>${rows || '<tr><td colspan="6">No players listed</td></tr>'}</tbody>`;
+  });
+  table.innerHTML = `<thead><tr>${["Order", "Player", "OVR", "POT", "Best at", "Status"].map(label => `<th scope="col">${label}</th>`).join("")}</tr></thead>${groups.join("")}`;
+  document.getElementById("depthRoomSummary").textContent = `${roster.size} players across all positions. Select a position name to open its room.`;
+  document.getElementById("depthStatusText").textContent = "Full roster depth chart";
+  observeBackgroundTask(() => import("./rosterPortraits.js").then(({ mountRosterPortraits }) => mountRosterPortraits(table, state.depthRoster)),
+    { surface: "ui-island", operation: "depth:player-portraits" });
 }
 
 let lineupBrief = null;
@@ -187,6 +227,10 @@ function renderDepthComparison() {
 
 export function renderDepthBoard() {
   const position = document.getElementById("depthPositionSelect")?.value;
+  const table = document.getElementById("depthTable");
+  if (!table) return;
+  if (position === "ALL") return renderAllDepthPositions(table);
+  table.classList.remove("depth-overview");
   const exclusiveRole = ["QB", "K", "P"].includes(position);
   const ids = state.depthOrder?.length ? state.depthOrder : state.depthChart?.[position] || [];
   const shareRows = state.depthSnapShare?.[position] || [];
@@ -195,8 +239,6 @@ export function renderDepthBoard() {
   const defaults = depthDefaultShares(position);
   const manualShares = depthManualShareMap(position);
   const resolvedShares = resolveDepthShareValues(ids, defaults, manualShares);
-  const table = document.getElementById("depthTable");
-  if (!table) return;
   const canEdit = canEditDepthChart();
   for (const id of ["depthBestLineupBtn", "saveDepthBtn"]) document.getElementById(id).hidden = !canEdit;
   if (!canEdit || !ids.length) document.getElementById("depthUndoBtn").hidden = true;
@@ -247,7 +289,7 @@ export function renderDepthBoard() {
   ${depthRatingCell(player?.overall, "OVR")}
   ${depthRatingCell(player?.potential ?? shareRow?.potential, "POT")}
   ${DEPTH_CATEGORY_COLUMNS.map(([key, short]) => depthRatingCell(categories[key], short)).join("")}
-  <td class="depth-abilities" data-label="Best at">${abilities.map((ability) => `<span class="depth-ability" title="${escapeHtml(ability.label)} ${ability.value}">${escapeHtml(ability.label)} <b>${ability.value}</b></span>`).join("") || "–"}</td>
+  <td class="depth-abilities" data-label="Best at">${depthAbilities(abilities)}</td>
   <td data-label="Status"><span class="depth-status ${status.out ? "depth-status--out" : status.text === "Questionable" ? "depth-status--questionable" : ""}">${escapeHtml(status.text)}</span></td>
   <td data-label="Contract">${contract?.yearsRemaining ? `${contract.yearsRemaining} yr · ${escapeHtml(fmtMoney(contract.capHit || contract.salary || 0))}` : "–"}</td>
   <td data-label="Snap share">
@@ -288,7 +330,7 @@ function selectionKey({ teamId, position }) {
 
 function canEditDepthChart() {
   const selection = depthSelection();
-  return selection.teamId === state.dashboard?.controlledTeamId && selectionKey(selection) === state.depthLoadedKey;
+  return selection.position !== "ALL" && selection.teamId === state.dashboard?.controlledTeamId && selectionKey(selection) === state.depthLoadedKey;
 }
 
 function setDepthStatus(text) {
@@ -491,6 +533,14 @@ function bindDepthBoard(table) {
     onStep: stepDepthPlayer
   });
   table.addEventListener("click", (event) => {
+    const position = event.target.closest("button[data-depth-open-position]");
+    if (position) {
+      const select = document.getElementById("depthPositionSelect");
+      select.value = position.dataset.depthOpenPosition;
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+      select.focus();
+      return;
+    }
     const move = event.target.closest("button[data-depth-move]");
     if (move) {
       stepDepthPlayer(move.dataset.depthPlayerId, move.dataset.depthMove === "up" ? -1 : 1);

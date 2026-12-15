@@ -1,6 +1,67 @@
 import { expect, test } from "@playwright/test";
 import { createPlayScenario } from "./helpers/weekly-scenarios.js";
 
+test("the full depth chart includes every roster player and opens a trainable background", async ({ page }) => {
+  await createPlayScenario(page);
+  for (const id of ["#firstDebriefDecline", "#tutSkipBtn"]) {
+    const overlay = page.locator(id);
+    if (await overlay.isVisible()) await overlay.click();
+  }
+  const get = async path => {
+    const response = await page.request.get(path);
+    expect(response.ok()).toBe(true);
+    return response.json();
+  };
+  const roster = (await get("/api/roster?team=BUF")).roster;
+  const { depthChart } = await get("/api/depth-chart?team=BUF");
+  const candidates = roster.filter(row => row.potential > row.overall && row.rosterSlot === "active").slice(0, 5);
+  let chosen;
+  for (const player of candidates) {
+    const profile = (await get(`/api/player?playerId=${encodeURIComponent(player.id)}`)).profile;
+    if (profile.life.canTrain) { chosen = profile; break; }
+  }
+  expect(chosen).toBeTruthy();
+  const id = chosen.player.id;
+  const key = chosen.life.path.ratingKey;
+
+  await page.getByTestId("tab-roster").click();
+  await expect(page.locator("#rosterTable").getByRole("columnheader", { name: "Best At" })).toBeVisible();
+  await page.locator('#rosterTab [data-team-mode="depthTab"]').click();
+  await page.locator("#depthPositionSelect").selectOption("ALL");
+  const table = page.getByTestId("depth-table");
+  await expect(table.locator("[data-depth-position]")).toHaveCount(10);
+  const ids = await table.locator("[data-depth-overview-row]").evaluateAll(rows => rows.map(row => row.dataset.depthOverviewRow));
+  expect(ids.sort()).toEqual(roster.map(player => player.id).sort());
+  await expect(page.getByTestId("save-depth-btn")).toBeHidden();
+  const rank = depthChart[chosen.player.position].indexOf(id) + 1;
+  await expect(table.locator(`[data-depth-overview-row="${id}"] [data-label="Order"]`)).toContainText(String(rank));
+  await table.locator(`button[data-player-id="${id}"]`).click();
+  const dialog = page.getByTestId("player-modal");
+  await expect(dialog.locator("#playerEvaluation meter").first()).toBeVisible();
+  await dialog.getByRole("button", { name: "Background", exact: true }).click();
+  const background = dialog.locator("#playerBackground");
+  await expect(background).toContainText(chosen.life.path.highSchool);
+  await expect(background).toContainText(chosen.life.path.college);
+  const training = background.getByRole("button", { name: `Train ${chosen.life.path.ratingLabel.toLowerCase()}`, exact: true });
+  await training.click();
+  await expect(training).toHaveAttribute("aria-pressed", "true");
+  const queued = (await get(`/api/player?playerId=${encodeURIComponent(id)}`)).profile;
+  expect(queued.life.trainingQueued).toBe(true);
+  expect(queued.player.ratings[key]).toBe(chosen.player.ratings[key]);
+  await dialog.getByTestId("close-player-modal-btn").click();
+
+  await table.locator(`[data-depth-open-position="${chosen.player.position}"]`).click();
+  await expect(page.locator("#depthPositionSelect")).toHaveValue(chosen.player.position);
+  await expect(table.locator("[data-depth-row]").first()).toBeVisible();
+  await expect(page.getByTestId("save-depth-btn")).toBeVisible();
+  await page.locator("#depthPositionSelect").selectOption("ALL");
+  await page.locator("#depthTeamSelect").selectOption("MIA");
+  const rival = (await get("/api/roster?team=MIA")).roster;
+  await expect(table.locator(`[data-depth-overview-row="${rival[0].id}"]`)).toBeVisible();
+  await expect(table.locator("[data-depth-overview-row]")).toHaveCount(rival.length);
+  await expect(page.getByTestId("save-depth-btn")).toBeHidden();
+});
+
 test("cached roster still gets portraits when the table is hidden as the module finishes loading", async ({ page }) => {
   let releasePortraits;
   const heldPortraits = new Promise(resolve => { releasePortraits = resolve; });

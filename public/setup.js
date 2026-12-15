@@ -46,7 +46,7 @@ async function enterGame(load = null) {
   try {
     if (load) await load();
     pendingNavigation = true;
-    await flushLocalSessionCheckpoint();
+    await flushLocalSessionCheckpoint({ reuseCurrentCheckpoint: true });
     window.location.href = pageUrl(getRuntimeMode() === "client" ? "game.html?resume=tab" : "game.html");
   } catch (error) {
     navigationInFlight = false;
