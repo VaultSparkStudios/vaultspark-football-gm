@@ -38,6 +38,10 @@ test("the full depth chart includes every roster player and opens a trainable ba
   await table.locator(`button[data-player-id="${id}"]`).click();
   const dialog = page.getByTestId("player-modal");
   await expect(dialog.locator("#playerEvaluation meter").first()).toBeVisible();
+  expect(chosen.life.birthplace.city).toBeTruthy();
+  const birth = dialog.getByText(`Born in ${chosen.life.birthplace.label}`, { exact: true });
+  await birth.scrollIntoViewIfNeeded();
+  await expect(birth).toBeVisible();
   await dialog.getByRole("button", { name: "Background", exact: true }).click();
   const background = dialog.locator("#playerBackground");
   await expect(background).toContainText(chosen.life.path.highSchool);

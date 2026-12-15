@@ -8,6 +8,7 @@ import { restoreNumericCoverage, numericCoverageCheckpoint, summarizeNumericCove
 import { challengeGameplaySettingsChanged, invalidateChallengeSetup } from "./challengeSetupProvenance.js";
 import { recordDevelopmentInjury } from "../domain/livingPotential.js";
 import { playerAppearance, playerFrame } from "../domain/playerIdentity.js";
+import { fictionalPlayerBirthplace } from "../domain/playerBirthplace.js";
 import { ensurePlayerVisualIdentity, validateSnapshotVisualIdentity } from "../domain/playerVisualIdentity.js";
 import { resolvePlayerMeasurements } from "../domain/playerMeasurements.js";
 import { buildFrameNorms, buildWorkoutNorms, frameInjuryFactor, physicalCard } from "../domain/physicalProfile.js";
@@ -7606,6 +7607,7 @@ export class GameSession {
       workout: prospect ? scouting?.combine : player.scouting?.combine || player.combine,
       ownsPlayer: !prospect && player.teamId === this.controlledTeamId, isProspect: Boolean(prospect),
       dynamicNarratives: this.getLeagueSettings().enableNarratives !== false });
+    profile.life.birthplace = fictionalPlayerBirthplace(player);
     return profile;
   }
 

@@ -118,8 +118,9 @@ export function renderPlayerProfileHero(profile) {
     : "No active long-term deal";
   const narrative = buildPlayerProfileNarrative(profile);
   const identity = player.profile?.identity;
+  const birthplace = profile.life?.birthplace?.label || identity?.birthCountry;
   const identityFacts = identity ? [
-    identity.birthCountry ? `Born in ${identity.birthCountry}` : null,
+    birthplace ? `Born in ${birthplace}` : null,
     identity.footballUpbringing ? `Football upbringing: ${identity.footballUpbringing}` : null,
     identity.heritage?.length ? `Family heritage: ${identity.heritage.join(" · ")}` : "Family heritage not disclosed"
   ].filter(Boolean) : [];

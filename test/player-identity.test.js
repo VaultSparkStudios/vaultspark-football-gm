@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createPlayerIdentity, generateContextualPlayerName, NAMING_MODEL_VERSION, fictionalFamilyHeritage, playerAppearance, playerFrame, HAIRSTYLES, HAIR_COLORS, EYE_COLORS } from "../src/domain/playerIdentity.js";
 import { PLAYER_DEMOGRAPHIC_BASELINE } from "../src/data/playerDemographicBaseline.js";
+import { OTHER_BIRTHPLACE_LOCALITIES, PLAYER_BIRTHPLACE_BASELINE, US_BIRTHPLACE_LOCALITIES } from "../src/data/playerBirthplaceBaseline.js";
+import { fictionalPlayerBirthplace } from "../src/domain/playerBirthplace.js";
 import { buildCountryIdentityDistribution } from "../src/domain/playerDemographicModel.js";
 import { createSyntheticPlayer } from "../src/domain/playerFactory.js";
 import { calculatePositionOverall } from "../src/domain/ratings.js";
@@ -34,6 +36,49 @@ test("large fictional sample follows dated league demographics with country-awar
   assert.ok(new Set(rows.filter(row => row.surveyCategory === "Black").flatMap(row => row.heritage)).size >= 5);
   assert.ok(rows.some(row => row.birthCountry === "United States" && row.surveyCategory === "Asian"));
   assert.ok(rows.some(row => row.birthCountry === "Canada" && row.surveyCategory === "Black"));
+});
+
+test("fictional birthplaces follow aggregate city and state counts with geography for every supported country", () => {
+  const identity = { source: "fictional-generated", birthCountry: "United States" };
+  const counts = new Map();
+  const distinct = new Set();
+  const sample = 18000;
+  for (let index = 0; index < sample; index++) {
+    const place = fictionalPlayerBirthplace({ id: `birthplace:${index}`, profile: { identity } });
+    counts.set(place.region, (counts.get(place.region) || 0) + 1);
+    distinct.add(place.label);
+  }
+  for (const [region, localities] of US_BIRTHPLACE_LOCALITIES) {
+    const observed = counts.get(region) || 0;
+    const total = localities.reduce((count, [, n]) => count + n, 0);
+    const expected = sample * total / PLAYER_BIRTHPLACE_BASELINE.modeledUsLocalities;
+    assert.ok(Math.abs(observed - expected) < 6 * Math.sqrt(expected) + 3, `${region}: ${observed} vs ${expected}`);
+    assert.ok(localities.every(([locality]) => !locality.endsWith(`, ${region}`)));
+  }
+  assert.ok(distinct.size > 1600);
+  const provinceLabels = new Set(["Ontario", "Abia State", "Anambra State", "Delta State"]);
+  assert.ok(OTHER_BIRTHPLACE_LOCALITIES.every(([, observed]) => observed.every(([city]) => !provinceLabels.has(city))));
+  for (const country of Object.keys(PLAYER_DEMOGRAPHIC_BASELINE.internationalCountries)) {
+    const place = fictionalPlayerBirthplace({ id: "Player", profile: { identity: { ...identity, birthCountry: country } } });
+    const expectedSource = PLAYER_BIRTHPLACE_BASELINE.geographicFallbacks.includes(country) ? "geographic-fallback" : "roster-cohort";
+    assert.equal(place.source, expectedSource, country);
+    assert.equal(place.country, country);
+    assert.ok(place.city && place.label.includes(country), country);
+  }
+  assert.equal(fictionalPlayerBirthplace({ id: "Imported", profile: { identity: { ...identity, source: "imported" } } }), null);
+});
+
+test("a legacy career derives the same birthplace after a trade, rename, and save round trip", () => {
+  const session = createSession({ seed: 1452026, startYear: 2026, controlledTeamId: "BUF" });
+  const player = session.getTeamPlayersById("BUF")[0];
+  const source = session.getPlayerProfile(player.id).life.birthplace;
+  assert.equal(source.version, PLAYER_BIRTHPLACE_BASELINE.version);
+  assert.equal(Object.hasOwn(player.profile.identity, "birthplace"), false);
+  player.name = "Changed Name";
+  player.teamId = "MIA";
+  const restored = createSessionFromSnapshot(structuredClone(session.toSnapshot()));
+  assert.deepEqual(restored.getPlayerProfile(player.id).life.birthplace, source);
+  assert.equal(Object.hasOwn(restored.getPlayerById(player.id).profile.identity, "birthplace"), false);
 });
 
 test("joint country model preserves both declared margins and overlapping family support", () => {
