@@ -1,0 +1,942 @@
+{
+  "verifiedAt": "2026-12-15T02:13:56.076Z",
+  "revision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
+  "artifact": "347680e7822d84849de72fe7bbbd378d6d900bec2278f3715a797f6e4b6e59de",
+  "runs": {
+    "Deploy Pages": {
+      "conclusion": "success",
+      "databaseId": 49431757971,
+      "event": "workflow_dispatch",
+      "headSha": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
+      "name": "Deploy Pages",
+      "status": "completed",
+      "url": "https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/49431757971"
+    },
+    "Deploy Backend Runtime": {
+      "conclusion": "success",
+      "databaseId": 49277127118,
+      "event": "workflow_dispatch",
+      "headSha": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+      "name": "Deploy Backend Runtime",
+      "status": "completed",
+      "url": "https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/49277127118"
+    }
+  },
+  "origins": [
+    {
+      "label": "staging",
+      "deploymentId": "d3ebd0ce-75cc-4604-8073-01d4f6a8e0ef",
+      "revision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
+      "artifact": "347680e7822d84849de72fe7bbbd378d6d900bec2278f3715a797f6e4b6e59de",
+      "provenance": {
+        "status": "verified",
+        "checksPassed": 14,
+        "checksTotal": 14
+      }
+    },
+    {
+      "label": "production",
+      "deploymentId": "08eee63f-5bfa-401a-b6d6-efaf98030a4a",
+      "revision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
+      "artifact": "347680e7822d84849de72fe7bbbd378d6d900bec2278f3715a797f6e4b6e59de",
+      "provenance": {
+        "status": "verified",
+        "checksPassed": 14,
+        "checksTotal": 14
+      }
+    }
+  ],
+  "ci": {
+    "runId": 49431348044,
+    "attempt": 1,
+    "requiredJobs": 11
+  },
+  "backend": {
+    "status": 200,
+    "sourceRevision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+    "ready": true,
+    "schemaVersion": 5
+  },
+  "responsive": {
+    "runId": 49431757971,
+    "sourceRevision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
+    "jobId": 152202599006,
+    "captures": 339,
+    "profiles": 3,
+    "complete": true,
+    "archive": {
+      "id": 16834983866,
+      "digest": "sha256:b9492bfb17ec4a7d091761d18cad1bf010c174b6dea40f81141ae0163596b5e4",
+      "bytes": 101694120,
+      "name": "responsive-evidence-49431757971-1-aggregate"
+    }
+  },
+  "rollback": {
+    "sameBrowser": true,
+    "checkpointCreatedOnCandidate": true,
+    "namedCheckpointOpenedAfterRollback": true,
+    "advancedAndResavedOnPriorRelease": true,
+    "newBuildRestoredPriorReleaseSave": true,
+    "portraitRestoredAfterUpgrade": true,
+    "providerRollbackPerformed": false,
+    "releases": [
+      {
+        "revision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
+        "artifact": "347680e7822d84849de72fe7bbbd378d6d900bec2278f3715a797f6e4b6e59de",
+        "cache": "vsfgm-precache-cd491455eda5"
+      },
+      {
+        "revision": "f0303fd7dd586e7e7acf87742b4a6bfd6a7df0f3",
+        "artifact": "9ae960194b6c32d4cb8650ac13f23543a18aab92c798a42b241f95050a5d8d29",
+        "cache": "vsfgm-precache-d2fc2a077946"
+      },
+      {
+        "revision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
+        "artifact": "347680e7822d84849de72fe7bbbd378d6d900bec2278f3715a797f6e4b6e59de",
+        "cache": "vsfgm-precache-cd491455eda5"
+      }
+    ]
+  },
+  "validation": {
+    "focusedUnitTests": 73,
+    "focusedBrowserTests": 4
+  },
+  "changes": {
+    "playerBackgrounds": true,
+    "rosterCount": 69,
+    "positionGroups": 10,
+    "ratingMeters": 5,
+    "optionalOffseasonSkillPoints": 1
+  },
+  "hostedPerformance": {
+    "status": "verified",
+    "sourceRevision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
+    "profiles": [
+      {
+        "name": "desktop",
+        "runs": 7,
+        "lcpMs": 456,
+        "inpMs": 24,
+        "cls": 0.0122
+      },
+      {
+        "name": "mobile",
+        "runs": 7,
+        "lcpMs": 416,
+        "inpMs": 24,
+        "cls": 0.0483
+      }
+    ],
+    "receiptSha256": "4fece90ca4fa9fdb3c500db86297caa9575ba2f6e42e240556ec94ffe3415dcc"
+  },
+  "startup": [
+    {
+      "label": "A",
+      "revision": "f0303fd7dd586e7e7acf87742b4a6bfd6a7df0f3",
+      "runs": 12,
+      "encodeCounts": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "clickToReadyMedianMs": 2809,
+      "timingsMs": [
+        2689,
+        2796,
+        2769,
+        2822,
+        2758,
+        2532,
+        2751,
+        3391,
+        2890,
+        3108,
+        2980,
+        3259
+      ]
+    },
+    {
+      "label": "B",
+      "revision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
+      "runs": 12,
+      "encodeCounts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "clickToReadyMedianMs": 2531,
+      "timingsMs": [
+        2550,
+        2963,
+        2359,
+        2150,
+        2512,
+        2217,
+        2669,
+        2445,
+        2346,
+        2900,
+        2783,
+        2677
+      ]
+    },
+    {
+      "label": "A-control",
+      "revision": "f0303fd7dd586e7e7acf87742b4a6bfd6a7df0f3",
+      "runs": 12,
+      "encodeCounts": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "clickToReadyMedianMs": 2923.5,
+      "timingsMs": [
+        2832,
+        2931,
+        2938,
+        2441,
+        2863,
+        2564,
+        3138,
+        3339,
+        2765,
+        2916,
+        3084,
+        3288
+      ]
+    }
+  ],
+  "cohort": [
+    {
+      "seed": 1452026,
+      "players": 2208,
+      "distinctCombinations": 2208,
+      "distinctHighSchools": 866,
+      "distinctRoleAndRouteCombinations": 971
+    },
+    {
+      "seed": 1452506,
+      "players": 2208,
+      "distinctCombinations": 2208,
+      "distinctHighSchools": 855,
+      "distinctRoleAndRouteCombinations": 976
+    },
+    {
+      "seed": 1452507,
+      "players": 2208,
+      "distinctCombinations": 2208,
+      "distinctHighSchools": 871,
+      "distinctRoleAndRouteCombinations": 965
+    }
+  ],
+  "visualCaptures": {
+    "before": [
+      {
+        "page": "Roster and position strengths",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 950
+        },
+        "sha256": "5458f94a9ecb9b84545ee8f471a39ccb5f49f85288d7455224cad0824d1790e5"
+      },
+      {
+        "page": "Roster and position strengths",
+        "theme": "light",
+        "viewport": {
+          "width": 1440,
+          "height": 950
+        },
+        "sha256": "c0a555aa3623d687be7e5089c365d6ca759901faad5bc649744d244ec4a447ea"
+      },
+      {
+        "page": "Depth chart groups",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 950
+        },
+        "sha256": "33cc9b75c03d313a2354c3db90a4d68616d9a67a5d8a0e3d42cfe2553168dc42"
+      },
+      {
+        "page": "Depth chart groups",
+        "theme": "light",
+        "viewport": {
+          "width": 1440,
+          "height": 950
+        },
+        "sha256": "5abc7b2f49451818ed965e7ecb19cd6e56056f9c64efb30990c2c4e85378e71c"
+      },
+      {
+        "page": "Player position ratings",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 950
+        },
+        "sha256": "89a1d21151d4528d133557f7942380e07aef7a096ffabe6739234a14b2d95bb0"
+      },
+      {
+        "page": "Player position ratings",
+        "theme": "light",
+        "viewport": {
+          "width": 1440,
+          "height": 950
+        },
+        "sha256": "0b323146d1a3a23deb032918f4760561878d245e07b955671f66ae342e746c43"
+      },
+      {
+        "page": "Player football background",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 950
+        },
+        "sha256": "46cdf1ed3677c58e15d51d79cce50c4514da8ef7f7284355280e7a3a97d57bde"
+      },
+      {
+        "page": "Player football background",
+        "theme": "light",
+        "viewport": {
+          "width": 1440,
+          "height": 950
+        },
+        "sha256": "f69b4f77cc6fb0d320c716f9ee75b311affad15ac54ca308e888f82d91a43060"
+      },
+      {
+        "page": "Roster and position strengths",
+        "theme": "dark",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "sha256": "5beded273a4cfac4539543972c2fdd402191874ef16195d82953d49a523393ae"
+      },
+      {
+        "page": "Roster and position strengths",
+        "theme": "light",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "sha256": "8469807adeae5be3cc755d679a2b2a88f92f23000ebb05b1f13354b1a99fe974"
+      },
+      {
+        "page": "Depth chart groups",
+        "theme": "dark",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "sha256": "ada2a92ec5e778f5ecc4ed20501b7180fdb1707c119d1fa58e5587763d9c536e"
+      },
+      {
+        "page": "Depth chart groups",
+        "theme": "light",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "sha256": "98972733a86c36a3e0295b12f9f9b7c60b740a23a6b9f642a5c88981de17b668"
+      },
+      {
+        "page": "Player position ratings",
+        "theme": "dark",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "sha256": "c6d18ad2f47d2d142e614f9a20f2c3fbd16937c4ce898f6ad4c885f721965fab"
+      },
+      {
+        "page": "Player position ratings",
+        "theme": "light",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "sha256": "2e0e371c953185d77676ab25fe07dfc2f7a9c08b950cf57a7783a6f90ae6cbc5"
+      },
+      {
+        "page": "Player football background",
+        "theme": "dark",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "sha256": "0f142e2e29f48901cc81e09df1fbf06d83499db922567ae0fefac5530697bdef"
+      },
+      {
+        "page": "Player football background",
+        "theme": "light",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "sha256": "72c548ef5713a2321eab2779415a4b471ceae6bd9a870a0771f35eeb5eeeb1f1"
+      }
+    ],
+    "staging": [
+      {
+        "page": "Roster and position strengths",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 950
+        },
+        "sha256": "59c3803750d68b381feda6e5c76ceb02abdd71ffdeba67b42086f4657c6227ec"
+      },
+      {
+        "page": "Roster and position strengths",
+        "theme": "light",
+        "viewport": {
+          "width": 1440,
+          "height": 950
+        },
+        "sha256": "2643c1dded6fdf605b72d5663441b2fd6f13f1fde22cb38cef328d3c51ae8667"
+      },
+      {
+        "page": "Depth chart groups",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 950
+        },
+        "sha256": "9cd538fc8fc40124cb84e3d0617709abb6b5515a6dca59825ee036af932a6f34"
+      },
+      {
+        "page": "Depth chart groups",
+        "theme": "light",
+        "viewport": {
+          "width": 1440,
+          "height": 950
+        },
+        "sha256": "accac7a2c15207423a2df0064aa3c1d88c2184a04aa135295a81f3f1499320f3"
+      },
+      {
+        "page": "Player position ratings",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 950
+        },
+        "sha256": "eb25b6bcfc2bf47d2da25a2a74d3499f01b353f5af23153a080fad761ec20729"
+      },
+      {
+        "page": "Player position ratings",
+        "theme": "light",
+        "viewport": {
+          "width": 1440,
+          "height": 950
+        },
+        "sha256": "32450f6856d337ab1468a30dda12c867fbb50fc5f172f105805a38439399e697"
+      },
+      {
+        "page": "Player football background",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 950
+        },
+        "sha256": "6d996dda5fd062cb7fdd0d607b0c3259bcd9b81166fd30f10e9d059f91dda3ed"
+      },
+      {
+        "page": "Player football background",
+        "theme": "light",
+        "viewport": {
+          "width": 1440,
+          "height": 950
+        },
+        "sha256": "8906cd22583d476dd6458975b223d968cdd34f3bf72b0b2a960afb26cc677a15"
+      },
+      {
+        "page": "Roster and position strengths",
+        "theme": "dark",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "sha256": "787c33195629d10085061282d19fb911cc73409ba8a2acadcdfa6adba7d8ae92"
+      },
+      {
+        "page": "Roster and position strengths",
+        "theme": "light",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "sha256": "72c70b67f1059632cf3e99beb81cf57b9dc00989cbb5dc24ea6f4f5fc8cdbdc7"
+      },
+      {
+        "page": "Depth chart groups",
+        "theme": "dark",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "sha256": "913f0d05031342be158a5b55f0670dcec2ac6d49f3e8e4fd136d9683f88ca810"
+      },
+      {
+        "page": "Depth chart groups",
+        "theme": "light",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "sha256": "b2ae6e9a0b8a4ad4440c7da7d5de1e29a88c2df1b44dbdc6a35a8c96138a3a9d"
+      },
+      {
+        "page": "Player position ratings",
+        "theme": "dark",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "sha256": "23034c45f2f03a8a284864becbda8763d329312e1070adde4755e3c631cb1967"
+      },
+      {
+        "page": "Player position ratings",
+        "theme": "light",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "sha256": "542d0939f2f89dc1afc6cf54ab2b48dcaa80f850346664464f6f35c737683f9a"
+      },
+      {
+        "page": "Player football background",
+        "theme": "dark",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "sha256": "f7d210693773df4654445b48157920e2119b5fd1a8a58d8a427c3624892c92d6"
+      },
+      {
+        "page": "Player football background",
+        "theme": "light",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "sha256": "2580af5d56446dd563da611ae642a3e51d9467a3137211d45b4c5e9eb597cd7f"
+      }
+    ],
+    "production": [
+      {
+        "page": "Roster and position strengths",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 950
+        },
+        "sha256": "5cbbecf32902cadd6b0aafd2928217f1d000587aa3b300bf5d58c71377a01198"
+      },
+      {
+        "page": "Roster and position strengths",
+        "theme": "light",
+        "viewport": {
+          "width": 1440,
+          "height": 950
+        },
+        "sha256": "6ab8b19d107732f54b5fb5426e00f52d228c0c7ad654fcd1f94446e8e3d08d44"
+      },
+      {
+        "page": "Depth chart groups",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 950
+        },
+        "sha256": "f6ac910b982f0c47d537bdf4e93da0ef9086aff8a3777f7686dd713df8d7d685"
+      },
+      {
+        "page": "Depth chart groups",
+        "theme": "light",
+        "viewport": {
+          "width": 1440,
+          "height": 950
+        },
+        "sha256": "accac7a2c15207423a2df0064aa3c1d88c2184a04aa135295a81f3f1499320f3"
+      },
+      {
+        "page": "Player position ratings",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 950
+        },
+        "sha256": "eb25b6bcfc2bf47d2da25a2a74d3499f01b353f5af23153a080fad761ec20729"
+      },
+      {
+        "page": "Player position ratings",
+        "theme": "light",
+        "viewport": {
+          "width": 1440,
+          "height": 950
+        },
+        "sha256": "f0590ab8132c10dd0e067d36c6211b8593ce767902b5a1b8de652f08126c3b32"
+      },
+      {
+        "page": "Player football background",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 950
+        },
+        "sha256": "6d996dda5fd062cb7fdd0d607b0c3259bcd9b81166fd30f10e9d059f91dda3ed"
+      },
+      {
+        "page": "Player football background",
+        "theme": "light",
+        "viewport": {
+          "width": 1440,
+          "height": 950
+        },
+        "sha256": "7194209464ae1b95c78df5f52455d762dd020cb31116567b9764cc3cbc4feffc"
+      },
+      {
+        "page": "Roster and position strengths",
+        "theme": "dark",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "sha256": "787c33195629d10085061282d19fb911cc73409ba8a2acadcdfa6adba7d8ae92"
+      },
+      {
+        "page": "Roster and position strengths",
+        "theme": "light",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "sha256": "bb657d8c75b23584266435ba7320f7750bf69cc8c0fe17173793b4204b75dae7"
+      },
+      {
+        "page": "Depth chart groups",
+        "theme": "dark",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "sha256": "7216fa690730a7dd299486206aca4e59974b0a9481252233a26b7c0e83848a18"
+      },
+      {
+        "page": "Depth chart groups",
+        "theme": "light",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "sha256": "b2ae6e9a0b8a4ad4440c7da7d5de1e29a88c2df1b44dbdc6a35a8c96138a3a9d"
+      },
+      {
+        "page": "Player position ratings",
+        "theme": "dark",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "sha256": "23034c45f2f03a8a284864becbda8763d329312e1070adde4755e3c631cb1967"
+      },
+      {
+        "page": "Player position ratings",
+        "theme": "light",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "sha256": "542d0939f2f89dc1afc6cf54ab2b48dcaa80f850346664464f6f35c737683f9a"
+      },
+      {
+        "page": "Player football background",
+        "theme": "dark",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "sha256": "f7d210693773df4654445b48157920e2119b5fd1a8a58d8a427c3624892c92d6"
+      },
+      {
+        "page": "Player football background",
+        "theme": "light",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "sha256": "2580af5d56446dd563da611ae642a3e51d9467a3137211d45b4c5e9eb597cd7f"
+      }
+    ]
+  },
+  "longCareer": {
+    "fixtureSha256": "8b88adccea9f371c8a9a11d9b58e972619c3fb638fdbd689afe5b55743d290ec",
+    "fixtureSeasons": 30,
+    "completedTrials": 20,
+    "results": [
+      {
+        "profile": "desktop-worker",
+        "releases": [
+          {
+            "revision": "f0303fd7dd586e7e7acf87742b4a6bfd6a7df0f3",
+            "runs": 5,
+            "scores": {
+              "coldReadyMs": {
+                "p50": 2696,
+                "p75": 3281
+              },
+              "startLeagueMs": {
+                "p50": 4002,
+                "p75": 4374
+              },
+              "rosterVisibleMs": {
+                "p50": 250,
+                "p75": 257
+              },
+              "portraitVisibleMs": {
+                "p50": 979,
+                "p75": 1013
+              },
+              "advanceWeekMs": {
+                "p50": 2759,
+                "p75": 2773
+              },
+              "warmResumeMs": {
+                "p50": 5717,
+                "p75": 6282
+              },
+              "longNamedLoadMs": {
+                "p50": 22617,
+                "p75": 23922
+              },
+              "longEncodedBytes": {
+                "p50": 11890515,
+                "p75": 11890515
+              },
+              "longRawBytes": {
+                "p50": 147015558,
+                "p75": 147015561
+              }
+            }
+          },
+          {
+            "revision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
+            "runs": 5,
+            "scores": {
+              "coldReadyMs": {
+                "p50": 2692,
+                "p75": 2842
+              },
+              "startLeagueMs": {
+                "p50": 4517,
+                "p75": 4951
+              },
+              "rosterVisibleMs": {
+                "p50": 176,
+                "p75": 192
+              },
+              "portraitVisibleMs": {
+                "p50": 984,
+                "p75": 1001
+              },
+              "advanceWeekMs": {
+                "p50": 2934,
+                "p75": 3011
+              },
+              "warmResumeMs": {
+                "p50": 5743,
+                "p75": 7851
+              },
+              "longNamedLoadMs": {
+                "p50": 22176,
+                "p75": 22589
+              },
+              "longEncodedBytes": {
+                "p50": 11890511,
+                "p75": 11890515
+              },
+              "longRawBytes": {
+                "p50": 147015561,
+                "p75": 147015561
+              }
+            }
+          }
+        ]
+      },
+      {
+        "profile": "phone-viewport-in-page",
+        "releases": [
+          {
+            "revision": "f0303fd7dd586e7e7acf87742b4a6bfd6a7df0f3",
+            "runs": 5,
+            "scores": {
+              "coldReadyMs": {
+                "p50": 1866,
+                "p75": 2227
+              },
+              "startLeagueMs": {
+                "p50": 3125,
+                "p75": 3274
+              },
+              "rosterVisibleMs": {
+                "p50": 138,
+                "p75": 143
+              },
+              "portraitVisibleMs": {
+                "p50": 815,
+                "p75": 855
+              },
+              "advanceWeekMs": {
+                "p50": 3056,
+                "p75": 3144
+              },
+              "warmResumeMs": {
+                "p50": 3673,
+                "p75": 4045
+              },
+              "longNamedLoadMs": {
+                "p50": 21663,
+                "p75": 24047
+              },
+              "longEncodedBytes": {
+                "p50": 11890511,
+                "p75": 11890515
+              },
+              "longRawBytes": {
+                "p50": 147015561,
+                "p75": 147015561
+              }
+            }
+          },
+          {
+            "revision": "bdbd0c9d6448d6d93496512530080d0afc9fedc9",
+            "runs": 5,
+            "scores": {
+              "coldReadyMs": {
+                "p50": 1749,
+                "p75": 1817
+              },
+              "startLeagueMs": {
+                "p50": 2329,
+                "p75": 2408
+              },
+              "rosterVisibleMs": {
+                "p50": 137,
+                "p75": 178
+              },
+              "portraitVisibleMs": {
+                "p50": 701,
+                "p75": 722
+              },
+              "advanceWeekMs": {
+                "p50": 2623,
+                "p75": 2720
+              },
+              "warmResumeMs": {
+                "p50": 3834,
+                "p75": 4348
+              },
+              "longNamedLoadMs": {
+                "p50": 20375,
+                "p75": 21050
+              },
+              "longEncodedBytes": {
+                "p50": 11890511,
+                "p75": 11890515
+              },
+              "longRawBytes": {
+                "p50": 147015558,
+                "p75": 147015561
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "hostedFeatureChecks": {
+    "staging": [
+      {
+        "viewport": {
+          "width": 1440,
+          "height": 950
+        },
+        "rosterCount": 69,
+        "classicSkillChart": false,
+        "player": "P2026-BUF-QB-7825612",
+        "background": "Cedar Park West High",
+        "chartCount": 5,
+        "startupWorkerCaptures": 1,
+        "skillQueuedWithoutImmediateRatingChange": true
+      },
+      {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "rosterCount": 69,
+        "classicSkillChart": false,
+        "player": "P2026-BUF-QB-7825612",
+        "background": "Cedar Park West High",
+        "chartCount": 5,
+        "startupWorkerCaptures": null,
+        "skillQueuedWithoutImmediateRatingChange": true
+      }
+    ],
+    "production": [
+      {
+        "viewport": {
+          "width": 1440,
+          "height": 950
+        },
+        "rosterCount": 69,
+        "classicSkillChart": false,
+        "player": "P2026-BUF-QB-7825612",
+        "background": "Cedar Park West High",
+        "chartCount": 5,
+        "startupWorkerCaptures": 1,
+        "skillQueuedWithoutImmediateRatingChange": true
+      },
+      {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "rosterCount": 69,
+        "classicSkillChart": false,
+        "player": "P2026-BUF-QB-7825612",
+        "background": "Cedar Park West High",
+        "chartCount": 5,
+        "startupWorkerCaptures": null,
+        "skillQueuedWithoutImmediateRatingChange": true
+      }
+    ]
+  }
+}

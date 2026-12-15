@@ -350,3 +350,7 @@ Intent outcome: Partial. Prior 679. Delta +3. Velocity: local candidate verified
 - Win — The same released football facts feed the dossier, lineup comparison and scoped optional export.
 - Gap — The first browser pass exposed a reload race in reorder and the first phone comparison stacked the players. Targeted browser checks verified the fix.
 - [SIL:145] Capture staged comparisons and verify versioned replay links on the deployed artifact.
+
+## 2026-12-15 — Session 145 — Player football histories and full depth
+
+Retain an identical-build control in startup tests and count observed codec jobs alongside elapsed time. Validate mobile roster data after reflow and retain the authoritative full-roster identity comparison. The session score is retained.

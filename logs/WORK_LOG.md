@@ -101,6 +101,16 @@ The homepage embeds a full-size WebP of its current screenshot. The compressed H
 
 The Desk now calls the manual export AI Advisor Brief, and the Depth Chart explicitly offers a brief for an AI chat. Roster and Depth Chart observe cached player rows even when the result arrives offscreen. Portrait work starts when rows become visible and still yields to simulation and the player dossier. Both local timing regressions failed before the repair and passed afterward. Both Pages origins passed the delayed-module check at desktop and phone widths. The resulting states were captured in both themes. The staged and live rival trades preserved face and body geometry, updated the kit and restored the same portrait after importing the save on a phone-width browser. Pages f0303fd7 passed all 11 required CI jobs, all 339 responsive checks and 14 provenance checks on each origin. The Community API reported schema 5 ready on 2c9f8ded.
 
+## 2026-12-15 — Session 145 — Player football histories and full depth
+
+Player profiles now show stable fictional high-school and college paths, career totals and position records from the current league, and identifiable workout, recovery, offseason and occasional club updates. A club can use the existing offseason program slot for one eligible skill. The Team room shows position strengths and offers an All Positions depth chart with every roster player in one view.
+
+Football histories use persistent player identities. Updates that reflect league records are labeled separately from fictional club notes. Club notes have no rating or eligibility effect. Skill training checks ownership at offseason progression and preserves the rating and potential ceilings. Recorded workouts are the only workout figures exposed on scoutable profiles.
+
+In 36 balanced desktop starts the previous release encoded two checkpoints and the candidate encoded one every time. Median click-to-Ready times were 2809 ms on the previous build, 2531 ms on the candidate, and 2923.5 ms on the identical previous-build control. The candidate was faster in 11 of 12 matches against the previous build and 11 against the control. These are local timings. All 20 separate end-to-end trials reopened the same 30-season career. Median named-save loading improved from 22617 to 22176 ms on desktop and from 21663 to 20375 ms at phone width. Desktop league-start medians in this longer test moved from 4002 to 4517 ms, and phone-width medians moved from 3125 to 2329 ms.
+
+The exact staged homepage passed its local lab gate with median Largest Contentful Paint of 456 ms on desktop and 416 ms on mobile. Field performance remains unmeasured. Pages bdbd0c9d passed all 11 required CI jobs, 339 responsive checks and 14 provenance checks on each origin. The Community API reported schema 5 ready on 2c9f8ded.
+
 <!-- ledger-roll:pointer -->
 ---
 

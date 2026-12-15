@@ -4,9 +4,9 @@
 
 Session Intent: Implement the admitted 15-outcome plan, push main, and deploy the verified early-access release.
 
-Outcome: Partial. Position-specific player evaluations lead with ratings and recorded production. New recruits and rosters use more varied fictional portraits. The full-body view stays available on demand and existing careers preserve their faces. A GM can compare two players, preview a lineup change, and find the actual result in Club Chronicle.
+Outcome: Partial. The verified early-access release adds football backgrounds, optional offseason skill training, and a complete position-grouped depth chart. Position-specific ratings and production lead the player evaluation. Earlier verified work expanded fictional portraits and lets a GM compare players, preview a lineup change, and find its result in Club Chronicle. The authorized participant and operational beta checks are still open.
 
-Deploy: Staging and production Pages serve f0303fd7dd586e7e7acf87742b4a6bfd6a7df0f3. Artifact 9ae960194b6c32d4cb8650ac13f23543a18aab92c798a42b241f95050a5d8d29. The Community API independently remains on 2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9.
+Deploy: Staging and production Pages serve bdbd0c9d6448d6d93496512530080d0afc9fedc9. Artifact 347680e7822d84849de72fe7bbbd378d6d900bec2278f3715a797f6e4b6e59de. The Community API independently remains on 2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9.
 
 This native implementation goal continued the admitted Session 145 audit. The association is in the local session evidence.
 
@@ -49,6 +49,16 @@ Both local timing regressions failed before the repair and passed afterward. Bot
 Seven cold staging runs per profile measured median Largest Contentful Paint at 348 ms on desktop and 368 ms at phone width. Five repeat runs measured 368 and 288 ms. The prior production build served byte-identical homepage HTML and also passed at 308 and 392 ms in the same window. The current lab gate passed. The earlier slow window is documented, and field performance remains unmeasured.
 
 Both exact builds reopened the same 30-season checkpoint at both widths. The desktop median named-load time was 12797 ms on the prior build and 12801 ms on the candidate. Desktop league startup was slower in the paired run (1982 to 2445 ms) and the short repeat (2485 to 3465 ms). None of the 20 repeat starts requested the watched portrait modules before Ready. The cause of the local timing difference remains unexplained.
+
+## 2026-12-15 — Session 145 — Player football histories and full depth
+
+Player profiles now show stable fictional high-school and college paths, career totals and position records from the current league, and identifiable workout, recovery, offseason and occasional club updates. A club can use the existing offseason program slot for one eligible skill. The Team room shows position strengths and offers an All Positions depth chart with every roster player in one view.
+
+Football histories use persistent player identities. Updates that reflect league records are labeled separately from fictional club notes. Club notes have no rating or eligibility effect. Skill training checks ownership at offseason progression and preserves the rating and potential ceilings. Recorded workouts are the only workout figures exposed on scoutable profiles.
+
+In 36 balanced desktop starts the previous release encoded two checkpoints and the candidate encoded one every time. Median click-to-Ready times were 2809 ms on the previous build, 2531 ms on the candidate, and 2923.5 ms on the identical previous-build control. The candidate was faster in 11 of 12 matches against the previous build and 11 against the control. These are local timings. All 20 separate end-to-end trials reopened the same 30-season career. Median named-save loading improved from 22617 to 22176 ms on desktop and from 21663 to 20375 ms at phone width. Desktop league-start medians in this longer test moved from 4002 to 4517 ms, and phone-width medians moved from 3125 to 2329 ms.
+
+The exact staged homepage passed its local lab gate with median Largest Contentful Paint of 456 ms on desktop and 416 ms on mobile. Field performance remains unmeasured. Pages bdbd0c9d passed all 11 required CI jobs, 339 responsive checks and 14 provenance checks on each origin. The Community API reported schema 5 ready on 2c9f8ded.
 
 ## Open Acceptance
 

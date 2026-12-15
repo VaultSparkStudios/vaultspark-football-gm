@@ -81,3 +81,7 @@ Each position shows its own evaluation. Keep an on-demand full-body view for pla
 ## 2026-12-14 — Session 145 — Use AI Advisor Brief for the manual export
 
 The advisor is an outside second opinion with player-controlled application. Keep the published Co-GM contract identifiers stable. Use Co-GM as a name candidate for a future shared-club gameplay design. Commissioner Mode keeps its shared-device, different-club role. No new mode was scheduled.
+
+## 2026-12-15 — Session 145 — Player football histories and full depth
+
+Use All Positions as a read-only overview and retain the individual room for lineup changes. Associate one optional skill with an early football path and share the existing offseason program slot. Keep fictional club activity informational and separate from game records.

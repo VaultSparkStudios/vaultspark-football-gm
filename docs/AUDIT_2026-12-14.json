@@ -479,6 +479,11 @@
           "at": "2026-12-15T00:03:16.128Z",
           "status": "blocked",
           "note": "Local tests verified both portrait timing fixes. Production separately verified delayed module recovery and the full trade and reload journey. The game renders a stylized 3D avatar on supported browsers. The blinded human recognition threshold remains unmeasured."
+        },
+        {
+          "at": "2026-12-15T02:15:04.012Z",
+          "status": "blocked",
+          "note": "The released player dossiers combine deterministic career histories with actual league activity. Stable portraits and prior WebGL proof are retained. A blinded recognition trial and authoritative city and state correlations remain unverified."
         }
       ],
       "ladder": {
@@ -540,6 +545,11 @@
           "at": "2026-12-14T13:11:27.314Z",
           "status": "shipped",
           "note": "Player comparison, controlled-club defaults, keyboard and touch reorder, save and undo passed. Staging and production showed aligned comparison across both viewports."
+        },
+        {
+          "at": "2026-12-15T02:15:04.156Z",
+          "status": "shipped",
+          "note": "The exact staging and production browser sessions verified every roster identity across all 10 positions, read-only overview and five key rating meters per tested profile. The focused browser verified a position pivot and an offseason skill assignment. The separate authorized participant trial remains open under Position Room Practice."
         }
       ],
       "ladder": {
@@ -793,6 +803,11 @@
           "at": "2026-12-15T00:02:13.982Z",
           "status": "blocked",
           "note": "Seven cold staging runs per profile measured median Largest Contentful Paint at 348 ms on desktop and 368 ms at phone width. Five repeat runs measured 368 and 288 ms. The prior production build served byte-identical homepage HTML and also passed at 308 and 392 ms in the same window. The current lab gate passed. The earlier slow window is documented, and field performance remains unmeasured. Both exact builds reopened the same 30-season checkpoint at both widths. The desktop median named-load time was 12797 ms on the prior build and 12801 ms on the candidate. Desktop league startup was slower in the paired run (1982 to 2445 ms) and the short repeat (2485 to 3465 ms). None of the 20 repeat starts requested the watched portrait modules before Ready. The cause of the local timing difference remains unexplained."
+        },
+        {
+          "at": "2026-12-15T02:15:04.276Z",
+          "status": "blocked",
+          "note": "In 36 balanced desktop starts the previous release encoded two checkpoints and the candidate encoded one every time. Median click-to-Ready times were 2809 ms on the previous build, 2531 ms on the candidate, and 2923.5 ms on the identical previous-build control. The candidate was faster in 11 of 12 matches against the previous build and 11 against the control. These are local timings. All 20 separate end-to-end trials reopened the same 30-season career. Median named-save loading improved from 22617 to 22176 ms on desktop and from 21663 to 20375 ms at phone width. Desktop league-start medians in this longer test moved from 4002 to 4517 ms, and phone-width medians moved from 3125 to 2329 ms. The exact staged homepage passed its local lab gate with median Largest Contentful Paint of 456 ms on desktop and 416 ms on mobile. Field performance remains unmeasured. Human session performance remains unmeasured."
         }
       ],
       "ladder": {
@@ -1340,5 +1355,5 @@
     "premiseDigest": "6d3ed853b7a764952c2e622ad1b707c969a15f1d7aff03b7c3078e9ef2b0933e",
     "implementationDirty": []
   },
-  "executionUpdatedAt": "2026-12-15T00:03:16.196Z"
+  "executionUpdatedAt": "2026-12-15T02:15:04.276Z"
 }
