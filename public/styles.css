@@ -1612,10 +1612,10 @@ body[data-theme="light"] .btn-primary:not(:disabled) {
 .rating-strip meter::-webkit-meter-bar { background: var(--line); border: 0; border-radius: 1rem; }
 .rating-strip meter::-webkit-meter-optimum-value { background: var(--accent); border-radius: 1rem; }
 .rating-strip meter::-moz-meter-bar { background: var(--accent); border-radius: 1rem; }
-@media (min-width: 721px) {
-  .roster-cards td[data-roster-column="abilityGroups"] .rating-strip { display: grid; grid-template-columns: repeat(2, 6.25rem); }
-}
+.roster-cards td[data-roster-column="keyRatings"] .rating-strip { display: grid; grid-template-columns: repeat(2, minmax(5.25rem, max-content)); }
+.roster-cards td[data-roster-column="abilityGroups"] .rating-strip { display: grid; grid-template-columns: repeat(2, 6.25rem); }
 @media (max-width: 720px) {
+  .roster-cards td:is([data-roster-column="keyRatings"], [data-roster-column="abilityGroups"]) .rating-strip { display: flex; }
   .roster-cards, .roster-cards tbody { display: block; width: 100%; }
   .roster-cards tr:has(th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .roster-cards tr:has(td) { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .65rem; padding: .55rem; border-bottom: 1px solid var(--line); }

@@ -192,3 +192,12 @@ test("actual runtime profile projections carry simultaneous availability facts i
   assert.match(recovered.bio, /Injured reserve/);
   assert.doesNotMatch(recovered.bio, /healthy and available/);
 });
+
+test("an established veteran in a new save has no recorded achievements yet", () => {
+  const player = { ...availableProjection(), age: 31, experience: 10 };
+  const result = buildPlayerProfileNarrative({ player, timeline: [{ year: 2026, stats: { games: 0 } }] });
+  assert.ok(result.facts.includes("Career production is unavailable for this view."));
+  assert.ok(result.achievements.includes("No league achievements recorded in this save yet."));
+  assert.deepEqual(result.milestones, []);
+  assert.doesNotMatch(result.facts.join(" "), /0 pass yards/);
+});

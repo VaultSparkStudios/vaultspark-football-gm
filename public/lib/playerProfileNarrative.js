@@ -154,6 +154,7 @@ export function buildPlayerProfileNarrative(profile = {}) {
     : POSITION_IDENTITY[position] || { noun: "roster competitor", craft: "turning preparation into dependable snaps" };
   const category = PRIMARY_CATEGORY[position] || "snaps";
   const career = profile.career?.[category] || {};
+  const hasCareerNumbers = career.g > 0 || career.gs > 0;
   if (player.isDraftProspect) {
     const readiness = player.overall == null ? "not yet available" : `${player.overall} overall`;
     const potential = player.potential == null ? "not yet available" : `${player.potential} potential`;
@@ -192,7 +193,7 @@ export function buildPlayerProfileNarrative(profile = {}) {
   const ceilingGap = potential - overall;
   const age = Number(player.age || 0);
   const phase = age <= 23 ? "early-career" : age <= 27 ? "prime-window" : age <= 31 ? "veteran-prime" : "legacy-stage";
-  const seasonCount = (profile.timeline || []).length;
+  const seasonCount = (profile.timeline || []).filter(row => row.stats == null || row.stats.games > 0).length;
   const championships = (profile.timeline || []).filter((entry) => entry.champion).length;
   const awards = (profile.awardsHistory || []).map((entry) => `${entry.year} ${playerAwardLabel(entry.award)}`);
   const templates = [
@@ -224,7 +225,7 @@ export function buildPlayerProfileNarrative(profile = {}) {
     `Age ${age || "—"} · ${player.experience || 0} years of experience · ${seasonCount} recorded season${seasonCount === 1 ? "" : "s"}`,
     `Signature trait: ${best.tier ? `${best.tier} ` : ""}${best.name} ${best.value}`,
     ...(style ? [`Playing style: ${titleCase(style)}`] : []),
-    `Career production: ${careerLine(position, career)}`,
+    hasCareerNumbers ? `Career production: ${careerLine(position, career)}` : "Career production is unavailable for this view.",
     `Development: ${player.developmentTrait || "Steady"} · ${overall} OVR · ${potential} POT · ${ceilingGap >= 0 ? "+" : ""}${ceilingGap} runway${runwaySeasons == null ? "" : ` · ${runwaySeasons} growth season${runwaySeasons === 1 ? "" : "s"} left`}`,
     availability
   ];
@@ -234,9 +235,9 @@ export function buildPlayerProfileNarrative(profile = {}) {
     ...milestoneAchievements(position, career)
   ];
   if (!achievements.length) {
-    achievements.push(seasonCount ? `${seasonCount} season${seasonCount === 1 ? "" : "s"} of recorded league service` : "Career just getting started; first milestone still ahead");
+    achievements.push(seasonCount ? `${seasonCount} season${seasonCount === 1 ? "" : "s"} of recorded league service` : "No league achievements recorded in this save yet.");
   }
-  const milestones = careerMilestones(position, career);
+  const milestones = hasCareerNumbers ? careerMilestones(position, career) : [];
 
   return {
     archetype: identity.noun,

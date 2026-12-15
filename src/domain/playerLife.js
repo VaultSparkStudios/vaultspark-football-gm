@@ -41,7 +41,7 @@ const SCHOOL_HIGHLIGHTS = {
   DL: ["Won a district discus meet before his final season on the defensive line.", "Placed at a district wrestling meet after taking the toughest interior assignment on Friday nights.", "Scored from short yardage and later made the fourth-down stop that sealed the same game."],
   LB: ["Scored from the backfield and forced a fumble from linebacker in the same rivalry game.", "Ran the second leg on a relay team that reached the regional final.", "Recovered a fumble and later made the lead block on the winning touchdown in a playoff game."],
   DB: ["Reached the regional hurdles final a few months after earning the field-side corner job.", "Threw a touchdown in relief and sealed the game with an interception from safety.", "Returned a punt for a touchdown and made a goal-line tackle in the same game."],
-  K: ["Converted a late penalty in a soccer knockout game and hit a walk-off field goal the following fall.", "Made two field goals from the same spot into a crosswind after a penalty erased the first.", "Earned the kickoff job with a touchback in a preseason scrimmage."],
+  K: ["Converted a late penalty in a soccer knockout game and hit a walk-off field goal the following fall.", "Hit a second field goal into a crosswind from farther out after a penalty erased the first.", "Earned the kickoff job with a touchback in a preseason scrimmage."],
   P: ["Started in a district soccer semifinal before spending the fall as the varsity punter.", "Handled both kicking jobs in a playoff win and pinned the opponent deep on the last punt.", "Saved a penalty shootout as a goalkeeper before winning the varsity punt job."]
 };
 const PREP_CONTEXT = [
