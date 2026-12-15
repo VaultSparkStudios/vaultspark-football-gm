@@ -1,14 +1,6 @@
 import { escapeHtml, showToast } from "./appCore.js";
+import { hallOfFameCareerLine } from "./historyFormatting.js";
 import { closeModal, openModal } from "./modalManager.js";
-
-
-function ceremonyCareerLine(entry = {}) {
-  const stats = entry.careerStats || {};
-  if (entry.pos === "QB") return `${stats.passing?.yards || 0} pass yds, ${stats.passing?.td || 0} pass TD`;
-  if (entry.pos === "RB") return `${stats.rushing?.yards || 0} rush yds, ${stats.rushing?.td || 0} rush TD`;
-  if (entry.pos === "WR" || entry.pos === "TE") return `${stats.receiving?.yards || 0} rec yds, ${stats.receiving?.td || 0} rec TD`;
-  return `${stats.defense?.tackles || 0} tackles, ${stats.defense?.sacks || 0} sacks, ${stats.defense?.int || 0} INT`;
-}
 
 function ceremonyAwardLine(awardCounts = {}) {
   const pairs = [["MVP", awardCounts.MVP || 0], ["OPOY", awardCounts.OPOY || 0], ["DPOY", awardCounts.DPOY || 0], ["All-Pro", awardCounts.AllPro1 || 0], ["All-Star", awardCounts.ProBowl || 0]].filter(([, value]) => value > 0);
@@ -60,7 +52,7 @@ function drawCard(canvas, entry) {
   });
   ctx.fillStyle = "#f2f6ef";
   ctx.font = "500 28px Arial";
-  ctx.fillText(ceremonyCareerLine(entry).slice(0, 78), 76, 528);
+  ctx.fillText(hallOfFameCareerLine(entry), 76, 528, canvas.width - 152);
   ctx.fillStyle = "#92a6b4";
   ctx.font = "500 22px Arial";
   ctx.fillText(ceremonyAwardLine(entry.awardCounts || {}).slice(0, 92), 76, 572);
@@ -92,6 +84,8 @@ export function openHallOfFameCeremony(entry) {
   const cardReady = drawCard(canvas, entry);
   setCeremonyStatus(cardReady ? "Ceremony card ready to share." : "Card preview unavailable; share text is still ready.", cardReady ? "success" : "error");
   overlay.hidden = false;
+  const card = overlay.querySelector(".hof-ceremony-card");
+  if (card) card.scrollTop = 0;
   openModal(overlay, { onClose: closeHallOfFameCeremony });
   overlay.onclick = (event) => {
     if (event.target === overlay) closeHallOfFameCeremony();

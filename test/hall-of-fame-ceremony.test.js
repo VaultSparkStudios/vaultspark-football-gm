@@ -13,6 +13,7 @@ class FakeElement {
   }
   addEventListener(type, handler) { this.listeners.set(type, handler); }
   removeEventListener(type) { this.listeners.delete(type); }
+  querySelector(selector) { return this.children?.[selector] || null; }
   querySelectorAll() { return this.focusables || []; }
   hasAttribute(name) { return this.attributes.has(name); }
   getAttribute(name) { return this.attributes.get(name) ?? null; }
@@ -20,11 +21,11 @@ class FakeElement {
   focus() { globalThis.document.activeElement = this; }
 }
 
-function canvasContext() {
+function canvasContext(text) {
   const noop = () => {};
   return {
     clearRect: noop, createLinearGradient: () => ({ addColorStop: noop }), fillRect: noop,
-    strokeRect: noop, fillText: noop, set fillStyle(_value) {}, set strokeStyle(_value) {},
+    strokeRect: noop, fillText: value => text.push(value), set fillStyle(_value) {}, set strokeStyle(_value) {},
     set lineWidth(_value) {}, set font(_value) {}
   };
 }
@@ -36,7 +37,9 @@ test("Hall of Fame ceremony traps/restores focus and reports copy/download outco
   ];
   const elements = Object.fromEntries(ids.map((id) => [id, new FakeElement(id)]));
   const trigger = new FakeElement("trigger");
+  const card = { scrollTop: 0 };
   elements.hofCeremonyOverlay.hidden = true;
+  elements.hofCeremonyOverlay.children = { ".hof-ceremony-card": card };
   elements.hofCeremonyOverlay.focusables = [
     elements.hofCeremonyCloseBtn,
     elements.hofCeremonyCopyBtn,
@@ -44,7 +47,8 @@ test("Hall of Fame ceremony traps/restores focus and reports copy/download outco
   ];
   elements.hofCeremonyCanvas.width = 1200;
   elements.hofCeremonyCanvas.height = 630;
-  elements.hofCeremonyCanvas.getContext = () => canvasContext();
+  const cardText = [];
+  elements.hofCeremonyCanvas.getContext = () => canvasContext(cardText);
   elements.hofCeremonyCanvas.toDataURL = () => "data:image/png;base64,receipt";
   let downloaded = "";
   globalThis.document = {
@@ -56,12 +60,14 @@ test("Hall of Fame ceremony traps/restores focus and reports copy/download outco
     configurable: true,
     value: { clipboard: { writeText: async () => {} } }
   });
-  const entry = { playerId: "p1", player: "A.J. Legend", pos: "QB", careerAv: 144, championships: 2, teams: ["BUF"] };
+  const entry = { playerId: "p1", player: "A.J. Legend", pos: "OL", careerAv: 144, championships: 2, teams: ["BUF"],
+    careerStats: { gamesStarted: 126, snaps: { passBlock: 2400 }, blocking: { pressuresAllowed: 36 } } };
 
   openHallOfFameCeremony(entry);
   assert.equal(elements.hofCeremonyOverlay.hidden, false);
   assert.equal(document.activeElement, elements.hofCeremonyCloseBtn);
   assert.equal(elements.hofCeremonyStatus.dataset.tone, "success");
+  assert.ok(cardText.includes("126 starts, 2400 pass-block snaps, 36 pressures allowed"));
   await elements.hofCeremonyCopyBtn.onclick();
   assert.equal(elements.hofCeremonyStatus.textContent, "Share text copied.");
   elements.hofCeremonyDownloadBtn.onclick();
@@ -82,7 +88,9 @@ test("Hall of Fame ceremony traps/restores focus and reports copy/download outco
   assert.equal(document.activeElement, trigger);
 
   document.activeElement = trigger;
+  card.scrollTop = 113;
   openHallOfFameCeremony(entry);
+  assert.equal(card.scrollTop, 0);
   elements.hofCeremonyOverlay.onclick({ target: elements.hofCeremonyOverlay });
   assert.equal(elements.hofCeremonyOverlay.hidden, true);
   assert.equal(document.activeElement, trigger);
