@@ -457,3 +457,50 @@ test("a score cannot leave after its league stops being current during capabilit
     assert.equal(h.calls.filter((call) => call.path === "challenge/score").length, 0);
   });
 });
+
+test("a confirmed score stays recorded when the panel refreshes after the request left", async () => {
+  await browser([[CONSENT, "participating"], [PARTICIPANT, "browser-refreshing-challenge-001"]], async (h) => {
+    const entry = currentEntry();
+    let panelIsCurrent = true;
+    const requestStarted = Promise.withResolvers();
+    const respond = Promise.withResolvers();
+    h.respond = (call) => {
+      if (call.path === "capability") return new Response(JSON.stringify({ capability: "fixture-deferred-score-capability", expiresAt: new Date(Date.now() + 60_000).toISOString(), remainingUses: 8 }), { status: 201 });
+      requestStarted.resolve();
+      return respond.promise;
+    };
+    const posting = h.module.submitChallengeScore(entry, { admitted: () => panelIsCurrent });
+    await requestStarted.promise;
+    panelIsCurrent = false;
+    const refreshed = h.module.submitChallengeScore(entry);
+    respond.resolve(new Response(JSON.stringify({ ok: true, accepted: 1, best: entry.score }), { status: 202 }));
+
+    assert.deepEqual(await posting, { status: "sent" });
+    assert.deepEqual(await refreshed, { status: "sent" });
+    assert.deepEqual(await h.module.submitChallengeScore(entry), { status: "already-sent" });
+    assert.equal(h.calls.filter((call) => call.path === "challenge/score").length, 1);
+  });
+});
+
+for (const [field, updated] of [[CONSENT, "declined"], [PARTICIPANT, "browser-new-challenge-identity"]]) {
+  test(`a late score confirmation is discarded when ${field} changes`, async () => {
+    const id = "browser-revoking-challenge-0002";
+    await browser([[CONSENT, "participating"], [PARTICIPANT, id]], async (h) => {
+      const entry = currentEntry();
+      const respond = (call) => call.path === "capability"
+        ? new Response(JSON.stringify({ capability: "fixture-deferred-score-capability", expiresAt: new Date(Date.now() + 60_000).toISOString(), remainingUses: 8 }), { status: 201 })
+        : new Response(JSON.stringify({ ok: true, accepted: 1, best: entry.score }), { status: 202 });
+      h.respond = (call) => {
+        if (call.path === "challenge/score") h.values.set(field, updated);
+        return respond(call);
+      };
+      assert.deepEqual(await h.module.submitChallengeScore(entry), { status: "off" });
+
+      h.values.set(CONSENT, "participating");
+      h.values.set(PARTICIPANT, id);
+      h.respond = respond;
+      assert.deepEqual(await h.module.submitChallengeScore(entry), { status: "sent" });
+      assert.equal(h.calls.filter((call) => call.path === "challenge/score").length, 2);
+    });
+  });
+}

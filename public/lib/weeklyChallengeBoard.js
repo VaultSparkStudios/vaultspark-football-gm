@@ -31,7 +31,7 @@ function rememberPosted(key, score) {
 
 /**
  * @returns {Promise<{ status: "off" | "invalid" | "sent" | "already-sent" | "failed", reason?: string }>}
- * Never throws. "off" means sharing is off and nothing left the browser.
+ * Never throws. "off" means the view or sharing browser lost authority to use the result.
  */
 export async function submitChallengeScore({ week, objective, score } = {}, { now = Date.now(), admitted: stillCurrent = () => true } = {}) {
   if (!getCommunityParticipation()) return { status: "off" };
@@ -46,7 +46,8 @@ export async function submitChallengeScore({ week, objective, score } = {}, { no
   if (typeof fetch !== "function" || globalThis.navigator?.onLine === false) return { status: "failed", reason: "offline" };
   const flightKey = `${key}:${entry.score}`;
   if (inFlight.has(flightKey)) return inFlight.get(flightKey);
-  const admitted = () => stillCurrent() && getCommunityParticipation() && participantId() === browserId;
+  const sameSharingBrowser = () => getCommunityParticipation() && participantId() === browserId;
+  const admitted = () => stillCurrent() && sameSharingBrowser();
   const flight = (async () => {
     try {
       const { response, body: receipt } = await capabilityMutation("challenge/score", browserId,
@@ -56,7 +57,8 @@ export async function submitChallengeScore({ week, objective, score } = {}, { no
         receipt.best < entry.score || receipt.best > challengeObjective(entry.objective).max) {
         return { status: "failed", reason: "invalid-receipt" };
       }
-      if (!admitted()) return { status: "off" };
+      // The board accepted this score even if a refreshed panel now owns the view.
+      if (!sameSharingBrowser()) return { status: "off" };
       rememberPosted(key, Math.max(posted.get(key) ?? entry.score, receipt.best));
       return { status: "sent" };
     } catch {
