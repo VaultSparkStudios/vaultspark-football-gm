@@ -110,6 +110,16 @@ The returning-career check reproduced an automatic Opening Contract on an establ
 
 [Long-career release evidence](../reports/s145-long-career-release.json)
 
+## 2026-12-15 — Session 145 — Player stories and full-roster evaluation
+
+Fictional player backgrounds now include a position-specific high school moment and a college training detail. Recorded milestones show a player’s first appearances and starts, first established season and recorded position changes. Club notes can carry into season awards and the offseason. Roster and the grouped depth chart switch between common position grades and each player’s strengths. The full depth chart includes numeric rating bars. Returning saves skip the first-run opening prompt. The Hall gallery and download use the same position-specific career numbers. Short-screen controls and the share dialog stay reachable. The roster mentorship editor no longer widens the phone viewport.
+
+Three seeded leagues generated 6,624 player biographies. Every biography was distinct within its league when school names were included. Excluding school names, distinct story combinations increased from 2,972 to 4,849 across those same three leagues. Existing biography fields and each player’s training skill matched the prior release. Matched desktop and phone Chromium checks covered light and dark themes, a 60-player roster in all 10 position groups, rating-bar values, two player profiles, and the mentorship controls. The Hall pass added a 720 × 450 viewport and verified pointer access and dialog focus. The same-browser rollback rehearsal reopened the candidate’s save on the prior release, advanced one week, and restored the save and portrait on the new release.
+
+Staging and production both serve 3cd03e2f. Exact CI passed 11 jobs, the deployment workflow recorded 339 responsive checks, and each origin passed 14 provenance checks. The staged homepage’s median Largest Contentful Paint was 496 ms on desktop and 464 ms at phone width. The Community API remained ready on 2c9f8ded with schema 5.
+
+[Player stories and roster release evidence](../reports/s145-player-story-workspaces-release.json)
+
 ## Remaining acceptance
 
 Production database role verification, mailbox delivery and reply, a named support operator, blinded portrait recognition, paired Football GM playtests, and public-beta or launch authority remain open. The two verified roster fixes cover late data and late module completion. The earlier isolated live timeout was never tied to a specific cause. The wider desk redesign remains open.

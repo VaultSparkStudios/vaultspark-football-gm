@@ -1,0 +1,2178 @@
+{
+  "verifiedAt": "2026-12-15T09:58:54.348Z",
+  "revision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
+  "artifact": "96e9bca49f40eb7c85d879aa87daf8a6e2ad1c33e55063bdd70a715616544864",
+  "runs": {
+    "Deploy Pages": {
+      "conclusion": "success",
+      "databaseId": 49496881097,
+      "event": "workflow_dispatch",
+      "headSha": "3cd03e2fd1ea820e70536a017391b3b967745d86",
+      "name": "Deploy Pages",
+      "status": "completed",
+      "url": "https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/49496881097"
+    },
+    "Deploy Backend Runtime": {
+      "conclusion": "success",
+      "databaseId": 49277127118,
+      "event": "workflow_dispatch",
+      "headSha": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+      "name": "Deploy Backend Runtime",
+      "status": "completed",
+      "url": "https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/49277127118"
+    }
+  },
+  "origins": [
+    {
+      "label": "staging",
+      "deploymentId": "40f314e0-732d-404c-befe-eadc372c9fc8",
+      "revision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
+      "artifact": "96e9bca49f40eb7c85d879aa87daf8a6e2ad1c33e55063bdd70a715616544864",
+      "provenance": {
+        "status": "verified",
+        "checksPassed": 14,
+        "checksTotal": 14
+      }
+    },
+    {
+      "label": "production",
+      "deploymentId": "39debb7e-5066-4373-9f4b-66045e1004d3",
+      "revision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
+      "artifact": "96e9bca49f40eb7c85d879aa87daf8a6e2ad1c33e55063bdd70a715616544864",
+      "provenance": {
+        "status": "verified",
+        "checksPassed": 14,
+        "checksTotal": 14
+      }
+    }
+  ],
+  "ci": {
+    "runId": 49496488430,
+    "attempt": 1,
+    "requiredJobs": 11
+  },
+  "backend": {
+    "status": 200,
+    "sourceRevision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+    "ready": true,
+    "schemaVersion": 5
+  },
+  "responsive": {
+    "runId": 49496881097,
+    "sourceRevision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
+    "jobId": 152432533172,
+    "captures": 339,
+    "profiles": 3,
+    "complete": true,
+    "archive": {
+      "id": 16865466943,
+      "digest": "sha256:3e3d20bdbb766e655f7ae89568be807e0e31d2cfbddd32182cca9d88e33ce1f2",
+      "bytes": 103124810,
+      "name": "responsive-evidence-49496881097-1-aggregate"
+    }
+  },
+  "rollback": {
+    "sameBrowser": true,
+    "checkpointCreatedOnCandidate": true,
+    "namedCheckpointOpenedAfterRollback": true,
+    "advancedAndResavedOnPriorRelease": true,
+    "newBuildRestoredPriorReleaseSave": true,
+    "portraitRestoredAfterUpgrade": true,
+    "providerRollbackPerformed": false,
+    "releases": [
+      {
+        "revision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
+        "artifact": "96e9bca49f40eb7c85d879aa87daf8a6e2ad1c33e55063bdd70a715616544864",
+        "cache": "vsfgm-precache-bc90a2a59e37"
+      },
+      {
+        "revision": "cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6",
+        "artifact": "de3170ff3f0572efa7a778926b105382ed57653d1a61544a74da194324bb22b8",
+        "cache": "vsfgm-precache-887a8d9654d8"
+      },
+      {
+        "revision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
+        "artifact": "96e9bca49f40eb7c85d879aa87daf8a6e2ad1c33e55063bdd70a715616544864",
+        "cache": "vsfgm-precache-bc90a2a59e37"
+      }
+    ]
+  },
+  "variety": {
+    "revision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
+    "baseline": "cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6",
+    "results": [
+      {
+        "seed": 51015,
+        "players": 2208,
+        "uniqueBiographies": 2208,
+        "distinctStoriesWithoutSchoolNames": 1622,
+        "previousDistinctStoriesWithoutSchoolNames": 981,
+        "practice": 1159,
+        "community": 528,
+        "trainable": 64,
+        "positions": [
+          {
+            "position": "QB",
+            "players": 128,
+            "stories": 111,
+            "schoolMoments": 3
+          },
+          {
+            "position": "RB",
+            "players": 192,
+            "stories": 161,
+            "schoolMoments": 3
+          },
+          {
+            "position": "WR",
+            "players": 288,
+            "stories": 202,
+            "schoolMoments": 3
+          },
+          {
+            "position": "TE",
+            "players": 128,
+            "stories": 115,
+            "schoolMoments": 3
+          },
+          {
+            "position": "OL",
+            "players": 384,
+            "stories": 264,
+            "schoolMoments": 3
+          },
+          {
+            "position": "DL",
+            "players": 352,
+            "stories": 238,
+            "schoolMoments": 3
+          },
+          {
+            "position": "LB",
+            "players": 288,
+            "stories": 209,
+            "schoolMoments": 3
+          },
+          {
+            "position": "DB",
+            "players": 384,
+            "stories": 260,
+            "schoolMoments": 3
+          },
+          {
+            "position": "K",
+            "players": 32,
+            "stories": 31,
+            "schoolMoments": 3
+          },
+          {
+            "position": "P",
+            "players": 32,
+            "stories": 31,
+            "schoolMoments": 3
+          }
+        ]
+      },
+      {
+        "seed": 60226,
+        "players": 2208,
+        "uniqueBiographies": 2208,
+        "distinctStoriesWithoutSchoolNames": 1607,
+        "previousDistinctStoriesWithoutSchoolNames": 987,
+        "practice": 1130,
+        "community": 561,
+        "trainable": 64,
+        "positions": [
+          {
+            "position": "QB",
+            "players": 128,
+            "stories": 112,
+            "schoolMoments": 3
+          },
+          {
+            "position": "RB",
+            "players": 192,
+            "stories": 158,
+            "schoolMoments": 3
+          },
+          {
+            "position": "WR",
+            "players": 288,
+            "stories": 206,
+            "schoolMoments": 3
+          },
+          {
+            "position": "TE",
+            "players": 128,
+            "stories": 112,
+            "schoolMoments": 3
+          },
+          {
+            "position": "OL",
+            "players": 384,
+            "stories": 254,
+            "schoolMoments": 3
+          },
+          {
+            "position": "DL",
+            "players": 352,
+            "stories": 237,
+            "schoolMoments": 3
+          },
+          {
+            "position": "LB",
+            "players": 288,
+            "stories": 212,
+            "schoolMoments": 3
+          },
+          {
+            "position": "DB",
+            "players": 384,
+            "stories": 254,
+            "schoolMoments": 3
+          },
+          {
+            "position": "K",
+            "players": 32,
+            "stories": 31,
+            "schoolMoments": 3
+          },
+          {
+            "position": "P",
+            "players": 32,
+            "stories": 31,
+            "schoolMoments": 3
+          }
+        ]
+      },
+      {
+        "seed": 69137,
+        "players": 2208,
+        "uniqueBiographies": 2208,
+        "distinctStoriesWithoutSchoolNames": 1620,
+        "previousDistinctStoriesWithoutSchoolNames": 1004,
+        "practice": 1085,
+        "community": 512,
+        "trainable": 65,
+        "positions": [
+          {
+            "position": "QB",
+            "players": 128,
+            "stories": 113,
+            "schoolMoments": 3
+          },
+          {
+            "position": "RB",
+            "players": 192,
+            "stories": 162,
+            "schoolMoments": 3
+          },
+          {
+            "position": "WR",
+            "players": 288,
+            "stories": 212,
+            "schoolMoments": 3
+          },
+          {
+            "position": "TE",
+            "players": 128,
+            "stories": 113,
+            "schoolMoments": 3
+          },
+          {
+            "position": "OL",
+            "players": 384,
+            "stories": 255,
+            "schoolMoments": 3
+          },
+          {
+            "position": "DL",
+            "players": 352,
+            "stories": 243,
+            "schoolMoments": 3
+          },
+          {
+            "position": "LB",
+            "players": 288,
+            "stories": 205,
+            "schoolMoments": 3
+          },
+          {
+            "position": "DB",
+            "players": 384,
+            "stories": 256,
+            "schoolMoments": 3
+          },
+          {
+            "position": "K",
+            "players": 32,
+            "stories": 30,
+            "schoolMoments": 3
+          },
+          {
+            "position": "P",
+            "players": 32,
+            "stories": 31,
+            "schoolMoments": 3
+          }
+        ]
+      }
+    ]
+  },
+  "lab": {
+    "profiles": [
+      {
+        "name": "desktop",
+        "runs": 3,
+        "lcpMs": 496,
+        "inpMs": 24,
+        "cls": 0.0122
+      },
+      {
+        "name": "mobile",
+        "runs": 3,
+        "lcpMs": 464,
+        "inpMs": 16,
+        "cls": 0.0483
+      }
+    ],
+    "receiptSha256": "7d68fef940e8bd531954b66d7cef13450e5d2794f76f9fec94ff32d84c286a4d"
+  },
+  "workspace": {
+    "before": {
+      "sourceRevision": "55a329e9a5471cf9b22f6a586f3af7f078d4c45a",
+      "artifact": "4ff35b3c492e05554d6cc8896dd93daec140c55cc9166a11c87cbdc4c7528858",
+      "results": [
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "rosterSize": 60,
+          "positionGroups": 10,
+          "fixturePlayer": "P2056-FA-QB-81756061"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "rosterSize": 60,
+          "positionGroups": 10,
+          "fixturePlayer": "P2056-FA-QB-81756061"
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "rosterSize": 60,
+          "positionGroups": 10,
+          "fixturePlayer": "P2056-FA-QB-81756061"
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "rosterSize": 60,
+          "positionGroups": 10,
+          "fixturePlayer": "P2056-FA-QB-81756061"
+        }
+      ],
+      "captures": [
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "roster-position",
+          "pixelsSha256": "0c8951ece151bd8eb213b431871a0364816f32bbcce9d88f40b9f722410979a6",
+          "documentOverflowPixels": 6
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "mentorship",
+          "pixelsSha256": "79c2dfe973a725b026a0d4668fe6cd96eb60a9838fb0e26665d13d5d2543a1a1",
+          "documentOverflowPixels": 6
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "player-background",
+          "pixelsSha256": "09bd29970a860a4eee3a5e52d0264a69755d5109252d207de6478f553a33fdbb",
+          "documentOverflowPixels": 6
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "player-milestones",
+          "pixelsSha256": "0bcbb53820ae217284101e6bb60a64e89244e5af45a64b756113c11345c712af",
+          "documentOverflowPixels": 6
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "depth-position",
+          "pixelsSha256": "c8b965db8f801bffbc3cde2c08274d725648493991f9b906dcccdd6b55ee719e",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "depth-room",
+          "pixelsSha256": "49bbbb3657f618cf50847951e1b50b84d9675167987b9ce7798b8426d2db763e",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "roster-position",
+          "pixelsSha256": "22ccdc33250e6d04898293d7c3f322f4775e64d5910bbd45966bcac59ce847a1",
+          "documentOverflowPixels": 6
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "mentorship",
+          "pixelsSha256": "a56e762979c51eecb6d1c65da74209b658d3243607e029b3c42c8c73e44a9c6a",
+          "documentOverflowPixels": 6
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "player-background",
+          "pixelsSha256": "042a26f869560f7d4e47570a72a5bc78e292ddee332d107ef23f6930ae08a6ff",
+          "documentOverflowPixels": 6
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "player-milestones",
+          "pixelsSha256": "ddff0bc306c3bf769351032abc82c2171e6e39654cc0b211a8c70b3f014df799",
+          "documentOverflowPixels": 6
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "depth-position",
+          "pixelsSha256": "6742ae71c40393f586c38bd4bbc3ad3ffb513203cf121a7c145301624e4868cc",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "depth-room",
+          "pixelsSha256": "263657b4ef3f623e877cb6b6bbb3a39d0e9953eba8376a32f4f5090678f6f529",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "roster-position",
+          "pixelsSha256": "c7e111b1d9c3d2fc4c4a63d9d9d7f29c1064f30303e204d8c8b32a8a71a2526e",
+          "documentOverflowPixels": 144
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "mentorship",
+          "pixelsSha256": "b2d98835ef128a26b146d86a8a162d704b2f8dbbcdd34a9647f2186f5b91b2cd",
+          "documentOverflowPixels": 144
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "player-background",
+          "pixelsSha256": "33581ff4243055b871c4a2aba84f9fba0dacd097cfde2f25cb57ff21b5092d90",
+          "documentOverflowPixels": 144
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "player-milestones",
+          "pixelsSha256": "91ba682e30c8ec3b00e26858c0997d2bdbb598eae901792f60fa7a78ab66794f",
+          "documentOverflowPixels": 144
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "depth-position",
+          "pixelsSha256": "12945331a12f685c8ebe2db939064e4f7c1527b83dd32f09782ab61787a99fb7",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "depth-room",
+          "pixelsSha256": "fea6cad26039880cb7aa1e81927253508c4143db1f6b1c45cba23f9339c842ea",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "roster-position",
+          "pixelsSha256": "888b9dacad4705975e5588ab7de06c80c1e8ecee9a7d351925e70e83cc6727e0",
+          "documentOverflowPixels": 144
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "mentorship",
+          "pixelsSha256": "62454b343d117454bdcd68917650b25fff9b155f82e5117a8296bc7bda8b9f35",
+          "documentOverflowPixels": 144
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "player-background",
+          "pixelsSha256": "821924c97527159ba25497f92c4cc27f9b0b30a6a41c06e11c4b8a3a8220a0a4",
+          "documentOverflowPixels": 144
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "player-milestones",
+          "pixelsSha256": "9ab78fd9885ac5de443690767176c60cd06a4abae876fb7087cdbb01b21f8cad",
+          "documentOverflowPixels": 144
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "depth-position",
+          "pixelsSha256": "5614dae3187fabf29ece5ec71881c2c085016a8086735f3661793270ec13cb2f",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "depth-room",
+          "pixelsSha256": "a516946b2624f6ff318771fe97183301d59e71a693d59ea19f931fdf4cf98abb",
+          "documentOverflowPixels": 0
+        }
+      ]
+    },
+    "staging": {
+      "sourceRevision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
+      "artifact": "96e9bca49f40eb7c85d879aa87daf8a6e2ad1c33e55063bdd70a715616544864",
+      "results": [
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "rosterSize": 60,
+          "positionGroups": 10,
+          "fixturePlayer": "P2056-FA-QB-81756061"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "rosterSize": 60,
+          "positionGroups": 10,
+          "fixturePlayer": "P2056-FA-QB-81756061"
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "rosterSize": 60,
+          "positionGroups": 10,
+          "fixturePlayer": "P2056-FA-QB-81756061"
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "rosterSize": 60,
+          "positionGroups": 10,
+          "fixturePlayer": "P2056-FA-QB-81756061"
+        }
+      ],
+      "captures": [
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "roster-position",
+          "pixelsSha256": "f2202e251fad98dce555237ade57a4970fe2b6486d4f0f4ee08cdac018988762",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "roster-strengths",
+          "pixelsSha256": "2087f516a4dcafccf882a54df6eba484e716e8f70a8caa03406bd1c18741e636",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "mentorship",
+          "pixelsSha256": "b7ff5998a0ad7d3bb01d0f0c3076870d03114a56539f93eeb372c1b3f88538b8",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "player-background",
+          "pixelsSha256": "0267f14ee8ce1a86bf4d229f02e5221e19dec185cadf01e0950f28c5c136d1da",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "player-milestones",
+          "pixelsSha256": "5984896335ba7cf386cb097ecf72290cc181a6097a0bfb6674e399ae50416647",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "depth-position",
+          "pixelsSha256": "40e8468fc7dc4dc7f67482b7381fd35e83ec8f39d23b5eb13b281001d86bd47b",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "depth-strengths",
+          "pixelsSha256": "6f1a1fa6fa752c0ec842e5478bcac899dcacf67da97843c5a2cd4b9684beafd3",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "depth-room",
+          "pixelsSha256": "49bbbb3657f618cf50847951e1b50b84d9675167987b9ce7798b8426d2db763e",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "roster-position",
+          "pixelsSha256": "d516bcd38d7c44ae9171a156b00a2e3b3bcd8e6ae4cdc01e323f8b09d1714037",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "roster-strengths",
+          "pixelsSha256": "fc81861d642d4d984d410bb3ce5be15a71aa4d8c6bdc8343bc5239f8333cfaea",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "mentorship",
+          "pixelsSha256": "5e1ae5462943f191acdf794b2dee9371f6e7aa0e90300cc9ce6f21b2e6d2d469",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "player-background",
+          "pixelsSha256": "2b73e1a4b23f39a2cfc787b260eb53e2e0484720d510d7c3fd7ffd2c1fdb7487",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "player-milestones",
+          "pixelsSha256": "db343b0a356eb21b48f8ac6548d91e2d9737dc16ffcb90053280bed747cfab50",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "depth-position",
+          "pixelsSha256": "c67b94b60bd63103da69dac6e89fb7243c6b2f549bcb865ce22c84810d467fb8",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "depth-strengths",
+          "pixelsSha256": "1332bd83a789a462b5cffdf7fa30d02acf9537efc4583cd5bbc47a929f9fe3e0",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "depth-room",
+          "pixelsSha256": "9b9081ef6b2d4b30eadbc42093fbc80739b539c8585341d6eb419006237883cc",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "roster-position",
+          "pixelsSha256": "c20539d031d20d19e3e4a3749f3850f2e2b4f8d881c8a3337fd0bfc97e3a26c6",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "roster-strengths",
+          "pixelsSha256": "deba4a5783ba78cd96c403e6840d945e9756943887f4770ac154ba36dee9e782",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "mentorship",
+          "pixelsSha256": "1215b8bc3e989c27c63ea6b43c00e1256edd3418b1cbe683b2ef3cb3cbc237e0",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "player-background",
+          "pixelsSha256": "9bbc2190b5bb1157306b31f5f8a3ac9cca8f56aa36d2e176f4ad598a9cdc8b7a",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "player-milestones",
+          "pixelsSha256": "30ae38c745ad2fe6a52c007816bd6be827151c424a9c27fc4f0685b128f50096",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "depth-position",
+          "pixelsSha256": "3823ef39db2a7dff5d7190b6873cf74836ca22b3eb536f365eb1025090362ef3",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "depth-strengths",
+          "pixelsSha256": "60735fd808e14052c0e01fc2e2c9d2fd92fd2cae53ebcc184cc5be267c7c280b",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "depth-room",
+          "pixelsSha256": "fea6cad26039880cb7aa1e81927253508c4143db1f6b1c45cba23f9339c842ea",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "roster-position",
+          "pixelsSha256": "5ee81f1d37ad20c31bdf55dc07f69c6c8b0072366916383560e54789cfe26a0e",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "roster-strengths",
+          "pixelsSha256": "47d693611af56b4e325f6753f97102194c817bc9e5d396445a944ba252db6378",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "mentorship",
+          "pixelsSha256": "d6116fbd3d2273509e41669547509172abd9b8cec12d2d5950fe0b5eebf50e2d",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "player-background",
+          "pixelsSha256": "a63abfcdc1ed7e2461e7ab914f9947d9dc6d1b0d7249989c36ea8956d8668ee2",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "player-milestones",
+          "pixelsSha256": "61b6a73360ad39b04b78e8775ee517123bd8501ccaee38e69f13c6080b2cca32",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "depth-position",
+          "pixelsSha256": "416c2db024a409592070e690d41566df8759d64160932e10d6adbac695b4334a",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "depth-strengths",
+          "pixelsSha256": "8fd97584ced20ea3bb3b9f15c0dd04e9dbd45f63ef9ade2ccab7109854df69d9",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "depth-room",
+          "pixelsSha256": "a516946b2624f6ff318771fe97183301d59e71a693d59ea19f931fdf4cf98abb",
+          "documentOverflowPixels": 0
+        }
+      ]
+    },
+    "production": {
+      "sourceRevision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
+      "artifact": "96e9bca49f40eb7c85d879aa87daf8a6e2ad1c33e55063bdd70a715616544864",
+      "results": [
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "rosterSize": 60,
+          "positionGroups": 10,
+          "fixturePlayer": "P2056-FA-QB-81756061"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "rosterSize": 60,
+          "positionGroups": 10,
+          "fixturePlayer": "P2056-FA-QB-81756061"
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "rosterSize": 60,
+          "positionGroups": 10,
+          "fixturePlayer": "P2056-FA-QB-81756061"
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "rosterSize": 60,
+          "positionGroups": 10,
+          "fixturePlayer": "P2056-FA-QB-81756061"
+        }
+      ],
+      "captures": [
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "roster-position",
+          "pixelsSha256": "f2202e251fad98dce555237ade57a4970fe2b6486d4f0f4ee08cdac018988762",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "roster-strengths",
+          "pixelsSha256": "2087f516a4dcafccf882a54df6eba484e716e8f70a8caa03406bd1c18741e636",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "mentorship",
+          "pixelsSha256": "b7ff5998a0ad7d3bb01d0f0c3076870d03114a56539f93eeb372c1b3f88538b8",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "player-background",
+          "pixelsSha256": "0267f14ee8ce1a86bf4d229f02e5221e19dec185cadf01e0950f28c5c136d1da",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "player-milestones",
+          "pixelsSha256": "5984896335ba7cf386cb097ecf72290cc181a6097a0bfb6674e399ae50416647",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "depth-position",
+          "pixelsSha256": "1662d7633ced67bb7ed8f26d6edac91d8a5871f30aa2fdaa6d85ab99a315b40e",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "depth-strengths",
+          "pixelsSha256": "8ab131c747d01c9a76545ae4acdcb6d81fd35ec0e98cebddd23b8419f3d154ac",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "depth-room",
+          "pixelsSha256": "49d7abff1b3ec90e2751c21b3641dedabd17de6c26c99e30f1100263dfa5125f",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "roster-position",
+          "pixelsSha256": "c9f8b4eff6d3c2fbc1f980ce38b87c62f401c5d3d354caa3ea63030cd5368fda",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "roster-strengths",
+          "pixelsSha256": "3d0c5c593ec4b59a672a9a32be81ebe518e2e10e75dde5ec6dd304a00748cc30",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "mentorship",
+          "pixelsSha256": "5e1ae5462943f191acdf794b2dee9371f6e7aa0e90300cc9ce6f21b2e6d2d469",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "player-background",
+          "pixelsSha256": "2b73e1a4b23f39a2cfc787b260eb53e2e0484720d510d7c3fd7ffd2c1fdb7487",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "player-milestones",
+          "pixelsSha256": "db343b0a356eb21b48f8ac6548d91e2d9737dc16ffcb90053280bed747cfab50",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "depth-position",
+          "pixelsSha256": "c67b94b60bd63103da69dac6e89fb7243c6b2f549bcb865ce22c84810d467fb8",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "depth-strengths",
+          "pixelsSha256": "1332bd83a789a462b5cffdf7fa30d02acf9537efc4583cd5bbc47a929f9fe3e0",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "depth-room",
+          "pixelsSha256": "263657b4ef3f623e877cb6b6bbb3a39d0e9953eba8376a32f4f5090678f6f529",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "roster-position",
+          "pixelsSha256": "a61e4ce2231693110252122c5b329d59b4807fd72a60f13ad69b07e6b21c880d",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "roster-strengths",
+          "pixelsSha256": "deba4a5783ba78cd96c403e6840d945e9756943887f4770ac154ba36dee9e782",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "mentorship",
+          "pixelsSha256": "1215b8bc3e989c27c63ea6b43c00e1256edd3418b1cbe683b2ef3cb3cbc237e0",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "player-background",
+          "pixelsSha256": "9bbc2190b5bb1157306b31f5f8a3ac9cca8f56aa36d2e176f4ad598a9cdc8b7a",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "player-milestones",
+          "pixelsSha256": "30ae38c745ad2fe6a52c007816bd6be827151c424a9c27fc4f0685b128f50096",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "depth-position",
+          "pixelsSha256": "3823ef39db2a7dff5d7190b6873cf74836ca22b3eb536f365eb1025090362ef3",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "depth-strengths",
+          "pixelsSha256": "60735fd808e14052c0e01fc2e2c9d2fd92fd2cae53ebcc184cc5be267c7c280b",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "depth-room",
+          "pixelsSha256": "fea6cad26039880cb7aa1e81927253508c4143db1f6b1c45cba23f9339c842ea",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "roster-position",
+          "pixelsSha256": "e46996cae652db1bc3a2f9066683114c00ef691309bf016ad547efe389aae867",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "roster-strengths",
+          "pixelsSha256": "2ba2d30e25ab25e4b54d18b2af68f07be433a5f507e65d802a8196be219ecac2",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "mentorship",
+          "pixelsSha256": "a0cf3622435622c962d1e7cdbb6d720cbe169acc0a3f8ae0da31dcd89cee3bb3",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "player-background",
+          "pixelsSha256": "a63abfcdc1ed7e2461e7ab914f9947d9dc6d1b0d7249989c36ea8956d8668ee2",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "player-milestones",
+          "pixelsSha256": "61b6a73360ad39b04b78e8775ee517123bd8501ccaee38e69f13c6080b2cca32",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "depth-position",
+          "pixelsSha256": "416c2db024a409592070e690d41566df8759d64160932e10d6adbac695b4334a",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "depth-strengths",
+          "pixelsSha256": "8fd97584ced20ea3bb3b9f15c0dd04e9dbd45f63ef9ade2ccab7109854df69d9",
+          "documentOverflowPixels": 0
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "depth-room",
+          "pixelsSha256": "a516946b2624f6ff318771fe97183301d59e71a693d59ea19f931fdf4cf98abb",
+          "documentOverflowPixels": 0
+        }
+      ]
+    }
+  },
+  "hall": {
+    "before": {
+      "sourceRevision": "045b6ec20f97cc7939c7ebadb498002199826559",
+      "artifact": "9d5fd88a22956b37886cff4348dc182a0b4f0081e5a80331793f3bfb5999667f",
+      "results": [
+        {
+          "size": "desktop",
+          "width": 1440,
+          "height": 900,
+          "theme": "dark",
+          "geometry": {
+            "viewport": 1440,
+            "document": 1440,
+            "card": 274,
+            "career": 242,
+            "careerScroll": 242,
+            "grid": 244,
+            "careerLeft": 286,
+            "careerRight": 529,
+            "headerHeight": 116,
+            "headerPosition": "sticky",
+            "careerCenterVisible": true,
+            "ballot": 559,
+            "ballotScroll": 626
+          },
+          "modalBounds": {
+            "width": 760,
+            "left": 340,
+            "right": 1100,
+            "height": 551,
+            "scroll": 758,
+            "client": 758,
+            "scrollHeight": 549,
+            "clientHeight": 549
+          },
+          "roleStatsCorrect": false,
+          "downloadHitTarget": true,
+          "keyboardActionFocusOrderPassed": true,
+          "dialogFocusTrapPassed": true,
+          "escapeReturnedFocus": true
+        },
+        {
+          "size": "desktop",
+          "width": 1440,
+          "height": 900,
+          "theme": "light",
+          "geometry": {
+            "viewport": 1440,
+            "document": 1440,
+            "card": 274,
+            "career": 242,
+            "careerScroll": 242,
+            "grid": 244,
+            "careerLeft": 286,
+            "careerRight": 529,
+            "headerHeight": 116,
+            "headerPosition": "sticky",
+            "careerCenterVisible": true,
+            "ballot": 559,
+            "ballotScroll": 626
+          },
+          "modalBounds": {
+            "width": 760,
+            "left": 340,
+            "right": 1100,
+            "height": 551,
+            "scroll": 758,
+            "client": 758,
+            "scrollHeight": 549,
+            "clientHeight": 549
+          },
+          "roleStatsCorrect": false,
+          "downloadHitTarget": true,
+          "keyboardActionFocusOrderPassed": true,
+          "dialogFocusTrapPassed": true,
+          "escapeReturnedFocus": true
+        },
+        {
+          "size": "reflow720",
+          "width": 720,
+          "height": 450,
+          "theme": "dark",
+          "geometry": {
+            "viewport": 720,
+            "document": 720,
+            "card": 319,
+            "career": 287,
+            "careerScroll": 287,
+            "grid": 289,
+            "careerLeft": 50,
+            "careerRight": 339,
+            "headerHeight": 435,
+            "headerPosition": "sticky",
+            "careerCenterVisible": false,
+            "ballot": 649,
+            "ballotScroll": 649
+          },
+          "modalBounds": {
+            "width": 684,
+            "left": 18,
+            "right": 702,
+            "height": 530,
+            "scroll": 682,
+            "client": 682,
+            "scrollHeight": 528,
+            "clientHeight": 528
+          },
+          "roleStatsCorrect": false,
+          "downloadHitTarget": false,
+          "keyboardActionFocusOrderPassed": true,
+          "dialogFocusTrapPassed": true,
+          "escapeReturnedFocus": true
+        },
+        {
+          "size": "reflow720",
+          "width": 720,
+          "height": 450,
+          "theme": "light",
+          "geometry": {
+            "viewport": 720,
+            "document": 720,
+            "card": 319,
+            "career": 287,
+            "careerScroll": 287,
+            "grid": 289,
+            "careerLeft": 50,
+            "careerRight": 339,
+            "headerHeight": 435,
+            "headerPosition": "sticky",
+            "careerCenterVisible": false,
+            "ballot": 649,
+            "ballotScroll": 649
+          },
+          "modalBounds": {
+            "width": 684,
+            "left": 18,
+            "right": 702,
+            "height": 530,
+            "scroll": 682,
+            "client": 682,
+            "scrollHeight": 528,
+            "clientHeight": 528
+          },
+          "roleStatsCorrect": false,
+          "downloadHitTarget": false,
+          "keyboardActionFocusOrderPassed": true,
+          "dialogFocusTrapPassed": true,
+          "escapeReturnedFocus": true
+        },
+        {
+          "size": "phone320",
+          "width": 320,
+          "height": 568,
+          "theme": "dark",
+          "geometry": {
+            "viewport": 320,
+            "document": 320,
+            "card": 251,
+            "career": 218,
+            "careerScroll": 218,
+            "grid": 220,
+            "careerLeft": 50,
+            "careerRight": 270,
+            "headerHeight": 283,
+            "headerPosition": "sticky",
+            "careerCenterVisible": true,
+            "ballot": 249,
+            "ballotScroll": 626
+          },
+          "modalBounds": {
+            "width": 284,
+            "left": 18,
+            "right": 302,
+            "height": 399,
+            "scroll": 282,
+            "client": 282,
+            "scrollHeight": 397,
+            "clientHeight": 397
+          },
+          "roleStatsCorrect": false,
+          "downloadHitTarget": true,
+          "keyboardActionFocusOrderPassed": true,
+          "dialogFocusTrapPassed": true,
+          "escapeReturnedFocus": true
+        },
+        {
+          "size": "phone320",
+          "width": 320,
+          "height": 568,
+          "theme": "light",
+          "geometry": {
+            "viewport": 320,
+            "document": 320,
+            "card": 251,
+            "career": 218,
+            "careerScroll": 218,
+            "grid": 220,
+            "careerLeft": 50,
+            "careerRight": 270,
+            "headerHeight": 283,
+            "headerPosition": "sticky",
+            "careerCenterVisible": true,
+            "ballot": 249,
+            "ballotScroll": 626
+          },
+          "modalBounds": {
+            "width": 284,
+            "left": 18,
+            "right": 302,
+            "height": 399,
+            "scroll": 282,
+            "client": 282,
+            "scrollHeight": 397,
+            "clientHeight": 397
+          },
+          "roleStatsCorrect": false,
+          "downloadHitTarget": true,
+          "keyboardActionFocusOrderPassed": true,
+          "dialogFocusTrapPassed": true,
+          "escapeReturnedFocus": true
+        }
+      ],
+      "captures": [
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "career",
+          "pixelsSha256": "278ccc758c9ff8f2fb193ff1154d4d2839533d2b64ee4b20cecc97bc064c1a8a"
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "share",
+          "pixelsSha256": "2bc68798533b4447c1b6bb2cd4841a608beedb82235af58b01ff2c3f8addcd8c"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "career",
+          "pixelsSha256": "b590bc685419556427f5a492fc187ee69f11436fbffb2947916c1769d716aaea"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "share",
+          "pixelsSha256": "6b9acf4479b1e651ecc3d22a31ea6fabd59737e856467b316ef5f897b5cd63b6"
+        },
+        {
+          "size": "reflow720",
+          "theme": "dark",
+          "state": "career",
+          "pixelsSha256": "6bcd0b849bb3805582878b0d67b82d45c3315dc0c49da82c6003e44f8c17f70c"
+        },
+        {
+          "size": "reflow720",
+          "theme": "dark",
+          "state": "share",
+          "pixelsSha256": "42089bf30f0b9ecade12df368cfcf6233846b5eb626494efc5f9c88f4c3f08d1"
+        },
+        {
+          "size": "reflow720",
+          "theme": "light",
+          "state": "career",
+          "pixelsSha256": "a78812c0be7d4c9f287e4bb643df3b3e804a8d62d5461d5c06fa742dcba63849"
+        },
+        {
+          "size": "reflow720",
+          "theme": "light",
+          "state": "share",
+          "pixelsSha256": "0b90ec2d5c9001beec7084e69d8845799a772daaf19a012eaa8b5965f42be272"
+        },
+        {
+          "size": "phone320",
+          "theme": "dark",
+          "state": "career",
+          "pixelsSha256": "f1c924c3a40cf3a200f0403c43bf220fa021e6fa914fc43df192ece9e52f9072"
+        },
+        {
+          "size": "phone320",
+          "theme": "dark",
+          "state": "share",
+          "pixelsSha256": "18182de17cf93bef32fd3c4da13565ce719669e4b8874fb128bae4d334a107a7"
+        },
+        {
+          "size": "phone320",
+          "theme": "light",
+          "state": "career",
+          "pixelsSha256": "22974d4b05b70a8a01b591653ec1257d340a89df5add59f42c8fd1aaaac4ec28"
+        },
+        {
+          "size": "phone320",
+          "theme": "light",
+          "state": "share",
+          "pixelsSha256": "38c22cf3d1d224b44a282aa1a0251e70398131d479dc8bd356824668db072b81"
+        }
+      ]
+    },
+    "staging": {
+      "sourceRevision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
+      "artifact": "96e9bca49f40eb7c85d879aa87daf8a6e2ad1c33e55063bdd70a715616544864",
+      "results": [
+        {
+          "size": "desktop",
+          "width": 1440,
+          "height": 900,
+          "theme": "dark",
+          "geometry": {
+            "viewport": 1440,
+            "document": 1440,
+            "card": 274,
+            "career": 242,
+            "careerScroll": 242,
+            "grid": 244,
+            "careerLeft": 286,
+            "careerRight": 529,
+            "headerHeight": 116,
+            "headerPosition": "sticky",
+            "careerCenterVisible": true,
+            "ballot": 559,
+            "ballotScroll": 626
+          },
+          "modalBounds": {
+            "width": 760,
+            "left": 340,
+            "right": 1100,
+            "height": 551,
+            "scroll": 758,
+            "client": 758,
+            "scrollHeight": 549,
+            "clientHeight": 549
+          },
+          "roleStatsCorrect": true,
+          "downloadHitTarget": true,
+          "reopenedCloseVisible": true,
+          "keyboardActionFocusOrderPassed": true,
+          "dialogFocusTrapPassed": true,
+          "escapeReturnedFocus": true
+        },
+        {
+          "size": "desktop",
+          "width": 1440,
+          "height": 900,
+          "theme": "light",
+          "geometry": {
+            "viewport": 1440,
+            "document": 1440,
+            "card": 274,
+            "career": 242,
+            "careerScroll": 242,
+            "grid": 244,
+            "careerLeft": 286,
+            "careerRight": 529,
+            "headerHeight": 116,
+            "headerPosition": "sticky",
+            "careerCenterVisible": true,
+            "ballot": 559,
+            "ballotScroll": 626
+          },
+          "modalBounds": {
+            "width": 760,
+            "left": 340,
+            "right": 1100,
+            "height": 551,
+            "scroll": 758,
+            "client": 758,
+            "scrollHeight": 549,
+            "clientHeight": 549
+          },
+          "roleStatsCorrect": true,
+          "downloadHitTarget": true,
+          "reopenedCloseVisible": true,
+          "keyboardActionFocusOrderPassed": true,
+          "dialogFocusTrapPassed": true,
+          "escapeReturnedFocus": true
+        },
+        {
+          "size": "reflow720",
+          "width": 720,
+          "height": 450,
+          "theme": "dark",
+          "geometry": {
+            "viewport": 720,
+            "document": 720,
+            "card": 319,
+            "career": 287,
+            "careerScroll": 287,
+            "grid": 289,
+            "careerLeft": 50,
+            "careerRight": 339,
+            "headerHeight": 217,
+            "headerPosition": "static",
+            "careerCenterVisible": true,
+            "ballot": 649,
+            "ballotScroll": 649
+          },
+          "modalBounds": {
+            "width": 684,
+            "left": 18,
+            "right": 702,
+            "height": 414,
+            "scroll": 682,
+            "client": 682,
+            "scrollHeight": 528,
+            "clientHeight": 412
+          },
+          "roleStatsCorrect": true,
+          "downloadHitTarget": true,
+          "reopenedCloseVisible": true,
+          "keyboardActionFocusOrderPassed": true,
+          "dialogFocusTrapPassed": true,
+          "escapeReturnedFocus": true
+        },
+        {
+          "size": "reflow720",
+          "width": 720,
+          "height": 450,
+          "theme": "light",
+          "geometry": {
+            "viewport": 720,
+            "document": 720,
+            "card": 319,
+            "career": 287,
+            "careerScroll": 287,
+            "grid": 289,
+            "careerLeft": 50,
+            "careerRight": 339,
+            "headerHeight": 217,
+            "headerPosition": "static",
+            "careerCenterVisible": true,
+            "ballot": 649,
+            "ballotScroll": 649
+          },
+          "modalBounds": {
+            "width": 684,
+            "left": 18,
+            "right": 702,
+            "height": 414,
+            "scroll": 682,
+            "client": 682,
+            "scrollHeight": 528,
+            "clientHeight": 412
+          },
+          "roleStatsCorrect": true,
+          "downloadHitTarget": true,
+          "reopenedCloseVisible": true,
+          "keyboardActionFocusOrderPassed": true,
+          "dialogFocusTrapPassed": true,
+          "escapeReturnedFocus": true
+        },
+        {
+          "size": "phone414",
+          "width": 414,
+          "height": 620,
+          "theme": "dark",
+          "geometry": {
+            "viewport": 414,
+            "document": 414,
+            "card": 345,
+            "career": 312,
+            "careerScroll": 312,
+            "grid": 314,
+            "careerLeft": 50,
+            "careerRight": 364,
+            "headerHeight": 242,
+            "headerPosition": "static",
+            "careerCenterVisible": true,
+            "ballot": 343,
+            "ballotScroll": 626
+          },
+          "modalBounds": {
+            "width": 378,
+            "left": 18,
+            "right": 396,
+            "height": 383,
+            "scroll": 376,
+            "client": 376,
+            "scrollHeight": 381,
+            "clientHeight": 381
+          },
+          "roleStatsCorrect": true,
+          "downloadHitTarget": true,
+          "reopenedCloseVisible": true,
+          "keyboardActionFocusOrderPassed": true,
+          "dialogFocusTrapPassed": true,
+          "escapeReturnedFocus": true
+        },
+        {
+          "size": "phone414",
+          "width": 414,
+          "height": 620,
+          "theme": "light",
+          "geometry": {
+            "viewport": 414,
+            "document": 414,
+            "card": 345,
+            "career": 312,
+            "careerScroll": 312,
+            "grid": 314,
+            "careerLeft": 50,
+            "careerRight": 364,
+            "headerHeight": 242,
+            "headerPosition": "static",
+            "careerCenterVisible": true,
+            "ballot": 343,
+            "ballotScroll": 626
+          },
+          "modalBounds": {
+            "width": 378,
+            "left": 18,
+            "right": 396,
+            "height": 383,
+            "scroll": 376,
+            "client": 376,
+            "scrollHeight": 381,
+            "clientHeight": 381
+          },
+          "roleStatsCorrect": true,
+          "downloadHitTarget": true,
+          "reopenedCloseVisible": true,
+          "keyboardActionFocusOrderPassed": true,
+          "dialogFocusTrapPassed": true,
+          "escapeReturnedFocus": true
+        },
+        {
+          "size": "phone320",
+          "width": 320,
+          "height": 568,
+          "theme": "dark",
+          "geometry": {
+            "viewport": 320,
+            "document": 320,
+            "card": 251,
+            "career": 218,
+            "careerScroll": 218,
+            "grid": 220,
+            "careerLeft": 50,
+            "careerRight": 270,
+            "headerHeight": 283,
+            "headerPosition": "static",
+            "careerCenterVisible": true,
+            "ballot": 249,
+            "ballotScroll": 626
+          },
+          "modalBounds": {
+            "width": 284,
+            "left": 18,
+            "right": 302,
+            "height": 399,
+            "scroll": 282,
+            "client": 282,
+            "scrollHeight": 397,
+            "clientHeight": 397
+          },
+          "roleStatsCorrect": true,
+          "downloadHitTarget": true,
+          "reopenedCloseVisible": true,
+          "keyboardActionFocusOrderPassed": true,
+          "dialogFocusTrapPassed": true,
+          "escapeReturnedFocus": true
+        },
+        {
+          "size": "phone320",
+          "width": 320,
+          "height": 568,
+          "theme": "light",
+          "geometry": {
+            "viewport": 320,
+            "document": 320,
+            "card": 251,
+            "career": 218,
+            "careerScroll": 218,
+            "grid": 220,
+            "careerLeft": 50,
+            "careerRight": 270,
+            "headerHeight": 283,
+            "headerPosition": "static",
+            "careerCenterVisible": true,
+            "ballot": 249,
+            "ballotScroll": 626
+          },
+          "modalBounds": {
+            "width": 284,
+            "left": 18,
+            "right": 302,
+            "height": 399,
+            "scroll": 282,
+            "client": 282,
+            "scrollHeight": 397,
+            "clientHeight": 397
+          },
+          "roleStatsCorrect": true,
+          "downloadHitTarget": true,
+          "reopenedCloseVisible": true,
+          "keyboardActionFocusOrderPassed": true,
+          "dialogFocusTrapPassed": true,
+          "escapeReturnedFocus": true
+        }
+      ],
+      "captures": [
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "career",
+          "pixelsSha256": "3e03825e435942653b8120f09d16e35132a9834a832dba235fc50de5c13d5606"
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "share",
+          "pixelsSha256": "0d78c7dc1237ad2e886ca90b01db633131eecb7a832bc862c71c577888fe76e1"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "career",
+          "pixelsSha256": "0f6b91c73220dec04b8e8fb5a03f06ac19da3fff0297240f220290096050498c"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "share",
+          "pixelsSha256": "80be97aaeb2b6bc0d416aec5697042ac10494b9d4657458b24839574f17c1dcd"
+        },
+        {
+          "size": "reflow720",
+          "theme": "dark",
+          "state": "career",
+          "pixelsSha256": "2bf03cfa7518031d71b0ed31bf3a266e7121bf3aba2908ddff846f92be17727b"
+        },
+        {
+          "size": "reflow720",
+          "theme": "dark",
+          "state": "share",
+          "pixelsSha256": "73de2e3aa396941af0334925521f0d286472d48bdaf872c3906489e506e63c62"
+        },
+        {
+          "size": "reflow720",
+          "theme": "light",
+          "state": "career",
+          "pixelsSha256": "d1f86eb06bedb6184733d5ce50ede104269bf5d31d5b7c4f9e370a4ff7110386"
+        },
+        {
+          "size": "reflow720",
+          "theme": "light",
+          "state": "share",
+          "pixelsSha256": "357b51f7b95906c1e298efebb18dbdbb819a69387cfefd8b07d6c2faf67094c0"
+        },
+        {
+          "size": "phone414",
+          "theme": "dark",
+          "state": "career",
+          "pixelsSha256": "fb2b532bbc113b58d817b35b48eac551edb961a03a6d0c9c3e0004abd8ef825b"
+        },
+        {
+          "size": "phone414",
+          "theme": "dark",
+          "state": "share",
+          "pixelsSha256": "7b565fef12962efa5ccec6f873ba8fa9274c927039dba4f5b1966f174c82b1b6"
+        },
+        {
+          "size": "phone414",
+          "theme": "light",
+          "state": "career",
+          "pixelsSha256": "11fa9982775deecc4c89a208e072daf822a4dc406c605c4986adc17c6a8f52bd"
+        },
+        {
+          "size": "phone414",
+          "theme": "light",
+          "state": "share",
+          "pixelsSha256": "9f2b4b6e507ec1f52303ba343a96dbdca9bbe6e042ba3c157da7ac6b5903cf1a"
+        },
+        {
+          "size": "phone320",
+          "theme": "dark",
+          "state": "career",
+          "pixelsSha256": "cfbf4fdbc864300d22c85dced7de371cecf00c32e0016bc1bb19b3d3863a9cfd"
+        },
+        {
+          "size": "phone320",
+          "theme": "dark",
+          "state": "share",
+          "pixelsSha256": "fee32a42e4c750937f9ced58089d2d3869565253685029ffc0498c9f685956a0"
+        },
+        {
+          "size": "phone320",
+          "theme": "light",
+          "state": "career",
+          "pixelsSha256": "6dc143e8026dd54773ae3c3b4a8d69ff3a7b128a1ff7c21465b8aeee764ebea8"
+        },
+        {
+          "size": "phone320",
+          "theme": "light",
+          "state": "share",
+          "pixelsSha256": "1d739f829fbbbd7d73b0a551d24b6bd47f69a8b923a43cea66403b764bdded96"
+        }
+      ]
+    },
+    "production": {
+      "sourceRevision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
+      "artifact": "96e9bca49f40eb7c85d879aa87daf8a6e2ad1c33e55063bdd70a715616544864",
+      "results": [
+        {
+          "size": "desktop",
+          "width": 1440,
+          "height": 900,
+          "theme": "dark",
+          "geometry": {
+            "viewport": 1440,
+            "document": 1440,
+            "card": 274,
+            "career": 242,
+            "careerScroll": 242,
+            "grid": 244,
+            "careerLeft": 286,
+            "careerRight": 529,
+            "headerHeight": 116,
+            "headerPosition": "sticky",
+            "careerCenterVisible": true,
+            "ballot": 559,
+            "ballotScroll": 626
+          },
+          "modalBounds": {
+            "width": 760,
+            "left": 340,
+            "right": 1100,
+            "height": 551,
+            "scroll": 758,
+            "client": 758,
+            "scrollHeight": 549,
+            "clientHeight": 549
+          },
+          "roleStatsCorrect": true,
+          "downloadHitTarget": true,
+          "reopenedCloseVisible": true,
+          "keyboardActionFocusOrderPassed": true,
+          "dialogFocusTrapPassed": true,
+          "escapeReturnedFocus": true
+        },
+        {
+          "size": "desktop",
+          "width": 1440,
+          "height": 900,
+          "theme": "light",
+          "geometry": {
+            "viewport": 1440,
+            "document": 1440,
+            "card": 274,
+            "career": 242,
+            "careerScroll": 242,
+            "grid": 244,
+            "careerLeft": 286,
+            "careerRight": 529,
+            "headerHeight": 116,
+            "headerPosition": "sticky",
+            "careerCenterVisible": true,
+            "ballot": 559,
+            "ballotScroll": 626
+          },
+          "modalBounds": {
+            "width": 760,
+            "left": 340,
+            "right": 1100,
+            "height": 551,
+            "scroll": 758,
+            "client": 758,
+            "scrollHeight": 549,
+            "clientHeight": 549
+          },
+          "roleStatsCorrect": true,
+          "downloadHitTarget": true,
+          "reopenedCloseVisible": true,
+          "keyboardActionFocusOrderPassed": true,
+          "dialogFocusTrapPassed": true,
+          "escapeReturnedFocus": true
+        },
+        {
+          "size": "reflow720",
+          "width": 720,
+          "height": 450,
+          "theme": "dark",
+          "geometry": {
+            "viewport": 720,
+            "document": 720,
+            "card": 319,
+            "career": 287,
+            "careerScroll": 287,
+            "grid": 289,
+            "careerLeft": 50,
+            "careerRight": 339,
+            "headerHeight": 217,
+            "headerPosition": "static",
+            "careerCenterVisible": true,
+            "ballot": 649,
+            "ballotScroll": 649
+          },
+          "modalBounds": {
+            "width": 684,
+            "left": 18,
+            "right": 702,
+            "height": 414,
+            "scroll": 682,
+            "client": 682,
+            "scrollHeight": 528,
+            "clientHeight": 412
+          },
+          "roleStatsCorrect": true,
+          "downloadHitTarget": true,
+          "reopenedCloseVisible": true,
+          "keyboardActionFocusOrderPassed": true,
+          "dialogFocusTrapPassed": true,
+          "escapeReturnedFocus": true
+        },
+        {
+          "size": "reflow720",
+          "width": 720,
+          "height": 450,
+          "theme": "light",
+          "geometry": {
+            "viewport": 720,
+            "document": 720,
+            "card": 319,
+            "career": 287,
+            "careerScroll": 287,
+            "grid": 289,
+            "careerLeft": 50,
+            "careerRight": 339,
+            "headerHeight": 217,
+            "headerPosition": "static",
+            "careerCenterVisible": true,
+            "ballot": 649,
+            "ballotScroll": 649
+          },
+          "modalBounds": {
+            "width": 684,
+            "left": 18,
+            "right": 702,
+            "height": 414,
+            "scroll": 682,
+            "client": 682,
+            "scrollHeight": 528,
+            "clientHeight": 412
+          },
+          "roleStatsCorrect": true,
+          "downloadHitTarget": true,
+          "reopenedCloseVisible": true,
+          "keyboardActionFocusOrderPassed": true,
+          "dialogFocusTrapPassed": true,
+          "escapeReturnedFocus": true
+        },
+        {
+          "size": "phone414",
+          "width": 414,
+          "height": 620,
+          "theme": "dark",
+          "geometry": {
+            "viewport": 414,
+            "document": 414,
+            "card": 345,
+            "career": 312,
+            "careerScroll": 312,
+            "grid": 314,
+            "careerLeft": 50,
+            "careerRight": 364,
+            "headerHeight": 242,
+            "headerPosition": "static",
+            "careerCenterVisible": true,
+            "ballot": 343,
+            "ballotScroll": 626
+          },
+          "modalBounds": {
+            "width": 378,
+            "left": 18,
+            "right": 396,
+            "height": 383,
+            "scroll": 376,
+            "client": 376,
+            "scrollHeight": 381,
+            "clientHeight": 381
+          },
+          "roleStatsCorrect": true,
+          "downloadHitTarget": true,
+          "reopenedCloseVisible": true,
+          "keyboardActionFocusOrderPassed": true,
+          "dialogFocusTrapPassed": true,
+          "escapeReturnedFocus": true
+        },
+        {
+          "size": "phone414",
+          "width": 414,
+          "height": 620,
+          "theme": "light",
+          "geometry": {
+            "viewport": 414,
+            "document": 414,
+            "card": 345,
+            "career": 312,
+            "careerScroll": 312,
+            "grid": 314,
+            "careerLeft": 50,
+            "careerRight": 364,
+            "headerHeight": 242,
+            "headerPosition": "static",
+            "careerCenterVisible": true,
+            "ballot": 343,
+            "ballotScroll": 626
+          },
+          "modalBounds": {
+            "width": 378,
+            "left": 18,
+            "right": 396,
+            "height": 383,
+            "scroll": 376,
+            "client": 376,
+            "scrollHeight": 381,
+            "clientHeight": 381
+          },
+          "roleStatsCorrect": true,
+          "downloadHitTarget": true,
+          "reopenedCloseVisible": true,
+          "keyboardActionFocusOrderPassed": true,
+          "dialogFocusTrapPassed": true,
+          "escapeReturnedFocus": true
+        },
+        {
+          "size": "phone320",
+          "width": 320,
+          "height": 568,
+          "theme": "dark",
+          "geometry": {
+            "viewport": 320,
+            "document": 320,
+            "card": 251,
+            "career": 218,
+            "careerScroll": 218,
+            "grid": 220,
+            "careerLeft": 50,
+            "careerRight": 270,
+            "headerHeight": 283,
+            "headerPosition": "static",
+            "careerCenterVisible": true,
+            "ballot": 249,
+            "ballotScroll": 626
+          },
+          "modalBounds": {
+            "width": 284,
+            "left": 18,
+            "right": 302,
+            "height": 399,
+            "scroll": 282,
+            "client": 282,
+            "scrollHeight": 397,
+            "clientHeight": 397
+          },
+          "roleStatsCorrect": true,
+          "downloadHitTarget": true,
+          "reopenedCloseVisible": true,
+          "keyboardActionFocusOrderPassed": true,
+          "dialogFocusTrapPassed": true,
+          "escapeReturnedFocus": true
+        },
+        {
+          "size": "phone320",
+          "width": 320,
+          "height": 568,
+          "theme": "light",
+          "geometry": {
+            "viewport": 320,
+            "document": 320,
+            "card": 251,
+            "career": 218,
+            "careerScroll": 218,
+            "grid": 220,
+            "careerLeft": 50,
+            "careerRight": 270,
+            "headerHeight": 283,
+            "headerPosition": "static",
+            "careerCenterVisible": true,
+            "ballot": 249,
+            "ballotScroll": 626
+          },
+          "modalBounds": {
+            "width": 284,
+            "left": 18,
+            "right": 302,
+            "height": 399,
+            "scroll": 282,
+            "client": 282,
+            "scrollHeight": 397,
+            "clientHeight": 397
+          },
+          "roleStatsCorrect": true,
+          "downloadHitTarget": true,
+          "reopenedCloseVisible": true,
+          "keyboardActionFocusOrderPassed": true,
+          "dialogFocusTrapPassed": true,
+          "escapeReturnedFocus": true
+        }
+      ],
+      "captures": [
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "career",
+          "pixelsSha256": "821b4503cf9668361dfc007f15369edde33fd66f67f1181db4cca39241e9a9ea"
+        },
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "share",
+          "pixelsSha256": "c4b0f84ca1df11f4a2aede63e9b5d22a02af7cc29f5d11e571b7f7256e1c8034"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "career",
+          "pixelsSha256": "0f6b91c73220dec04b8e8fb5a03f06ac19da3fff0297240f220290096050498c"
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "share",
+          "pixelsSha256": "80be97aaeb2b6bc0d416aec5697042ac10494b9d4657458b24839574f17c1dcd"
+        },
+        {
+          "size": "reflow720",
+          "theme": "dark",
+          "state": "career",
+          "pixelsSha256": "2bf03cfa7518031d71b0ed31bf3a266e7121bf3aba2908ddff846f92be17727b"
+        },
+        {
+          "size": "reflow720",
+          "theme": "dark",
+          "state": "share",
+          "pixelsSha256": "73de2e3aa396941af0334925521f0d286472d48bdaf872c3906489e506e63c62"
+        },
+        {
+          "size": "reflow720",
+          "theme": "light",
+          "state": "career",
+          "pixelsSha256": "d1f86eb06bedb6184733d5ce50ede104269bf5d31d5b7c4f9e370a4ff7110386"
+        },
+        {
+          "size": "reflow720",
+          "theme": "light",
+          "state": "share",
+          "pixelsSha256": "357b51f7b95906c1e298efebb18dbdbb819a69387cfefd8b07d6c2faf67094c0"
+        },
+        {
+          "size": "phone414",
+          "theme": "dark",
+          "state": "career",
+          "pixelsSha256": "1903bb9471f6c4ab5b0c8cac49943f946e63066ff466ea3f091272f352e56a57"
+        },
+        {
+          "size": "phone414",
+          "theme": "dark",
+          "state": "share",
+          "pixelsSha256": "249332d4f5234315b2bf98ad612d100bf66be95bb041f18d75634af4f8b6484a"
+        },
+        {
+          "size": "phone414",
+          "theme": "light",
+          "state": "career",
+          "pixelsSha256": "11fa9982775deecc4c89a208e072daf822a4dc406c605c4986adc17c6a8f52bd"
+        },
+        {
+          "size": "phone414",
+          "theme": "light",
+          "state": "share",
+          "pixelsSha256": "9f2b4b6e507ec1f52303ba343a96dbdca9bbe6e042ba3c157da7ac6b5903cf1a"
+        },
+        {
+          "size": "phone320",
+          "theme": "dark",
+          "state": "career",
+          "pixelsSha256": "cfbf4fdbc864300d22c85dced7de371cecf00c32e0016bc1bb19b3d3863a9cfd"
+        },
+        {
+          "size": "phone320",
+          "theme": "dark",
+          "state": "share",
+          "pixelsSha256": "fee32a42e4c750937f9ced58089d2d3869565253685029ffc0498c9f685956a0"
+        },
+        {
+          "size": "phone320",
+          "theme": "light",
+          "state": "career",
+          "pixelsSha256": "6dc143e8026dd54773ae3c3b4a8d69ff3a7b128a1ff7c21465b8aeee764ebea8"
+        },
+        {
+          "size": "phone320",
+          "theme": "light",
+          "state": "share",
+          "pixelsSha256": "1d739f829fbbbd7d73b0a551d24b6bd47f69a8b923a43cea66403b764bdded96"
+        }
+      ]
+    }
+  },
+  "visualReceipt": {
+    "sourceRevision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
+    "artifactFingerprint": {
+      "digest": "96e9bca49f40eb7c85d879aa87daf8a6e2ad1c33e55063bdd70a715616544864"
+    },
+    "inspection": {
+      "renderedPixelsReviewed": true,
+      "blockingDefectsOpen": 0,
+      "reviewedAt": "2026-12-15T10:03:33.522Z",
+      "reviewScope": "Roster, depth chart, player profile and Hall of Fame in desktop Chromium"
+    }
+  },
+  "remaining": "Production database role verification, support mailbox delivery and reply, a named support operator, participant observations, and beta and launch approval remain open. Broader accessibility and field performance remain unverified. Some archived player updates still display internal award codes."
+}

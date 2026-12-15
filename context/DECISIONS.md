@@ -97,3 +97,7 @@ Admit transfer concurrency results only when PostgreSQL observes all intended wr
 ## 2026-12-15 — Session 145 — Hall of Fame and long-career load
 
 Keep Hall output and saved career data stable while removing full timelines from ballot and gallery computation. Evaluate long-career load with matched exact artifacts in both browser runtimes.
+
+## 2026-12-15 — Session 145 — Player stories and full-roster evaluation
+
+Use recorded season totals for career milestones and credit a club only when all appearances in that season are recorded for that club. Keep the optional development program tied to the existing offseason training slot. Show position priorities by default so GMs can compare the same ratings in a position group.

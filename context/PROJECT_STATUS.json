@@ -4,7 +4,7 @@
   "name": "Franchise Architect: Football",
   "status": "active",
   "health": "yellow",
-  "currentFocus": "Release truth is receipt-derived: 9 production routes, origin health at cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6, required edge headers verified; evidence current through 2026-12-16T06:31:00.737Z. Launch remains HOLD; independent gates are not collapsed.",
+  "currentFocus": "Release truth is receipt-derived: 9 production routes, origin health at 3cd03e2fd1ea820e70536a017391b3b967745d86, required edge headers verified; evidence current through 2026-12-16T09:58:55.352Z. Launch remains HOLD; independent gates are not collapsed.",
   "nextMilestone": "Prove delivered on-domain email and reply identity; record founder approval bound to the candidate; reconcile authoritative lifecycle state before any launch flip.",
   "blockers": [
     "Launch HOLD — email-delivery-unverified, founder-approval-unverified, lifecycle-authority-unverified."
@@ -22,12 +22,12 @@
     "protocol": "oidc-authorization-code-s256-pkce",
     "migrationPosture": "passport-v1-artifacts-removed; relying-party registration and end-to-end verification still required"
   },
-  "truthAuditStatus": "Twelve local named-save loads used three matched pairs per runtime. Desktop worker median load fell from 16.47 to 12.25 seconds, with a faster load in all three pairs. Phone-width in-page median load rose from 15.79 to 16.52 seconds, with a faster load in two of three pairs. The ballot and gallery data, recovery snapshot digest and stored save size matched in both profiles. Phone hardware, field timing and the broader no-regression threshold remain unverified. Participant playtests, support inbox and operator evidence, the production database role and lifecycle approval remain open.",
+  "truthAuditStatus": "Three seeded leagues generated 6,624 player biographies. Every biography was distinct within its league when school names were included. Excluding school names, distinct story combinations increased from 2,972 to 4,849 across those same three leagues. Existing biography fields and each player’s training skill matched the prior release. Matched desktop and phone Chromium checks covered light and dark themes, a 60-player roster in all 10 position groups, rating-bar values, two player profiles, and the mentorship controls. The Hall pass added a 720 × 450 viewport and verified pointer access and dialog focus. The same-browser rollback rehearsal reopened the candidate’s save on the prior release, advanced one week, and restored the save and portrait on the new release. Production database role verification, support mailbox delivery and reply, a named support operator, participant observations, and beta and launch approval remain open. Broader accessibility and field performance remain unverified. Some archived player updates still display internal award codes.",
   "truthAuditLastRun": "2026-12-15",
   "ignisScore": 41796,
   "ignisGrade": "FORGE",
   "ignisLastComputed": "2026-12-12",
-  "testSuiteStatus": "Exact CI 49467531527 passed 11 required jobs. Pages 49467751488 passed 339 responsive checks.",
+  "testSuiteStatus": "Exact CI 49496488430 passed 11 required jobs. Pages 49496881097 passed 339 responsive checks.",
   "testsPassing": null,
   "testsTotal": null,
   "session8Summary": {
@@ -194,7 +194,7 @@
   "runtimeUrl": "https://playfranchisearchitect.com/",
   "entropyScore": 0.177,
   "entropyLastComputed": "2026-12-12",
-  "lastSessionSummary": "The Hall of Fame counts the award archive once per candidate batch and reads title and club records directly from player seasons. It no longer builds full player timelines to display the ballot and gallery. Pages cdb8fd0d passed all 11 exact CI jobs, all 339 responsive checks and 14 provenance checks on each origin. The browser-rendered Hall of Fame ballot and gallery showed the same content in both themes at desktop and phone widths on the baseline, staging and production. The staged homepage passed its lab gate at 1140 ms desktop and 1028 ms at phone width. The Community API reported HTTP 200 with schema 5 on 2c9f8ded.",
+  "lastSessionSummary": "Fictional player backgrounds now include a position-specific high school moment and a college training detail. Recorded milestones show a player’s first appearances and starts, first established season and recorded position changes. Club notes can carry into season awards and the offseason. Roster and the grouped depth chart switch between common position grades and each player’s strengths. The full depth chart includes numeric rating bars. Returning saves skip the first-run opening prompt. The Hall gallery and download use the same position-specific career numbers. Short-screen controls and the share dialog stay reachable. The roster mentorship editor no longer widens the phone viewport. Staging and production both serve 3cd03e2f. Exact CI passed 11 jobs, the deployment workflow recorded 339 responsive checks, and each origin passed 14 provenance checks. The staged homepage’s median Largest Contentful Paint was 496 ms on desktop and 464 ms at phone width. The Community API remained ready on 2c9f8ded with schema 5.",
   "testingSurfaces": [
     {
       "type": "local",
@@ -261,16 +261,16 @@
     "schemaVersion": "1.1",
     "kind": "structured-release-evidence",
     "source": "scripts/launch-evidence-report.mjs",
-    "receiptSha256": "4311eabab2f13c81cbc451542a096803d40fca9ba6d877c613d099cbcd2d15f1",
-    "checkedAt": "2026-12-15T06:31:00.737Z",
+    "receiptSha256": "42aaf1338b8ba8a4a9eb089ddfd706600d53c83ca7fbdfb796eb34a761e56d60",
+    "checkedAt": "2026-12-15T09:58:55.352Z",
     "evidenceWindow": {
-      "observedAt": "2026-12-15T06:31:00.737Z",
+      "observedAt": "2026-12-15T09:58:55.352Z",
       "maxAgeMs": 86400000,
-      "expiresAt": "2026-12-16T06:31:00.737Z",
+      "expiresAt": "2026-12-16T09:58:55.352Z",
       "statusAtIssue": "current"
     },
     "runtimeUrl": "https://playfranchisearchitect.com",
-    "deployedRevision": "cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6",
+    "deployedRevision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
     "routes": {
       "verified": true,
       "checked": 9
@@ -291,7 +291,7 @@
     },
     "exactRevision": {
       "verified": true,
-      "expected": "cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6"
+      "expected": "3cd03e2fd1ea820e70536a017391b3b967745d86"
     },
     "independentStaging": {
       "verified": true
@@ -312,11 +312,11 @@
   },
   "stagingAuthority": {
     "schemaVersion": "1.0",
-    "receiptSha256": "c78a17caae048b0720135dacd04dfc7198edbbb89d9cb129bf577470e5503f41",
-    "sourceRevision": "cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6",
+    "receiptSha256": "d155586646d6792a2193ee458daddc6c4cfc07f900876b02dc354252a244a749",
+    "sourceRevision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
     "artifactFingerprint": {
       "algorithm": "sha256",
-      "digest": "de3170ff3f0572efa7a778926b105382ed57653d1a61544a74da194324bb22b8",
+      "digest": "96e9bca49f40eb7c85d879aa87daf8a6e2ad1c33e55063bdd70a715616544864",
       "files": 499,
       "exclusions": [
         "_health",
@@ -324,46 +324,46 @@
         "edge-policy-receipt.json"
       ]
     },
-    "deploymentId": "61dd7875-5761-4469-be64-07a715314f9e",
+    "deploymentId": "40f314e0-732d-404c-befe-eadc372c9fc8",
     "stableUrl": "https://staging.playfranchisearchitect.com",
     "domainStatus": "active",
     "provenance": {
       "status": "verified",
       "checksPassed": 14,
       "checksTotal": 14,
-      "checkedAt": "2026-12-15T05:01:35.959Z"
+      "checkedAt": "2026-12-15T08:17:11.881Z"
     },
     "rollback": {
-      "previousDeploymentId": "f1b64fa4-e845-4d50-a38e-1774747d75a8",
+      "previousDeploymentId": "6a076983-3b8a-4118-90be-8474a4b075ef",
       "available": true
     },
     "verified": true,
-    "observedAt": "2026-12-15T05:01:35.959Z"
+    "observedAt": "2026-12-15T08:17:11.882Z"
   },
-  "lastCloseoutAt": "2026-12-15T06:30:32.504Z",
+  "lastCloseoutAt": "2026-12-15T09:58:54.348Z",
   "performanceAuthority": {
     "schemaVersion": "1.0",
-    "sourceRevision": "cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6",
-    "artifactDigest": "de3170ff3f0572efa7a778926b105382ed57653d1a61544a74da194324bb22b8",
+    "sourceRevision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
+    "artifactDigest": "96e9bca49f40eb7c85d879aa87daf8a6e2ad1c33e55063bdd70a715616544864",
     "origin": "https://staging.playfranchisearchitect.com",
     "route": "/",
     "verified": true,
-    "observedAt": "2026-12-15T05:07:12.442Z",
-    "receipt": "reports/s145-long-career-release.json",
-    "receiptSha256": "8d60a3582cbbf3df1108c1fbd620a894c9b283e6ba7b833f717de5457e60840b",
+    "observedAt": "2026-12-15T08:22:51.000Z",
+    "receipt": "reports/s145-player-story-workspaces-release.json",
+    "receiptSha256": "7d68fef940e8bd531954b66d7cef13450e5d2794f76f9fec94ff32d84c286a4d",
     "profiles": [
       {
         "name": "desktop",
-        "runs": 7,
-        "lcpMs": 1140,
+        "runs": 3,
+        "lcpMs": 496,
         "inpMs": 24,
         "cls": 0.0122
       },
       {
         "name": "mobile",
-        "runs": 7,
-        "lcpMs": 1028,
-        "inpMs": 32,
+        "runs": 3,
+        "lcpMs": 464,
+        "inpMs": 16,
         "cls": 0.0483
       }
     ],
@@ -372,31 +372,31 @@
   "releaseAuthority": {
     "schemaVersion": "1.0",
     "kind": "unified-release-authority",
-    "observedAt": "2026-12-15T06:32:53.491Z",
+    "observedAt": "2026-12-15T10:03:34.162Z",
     "status": "verified",
-    "sourceRevision": "cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6",
-    "publicationRevision": "cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6",
+    "sourceRevision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
+    "publicationRevision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
     "publicationDelta": null,
     "artifactFingerprint": {
       "algorithm": "sha256",
-      "digest": "de3170ff3f0572efa7a778926b105382ed57653d1a61544a74da194324bb22b8"
+      "digest": "96e9bca49f40eb7c85d879aa87daf8a6e2ad1c33e55063bdd70a715616544864"
     },
     "identities": {
       "staging": {
-        "sourceRevision": "cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6",
-        "artifactDigest": "de3170ff3f0572efa7a778926b105382ed57653d1a61544a74da194324bb22b8"
+        "sourceRevision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
+        "artifactDigest": "96e9bca49f40eb7c85d879aa87daf8a6e2ad1c33e55063bdd70a715616544864"
       },
       "production": {
-        "sourceRevision": "cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6",
-        "artifactDigest": "de3170ff3f0572efa7a778926b105382ed57653d1a61544a74da194324bb22b8"
+        "sourceRevision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
+        "artifactDigest": "96e9bca49f40eb7c85d879aa87daf8a6e2ad1c33e55063bdd70a715616544864"
       },
       "visual": {
-        "sourceRevision": "cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6",
-        "artifactDigest": "de3170ff3f0572efa7a778926b105382ed57653d1a61544a74da194324bb22b8"
+        "sourceRevision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
+        "artifactDigest": "96e9bca49f40eb7c85d879aa87daf8a6e2ad1c33e55063bdd70a715616544864"
       },
       "performance": {
-        "sourceRevision": "cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6",
-        "artifactDigest": "de3170ff3f0572efa7a778926b105382ed57653d1a61544a74da194324bb22b8"
+        "sourceRevision": "3cd03e2fd1ea820e70536a017391b3b967745d86",
+        "artifactDigest": "96e9bca49f40eb7c85d879aa87daf8a6e2ad1c33e55063bdd70a715616544864"
       }
     },
     "checks": [
@@ -442,12 +442,12 @@
       "note": "Backend runtime is independently attested and is not collapsed into the static artifact identity."
     },
     "receipts": {
-      "stagingSha256": "ee6fb17657b5141d05f08c54495f9ccd84dd9380f4cac33537f5ffa935562b67",
-      "productionSha256": "3922816af815ed2b1570e4f2a0089bfa94764a7121a23b1c04a9b3e74bb3e6a1",
-      "visualSha256": "997431513668c28e24aeb0b3abc17ca8f68ec4664f03758fb784e6f2df675d94",
-      "performanceSha256": "2acb9a77c4f16385cafbe597a06c8794765ef9dd7ab82fc0ba3d7c411efc7dd7"
+      "stagingSha256": "7eec097a2406559c54642500eb7e5dedfb54f9982d2b2fff6590d32abaf95157",
+      "productionSha256": "468727f3776baf7a5456e8f2293c97fd208cd7634c597927b983381576537664",
+      "visualSha256": "ee1c6217ee2d5025a38e2fa362e526f14708fba63a508745b6d119e7a7afd69f",
+      "performanceSha256": "f91d7b23bc133e30664702564642b49e8d9549307509e317d67303a7924bce28"
     },
-    "receiptSha256": "2735a8f2ee2abe3adb01dfa6894eee2b1142691b9afb479ef898d1eb48c76186"
+    "receiptSha256": "4b81b9fb9f2d0b6d94a4b9249ef66b973a2a3b4f646583581c7542b281de74bb"
   },
   "launchReady": false,
   "sil": {
@@ -479,9 +479,9 @@
   "sessionState": {
     "version": 1,
     "durableSession": 145,
-    "currentFocus": "Release truth is receipt-derived: 9 production routes, origin health at cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6, required edge headers verified; evidence current through 2026-12-16T06:31:00.737Z. Launch remains HOLD; independent gates are not collapsed.",
+    "currentFocus": "Release truth is receipt-derived: 9 production routes, origin health at 3cd03e2fd1ea820e70536a017391b3b967745d86, required edge headers verified; evidence current through 2026-12-16T09:58:55.352Z. Launch remains HOLD; independent gates are not collapsed.",
     "nextMilestone": "Prove delivered on-domain email and reply identity; record founder approval bound to the candidate; reconcile authoritative lifecycle state before any launch flip.",
-    "lastSessionSummary": "The Hall of Fame counts the award archive once per candidate batch and reads title and club records directly from player seasons. It no longer builds full player timelines to display the ballot and gallery. Pages cdb8fd0d passed all 11 exact CI jobs, all 339 responsive checks and 14 provenance checks on each origin. The browser-rendered Hall of Fame ballot and gallery showed the same content in both themes at desktop and phone widths on the baseline, staging and production. The staged homepage passed its lab gate at 1140 ms desktop and 1028 ms at phone width. The Community API reported HTTP 200 with schema 5 on 2c9f8ded."
+    "lastSessionSummary": "Fictional player backgrounds now include a position-specific high school moment and a college training detail. Recorded milestones show a player’s first appearances and starts, first established season and recorded position changes. Club notes can carry into season awards and the offseason. Roster and the grouped depth chart switch between common position grades and each player’s strengths. The full depth chart includes numeric rating bars. Returning saves skip the first-run opening prompt. The Hall gallery and download use the same position-specific career numbers. Short-screen controls and the share dialog stay reachable. The roster mentorship editor no longer widens the phone viewport. Staging and production both serve 3cd03e2f. Exact CI passed 11 jobs, the deployment workflow recorded 339 responsive checks, and each origin passed 14 provenance checks. The staged homepage’s median Largest Contentful Paint was 496 ms on desktop and 464 ms at phone width. The Community API remained ready on 2c9f8ded with schema 5."
   },
   "partialCloseout": {
     "session": 117,

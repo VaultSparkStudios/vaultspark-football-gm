@@ -403,6 +403,11 @@
           "at": "2026-12-14T13:11:27.307Z",
           "status": "shipped",
           "note": "All ten position lenses, prospect redaction and missing samples passed. Both hosted origins exercised ratings and production, physical profile, and keyboard focus return."
+        },
+        {
+          "at": "2026-12-15T10:04:51.391Z",
+          "status": "shipped",
+          "note": "The live dossier presents fictional pre-pro detail, recorded career milestones, optional offseason training, and position ratings in two themes at desktop and phone widths. Existing formative details and the trainable skill matched the prior release across 6,624 players. See reports/s145-player-story-workspaces-release.json."
         }
       ],
       "ladder": {
@@ -565,6 +570,11 @@
           "at": "2026-12-15T02:15:04.156Z",
           "status": "shipped",
           "note": "The exact staging and production browser sessions verified every roster identity across all 10 positions, read-only overview and five key rating meters per tested profile. The focused browser verified a position pivot and an offseason skill assignment. The separate authorized participant trial remains open under Position Room Practice."
+        },
+        {
+          "at": "2026-12-15T10:04:51.400Z",
+          "status": "shipped",
+          "note": "The live roster and full grouped depth chart switch between common position grades and each player’s top strengths. The all-position chart included every one of 60 rostered players in ten groups, and the visible meters matched the recorded grades. See reports/s145-player-story-workspaces-release.json."
         }
       ],
       "ladder": {
@@ -626,6 +636,11 @@
           "at": "2026-12-14T16:38:13.224Z",
           "status": "blocked",
           "note": "Exact staging verified the desktop worker and phone-width in-page runtime. In each fresh browser profile, a rejected checkpoint displayed a warning. Retry saved the applied week without advancing again, and reload restored it. The unassisted guest pilot remains open."
+        },
+        {
+          "at": "2026-12-15T10:04:51.406Z",
+          "status": "blocked",
+          "note": "An established 30-season save opens without the first-run contract on both hosted origins. A previous release reopened the new checkpoint, advanced a week, and the candidate restored its save and portrait. Unaided participant observations remain open. See reports/s145-player-story-workspaces-release.json."
         }
       ],
       "ladder": {
@@ -843,6 +858,11 @@
           "at": "2026-12-15T06:32:53.511Z",
           "status": "blocked",
           "note": "Twelve local named-save loads used three matched pairs per runtime. Desktop worker median load fell from 16.47 to 12.25 seconds, with a faster load in all three pairs. Phone-width in-page median load rose from 15.79 to 16.52 seconds, with a faster load in two of three pairs. The ballot and gallery data, recovery snapshot digest and stored save size matched in both profiles. Phone hardware, field timing and the broader no-regression threshold remain unverified. The five-pair short-journey run measured phone-width warm-resume medians of 3147 and 7031 ms. A separate six-block run tested every order of the previous build, the candidate and an identical previous-build control. The corresponding warm-resume medians were 2919, 3066 and 2790 ms. Keep both observations in the performance record. Evidence is in reports/s145-long-career-release.json."
+        },
+        {
+          "at": "2026-12-15T10:04:51.424Z",
+          "status": "blocked",
+          "note": "The phone roster no longer widened the viewport by 144 pixels. Exact staging and production workspace checks found zero document overflow, and the short-height Hall controls were reachable. Broader field performance and in-page phone timing remain open. See reports/s145-player-story-workspaces-release.json."
         }
       ],
       "ladder": {
@@ -1030,6 +1050,11 @@
           "at": "2026-12-14T13:11:27.333Z",
           "status": "shipped",
           "note": "Fictional team identities, trade and lineup links, and observed usage persist after archive pruning and reload. The exact hosted simulation contract passed."
+        },
+        {
+          "at": "2026-12-15T10:04:51.413Z",
+          "status": "shipped",
+          "note": "The Hall gallery and share card use the same role-specific totals. Production browser checks verified offensive-line career output, keyboard focus and Escape, pointer access, and re-opening on short screens. See reports/s145-player-story-workspaces-release.json."
         }
       ],
       "ladder": {
@@ -1390,5 +1415,5 @@
     "premiseDigest": "6d3ed853b7a764952c2e622ad1b707c969a15f1d7aff03b7c3078e9ef2b0933e",
     "implementationDirty": []
   },
-  "executionUpdatedAt": "2026-12-15T06:32:53.511Z"
+  "executionUpdatedAt": "2026-12-15T10:04:51.424Z"
 }

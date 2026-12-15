@@ -366,3 +366,7 @@ Preserve the 682 score. Use a database-backed start barrier and separate exact r
 ## 2026-12-15 — Session 145 — Hall of Fame and long-career load
 
 The raw route and the recovery barrier now have separate timings in the long-career receipt. Compare the Hall projection and post-reload snapshot before attributing a gain to the optimization. Preserve score 682.
+
+## 2026-12-15 — Session 145 — Player stories and full-roster evaluation
+
+Check roster document width after asynchronous panels populate. A closed selector with long options can widen the entire page. Verify before and after widths and measurement equality in the rating graph. Preserve score 682.
