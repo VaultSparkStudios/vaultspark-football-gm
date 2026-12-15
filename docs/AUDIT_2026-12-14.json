@@ -469,6 +469,16 @@
           "at": "2026-12-14T22:04:31.078Z",
           "status": "blocked",
           "note": "An independent live rival-roster probe timed out waiting for one visible player thumbnail. The homepage release uses the same application source as its predecessor. The 52 production viewport captures and separate live guest replay passed. Thumbnail reliability and blinded recognition remain open."
+        },
+        {
+          "at": "2026-12-15T00:02:13.972Z",
+          "status": "implementation-verified",
+          "note": "Both local timing regressions failed before the repair and passed afterward. Both Pages origins passed the delayed-module check at desktop and phone widths. The resulting states were captured in both themes. The staged and live rival trades preserved face and body geometry, updated the kit and restored the same portrait after importing the save on a phone-width browser. The front, side and lateral-cut views used the same WebGL character path in staging. The current costume treatment remains simplified and the source models country, upbringing and family identity. All 6,624 sampled generated players lacked a city and state. The earlier isolated timeout has no proven cause and blinded human recognition remains unmeasured."
+        },
+        {
+          "at": "2026-12-15T00:03:16.128Z",
+          "status": "blocked",
+          "note": "Local tests verified both portrait timing fixes. Production separately verified delayed module recovery and the full trade and reload journey. The game renders a stylized 3D avatar on supported browsers. The blinded human recognition threshold remains unmeasured."
         }
       ],
       "ladder": {
@@ -778,6 +788,11 @@
           "at": "2026-12-14T22:03:40.778Z",
           "status": "blocked",
           "note": "The homepage embeds a full-size WebP of its current screenshot. The compressed HTML fell from 154,414 to 98,312 bytes in the like-for-like gzip measurement, a 36% reduction. Staging and production delivered fewer homepage bytes at desktop and phone widths and retained the original public JPEG URL. In five paired local browser runs per viewport with homepage transfer limited to 100 KB/s, the desktop median largest paint was 3184 ms before and 2464 ms after. Median time to the setup-ready state was 3483 to 2773 ms on desktop and 3437 to 2746 ms at phone width. Phone-width largest paint measured 1560 and 1556 ms. On staging, seven cold runs per profile measured median Largest Contentful Paint at 4468 ms on desktop and 4356 ms at phone width. The homepage performance gate remains open. Direct HTTP probes from the workstation measured median first-byte times of 2210 ms on staging and 1941 ms on the Pages alias serving the same bytes. Field results remain unmeasured."
+        },
+        {
+          "at": "2026-12-15T00:02:13.982Z",
+          "status": "blocked",
+          "note": "Seven cold staging runs per profile measured median Largest Contentful Paint at 348 ms on desktop and 368 ms at phone width. Five repeat runs measured 368 and 288 ms. The prior production build served byte-identical homepage HTML and also passed at 308 and 392 ms in the same window. The current lab gate passed. The earlier slow window is documented, and field performance remains unmeasured. Both exact builds reopened the same 30-season checkpoint at both widths. The desktop median named-load time was 12797 ms on the prior build and 12801 ms on the candidate. Desktop league startup was slower in the paired run (1982 to 2445 ms) and the short repeat (2485 to 3465 ms). None of the 20 repeat starts requested the watched portrait modules before Ready. The cause of the local timing difference remains unexplained."
         }
       ],
       "ladder": {
@@ -834,6 +849,16 @@
           "at": "2026-12-14T13:11:27.327Z",
           "status": "shipped",
           "note": "Shared redaction-aware decision evidence passed all ten position lenses. Four exact staged offline profiles made zero model requests and required explicit human staging. Week and ledger were unchanged."
+        },
+        {
+          "at": "2026-12-15T00:02:13.992Z",
+          "status": "implementation-verified",
+          "note": "AI Advisor Brief is the Desk label, and Depth Chart names its export for an AI chat. Public machine navigation points to the same controls. The three schemas remain byte-identical and the proposal preview still requires the player to make a choice."
+        },
+        {
+          "at": "2026-12-15T00:03:16.196Z",
+          "status": "shipped",
+          "note": "The AI Advisor Brief label is live on the Desk, the lineup brief control names an AI chat, and both public discovery routes describe the same workflow. All three published versioned schemas remain byte-identical."
         }
       ],
       "ladder": {
@@ -878,7 +903,7 @@
       "readinessArea": "core journeys and product correctness",
       "stageRationale": "Supports core journeys and product correctness in beta preparation. The same seed produces stable projections and outcomes. Practice leaves the active career intact and players can explain which choice changed usage.",
       "planOutcome": 10,
-      "status": "pending",
+      "status": "blocked",
       "executionLog": [
         {
           "at": "2026-12-14T08:42:35.704Z",
@@ -889,6 +914,11 @@
           "at": "2026-12-14T13:11:27.330Z",
           "status": "implementation-verified",
           "note": "Exact hosted seeded comparison and versioned replay yielded real starter usage and preserved the open career. Unassisted player explanation and return remain unmeasured."
+        },
+        {
+          "at": "2026-12-15T00:02:14.000Z",
+          "status": "blocked",
+          "note": "The exact earlier hosted seeded replay preserved the active career. Final acceptance needs authorized participants to identify which lineup change changed usage and return to their career unaided."
         }
       ],
       "ladder": {
@@ -1060,7 +1090,7 @@
       "readinessArea": "core journeys and product correctness",
       "stageRationale": "Supports core journeys and product correctness in beta preparation. The sample loads without guest storage access or incidental sharing and visitors can explain the core loop.",
       "planOutcome": 13,
-      "status": "pending",
+      "status": "blocked",
       "executionLog": [
         {
           "at": "2026-12-14T08:42:35.722Z",
@@ -1076,6 +1106,11 @@
           "at": "2026-12-14T15:47:26.874Z",
           "status": "implementation-verified",
           "note": "The exact released sample was toggled twice on desktop production and phone-width staging with zero private-save access and zero requests during toggling. Visitor understanding is still unmeasured."
+        },
+        {
+          "at": "2026-12-15T00:02:14.009Z",
+          "status": "blocked",
+          "note": "The released sample switched teams with no access to guest saves or outgoing requests during the toggle. Final acceptance needs authorized visitors to explain the core loop after using the sample."
         }
       ],
       "ladder": {
@@ -1192,7 +1227,7 @@
       "readinessArea": "core journeys and product correctness",
       "stageRationale": "Supports core journeys and product correctness in beta preparation. Every claim traces to the save and replay is isolated. Evaluate return engagement before expanding the mode.",
       "planOutcome": 15,
-      "status": "pending",
+      "status": "blocked",
       "executionLog": [
         {
           "at": "2026-12-14T08:42:35.732Z",
@@ -1203,6 +1238,11 @@
           "at": "2026-12-14T13:11:27.343Z",
           "status": "implementation-verified",
           "note": "Club Chronicle is deployed with actual draft, trade, coaching and lineup evidence. Return engagement and a shared catalog remain to be evaluated."
+        },
+        {
+          "at": "2026-12-15T00:02:14.016Z",
+          "status": "blocked",
+          "note": "The released Chronicle already traces shown events to the save. Expanding the mode requires measured return engagement. The scoped playtest has no authorized participants and no return observations."
         }
       ],
       "ladder": {
@@ -1300,5 +1340,5 @@
     "premiseDigest": "6d3ed853b7a764952c2e622ad1b707c969a15f1d7aff03b7c3078e9ef2b0933e",
     "implementationDirty": []
   },
-  "executionUpdatedAt": "2026-12-14T22:04:31.078Z"
+  "executionUpdatedAt": "2026-12-15T00:03:16.196Z"
 }

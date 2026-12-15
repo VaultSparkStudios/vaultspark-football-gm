@@ -42975,6 +42975,166 @@
       "bytes": 174642,
       "session": 141
     },
+    "s145-advisor-after-advisor-brief-1440-dark.png": {
+      "sha256": "534b065ada93e387f1054055397eccbbdbd3c633f9ac0d3fec08930fe4d47311",
+      "bytes": 39437,
+      "session": 145
+    },
+    "s145-advisor-after-advisor-brief-1440-light.png": {
+      "sha256": "9a5166b8fae30631982114497d9b525fc5c2144d950ae2ee98edcab37de29aa3",
+      "bytes": 36549,
+      "session": 145
+    },
+    "s145-advisor-after-advisor-brief-390-dark.png": {
+      "sha256": "b921c16f82fdc2521ad0a66b4d86fa0001e7d714d360276e6812f24961ad9b76",
+      "bytes": 43656,
+      "session": 145
+    },
+    "s145-advisor-after-advisor-brief-390-light.png": {
+      "sha256": "ec601ac6f0418d535d0cf2f3cf6911b1b751dda1c4e9c70079b913297cb43ec8",
+      "bytes": 40760,
+      "session": 145
+    },
+    "s145-advisor-after-advisor-summary-1440-dark.png": {
+      "sha256": "f589f79603ffb243c8e172082a1e0e4acd45c63f699fe5132e7b225d807ddba2",
+      "bytes": 2739,
+      "session": 145
+    },
+    "s145-advisor-after-advisor-summary-1440-light.png": {
+      "sha256": "5fd16e7023654443e25e4c656f21cdb703fc7ffd9a52cdb7ae5f3503162cc650",
+      "bytes": 2878,
+      "session": 145
+    },
+    "s145-advisor-after-advisor-summary-390-dark.png": {
+      "sha256": "a7165c2b8eace37c142f6ccf636d1a1799f9f711876619ba694b85b0e729dd63",
+      "bytes": 2482,
+      "session": 145
+    },
+    "s145-advisor-after-advisor-summary-390-light.png": {
+      "sha256": "d4d9c714c8e7e3e4e9423da8dd6fbd4862f624403056a4381f64d7b7b379b08e",
+      "bytes": 2634,
+      "session": 145
+    },
+    "s145-advisor-after-cached-roster-player-1440-dark.png": {
+      "sha256": "c0ebcffbb56ad0ef46e3c73fca59e5cccd86c2c91e53b389a607dc8ad2b13664",
+      "bytes": 3185,
+      "session": 145
+    },
+    "s145-advisor-after-cached-roster-player-1440-light.png": {
+      "sha256": "3f5d87f91f9267dce117896329bd37985dc1d1dc021a2c392e756918f27762d7",
+      "bytes": 2936,
+      "session": 145
+    },
+    "s145-advisor-after-cached-roster-player-390-dark.png": {
+      "sha256": "f70aa846cd01305aa0e0ca93c2fc17ff2174d5c6895e0cc6a39fafd0f287fa7b",
+      "bytes": 3380,
+      "session": 145
+    },
+    "s145-advisor-after-cached-roster-player-390-light.png": {
+      "sha256": "af81612fc561e84865cc998a68bf220399717357c6f05dcd4f66dd59e92776a9",
+      "bytes": 2947,
+      "session": 145
+    },
+    "s145-advisor-after-lineup-compare-1440-dark.png": {
+      "sha256": "4dee4c72893252b7f79ce932b6b43e89d5cc13edd6d1207b557336a080115bc2",
+      "bytes": 41746,
+      "session": 145
+    },
+    "s145-advisor-after-lineup-compare-1440-light.png": {
+      "sha256": "686acfdb7714abc9888c65767e1a180ca4591dfa70ce0edd6f452f99898bea97",
+      "bytes": 34482,
+      "session": 145
+    },
+    "s145-advisor-after-lineup-compare-390-dark.png": {
+      "sha256": "336af91f1bfd023e958811b3335770edfffb0762b2a18714e2f2f569be849d2a",
+      "bytes": 37003,
+      "session": 145
+    },
+    "s145-advisor-after-lineup-compare-390-light.png": {
+      "sha256": "58fa69a793b160dcfcfd14d7a7fbda97667fada44614e642beff5ea1d88a5eef",
+      "bytes": 31745,
+      "session": 145
+    },
+    "s145-advisor-before-advisor-brief-1440-dark.png": {
+      "sha256": "c7959f42a448c4be4328cee7d31c90230139b17ff82fc6ca6eb40ac228104eef",
+      "bytes": 39971,
+      "session": 145
+    },
+    "s145-advisor-before-advisor-brief-1440-light.png": {
+      "sha256": "3a3c5c36399df1aef58640af0d50d29f496507c775d431c6246d258fe6fffe56",
+      "bytes": 35868,
+      "session": 145
+    },
+    "s145-advisor-before-advisor-brief-390-dark.png": {
+      "sha256": "b3c704a5bd976aa3d0d581b3ee353fe0b6a420f2f7d4b70448959ace26fefac8",
+      "bytes": 44429,
+      "session": 145
+    },
+    "s145-advisor-before-advisor-brief-390-light.png": {
+      "sha256": "eea83f478d235a40e23831e2f08018aaae74c634975fee2509a6d2facddbff62",
+      "bytes": 41536,
+      "session": 145
+    },
+    "s145-advisor-before-advisor-summary-1440-dark.png": {
+      "sha256": "e2d4e9c395b0a2ea5336439d289471d651fa9f2e2bebb01373ed10ecb45c009a",
+      "bytes": 4136,
+      "session": 145
+    },
+    "s145-advisor-before-advisor-summary-1440-light.png": {
+      "sha256": "73be8f2c56b114f867735e3746c30489ca6edd315ccfc225965bcb0de2d3253a",
+      "bytes": 4074,
+      "session": 145
+    },
+    "s145-advisor-before-advisor-summary-390-dark.png": {
+      "sha256": "8c8d417a387a7dc98d6af7bb98fbadc6f35896adad28da5fba984e5fa49b11e5",
+      "bytes": 3838,
+      "session": 145
+    },
+    "s145-advisor-before-advisor-summary-390-light.png": {
+      "sha256": "4b8d430572a6d95fbfdff5cf7faf84bd2fcb96d5e05f8252f33c67285091516c",
+      "bytes": 3891,
+      "session": 145
+    },
+    "s145-advisor-before-cached-roster-player-1440-dark.png": {
+      "sha256": "5db1cae7e4e1f02ba9f7f268d8c638ccc42a35ff00237a00b376fa597cc396a6",
+      "bytes": 1545,
+      "session": 145
+    },
+    "s145-advisor-before-cached-roster-player-1440-light.png": {
+      "sha256": "3d14a049bc3c378773cdfa49e8350eb086fecface832dd3b3c89d88fe2e5e8f0",
+      "bytes": 1358,
+      "session": 145
+    },
+    "s145-advisor-before-cached-roster-player-390-dark.png": {
+      "sha256": "04ceff5e6304026eca0ac06a235b655bbd002fd63656cd96471724777422c54c",
+      "bytes": 1705,
+      "session": 145
+    },
+    "s145-advisor-before-cached-roster-player-390-light.png": {
+      "sha256": "84ac1f801393ce8fadefed6c257c514afcf09bc383329c8418471716817e610b",
+      "bytes": 1370,
+      "session": 145
+    },
+    "s145-advisor-before-lineup-compare-1440-dark.png": {
+      "sha256": "c820251e9fbb0548bf3edaf077fc3aac9991041abe09c89cbf232bb98507b89d",
+      "bytes": 41240,
+      "session": 145
+    },
+    "s145-advisor-before-lineup-compare-1440-light.png": {
+      "sha256": "f1f7fa95e1df311e4d9cc0ef41402da67171da48b776ed44465c9ceeb6ea7b3f",
+      "bytes": 34245,
+      "session": 145
+    },
+    "s145-advisor-before-lineup-compare-390-dark.png": {
+      "sha256": "38a12b5ad6a57e0a8597d3eeb887661d6d705b209e11bdf48cd58036337f80c3",
+      "bytes": 36688,
+      "session": 145
+    },
+    "s145-advisor-before-lineup-compare-390-light.png": {
+      "sha256": "c3df1a92983d8ca9748fd0ed8185bb78e5d582a6b36f14c686ecb0a6a4c6e94e",
+      "bytes": 31573,
+      "session": 145
+    },
     "s145-homepage-encoding-after-1440-dark-image.png": {
       "sha256": "d8934c84cd620037ae678621bf43685b30947dcc3273e411f2296a5ca980cc7a",
       "bytes": 293615,

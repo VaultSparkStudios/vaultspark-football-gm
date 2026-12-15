@@ -97,6 +97,10 @@ Downloaded scouting cards show the player silhouette and fictional club name. Fo
 
 The homepage embeds a full-size WebP of its current screenshot. The compressed HTML fell from 154,414 to 98,312 bytes in the like-for-like gzip measurement, a 36% reduction. Staging and production delivered fewer homepage bytes at desktop and phone widths and retained the original public JPEG URL. Pages 32befa2a passed all 11 required CI jobs, the 339-capture responsive run and 14 provenance checks on each Pages origin. The independent Community API returned HTTP 200 and reported schema 5 ready on 2c9f8ded. On staging, seven cold runs per profile measured median Largest Contentful Paint at 4468 ms on desktop and 4356 ms at phone width. The homepage performance gate remains open. Direct HTTP probes from the workstation measured median first-byte times of 2210 ms on staging and 1941 ms on the Pages alias serving the same bytes. Field results remain unmeasured.
 
+## 2026-12-14 — S145 AI Advisor Brief and cached portraits
+
+The Desk now calls the manual export AI Advisor Brief, and the Depth Chart explicitly offers a brief for an AI chat. Roster and Depth Chart observe cached player rows even when the result arrives offscreen. Portrait work starts when rows become visible and still yields to simulation and the player dossier. Both local timing regressions failed before the repair and passed afterward. Both Pages origins passed the delayed-module check at desktop and phone widths. The resulting states were captured in both themes. The staged and live rival trades preserved face and body geometry, updated the kit and restored the same portrait after importing the save on a phone-width browser. Pages f0303fd7 passed all 11 required CI jobs, all 339 responsive checks and 14 provenance checks on each origin. The Community API reported schema 5 ready on 2c9f8ded.
+
 <!-- ledger-roll:pointer -->
 ---
 

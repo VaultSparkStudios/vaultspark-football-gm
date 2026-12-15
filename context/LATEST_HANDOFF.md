@@ -6,7 +6,7 @@ Session Intent: Implement the admitted 15-outcome plan, push main, and deploy th
 
 Outcome: Partial. Position-specific player evaluations lead with ratings and recorded production. New recruits and rosters use more varied fictional portraits. The full-body view stays available on demand and existing careers preserve their faces. A GM can compare two players, preview a lineup change, and find the actual result in Club Chronicle.
 
-Deploy: Staging and production Pages serve 32befa2a72c1abe0189fe8829e770b8fff4fc535. Artifact 0e598d4dfc0f4705f5782cf4f97582a7d2566618fb3bd611def12bce0be52185. The Community API serves 2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9, verified independently in workflow 49277127118.
+Deploy: Staging and production Pages serve f0303fd7dd586e7e7acf87742b4a6bfd6a7df0f3. Artifact 9ae960194b6c32d4cb8650ac13f23543a18aab92c798a42b241f95050a5d8d29. The Community API independently remains on 2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9.
 
 This native implementation goal continued the admitted Session 145 audit. The association is in the local session evidence.
 
@@ -28,7 +28,7 @@ Matched pre-audit and final dossier medians were 824 ms and 419 ms desktop and 7
 
 ## Scouting-card release
 
-Downloaded scouting cards show the player silhouette and fictional club name. Four desktop and phone-width exports across dark and light themes matched the staged pixels in production. Roster player thumbnails now draw even when the browser repeatedly offers short idle slots, while foreground simulation and dossier work retain priority. The staged trade updated the club kit and preserved the face, body recipe and phone-width dossier after save export, import and reload. Pages 3f517267 passed 11 required CI jobs, 339 responsive captures and 14 provenance checks on each Pages origin. The Community API independently returned HTTP 200 with schema 5 ready on 2c9f8ded. The staged homepage exceeded the 1.8-second lab target. A separate set of four paired phone-width navigations measured median Largest Contentful Paint of 4498 ms on staging and 3938 ms on the prior live build. Both origins served identical homepage bytes in all eight navigations. The beta performance check remains open.
+Downloaded scouting cards show the player silhouette and fictional club name. Four desktop and phone-width exports across dark and light themes matched the staged pixels in production. Roster player thumbnails now draw even when the browser repeatedly offers short idle slots, while foreground simulation and dossier work retain priority. The staged trade updated the club kit and preserved the face, body recipe and phone-width dossier after save export, import and reload. Pages 3f517267 passed 11 required CI jobs, 339 responsive captures and 14 provenance checks on each Pages origin. The Community API independently returned HTTP 200 with schema 5 ready on 2c9f8ded. The staged homepage exceeded the 1.8-second lab target. A separate set of four paired phone-width navigations measured median Largest Contentful Paint of 4498 ms on staging and 3938 ms on the prior live build. Both origins served identical homepage bytes in all eight navigations. That earlier run missed the beta performance check.
 
 Five matched browser pairs per profile. Median timings for the desktop worker were 419 to 420 ms for the dossier, 1456 to 1501 ms for a guarded week advance, and 10925 to 10948 ms for reopening the 30-season save. Median timings for the phone-width in-page runtime were 391 to 392 ms for the dossier, 1469 to 1457 ms for a guarded week advance, and 10825 to 11390 ms for reopening the 30-season save.
 
@@ -38,7 +38,17 @@ The homepage embeds a full-size WebP of its current screenshot. The compressed H
 
 In five paired local browser runs per viewport with homepage transfer limited to 100 KB/s, the desktop median largest paint was 3184 ms before and 2464 ms after. Median time to the setup-ready state was 3483 to 2773 ms on desktop and 3437 to 2746 ms at phone width. Phone-width largest paint measured 1560 and 1556 ms.
 
-On staging, seven cold runs per profile measured median Largest Contentful Paint at 4468 ms on desktop and 4356 ms at phone width. The homepage performance gate remains open. Direct HTTP probes from the workstation measured median first-byte times of 2210 ms on staging and 1941 ms on the Pages alias serving the same bytes. Field results remain unmeasured.
+On staging, seven cold runs per profile measured median Largest Contentful Paint at 4468 ms on desktop and 4356 ms at phone width. That earlier run missed the homepage performance gate. Direct HTTP probes from the workstation measured median first-byte times of 2210 ms on staging and 1941 ms on the Pages alias serving the same bytes. Field results remain unmeasured.
+
+## AI Advisor Brief and the cached roster
+
+The Desk now calls the manual export AI Advisor Brief, and the Depth Chart explicitly offers a brief for an AI chat. Roster and Depth Chart observe cached player rows even when the result arrives offscreen. Portrait work starts when rows become visible and still yields to simulation and the player dossier.
+
+Both local timing regressions failed before the repair and passed afterward. Both Pages origins passed the delayed-module check at desktop and phone widths. The resulting states were captured in both themes. The staged and live rival trades preserved face and body geometry, updated the kit and restored the same portrait after importing the save on a phone-width browser. Pages f0303fd7 passed all 11 required CI jobs, all 339 responsive checks and 14 provenance checks on each origin. The Community API reported schema 5 ready on 2c9f8ded.
+
+Seven cold staging runs per profile measured median Largest Contentful Paint at 348 ms on desktop and 368 ms at phone width. Five repeat runs measured 368 and 288 ms. The prior production build served byte-identical homepage HTML and also passed at 308 and 392 ms in the same window. The current lab gate passed. The earlier slow window is documented, and field performance remains unmeasured.
+
+Both exact builds reopened the same 30-season checkpoint at both widths. The desktop median named-load time was 12797 ms on the prior build and 12801 ms on the candidate. Desktop league startup was slower in the paired run (1982 to 2445 ms) and the short repeat (2485 to 3465 ms). None of the 20 repeat starts requested the watched portrait modules before Ready. The cause of the local timing difference remains unexplained.
 
 ## Open Acceptance
 

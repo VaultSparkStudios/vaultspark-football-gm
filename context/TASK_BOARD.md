@@ -6,8 +6,9 @@
 - [x] Verify the staged and live Pages source 28fd6369 and independently verify the Community API on 2c9f8ded.
 - [x] Verify scouting-card downloads and roster portraits across both themes and widths on the staged and live Pages build 3f517267.
 - [x] Reduce cold homepage transfer and verify the full-size screenshot on both Pages origins for 32befa2a.
-- [ ] Bring the hosted homepage lab measurement below 1.8 seconds before beta admission.
-- [ ] Reproduce and diagnose a visible rival-roster thumbnail that timed out in a live browser probe.
+- [x] Verify the 1.8-second hosted homepage lab gate in two runs on the exact staged release.
+- [x] Fix cached roster thumbnails when either the roster response or the portrait renderer finishes offscreen. Verify trade and save reimport on both Pages origins.
+- [ ] Monitor for recurrence of the isolated live rival-roster thumbnail timeout. Its original cause remains unverified.
 - [ ] Verify the intended production role and supported routes after the scoped role change is authorized.
 - [ ] Confirm support delivery and the named operator. Run the blinded portrait and paired Football GM tasks with authorized participants.
 - [ ] Complete beta and launch admission after the required evidence and approval.

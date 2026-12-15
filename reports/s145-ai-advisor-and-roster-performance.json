@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0",
+  "sourceRevision": "f0303fd7dd586e7e7acf87742b4a6bfd6a7df0f3",
+  "artifactDigest": "9ae960194b6c32d4cb8650ac13f23543a18aab92c798a42b241f95050a5d8d29",
+  "origin": "https://staging.playfranchisearchitect.com",
+  "route": "/",
+  "verified": true,
+  "observedAt": "2026-12-14T22:27:35.987Z",
+  "receipt": "reports/s145-ai-advisor-and-roster-performance.json",
+  "receiptSha256": "e894928dff2f22cba109a5f4c28c02fb5aa40c7e1360eca697f414a7899dc1e2",
+  "profiles": [
+    {
+      "name": "desktop",
+      "runs": 7,
+      "lcpMs": 348,
+      "inpMs": 24,
+      "cls": 0.0122
+    },
+    {
+      "name": "mobile",
+      "runs": 7,
+      "lcpMs": 368,
+      "inpMs": 16,
+      "cls": 0.0487
+    }
+  ],
+  "note": "Seven cold staging runs per profile measured median Largest Contentful Paint at 348 ms on desktop and 368 ms at phone width. Five repeat runs measured 368 and 288 ms. The prior production build served byte-identical homepage HTML and also passed at 308 and 392 ms in the same window. The current lab gate passed. The earlier slow window is documented, and field performance remains unmeasured."
+}

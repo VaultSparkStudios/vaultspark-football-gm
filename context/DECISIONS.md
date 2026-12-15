@@ -77,3 +77,7 @@ Older entries are retained verbatim in `context/archive/DECISIONS.archive.md`. N
 ## 2026-12-14 — Session 145 — Put observed football evidence before player details
 
 Each position shows its own evaluation. Keep an on-demand full-body view for players examining physical traits. Saved appearance versions preserve prior careers. Lineup Practice uses versioned fixed scenarios. Club Chronicle preserves the newest pregame order and recorded usage in a compact receipt before the rolling box score is pruned. Publish lineup-specific facts voluntarily and leave decisions with the human GM.
+
+## 2026-12-14 — Session 145 — Use AI Advisor Brief for the manual export
+
+The advisor is an outside second opinion with player-controlled application. Keep the published Co-GM contract identifiers stable. Use Co-GM as a name candidate for a future shared-club gameplay design. Commissioner Mode keeps its shared-device, different-club role. No new mode was scheduled.

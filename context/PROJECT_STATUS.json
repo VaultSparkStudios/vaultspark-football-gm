@@ -4,12 +4,12 @@
   "name": "Franchise Architect: Football",
   "status": "active",
   "health": "yellow",
-  "currentFocus": "Release truth is receipt-derived: 9 production routes, origin health at 32befa2a72c1abe0189fe8829e770b8fff4fc535, required edge headers verified; evidence current through 2026-12-15T21:42:42.407Z. Launch remains HOLD; independent gates are not collapsed.",
+  "currentFocus": "Release truth is receipt-derived: 9 production routes, origin health at f0303fd7dd586e7e7acf87742b4a6bfd6a7df0f3, required edge headers verified; evidence current through 2026-12-16T00:00:39.632Z. Launch remains HOLD; independent gates are not collapsed.",
   "nextMilestone": "Prove delivered on-domain email and reply identity; record founder approval bound to the candidate; reconcile authoritative lifecycle state before any launch flip.",
   "blockers": [
     "Launch HOLD — email-delivery-unverified, founder-approval-unverified, lifecycle-authority-unverified."
   ],
-  "lastUpdated": "2026-12-14",
+  "lastUpdated": "2026-12-15",
   "lifecycle": "deployed",
   "audience": "public-unlaunched",
   "type": "game",
@@ -22,12 +22,12 @@
     "protocol": "oidc-authorization-code-s256-pkce",
     "migrationPosture": "passport-v1-artifacts-removed; relying-party registration and end-to-end verification still required"
   },
-  "truthAuditStatus": "Homepage transfer release 32befa2a verified on both Pages origins. On staging, seven cold runs per profile measured median Largest Contentful Paint at 4468 ms on desktop and 4356 ms at phone width. The homepage performance gate remains open. Direct HTTP probes from the workstation measured median first-byte times of 2210 ms on staging and 1941 ms on the Pages alias serving the same bytes. Field results remain unmeasured.",
+  "truthAuditStatus": "Both local timing regressions failed before the repair and passed afterward. Both Pages origins passed the delayed-module check at desktop and phone widths. The resulting states were captured in both themes. The staged and live rival trades preserved face and body geometry, updated the kit and restored the same portrait after importing the save on a phone-width browser. Seven cold staging runs per profile measured median Largest Contentful Paint at 348 ms on desktop and 368 ms at phone width. Five repeat runs measured 368 and 288 ms. The prior production build served byte-identical homepage HTML and also passed at 308 and 392 ms in the same window. The current lab gate passed. The earlier slow window is documented, and field performance remains unmeasured.",
   "truthAuditLastRun": "2026-12-14",
   "ignisScore": 41796,
   "ignisGrade": "FORGE",
   "ignisLastComputed": "2026-12-12",
-  "testSuiteStatus": "Exact CI 49375391906 passed all 11 required jobs. Pages 49376850501 passed the exact responsive matrix.",
+  "testSuiteStatus": "Exact CI 49407492808 passed all 11 required jobs. Pages 49408546112 passed the exact responsive matrix.",
   "testsPassing": null,
   "testsTotal": null,
   "session8Summary": {
@@ -131,7 +131,7 @@
     "total": 12,
     "failing": 0,
     "score": 100,
-    "date": "2026-12-14",
+    "date": "2026-12-15",
     "passing": 12,
     "warning": 0,
     "checks": [
@@ -188,13 +188,13 @@
   "complianceScore": 37,
   "complianceTotal": 37,
   "sanitizationLastCleared": "2026-12-02",
-  "lastVerificationAt": "2026-12-14",
+  "lastVerificationAt": "2026-12-15",
   "stagingType": "cloudflare-pages",
   "stagingUrl": "https://staging.playfranchisearchitect.com",
   "runtimeUrl": "https://playfranchisearchitect.com/",
   "entropyScore": 0.177,
   "entropyLastComputed": "2026-12-12",
-  "lastSessionSummary": "The homepage embeds a full-size WebP of its current screenshot. The compressed HTML fell from 154,414 to 98,312 bytes in the like-for-like gzip measurement, a 36% reduction. Staging and production delivered fewer homepage bytes at desktop and phone widths and retained the original public JPEG URL. Pages 32befa2a passed all 11 required CI jobs, the 339-capture responsive run and 14 provenance checks on each Pages origin. The independent Community API returned HTTP 200 and reported schema 5 ready on 2c9f8ded.",
+  "lastSessionSummary": "The Desk now calls the manual export AI Advisor Brief, and the Depth Chart explicitly offers a brief for an AI chat. Roster and Depth Chart observe cached player rows even when the result arrives offscreen. Portrait work starts when rows become visible and still yields to simulation and the player dossier. Pages f0303fd7 passed all 11 required CI jobs, all 339 responsive checks and 14 provenance checks on each origin. The Community API reported schema 5 ready on 2c9f8ded.",
   "testingSurfaces": [
     {
       "type": "local",
@@ -252,7 +252,7 @@
   "backendDeployment": {
     "sourceRevision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
     "verified": true,
-    "verifiedAt": "2026-12-14T21:42:42.132Z",
+    "verifiedAt": "2026-12-14T23:59:32.974Z",
     "schemaVersion": 5,
     "health": "reports/s145-backend-health.json",
     "workflowRun": 49277127118
@@ -261,16 +261,16 @@
     "schemaVersion": "1.1",
     "kind": "structured-release-evidence",
     "source": "scripts/launch-evidence-report.mjs",
-    "receiptSha256": "5d70b3bb67f36225b568dae81262f9a0ea6e0ebc2f1fe6ec38bfbb22da94623a",
-    "checkedAt": "2026-12-14T21:42:42.407Z",
+    "receiptSha256": "d666e7ca5a450858161a124b20d77a45e7da5362b6126f44cc3b3bb20f36e2a8",
+    "checkedAt": "2026-12-15T00:00:39.632Z",
     "evidenceWindow": {
-      "observedAt": "2026-12-14T21:42:42.407Z",
+      "observedAt": "2026-12-15T00:00:39.632Z",
       "maxAgeMs": 86400000,
-      "expiresAt": "2026-12-15T21:42:42.407Z",
+      "expiresAt": "2026-12-16T00:00:39.632Z",
       "statusAtIssue": "current"
     },
     "runtimeUrl": "https://playfranchisearchitect.com",
-    "deployedRevision": "32befa2a72c1abe0189fe8829e770b8fff4fc535",
+    "deployedRevision": "f0303fd7dd586e7e7acf87742b4a6bfd6a7df0f3",
     "routes": {
       "verified": true,
       "checked": 9
@@ -291,7 +291,7 @@
     },
     "exactRevision": {
       "verified": true,
-      "expected": "32befa2a72c1abe0189fe8829e770b8fff4fc535"
+      "expected": "f0303fd7dd586e7e7acf87742b4a6bfd6a7df0f3"
     },
     "independentStaging": {
       "verified": true
@@ -312,11 +312,11 @@
   },
   "stagingAuthority": {
     "schemaVersion": "1.0",
-    "receiptSha256": "06b7a526604d4d0c66a58004947c6c4875fe2a94c01635902962f74cd927df25",
-    "sourceRevision": "32befa2a72c1abe0189fe8829e770b8fff4fc535",
+    "receiptSha256": "912eb3f455ac5d68a98a75e512dcb2a223b8147554572b8cc6e4dfe48a7ee441",
+    "sourceRevision": "f0303fd7dd586e7e7acf87742b4a6bfd6a7df0f3",
     "artifactFingerprint": {
       "algorithm": "sha256",
-      "digest": "0e598d4dfc0f4705f5782cf4f97582a7d2566618fb3bd611def12bce0be52185",
+      "digest": "9ae960194b6c32d4cb8650ac13f23543a18aab92c798a42b241f95050a5d8d29",
       "files": 496,
       "exclusions": [
         "_health",
@@ -324,76 +324,79 @@
         "edge-policy-receipt.json"
       ]
     },
-    "deploymentId": "cf0a028b-b5e0-4770-8bca-8d63cef6296b",
+    "deploymentId": "fb3aa20f-ce56-4105-a6eb-df868111aaf4",
     "stableUrl": "https://staging.playfranchisearchitect.com",
     "domainStatus": "active",
     "provenance": {
       "status": "verified",
       "checksPassed": 14,
       "checksTotal": 14,
-      "checkedAt": "2026-12-14T19:42:12.912Z"
+      "checkedAt": "2026-12-14T22:22:23.959Z"
     },
     "rollback": {
-      "previousDeploymentId": "3cb8754b-2169-4a98-948a-6a1480fe019b",
+      "previousDeploymentId": "cf0a028b-b5e0-4770-8bca-8d63cef6296b",
       "available": true
     },
     "verified": true,
-    "observedAt": "2026-12-14T19:42:12.912Z"
+    "observedAt": "2026-12-14T22:22:23.959Z"
   },
-  "lastCloseoutAt": "2026-12-14T21:42:42.132Z",
+  "lastCloseoutAt": "2026-12-14T23:59:32.974Z",
   "performanceAuthority": {
     "schemaVersion": "1.0",
-    "sourceRevision": "32befa2a72c1abe0189fe8829e770b8fff4fc535",
-    "artifactDigest": "0e598d4dfc0f4705f5782cf4f97582a7d2566618fb3bd611def12bce0be52185",
+    "sourceRevision": "f0303fd7dd586e7e7acf87742b4a6bfd6a7df0f3",
+    "artifactDigest": "9ae960194b6c32d4cb8650ac13f23543a18aab92c798a42b241f95050a5d8d29",
     "origin": "https://staging.playfranchisearchitect.com",
     "route": "/",
-    "verified": false,
-    "observedAt": "2026-12-14T19:46:38.987Z",
-    "receipt": "reports/s145-homepage-transfer-performance.json",
-    "receiptSha256": "45545115ec466e55f72bf7fc732a8b1a567d9386455f80f799243d736e0d5530",
+    "verified": true,
+    "observedAt": "2026-12-14T22:27:35.987Z",
+    "receipt": "reports/s145-ai-advisor-and-roster-performance.json",
+    "receiptSha256": "e894928dff2f22cba109a5f4c28c02fb5aa40c7e1360eca697f414a7899dc1e2",
     "profiles": [
       {
         "name": "desktop",
         "runs": 7,
-        "lcpMs": 4468,
+        "lcpMs": 348,
         "inpMs": 24,
-        "cls": 0.0124
+        "cls": 0.0122
       },
       {
         "name": "mobile",
         "runs": 7,
-        "lcpMs": 4356,
+        "lcpMs": 368,
         "inpMs": 16,
         "cls": 0.0487
       }
     ],
-    "note": "On staging, seven cold runs per profile measured median Largest Contentful Paint at 4468 ms on desktop and 4356 ms at phone width. The homepage performance gate remains open. Direct HTTP probes from the workstation measured median first-byte times of 2210 ms on staging and 1941 ms on the Pages alias serving the same bytes. Field results remain unmeasured."
+    "note": "Seven cold staging runs per profile measured median Largest Contentful Paint at 348 ms on desktop and 368 ms at phone width. Five repeat runs measured 368 and 288 ms. The prior production build served byte-identical homepage HTML and also passed at 308 and 392 ms in the same window. The current lab gate passed. The earlier slow window is documented, and field performance remains unmeasured."
   },
   "releaseAuthority": {
     "schemaVersion": "1.0",
     "kind": "unified-release-authority",
-    "observedAt": "2026-12-14T22:03:40.764Z",
-    "status": "blocked",
-    "sourceRevision": null,
-    "publicationRevision": null,
+    "observedAt": "2026-12-15T00:04:04.073Z",
+    "status": "verified",
+    "sourceRevision": "f0303fd7dd586e7e7acf87742b4a6bfd6a7df0f3",
+    "publicationRevision": "f0303fd7dd586e7e7acf87742b4a6bfd6a7df0f3",
     "publicationDelta": null,
-    "artifactFingerprint": null,
+    "artifactFingerprint": {
+      "algorithm": "sha256",
+      "digest": "9ae960194b6c32d4cb8650ac13f23543a18aab92c798a42b241f95050a5d8d29"
+    },
     "identities": {
       "staging": {
-        "sourceRevision": "32befa2a72c1abe0189fe8829e770b8fff4fc535",
-        "artifactDigest": "0e598d4dfc0f4705f5782cf4f97582a7d2566618fb3bd611def12bce0be52185"
+        "sourceRevision": "f0303fd7dd586e7e7acf87742b4a6bfd6a7df0f3",
+        "artifactDigest": "9ae960194b6c32d4cb8650ac13f23543a18aab92c798a42b241f95050a5d8d29"
       },
       "production": {
-        "sourceRevision": "32befa2a72c1abe0189fe8829e770b8fff4fc535",
-        "artifactDigest": "0e598d4dfc0f4705f5782cf4f97582a7d2566618fb3bd611def12bce0be52185"
+        "sourceRevision": "f0303fd7dd586e7e7acf87742b4a6bfd6a7df0f3",
+        "artifactDigest": "9ae960194b6c32d4cb8650ac13f23543a18aab92c798a42b241f95050a5d8d29"
       },
       "visual": {
-        "sourceRevision": "32befa2a72c1abe0189fe8829e770b8fff4fc535",
-        "artifactDigest": "0e598d4dfc0f4705f5782cf4f97582a7d2566618fb3bd611def12bce0be52185"
+        "sourceRevision": "f0303fd7dd586e7e7acf87742b4a6bfd6a7df0f3",
+        "artifactDigest": "9ae960194b6c32d4cb8650ac13f23543a18aab92c798a42b241f95050a5d8d29"
       },
       "performance": {
-        "sourceRevision": "32befa2a72c1abe0189fe8829e770b8fff4fc535",
-        "artifactDigest": "0e598d4dfc0f4705f5782cf4f97582a7d2566618fb3bd611def12bce0be52185"
+        "sourceRevision": "f0303fd7dd586e7e7acf87742b4a6bfd6a7df0f3",
+        "artifactDigest": "9ae960194b6c32d4cb8650ac13f23543a18aab92c798a42b241f95050a5d8d29"
       }
     },
     "checks": [
@@ -411,7 +414,7 @@
       },
       {
         "name": "hosted performance green",
-        "ok": false
+        "ok": true
       },
       {
         "name": "one exact deployable source revision",
@@ -426,26 +429,25 @@
         "ok": true
       }
     ],
-    "evidenceVerified": false,
+    "evidenceVerified": true,
     "launchReady": false,
     "blockerCodes": [
-      "hosted performance green",
       "email-delivery-unverified",
       "founder-approval-unverified",
       "lifecycle-authority-unverified"
     ],
     "backendAuthority": {
       "sourceRevision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
-      "verifiedAt": "2026-12-14T21:42:42.132Z",
+      "verifiedAt": "2026-12-14T23:59:32.974Z",
       "note": "Backend runtime is independently attested and is not collapsed into the static artifact identity."
     },
     "receipts": {
-      "stagingSha256": "b56914dc4f789852993ef629e589248e1429ceea08e675fe8a5bae2b2a16a4f8",
-      "productionSha256": "ab64e223572a899f43ab9078890f1739ecd8e429c56af3bf98df860d41d0b812",
-      "visualSha256": "3cdb2c061524a38a6d020a73e8b192cbabb7abae7122b8fc292c7e8873eb8052",
-      "performanceSha256": "96982bd1b98cf03879f10f314ee2d48fd2c7fb1bf4c42cea93d3998246232c58"
+      "stagingSha256": "bde9d14795b7f6426fc2318304f1af52e60d44561f048ba034e7c9cdc03f56e3",
+      "productionSha256": "e5276755f3c7773f5531c35f13659fefa891d98b98a486260d68c8425691466f",
+      "visualSha256": "cd446a423044dc0f10cf05099a27561b1d3dbcea09e95ef1fef84badb1c05486",
+      "performanceSha256": "ba8171ec46e5c9b46b5ee9a9eeb39633d14fd4b49c08fbc11e19833bbadd1210"
     },
-    "receiptSha256": "377014ccb29cc3846ee8c60ba230d754c14da79c85d13a48960db95638b27497"
+    "receiptSha256": "f858065d90c75b252798573b0ae4e9aeec9bf6cef9395b11896489981f52bc62"
   },
   "launchReady": false,
   "sil": {
@@ -477,9 +479,9 @@
   "sessionState": {
     "version": 1,
     "durableSession": 145,
-    "currentFocus": "Release truth is receipt-derived: 9 production routes, origin health at 32befa2a72c1abe0189fe8829e770b8fff4fc535, required edge headers verified; evidence current through 2026-12-15T21:42:42.407Z. Launch remains HOLD; independent gates are not collapsed.",
+    "currentFocus": "Release truth is receipt-derived: 9 production routes, origin health at f0303fd7dd586e7e7acf87742b4a6bfd6a7df0f3, required edge headers verified; evidence current through 2026-12-16T00:00:39.632Z. Launch remains HOLD; independent gates are not collapsed.",
     "nextMilestone": "Prove delivered on-domain email and reply identity; record founder approval bound to the candidate; reconcile authoritative lifecycle state before any launch flip.",
-    "lastSessionSummary": "The homepage embeds a full-size WebP of its current screenshot. The compressed HTML fell from 154,414 to 98,312 bytes in the like-for-like gzip measurement, a 36% reduction. Staging and production delivered fewer homepage bytes at desktop and phone widths and retained the original public JPEG URL. Pages 32befa2a passed all 11 required CI jobs, the 339-capture responsive run and 14 provenance checks on each Pages origin. The independent Community API returned HTTP 200 and reported schema 5 ready on 2c9f8ded."
+    "lastSessionSummary": "The Desk now calls the manual export AI Advisor Brief, and the Depth Chart explicitly offers a brief for an AI chat. Roster and Depth Chart observe cached player rows even when the result arrives offscreen. Portrait work starts when rows become visible and still yields to simulation and the player dossier. Pages f0303fd7 passed all 11 required CI jobs, all 339 responsive checks and 14 provenance checks on each origin. The Community API reported schema 5 ready on 2c9f8ded."
   },
   "partialCloseout": {
     "session": 117,
