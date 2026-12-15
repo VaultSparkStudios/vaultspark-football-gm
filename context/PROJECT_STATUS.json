@@ -4,7 +4,7 @@
   "name": "Franchise Architect: Football",
   "status": "active",
   "health": "yellow",
-  "currentFocus": "Release truth is receipt-derived: 9 production routes, origin health at 0fd87b643d9ee8d9ddd60a933e9d48c832293857, required edge headers verified; evidence current through 2026-12-16T04:09:19.560Z. Launch remains HOLD; independent gates are not collapsed.",
+  "currentFocus": "Release truth is receipt-derived: 9 production routes, origin health at cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6, required edge headers verified; evidence current through 2026-12-16T06:31:00.737Z. Launch remains HOLD; independent gates are not collapsed.",
   "nextMilestone": "Prove delivered on-domain email and reply identity; record founder approval bound to the candidate; reconcile authoritative lifecycle state before any launch flip.",
   "blockers": [
     "Launch HOLD — email-delivery-unverified, founder-approval-unverified, lifecycle-authority-unverified."
@@ -22,12 +22,12 @@
     "protocol": "oidc-authorization-code-s256-pkce",
     "migrationPosture": "passport-v1-artifacts-removed; relying-party registration and end-to-end verification still required"
   },
-  "truthAuditStatus": "In the 20 local browser runs, median named-save load was 15797 → 18899 ms on desktop and 13617 → 20122 ms at phone width. The identical previous-release artifact had measured 22176 ms and 20375 ms in the earlier comparison. The slowdown in this run remains unattributed. Guarded week advance took 2763 → 2319 ms and 2051 → 1687 ms, respectively. Named saves encoded to 11890515 → 11890511 bytes in the desktop fixture. Field performance remains unmeasured. In an isolated PostgreSQL 17.11 database running the deployed Community API storage code and intended grants, twelve real connections in two pools queued at the admission lock. Each cap race admitted one transfer and rejected eleven. The final totals were 64 files and 256 MiB of logical payload across separate cases. Duplicate upload, one-time collection, expiry replacement, and retry after the three-second lock timeout passed. Production database role and write acceptance remain open.",
-  "truthAuditLastRun": "2026-12-14",
+  "truthAuditStatus": "Twelve local named-save loads used three matched pairs per runtime. Desktop worker median load fell from 16.47 to 12.25 seconds, with a faster load in all three pairs. Phone-width in-page median load rose from 15.79 to 16.52 seconds, with a faster load in two of three pairs. The ballot and gallery data, recovery snapshot digest and stored save size matched in both profiles. Phone hardware, field timing and the broader no-regression threshold remain unverified. Participant playtests, support inbox and operator evidence, the production database role and lifecycle approval remain open.",
+  "truthAuditLastRun": "2026-12-15",
   "ignisScore": 41796,
   "ignisGrade": "FORGE",
   "ignisLastComputed": "2026-12-12",
-  "testSuiteStatus": "Exact CI 49449521266 passed 11 required jobs. Pages 49449776170 passed 339 responsive checks.",
+  "testSuiteStatus": "Exact CI 49467531527 passed 11 required jobs. Pages 49467751488 passed 339 responsive checks.",
   "testsPassing": null,
   "testsTotal": null,
   "session8Summary": {
@@ -194,7 +194,7 @@
   "runtimeUrl": "https://playfranchisearchitect.com/",
   "entropyScore": 0.177,
   "entropyLastComputed": "2026-12-12",
-  "lastSessionSummary": "In an isolated PostgreSQL 17.11 database running the deployed Community API storage code and intended grants, twelve real connections in two pools queued at the admission lock. Each cap race admitted one transfer and rejected eleven. The final totals were 64 files and 256 MiB of logical payload across separate cases. Duplicate upload, one-time collection, expiry replacement, and retry after the three-second lock timeout passed. Production database role and write acceptance remain open. The current staged artifact generated the 96-player portrait study kit with 12 trials per mode. Automated checks exercised the phone face task and desktop frame task, including local result exports. The study has zero human participants.",
+  "lastSessionSummary": "The Hall of Fame counts the award archive once per candidate batch and reads title and club records directly from player seasons. It no longer builds full player timelines to display the ballot and gallery. Pages cdb8fd0d passed all 11 exact CI jobs, all 339 responsive checks and 14 provenance checks on each origin. The browser-rendered Hall of Fame ballot and gallery showed the same content in both themes at desktop and phone widths on the baseline, staging and production. The staged homepage passed its lab gate at 1140 ms desktop and 1028 ms at phone width. The Community API reported HTTP 200 with schema 5 on 2c9f8ded.",
   "testingSurfaces": [
     {
       "type": "local",
@@ -261,16 +261,16 @@
     "schemaVersion": "1.1",
     "kind": "structured-release-evidence",
     "source": "scripts/launch-evidence-report.mjs",
-    "receiptSha256": "40fd095cbdb0b9ff3d6510a9be16ec8ad5e326aed98e1dc8f2d6c60d2e7524d0",
-    "checkedAt": "2026-12-15T04:09:19.560Z",
+    "receiptSha256": "4311eabab2f13c81cbc451542a096803d40fca9ba6d877c613d099cbcd2d15f1",
+    "checkedAt": "2026-12-15T06:31:00.737Z",
     "evidenceWindow": {
-      "observedAt": "2026-12-15T04:09:19.560Z",
+      "observedAt": "2026-12-15T06:31:00.737Z",
       "maxAgeMs": 86400000,
-      "expiresAt": "2026-12-16T04:09:19.560Z",
+      "expiresAt": "2026-12-16T06:31:00.737Z",
       "statusAtIssue": "current"
     },
     "runtimeUrl": "https://playfranchisearchitect.com",
-    "deployedRevision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
+    "deployedRevision": "cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6",
     "routes": {
       "verified": true,
       "checked": 9
@@ -291,7 +291,7 @@
     },
     "exactRevision": {
       "verified": true,
-      "expected": "0fd87b643d9ee8d9ddd60a933e9d48c832293857"
+      "expected": "cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6"
     },
     "independentStaging": {
       "verified": true
@@ -312,11 +312,11 @@
   },
   "stagingAuthority": {
     "schemaVersion": "1.0",
-    "receiptSha256": "2a6b052b41ce147b9c17a9631bceab7a315031b33313f37d91a7aebfd149d2ab",
-    "sourceRevision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
+    "receiptSha256": "c78a17caae048b0720135dacd04dfc7198edbbb89d9cb129bf577470e5503f41",
+    "sourceRevision": "cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6",
     "artifactFingerprint": {
       "algorithm": "sha256",
-      "digest": "5941a6ae156c51f0a8ab252103cd67e0029e4aaa536672cc30a1a5cef60f5845",
+      "digest": "de3170ff3f0572efa7a778926b105382ed57653d1a61544a74da194324bb22b8",
       "files": 499,
       "exclusions": [
         "_health",
@@ -324,79 +324,79 @@
         "edge-policy-receipt.json"
       ]
     },
-    "deploymentId": "f1b64fa4-e845-4d50-a38e-1774747d75a8",
+    "deploymentId": "61dd7875-5761-4469-be64-07a715314f9e",
     "stableUrl": "https://staging.playfranchisearchitect.com",
     "domainStatus": "active",
     "provenance": {
       "status": "verified",
       "checksPassed": 14,
       "checksTotal": 14,
-      "checkedAt": "2026-12-15T02:47:37.097Z"
+      "checkedAt": "2026-12-15T05:01:35.959Z"
     },
     "rollback": {
-      "previousDeploymentId": "d3ebd0ce-75cc-4604-8073-01d4f6a8e0ef",
+      "previousDeploymentId": "f1b64fa4-e845-4d50-a38e-1774747d75a8",
       "available": true
     },
     "verified": true,
-    "observedAt": "2026-12-15T02:47:37.097Z"
+    "observedAt": "2026-12-15T05:01:35.959Z"
   },
-  "lastCloseoutAt": "2026-12-15T04:49:11.496Z",
+  "lastCloseoutAt": "2026-12-15T06:30:32.504Z",
   "performanceAuthority": {
     "schemaVersion": "1.0",
-    "sourceRevision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
-    "artifactDigest": "5941a6ae156c51f0a8ab252103cd67e0029e4aaa536672cc30a1a5cef60f5845",
+    "sourceRevision": "cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6",
+    "artifactDigest": "de3170ff3f0572efa7a778926b105382ed57653d1a61544a74da194324bb22b8",
     "origin": "https://staging.playfranchisearchitect.com",
     "route": "/",
     "verified": true,
-    "observedAt": "2026-12-15T02:52:18.870Z",
-    "receipt": "reports/s145-player-birthplace-release.json",
-    "receiptSha256": "188db77df076552e6744eed0b4d577da59eb65737ef87e6804f35e662940314b",
+    "observedAt": "2026-12-15T05:07:12.442Z",
+    "receipt": "reports/s145-long-career-release.json",
+    "receiptSha256": "8d60a3582cbbf3df1108c1fbd620a894c9b283e6ba7b833f717de5457e60840b",
     "profiles": [
       {
         "name": "desktop",
         "runs": 7,
-        "lcpMs": 440,
+        "lcpMs": 1140,
         "inpMs": 24,
-        "cls": 0.0011
+        "cls": 0.0122
       },
       {
         "name": "mobile",
         "runs": 7,
-        "lcpMs": 432,
-        "inpMs": 16,
+        "lcpMs": 1028,
+        "inpMs": 32,
         "cls": 0.0483
       }
     ],
-    "note": "The staged homepage passed the local lab gate with median Largest Contentful Paint of 440 ms on desktop and 432 ms on mobile. Field performance is unmeasured."
+    "note": "Twelve local named-save loads used three matched pairs per runtime. Desktop worker median load fell from 16.47 to 12.25 seconds, with a faster load in all three pairs. Phone-width in-page median load rose from 15.79 to 16.52 seconds, with a faster load in two of three pairs. The ballot and gallery data, recovery snapshot digest and stored save size matched in both profiles. Phone hardware, field timing and the broader no-regression threshold remain unverified."
   },
   "releaseAuthority": {
     "schemaVersion": "1.0",
     "kind": "unified-release-authority",
-    "observedAt": "2026-12-15T04:10:12.210Z",
+    "observedAt": "2026-12-15T06:32:53.491Z",
     "status": "verified",
-    "sourceRevision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
-    "publicationRevision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
+    "sourceRevision": "cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6",
+    "publicationRevision": "cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6",
     "publicationDelta": null,
     "artifactFingerprint": {
       "algorithm": "sha256",
-      "digest": "5941a6ae156c51f0a8ab252103cd67e0029e4aaa536672cc30a1a5cef60f5845"
+      "digest": "de3170ff3f0572efa7a778926b105382ed57653d1a61544a74da194324bb22b8"
     },
     "identities": {
       "staging": {
-        "sourceRevision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
-        "artifactDigest": "5941a6ae156c51f0a8ab252103cd67e0029e4aaa536672cc30a1a5cef60f5845"
+        "sourceRevision": "cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6",
+        "artifactDigest": "de3170ff3f0572efa7a778926b105382ed57653d1a61544a74da194324bb22b8"
       },
       "production": {
-        "sourceRevision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
-        "artifactDigest": "5941a6ae156c51f0a8ab252103cd67e0029e4aaa536672cc30a1a5cef60f5845"
+        "sourceRevision": "cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6",
+        "artifactDigest": "de3170ff3f0572efa7a778926b105382ed57653d1a61544a74da194324bb22b8"
       },
       "visual": {
-        "sourceRevision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
-        "artifactDigest": "5941a6ae156c51f0a8ab252103cd67e0029e4aaa536672cc30a1a5cef60f5845"
+        "sourceRevision": "cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6",
+        "artifactDigest": "de3170ff3f0572efa7a778926b105382ed57653d1a61544a74da194324bb22b8"
       },
       "performance": {
-        "sourceRevision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
-        "artifactDigest": "5941a6ae156c51f0a8ab252103cd67e0029e4aaa536672cc30a1a5cef60f5845"
+        "sourceRevision": "cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6",
+        "artifactDigest": "de3170ff3f0572efa7a778926b105382ed57653d1a61544a74da194324bb22b8"
       }
     },
     "checks": [
@@ -442,12 +442,12 @@
       "note": "Backend runtime is independently attested and is not collapsed into the static artifact identity."
     },
     "receipts": {
-      "stagingSha256": "535c7ddddf97cad3f1ff74205aea66dfd484ee8c6b7401e628fc8826f3894788",
-      "productionSha256": "ec30e917c9a1b6315a53180a249b7cbcd94e050a3118c80f68afc58d7f915c22",
-      "visualSha256": "f959e30f358e6c204d5100d58ccd8d721ea8a6d449c69f1fecc288156a88237b",
-      "performanceSha256": "bb83672fab67fafa23107c410a1d59b3a67e83cf82f0c90ed7f13cb14caac760"
+      "stagingSha256": "ee6fb17657b5141d05f08c54495f9ccd84dd9380f4cac33537f5ffa935562b67",
+      "productionSha256": "3922816af815ed2b1570e4f2a0089bfa94764a7121a23b1c04a9b3e74bb3e6a1",
+      "visualSha256": "997431513668c28e24aeb0b3abc17ca8f68ec4664f03758fb784e6f2df675d94",
+      "performanceSha256": "2acb9a77c4f16385cafbe597a06c8794765ef9dd7ab82fc0ba3d7c411efc7dd7"
     },
-    "receiptSha256": "87d8a7faa780b9131374c195ef728933131f83fb82e81f4c4025aafd746737b4"
+    "receiptSha256": "2735a8f2ee2abe3adb01dfa6894eee2b1142691b9afb479ef898d1eb48c76186"
   },
   "launchReady": false,
   "sil": {
@@ -479,9 +479,9 @@
   "sessionState": {
     "version": 1,
     "durableSession": 145,
-    "currentFocus": "Release truth is receipt-derived: 9 production routes, origin health at 0fd87b643d9ee8d9ddd60a933e9d48c832293857, required edge headers verified; evidence current through 2026-12-16T04:09:19.560Z. Launch remains HOLD; independent gates are not collapsed.",
+    "currentFocus": "Release truth is receipt-derived: 9 production routes, origin health at cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6, required edge headers verified; evidence current through 2026-12-16T06:31:00.737Z. Launch remains HOLD; independent gates are not collapsed.",
     "nextMilestone": "Prove delivered on-domain email and reply identity; record founder approval bound to the candidate; reconcile authoritative lifecycle state before any launch flip.",
-    "lastSessionSummary": "In an isolated PostgreSQL 17.11 database running the deployed Community API storage code and intended grants, twelve real connections in two pools queued at the admission lock. Each cap race admitted one transfer and rejected eleven. The final totals were 64 files and 256 MiB of logical payload across separate cases. Duplicate upload, one-time collection, expiry replacement, and retry after the three-second lock timeout passed. Production database role and write acceptance remain open. The current staged artifact generated the 96-player portrait study kit with 12 trials per mode. Automated checks exercised the phone face task and desktop frame task, including local result exports. The study has zero human participants."
+    "lastSessionSummary": "The Hall of Fame counts the award archive once per candidate batch and reads title and club records directly from player seasons. It no longer builds full player timelines to display the ballot and gallery. Pages cdb8fd0d passed all 11 exact CI jobs, all 339 responsive checks and 14 provenance checks on each origin. The browser-rendered Hall of Fame ballot and gallery showed the same content in both themes at desktop and phone widths on the baseline, staging and production. The staged homepage passed its lab gate at 1140 ms desktop and 1028 ms at phone width. The Community API reported HTTP 200 with schema 5 on 2c9f8ded."
   },
   "partialCloseout": {
     "session": 117,

@@ -1,0 +1,1088 @@
+{
+  "verifiedAt": "2026-12-15T06:30:32.504Z",
+  "revision": "cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6",
+  "artifact": "de3170ff3f0572efa7a778926b105382ed57653d1a61544a74da194324bb22b8",
+  "runs": {
+    "Deploy Pages": {
+      "conclusion": "success",
+      "databaseId": 49467751488,
+      "event": "workflow_dispatch",
+      "headSha": "cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6",
+      "name": "Deploy Pages",
+      "status": "completed",
+      "url": "https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/49467751488"
+    },
+    "Deploy Backend Runtime": {
+      "conclusion": "success",
+      "databaseId": 49277127118,
+      "event": "workflow_dispatch",
+      "headSha": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+      "name": "Deploy Backend Runtime",
+      "status": "completed",
+      "url": "https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/49277127118"
+    }
+  },
+  "origins": [
+    {
+      "label": "staging",
+      "deploymentId": "61dd7875-5761-4469-be64-07a715314f9e",
+      "revision": "cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6",
+      "artifact": "de3170ff3f0572efa7a778926b105382ed57653d1a61544a74da194324bb22b8",
+      "provenance": {
+        "status": "verified",
+        "checksPassed": 14,
+        "checksTotal": 14
+      }
+    },
+    {
+      "label": "production",
+      "deploymentId": "5f468fe1-082c-49e0-a85f-00b736d9140a",
+      "revision": "cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6",
+      "artifact": "de3170ff3f0572efa7a778926b105382ed57653d1a61544a74da194324bb22b8",
+      "provenance": {
+        "status": "verified",
+        "checksPassed": 14,
+        "checksTotal": 14
+      }
+    }
+  ],
+  "ci": {
+    "runId": 49467531527,
+    "attempt": 1,
+    "requiredJobs": 11
+  },
+  "backend": {
+    "status": 200,
+    "sourceRevision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+    "ready": true,
+    "schemaVersion": 5
+  },
+  "responsive": {
+    "runId": 49467751488,
+    "sourceRevision": "cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6",
+    "jobId": 152319165711,
+    "captures": 339,
+    "profiles": 3,
+    "complete": true,
+    "archive": {
+      "id": 16851091410,
+      "digest": "sha256:507a6ea1f8fca79e4219eb1b5fb87756a3c3e7665c008d7234f5e99476ad7138",
+      "bytes": 101401020,
+      "name": "responsive-evidence-49467751488-1-aggregate"
+    }
+  },
+  "workflowArtifact": {
+    "runId": 49467751488,
+    "revision": "cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6",
+    "digest": "de3170ff3f0572efa7a778926b105382ed57653d1a61544a74da194324bb22b8",
+    "files": 499,
+    "stageBuildMatch": true
+  },
+  "baselineProfile": {
+    "revision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
+    "artifact": "5941a6ae156c51f0a8ab252103cd67e0029e4aaa536672cc30a1a5cef60f5845",
+    "fixture": "8b88adccea9f371c8a9a11d9b58e972619c3fb638fdbd689afe5b55743d290ec",
+    "browser": "158.0.8127.18",
+    "spans": [
+      {
+        "label": "/api/saves/load",
+        "ms": 17012
+      },
+      {
+        "label": "/api/snapshot/export",
+        "ms": 1911
+      },
+      {
+        "label": "recovery encode",
+        "ms": 4474
+      },
+      {
+        "label": "guarded load",
+        "ms": 26478
+      }
+    ],
+    "kind": "save-reference",
+    "year": 2056,
+    "week": 1,
+    "club": "BUF",
+    "topSelfMs": [
+      [
+        "(anonymous) /src/runtime/GameSession.js",
+        3156
+      ],
+      [
+        "(program)",
+        1815
+      ],
+      [
+        "z /lib/api/clientSessionRecovery.js",
+        1808
+      ],
+      [
+        "getPlayerTimeline /src/runtime/GameSession.js",
+        1781
+      ],
+      [
+        "encodeSnapshot /src/adapters/persistence/snapshotCodec.js",
+        1627
+      ],
+      [
+        "s /src/runtime/snapshotMigration.js",
+        1504
+      ],
+      [
+        "(garbage collector)",
+        1377
+      ],
+      [
+        "getPlayerSeasonTable /src/stats/statBook.js",
+        1208
+      ],
+      [
+        "k /src/stats/statBook.js",
+        1078
+      ],
+      [
+        "(anonymous)",
+        969
+      ],
+      [
+        "o /src/adapters/persistence/jsonLayouts.js",
+        898
+      ],
+      [
+        "X /src/app/api/localApiRuntime.js",
+        853
+      ],
+      [
+        "recoverySnapshotBytes /lib/api/recoverySnapshotState.js",
+        791
+      ],
+      [
+        "(anonymous) /src/runtime/pensionServiceSnapshot.js",
+        718
+      ],
+      [
+        "r /src/runtime/GameSession.js",
+        570
+      ],
+      [
+        "computeSnapshotChecksum /src/adapters/persistence/saveStoreShared.js",
+        551
+      ],
+      [
+        "m /src/runtime/statSnapshot.js",
+        515
+      ],
+      [
+        "O /src/runtime/statSnapshot.js",
+        463
+      ],
+      [
+        "b /src/runtime/statSnapshot.js",
+        409
+      ],
+      [
+        "f /src/adapters/persistence/jsonLayouts.js",
+        408
+      ],
+      [
+        "validatePensionService /src/domain/pensionService.js",
+        398
+      ],
+      [
+        "(anonymous) /src/runtime/identityMetadataSnapshot.js",
+        309
+      ],
+      [
+        "$ /src/runtime/statSnapshot.js",
+        309
+      ],
+      [
+        "h /src/domain/pensionService.js",
+        302
+      ],
+      [
+        "d /src/adapters/persistence/snapshotCodec.js",
+        297
+      ],
+      [
+        "(anonymous) /src/runtime/statSnapshot.js",
+        285
+      ],
+      [
+        "encode",
+        278
+      ],
+      [
+        "validatePlayerService /src/domain/playerService.js",
+        237
+      ]
+    ]
+  },
+  "benchmark": {
+    "complete": true,
+    "fixture": "8b88adccea9f371c8a9a11d9b58e972619c3fb638fdbd689afe5b55743d290ec",
+    "pairs": 3,
+    "browser": "158.0.8127.18",
+    "artifacts": [
+      {
+        "revision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
+        "digest": "5941a6ae156c51f0a8ab252103cd67e0029e4aaa536672cc30a1a5cef60f5845"
+      },
+      {
+        "revision": "cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6",
+        "digest": "de3170ff3f0572efa7a778926b105382ed57653d1a61544a74da194324bb22b8"
+      }
+    ],
+    "rows": [
+      {
+        "guardedMs": 25912,
+        "rawMs": 17219,
+        "hallDigest": "38ced53aaef98aa7ee07a57d8b622167f63c70ec82592499bae5f9b5dfbb20b6",
+        "honorees": 120,
+        "ballot": 12,
+        "club": "BUF",
+        "year": 2056,
+        "week": 1,
+        "revision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
+        "profile": "phone-width-in-page",
+        "pair": 1
+      },
+      {
+        "guardedMs": 18653,
+        "rawMs": 9880,
+        "hallDigest": "38ced53aaef98aa7ee07a57d8b622167f63c70ec82592499bae5f9b5dfbb20b6",
+        "honorees": 120,
+        "ballot": 12,
+        "club": "BUF",
+        "year": 2056,
+        "week": 1,
+        "revision": "cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6",
+        "profile": "phone-width-in-page",
+        "pair": 1
+      },
+      {
+        "guardedMs": 16520,
+        "rawMs": 9845,
+        "hallDigest": "38ced53aaef98aa7ee07a57d8b622167f63c70ec82592499bae5f9b5dfbb20b6",
+        "honorees": 120,
+        "ballot": 12,
+        "club": "BUF",
+        "year": 2056,
+        "week": 1,
+        "revision": "cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6",
+        "profile": "phone-width-in-page",
+        "pair": 2
+      },
+      {
+        "guardedMs": 15786,
+        "rawMs": 9522,
+        "hallDigest": "38ced53aaef98aa7ee07a57d8b622167f63c70ec82592499bae5f9b5dfbb20b6",
+        "honorees": 120,
+        "ballot": 12,
+        "club": "BUF",
+        "year": 2056,
+        "week": 1,
+        "revision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
+        "profile": "phone-width-in-page",
+        "pair": 2
+      },
+      {
+        "guardedMs": 14964,
+        "rawMs": 8762,
+        "hallDigest": "38ced53aaef98aa7ee07a57d8b622167f63c70ec82592499bae5f9b5dfbb20b6",
+        "honorees": 120,
+        "ballot": 12,
+        "club": "BUF",
+        "year": 2056,
+        "week": 1,
+        "revision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
+        "profile": "phone-width-in-page",
+        "pair": 3
+      },
+      {
+        "guardedMs": 13001,
+        "rawMs": 6875,
+        "hallDigest": "38ced53aaef98aa7ee07a57d8b622167f63c70ec82592499bae5f9b5dfbb20b6",
+        "honorees": 120,
+        "ballot": 12,
+        "club": "BUF",
+        "year": 2056,
+        "week": 1,
+        "revision": "cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6",
+        "profile": "phone-width-in-page",
+        "pair": 3
+      },
+      {
+        "guardedMs": 16471,
+        "rawMs": 10472,
+        "hallDigest": "38ced53aaef98aa7ee07a57d8b622167f63c70ec82592499bae5f9b5dfbb20b6",
+        "honorees": 120,
+        "ballot": 12,
+        "club": "BUF",
+        "year": 2056,
+        "week": 1,
+        "revision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
+        "profile": "desktop-worker",
+        "pair": 1
+      },
+      {
+        "guardedMs": 14143,
+        "rawMs": 7907,
+        "hallDigest": "38ced53aaef98aa7ee07a57d8b622167f63c70ec82592499bae5f9b5dfbb20b6",
+        "honorees": 120,
+        "ballot": 12,
+        "club": "BUF",
+        "year": 2056,
+        "week": 1,
+        "revision": "cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6",
+        "profile": "desktop-worker",
+        "pair": 1
+      },
+      {
+        "guardedMs": 12146,
+        "rawMs": 6687,
+        "hallDigest": "38ced53aaef98aa7ee07a57d8b622167f63c70ec82592499bae5f9b5dfbb20b6",
+        "honorees": 120,
+        "ballot": 12,
+        "club": "BUF",
+        "year": 2056,
+        "week": 1,
+        "revision": "cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6",
+        "profile": "desktop-worker",
+        "pair": 2
+      },
+      {
+        "guardedMs": 16750,
+        "rawMs": 10412,
+        "hallDigest": "38ced53aaef98aa7ee07a57d8b622167f63c70ec82592499bae5f9b5dfbb20b6",
+        "honorees": 120,
+        "ballot": 12,
+        "club": "BUF",
+        "year": 2056,
+        "week": 1,
+        "revision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
+        "profile": "desktop-worker",
+        "pair": 2
+      },
+      {
+        "guardedMs": 15936,
+        "rawMs": 10120,
+        "hallDigest": "38ced53aaef98aa7ee07a57d8b622167f63c70ec82592499bae5f9b5dfbb20b6",
+        "honorees": 120,
+        "ballot": 12,
+        "club": "BUF",
+        "year": 2056,
+        "week": 1,
+        "revision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
+        "profile": "desktop-worker",
+        "pair": 3
+      },
+      {
+        "guardedMs": 12248,
+        "rawMs": 6537,
+        "hallDigest": "38ced53aaef98aa7ee07a57d8b622167f63c70ec82592499bae5f9b5dfbb20b6",
+        "honorees": 120,
+        "ballot": 12,
+        "club": "BUF",
+        "year": 2056,
+        "week": 1,
+        "revision": "cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6",
+        "profile": "desktop-worker",
+        "pair": 3
+      }
+    ],
+    "phone-width-in-page": {
+      "reopened": {
+        "seasons": 30,
+        "year": 2056,
+        "week": 1,
+        "club": "BUF",
+        "snapshotDigest": "ade17598d9c40a884f42851abb25263fe13a807dc8e9b7810db9cea42628b333",
+        "bytes": 147015165
+      },
+      "baselineStoredBytes": 11890491,
+      "candidateStoredBytes": 11890491
+    },
+    "desktop-worker": {
+      "reopened": {
+        "seasons": 30,
+        "year": 2056,
+        "week": 1,
+        "club": "BUF",
+        "snapshotDigest": "ade17598d9c40a884f42851abb25263fe13a807dc8e9b7810db9cea42628b333",
+        "bytes": 147015165
+      },
+      "baselineStoredBytes": 11890491,
+      "candidateStoredBytes": 11890491
+    }
+  },
+  "summary": [
+    {
+      "name": "desktop-worker",
+      "baseline": {
+        "guardedMs": {
+          "low": 15936,
+          "median": 16471,
+          "p75": 16610.5,
+          "high": 16750
+        },
+        "rawMs": {
+          "low": 10120,
+          "median": 10412,
+          "p75": 10442,
+          "high": 10472
+        }
+      },
+      "candidate": {
+        "guardedMs": {
+          "low": 12146,
+          "median": 12248,
+          "p75": 13195.5,
+          "high": 14143
+        },
+        "rawMs": {
+          "low": 6537,
+          "median": 6687,
+          "p75": 7297,
+          "high": 7907
+        }
+      },
+      "fasterPairs": 3,
+      "pairedGuardedDifferencesMs": [
+        -2328,
+        -4604,
+        -3688
+      ],
+      "recovery": {
+        "reopened": {
+          "seasons": 30,
+          "year": 2056,
+          "week": 1,
+          "club": "BUF",
+          "snapshotDigest": "ade17598d9c40a884f42851abb25263fe13a807dc8e9b7810db9cea42628b333",
+          "bytes": 147015165
+        },
+        "baselineStoredBytes": 11890491,
+        "candidateStoredBytes": 11890491
+      }
+    },
+    {
+      "name": "phone-width-in-page",
+      "baseline": {
+        "guardedMs": {
+          "low": 14964,
+          "median": 15786,
+          "p75": 20849,
+          "high": 25912
+        },
+        "rawMs": {
+          "low": 8762,
+          "median": 9522,
+          "p75": 13370.5,
+          "high": 17219
+        }
+      },
+      "candidate": {
+        "guardedMs": {
+          "low": 13001,
+          "median": 16520,
+          "p75": 17586.5,
+          "high": 18653
+        },
+        "rawMs": {
+          "low": 6875,
+          "median": 9845,
+          "p75": 9862.5,
+          "high": 9880
+        }
+      },
+      "fasterPairs": 2,
+      "pairedGuardedDifferencesMs": [
+        -7259,
+        734,
+        -1963
+      ],
+      "recovery": {
+        "reopened": {
+          "seasons": 30,
+          "year": 2056,
+          "week": 1,
+          "club": "BUF",
+          "snapshotDigest": "ade17598d9c40a884f42851abb25263fe13a807dc8e9b7810db9cea42628b333",
+          "bytes": 147015165
+        },
+        "baselineStoredBytes": 11890491,
+        "candidateStoredBytes": 11890491
+      }
+    }
+  ],
+  "shortJourneys": {
+    "profiles": [
+      {
+        "profile": "desktop-worker",
+        "releases": [
+          {
+            "revision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
+            "runs": 5,
+            "scores": {
+              "coldReadyMs": {
+                "p50": 1528,
+                "p75": 1544
+              },
+              "startLeagueMs": {
+                "p50": 1750,
+                "p75": 2283
+              },
+              "rosterVisibleMs": {
+                "p50": 111,
+                "p75": 127
+              },
+              "portraitVisibleMs": {
+                "p50": 561,
+                "p75": 587
+              },
+              "advanceWeekMs": {
+                "p50": 1706,
+                "p75": 1721
+              },
+              "warmResumeMs": {
+                "p50": 3581,
+                "p75": 3598
+              }
+            }
+          },
+          {
+            "revision": "cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6",
+            "runs": 5,
+            "scores": {
+              "coldReadyMs": {
+                "p50": 1496,
+                "p75": 1511
+              },
+              "startLeagueMs": {
+                "p50": 1715,
+                "p75": 1755
+              },
+              "rosterVisibleMs": {
+                "p50": 131,
+                "p75": 141
+              },
+              "portraitVisibleMs": {
+                "p50": 485,
+                "p75": 503
+              },
+              "advanceWeekMs": {
+                "p50": 1730,
+                "p75": 1774
+              },
+              "warmResumeMs": {
+                "p50": 3580,
+                "p75": 3621
+              }
+            }
+          }
+        ]
+      },
+      {
+        "profile": "phone-viewport-in-page",
+        "releases": [
+          {
+            "revision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
+            "runs": 5,
+            "scores": {
+              "coldReadyMs": {
+                "p50": 1786,
+                "p75": 2078
+              },
+              "startLeagueMs": {
+                "p50": 2447,
+                "p75": 3255
+              },
+              "rosterVisibleMs": {
+                "p50": 129,
+                "p75": 150
+              },
+              "portraitVisibleMs": {
+                "p50": 595,
+                "p75": 700
+              },
+              "advanceWeekMs": {
+                "p50": 1961,
+                "p75": 1983
+              },
+              "warmResumeMs": {
+                "p50": 3147,
+                "p75": 3687
+              }
+            }
+          },
+          {
+            "revision": "cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6",
+            "runs": 5,
+            "scores": {
+              "coldReadyMs": {
+                "p50": 2948,
+                "p75": 3308
+              },
+              "startLeagueMs": {
+                "p50": 3735,
+                "p75": 4749
+              },
+              "rosterVisibleMs": {
+                "p50": 314,
+                "p75": 365
+              },
+              "portraitVisibleMs": {
+                "p50": 953,
+                "p75": 1603
+              },
+              "advanceWeekMs": {
+                "p50": 2369,
+                "p75": 2455
+              },
+              "warmResumeMs": {
+                "p50": 7031,
+                "p75": 7505
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "runs": 20,
+    "pairsPerProfile": 5
+  },
+  "phoneOrderControl": {
+    "artifacts": [
+      {
+        "revision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
+        "digest": "5941a6ae156c51f0a8ab252103cd67e0029e4aaa536672cc30a1a5cef60f5845",
+        "variant": "baseline"
+      },
+      {
+        "revision": "cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6",
+        "digest": "de3170ff3f0572efa7a778926b105382ed57653d1a61544a74da194324bb22b8",
+        "variant": "candidate"
+      },
+      {
+        "revision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
+        "digest": "5941a6ae156c51f0a8ab252103cd67e0029e4aaa536672cc30a1a5cef60f5845",
+        "variant": "baseline-control"
+      }
+    ],
+    "profiles": [
+      {
+        "profile": "phone-viewport-in-page",
+        "releases": [
+          {
+            "revision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
+            "variant": "baseline",
+            "runs": 6,
+            "scores": {
+              "coldReadyMs": {
+                "p50": 1509,
+                "p75": 1546
+              },
+              "startLeagueMs": {
+                "p50": 1653,
+                "p75": 2264
+              },
+              "rosterVisibleMs": {
+                "p50": 122,
+                "p75": 123
+              },
+              "portraitVisibleMs": {
+                "p50": 454,
+                "p75": 468
+              },
+              "advanceWeekMs": {
+                "p50": 1636,
+                "p75": 1718
+              },
+              "warmResumeMs": {
+                "p50": 2919,
+                "p75": 3109
+              }
+            }
+          },
+          {
+            "revision": "cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6",
+            "variant": "candidate",
+            "runs": 6,
+            "scores": {
+              "coldReadyMs": {
+                "p50": 1515,
+                "p75": 1621
+              },
+              "startLeagueMs": {
+                "p50": 1571,
+                "p75": 1615
+              },
+              "rosterVisibleMs": {
+                "p50": 122,
+                "p75": 126
+              },
+              "portraitVisibleMs": {
+                "p50": 453,
+                "p75": 467
+              },
+              "advanceWeekMs": {
+                "p50": 1657,
+                "p75": 1688
+              },
+              "warmResumeMs": {
+                "p50": 3066,
+                "p75": 3070
+              }
+            }
+          },
+          {
+            "revision": "0fd87b643d9ee8d9ddd60a933e9d48c832293857",
+            "variant": "baseline-control",
+            "runs": 6,
+            "scores": {
+              "coldReadyMs": {
+                "p50": 1524,
+                "p75": 1623
+              },
+              "startLeagueMs": {
+                "p50": 1550,
+                "p75": 1577
+              },
+              "rosterVisibleMs": {
+                "p50": 149,
+                "p75": 216
+              },
+              "portraitVisibleMs": {
+                "p50": 507,
+                "p75": 557
+              },
+              "advanceWeekMs": {
+                "p50": 1677,
+                "p75": 1899
+              },
+              "warmResumeMs": {
+                "p50": 2790,
+                "p75": 2992
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "runs": 18,
+    "blocks": 6
+  },
+  "localFollowUp": {
+    "state": "locally-verified-follow-up",
+    "onboardingBrowserTests": 4,
+    "productionVerified": false
+  },
+  "visuals": {
+    "sourceRevision": "cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6",
+    "artifactFingerprint": {
+      "digest": "de3170ff3f0572efa7a778926b105382ed57653d1a61544a74da194324bb22b8"
+    },
+    "inspection": {
+      "renderedPixelsReviewed": true,
+      "blockingDefectsOpen": 0,
+      "reviewedAt": "2026-12-15T06:32:53.026Z",
+      "reviewScope": "Hall of Fame ballot and player gallery"
+    },
+    "baseline": [
+      {
+        "view": "ballot",
+        "size": "desktop",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "pixelsSha256": "14235f83fa4600de85770aadc601991bf2d4bcbf41bb3f8271624b1eab83d00d",
+        "textSha256": "e7744af63b368264dcfe2dfc6bedf2ea63937adf935ec382cab1580bbf3766b8"
+      },
+      {
+        "view": "ballot",
+        "size": "desktop",
+        "theme": "light",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "pixelsSha256": "c9c78a9b67d4583188d968b21fb9ccbe16e8c3a5190e5f2aba198a6c8ce10098",
+        "textSha256": "e7744af63b368264dcfe2dfc6bedf2ea63937adf935ec382cab1580bbf3766b8"
+      },
+      {
+        "view": "gallery",
+        "size": "desktop",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "pixelsSha256": "532388b9d915cf265971fc2a77d3d05a7838dd016d142e304762f45bcadd5dd3",
+        "textSha256": "fd830ebcd84187a9b984e4234678878348349a66a3a38ad30749b2079e8c0abf"
+      },
+      {
+        "view": "gallery",
+        "size": "desktop",
+        "theme": "light",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "pixelsSha256": "c1ebe0b0a35c68ec06f78ca345d33214e448e6120e7c74560839f9c9bc28b509",
+        "textSha256": "fd830ebcd84187a9b984e4234678878348349a66a3a38ad30749b2079e8c0abf"
+      },
+      {
+        "view": "ballot",
+        "size": "phone",
+        "theme": "dark",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "pixelsSha256": "09eaa23c8cc5470a3ef89d2b762dc603abb95b2e52cc8d07c0c86cc3b1aeedbf",
+        "textSha256": "e7744af63b368264dcfe2dfc6bedf2ea63937adf935ec382cab1580bbf3766b8"
+      },
+      {
+        "view": "ballot",
+        "size": "phone",
+        "theme": "light",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "pixelsSha256": "5ddfd3d2846337ea9721f8955495510560f7e9415f0ecb82f4f5dac9c4d23487",
+        "textSha256": "e7744af63b368264dcfe2dfc6bedf2ea63937adf935ec382cab1580bbf3766b8"
+      },
+      {
+        "view": "gallery",
+        "size": "phone",
+        "theme": "dark",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "pixelsSha256": "008084b8e6183026bb14555020111416477fd2bc5c92b4fa516d1bba792d98e2",
+        "textSha256": "fd830ebcd84187a9b984e4234678878348349a66a3a38ad30749b2079e8c0abf"
+      },
+      {
+        "view": "gallery",
+        "size": "phone",
+        "theme": "light",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "pixelsSha256": "c693fd4ebee3f30ca8b075ec90123b8083bf5cc675608eb536182328de9abdfe",
+        "textSha256": "fd830ebcd84187a9b984e4234678878348349a66a3a38ad30749b2079e8c0abf"
+      }
+    ],
+    "staging": [
+      {
+        "view": "ballot",
+        "size": "desktop",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "pixelsSha256": "a5e7613629c50874adea9bb26bda20ded55616ea5c607e781dc7a4b54c07ac4a",
+        "textSha256": "e7744af63b368264dcfe2dfc6bedf2ea63937adf935ec382cab1580bbf3766b8"
+      },
+      {
+        "view": "ballot",
+        "size": "desktop",
+        "theme": "light",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "pixelsSha256": "c9c78a9b67d4583188d968b21fb9ccbe16e8c3a5190e5f2aba198a6c8ce10098",
+        "textSha256": "e7744af63b368264dcfe2dfc6bedf2ea63937adf935ec382cab1580bbf3766b8"
+      },
+      {
+        "view": "gallery",
+        "size": "desktop",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "pixelsSha256": "532388b9d915cf265971fc2a77d3d05a7838dd016d142e304762f45bcadd5dd3",
+        "textSha256": "fd830ebcd84187a9b984e4234678878348349a66a3a38ad30749b2079e8c0abf"
+      },
+      {
+        "view": "gallery",
+        "size": "desktop",
+        "theme": "light",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "pixelsSha256": "c1ebe0b0a35c68ec06f78ca345d33214e448e6120e7c74560839f9c9bc28b509",
+        "textSha256": "fd830ebcd84187a9b984e4234678878348349a66a3a38ad30749b2079e8c0abf"
+      },
+      {
+        "view": "ballot",
+        "size": "phone",
+        "theme": "dark",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "pixelsSha256": "09eaa23c8cc5470a3ef89d2b762dc603abb95b2e52cc8d07c0c86cc3b1aeedbf",
+        "textSha256": "e7744af63b368264dcfe2dfc6bedf2ea63937adf935ec382cab1580bbf3766b8"
+      },
+      {
+        "view": "ballot",
+        "size": "phone",
+        "theme": "light",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "pixelsSha256": "5ddfd3d2846337ea9721f8955495510560f7e9415f0ecb82f4f5dac9c4d23487",
+        "textSha256": "e7744af63b368264dcfe2dfc6bedf2ea63937adf935ec382cab1580bbf3766b8"
+      },
+      {
+        "view": "gallery",
+        "size": "phone",
+        "theme": "dark",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "pixelsSha256": "b31ad136f56ad2375989c840748e28050f177ea0236ef80cb9aa436241adb2f5",
+        "textSha256": "fd830ebcd84187a9b984e4234678878348349a66a3a38ad30749b2079e8c0abf"
+      },
+      {
+        "view": "gallery",
+        "size": "phone",
+        "theme": "light",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "pixelsSha256": "25b6b0dcfc4e1aaf16b5d4741055ec9e76cdcdfc46270019bf7771c74218d85b",
+        "textSha256": "fd830ebcd84187a9b984e4234678878348349a66a3a38ad30749b2079e8c0abf"
+      }
+    ],
+    "production": [
+      {
+        "view": "ballot",
+        "size": "desktop",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "pixelsSha256": "a5e7613629c50874adea9bb26bda20ded55616ea5c607e781dc7a4b54c07ac4a",
+        "textSha256": "e7744af63b368264dcfe2dfc6bedf2ea63937adf935ec382cab1580bbf3766b8"
+      },
+      {
+        "view": "ballot",
+        "size": "desktop",
+        "theme": "light",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "pixelsSha256": "fb6ee0115d1ab9bd8f09ee331ca0410bf32ad5fd70087d7b81b030805c4c1081",
+        "textSha256": "e7744af63b368264dcfe2dfc6bedf2ea63937adf935ec382cab1580bbf3766b8"
+      },
+      {
+        "view": "gallery",
+        "size": "desktop",
+        "theme": "dark",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "pixelsSha256": "9bf738cee762e7e41558b6d91a2667cb7d879a828ad9d1b4796533a08c82ae1c",
+        "textSha256": "fd830ebcd84187a9b984e4234678878348349a66a3a38ad30749b2079e8c0abf"
+      },
+      {
+        "view": "gallery",
+        "size": "desktop",
+        "theme": "light",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "pixelsSha256": "21469e1189ae0bf039ecdc8f6572c26fc9cd4104de221d8f979583ff1775094b",
+        "textSha256": "fd830ebcd84187a9b984e4234678878348349a66a3a38ad30749b2079e8c0abf"
+      },
+      {
+        "view": "ballot",
+        "size": "phone",
+        "theme": "dark",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "pixelsSha256": "a80e2dc4ea2973876a099eb2e4b8bf08c3d50753d0cf36fc5ba21b139ed0c979",
+        "textSha256": "e7744af63b368264dcfe2dfc6bedf2ea63937adf935ec382cab1580bbf3766b8"
+      },
+      {
+        "view": "ballot",
+        "size": "phone",
+        "theme": "light",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "pixelsSha256": "5ddfd3d2846337ea9721f8955495510560f7e9415f0ecb82f4f5dac9c4d23487",
+        "textSha256": "e7744af63b368264dcfe2dfc6bedf2ea63937adf935ec382cab1580bbf3766b8"
+      },
+      {
+        "view": "gallery",
+        "size": "phone",
+        "theme": "dark",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "pixelsSha256": "76e84f83267708de48066bef979354dbfd67ec3d865f93a5329e966759011046",
+        "textSha256": "fd830ebcd84187a9b984e4234678878348349a66a3a38ad30749b2079e8c0abf"
+      },
+      {
+        "view": "gallery",
+        "size": "phone",
+        "theme": "light",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "pixelsSha256": "25b6b0dcfc4e1aaf16b5d4741055ec9e76cdcdfc46270019bf7771c74218d85b",
+        "textSha256": "fd830ebcd84187a9b984e4234678878348349a66a3a38ad30749b2079e8c0abf"
+      }
+    ]
+  },
+  "performance": {
+    "verified": true,
+    "profiles": [
+      {
+        "name": "desktop",
+        "runs": 7,
+        "lcpMs": 1140,
+        "inpMs": 24,
+        "cls": 0.0122
+      },
+      {
+        "name": "mobile",
+        "runs": 7,
+        "lcpMs": 1028,
+        "inpMs": 32,
+        "cls": 0.0483
+      }
+    ],
+    "receiptSha256": "8d60a3582cbbf3df1108c1fbd620a894c9b283e6ba7b833f717de5457e60840b"
+  },
+  "focusedTests": 17,
+  "pagesSmoke": true,
+  "remaining": "Participant playtests, support inbox and operator evidence, the production database role and lifecycle approval remain open."
+}

@@ -12,6 +12,9 @@
 - [x] Verify the stored checkpoint can be reused at setup handoff and a save can round-trip through the previous release.
 - [x] Verify geography-weighted fictional birthplaces in the Personal File without changing saved identity or eligibility.
 - [x] Rehearse the exact Community API transfer limits with two local runtime pools and refresh the current staged portrait study kit.
+- [x] Compare the 30-season Hall of Fame optimization with the previous release and verify identical recovery and gallery output.
+- [ ] Establish the phone-width and field performance acceptance with repeatable session evidence.
+- [ ] Promote the locally verified returning-career onboarding and offensive-line Hall card follow-up through exact release gates.
 - [ ] Monitor for recurrence of the isolated live rival-roster thumbnail timeout. Its original cause remains unverified.
 - [ ] Verify the intended production role and supported routes after the scoped role change is authorized.
 - [ ] Confirm support delivery and the named operator. Run the blinded portrait and paired Football GM tasks with authorized participants.

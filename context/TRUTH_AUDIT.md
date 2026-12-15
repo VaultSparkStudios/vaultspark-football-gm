@@ -187,6 +187,18 @@ The current staged artifact generated the 96-player portrait study kit with 12 t
 
 In the 20 local browser runs, median named-save load was 15797 → 18899 ms on desktop and 13617 → 20122 ms at phone width. The identical previous-release artifact had measured 22176 ms and 20375 ms in the earlier comparison. The slowdown in this run remains unattributed. Guarded week advance took 2763 → 2319 ms and 2051 → 1687 ms, respectively. Named saves encoded to 11890515 → 11890511 bytes in the desktop fixture. Field performance remains unmeasured.
 
+## 2026-12-15 — Session 145 — Hall of Fame and long-career load
+
+The Hall of Fame counts the award archive once per candidate batch and reads title and club records directly from player seasons. It no longer builds full player timelines to display the ballot and gallery.
+
+Twelve local named-save loads used three matched pairs per runtime. Desktop worker median load fell from 16.47 to 12.25 seconds, with a faster load in all three pairs. Phone-width in-page median load rose from 15.79 to 16.52 seconds, with a faster load in two of three pairs. The ballot and gallery data, recovery snapshot digest and stored save size matched in both profiles. Phone hardware, field timing and the broader no-regression threshold remain unverified.
+
+The five-pair short-journey run measured phone-width warm-resume medians of 3147 and 7031 ms. A separate six-block run tested every order of the previous build, the candidate and an identical previous-build control. The corresponding warm-resume medians were 2919, 3066 and 2790 ms. Keep both observations in the performance record.
+
+Pages cdb8fd0d passed all 11 exact CI jobs, all 339 responsive checks and 14 provenance checks on each origin. The browser-rendered Hall of Fame ballot and gallery showed the same content in both themes at desktop and phone widths on the baseline, staging and production. The staged homepage passed its lab gate at 1140 ms desktop and 1028 ms at phone width. The Community API reported HTTP 200 with schema 5 on 2c9f8ded.
+
+The returning-career check reproduced an automatic Opening Contract on an established save without tutorial history. A separate local fix passed four browser tests. The follow-up also makes the Hall show starts and tracked pass blocking for offensive linemen, with the career line displayed once per card. Release of the follow-up is pending.
+
 <!-- ledger-roll:pointer -->
 ---
 

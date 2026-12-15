@@ -362,3 +362,7 @@ Require a settled-place check and verify hierarchy before the generator promotes
 ## 2026-12-15 — Session 145 — Beta rehearsals on the live build
 
 Preserve the 682 score. Use a database-backed start barrier and separate exact row and payload limits instead of inferring concurrency coverage from the number of client promises.
+
+## 2026-12-15 — Session 145 — Hall of Fame and long-career load
+
+The raw route and the recovery barrier now have separate timings in the long-career receipt. Compare the Hall projection and post-reload snapshot before attributing a gain to the optimization. Preserve score 682.

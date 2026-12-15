@@ -6,7 +6,7 @@ Session Intent: Implement the admitted 15-outcome plan, push main, and deploy th
 
 Outcome: Partial. The verified early-access release adds football backgrounds, optional offseason skill training, and a complete position-grouped depth chart. Position-specific ratings and production lead the player evaluation. Earlier verified work expanded fictional portraits and lets a GM compare players, preview a lineup change, and find its result in Club Chronicle. The authorized participant and operational beta checks are still open.
 
-Deploy: Staging and production Pages serve 0fd87b643d9ee8d9ddd60a933e9d48c832293857. Artifact 5941a6ae156c51f0a8ab252103cd67e0029e4aaa536672cc30a1a5cef60f5845. The Community API independently remains on 2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9.
+Deploy: Staging and production Pages serve cdb8fd0dfdfb8e6746f1cef49997d3f7e51c8da6. Artifact de3170ff3f0572efa7a778926b105382ed57653d1a61544a74da194324bb22b8. The Community API independently remains on 2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9.
 
 This native implementation goal continued the admitted Session 145 audit. The association is in the local session evidence.
 
@@ -79,6 +79,20 @@ The current staged artifact generated the 96-player portrait study kit with 12 t
 In the 20 local browser runs, median named-save load was 15797 → 18899 ms on desktop and 13617 → 20122 ms at phone width. The identical previous-release artifact had measured 22176 ms and 20375 ms in the earlier comparison. The slowdown in this run remains unattributed. Guarded week advance took 2763 → 2319 ms and 2051 → 1687 ms, respectively. Named saves encoded to 11890515 → 11890511 bytes in the desktop fixture. Field performance remains unmeasured.
 
 [Rehearsal evidence](../reports/s145-beta-rehearsal-evidence.json)
+
+## 2026-12-15 — Session 145 — Hall of Fame and long-career load
+
+The Hall of Fame counts the award archive once per candidate batch and reads title and club records directly from player seasons. It no longer builds full player timelines to display the ballot and gallery.
+
+Twelve local named-save loads used three matched pairs per runtime. Desktop worker median load fell from 16.47 to 12.25 seconds, with a faster load in all three pairs. Phone-width in-page median load rose from 15.79 to 16.52 seconds, with a faster load in two of three pairs. The ballot and gallery data, recovery snapshot digest and stored save size matched in both profiles. Phone hardware, field timing and the broader no-regression threshold remain unverified.
+
+The five-pair short-journey run measured phone-width warm-resume medians of 3147 and 7031 ms. A separate six-block run tested every order of the previous build, the candidate and an identical previous-build control. The corresponding warm-resume medians were 2919, 3066 and 2790 ms. Keep both observations in the performance record.
+
+Pages cdb8fd0d passed all 11 exact CI jobs, all 339 responsive checks and 14 provenance checks on each origin. The browser-rendered Hall of Fame ballot and gallery showed the same content in both themes at desktop and phone widths on the baseline, staging and production. The staged homepage passed its lab gate at 1140 ms desktop and 1028 ms at phone width. The Community API reported HTTP 200 with schema 5 on 2c9f8ded.
+
+The returning-career check reproduced an automatic Opening Contract on an established save without tutorial history. A separate local fix passed four browser tests. The follow-up also makes the Hall show starts and tracked pass blocking for offensive linemen, with the career line displayed once per card. Release of the follow-up is pending.
+
+[Long-career release evidence](../reports/s145-long-career-release.json)
 
 ## Open Acceptance
 

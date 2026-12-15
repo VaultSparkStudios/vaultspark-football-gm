@@ -93,3 +93,7 @@ A fictional birthplace describes a location. Keep upbringing independent. Use co
 ## 2026-12-15 — Session 145 — Beta rehearsals on the live build
 
 Admit transfer concurrency results only when PostgreSQL observes all intended writers waiting at the same lock. Treat machine checks of a portrait-study kit as instrumentation evidence. Reserve participation and recognition claims for responses from approved participants.
+
+## 2026-12-15 — Session 145 — Hall of Fame and long-career load
+
+Keep Hall output and saved career data stable while removing full timelines from ballot and gallery computation. Evaluate long-career load with matched exact artifacts in both browser runtimes.
