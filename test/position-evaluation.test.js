@@ -133,6 +133,40 @@ test("a club note remains available after its regular season and follows the nar
   assert.equal(read(player, "offseason", 1, false), undefined);
 });
 
+test("the dossier's targeted stat tables match league-wide tables for every season scope", () => {
+  const session = createSession({ seed: 1452026, startYear: 2026, controlledTeamId: "BUF" });
+  const book = session.statBook;
+  const player = session.getTeamPlayersById("BUF").find(row => row.position === "QB");
+  const categories = ["passing", "rushing", "receiving", "defense", "blocking", "kicking", "punting", "snaps"];
+  for (const [year, teamId, seasonType] of [
+    [2025, "MIA", "regular"], [2026, "BUF", "regular"], [2026, "BUF", "playoffs"]
+  ]) {
+    book.registerGameAppearance(player.id, year, true, teamId, "QB", seasonType);
+    book.applyStatDelta(player.id, year, { passing: { att: 21, cmp: 14, yards: 245, td: 2 }, rushing: { att: 5, yards: 32 }, snaps: { offense: 51 } },
+      { teamId, position: "QB", seasonType });
+  }
+  const teammate = session.getTeamPlayersById("BUF").find(row => row.position === "QB" && row.id !== player.id);
+  book.registerGameAppearance(teammate.id, 2026, false, "BUF", "QB", "regular");
+  book.applyStatDelta(teammate.id, 2026, { passing: { att: 8, cmp: 5, yards: 37 } }, { teamId: "BUF", position: "QB", seasonType: "regular" });
+  session.league.awards.push({ year: 2025, MVP: { playerId: player.id }, ProBowl: [{ playerId: player.id }] });
+  assert.ok(book.getPlayerSeasonTable("passing", { seasonType: "regular" }).some(row => row.playerId === teammate.id));
+
+  for (const seasonType of ["regular", "playoffs", "all"]) {
+    const profile = session.getPlayerProfile(player.id, { seasonType });
+    for (const category of categories) {
+      const seasonRows = book.getPlayerSeasonTable(category, { seasonType }).filter(row => row.playerId === player.id).sort((a, b) => b.year - a.year);
+      const career = book.getPlayerCareerTable(category, { seasonType }).find(row => row.playerId === player.id) || null;
+      assert.deepEqual(profile.seasonRows[category], seasonRows, `${seasonType} ${category} season`);
+      assert.deepEqual(profile.career[category], career, `${seasonType} ${category} career`);
+    }
+    assert.equal(profile.life.career.best.value, 490);
+    if (seasonType !== "playoffs") {
+      assert.deepEqual(profile.timeline.find(row => row.year === 2025).awards, ["MVP", "ProBowl"]);
+    }
+  }
+  assert.deepEqual(book.getPlayerProfileTables("missing", ["passing"], "all"), { seasonRows: { passing: [] }, career: { passing: null } });
+});
+
 test("club skill choice survives a snapshot and applies one capped point only once", () => {
   const session = createSession({ seed: 1452506, startYear: 2026, controlledTeamId: "BUF" });
   const player = session.getTeamPlayersById("BUF").find(candidate => canUseCareerTraining(candidate));

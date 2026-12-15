@@ -4,6 +4,7 @@
 // numbers come from the engine (src/domain/physicalProfile.js), measured
 // against the league today, and the same model moves the games.
 import { escapeHtml, showToast, teamName } from "./appCore.js";
+import { playerAwardLabel } from "./awardLabels.js";
 import { state, TEAM_THEME_MAP } from "./appState.js";
 import { buildPlayerMovementControls as movementControls, buildPlayerPhysiqueSvg as physiqueRenderer } from "./playerPortrait.js";
 
@@ -162,6 +163,6 @@ export function renderPlayerLife(life, player) {
     ${training}
     ${updates.length ? `<section><h4>Player updates</h4><ol class="player-life-updates">${updates.map(update => `<li>
       <div><strong>${escapeHtml(update.kind)}</strong><span>${escapeHtml(update.year)}${update.week == null ? "" : ` · Week ${escapeHtml(update.week)}`}</span></div>
-      <p>${escapeHtml(update.text)}</p><small>${escapeHtml(update.source)}</small></li>`).join("")}</ol></section>` : ""}
+      <p>${escapeHtml(update.kind === "Award" ? playerAwardLabel(update.text) : update.text)}</p><small>${escapeHtml(update.source)}</small></li>`).join("")}</ol></section>` : ""}
   </section>`;
 }

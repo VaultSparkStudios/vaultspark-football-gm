@@ -1,4 +1,5 @@
 import { injuryStatus } from "./injuryStatus.js";
+import { playerAwardLabel } from "./awardLabels.js";
 
 const POSITION_IDENTITY = {
   QB: { noun: "field general", craft: "processing leverage, protecting the football, and creating answers after the snap" },
@@ -193,7 +194,7 @@ export function buildPlayerProfileNarrative(profile = {}) {
   const phase = age <= 23 ? "early-career" : age <= 27 ? "prime-window" : age <= 31 ? "veteran-prime" : "legacy-stage";
   const seasonCount = (profile.timeline || []).length;
   const championships = (profile.timeline || []).filter((entry) => entry.champion).length;
-  const awards = (profile.awardsHistory || []).map((entry) => `${entry.year} ${entry.award}`);
+  const awards = (profile.awardsHistory || []).map((entry) => `${entry.year} ${playerAwardLabel(entry.award)}`);
   const templates = [
     `${player.name || "This player"} is a ${phase} ${identity.noun} whose game is built around ${identity.craft}.`,
     `A ${phase} ${identity.noun}, ${player.name || "this player"} earns a role through ${identity.craft}.`,

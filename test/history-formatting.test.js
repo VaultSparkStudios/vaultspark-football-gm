@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { playerAwardLabel } from "../public/lib/awardLabels.js";
+import { formatAwards } from "../public/lib/appCore.js";
 import {
   formatAwardList,
   hallOfFameCareerLine,
@@ -15,6 +17,13 @@ test("formatAwardList joins player (team) pairs and handles an empty/undefined l
   assert.equal(formatAwardList([{ player: "J. Allen", team: "BUF" }, { player: "P. Mahomes", team: "KC" }]), "J. Allen (BUF), P. Mahomes (KC)");
   assert.equal(formatAwardList([]), "");
   assert.equal(formatAwardList(undefined), "");
+});
+
+test("player award copy reads naturally without replacing unknown or legacy honors", () => {
+  assert.equal(playerAwardLabel("SuperBowl.MVP"), "Championship Game MVP");
+  assert.equal(playerAwardLabel("constructor"), "constructor");
+  assert.equal(playerAwardLabel("Club Captain"), "Club Captain");
+  assert.equal(formatAwards(["AllPro1", "ProBowl", "Club Captain"], true), "Champ, First-team All-Pro, All-Star selection, Club Captain");
 });
 
 test("hallOfFameCareerLine renders position-specific stat lines with zero-fallbacks", () => {

@@ -7536,24 +7536,8 @@ export class GameSession {
     const normalizedSeasonType = normalizeSeasonType(seasonType, "regular");
     const visiblePotential = prospect ? scouting.scoutedPotential : this.visiblePotential(player);
 
-    const seasonRows = Object.fromEntries(
-      TABLE_CATEGORIES.map((category) => [
-        category,
-        this.statBook
-          .getPlayerSeasonTable(category, { seasonType: normalizedSeasonType })
-          .filter((row) => row.playerId === playerId)
-          .sort((a, b) => b.year - a.year)
-      ])
-    );
-
-    const career = Object.fromEntries(
-      TABLE_CATEGORIES.map((category) => [
-        category,
-        this.statBook
-          .getPlayerCareerTable(category, { seasonType: normalizedSeasonType })
-          .find((row) => row.playerId === playerId) || null
-      ])
-    );
+    const { seasonRows, career } = this.statBook.getPlayerProfileTables(playerId, TABLE_CATEGORIES, normalizedSeasonType);
+    const awardsHistory = this.getPlayerAwards(playerId);
 
     const profile = {
       player: {
@@ -7614,10 +7598,10 @@ export class GameSession {
       developmentOutlook: prospect ? { trajectory: 'scouting estimate', headroom: null, fit: null, fitLabel: 'unknown', developmentBonus: 0, focusRatings: [] }
         : buildPlayerDevelopmentOutlook({ ...player, potential: visiblePotential }, team, roster, this.developmentEnvironmentCentres()),
       seasonType: normalizedSeasonType,
-      timeline: this.getPlayerTimeline(playerId, { seasonType: normalizedSeasonType })?.timeline || [],
+      timeline: this.getPlayerTimeline(playerId, { seasonType: normalizedSeasonType, awardsHistory })?.timeline || [],
       career,
       seasonRows,
-      awardsHistory: this.getPlayerAwards(playerId),
+      awardsHistory,
       // S137: who he resembles in today's league, from public facts only. A
       // prospect's ratings are hidden, so a prospect gets none.
       comparables: prospect ? [] : findComparables(player, this.league.players || []),
@@ -7626,7 +7610,7 @@ export class GameSession {
     };
     profile.evaluation = buildPositionEvaluation({ ...profile, currentYear: this.currentYear });
     profile.life = playerLifeFor({ player, year: this.currentYear, week: this.currentWeek, phase: this.phase,
-      timeline: normalizedSeasonType === "all" ? profile.timeline : this.getPlayerTimeline(playerId, { seasonType: "all" })?.timeline || [],
+      timeline: normalizedSeasonType === "all" ? profile.timeline : this.getPlayerTimeline(playerId, { seasonType: "all", awardsHistory })?.timeline || [],
       awards: profile.awardsHistory, transactions: profile.transactionHistory,
       rehab: prospect ? [] : (this.league.rehabReceipts || []).filter(row => row.playerId === player.id),
       workout: prospect ? scouting?.combine : player.scouting?.combine || player.combine,
@@ -8663,10 +8647,16 @@ export class GameSession {
     return [];
   }
 
-  getPlayerTimeline(playerId, { seasonType = "regular" } = {}) {
-    const player = [...this.league.players, ...this.league.retiredPlayers].find((entry) => entry.id === playerId);
+  getPlayerTimeline(playerId, { seasonType = "regular", awardsHistory } = {}) {
+    const player = this.league.players.find((entry) => entry.id === playerId)
+      || this.league.retiredPlayers.find((entry) => entry.id === playerId);
     if (!player) return null;
     const normalizedSeasonType = normalizeSeasonType(seasonType, "regular");
+    const awardsByYear = new Map();
+    for (const { year, award } of awardsHistory ?? this.getPlayerAwards(playerId)) {
+      if (!awardsByYear.has(year)) awardsByYear.set(year, []);
+      awardsByYear.get(year).push(award);
+    }
     const timeline = Object.entries(player.seasonStats || {})
       .map(([year, stats]) => {
         const numericYear = Number(year);
@@ -8677,7 +8667,7 @@ export class GameSession {
           teamName: teamById(this.league, teamId)?.name || teamId,
           pos: stats.meta?.position || player.position,
           champion: this.league.champions.some((entry) => entry.year === numericYear && entry.championTeamId === teamId),
-          awards: this.getPlayerAwards(playerId, numericYear).map((entry) => entry.award),
+          awards: awardsByYear.get(numericYear) || [],
           stats: normalizedSeasonType === "all" ? stats : stats.splits?.[normalizedSeasonType] || createZeroedSeasonStats()
         };
       })

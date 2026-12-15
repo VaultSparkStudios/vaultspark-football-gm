@@ -516,14 +516,12 @@ export class StatBook {
     return sortTeamSeasonRows(this.league.teams.map((team) => teamSeasonRow(team, year)));
   }
 
-  getPlayerSeasonTable(category, filters = {}) {
+  getPlayerSeasonTable(category, filters = {}, { players = this.allPlayers(), candidates = players, avContexts = new Map() } = {}) {
     const schema = this.statSchema;
     const definition = schema.categories[category] || null;
     const seasonType = normalizeSeasonType(filters.seasonType, "all");
-    const players = this.allPlayers();
-    const avContexts = new Map();
     const rows = [];
-    for (const player of players) {
+    for (const player of candidates) {
       for (const [yearKey, season] of Object.entries(player.seasonStats)) {
         const year = Number(yearKey);
         if (filters.year != null && year !== filters.year) continue;
@@ -564,8 +562,7 @@ export class StatBook {
     return rows.sort((a, b) => (b[sortKey] || 0) - (a[sortKey] || 0) || (b[tieBreakKey] || 0) - (a[tieBreakKey] || 0));
   }
 
-  careerValueScorer(players, seasonType) {
-    const contextByYear = new Map();
+  careerValueScorer(players, seasonType, contextByYear = new Map()) {
     return (player) => {
       for (const yearKey of Object.keys(player.seasonStats || {})) {
         const year = Number(yearKey);
@@ -589,16 +586,15 @@ export class StatBook {
     return values;
   }
 
-  getPlayerCareerTable(category, filters = {}) {
+  getPlayerCareerTable(category, filters = {}, { players = this.allPlayers(), candidates = players, avContexts = new Map() } = {}) {
     const schema = this.statSchema;
     // A career table for an undeclared category has always shown the schema's
     // fallback row (football: snap shares).
     const definition = schema.categories[category] || schema.categories[schema.careerFallbackCategory] || null;
     const seasonType = normalizeSeasonType(filters.seasonType, "all");
-    const players = this.allPlayers();
-    const careerValue = this.careerValueScorer(players, seasonType);
+    const careerValue = this.careerValueScorer(players, seasonType, avContexts);
 
-    const rows = players
+    const rows = candidates
       .filter((p) => (filters.position ? p.position === filters.position : true))
       .filter((p) =>
         filters.team
@@ -634,6 +630,21 @@ export class StatBook {
     const sortKey = schema.categories[category]?.sortKey || schema.defaultSortKey;
     const tieBreakKey = schema.tieBreakKey;
     return rows.sort((a, b) => (b[sortKey] || 0) - (a[sortKey] || 0) || (b[tieBreakKey] || 0) - (a[tieBreakKey] || 0));
+  }
+
+  getPlayerProfileTables(playerId, categories, seasonType) {
+    const players = this.allPlayers();
+    // Approximate Value still needs the whole league. Only the player being
+    // viewed needs output rows, and every category uses the same year contexts.
+    const scope = { players, candidates: players.filter(player => player.id === playerId), avContexts: new Map() };
+    const filters = { seasonType };
+    const seasonRows = {};
+    const career = {};
+    for (const category of categories) {
+      seasonRows[category] = this.getPlayerSeasonTable(category, filters, scope).sort((a, b) => b.year - a.year);
+      career[category] = this.getPlayerCareerTable(category, filters, scope)[0] || null;
+    }
+    return { seasonRows, career };
   }
 
   getRecords() {

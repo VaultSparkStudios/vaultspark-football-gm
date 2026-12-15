@@ -1,6 +1,7 @@
 import { browserStorage } from "./browserStorage.js";
 import { state, api, DISPLAY_LABELS, GUIDE_SECTIONS, STATS_BENCHMARK_HINTS, TEAM_THEME_MAP } from "./appState.js";
 import { buildPlayerProfileNarrative } from "./playerProfileNarrative.js";
+import { playerAwardLabel } from "./awardLabels.js";
 import { actionCoordinator } from "./actionCoordinator.js";
 import { getClientDiagnosticsSnapshot, recordClientDiagnostic, subscribeClientDiagnostics } from "./clientDiagnostics.js";
 import { franchiseScopeFromDashboard, franchiseStorageKey } from "./franchiseScope.js";
@@ -549,7 +550,7 @@ export function passerRateFromStats(stats) {
 }
 
 export function formatAwards(awards = [], champion = false) {
-  const tags = [...awards];
+  const tags = awards.map(playerAwardLabel);
   if (champion) tags.unshift("Champ");
   return tags.join(", ");
 }
@@ -1221,7 +1222,7 @@ export async function loadPlayerModal(playerId) {
   renderTable(
     "playerAccoladesTable",
     (profile.awardsHistory || []).length
-      ? profile.awardsHistory.map((entry) => ({ year: entry.year, award: entry.award }))
+      ? profile.awardsHistory.map((entry) => ({ year: entry.year, award: playerAwardLabel(entry.award) }))
       : [{ year: "-", award: "No league awards recorded yet" }]
   );
 
