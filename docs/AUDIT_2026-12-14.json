@@ -661,6 +661,11 @@
           "at": "2026-12-15T19:40:55.328Z",
           "status": "blocked",
           "note": "Returning Desk layout shift ranged from 0.1052 to 0.1456 in the prior local build, 0 to 0.0036 on exact staging, and 0 to 0.0036 in production browser runs. In seven matched phone-width browser runs, the first Ready state had medians of 1802 ms and 1889 ms. The visible Desk with its panels in place had medians of 2149 ms and 1889 ms. Median roster display in a separate seven-pair run was 153 ms and 144 ms. The candidate passed 11 CI jobs and 339 responsive captures. Both origins passed 14 provenance checks and 106 scripted keyboard and layout checkpoints. The previous release reopened the new save, and the candidate restored it. Paired human first-session and return acceptance remains open. See reports/s145-return-layout-and-public-tour-release.json."
+        },
+        {
+          "at": "2026-12-15T23:21:29.590Z",
+          "status": "blocked",
+          "note": "The phone Desk puts Advance Week first. More opens the four-week run, season run, and Main Menu. The phone keeps Quick View within reach, expands the Inbox touch target, and shows the recent games ticker once scores exist. The weekly challenge remembers an accepted score when the panel refreshes while its confirmation is in flight. At 390 pixels wide the opening full Desk header measured 230 px before and 134 px in production. At 320 pixels it went from 271 px to 164 px. The exact release passed 11 CI jobs, 341 responsive records, and 106 browser keyboard and layout checkpoints at each origin. A save made on the candidate reopened on the previous build and restored on the candidate. Paired human first-session and return acceptance remains open. See reports/s145-compact-phone-header-release.json."
         }
       ],
       "ladder": {
@@ -903,6 +908,11 @@
           "at": "2026-12-15T19:40:55.335Z",
           "status": "blocked",
           "note": "Lab return stability is verified. In seven matched phone-width browser runs, the first Ready state had medians of 1802 ms and 1889 ms. The visible Desk with its panels in place had medians of 2149 ms and 1889 ms. Median roster display in a separate seven-pair run was 153 ms and 144 ms. The previous phone roster comparison showed a median paired increase of 36 ms. Physical-device and live field acceptance remain open. See reports/s145-return-layout-and-public-tour-release.json."
+        },
+        {
+          "at": "2026-12-15T23:21:29.596Z",
+          "status": "blocked",
+          "note": "At 390 pixels wide the opening full Desk header measured 230 px before and 134 px in production. At 320 pixels it went from 271 px to 164 px. The exact release passed 11 CI jobs, 341 responsive records, and 106 browser keyboard and layout checkpoints at each origin. A save made on the candidate reopened on the previous build and restored on the candidate. Physical-device and live field acceptance remain open. See reports/s145-compact-phone-header-release.json."
         }
       ],
       "ladder": {
@@ -1176,6 +1186,11 @@
           "at": "2026-12-15T19:40:55.343Z",
           "status": "blocked",
           "note": "Current field and physical-device measurements remain insufficient for acceptance. Phone-width roster display had a 36 ms median paired increase on the preceding comparison and a smaller decrease for this candidate in the next comparison. Blinded portrait recognition, paired football playtests, support delivery and reply, and the production role check remain open alongside lifecycle approval. See reports/s145-return-layout-and-public-tour-release.json."
+        },
+        {
+          "at": "2026-12-15T23:21:29.599Z",
+          "status": "blocked",
+          "note": "Physical-device and current field performance, blinded portrait recognition, paired football playtests, support delivery and reply, and the production role check remain open alongside lifecycle approval. See reports/s145-compact-phone-header-release.json."
         }
       ],
       "ladder": {
@@ -1470,5 +1485,5 @@
     "premiseDigest": "6d3ed853b7a764952c2e622ad1b707c969a15f1d7aff03b7c3078e9ef2b0933e",
     "implementationDirty": []
   },
-  "executionUpdatedAt": "2026-12-15T19:40:55.343Z"
+  "executionUpdatedAt": "2026-12-15T23:21:29.599Z"
 }

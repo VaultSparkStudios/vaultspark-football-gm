@@ -386,3 +386,7 @@ Compare equal-width numeric rating charts in the rendered game and tie licensed 
 ## 2026-12-15 — Session 145 — Desk return and public feature tour
 
 Treat field signals, local paired runs, and hosted browser checks as distinct measurements. Inspect the first visible frame with a delayed optional script. Preserve score 682.
+
+## 2026-12-15 — Session 145 — Phone Desk controls
+
+Exercise keyboard movement in both directions, breakpoint crossings, and a short viewport with a populated score ticker. Preserve score 682.

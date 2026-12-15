@@ -237,6 +237,14 @@ Returning Desk layout shift ranged from 0.1052 to 0.1456 in the prior local buil
 
 Current field and physical-device measurements remain insufficient for acceptance. Phone-width roster display had a 36 ms median paired increase on the preceding comparison and a smaller decrease for this candidate in the next comparison. Blinded portrait recognition, paired football playtests, support delivery and reply, and the production role check remain open alongside lifecycle approval.
 
+## 2026-12-15 — Session 145 — Phone Desk controls
+
+The phone Desk puts Advance Week first. More opens the four-week run, season run, and Main Menu. The phone keeps Quick View within reach, expands the Inbox touch target, and shows the recent games ticker once scores exist. The weekly challenge remembers an accepted score when the panel refreshes while its confirmation is in flight.
+
+At 390 pixels wide the opening full Desk header measured 230 px before and 134 px in production. At 320 pixels it went from 271 px to 164 px. The exact release passed 11 CI jobs, 341 responsive records, and 106 browser keyboard and layout checkpoints at each origin. A save made on the candidate reopened on the previous build and restored on the candidate.
+
+Physical-device and current field performance, blinded portrait recognition, paired football playtests, support delivery and reply, and the production role check remain open alongside lifecycle approval.
+
 <!-- ledger-roll:pointer -->
 ---
 

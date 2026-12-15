@@ -177,6 +177,12 @@ The returning Desk prepares the Census notice, Advisor, and situational controls
 
 Returning Desk layout shift ranged from 0.1052 to 0.1456 in the prior local build, 0 to 0.0036 on exact staging, and 0 to 0.0036 in production browser runs. In seven matched phone-width browser runs, the first Ready state had medians of 1802 ms and 1889 ms. The visible Desk with its panels in place had medians of 2149 ms and 1889 ms. Median roster display in a separate seven-pair run was 153 ms and 144 ms. The candidate passed 11 CI jobs and 339 responsive captures. Both origins passed 14 provenance checks and 106 scripted keyboard and layout checkpoints. The previous release reopened the new save, and the candidate restored it.
 
+## 2026-12-15 — Session 145 — Phone Desk controls
+
+The phone Desk puts Advance Week first. More opens the four-week run, season run, and Main Menu. The phone keeps Quick View within reach, expands the Inbox touch target, and shows the recent games ticker once scores exist. The weekly challenge remembers an accepted score when the panel refreshes while its confirmation is in flight.
+
+At 390 pixels wide the opening full Desk header measured 230 px before and 134 px in production. At 320 pixels it went from 271 px to 164 px. The exact release passed 11 CI jobs, 341 responsive records, and 106 browser keyboard and layout checkpoints at each origin. A save made on the candidate reopened on the previous build and restored on the candidate.
+
 <!-- ledger-roll:pointer -->
 ---
 

@@ -117,3 +117,7 @@ Show the complete roster when opening Depth Chart and keep lineup changes inside
 ## 2026-12-15 — Session 145 — Desk return and public feature tour
 
 Allow the returning Desk to settle before removing the opening overlay. Bound that wait at 750 ms so a missing optional panel cannot strand the player. Keep tracking after the Ready state.
+
+## 2026-12-15 — Session 145 — Phone Desk controls
+
+Keep the weekly decision immediately available on phones. Place batch simulation and return to the main menu in More. Preserve the existing simulation confirmation steps. Confirmed weekly submissions follow the sharing browser across panel refreshes.

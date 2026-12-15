@@ -1,0 +1,3022 @@
+{
+  "verifiedAt": "2026-12-15T23:18:33.194Z",
+  "revision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
+  "artifact": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8",
+  "runs": {
+    "Deploy Pages": {
+      "conclusion": "success",
+      "databaseId": 49655687808,
+      "event": "workflow_dispatch",
+      "headSha": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
+      "name": "Deploy Pages",
+      "status": "completed",
+      "url": "https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/49655687808"
+    },
+    "Deploy Backend Runtime": {
+      "conclusion": "success",
+      "databaseId": 49277127118,
+      "event": "workflow_dispatch",
+      "headSha": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+      "name": "Deploy Backend Runtime",
+      "status": "completed",
+      "url": "https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/49277127118"
+    }
+  },
+  "origins": [
+    {
+      "label": "staging",
+      "deploymentId": "f888eff2-dda8-434a-b898-a36aabc55188",
+      "revision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
+      "artifact": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8",
+      "provenance": {
+        "status": "verified",
+        "checksPassed": 14,
+        "checksTotal": 14
+      }
+    },
+    {
+      "label": "production",
+      "deploymentId": "fb5259be-578b-41ee-8516-1a64ded9c894",
+      "revision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
+      "artifact": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8",
+      "provenance": {
+        "status": "verified",
+        "checksPassed": 14,
+        "checksTotal": 14
+      }
+    }
+  ],
+  "ci": {
+    "runId": 49653760761,
+    "attempt": 1,
+    "requiredJobs": 11
+  },
+  "backend": {
+    "status": 200,
+    "sourceRevision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+    "ready": true,
+    "schemaVersion": 5
+  },
+  "responsive": {
+    "runId": 49655687808,
+    "sourceRevision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
+    "jobId": 152998511727,
+    "captures": 341,
+    "profiles": 3,
+    "complete": true,
+    "archive": {
+      "id": 16941262354,
+      "digest": "sha256:6d3f5bbc491a1250c7421ad7d674821a48d29d4a3361f1a2ab3abd8b4f8974a7",
+      "bytes": 108068209,
+      "name": "responsive-evidence-49655687808-1-aggregate"
+    }
+  },
+  "rollback": {
+    "sameBrowser": true,
+    "checkpointCreatedOnCandidate": true,
+    "namedCheckpointOpenedAfterRollback": true,
+    "advancedAndResavedOnPriorRelease": true,
+    "newBuildRestoredPriorReleaseSave": true,
+    "portraitRestoredAfterUpgrade": true,
+    "providerRollbackPerformed": false,
+    "releases": [
+      {
+        "revision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
+        "artifact": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8",
+        "cache": "vsfgm-precache-e980ab2d51bf"
+      },
+      {
+        "revision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+        "artifact": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d",
+        "cache": "vsfgm-precache-e615591881bf"
+      },
+      {
+        "revision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
+        "artifact": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8",
+        "cache": "vsfgm-precache-e980ab2d51bf"
+      }
+    ]
+  },
+  "localRuntime": {
+    "passed": 1479,
+    "failed": 0
+  },
+  "lab": {
+    "profiles": [
+      {
+        "name": "desktop",
+        "runs": 7,
+        "lcpMs": 624,
+        "inpMs": 24,
+        "cls": 0.0125
+      },
+      {
+        "name": "mobile",
+        "runs": 7,
+        "lcpMs": 616,
+        "inpMs": 16,
+        "cls": 0.0487
+      }
+    ],
+    "receiptSha256": "2ee156c8573128d99ef903f1b3b440a1d50220aeb4234d6c8e51b0fe217af567"
+  },
+  "header": [
+    {
+      "phase": "before",
+      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
+      "artifact": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d",
+      "captures": [
+        {
+          "state": "desk",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "dark",
+          "sha256": "29cd8b4d067618588f4b2d0158425cad8aca137e36fc89e54d6d6b1cb50d934c"
+        },
+        {
+          "state": "desk",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "light",
+          "sha256": "e54fa31e1e429df82e6143a228cdf5a255d68549f7ea866136676b0549d20d96"
+        },
+        {
+          "state": "desk",
+          "size": "tablet",
+          "viewport": {
+            "width": 768,
+            "height": 1024
+          },
+          "theme": "dark",
+          "sha256": "3314c9ad024569ba3869566a8c8026592420b70cdfcbfd1d2ac6820dec7b73ce"
+        },
+        {
+          "state": "desk",
+          "size": "tablet",
+          "viewport": {
+            "width": 768,
+            "height": 1024
+          },
+          "theme": "light",
+          "sha256": "47ff0f6b0d617d2ce379539c7fa157ccfaeea9ee01c3179a3484046f06097818"
+        },
+        {
+          "state": "return-quick-view",
+          "size": "phone",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "dark",
+          "sha256": "1c9d386931532e119aa03c1ac1fb23224ceaac31ea16c1a2bce768f41e29072f"
+        },
+        {
+          "state": "return-quick-view",
+          "size": "phone",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "light",
+          "sha256": "5a751fb7c4b948963f0cc79c1c56c1db581a08eeba046048670de79599f20402"
+        },
+        {
+          "state": "desk",
+          "size": "phone",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "dark",
+          "sha256": "675101bfd9d9701f3530b194f6168ea180ad2442f6b7719eb29b2fe56ad759c0"
+        },
+        {
+          "state": "desk",
+          "size": "phone",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "light",
+          "sha256": "a270d2913963ffd82ace02ded2b877906e939491428002d64908e82b4fc68ebc"
+        },
+        {
+          "state": "return-quick-view",
+          "size": "narrow",
+          "viewport": {
+            "width": 320,
+            "height": 650
+          },
+          "theme": "dark",
+          "sha256": "4083de8599ad51116824921af5c52e8e5c099a1dde84acfc83e137105cc0211d"
+        },
+        {
+          "state": "return-quick-view",
+          "size": "narrow",
+          "viewport": {
+            "width": 320,
+            "height": 650
+          },
+          "theme": "light",
+          "sha256": "de864dbf6c6826a693cc2743b972696804ed2c24241b15b267c1b8dac1f7b70a"
+        },
+        {
+          "state": "desk",
+          "size": "narrow",
+          "viewport": {
+            "width": 320,
+            "height": 650
+          },
+          "theme": "dark",
+          "sha256": "a42810dc013a1248576a501acad825a69c09e792156ccd17753f6ca29cc95329"
+        },
+        {
+          "state": "desk",
+          "size": "narrow",
+          "viewport": {
+            "width": 320,
+            "height": 650
+          },
+          "theme": "light",
+          "sha256": "3a046bce21390238c675a71b561c04f4e6f207a2f75b0b4adaf0e44399ce0b80"
+        }
+      ],
+      "metrics": [
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "desk",
+          "headerHeight": 116,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 770.28125,
+              "width": 110.34375,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 1243.765625,
+              "width": 34,
+              "height": 34
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 1284.953125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "advance4WeeksBtn",
+              "x": 887.8125,
+              "width": 127.25,
+              "height": 44
+            },
+            {
+              "id": "advanceSeasonBtn",
+              "x": 1022.25,
+              "width": 121.25,
+              "height": 44
+            },
+            {
+              "id": "backSetupBtn",
+              "x": 1336.140625,
+              "width": 86.265625,
+              "height": 34.34375
+            }
+          ],
+          "overflow": 0
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "desk",
+          "headerHeight": 116,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 770.28125,
+              "width": 110.34375,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 1243.765625,
+              "width": 34,
+              "height": 34
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 1284.953125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "advance4WeeksBtn",
+              "x": 887.8125,
+              "width": 127.25,
+              "height": 44
+            },
+            {
+              "id": "advanceSeasonBtn",
+              "x": 1022.25,
+              "width": 121.25,
+              "height": 44
+            },
+            {
+              "id": "backSetupBtn",
+              "x": 1336.140625,
+              "width": 86.265625,
+              "height": 34.34375
+            }
+          ],
+          "overflow": 0
+        },
+        {
+          "size": "tablet",
+          "theme": "dark",
+          "state": "desk",
+          "headerHeight": 217,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 210.265625,
+              "width": 110.34375,
+              "height": 44
+            },
+            {
+              "id": "mobileNavToggle",
+              "x": 17.59375,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 683.75,
+              "width": 34,
+              "height": 34
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 17.59375,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "advance4WeeksBtn",
+              "x": 327.796875,
+              "width": 127.25,
+              "height": 44
+            },
+            {
+              "id": "advanceSeasonBtn",
+              "x": 462.234375,
+              "width": 121.25,
+              "height": 44
+            },
+            {
+              "id": "backSetupBtn",
+              "x": 68.78125,
+              "width": 86.265625,
+              "height": 34.34375
+            }
+          ],
+          "overflow": 0
+        },
+        {
+          "size": "tablet",
+          "theme": "light",
+          "state": "desk",
+          "headerHeight": 217,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 210.265625,
+              "width": 110.34375,
+              "height": 44
+            },
+            {
+              "id": "mobileNavToggle",
+              "x": 17.59375,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 683.75,
+              "width": 34,
+              "height": 34
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 17.59375,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "advance4WeeksBtn",
+              "x": 327.796875,
+              "width": 127.25,
+              "height": 44
+            },
+            {
+              "id": "advanceSeasonBtn",
+              "x": 462.234375,
+              "width": 121.25,
+              "height": 44
+            },
+            {
+              "id": "backSetupBtn",
+              "x": 68.78125,
+              "width": 86.265625,
+              "height": 34.34375
+            }
+          ],
+          "overflow": 0
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "return-quick-view",
+          "headerHeight": 271,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 157.625,
+              "width": 110.34375,
+              "height": 44
+            },
+            {
+              "id": "mobileNavToggle",
+              "x": 11.1875,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 274.0625,
+              "width": 34,
+              "height": 34
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 315.25,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "advance4WeeksBtn",
+              "x": 11.1875,
+              "width": 127.25,
+              "height": 44
+            },
+            {
+              "id": "advanceSeasonBtn",
+              "x": 145.625,
+              "width": 121.25,
+              "height": 44
+            },
+            {
+              "id": "backSetupBtn",
+              "x": 11.1875,
+              "width": 86.265625,
+              "height": 34.34375
+            }
+          ],
+          "overflow": 0
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "return-quick-view",
+          "headerHeight": 271,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 157.625,
+              "width": 110.34375,
+              "height": 44
+            },
+            {
+              "id": "mobileNavToggle",
+              "x": 11.1875,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 274.0625,
+              "width": 34,
+              "height": 34
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 315.25,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "advance4WeeksBtn",
+              "x": 11.1875,
+              "width": 127.25,
+              "height": 44
+            },
+            {
+              "id": "advanceSeasonBtn",
+              "x": 145.625,
+              "width": 121.25,
+              "height": 44
+            },
+            {
+              "id": "backSetupBtn",
+              "x": 11.1875,
+              "width": 86.265625,
+              "height": 34.34375
+            }
+          ],
+          "overflow": 0
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "desk",
+          "headerHeight": 230,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 62.375,
+              "width": 110.34375,
+              "height": 44
+            },
+            {
+              "id": "mobileNavToggle",
+              "x": 11.1875,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 139.625,
+              "width": 34,
+              "height": 34
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 180.8125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "advance4WeeksBtn",
+              "x": 179.90625,
+              "width": 127.25,
+              "height": 44
+            },
+            {
+              "id": "advanceSeasonBtn",
+              "x": 11.1875,
+              "width": 121.25,
+              "height": 44
+            },
+            {
+              "id": "backSetupBtn",
+              "x": 232,
+              "width": 86.265625,
+              "height": 34.34375
+            }
+          ],
+          "overflow": 0
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "desk",
+          "headerHeight": 230,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 62.375,
+              "width": 110.34375,
+              "height": 44
+            },
+            {
+              "id": "mobileNavToggle",
+              "x": 11.1875,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 139.625,
+              "width": 34,
+              "height": 34
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 180.8125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "advance4WeeksBtn",
+              "x": 179.90625,
+              "width": 127.25,
+              "height": 44
+            },
+            {
+              "id": "advanceSeasonBtn",
+              "x": 11.1875,
+              "width": 121.25,
+              "height": 44
+            },
+            {
+              "id": "backSetupBtn",
+              "x": 232,
+              "width": 86.265625,
+              "height": 34.34375
+            }
+          ],
+          "overflow": 0
+        },
+        {
+          "size": "narrow",
+          "theme": "dark",
+          "state": "return-quick-view",
+          "headerHeight": 281,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 157.625,
+              "width": 110.34375,
+              "height": 44
+            },
+            {
+              "id": "mobileNavToggle",
+              "x": 11.1875,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 274.0625,
+              "width": 34,
+              "height": 34
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 11.1875,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "advance4WeeksBtn",
+              "x": 11.1875,
+              "width": 127.25,
+              "height": 44
+            },
+            {
+              "id": "advanceSeasonBtn",
+              "x": 145.625,
+              "width": 121.25,
+              "height": 44
+            },
+            {
+              "id": "backSetupBtn",
+              "x": 62.375,
+              "width": 86.265625,
+              "height": 34.34375
+            }
+          ],
+          "overflow": 0
+        },
+        {
+          "size": "narrow",
+          "theme": "light",
+          "state": "return-quick-view",
+          "headerHeight": 281,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 157.625,
+              "width": 110.34375,
+              "height": 44
+            },
+            {
+              "id": "mobileNavToggle",
+              "x": 11.1875,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 274.0625,
+              "width": 34,
+              "height": 34
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 11.1875,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "advance4WeeksBtn",
+              "x": 11.1875,
+              "width": 127.25,
+              "height": 44
+            },
+            {
+              "id": "advanceSeasonBtn",
+              "x": 145.625,
+              "width": 121.25,
+              "height": 44
+            },
+            {
+              "id": "backSetupBtn",
+              "x": 62.375,
+              "width": 86.265625,
+              "height": 34.34375
+            }
+          ],
+          "overflow": 0
+        },
+        {
+          "size": "narrow",
+          "theme": "dark",
+          "state": "desk",
+          "headerHeight": 271,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 62.375,
+              "width": 110.34375,
+              "height": 44
+            },
+            {
+              "id": "mobileNavToggle",
+              "x": 11.1875,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 139.625,
+              "width": 34,
+              "height": 34
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 180.8125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "advance4WeeksBtn",
+              "x": 179.90625,
+              "width": 127.25,
+              "height": 44
+            },
+            {
+              "id": "advanceSeasonBtn",
+              "x": 11.1875,
+              "width": 121.25,
+              "height": 44
+            },
+            {
+              "id": "backSetupBtn",
+              "x": 11.1875,
+              "width": 86.265625,
+              "height": 34.34375
+            }
+          ],
+          "overflow": 0
+        },
+        {
+          "size": "narrow",
+          "theme": "light",
+          "state": "desk",
+          "headerHeight": 271,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 62.375,
+              "width": 110.34375,
+              "height": 44
+            },
+            {
+              "id": "mobileNavToggle",
+              "x": 11.1875,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 139.625,
+              "width": 34,
+              "height": 34
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 180.8125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "advance4WeeksBtn",
+              "x": 179.90625,
+              "width": 127.25,
+              "height": 44
+            },
+            {
+              "id": "advanceSeasonBtn",
+              "x": 11.1875,
+              "width": 121.25,
+              "height": 44
+            },
+            {
+              "id": "backSetupBtn",
+              "x": 11.1875,
+              "width": 86.265625,
+              "height": 34.34375
+            }
+          ],
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "phase": "after",
+      "sourceRevision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
+      "artifact": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8",
+      "captures": [
+        {
+          "state": "desk",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "dark",
+          "sha256": "391f77e3dadd4b441af0b210edcd41645317ca2ee8a96b7a397d1ac1e7577e1e"
+        },
+        {
+          "state": "desk",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "light",
+          "sha256": "226d143e761c429d791ef54bdfed3e42b1274d0ce187be463ba46d18c47c84ab"
+        },
+        {
+          "state": "desk",
+          "size": "tablet",
+          "viewport": {
+            "width": 768,
+            "height": 1024
+          },
+          "theme": "dark",
+          "sha256": "0dfd395f78dd23adc73d281f0a5808f83e474ffed6a62517a0347615829dde12"
+        },
+        {
+          "state": "desk",
+          "size": "tablet",
+          "viewport": {
+            "width": 768,
+            "height": 1024
+          },
+          "theme": "light",
+          "sha256": "ae7ba938b7490a769322357c5fb42b213c5d010b714ca2faa7b053023968bfbc"
+        },
+        {
+          "state": "return-quick-view",
+          "size": "phone",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "dark",
+          "sha256": "1af0c3c4a8984ecf530d88340fbf9cd80b908945fa911230216a049bde95701a"
+        },
+        {
+          "state": "return-quick-view",
+          "size": "phone",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "light",
+          "sha256": "ea279a6ec3b3f693191fefeea2f9a265bdba49e55526313c2904ec7f86406add"
+        },
+        {
+          "state": "desk",
+          "size": "phone",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "dark",
+          "sha256": "872c5ed72064fd9d041e19a8d2171b1e6932d9d8d904b8e2547e8b71ede43fa9"
+        },
+        {
+          "state": "more-actions",
+          "size": "phone",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "dark",
+          "sha256": "4552051ffe07feb02c2b2c013de434f44993376e1ccf85e33e71f32d007f776b"
+        },
+        {
+          "state": "desk",
+          "size": "phone",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "light",
+          "sha256": "fa323e69f15e68dba1225252e04d8250e1dc64a06038b39c1b7c0c66e1d25633"
+        },
+        {
+          "state": "more-actions",
+          "size": "phone",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "light",
+          "sha256": "d71564f95f325f0b356e283a831ae1785c63673fbc70befdc4298b28368db46b"
+        },
+        {
+          "state": "return-quick-view",
+          "size": "narrow",
+          "viewport": {
+            "width": 320,
+            "height": 650
+          },
+          "theme": "dark",
+          "sha256": "dcbfc9c84b53e20486b2d9e5b5bf75ca6c36dc68a3eac22a74469573e8092532"
+        },
+        {
+          "state": "return-quick-view",
+          "size": "narrow",
+          "viewport": {
+            "width": 320,
+            "height": 650
+          },
+          "theme": "light",
+          "sha256": "e5ba93a9fb7092318086ab661980f22f612b538e83debcab59d0f63ff607d134"
+        },
+        {
+          "state": "desk",
+          "size": "narrow",
+          "viewport": {
+            "width": 320,
+            "height": 650
+          },
+          "theme": "dark",
+          "sha256": "9c65fd562d6002305a2ca7f90b09c7b6609e9656ddbcea84078f620edc6f0af1"
+        },
+        {
+          "state": "more-actions",
+          "size": "narrow",
+          "viewport": {
+            "width": 320,
+            "height": 650
+          },
+          "theme": "dark",
+          "sha256": "25beaa96be5b8424ac7f59c401a1787a9af9bac1443f88dceb516b7b70a7c4a3"
+        },
+        {
+          "state": "desk",
+          "size": "narrow",
+          "viewport": {
+            "width": 320,
+            "height": 650
+          },
+          "theme": "light",
+          "sha256": "010b13cc81da736577f5e79506b582a574cc66b2c824749472d3381158393639"
+        },
+        {
+          "state": "more-actions",
+          "size": "narrow",
+          "viewport": {
+            "width": 320,
+            "height": 650
+          },
+          "theme": "light",
+          "sha256": "690eae39a1b87a919a961496f5d8a47a8bca178b44836357dd51d8d6a05888bb"
+        }
+      ],
+      "metrics": [
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "desk",
+          "headerHeight": 116,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 770.28125,
+              "width": 110.34375,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 1337.21875,
+              "width": 34,
+              "height": 34
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 1378.40625,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "advance4WeeksBtn",
+              "x": 887.8125,
+              "width": 127.25,
+              "height": 44
+            },
+            {
+              "id": "advanceSeasonBtn",
+              "x": 1022.25,
+              "width": 121.25,
+              "height": 44
+            },
+            {
+              "id": "backSetupBtn",
+              "x": 1150.6875,
+              "width": 86.265625,
+              "height": 34.34375
+            }
+          ],
+          "overflow": 0
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "desk",
+          "headerHeight": 116,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 770.28125,
+              "width": 110.34375,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 1337.21875,
+              "width": 34,
+              "height": 34
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 1378.40625,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "advance4WeeksBtn",
+              "x": 887.8125,
+              "width": 127.25,
+              "height": 44
+            },
+            {
+              "id": "advanceSeasonBtn",
+              "x": 1022.25,
+              "width": 121.25,
+              "height": 44
+            },
+            {
+              "id": "backSetupBtn",
+              "x": 1150.6875,
+              "width": 86.265625,
+              "height": 34.34375
+            }
+          ],
+          "overflow": 0
+        },
+        {
+          "size": "tablet",
+          "theme": "dark",
+          "state": "desk",
+          "headerHeight": 217,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 210.265625,
+              "width": 110.34375,
+              "height": 44
+            },
+            {
+              "id": "mobileNavToggle",
+              "x": 17.59375,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 110.671875,
+              "width": 34,
+              "height": 34
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 151.859375,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "advance4WeeksBtn",
+              "x": 327.796875,
+              "width": 127.25,
+              "height": 44
+            },
+            {
+              "id": "advanceSeasonBtn",
+              "x": 462.234375,
+              "width": 121.25,
+              "height": 44
+            },
+            {
+              "id": "backSetupBtn",
+              "x": 590.671875,
+              "width": 86.265625,
+              "height": 34.34375
+            }
+          ],
+          "overflow": 0
+        },
+        {
+          "size": "tablet",
+          "theme": "light",
+          "state": "desk",
+          "headerHeight": 217,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 210.265625,
+              "width": 110.34375,
+              "height": 44
+            },
+            {
+              "id": "mobileNavToggle",
+              "x": 17.59375,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 110.671875,
+              "width": 34,
+              "height": 34
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 151.859375,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "advance4WeeksBtn",
+              "x": 327.796875,
+              "width": 127.25,
+              "height": 44
+            },
+            {
+              "id": "advanceSeasonBtn",
+              "x": 462.234375,
+              "width": 121.25,
+              "height": 44
+            },
+            {
+              "id": "backSetupBtn",
+              "x": 590.671875,
+              "width": 86.265625,
+              "height": 34.34375
+            }
+          ],
+          "overflow": 0
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "return-quick-view",
+          "headerHeight": 134,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 59.65625,
+              "width": 101.6875,
+              "height": 44
+            },
+            {
+              "id": "mobileNavToggle",
+              "x": 11.1875,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "topbarMoreBtn",
+              "x": 165.8125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 214.28125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 262.75,
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "overflow": 0
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "return-quick-view",
+          "headerHeight": 134,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 59.65625,
+              "width": 101.6875,
+              "height": 44
+            },
+            {
+              "id": "mobileNavToggle",
+              "x": 11.1875,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "topbarMoreBtn",
+              "x": 165.8125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 214.28125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 262.75,
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "overflow": 0
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "desk",
+          "headerHeight": 134,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 59.65625,
+              "width": 101.6875,
+              "height": 44
+            },
+            {
+              "id": "mobileNavToggle",
+              "x": 11.1875,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "topbarMoreBtn",
+              "x": 165.8125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 214.28125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 262.75,
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "overflow": 0
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "more-actions",
+          "headerHeight": 134,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 59.65625,
+              "width": 101.6875,
+              "height": 44
+            },
+            {
+              "id": "mobileNavToggle",
+              "x": 11.1875,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "topbarMoreBtn",
+              "x": 165.8125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 214.28125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 262.75,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "advance4WeeksBtn",
+              "x": 214.203125,
+              "width": 157.21875,
+              "height": 44
+            },
+            {
+              "id": "advanceSeasonBtn",
+              "x": 214.203125,
+              "width": 157.21875,
+              "height": 44
+            },
+            {
+              "id": "backSetupBtn",
+              "x": 214.203125,
+              "width": 157.21875,
+              "height": 44
+            }
+          ],
+          "overflow": 0
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "desk",
+          "headerHeight": 134,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 59.65625,
+              "width": 101.6875,
+              "height": 44
+            },
+            {
+              "id": "mobileNavToggle",
+              "x": 11.1875,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "topbarMoreBtn",
+              "x": 165.8125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 214.28125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 262.75,
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "overflow": 0
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "more-actions",
+          "headerHeight": 134,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 59.65625,
+              "width": 101.6875,
+              "height": 44
+            },
+            {
+              "id": "mobileNavToggle",
+              "x": 11.1875,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "topbarMoreBtn",
+              "x": 165.8125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 214.28125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 262.75,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "advance4WeeksBtn",
+              "x": 214.203125,
+              "width": 157.21875,
+              "height": 44
+            },
+            {
+              "id": "advanceSeasonBtn",
+              "x": 214.203125,
+              "width": 157.21875,
+              "height": 44
+            },
+            {
+              "id": "backSetupBtn",
+              "x": 214.203125,
+              "width": 157.21875,
+              "height": 44
+            }
+          ],
+          "overflow": 0
+        },
+        {
+          "size": "narrow",
+          "theme": "dark",
+          "state": "return-quick-view",
+          "headerHeight": 190,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 59.65625,
+              "width": 101.6875,
+              "height": 44
+            },
+            {
+              "id": "mobileNavToggle",
+              "x": 11.1875,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "topbarMoreBtn",
+              "x": 165.8125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 214.28125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 262.75,
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "overflow": 0
+        },
+        {
+          "size": "narrow",
+          "theme": "light",
+          "state": "return-quick-view",
+          "headerHeight": 190,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 59.65625,
+              "width": 101.6875,
+              "height": 44
+            },
+            {
+              "id": "mobileNavToggle",
+              "x": 11.1875,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "topbarMoreBtn",
+              "x": 165.8125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 214.28125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 262.75,
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "overflow": 0
+        },
+        {
+          "size": "narrow",
+          "theme": "dark",
+          "state": "desk",
+          "headerHeight": 164,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 59.65625,
+              "width": 101.6875,
+              "height": 44
+            },
+            {
+              "id": "mobileNavToggle",
+              "x": 11.1875,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "topbarMoreBtn",
+              "x": 165.8125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 214.28125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 262.75,
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "overflow": 0
+        },
+        {
+          "size": "narrow",
+          "theme": "dark",
+          "state": "more-actions",
+          "headerHeight": 164,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 59.65625,
+              "width": 101.6875,
+              "height": 44
+            },
+            {
+              "id": "mobileNavToggle",
+              "x": 11.1875,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "topbarMoreBtn",
+              "x": 165.8125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 214.28125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 262.75,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "advance4WeeksBtn",
+              "x": 144.203125,
+              "width": 157.21875,
+              "height": 44
+            },
+            {
+              "id": "advanceSeasonBtn",
+              "x": 144.203125,
+              "width": 157.21875,
+              "height": 44
+            },
+            {
+              "id": "backSetupBtn",
+              "x": 144.203125,
+              "width": 157.21875,
+              "height": 44
+            }
+          ],
+          "overflow": 0
+        },
+        {
+          "size": "narrow",
+          "theme": "light",
+          "state": "desk",
+          "headerHeight": 164,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 59.65625,
+              "width": 101.6875,
+              "height": 44
+            },
+            {
+              "id": "mobileNavToggle",
+              "x": 11.1875,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "topbarMoreBtn",
+              "x": 165.8125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 214.28125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 262.75,
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "overflow": 0
+        },
+        {
+          "size": "narrow",
+          "theme": "light",
+          "state": "more-actions",
+          "headerHeight": 164,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 59.65625,
+              "width": 101.6875,
+              "height": 44
+            },
+            {
+              "id": "mobileNavToggle",
+              "x": 11.1875,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "topbarMoreBtn",
+              "x": 165.8125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 214.28125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 262.75,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "advance4WeeksBtn",
+              "x": 144.203125,
+              "width": 157.21875,
+              "height": 44
+            },
+            {
+              "id": "advanceSeasonBtn",
+              "x": 144.203125,
+              "width": 157.21875,
+              "height": 44
+            },
+            {
+              "id": "backSetupBtn",
+              "x": 144.203125,
+              "width": 157.21875,
+              "height": 44
+            }
+          ],
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "phase": "production",
+      "sourceRevision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
+      "artifact": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8",
+      "captures": [
+        {
+          "state": "desk",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "dark",
+          "sha256": "d7b709f2a88185d78a863867fd48b66825cfe68c109a75ca05362b0019eb9006"
+        },
+        {
+          "state": "desk",
+          "size": "desktop",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "theme": "light",
+          "sha256": "226d143e761c429d791ef54bdfed3e42b1274d0ce187be463ba46d18c47c84ab"
+        },
+        {
+          "state": "desk",
+          "size": "tablet",
+          "viewport": {
+            "width": 768,
+            "height": 1024
+          },
+          "theme": "dark",
+          "sha256": "0dfd395f78dd23adc73d281f0a5808f83e474ffed6a62517a0347615829dde12"
+        },
+        {
+          "state": "desk",
+          "size": "tablet",
+          "viewport": {
+            "width": 768,
+            "height": 1024
+          },
+          "theme": "light",
+          "sha256": "ae7ba938b7490a769322357c5fb42b213c5d010b714ca2faa7b053023968bfbc"
+        },
+        {
+          "state": "return-quick-view",
+          "size": "phone",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "dark",
+          "sha256": "1af0c3c4a8984ecf530d88340fbf9cd80b908945fa911230216a049bde95701a"
+        },
+        {
+          "state": "return-quick-view",
+          "size": "phone",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "light",
+          "sha256": "bc33db7115f681d2d62706c030e067f72710e330259fd376473e1314a93a1028"
+        },
+        {
+          "state": "desk",
+          "size": "phone",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "dark",
+          "sha256": "260643ddcfa1f466cc9f78964f97a5db698ce7a4cbb646f7615c76a8d74bd784"
+        },
+        {
+          "state": "more-actions",
+          "size": "phone",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "dark",
+          "sha256": "9bebd257113a57bce2cd21686bda12c3732793cac6c9db62e0d1731047934187"
+        },
+        {
+          "state": "desk",
+          "size": "phone",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "light",
+          "sha256": "64caf4bc2d0e9c0bf67abf2799a0ff023803e7b2be566c32437a89e26a41f215"
+        },
+        {
+          "state": "more-actions",
+          "size": "phone",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "theme": "light",
+          "sha256": "d71564f95f325f0b356e283a831ae1785c63673fbc70befdc4298b28368db46b"
+        },
+        {
+          "state": "return-quick-view",
+          "size": "narrow",
+          "viewport": {
+            "width": 320,
+            "height": 650
+          },
+          "theme": "dark",
+          "sha256": "dcbfc9c84b53e20486b2d9e5b5bf75ca6c36dc68a3eac22a74469573e8092532"
+        },
+        {
+          "state": "return-quick-view",
+          "size": "narrow",
+          "viewport": {
+            "width": 320,
+            "height": 650
+          },
+          "theme": "light",
+          "sha256": "e5ba93a9fb7092318086ab661980f22f612b538e83debcab59d0f63ff607d134"
+        },
+        {
+          "state": "desk",
+          "size": "narrow",
+          "viewport": {
+            "width": 320,
+            "height": 650
+          },
+          "theme": "dark",
+          "sha256": "9c65fd562d6002305a2ca7f90b09c7b6609e9656ddbcea84078f620edc6f0af1"
+        },
+        {
+          "state": "more-actions",
+          "size": "narrow",
+          "viewport": {
+            "width": 320,
+            "height": 650
+          },
+          "theme": "dark",
+          "sha256": "aff8446ba4077239c05dc84dd925443ae36bc5988ba7118a0e2d5fb328732a6d"
+        },
+        {
+          "state": "desk",
+          "size": "narrow",
+          "viewport": {
+            "width": 320,
+            "height": 650
+          },
+          "theme": "light",
+          "sha256": "79f853a49b79b1b2a1215b5f4cfa112c057ac23691c80422d92634b6b935d90a"
+        },
+        {
+          "state": "more-actions",
+          "size": "narrow",
+          "viewport": {
+            "width": 320,
+            "height": 650
+          },
+          "theme": "light",
+          "sha256": "690eae39a1b87a919a961496f5d8a47a8bca178b44836357dd51d8d6a05888bb"
+        }
+      ],
+      "metrics": [
+        {
+          "size": "desktop",
+          "theme": "dark",
+          "state": "desk",
+          "headerHeight": 116,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 770.28125,
+              "width": 110.34375,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 1337.21875,
+              "width": 34,
+              "height": 34
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 1378.40625,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "advance4WeeksBtn",
+              "x": 887.8125,
+              "width": 127.25,
+              "height": 44
+            },
+            {
+              "id": "advanceSeasonBtn",
+              "x": 1022.25,
+              "width": 121.25,
+              "height": 44
+            },
+            {
+              "id": "backSetupBtn",
+              "x": 1150.6875,
+              "width": 86.265625,
+              "height": 34.34375
+            }
+          ],
+          "overflow": 0
+        },
+        {
+          "size": "desktop",
+          "theme": "light",
+          "state": "desk",
+          "headerHeight": 116,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 770.28125,
+              "width": 110.34375,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 1337.21875,
+              "width": 34,
+              "height": 34
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 1378.40625,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "advance4WeeksBtn",
+              "x": 887.8125,
+              "width": 127.25,
+              "height": 44
+            },
+            {
+              "id": "advanceSeasonBtn",
+              "x": 1022.25,
+              "width": 121.25,
+              "height": 44
+            },
+            {
+              "id": "backSetupBtn",
+              "x": 1150.6875,
+              "width": 86.265625,
+              "height": 34.34375
+            }
+          ],
+          "overflow": 0
+        },
+        {
+          "size": "tablet",
+          "theme": "dark",
+          "state": "desk",
+          "headerHeight": 217,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 210.265625,
+              "width": 110.34375,
+              "height": 44
+            },
+            {
+              "id": "mobileNavToggle",
+              "x": 17.59375,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 110.671875,
+              "width": 34,
+              "height": 34
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 151.859375,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "advance4WeeksBtn",
+              "x": 327.796875,
+              "width": 127.25,
+              "height": 44
+            },
+            {
+              "id": "advanceSeasonBtn",
+              "x": 462.234375,
+              "width": 121.25,
+              "height": 44
+            },
+            {
+              "id": "backSetupBtn",
+              "x": 590.671875,
+              "width": 86.265625,
+              "height": 34.34375
+            }
+          ],
+          "overflow": 0
+        },
+        {
+          "size": "tablet",
+          "theme": "light",
+          "state": "desk",
+          "headerHeight": 217,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 210.265625,
+              "width": 110.34375,
+              "height": 44
+            },
+            {
+              "id": "mobileNavToggle",
+              "x": 17.59375,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 110.671875,
+              "width": 34,
+              "height": 34
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 151.859375,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "advance4WeeksBtn",
+              "x": 327.796875,
+              "width": 127.25,
+              "height": 44
+            },
+            {
+              "id": "advanceSeasonBtn",
+              "x": 462.234375,
+              "width": 121.25,
+              "height": 44
+            },
+            {
+              "id": "backSetupBtn",
+              "x": 590.671875,
+              "width": 86.265625,
+              "height": 34.34375
+            }
+          ],
+          "overflow": 0
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "return-quick-view",
+          "headerHeight": 134,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 59.65625,
+              "width": 101.6875,
+              "height": 44
+            },
+            {
+              "id": "mobileNavToggle",
+              "x": 11.1875,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "topbarMoreBtn",
+              "x": 165.8125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 214.28125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 262.75,
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "overflow": 0
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "return-quick-view",
+          "headerHeight": 134,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 59.65625,
+              "width": 101.6875,
+              "height": 44
+            },
+            {
+              "id": "mobileNavToggle",
+              "x": 11.1875,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "topbarMoreBtn",
+              "x": 165.8125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 214.28125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 262.75,
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "overflow": 0
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "desk",
+          "headerHeight": 134,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 59.65625,
+              "width": 101.6875,
+              "height": 44
+            },
+            {
+              "id": "mobileNavToggle",
+              "x": 11.1875,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "topbarMoreBtn",
+              "x": 165.8125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 214.28125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 262.75,
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "overflow": 0
+        },
+        {
+          "size": "phone",
+          "theme": "dark",
+          "state": "more-actions",
+          "headerHeight": 134,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 59.65625,
+              "width": 101.6875,
+              "height": 44
+            },
+            {
+              "id": "mobileNavToggle",
+              "x": 11.1875,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "topbarMoreBtn",
+              "x": 165.8125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 214.28125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 262.75,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "advance4WeeksBtn",
+              "x": 214.203125,
+              "width": 157.21875,
+              "height": 44
+            },
+            {
+              "id": "advanceSeasonBtn",
+              "x": 214.203125,
+              "width": 157.21875,
+              "height": 44
+            },
+            {
+              "id": "backSetupBtn",
+              "x": 214.203125,
+              "width": 157.21875,
+              "height": 44
+            }
+          ],
+          "overflow": 0
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "desk",
+          "headerHeight": 134,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 59.65625,
+              "width": 101.6875,
+              "height": 44
+            },
+            {
+              "id": "mobileNavToggle",
+              "x": 11.1875,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "topbarMoreBtn",
+              "x": 165.8125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 214.28125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 262.75,
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "overflow": 0
+        },
+        {
+          "size": "phone",
+          "theme": "light",
+          "state": "more-actions",
+          "headerHeight": 134,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 59.65625,
+              "width": 101.6875,
+              "height": 44
+            },
+            {
+              "id": "mobileNavToggle",
+              "x": 11.1875,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "topbarMoreBtn",
+              "x": 165.8125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 214.28125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 262.75,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "advance4WeeksBtn",
+              "x": 214.203125,
+              "width": 157.21875,
+              "height": 44
+            },
+            {
+              "id": "advanceSeasonBtn",
+              "x": 214.203125,
+              "width": 157.21875,
+              "height": 44
+            },
+            {
+              "id": "backSetupBtn",
+              "x": 214.203125,
+              "width": 157.21875,
+              "height": 44
+            }
+          ],
+          "overflow": 0
+        },
+        {
+          "size": "narrow",
+          "theme": "dark",
+          "state": "return-quick-view",
+          "headerHeight": 190,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 59.65625,
+              "width": 101.6875,
+              "height": 44
+            },
+            {
+              "id": "mobileNavToggle",
+              "x": 11.1875,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "topbarMoreBtn",
+              "x": 165.8125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 214.28125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 262.75,
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "overflow": 0
+        },
+        {
+          "size": "narrow",
+          "theme": "light",
+          "state": "return-quick-view",
+          "headerHeight": 190,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 59.65625,
+              "width": 101.6875,
+              "height": 44
+            },
+            {
+              "id": "mobileNavToggle",
+              "x": 11.1875,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "topbarMoreBtn",
+              "x": 165.8125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 214.28125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 262.75,
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "overflow": 0
+        },
+        {
+          "size": "narrow",
+          "theme": "dark",
+          "state": "desk",
+          "headerHeight": 164,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 59.65625,
+              "width": 101.6875,
+              "height": 44
+            },
+            {
+              "id": "mobileNavToggle",
+              "x": 11.1875,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "topbarMoreBtn",
+              "x": 165.8125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 214.28125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 262.75,
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "overflow": 0
+        },
+        {
+          "size": "narrow",
+          "theme": "dark",
+          "state": "more-actions",
+          "headerHeight": 164,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 59.65625,
+              "width": 101.6875,
+              "height": 44
+            },
+            {
+              "id": "mobileNavToggle",
+              "x": 11.1875,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "topbarMoreBtn",
+              "x": 165.8125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 214.28125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 262.75,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "advance4WeeksBtn",
+              "x": 144.203125,
+              "width": 157.21875,
+              "height": 44
+            },
+            {
+              "id": "advanceSeasonBtn",
+              "x": 144.203125,
+              "width": 157.21875,
+              "height": 44
+            },
+            {
+              "id": "backSetupBtn",
+              "x": 144.203125,
+              "width": 157.21875,
+              "height": 44
+            }
+          ],
+          "overflow": 0
+        },
+        {
+          "size": "narrow",
+          "theme": "light",
+          "state": "desk",
+          "headerHeight": 164,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 59.65625,
+              "width": 101.6875,
+              "height": 44
+            },
+            {
+              "id": "mobileNavToggle",
+              "x": 11.1875,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "topbarMoreBtn",
+              "x": 165.8125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 214.28125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 262.75,
+              "width": 44,
+              "height": 44
+            }
+          ],
+          "overflow": 0
+        },
+        {
+          "size": "narrow",
+          "theme": "light",
+          "state": "more-actions",
+          "headerHeight": 164,
+          "controls": [
+            {
+              "id": "advanceWeekBtn",
+              "x": 59.65625,
+              "width": 101.6875,
+              "height": 44
+            },
+            {
+              "id": "mobileNavToggle",
+              "x": 11.1875,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "topbarMoreBtn",
+              "x": 165.8125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "openInboxBtn",
+              "x": 214.28125,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "themeToggleBtn",
+              "x": 262.75,
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "advance4WeeksBtn",
+              "x": 144.203125,
+              "width": 157.21875,
+              "height": 44
+            },
+            {
+              "id": "advanceSeasonBtn",
+              "x": 144.203125,
+              "width": 157.21875,
+              "height": 44
+            },
+            {
+              "id": "backSetupBtn",
+              "x": 144.203125,
+              "width": 157.21875,
+              "height": 44
+            }
+          ],
+          "overflow": 0
+        }
+      ]
+    }
+  ],
+  "heights": {
+    "desktop": [
+      116,
+      116,
+      116
+    ],
+    "tablet": [
+      217,
+      217,
+      217
+    ],
+    "phone": [
+      230,
+      134,
+      134
+    ],
+    "narrow": [
+      271,
+      164,
+      164
+    ]
+  },
+  "weeklyScore": [
+    {
+      "scope": "staging",
+      "revision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
+      "artifact": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8",
+      "outcomes": [
+        {
+          "status": "sent"
+        },
+        {
+          "status": "sent"
+        },
+        {
+          "status": "already-sent"
+        }
+      ],
+      "fixturePosts": 1,
+      "liveCommunityMutations": 0
+    },
+    {
+      "scope": "production",
+      "revision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
+      "artifact": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8",
+      "outcomes": [
+        {
+          "status": "sent"
+        },
+        {
+          "status": "sent"
+        },
+        {
+          "status": "already-sent"
+        }
+      ],
+      "fixturePosts": 1,
+      "liveCommunityMutations": 0
+    }
+  ],
+  "returnLayout": [
+    {
+      "sourceRevision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
+      "artifact": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8",
+      "browser": "158.0.8127.18",
+      "rows": [
+        {
+          "name": "desktop",
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "fresh",
+          "cls": 0
+        },
+        {
+          "name": "desktop",
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "return",
+          "cls": 0
+        },
+        {
+          "name": "desktop",
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "full-depth",
+          "cls": 0
+        },
+        {
+          "name": "desktop",
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "fresh",
+          "cls": 0
+        },
+        {
+          "name": "desktop",
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "return",
+          "cls": 0
+        },
+        {
+          "name": "desktop",
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "full-depth",
+          "cls": 0
+        },
+        {
+          "name": "phone",
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "fresh",
+          "cls": 0.0036
+        },
+        {
+          "name": "phone",
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "return",
+          "cls": 0.0036
+        },
+        {
+          "name": "phone",
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "full-depth",
+          "cls": 0
+        },
+        {
+          "name": "phone",
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "fresh",
+          "cls": 0.0036
+        },
+        {
+          "name": "phone",
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "return",
+          "cls": 0.0036
+        },
+        {
+          "name": "phone",
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "full-depth",
+          "cls": 0
+        },
+        {
+          "name": "short-phone",
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "fresh",
+          "cls": 0
+        },
+        {
+          "name": "short-phone",
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "return",
+          "cls": 0
+        },
+        {
+          "name": "short-phone",
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "full-depth",
+          "cls": 0
+        },
+        {
+          "name": "short-phone",
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "fresh",
+          "cls": 0
+        },
+        {
+          "name": "short-phone",
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "return",
+          "cls": 0
+        },
+        {
+          "name": "short-phone",
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "full-depth",
+          "cls": 0
+        }
+      ]
+    },
+    {
+      "sourceRevision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
+      "artifact": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8",
+      "browser": "158.0.8127.18",
+      "rows": [
+        {
+          "name": "desktop",
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "fresh",
+          "cls": 0
+        },
+        {
+          "name": "desktop",
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "return",
+          "cls": 0
+        },
+        {
+          "name": "desktop",
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "full-depth",
+          "cls": 0
+        },
+        {
+          "name": "desktop",
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "fresh",
+          "cls": 0
+        },
+        {
+          "name": "desktop",
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "return",
+          "cls": 0
+        },
+        {
+          "name": "desktop",
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "full-depth",
+          "cls": 0.0069
+        },
+        {
+          "name": "phone",
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "fresh",
+          "cls": 0.0036
+        },
+        {
+          "name": "phone",
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "return",
+          "cls": 0.0036
+        },
+        {
+          "name": "phone",
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "full-depth",
+          "cls": 0
+        },
+        {
+          "name": "phone",
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "fresh",
+          "cls": 0.0036
+        },
+        {
+          "name": "phone",
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "return",
+          "cls": 0.0036
+        },
+        {
+          "name": "phone",
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "full-depth",
+          "cls": 0.0003
+        },
+        {
+          "name": "short-phone",
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "fresh",
+          "cls": 0
+        },
+        {
+          "name": "short-phone",
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "return",
+          "cls": 0
+        },
+        {
+          "name": "short-phone",
+          "sample": 1,
+          "scriptDelayMs": 0,
+          "state": "full-depth",
+          "cls": 0
+        },
+        {
+          "name": "short-phone",
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "fresh",
+          "cls": 0
+        },
+        {
+          "name": "short-phone",
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "return",
+          "cls": 0
+        },
+        {
+          "name": "short-phone",
+          "sample": 2,
+          "scriptDelayMs": 90,
+          "state": "full-depth",
+          "cls": 0
+        }
+      ]
+    }
+  ],
+  "keyboard": [
+    {
+      "sourceRevision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
+      "artifact": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8",
+      "checkpoints": 106
+    },
+    {
+      "sourceRevision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
+      "artifact": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8",
+      "checkpoints": 106
+    }
+  ],
+  "visualReceipt": {
+    "sourceRevision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
+    "artifactFingerprint": {
+      "digest": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8"
+    },
+    "inspection": {
+      "renderedPixelsReviewed": true,
+      "blockingDefectsOpen": 0,
+      "reviewedAt": "2026-12-15T23:21:27.127Z",
+      "reviewScope": "Desk header, Quick View return, and More menu in light and dark themes at desktop, tablet and phone widths"
+    }
+  },
+  "webkit": {
+    "browser": "26.5",
+    "sourceRevision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
+    "artifact": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8",
+    "captures": 16,
+    "touchEmulation": true,
+    "physicalDevice": false
+  },
+  "field": {
+    "observedAt": "2026-12-15T23:18:53.035Z",
+    "route": "/game",
+    "acceptance": "insufficient current field observations"
+  },
+  "remaining": "Physical-device and current field performance, blinded portrait recognition, paired football playtests, support delivery and reply, and the production role check remain open alongside lifecycle approval."
+}
