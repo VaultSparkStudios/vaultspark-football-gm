@@ -806,7 +806,7 @@ export function buildProfileTeamSplits(profile) {
     seasons: entry.seasons,
     g: entry.g,
     championships: entry.championships,
-    awards: [...new Set(entry.awards)].join(", ")
+    awards: [...new Set(entry.awards.map(playerAwardLabel))].join(", ")
   }));
 }
 

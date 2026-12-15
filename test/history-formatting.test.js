@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { playerAwardLabel } from "../public/lib/awardLabels.js";
-import { formatAwards } from "../public/lib/appCore.js";
+import { buildProfileTeamSplits, formatAwards } from "../public/lib/appCore.js";
 import {
   formatAwardList,
   hallOfFameCareerLine,
@@ -24,6 +24,8 @@ test("player award copy reads naturally without replacing unknown or legacy hono
   assert.equal(playerAwardLabel("constructor"), "constructor");
   assert.equal(playerAwardLabel("Club Captain"), "Club Captain");
   assert.equal(formatAwards(["AllPro1", "ProBowl", "Club Captain"], true), "Champ, First-team All-Pro, All-Star selection, Club Captain");
+  const timeline = [{ teamId: "BUF", awards: ["AllPro1", "ProBowl"] }, { teamId: "BUF", awards: ["AllPro1"] }];
+  assert.equal(buildProfileTeamSplits({ timeline })[0].awards, "First-team All-Pro, All-Star selection");
 });
 
 test("hallOfFameCareerLine renders position-specific stat lines with zero-fallbacks", () => {
