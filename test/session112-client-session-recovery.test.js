@@ -612,6 +612,18 @@ for (const route of ["/api/saves/load", "/api/backups/load"]) {
     assert.equal(receipt.reference.loadRoute, route);
     assert.equal(h.recovery.getStatus().status, "ready");
     assert.equal(h.storage.getItem(PENDING), null);
+
+    const captures = countCalls(h.runtime, "/api/snapshot/export");
+    const stored = h.storage.getItem(KEY);
+    await h.recovery.flush({ reuseCurrentCheckpoint: true });
+    assert.equal(countCalls(h.runtime, "/api/snapshot/export"), captures);
+    assert.equal(h.storage.getItem(KEY), stored);
+
+    h.storage.setItem(KEY, `${stored} `);
+    await h.recovery.flush({ reuseCurrentCheckpoint: true });
+    assert.equal(countCalls(h.runtime, "/api/snapshot/export"), captures + 1);
+    assert.deepEqual(JSON.parse(h.storage.getItem(KEY)).reference, receipt.reference);
+
     const fresh = create(fakeRuntime(null, slots), h.storage, { requireCheckpoint: true });
     await fresh.recovery.request("/api/state");
     assert.deepEqual(fresh.runtime.state, slots.get("selected-old"));

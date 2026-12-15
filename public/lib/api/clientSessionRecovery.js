@@ -344,7 +344,7 @@ export function createClientSessionRecovery({
       if (typeof encoded !== "string" || !encoded || !validIntegrity(captured.encodedIntegrity) ||
           !verifyIntegrityStamp(encoded, captured.encodedIntegrity)) throw new Error("Snapshot encoding did not return verified bytes.");
       const common = { version: VERSION, savedAt: now(), backgroundSimulation: { inProgress, interrupted: interruptedJob, jobs: jobRecords } };
-      const envelope = JSON.stringify({ ...common, kind: "snapshot", snapshot: encoded,
+      let envelope = JSON.stringify({ ...common, kind: "snapshot", snapshot: encoded,
         integrity: captured.encodedIntegrity, ...(matchingReference ? { reference: matchingReference } : {}) });
       let referenceUsed = false;
       try { writeVerified(CLIENT_SESSION_RECOVERY_KEY, envelope); }
@@ -352,12 +352,13 @@ export function createClientSessionRecovery({
         if (!quotaFailure(error) || !matchingReference) throw error;
         // An existing explicit save is the only fallback authority. No hidden
         // slot is created, overwritten, pruned, or shared as an active pointer.
-        writeVerified(CLIENT_SESSION_RECOVERY_KEY, JSON.stringify({ ...common, kind: "save-reference", reference: matchingReference }));
+        envelope = JSON.stringify({ ...common, kind: "save-reference", reference: matchingReference });
+        writeVerified(CLIENT_SESSION_RECOVERY_KEY, envelope);
         referenceUsed = true;
       }
       hasCheckpoint = true;
       writeVerified(CLIENT_SESSION_PENDING_KEY, null);
-      if (!referenceUsed && !inProgress) localCheckpointIntegrity = buildIntegrityStamp(envelope);
+      if (!inProgress) localCheckpointIntegrity = buildIntegrityStamp(envelope);
       dirty = false;
       confirmJobs(jobRecords);
       const message = referenceUsed ? `This tab will reopen the exact saved checkpoint in "${matchingReference.slot}". Save later changes before leaving.` :
@@ -440,7 +441,7 @@ export function createClientSessionRecovery({
       await ensureRestored();
       if (!hasSession) throw recoveryError("No active franchise is available to checkpoint.", "RECOVERY_NO_ACTIVE_SESSION");
       if (reuseCurrentCheckpoint && localCheckpointIntegrity && !dirty && !status.backgroundRunning) {
-        // Navigation can reuse a portable checkpoint written by this runtime.
+        // Navigation can reuse either checkpoint format written by this runtime.
         // Always read it back and keep the ordinary write path on any mismatch.
         try {
           const persisted = read(CLIENT_SESSION_RECOVERY_KEY);
