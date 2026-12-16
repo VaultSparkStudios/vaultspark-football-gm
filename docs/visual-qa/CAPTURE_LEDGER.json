@@ -44335,6 +44335,46 @@
       "bytes": 110235,
       "session": 145
     },
+    "s145-save-handoff-after-in-page-dark.png": {
+      "sha256": "4dc1e50faa4308a46c3034c16c8bc41af7d88c336ae897060708bd5e0c07e044",
+      "bytes": 65412,
+      "session": 145
+    },
+    "s145-save-handoff-after-in-page-light.png": {
+      "sha256": "49213f3eb3fde4c21280581959028e16b7e28bb3df910ae1d04585ac81d01d0c",
+      "bytes": 70709,
+      "session": 145
+    },
+    "s145-save-handoff-after-worker-dark.png": {
+      "sha256": "5d5ead7cc06e516b1f65b230b8e0e5a2dc6781a8d8aae26f0146857b2719a5c2",
+      "bytes": 558305,
+      "session": 145
+    },
+    "s145-save-handoff-after-worker-light.png": {
+      "sha256": "0e898964d4387dd973fae2460aae9b2f640817f38ffaffa8f072589552f7a1f3",
+      "bytes": 417287,
+      "session": 145
+    },
+    "s145-save-handoff-before-in-page-dark.png": {
+      "sha256": "4dc1e50faa4308a46c3034c16c8bc41af7d88c336ae897060708bd5e0c07e044",
+      "bytes": 65412,
+      "session": 145
+    },
+    "s145-save-handoff-before-in-page-light.png": {
+      "sha256": "49213f3eb3fde4c21280581959028e16b7e28bb3df910ae1d04585ac81d01d0c",
+      "bytes": 70709,
+      "session": 145
+    },
+    "s145-save-handoff-before-worker-dark.png": {
+      "sha256": "5d5ead7cc06e516b1f65b230b8e0e5a2dc6781a8d8aae26f0146857b2719a5c2",
+      "bytes": 558305,
+      "session": 145
+    },
+    "s145-save-handoff-before-worker-light.png": {
+      "sha256": "0e898964d4387dd973fae2460aae9b2f640817f38ffaffa8f072589552f7a1f3",
+      "bytes": 417287,
+      "session": 145
+    },
     "s145-scouting-card-after.png": {
       "sha256": "ae3d7a959933db1e223561ab7aa22481aa2acaf0a6cc869e2463b9263eda1237",
       "bytes": 571580,

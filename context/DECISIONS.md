@@ -121,3 +121,7 @@ Allow the returning Desk to settle before removing the opening overlay. Bound th
 ## 2026-12-15 — Session 145 — Phone Desk controls
 
 Keep the weekly decision immediately available on phones. Place batch simulation and return to the main menu in More. Preserve the existing simulation confirmation steps. Confirmed weekly submissions follow the sharing browser across panel refreshes.
+
+## 2026-12-16 — Session 145 — Saved-career navigation
+
+Allow setup navigation to reuse the exact verified envelope written by the current runtime. A dirty checkpoint, changed envelope, pending marker or active job still requires the existing checkpoint path.

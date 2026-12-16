@@ -168,6 +168,14 @@ Physical-device and current field performance, blinded portrait recognition, pai
 
 [Phone header release evidence](../reports/s145-compact-phone-header-release.json)
 
+## 2026-12-16 — Session 145 — Saved-career navigation
+
+Opening a large saved career reuses the checked recovery reference when the browser cannot store a second encoded copy. The game still checks the original save when it opens.
+
+In one matched phone-width browser comparison using the same 30-season career, the time from selecting the save to Ready went from 28.0 seconds on the previous live build to 23.1 seconds on staging. The first production run reached the game but exceeded the 60-second wait for Ready. Successful live checks took 51.3 and 20.9 seconds from the save menu to Ready. Staging and successful production checks each attempted one large checkpoint write before opening the same franchise. Exact CI passed 11 jobs, the Pages workflow verified 341 responsive records, and both origins passed 14 provenance checks.
+
+[Saved-career release evidence](../reports/s145-saved-career-handoff-release.json)
+
 ## Remaining acceptance
 
 Production database role verification, mailbox delivery and reply, a named support operator, blinded portrait recognition, paired Football GM playtests, and public-beta or launch authority remain open. The two verified roster fixes cover late data and late module completion. The earlier isolated live timeout was never tied to a specific cause. The wider desk redesign remains open.

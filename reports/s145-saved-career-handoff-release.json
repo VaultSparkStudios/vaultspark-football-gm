@@ -1,0 +1,305 @@
+{
+  "verifiedAt": "2026-12-16T01:31:41.846Z",
+  "revision": "31822d7cbf9431de1649c16bfe88490536fda93d",
+  "artifact": "71b76c3a811279b0366f5170f2dae139c0ad221c424960ec1647a530c0de0277",
+  "runs": {
+    "Deploy Pages": {
+      "conclusion": "success",
+      "databaseId": 49678281916,
+      "event": "workflow_dispatch",
+      "headSha": "31822d7cbf9431de1649c16bfe88490536fda93d",
+      "name": "Deploy Pages",
+      "status": "completed",
+      "url": "https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/49678281916"
+    },
+    "Deploy Backend Runtime": {
+      "conclusion": "success",
+      "databaseId": 49277127118,
+      "event": "workflow_dispatch",
+      "headSha": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+      "name": "Deploy Backend Runtime",
+      "status": "completed",
+      "url": "https://github.com/VaultSparkStudios/vaultspark-football-gm/actions/runs/49277127118"
+    }
+  },
+  "origins": [
+    {
+      "label": "staging",
+      "deploymentId": "d200bbcb-62fe-4187-8c50-87c879566140",
+      "revision": "31822d7cbf9431de1649c16bfe88490536fda93d",
+      "artifact": "71b76c3a811279b0366f5170f2dae139c0ad221c424960ec1647a530c0de0277",
+      "provenance": {
+        "status": "verified",
+        "checksPassed": 14,
+        "checksTotal": 14
+      }
+    },
+    {
+      "label": "production",
+      "deploymentId": "b939ceb5-722f-46e7-a2d9-12814f85b0b2",
+      "revision": "31822d7cbf9431de1649c16bfe88490536fda93d",
+      "artifact": "71b76c3a811279b0366f5170f2dae139c0ad221c424960ec1647a530c0de0277",
+      "provenance": {
+        "status": "verified",
+        "checksPassed": 14,
+        "checksTotal": 14
+      }
+    }
+  ],
+  "ci": {
+    "runId": 49678060869,
+    "attempt": 1,
+    "requiredJobs": 11
+  },
+  "backend": {
+    "status": 200,
+    "sourceRevision": "2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9",
+    "ready": true,
+    "schemaVersion": 5
+  },
+  "responsive": {
+    "runId": 49678281916,
+    "sourceRevision": "31822d7cbf9431de1649c16bfe88490536fda93d",
+    "jobId": 153071727950,
+    "captures": 341,
+    "profiles": 3,
+    "complete": true,
+    "archive": {
+      "id": 16950764417,
+      "digest": "sha256:bfdb1f8f23448d0314f1ef9b0e461d5deb50e2c6763b5f0c8bee2993c99b3089",
+      "bytes": 108249896,
+      "name": "responsive-evidence-49678281916-1-aggregate"
+    }
+  },
+  "rollback": {
+    "sameBrowser": true,
+    "checkpointCreatedOnCandidate": true,
+    "namedCheckpointOpenedAfterRollback": true,
+    "advancedAndResavedOnPriorRelease": true,
+    "newBuildRestoredPriorReleaseSave": true,
+    "portraitRestoredAfterUpgrade": true,
+    "providerRollbackPerformed": false,
+    "releases": [
+      {
+        "revision": "31822d7cbf9431de1649c16bfe88490536fda93d",
+        "artifact": "71b76c3a811279b0366f5170f2dae139c0ad221c424960ec1647a530c0de0277",
+        "cache": "vsfgm-precache-47c9e4fd3c34"
+      },
+      {
+        "revision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
+        "artifact": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8",
+        "cache": "vsfgm-precache-e980ab2d51bf"
+      },
+      {
+        "revision": "31822d7cbf9431de1649c16bfe88490536fda93d",
+        "artifact": "71b76c3a811279b0366f5170f2dae139c0ad221c424960ec1647a530c0de0277",
+        "cache": "vsfgm-precache-47c9e4fd3c34"
+      }
+    ]
+  },
+  "lab": {
+    "profiles": [
+      {
+        "name": "desktop",
+        "runs": 5,
+        "lcpMs": 672,
+        "inpMs": 24,
+        "cls": 0.0124
+      },
+      {
+        "name": "mobile",
+        "runs": 5,
+        "lcpMs": 548,
+        "inpMs": 16,
+        "cls": 0.0487
+      }
+    ],
+    "receiptSha256": "85bfbec189193eefd5ca4bd8a4f0a2bb53cbe955d0ce15da4ffaeb73635add61"
+  },
+  "visualReceipt": {
+    "sourceRevision": "31822d7cbf9431de1649c16bfe88490536fda93d",
+    "artifactFingerprint": {
+      "digest": "71b76c3a811279b0366f5170f2dae139c0ad221c424960ec1647a530c0de0277"
+    },
+    "inspection": {
+      "renderedPixelsReviewed": true,
+      "blockingDefectsOpen": 0,
+      "reviewedAt": "2026-12-16T01:38:08.444Z",
+      "reviewScope": "Restored saved-career screen on desktop and phone in both themes",
+      "findings": [
+        "The same franchise opens in each comparison. All four paired Ready-screen captures match pixel for pixel."
+      ]
+    }
+  },
+  "captures": [
+    {
+      "file": "s145-save-handoff-before-worker-dark.png",
+      "sha256": "5d5ead7cc06e516b1f65b230b8e0e5a2dc6781a8d8aae26f0146857b2719a5c2",
+      "sourceRevision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
+      "artifactDigest": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "phase": "before",
+      "page": "Restored franchise"
+    },
+    {
+      "file": "s145-save-handoff-before-worker-light.png",
+      "sha256": "0e898964d4387dd973fae2460aae9b2f640817f38ffaffa8f072589552f7a1f3",
+      "sourceRevision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
+      "artifactDigest": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "phase": "before",
+      "page": "Restored franchise"
+    },
+    {
+      "file": "s145-save-handoff-before-in-page-dark.png",
+      "sha256": "4dc1e50faa4308a46c3034c16c8bc41af7d88c336ae897060708bd5e0c07e044",
+      "sourceRevision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
+      "artifactDigest": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "phase": "before",
+      "page": "Restored franchise"
+    },
+    {
+      "file": "s145-save-handoff-before-in-page-light.png",
+      "sha256": "49213f3eb3fde4c21280581959028e16b7e28bb3df910ae1d04585ac81d01d0c",
+      "sourceRevision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
+      "artifactDigest": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "phase": "before",
+      "page": "Restored franchise"
+    },
+    {
+      "file": "s145-save-handoff-after-worker-dark.png",
+      "sha256": "5d5ead7cc06e516b1f65b230b8e0e5a2dc6781a8d8aae26f0146857b2719a5c2",
+      "sourceRevision": "31822d7cbf9431de1649c16bfe88490536fda93d",
+      "artifactDigest": "71b76c3a811279b0366f5170f2dae139c0ad221c424960ec1647a530c0de0277",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "phase": "after",
+      "page": "Restored franchise"
+    },
+    {
+      "file": "s145-save-handoff-after-worker-light.png",
+      "sha256": "0e898964d4387dd973fae2460aae9b2f640817f38ffaffa8f072589552f7a1f3",
+      "sourceRevision": "31822d7cbf9431de1649c16bfe88490536fda93d",
+      "artifactDigest": "71b76c3a811279b0366f5170f2dae139c0ad221c424960ec1647a530c0de0277",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "phase": "after",
+      "page": "Restored franchise"
+    },
+    {
+      "file": "s145-save-handoff-after-in-page-dark.png",
+      "sha256": "4dc1e50faa4308a46c3034c16c8bc41af7d88c336ae897060708bd5e0c07e044",
+      "sourceRevision": "31822d7cbf9431de1649c16bfe88490536fda93d",
+      "artifactDigest": "71b76c3a811279b0366f5170f2dae139c0ad221c424960ec1647a530c0de0277",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "phase": "after",
+      "page": "Restored franchise"
+    },
+    {
+      "file": "s145-save-handoff-after-in-page-light.png",
+      "sha256": "49213f3eb3fde4c21280581959028e16b7e28bb3df910ae1d04585ac81d01d0c",
+      "sourceRevision": "31822d7cbf9431de1649c16bfe88490536fda93d",
+      "artifactDigest": "71b76c3a811279b0366f5170f2dae139c0ad221c424960ec1647a530c0de0277",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "phase": "after",
+      "page": "Restored franchise"
+    }
+  ],
+  "quotaHandoff": [
+    {
+      "origin": "https://playfranchisearchitect.com",
+      "revision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
+      "artifact": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "runtime": "in-page",
+      "clickToGameMs": 17068,
+      "clickToReadyMs": 27977,
+      "quotaAttempts": 2,
+      "pending": false
+    },
+    {
+      "origin": "https://staging.playfranchisearchitect.com",
+      "revision": "31822d7cbf9431de1649c16bfe88490536fda93d",
+      "artifact": "71b76c3a811279b0366f5170f2dae139c0ad221c424960ec1647a530c0de0277",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "runtime": "in-page",
+      "clickToGameMs": 11634,
+      "clickToReadyMs": 23087,
+      "quotaAttempts": 1,
+      "pending": false
+    },
+    {
+      "origin": "https://playfranchisearchitect.com",
+      "revision": "31822d7cbf9431de1649c16bfe88490536fda93d",
+      "artifact": "71b76c3a811279b0366f5170f2dae139c0ad221c424960ec1647a530c0de0277",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "runtime": "in-page",
+      "clickToGameMs": 10242,
+      "clickToReadyMs": 51307,
+      "quotaAttempts": 1,
+      "pending": false
+    },
+    {
+      "origin": "https://playfranchisearchitect.com",
+      "revision": "31822d7cbf9431de1649c16bfe88490536fda93d",
+      "artifact": "71b76c3a811279b0366f5170f2dae139c0ad221c424960ec1647a530c0de0277",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "runtime": "in-page",
+      "clickToGameMs": 10328,
+      "clickToReadyMs": 20921,
+      "quotaAttempts": 1,
+      "pending": false
+    }
+  ],
+  "productionTimeout": {
+    "occurred": true,
+    "phase": "after game navigation",
+    "waitForReadyMs": 60000
+  },
+  "comparisonScope": "Synthetic 30-season career in a phone-width Chromium run. Production readiness timing remains variable. Field performance remains unmeasured.",
+  "remaining": "Real-player beta sessions, portrait recognition, physical-device and live screen-reader validation, field performance evidence, support delivery and reply with a named operator, the production database role switch and write verification, and beta or launch approval remain open."
+}

@@ -4,12 +4,12 @@
   "name": "Franchise Architect: Football",
   "status": "active",
   "health": "yellow",
-  "currentFocus": "Release truth is receipt-derived: 9 production routes, origin health at fb42291c45a4ff4f3e80ba858920d75db3b6de60, required edge headers verified; evidence current through 2026-12-16T23:18:34.199Z. Launch remains HOLD; independent gates are not collapsed.",
+  "currentFocus": "Release truth is receipt-derived: 9 production routes, origin health at 31822d7cbf9431de1649c16bfe88490536fda93d, required edge headers verified; evidence current through 2026-12-17T01:31:42.287Z. Launch remains HOLD; independent gates are not collapsed.",
   "nextMilestone": "Prove delivered on-domain email and reply identity; record founder approval bound to the candidate; reconcile authoritative lifecycle state before any launch flip.",
   "blockers": [
     "Launch HOLD — email-delivery-unverified, founder-approval-unverified, lifecycle-authority-unverified."
   ],
-  "lastUpdated": "2026-12-15",
+  "lastUpdated": "2026-12-16",
   "lifecycle": "deployed",
   "audience": "public-unlaunched",
   "type": "game",
@@ -22,12 +22,12 @@
     "protocol": "oidc-authorization-code-s256-pkce",
     "migrationPosture": "passport-v1-artifacts-removed; relying-party registration and end-to-end verification still required"
   },
-  "truthAuditStatus": "Physical-device and current field performance, blinded portrait recognition, paired football playtests, support delivery and reply, and the production role check remain open alongside lifecycle approval.",
+  "truthAuditStatus": "Real-player beta sessions, portrait recognition, physical-device and live screen-reader validation, field performance evidence, support delivery and reply with a named operator, the production database role switch and write verification, and beta or launch approval remain open.",
   "truthAuditLastRun": "2026-12-15",
   "ignisScore": 41796,
   "ignisGrade": "FORGE",
   "ignisLastComputed": "2026-12-12",
-  "testSuiteStatus": "Exact CI 49653760761 passed 11 jobs. Pages workflow 49655687808 verified 341 responsive records.",
+  "testSuiteStatus": "Exact CI 49678060869 passed 11 jobs. Pages workflow 49678281916 verified 341 responsive records.",
   "testsPassing": null,
   "testsTotal": null,
   "session8Summary": {
@@ -188,13 +188,13 @@
   "complianceScore": 37,
   "complianceTotal": 37,
   "sanitizationLastCleared": "2026-12-02",
-  "lastVerificationAt": "2026-12-15",
+  "lastVerificationAt": "2026-12-16",
   "stagingType": "cloudflare-pages",
   "stagingUrl": "https://staging.playfranchisearchitect.com",
   "runtimeUrl": "https://playfranchisearchitect.com/",
   "entropyScore": 0.177,
   "entropyLastComputed": "2026-12-12",
-  "lastSessionSummary": "The phone Desk puts Advance Week first. More opens the four-week run, season run, and Main Menu. The phone keeps Quick View within reach, expands the Inbox touch target, and shows the recent games ticker once scores exist. The weekly challenge remembers an accepted score when the panel refreshes while its confirmation is in flight. At 390 pixels wide the opening full Desk header measured 230 px before and 134 px in production. At 320 pixels it went from 271 px to 164 px. The exact release passed 11 CI jobs, 341 responsive records, and 106 browser keyboard and layout checkpoints at each origin. A save made on the candidate reopened on the previous build and restored on the candidate.",
+  "lastSessionSummary": "Opening a large saved career reuses the checked recovery reference when the browser cannot store a second encoded copy. The game still checks the original save when it opens. In one matched phone-width browser comparison using the same 30-season career, the time from selecting the save to Ready went from 28.0 seconds on the previous live build to 23.1 seconds on staging. The first production run reached the game but exceeded the 60-second wait for Ready. Successful live checks took 51.3 and 20.9 seconds from the save menu to Ready. Staging and successful production checks each attempted one large checkpoint write before opening the same franchise. Exact CI passed 11 jobs, the Pages workflow verified 341 responsive records, and both origins passed 14 provenance checks.",
   "testingSurfaces": [
     {
       "type": "local",
@@ -261,16 +261,16 @@
     "schemaVersion": "1.1",
     "kind": "structured-release-evidence",
     "source": "scripts/launch-evidence-report.mjs",
-    "receiptSha256": "0690ef827b31efd7d5391ff4947d87eeda88af8386128c39911b42064ed95976",
-    "checkedAt": "2026-12-15T23:18:34.199Z",
+    "receiptSha256": "139be44312b2c930568df91671c3a55868ad4093e5c160c0567e0623998f7bba",
+    "checkedAt": "2026-12-16T01:31:42.287Z",
     "evidenceWindow": {
-      "observedAt": "2026-12-15T23:18:34.199Z",
+      "observedAt": "2026-12-16T01:31:42.287Z",
       "maxAgeMs": 86400000,
-      "expiresAt": "2026-12-16T23:18:34.199Z",
+      "expiresAt": "2026-12-17T01:31:42.287Z",
       "statusAtIssue": "current"
     },
     "runtimeUrl": "https://playfranchisearchitect.com",
-    "deployedRevision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
+    "deployedRevision": "31822d7cbf9431de1649c16bfe88490536fda93d",
     "routes": {
       "verified": true,
       "checked": 9
@@ -291,7 +291,7 @@
     },
     "exactRevision": {
       "verified": true,
-      "expected": "fb42291c45a4ff4f3e80ba858920d75db3b6de60"
+      "expected": "31822d7cbf9431de1649c16bfe88490536fda93d"
     },
     "independentStaging": {
       "verified": true
@@ -312,11 +312,11 @@
   },
   "stagingAuthority": {
     "schemaVersion": "1.0",
-    "receiptSha256": "752eb3aaf0acdb97d6cea1263e7950a1436fd47b6352e1f83ddb08660a3d499f",
-    "sourceRevision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
+    "receiptSha256": "db06c22c2f812f30bc1e6891023e5317acbbcecc25c72d75caa0ac8ddcf138b7",
+    "sourceRevision": "31822d7cbf9431de1649c16bfe88490536fda93d",
     "artifactFingerprint": {
       "algorithm": "sha256",
-      "digest": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8",
+      "digest": "71b76c3a811279b0366f5170f2dae139c0ad221c424960ec1647a530c0de0277",
       "files": 501,
       "exclusions": [
         "_health",
@@ -324,45 +324,45 @@
         "edge-policy-receipt.json"
       ]
     },
-    "deploymentId": "f888eff2-dda8-434a-b898-a36aabc55188",
+    "deploymentId": "d200bbcb-62fe-4187-8c50-87c879566140",
     "stableUrl": "https://staging.playfranchisearchitect.com",
     "domainStatus": "active",
     "provenance": {
       "status": "verified",
       "checksPassed": 14,
       "checksTotal": 14,
-      "checkedAt": "2026-12-15T21:42:49.611Z"
+      "checkedAt": "2026-12-15T23:51:06.386Z"
     },
     "rollback": {
-      "previousDeploymentId": "6105d60f-5f39-4412-819e-a2b7487f0f51",
+      "previousDeploymentId": "f888eff2-dda8-434a-b898-a36aabc55188",
       "available": true
     },
     "verified": true,
-    "observedAt": "2026-12-15T21:42:49.612Z"
+    "observedAt": "2026-12-15T23:51:06.386Z"
   },
-  "lastCloseoutAt": "2026-12-15T23:18:33.194Z",
+  "lastCloseoutAt": "2026-12-16T01:31:41.846Z",
   "performanceAuthority": {
     "schemaVersion": "1.0",
-    "sourceRevision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
-    "artifactDigest": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8",
+    "sourceRevision": "31822d7cbf9431de1649c16bfe88490536fda93d",
+    "artifactDigest": "71b76c3a811279b0366f5170f2dae139c0ad221c424960ec1647a530c0de0277",
     "origin": "https://staging.playfranchisearchitect.com",
     "route": "/",
     "verified": true,
-    "observedAt": "2026-12-15T21:45:52.138Z",
-    "receipt": "reports/s145-compact-phone-header-release.json",
-    "receiptSha256": "2ee156c8573128d99ef903f1b3b440a1d50220aeb4234d6c8e51b0fe217af567",
+    "observedAt": "2026-12-15T23:53:37.058Z",
+    "receipt": "reports/s145-saved-career-handoff-release.json",
+    "receiptSha256": "85bfbec189193eefd5ca4bd8a4f0a2bb53cbe955d0ce15da4ffaeb73635add61",
     "profiles": [
       {
         "name": "desktop",
-        "runs": 7,
-        "lcpMs": 624,
+        "runs": 5,
+        "lcpMs": 672,
         "inpMs": 24,
-        "cls": 0.0125
+        "cls": 0.0124
       },
       {
         "name": "mobile",
-        "runs": 7,
-        "lcpMs": 616,
+        "runs": 5,
+        "lcpMs": 548,
         "inpMs": 16,
         "cls": 0.0487
       }
@@ -372,31 +372,31 @@
   "releaseAuthority": {
     "schemaVersion": "1.0",
     "kind": "unified-release-authority",
-    "observedAt": "2026-12-15T23:21:29.581Z",
+    "observedAt": "2026-12-16T01:38:10.416Z",
     "status": "verified",
-    "sourceRevision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
-    "publicationRevision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
+    "sourceRevision": "31822d7cbf9431de1649c16bfe88490536fda93d",
+    "publicationRevision": "31822d7cbf9431de1649c16bfe88490536fda93d",
     "publicationDelta": null,
     "artifactFingerprint": {
       "algorithm": "sha256",
-      "digest": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8"
+      "digest": "71b76c3a811279b0366f5170f2dae139c0ad221c424960ec1647a530c0de0277"
     },
     "identities": {
       "staging": {
-        "sourceRevision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
-        "artifactDigest": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8"
+        "sourceRevision": "31822d7cbf9431de1649c16bfe88490536fda93d",
+        "artifactDigest": "71b76c3a811279b0366f5170f2dae139c0ad221c424960ec1647a530c0de0277"
       },
       "production": {
-        "sourceRevision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
-        "artifactDigest": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8"
+        "sourceRevision": "31822d7cbf9431de1649c16bfe88490536fda93d",
+        "artifactDigest": "71b76c3a811279b0366f5170f2dae139c0ad221c424960ec1647a530c0de0277"
       },
       "visual": {
-        "sourceRevision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
-        "artifactDigest": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8"
+        "sourceRevision": "31822d7cbf9431de1649c16bfe88490536fda93d",
+        "artifactDigest": "71b76c3a811279b0366f5170f2dae139c0ad221c424960ec1647a530c0de0277"
       },
       "performance": {
-        "sourceRevision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
-        "artifactDigest": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8"
+        "sourceRevision": "31822d7cbf9431de1649c16bfe88490536fda93d",
+        "artifactDigest": "71b76c3a811279b0366f5170f2dae139c0ad221c424960ec1647a530c0de0277"
       }
     },
     "checks": [
@@ -442,12 +442,12 @@
       "note": "Backend runtime is independently attested and is not collapsed into the static artifact identity."
     },
     "receipts": {
-      "stagingSha256": "7a052e962fff4d9e425175fa08d4ca9c38dff0cba93ca2c9ec54c25c34d0ad7f",
-      "productionSha256": "b651e39e3ef03ad114542a242a669962012359201d68707be34634789f3e80ac",
-      "visualSha256": "421e05dc5c61c6d564d237e8d3471ff614feaa9406238291e6419b9dcd3c53d3",
-      "performanceSha256": "c7074f22a7d326c8a365b8939d7a20c7b0a214e527a09101bd84eff79c16eccb"
+      "stagingSha256": "92642e9a0df3759b0f0b2e7f154d7338072142754b5435be946b41dec22eb7bc",
+      "productionSha256": "bd59e183dc138e22503e400129b59f3862017dad527d75cc1755db78b7660bc6",
+      "visualSha256": "13046d53ac092af20208dfcf705d29038c3561f0dde699ae00e924be4a7e25a2",
+      "performanceSha256": "711af12b07bc675f4a4b4b2ea898790518ff43bb571d7e710086bf1565675f32"
     },
-    "receiptSha256": "4d444430660b584e847e6afe5ea919865317570fab108285890b8f938dd04cb6"
+    "receiptSha256": "0e5090c4729f1a13941ed20b20e974555da5878f2130266f2a33909a042a7e7a"
   },
   "launchReady": false,
   "sil": {
@@ -479,9 +479,9 @@
   "sessionState": {
     "version": 1,
     "durableSession": 145,
-    "currentFocus": "Release truth is receipt-derived: 9 production routes, origin health at fb42291c45a4ff4f3e80ba858920d75db3b6de60, required edge headers verified; evidence current through 2026-12-16T23:18:34.199Z. Launch remains HOLD; independent gates are not collapsed.",
+    "currentFocus": "Release truth is receipt-derived: 9 production routes, origin health at 31822d7cbf9431de1649c16bfe88490536fda93d, required edge headers verified; evidence current through 2026-12-17T01:31:42.287Z. Launch remains HOLD; independent gates are not collapsed.",
     "nextMilestone": "Prove delivered on-domain email and reply identity; record founder approval bound to the candidate; reconcile authoritative lifecycle state before any launch flip.",
-    "lastSessionSummary": "The phone Desk puts Advance Week first. More opens the four-week run, season run, and Main Menu. The phone keeps Quick View within reach, expands the Inbox touch target, and shows the recent games ticker once scores exist. The weekly challenge remembers an accepted score when the panel refreshes while its confirmation is in flight. At 390 pixels wide the opening full Desk header measured 230 px before and 134 px in production. At 320 pixels it went from 271 px to 164 px. The exact release passed 11 CI jobs, 341 responsive records, and 106 browser keyboard and layout checkpoints at each origin. A save made on the candidate reopened on the previous build and restored on the candidate."
+    "lastSessionSummary": "Opening a large saved career reuses the checked recovery reference when the browser cannot store a second encoded copy. The game still checks the original save when it opens. In one matched phone-width browser comparison using the same 30-season career, the time from selecting the save to Ready went from 28.0 seconds on the previous live build to 23.1 seconds on staging. The first production run reached the game but exceeded the 60-second wait for Ready. Successful live checks took 51.3 and 20.9 seconds from the save menu to Ready. Staging and successful production checks each attempted one large checkpoint write before opening the same franchise. Exact CI passed 11 jobs, the Pages workflow verified 341 responsive records, and both origins passed 14 provenance checks."
   },
   "partialCloseout": {
     "session": 117,

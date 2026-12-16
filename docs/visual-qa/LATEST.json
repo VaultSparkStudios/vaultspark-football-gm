@@ -1,15 +1,22 @@
 {
   "schemaVersion": 1,
-  "capturedAt": "2026-12-15T23:21:27.127Z",
-  "sourceRevision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
+  "capturedAt": "2026-12-16T01:38:08.444Z",
+  "sourceRevision": "31822d7cbf9431de1649c16bfe88490536fda93d",
   "artifactFingerprint": {
-    "algorithm": "sha256",
-    "digest": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8"
+    "digest": "71b76c3a811279b0366f5170f2dae139c0ad221c424960ec1647a530c0de0277"
   },
-  "fullCaptureLedger": "reports/s145-compact-phone-header-release.json",
+  "inspection": {
+    "renderedPixelsReviewed": true,
+    "blockingDefectsOpen": 0,
+    "reviewedAt": "2026-12-16T01:38:08.444Z",
+    "reviewScope": "Restored saved-career screen on desktop and phone in both themes",
+    "findings": [
+      "The same franchise opens in each comparison. All four paired Ready-screen captures match pixel for pixel."
+    ]
+  },
+  "fullCaptureLedger": "reports/s145-saved-career-handoff-release.json",
   "scope": [
-    "Desk header",
-    "More game actions"
+    "Opening a large saved career"
   ],
   "themes": [
     "dark",
@@ -17,384 +24,108 @@
   ],
   "captures": [
     {
-      "phase": "before",
-      "page": "Desk header",
-      "file": "s145-phone-header-before-desk-desktop-dark.png",
+      "file": "s145-save-handoff-before-worker-dark.png",
+      "sha256": "5d5ead7cc06e516b1f65b230b8e0e5a2dc6781a8d8aae26f0146857b2719a5c2",
+      "sourceRevision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
+      "artifactDigest": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8",
       "viewport": {
         "width": 1440,
         "height": 900
       },
       "theme": "dark",
-      "sha256": "29cd8b4d067618588f4b2d0158425cad8aca137e36fc89e54d6d6b1cb50d934c",
-      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
-      "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
+      "phase": "before",
+      "page": "Restored franchise"
     },
     {
-      "phase": "before",
-      "page": "Desk header",
-      "file": "s145-phone-header-before-desk-desktop-light.png",
+      "file": "s145-save-handoff-before-worker-light.png",
+      "sha256": "0e898964d4387dd973fae2460aae9b2f640817f38ffaffa8f072589552f7a1f3",
+      "sourceRevision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
+      "artifactDigest": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8",
       "viewport": {
         "width": 1440,
         "height": 900
       },
       "theme": "light",
-      "sha256": "e54fa31e1e429df82e6143a228cdf5a255d68549f7ea866136676b0549d20d96",
-      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
-      "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
+      "phase": "before",
+      "page": "Restored franchise"
     },
     {
-      "phase": "before",
-      "page": "Desk header",
-      "file": "s145-phone-header-before-desk-tablet-dark.png",
-      "viewport": {
-        "width": 768,
-        "height": 1024
-      },
-      "theme": "dark",
-      "sha256": "3314c9ad024569ba3869566a8c8026592420b70cdfcbfd1d2ac6820dec7b73ce",
-      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
-      "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
-    },
-    {
-      "phase": "before",
-      "page": "Desk header",
-      "file": "s145-phone-header-before-desk-tablet-light.png",
-      "viewport": {
-        "width": 768,
-        "height": 1024
-      },
-      "theme": "light",
-      "sha256": "47ff0f6b0d617d2ce379539c7fa157ccfaeea9ee01c3179a3484046f06097818",
-      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
-      "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
-    },
-    {
-      "phase": "before",
-      "page": "Desk header",
-      "file": "s145-phone-header-before-return-quick-view-phone-dark.png",
+      "file": "s145-save-handoff-before-in-page-dark.png",
+      "sha256": "4dc1e50faa4308a46c3034c16c8bc41af7d88c336ae897060708bd5e0c07e044",
+      "sourceRevision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
+      "artifactDigest": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8",
       "viewport": {
         "width": 390,
         "height": 844
       },
       "theme": "dark",
-      "sha256": "1c9d386931532e119aa03c1ac1fb23224ceaac31ea16c1a2bce768f41e29072f",
-      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
-      "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
+      "phase": "before",
+      "page": "Restored franchise"
     },
     {
-      "phase": "before",
-      "page": "Desk header",
-      "file": "s145-phone-header-before-return-quick-view-phone-light.png",
+      "file": "s145-save-handoff-before-in-page-light.png",
+      "sha256": "49213f3eb3fde4c21280581959028e16b7e28bb3df910ae1d04585ac81d01d0c",
+      "sourceRevision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
+      "artifactDigest": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8",
       "viewport": {
         "width": 390,
         "height": 844
       },
       "theme": "light",
-      "sha256": "5a751fb7c4b948963f0cc79c1c56c1db581a08eeba046048670de79599f20402",
-      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
-      "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
-    },
-    {
       "phase": "before",
-      "page": "Desk header",
-      "file": "s145-phone-header-before-desk-phone-dark.png",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "theme": "dark",
-      "sha256": "675101bfd9d9701f3530b194f6168ea180ad2442f6b7719eb29b2fe56ad759c0",
-      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
-      "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
+      "page": "Restored franchise"
     },
     {
-      "phase": "before",
-      "page": "Desk header",
-      "file": "s145-phone-header-before-desk-phone-light.png",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "theme": "light",
-      "sha256": "a270d2913963ffd82ace02ded2b877906e939491428002d64908e82b4fc68ebc",
-      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
-      "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
-    },
-    {
-      "phase": "before",
-      "page": "Desk header",
-      "file": "s145-phone-header-before-return-quick-view-narrow-dark.png",
-      "viewport": {
-        "width": 320,
-        "height": 650
-      },
-      "theme": "dark",
-      "sha256": "4083de8599ad51116824921af5c52e8e5c099a1dde84acfc83e137105cc0211d",
-      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
-      "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
-    },
-    {
-      "phase": "before",
-      "page": "Desk header",
-      "file": "s145-phone-header-before-return-quick-view-narrow-light.png",
-      "viewport": {
-        "width": 320,
-        "height": 650
-      },
-      "theme": "light",
-      "sha256": "de864dbf6c6826a693cc2743b972696804ed2c24241b15b267c1b8dac1f7b70a",
-      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
-      "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
-    },
-    {
-      "phase": "before",
-      "page": "Desk header",
-      "file": "s145-phone-header-before-desk-narrow-dark.png",
-      "viewport": {
-        "width": 320,
-        "height": 650
-      },
-      "theme": "dark",
-      "sha256": "a42810dc013a1248576a501acad825a69c09e792156ccd17753f6ca29cc95329",
-      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
-      "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
-    },
-    {
-      "phase": "before",
-      "page": "Desk header",
-      "file": "s145-phone-header-before-desk-narrow-light.png",
-      "viewport": {
-        "width": 320,
-        "height": 650
-      },
-      "theme": "light",
-      "sha256": "3a046bce21390238c675a71b561c04f4e6f207a2f75b0b4adaf0e44399ce0b80",
-      "sourceRevision": "1146a0932f691c0ce366ffe4887df651d3f4f4e9",
-      "artifactDigest": "8fac71d62f83e1673100eac141d935caba171df57b4b01bde53036151fa81e8d"
-    },
-    {
-      "phase": "after",
-      "page": "Desk header",
-      "file": "s145-phone-header-after-desk-desktop-dark.png",
+      "file": "s145-save-handoff-after-worker-dark.png",
+      "sha256": "5d5ead7cc06e516b1f65b230b8e0e5a2dc6781a8d8aae26f0146857b2719a5c2",
+      "sourceRevision": "31822d7cbf9431de1649c16bfe88490536fda93d",
+      "artifactDigest": "71b76c3a811279b0366f5170f2dae139c0ad221c424960ec1647a530c0de0277",
       "viewport": {
         "width": 1440,
         "height": 900
       },
       "theme": "dark",
-      "sha256": "391f77e3dadd4b441af0b210edcd41645317ca2ee8a96b7a397d1ac1e7577e1e",
-      "sourceRevision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
-      "artifactDigest": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8"
+      "phase": "after",
+      "page": "Restored franchise"
     },
     {
-      "phase": "after",
-      "page": "Desk header",
-      "file": "s145-phone-header-after-desk-desktop-light.png",
+      "file": "s145-save-handoff-after-worker-light.png",
+      "sha256": "0e898964d4387dd973fae2460aae9b2f640817f38ffaffa8f072589552f7a1f3",
+      "sourceRevision": "31822d7cbf9431de1649c16bfe88490536fda93d",
+      "artifactDigest": "71b76c3a811279b0366f5170f2dae139c0ad221c424960ec1647a530c0de0277",
       "viewport": {
         "width": 1440,
         "height": 900
       },
       "theme": "light",
-      "sha256": "226d143e761c429d791ef54bdfed3e42b1274d0ce187be463ba46d18c47c84ab",
-      "sourceRevision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
-      "artifactDigest": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8"
+      "phase": "after",
+      "page": "Restored franchise"
     },
     {
-      "phase": "after",
-      "page": "Desk header",
-      "file": "s145-phone-header-after-desk-tablet-dark.png",
-      "viewport": {
-        "width": 768,
-        "height": 1024
-      },
-      "theme": "dark",
-      "sha256": "0dfd395f78dd23adc73d281f0a5808f83e474ffed6a62517a0347615829dde12",
-      "sourceRevision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
-      "artifactDigest": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8"
-    },
-    {
-      "phase": "after",
-      "page": "Desk header",
-      "file": "s145-phone-header-after-desk-tablet-light.png",
-      "viewport": {
-        "width": 768,
-        "height": 1024
-      },
-      "theme": "light",
-      "sha256": "ae7ba938b7490a769322357c5fb42b213c5d010b714ca2faa7b053023968bfbc",
-      "sourceRevision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
-      "artifactDigest": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8"
-    },
-    {
-      "phase": "after",
-      "page": "Desk header",
-      "file": "s145-phone-header-after-return-quick-view-phone-dark.png",
+      "file": "s145-save-handoff-after-in-page-dark.png",
+      "sha256": "4dc1e50faa4308a46c3034c16c8bc41af7d88c336ae897060708bd5e0c07e044",
+      "sourceRevision": "31822d7cbf9431de1649c16bfe88490536fda93d",
+      "artifactDigest": "71b76c3a811279b0366f5170f2dae139c0ad221c424960ec1647a530c0de0277",
       "viewport": {
         "width": 390,
         "height": 844
       },
       "theme": "dark",
-      "sha256": "1af0c3c4a8984ecf530d88340fbf9cd80b908945fa911230216a049bde95701a",
-      "sourceRevision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
-      "artifactDigest": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8"
+      "phase": "after",
+      "page": "Restored franchise"
     },
     {
-      "phase": "after",
-      "page": "Desk header",
-      "file": "s145-phone-header-after-return-quick-view-phone-light.png",
+      "file": "s145-save-handoff-after-in-page-light.png",
+      "sha256": "49213f3eb3fde4c21280581959028e16b7e28bb3df910ae1d04585ac81d01d0c",
+      "sourceRevision": "31822d7cbf9431de1649c16bfe88490536fda93d",
+      "artifactDigest": "71b76c3a811279b0366f5170f2dae139c0ad221c424960ec1647a530c0de0277",
       "viewport": {
         "width": 390,
         "height": 844
       },
       "theme": "light",
-      "sha256": "ea279a6ec3b3f693191fefeea2f9a265bdba49e55526313c2904ec7f86406add",
-      "sourceRevision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
-      "artifactDigest": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8"
-    },
-    {
       "phase": "after",
-      "page": "Desk header",
-      "file": "s145-phone-header-after-desk-phone-dark.png",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "theme": "dark",
-      "sha256": "872c5ed72064fd9d041e19a8d2171b1e6932d9d8d904b8e2547e8b71ede43fa9",
-      "sourceRevision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
-      "artifactDigest": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8"
-    },
-    {
-      "phase": "after",
-      "page": "More game actions",
-      "file": "s145-phone-header-after-more-actions-phone-dark.png",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "theme": "dark",
-      "sha256": "4552051ffe07feb02c2b2c013de434f44993376e1ccf85e33e71f32d007f776b",
-      "sourceRevision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
-      "artifactDigest": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8"
-    },
-    {
-      "phase": "after",
-      "page": "Desk header",
-      "file": "s145-phone-header-after-desk-phone-light.png",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "theme": "light",
-      "sha256": "fa323e69f15e68dba1225252e04d8250e1dc64a06038b39c1b7c0c66e1d25633",
-      "sourceRevision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
-      "artifactDigest": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8"
-    },
-    {
-      "phase": "after",
-      "page": "More game actions",
-      "file": "s145-phone-header-after-more-actions-phone-light.png",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "theme": "light",
-      "sha256": "d71564f95f325f0b356e283a831ae1785c63673fbc70befdc4298b28368db46b",
-      "sourceRevision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
-      "artifactDigest": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8"
-    },
-    {
-      "phase": "after",
-      "page": "Desk header",
-      "file": "s145-phone-header-after-return-quick-view-narrow-dark.png",
-      "viewport": {
-        "width": 320,
-        "height": 650
-      },
-      "theme": "dark",
-      "sha256": "dcbfc9c84b53e20486b2d9e5b5bf75ca6c36dc68a3eac22a74469573e8092532",
-      "sourceRevision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
-      "artifactDigest": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8"
-    },
-    {
-      "phase": "after",
-      "page": "Desk header",
-      "file": "s145-phone-header-after-return-quick-view-narrow-light.png",
-      "viewport": {
-        "width": 320,
-        "height": 650
-      },
-      "theme": "light",
-      "sha256": "e5ba93a9fb7092318086ab661980f22f612b538e83debcab59d0f63ff607d134",
-      "sourceRevision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
-      "artifactDigest": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8"
-    },
-    {
-      "phase": "after",
-      "page": "Desk header",
-      "file": "s145-phone-header-after-desk-narrow-dark.png",
-      "viewport": {
-        "width": 320,
-        "height": 650
-      },
-      "theme": "dark",
-      "sha256": "9c65fd562d6002305a2ca7f90b09c7b6609e9656ddbcea84078f620edc6f0af1",
-      "sourceRevision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
-      "artifactDigest": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8"
-    },
-    {
-      "phase": "after",
-      "page": "More game actions",
-      "file": "s145-phone-header-after-more-actions-narrow-dark.png",
-      "viewport": {
-        "width": 320,
-        "height": 650
-      },
-      "theme": "dark",
-      "sha256": "25beaa96be5b8424ac7f59c401a1787a9af9bac1443f88dceb516b7b70a7c4a3",
-      "sourceRevision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
-      "artifactDigest": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8"
-    },
-    {
-      "phase": "after",
-      "page": "Desk header",
-      "file": "s145-phone-header-after-desk-narrow-light.png",
-      "viewport": {
-        "width": 320,
-        "height": 650
-      },
-      "theme": "light",
-      "sha256": "010b13cc81da736577f5e79506b582a574cc66b2c824749472d3381158393639",
-      "sourceRevision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
-      "artifactDigest": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8"
-    },
-    {
-      "phase": "after",
-      "page": "More game actions",
-      "file": "s145-phone-header-after-more-actions-narrow-light.png",
-      "viewport": {
-        "width": 320,
-        "height": 650
-      },
-      "theme": "light",
-      "sha256": "690eae39a1b87a919a961496f5d8a47a8bca178b44836357dd51d8d6a05888bb",
-      "sourceRevision": "fb42291c45a4ff4f3e80ba858920d75db3b6de60",
-      "artifactDigest": "a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8"
+      "page": "Restored franchise"
     }
-  ],
-  "inspection": {
-    "renderedPixelsReviewed": true,
-    "blockingDefectsOpen": 0,
-    "reviewedAt": "2026-12-15T23:21:27.127Z",
-    "reviewScope": "Desk header, Quick View return, and More menu in light and dark themes at desktop, tablet and phone widths",
-    "reviewer": "Session 145 release reviewer",
-    "findings": [
-      "At phone width, the weekly action reads first and the menu remains inside the viewport.",
-      "Quick View remains visible while working in the full Desk."
-    ],
-    "fixesApplied": [
-      "Use theme contrast tokens for the primary button.",
-      "Keep all mobile header actions at 44 px or larger.",
-      "Close the menu when focus leaves and constrain it on short screens."
-    ]
-  }
+  ]
 }

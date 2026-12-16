@@ -106,4 +106,4 @@ Keep workload costs inside the current browser-first envelope. Reuse one seeded 
 
 **Open beta and launch acceptance.** Production restricted-role readback, inbound mailbox delivery and reply, a named support operator, paired player observations, and public-beta and stable-release approval remain open. Field performance, broad accessibility testing, and the proposed art recognizability thresholds still need observations. The audit compares the named competitors using published evidence and equivalent tasks. Competitive preference remains unmeasured.
 
-**Current early-access release.** Staging and production Pages verified source `fb42291c`. The Community API reported HTTP 200 and schema 5 on `2c9f8ded`. [Phone header release evidence](../reports/s145-compact-phone-header-release.json)
+**Current early-access release.** Staging and production Pages verified source `31822d7c`. The Community API reported HTTP 200 and schema 5 on `2c9f8ded`. [Saved-career release evidence](../reports/s145-saved-career-handoff-release.json)

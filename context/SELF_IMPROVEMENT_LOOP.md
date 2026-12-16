@@ -390,3 +390,7 @@ Treat field signals, local paired runs, and hosted browser checks as distinct me
 ## 2026-12-15 — Session 145 — Phone Desk controls
 
 Exercise keyboard movement in both directions, breakpoint crossings, and a short viewport with a populated score ticker. Preserve score 682.
+
+## 2026-12-16 — Session 145 — Saved-career navigation
+
+Count attempted writes under native browser quota when timing the save-menu route. Include the actual transition to Ready. Preserve score 682 for the same session.

@@ -6,7 +6,7 @@ Session Intent: Implement the admitted 15-outcome plan, push main, and deploy th
 
 Outcome: Partial. The verified early-access release adds football backgrounds, optional offseason skill training, and a complete position-grouped depth chart. Position-specific ratings and production lead the player evaluation. Earlier verified work expanded fictional portraits and lets a GM compare players, preview a lineup change, and find its result in Club Chronicle. The authorized participant and operational beta checks are still open.
 
-Deploy: Staging and production Pages serve fb42291c45a4ff4f3e80ba858920d75db3b6de60. Artifact a80e3e3b66ddbfa44e2149adad9594bdfd40383e246ce2eb1289a5d64caec7a8. The Community API is on 2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9.
+Deploy: Staging and production Pages serve 31822d7cbf9431de1649c16bfe88490536fda93d. Artifact 71b76c3a811279b0366f5170f2dae139c0ad221c424960ec1647a530c0de0277. The Community API is on 2c9f8ded7e9a4eb20a6b93a90097e7cae05be5b9.
 
 This native implementation goal continued the admitted Session 145 audit. The association is in the local session evidence.
 
@@ -151,6 +151,14 @@ At 390 pixels wide the opening full Desk header measured 230 px before and 134 p
 Physical-device and current field performance, blinded portrait recognition, paired football playtests, support delivery and reply, and the production role check remain open alongside lifecycle approval.
 
 [Phone header release evidence](../reports/s145-compact-phone-header-release.json)
+
+## 2026-12-16 — Session 145 — Saved-career navigation
+
+Opening a large saved career reuses the checked recovery reference when the browser cannot store a second encoded copy. The game still checks the original save when it opens.
+
+In one matched phone-width browser comparison using the same 30-season career, the time from selecting the save to Ready went from 28.0 seconds on the previous live build to 23.1 seconds on staging. The first production run reached the game but exceeded the 60-second wait for Ready. Successful live checks took 51.3 and 20.9 seconds from the save menu to Ready. Staging and successful production checks each attempted one large checkpoint write before opening the same franchise. Exact CI passed 11 jobs, the Pages workflow verified 341 responsive records, and both origins passed 14 provenance checks.
+
+[Saved-career release evidence](../reports/s145-saved-career-handoff-release.json)
 
 ## Open Acceptance
 

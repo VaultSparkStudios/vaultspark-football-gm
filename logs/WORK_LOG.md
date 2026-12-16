@@ -183,6 +183,12 @@ The phone Desk puts Advance Week first. More opens the four-week run, season run
 
 At 390 pixels wide the opening full Desk header measured 230 px before and 134 px in production. At 320 pixels it went from 271 px to 164 px. The exact release passed 11 CI jobs, 341 responsive records, and 106 browser keyboard and layout checkpoints at each origin. A save made on the candidate reopened on the previous build and restored on the candidate.
 
+## 2026-12-16 — Session 145 — Saved-career navigation
+
+Opening a large saved career reuses the checked recovery reference when the browser cannot store a second encoded copy. The game still checks the original save when it opens.
+
+In one matched phone-width browser comparison using the same 30-season career, the time from selecting the save to Ready went from 28.0 seconds on the previous live build to 23.1 seconds on staging. The first production run reached the game but exceeded the 60-second wait for Ready. Successful live checks took 51.3 and 20.9 seconds from the save menu to Ready. Staging and successful production checks each attempted one large checkpoint write before opening the same franchise. Exact CI passed 11 jobs, the Pages workflow verified 341 responsive records, and both origins passed 14 provenance checks.
+
 <!-- ledger-roll:pointer -->
 ---
 

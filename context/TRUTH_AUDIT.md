@@ -245,6 +245,14 @@ At 390 pixels wide the opening full Desk header measured 230 px before and 134 p
 
 Physical-device and current field performance, blinded portrait recognition, paired football playtests, support delivery and reply, and the production role check remain open alongside lifecycle approval.
 
+## 2026-12-16 — Session 145 — Saved-career navigation
+
+Opening a large saved career reuses the checked recovery reference when the browser cannot store a second encoded copy. The game still checks the original save when it opens.
+
+In one matched phone-width browser comparison using the same 30-season career, the time from selecting the save to Ready went from 28.0 seconds on the previous live build to 23.1 seconds on staging. The first production run reached the game but exceeded the 60-second wait for Ready. Successful live checks took 51.3 and 20.9 seconds from the save menu to Ready. Staging and successful production checks each attempted one large checkpoint write before opening the same franchise. Exact CI passed 11 jobs, the Pages workflow verified 341 responsive records, and both origins passed 14 provenance checks.
+
+Real-player beta sessions, portrait recognition, physical-device and live screen-reader validation, field performance evidence, support delivery and reply with a named operator, the production database role switch and write verification, and beta or launch approval remain open.
+
 <!-- ledger-roll:pointer -->
 ---
 
